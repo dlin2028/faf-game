@@ -222,21 +222,25 @@ def audit_peer(p, i, last, seed, armies, interactive, closing=None, drain=0):
 
 
 def audit(run, last, seeds, armies, interactive=False, drain=0):
-    endings = [finish(run/name, last) for name in ('offer', 'answer')]
+    return audit_recordings((run/'offer', run/'answer'), last, seeds, armies, interactive, drain)
+
+
+def audit_recordings(peers, last, seeds, armies, interactive, drain=0):
+    endings = [finish(peer, last) for peer in peers]
     require(endings[0] == endings[1], 'outcomes or final checksums disagree')
     closing = endings[0]
     if closing:
         require(not drain, 'unexpected early finish in timed test')
         last = closing['last']
-    results = [audit_peer(run / name, i, last, seeds[i], armies, interactive, endings[1-i], drain)
-               for i, name in enumerate(('offer', 'answer'))]
+    results = [audit_peer(peer, i, last, seeds[i], armies, interactive, endings[1-i], drain)
+               for i, peer in enumerate(peers)]
     reports, histories, inputs = zip(*results)
     require(inputs[0] == inputs[1], 'recorded command payloads differ')
     require(histories[0] == histories[1], 'recorded checksum streams differ')
     a, b = histories[0]
     splits = [t for t in range(last+1) if a[t] != b[t]]
     if drain:
-        left, right = [digests(run/name/'digests',last+drain) for name in ('offer','answer')]
+        left, right = [digests(peer/'digests',last+drain) for peer in peers]
         require(left == right, 'post-interval digest mismatch')
     return dict(ticks=last+drain+1, ended=bool(closing), winner=closing and closing['winner'],
                 decided=closing and closing['decided'], commands=len(inputs[0]), sources=2, desync_reports=list(reports),

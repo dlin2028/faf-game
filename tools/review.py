@@ -1,6 +1,7 @@
 """Replay both captures, verify all live ticks and compare every army's view."""
 import argparse
 from contextlib import ExitStack
+from hashlib import sha256
 import json
 import os
 from pathlib import Path
@@ -16,6 +17,42 @@ else:
 def review(run, reference, engine=None):
     run = run.resolve()
     report = json.loads((run / 'report.json').read_text())
+    replay((run/'offer', run/'answer'), report, reference, engine)
+
+
+def review_seats(host, guest, reference, engine=None):
+    """Recheck the two LAN receipts using the actual captures on disk."""
+    if __package__:
+        from .lan import receipt
+    else:
+        from lan import receipt
+    seats = (host.resolve(), guest.resolve())
+    peers = (seats[0]/'offer', seats[1]/'answer')
+    records = []
+    for i, folder in enumerate(seats):
+        record = json.loads((folder/'receipt.json').read_bytes())
+        net.require(record.pop('seat') == i and record['peer_confirmed'], 'unconfirmed LAN seat')
+        records.append(record)
+    net.require(records[0] == records[1] and not record['desync_reports'], 'LAN receipts disagree')
+    net.require(record['profile'] == sha256(net.catalog.PROFILE.read_bytes()).hexdigest(), 'profile changed')
+    roles = record['pair']
+    bots = 14 if record['map'] in ('front', 'quarry') else 2 if record['allies'] else 0
+    raw = [net.catalog.verify(role, net.ROOT if role == 'i' else reference.resolve()) for role in roles]
+    for i, peer in enumerate(peers):
+        net.verify_peer_opening(peer, i, roles, raw)
+        net.require(net.finish(peer, record['last']) == record['ending'], 'incorrect LAN outcome')
+        _, _, sums, orders = net.recording((peer/'match.scfareplay').read_bytes())
+        histories = net.histories(sums, record['ticks']-1, record['ending'])
+        for key, value in receipt(histories, orders).items():
+            net.require(value == record[key], f'incorrect LAN receipt field {key}')
+    interactive = not record['scripted']
+    report = net.audit_recordings(peers, record['last'], [record['seed']]*2, 2+bots, interactive)
+    report.update(bots=bots, pair=roles, map=record['map'], native_rules=raw,
+                  interactive=interactive, negotiated=True)
+    replay(peers, report, reference, engine)
+
+
+def replay(peers, report, reference, engine):
     net.check_verdict(report, False)
     ticks = report['ticks']
     roles = report['pair']
@@ -28,9 +65,9 @@ def review(run, reference, engine=None):
         if protocol:
             net.require(net.catalog.verify(role, root) == report['native_rules'][i], 'profile changed')
         if role != 'i' and report.get('map', 'basin') in ('basin', 'front', 'delta', 'quarry'):
-            init = net.reference_map(run / 'review.lua', init, role == 'd')
+            init = net.reference_map(peers[i].parent / 'review.lua', init, role == 'd')
         elif role == 'r' and report.get('bootstrap') == 'reference-ai.lua':
-            init = net.headless_init(run / 'review.lua', root)
+            init = net.headless_init(peers[i].parent / 'review.lua', root)
         inits.append(init)
     count = 2 + report.get('bots', 0)
     for focus in range(count):
@@ -40,8 +77,7 @@ def review(run, reference, engine=None):
             if protocol:
                 pipes = [stack.enter_context(p) for p in net.sockets()]
             try:
-                for i, name in enumerate(('offer', 'answer')):
-                    peer = run / name
+                for i, peer in enumerate(peers):
                     out = peer / f'army{focus}'
                     out.mkdir(exist_ok=True)
                     env = {k: v for k, v in os.environ.items() if not k.startswith('BASIN_')}
@@ -66,8 +102,7 @@ def review(run, reference, engine=None):
                     if proc.poll() is None:
                         proc.kill()
                     proc.wait()
-        for name in ('offer', 'answer'):
-            peer = run / name
+        for peer in peers:
             out = peer / f'army{focus}'
             net.check_sim(out/'sim.log')
             actual = (out/'digests').read_text().splitlines()
@@ -80,7 +115,7 @@ def review(run, reference, engine=None):
             net.require([r['beat'] for r in data] == list(range(ticks)), 'missing view')
             cpu = report.get('pilots', {}).get(str(focus+1))
             if cpu:
-                live = run / ('offer', 'answer')[focus]
+                live = peers[focus]
                 decisions = pilot.verify(live, focus, cpu['style'], ticks, observations=out/'view.jsonl',
                                          front=report.get('map') == 'front')
                 net.require(decisions == cpu['decisions'], 'replayed pilot changed its decisions')
@@ -88,7 +123,7 @@ def review(run, reference, engine=None):
         for t, (a, b) in enumerate(zip(*views)):
             net.require(a == b, f'different views for army {focus} at {t}')
         frames = views[0]
-        expected = len(net.table(run / ('offer', 'answer')[focus] / 'orders')) if focus < 2 else 0
+        expected = len(net.table(peers[focus] / 'orders')) if focus < 2 else 0
         net.require(sum(len(f['cmds']) for f in frames) == expected, 'wrong number of moves')
         start = frames[0]['own'][0]
         if focus < 2 and not report.get('interactive'):
@@ -106,5 +141,9 @@ if __name__ == '__main__':
     parser.add_argument('run', type=Path)
     parser.add_argument('--reference', type=Path, default=net.ROOT.parent/'game')
     parser.add_argument('--engine', type=Path)
+    parser.add_argument('--guest', type=Path, help='second seat directory for a LAN audit')
     args = parser.parse_args()
-    review(args.run, args.reference, args.engine)
+    if args.guest:
+        review_seats(args.run, args.guest, args.reference, args.engine)
+    else:
+        review(args.run, args.reference, args.engine)

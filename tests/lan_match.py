@@ -11,30 +11,48 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def drive(base, duel, front, quarry):
-    deadline = time.monotonic()+10
-    while True:
+def wait_for_tick(base, tick):
+    deadline = time.monotonic()+20
+    while time.monotonic() < deadline:
         with urlopen(base+'state', timeout=3) as response:
             state = json.load(response)
-        if state['view'] and state['view']['own'] and (not (front or quarry) or state['view']['tick'] >= (60 if quarry else 30)):
-            break
-        if time.monotonic() >= deadline:
-            raise RuntimeError('no unit')
-        time.sleep(.05)
+        if state['view'] and state['view']['own'] and state['view']['tick'] >= tick:
+            return state
+        time.sleep(.01)
+    raise RuntimeError(f'no unit at tick {tick}')
+
+
+def send(base, action, order):
     origin = 'http://'+urlsplit(base).netloc
-    order = dict(unit=state['view']['own'][0][0], x=33+62*state['seat'], z=68)
-    if duel:
-        order.update(x=(60.5, 68.5)[state['seat']], z=64.5)
-    if quarry:
-        order.update(x=172.5 if state['seat'] else 68.5, z=16.5)
-    request = Request(base+('pump' if quarry else 'move'), data=json.dumps(order).encode(),
+    request = Request(base+action, data=json.dumps(order).encode(),
                       headers={'Content-Type':'application/json', 'Origin':origin})
     with urlopen(request, timeout=3) as response:
         if response.status != 200:
             raise ValueError('order rejected')
 
 
-def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT)):
+def armor_orders(players):
+    from quarry_network import QuarryArmor
+    for tick, action, actors, columns, z in QuarryArmor.orders:
+        for i, base in enumerate(players):
+            state = wait_for_tick(base, tick)
+            actor, = [u for u in state['view']['own'] if u[1] == actors[i]]
+            if state['seat'] != i or actor[7] != 1:
+                raise ValueError('wrong seat or unfinished unit')
+            send(base, action, dict(unit=actor[0], x=columns[i], z=z))
+
+
+def drive(base, duel, front, quarry):
+    state = wait_for_tick(base, 60 if quarry else 30 if front else 0)
+    order = dict(unit=state['view']['own'][0][0], x=33+62*state['seat'], z=68)
+    if duel:
+        order.update(x=(60.5, 68.5)[state['seat']], z=64.5)
+    if quarry:
+        order.update(x=172.5 if state['seat'] else 68.5, z=16.5)
+    send(base, 'pump' if quarry else 'move', order)
+
+
+def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT), armor=False):
     duel = front or 'd' in pair
     processes = []
 
@@ -45,6 +63,8 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
                    '--reference', source, '--last', '1850' if duel or quarry else '200', '--pace', '7' if duel else '12' if quarry else '25', *connection]
         if quarry:
             command.append('--quarry')
+        if armor:
+            command.extend(['--seed', '91'])
         if front:
             command.append('--front')
         if allies:
@@ -63,11 +83,17 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
         invitation = processes[0].stdout.readline().split()[1]
         join = launch(1, '--join', invitation)
         if interactive:
+            players = []
             for p in processes:
                 line = p.stdout.readline()
                 if not line.startswith('Player '):
                     raise RuntimeError(f"engine did not start, inspect {host} and {join}")
-                drive(line.split()[-1], duel, front, quarry)
+                players.append(line.split()[-1])
+            if armor:
+                armor_orders(players)
+            else:
+                for base in players:
+                    drive(base, duel, front, quarry)
         for p in processes:
             out, _ = p.communicate(timeout=45)
             if p.returncode or 'PASS' not in out:
@@ -77,7 +103,7 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             record = json.loads((folder/'receipt.json').read_bytes())
             if record.get('allies') != allies or record.get('map') != ('quarry' if quarry else 'front' if front else 'basin'):
                 raise ValueError('wrong team layout')
-            if record.pop('seat') != i or record['commands'] != (2 if interactive else 6):
+            if record.pop('seat') != i or record['commands'] != (8 if armor else 2 if interactive else 6):
                 raise ValueError('wrong seat or orders')
             if (folder/('offer', 'answer')[1-i]).exists():
                 raise ValueError('unexpected second seat')
@@ -94,6 +120,18 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             results.append(record)
         if results[0] != results[1]:
             raise ValueError('mismatched receipts')
+        if armor:
+            from quarry_network import scores, verify_sortie
+            # Use the exported tool and private binary even when the caller
+            # is the clean-install test in a separate working directory.
+            audit = [sys.executable, 'tools/review.py', host, '--guest', join]
+            if reference:
+                audit.extend(['--reference', reference.resolve()])
+            subprocess.run(audit, cwd=installs[0], check=True)
+            for i, peer in enumerate((host/'offer', join/'answer')):
+                if scores(peer/'sim.log')[-1] != (15, 17, 898):
+                    raise ValueError('wrong Quarry score or end tick')
+                verify_sortie(host, i, results[0]['ticks'], True)
         print(f'PASS {pair} {host.name} {join.name} {results[0]["ticks"]} ticks, {results[0]["commands"]} orders')
         return host, join
     finally:
@@ -112,7 +150,12 @@ if __name__ == '__main__':
     maps = parser.add_mutually_exclusive_group()
     maps.add_argument('--quarry', action='store_true')
     maps.add_argument('--front', action='store_true')
+    parser.add_argument('--armor', action='store_true', help='play a tank raid on Quarry and replay both seats')
     args = parser.parse_args()
+    if args.armor:
+        if args.front or args.allies not in (None, 'rush'):
+            parser.error('the tank raid uses Quarry with Rush allies')
+        args.quarry = True
     if args.allies == 'easy' and not args.quarry:
         parser.error('Easy allies are supported in Quarry')
     if args.front or args.quarry:
@@ -121,4 +164,4 @@ if __name__ == '__main__':
     if args.quarry:
         suite = ['ii', 'rr', 'ir', 'ri']
     for pair in [args.pair] if args.pair else suite:
-        run(pair, args.reference, args.quarry or args.front or pair in ('ri','ir','di','id'), args.allies, args.front, args.quarry)
+        run(pair, args.reference, args.quarry or args.front or pair in ('ri','ir','di','id'), args.allies, args.front, args.quarry, armor=args.armor)
