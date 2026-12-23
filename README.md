@@ -34,9 +34,29 @@ desynchronize in combat** with the original geometry.
 
 ## Play locally
 
-Use Python 3.9+, Node with npm, a WebGL 2 browser and a separately built
-macOS arm64 Ninja release of scfa-re with live networking. See the
-[engine changes](interop/README.md) before building the private peer.
+Both players need the same revision of this project and a private build
+of [scfa-re](https://github.com/Draiget/scfa-re). The commands below target
+macOS arm64 with Apple Clang, CMake, Ninja, Git, Python 3.9+, Node with npm
+and a WebGL 2 browser. Check the engine's own build instructions and license
+before building. See [engine changes](interop/README.md) for what the
+private peer changes. This repository ships no engine executable.
+
+From an empty working directory, create sibling checkouts. If you already
+have a live headless build at this revision, skip the engine build.
+
+```sh
+git clone https://github.com/dlin2028/faf-game.git
+git clone https://github.com/Draiget/scfa-re.git
+cd scfa-re
+git checkout --detach 3b137b2cb3253e84542a7d537c760cb0808627fb
+git submodule update --init --recursive
+cmake --preset macos-clang-arm64-release -DSCFA_HEADLESS_LIVE=ON
+cmake --build --preset macos-clang-arm64-release --target headless
+cd ../faf-game
+```
+
+Inside `faf-game`, install the browser dependencies and generate the
+private peer. Run the build step again after changing game revisions.
 
 ```sh
 npm ci
@@ -334,6 +354,29 @@ checksums are written. The overlap must match and neither source may have
 an interior gap. See the [terminal checks](interop/README.md#terminal-checks). Each recorder also compares simultaneous checksums from any
 extra ticks the simulation ran ahead of the display. This has been tested
 on one Mac. A physical two-computer test is still outstanding.
+
+## Clean install test
+
+```sh
+python3 tests/clean_install.py
+python3 tests/clean_install.py --compare /path/to/game
+```
+
+The first command exports the current Git commit, extracts it twice,
+installs Node dependencies independently and builds two private peers from
+the local headless build. Pass `--build /path/to/ninja/build` to select
+a different build directory. The test runs a complete Quarry match with
+two separate launchers on loopback. Both independent seats receive a
+nonexistent reference path. It checks each engine's recorded search paths
+against that installation's own `rigs`, `lua` and `maps` directories.
+
+The optional second command repeats the clean install and adds both mixed
+directions on Quarry with stock geometry and on Basin with shared rigs.
+The test checks the reference mount list for the installed unit archive.
+Each launcher checks both command sources, the tick history and the
+outcome. The test retains the exported source, builds and receipts in
+the printed directory. See `installed.json` for the commit, archive hash,
+run paths and match results. Keep this directory private.
 
 ## Native lockstep test
 

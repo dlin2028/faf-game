@@ -34,12 +34,13 @@ def drive(base, duel, front, quarry):
             raise ValueError('order rejected')
 
 
-def run(pair, reference, interactive, allies=None, front=False, quarry=False):
+def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT)):
     duel = front or 'd' in pair
     processes = []
 
     def launch(index, *connection):
-        source = reference if pair[index] != 'i' else ROOT/'.runs/no-original-installation'
+        install = installs[index]
+        source = reference.resolve() if pair[index] != 'i' else install/'.runs/no-original-installation'
         command = [sys.executable, 'tools/lan.py', '--pair', pair, '--no-open',
                    '--reference', source, '--last', '1850' if duel or quarry else '200', '--pace', '7' if duel else '12' if quarry else '25', *connection]
         if quarry:
@@ -50,10 +51,10 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False):
             command.extend(['--allies', allies])
         if not interactive:
             command.append('--scripted')
-        proc = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, text=True)
+        proc = subprocess.Popen(command, cwd=install, stdout=subprocess.PIPE, text=True)
         processes.append(proc)
         folder = Path(proc.stdout.readline().strip())
-        if not folder.name.startswith('seat-'):
+        if folder.parent != install/'.runs' or not folder.name.startswith('seat-'):
             raise ValueError('seat failed to start')
         return folder
 
@@ -94,6 +95,7 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False):
         if results[0] != results[1]:
             raise ValueError('mismatched receipts')
         print(f'PASS {pair} {host.name} {join.name} {results[0]["ticks"]} ticks, {results[0]["commands"]} orders')
+        return host, join
     finally:
         for p in processes:
             if p.poll() is None:
