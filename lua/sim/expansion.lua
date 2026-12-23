@@ -70,10 +70,31 @@ local function continueBuild(brain,unit,id)
     if unit:CanPathTo({goal[1],0,goal[2]}) then brain:BuildStructure(unit,id,goal,false) end
 end
 
+-- A completed extractor frees the engineer to claim another deposit.
+-- A rejected build leaves the engineer idle. Dispatch a fresh survey
+-- on the fourth tick, after other engineers have made their claims.
+local function expand(unit,spec)
+    local brain=unit:GetAIBrain()
+    local plans={prospect}
+    local job=plans[Random(1,table.getn(plans))]
+    if not job(brain,unit,spec) then return end
+    continueBuild(brain,unit,spec.extractor)
+    coroutine.yield(5)
+    if not unit:BeenDestroyed() and unit:IsIdleState() then
+        ForkThread(expand,unit,spec)
+    end
+end
+
 local function task(unit,spec)
     local brain=unit:GetAIBrain()
     local pumping=prospect(brain,unit,spec)
-    if not pumping then probe(brain,unit,spec) end
+    if pumping then
+        unit.advance=function(unit)
+            expand(unit,spec)
+        end
+    else
+        probe(brain,unit,spec)
+    end
     local job=pumping and spec.extractor or spec.guard
     if unit.forwardSite then
         coroutine.yield(60)
@@ -98,7 +119,7 @@ function Deploy(unit,station)
         local plans={task}
         ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
     end
-    local advance=station.delivered==1 or (not survey and station.delivered==2 and explore)
+    local advance=station.delivered==1 or station.delivered==2 and explore
     ForkThread(function()
         coroutine.yield((not easy and advance) and 20 or 39)
         if station:BeenDestroyed() then return end

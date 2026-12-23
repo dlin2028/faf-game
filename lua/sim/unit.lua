@@ -102,7 +102,7 @@ local function base(site, builder)
 end
 
 local function fade(glow, elapsed)
-    coroutine.yield(11 - math.mod(elapsed,8))
+    coroutine.yield(7 - math.mod(elapsed,4))
     glow:Destroy()
 end
 
@@ -188,7 +188,16 @@ function methods:OnStopBuild(target)
         gun.aim:SetEnabled(true)
         gun.aim:SetHeadingPitch(self.arm:GetHeadingPitch())
     end
-    if self.arm then moho.manipulator_methods.Disable(self.arm) end
+    -- Give the arm a pose update to clear its on-target flag. Otherwise
+    -- the next build starts before the turret turns toward the new site.
+    if self:GetBlueprint().BlueprintId==Commanders[1].engineer then
+        ForkThread(function()
+            coroutine.yield(2)
+            if not self:BeenDestroyed() then moho.manipulator_methods.Disable(self.arm) end
+        end)
+    elseif self.arm then
+        moho.manipulator_methods.Disable(self.arm)
+    end
     local site = self.project
     if site and site.markers and self.tips then
         for _,t in ipairs(self.tips) do t:Destroy() end

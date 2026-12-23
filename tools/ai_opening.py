@@ -11,11 +11,11 @@ from review import review
 
 # Simulation and outgoing checksums can lead the displayed stop. Leave
 # room to exchange the last required packets and audit the extra ticks.
-WIRE_END = {"basin": 943, "delta": 875}
+WIRE_END = {"basin": 943, "delta": 1020}
 DRAIN = 8
 
 
-def check_base(frames, personality):
+def check_base(frames, personality, scenario):
     first = frames[0]["own"][0]
     unit = first[1]
     stem = {"uel0001": "ueb", "ual0001": "uab"}[unit]
@@ -41,7 +41,7 @@ def check_base(frames, personality):
             if u[1] == engineer:
                 production.setdefault(u[0], []).append((frame["tick"], u))
     second_exit = 908 if personality == "easy" else 889
-    third_start = second_exit + 39
+    third_start = second_exit + (20 if scenario == "delta" and personality != "easy" else 39)
     count = 3 if frames[-1]["tick"] >= third_start else 2
     require(len(production) == count, "wrong engineer count")
     first, second, *later = production.values()
@@ -104,7 +104,7 @@ def opening(pair, reference, seed, personality, factions, scenario='basin'):
         with (run / "offer" / f"army{army}/view.jsonl").open() as f:
             next(f)
             frames = [json.loads(next(f)) for _ in range(end + DRAIN + 1)]
-            results.append(check_base(frames, personality))
+            results.append(check_base(frames, personality, scenario))
     if scenario == "delta":
         require(all(row["extractors"] for row in results), "base without extractor site")
         if seed == 91 and personality == "rush" and tuple(factions) == (1, 2):

@@ -123,11 +123,10 @@ end
 function Dock(site,station)
     station.product=site
     site:AttachBoneTo(-1,station,'Rail')
-    if site:GetBlueprint().BlueprintId==Commanders[1].engineer then
-        ForkThread(weld,site)
-    else
-        ForkThread(lightRail,site,station)
-    end
+    -- Install the tooling after the current round of build callbacks.
+    -- Other jobs can create entities and sample the simulation RNG first.
+    local effect=site:GetBlueprint().BlueprintId==Commanders[1].engineer and weld or lightRail
+    ForkThread(function() ForkThread(effect,site,station) end)
 end
 
 function Release(site)
