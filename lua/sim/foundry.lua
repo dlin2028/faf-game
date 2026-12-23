@@ -112,6 +112,7 @@ local function lightRail(site,station)
 end
 
 function Dock(site,station)
+    station.product=site
     site:AttachBoneTo(-1,station,'Rail')
     if site:GetBlueprint().BlueprintId==Commanders[1].engineer then
         ForkThread(weld,site)
@@ -146,4 +147,15 @@ function Commission(station)
     if not army.Human and station:GetBlueprint().BlueprintId==spec.land then
         ForkThread(staff,station,spec)
     end
+end
+
+local expansion=import('/lua/sim/expansion.lua')
+
+function Launch(unit,factory)
+    local uef=unit:GetBlueprint().BlueprintId==Commanders[1].engineer
+    local p=factory:GetPosition()
+    local z=p[3]+(uef and 0 or .35)
+    local reach=uef and 3 or 2.75
+    expansion.Deploy(unit,factory)
+    return IssueMove({unit},{p[1]+reach,p[2],z})
 end

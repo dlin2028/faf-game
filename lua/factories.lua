@@ -1,3 +1,22 @@
+-- Represent the collision deck as horizontal strips between height samples.
+local function deck(uef)
+    local faces={}
+    local function strip(x0,x1,z0,z1,h0,h1)
+        for _,z in ipairs({z0,z1}) do
+            for _,point in ipairs({x0,z,h0,x1,z,h1}) do table.insert(faces,point) end
+        end
+    end
+    if uef then
+        strip(-1.1,1.1,-1.6,1.9,.5,.5)
+        strip(-2,-1.1,-1.6,1.9,0,.5)
+        strip(1.1,2,-1.6,1.9,.5,0)
+    else
+        strip(-.8,.8,-.5,1.1,.15,.15)
+        strip(-2.25,2.25,-2.25,2.25,.05,.05)
+    end
+    return faces
+end
+
 -- Tier one construction specifications for the two supported factions.
 local hulls = {
     {hp=4800, land={4.2,.6,4.4}, air={3.5,.75,3.5}},
@@ -23,6 +42,20 @@ function registerIndustry(faction)
                  SkirtOffsetX=-.5, SkirtOffsetZ=-.5, SkirtSizeX=2, SkirtSizeZ=2},
     }
     local uef = faction==1
+    local width=uef and .6 or .5
+    RegisterUnitBlueprint {
+        BlueprintId=Commanders[faction].guard,Source='/lua/factories.lua',
+        Categories={'ALLUNITS','STRUCTURE','LAND','DEFENSE','TECH1','SELECTABLE',
+                    'VISIBLETORECON','INDUSTRY'..faction},
+        Defense={ArmorType='Building',MaxHealth=1300,Health=1300},
+        Economy={BuildCostEnergy=2000,BuildCostMass=250,BuildTime=250},
+        General={UnitName='Sentry',Category='Defense'},
+        Intel={VisionRadius=24},
+        SizeX=width,SizeY=uef and .8 or .75,SizeZ=width,
+        Footprint={SizeX=1,SizeZ=1},
+        Physics={MotionType='RULEUMT_None',BuildOnLayerCaps={LAYER_Land=true},
+                 FlattenSkirt=true,SkirtOffsetX=0,SkirtOffsetZ=0,SkirtSizeX=1,SkirtSizeZ=1},
+    }
     local hp = uef and 150 or 120
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].engineer, Source='/lua/factories.lua',
@@ -33,6 +66,9 @@ function registerIndustry(faction)
                  BuildableCategory={'GENERATOR'..faction,'INDUSTRY'..faction}},
         General={UnitName='Fitter',Category='Construction',CommandCaps={RULEUCC_Move=true,RULEUCC_Stop=true}},
         Physics={MotionType=uef and 'RULEUMT_AmphibiousFloating' or 'RULEUMT_Hover',
+                 BackUpDistance=4,TurnRadius=0,MinSpeedPercent=0,
+                 BankingSlope=uef and 0 or .5,RotateOnSpot=not uef,RotateBodyWhileMoving=not uef,
+                 RotateOnSpotThreshold=.1,TurnFacingRate=uef and 0 or 120,
                  MaxSteerForce=uef and 15 or 1000,Elevation=uef and 0 or .5,DragCoefficient=.2,MaxBrake=1.9,
                  MaxSpeed=1.9,MaxAcceleration=1.9,MaxSpeedReverse=uef and 1.5 or 0,TurnRate=120},
         Footprint={SizeX=1,SizeZ=1},
@@ -61,7 +97,8 @@ function registerIndustry(faction)
             SizeX=size[1], SizeY=size[2], SizeZ=size[3],
             StrategicIconName=air and 'icon_factory1_air' or 'icon_factory1_land',
             Footprint={SizeX=5,SizeZ=5},
-            Physics={MotionType='RULEUMT_None', BuildOnLayerCaps={LAYER_Land=true}, FlattenSkirt=true,
+            Physics={MotionType='RULEUMT_None', RaisedPlatforms=not air and deck(uef) or nil,
+                     BuildOnLayerCaps={LAYER_Land=true}, FlattenSkirt=true,
                     SkirtOffsetX=-1.5, SkirtOffsetZ=-1.5, SkirtSizeX=8, SkirtSizeZ=8},
         }
     end

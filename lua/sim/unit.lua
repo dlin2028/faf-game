@@ -30,12 +30,12 @@ local function scan(site,builder, one, two, dx, dz, width, height, depth)
     coroutine.yield(8)
     while site.markers do
         local level = ceiling - height * site:GetFractionComplete()
-        for _, spark in ipairs({one,two}) do
+        for _, spark in ipairs(two and {one,two} or {one}) do
             Warp(spark, {x+.5*sign*tx, level, z+.5*sign*tz})
             spark:SetVelocity(-sign*tx*2,0,-sign*tz*2)
             sign = -sign
         end
-        sign = -sign
+        if two then sign = -sign end
         coroutine.yield(6)
     end
 end
@@ -54,8 +54,10 @@ local function assemble(site, builder, width, height, depth)
     local tx, tz = width*math.abs(dz), depth*math.abs(dx)
     if b[1]<p[1] then tx=-tx end
     if b[3]<p[3] then tz=-tz end
-    local left = marker(site, Seam, .5*(width*dx+tx),0,.5*(depth*dz+tz))
-    local right = marker(site, Seam, .5*(width*dx-tx),0,.5*(depth*dz-tz))
+    local single=builder:GetBlueprint().BlueprintId==Commanders[1].engineer
+    local start=single and 0 or 1
+    local left = marker(site, Seam, .5*(width*dx+start*tx),0,.5*(depth*dz+start*tz))
+    local right = not single and marker(site, Seam, .5*(width*dx-tx),0,.5*(depth*dz-tz))
     ForkThread(scan, site, builder, left, right, dx, dz, width, height, depth)
     coroutine.yield(1)
     if not site.markers then return end
@@ -109,6 +111,7 @@ end
 local foundry = import('/lua/sim/foundry.lua')
 
 function methods:OnStartBuild(site)
+    self.forwardSite=nil
     local plan = site:GetBlueprint().Economy
     local speed = self:GetBuildRate() / plan.BuildTime
     self:SetConsumptionPerSecondMass(speed * plan.BuildCostMass)
@@ -132,7 +135,15 @@ function methods:OnStartBuild(site)
 end
 
 function methods:OnPrepareArmToBuild()
-    if self.arm then moho.manipulator_methods.Enable(self.arm) end
+    if not self.arm then return end
+    if self:GetBlueprint().BlueprintId==Commanders[1].engineer then
+        ForkThread(function()
+            coroutine.yield(5)
+            if not self:BeenDestroyed() then moho.manipulator_methods.Enable(self.arm) end
+        end)
+    else
+        moho.manipulator_methods.Enable(self.arm)
+    end
 end
 
 function methods:OnStopBuild()
@@ -140,7 +151,7 @@ function methods:OnStopBuild()
     local site = self.project
     if site and site.markers then
         site.markers[2]:Destroy()
-        site.markers[3]:Destroy()
+        if site.markers[3] and self:GetBlueprint().BlueprintId~=Commanders[1].engineer then site.markers[3]:Destroy() end
         self.project = nil
     end
     if self.beam then
@@ -167,6 +178,24 @@ function methods:OnStopBuild()
     self:SetConsumptionActive(false)
     self:SetConsumptionPerSecondMass(0)
     self:SetConsumptionPerSecondEnergy(0)
+    if self.product and not self.product:BeenDestroyed() then
+        local unit=self.product
+        self.product=nil
+        local move=foundry.Launch(unit,self)
+        ForkThread(function()
+            if self:BeenDestroyed() or unit:BeenDestroyed() then return end
+            self:SetBusy(true)
+            self:SetBlockCommandQueue(true)
+            foundry.Release(unit)
+            self:DetachAll('Rail')
+            while not IsCommandDone(move) do
+                coroutine.yield(2)
+                if self:BeenDestroyed() then return end
+            end
+            self:SetBusy(false)
+            self:SetBlockCommandQueue(false)
+        end)
+    end
     if self.advance then ForkThread(self.advance, self) end
 end
 
@@ -182,14 +211,23 @@ function methods:OnStopBeingBuilt()
     if bp.Physics.FlattenSkirt then
         self:SetIntelRadius('Vision',bp.Intel.VisionRadius or 0)
         if factory then
-            self:GetAIBrain():GiveStorage('Mass',economy.StorageMass)
+            self:SetProductionActive(true)
             foundry.Commission(self)
         else
             self.loop = anchor(self)
         end
     elseif bp.BlueprintId==spec.engineer then
-        self:GetAIBrain():GiveStorage('Mass',economy.StorageMass)
-        foundry.Release(self)
+        self:SetProductionActive(true)
+        if bp.BlueprintId==Commanders[1].engineer then
+            self.arm=CreateBuilderArmController(self,'pivot','tool',0)
+            self.arm:SetAimingArc(-180,180,360,-90,90,360)
+            moho.manipulator_methods.Disable(self.arm)
+        end
+        self:SetIntelRadius('Vision',bp.Intel.VisionRadius)
+        if self.welder then
+            self.welder:Destroy()
+            self.welder=nil
+        end
     end
     if economy.ProductionPerSecondMass and economy.MaintenanceConsumptionPerSecondEnergy then
         self:SetProductionPerSecondMass(economy.ProductionPerSecondMass)
@@ -273,5 +311,17 @@ function methods:OnKilled()
     if bp.Defense.ArmorType == 'Pilot' then
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
         ForkThread(release, self, pulse)
+    end
+end
+
+function methods:OnMotionHorzEventChange(now,old)
+    local id=self:GetBlueprint().BlueprintId
+    if id~=Commanders[1].engineer and id~=Commanders[2].engineer then return end
+    local moving=now=='TopSpeed' or now=='Cruise'
+    if moving and not self.motor then
+        self.motor=anchor(self)
+    elseif not moving and self.motor then
+        self.motor:Destroy()
+        self.motor=nil
     end
 end

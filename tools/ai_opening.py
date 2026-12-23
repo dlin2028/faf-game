@@ -10,12 +10,12 @@ from review import review
 
 
 # Simulation and outgoing checksums can lead the displayed stop. Leave
-# room for both peers to stop before the unfinished engineer rollout.
-WIRE_END = 720
+# room to exchange the last required packets and audit the extra ticks.
+WIRE_END = 830
 DRAIN = 8
 
 
-def check_base(frames):
+def check_base(frames, personality):
     first = frames[0]["own"][0]
     unit = first[1]
     stem = {"uel0001": "ueb", "ual0001": "uab"}[unit]
@@ -34,11 +34,21 @@ def check_base(frames):
     require(frames[605]["eco"]["max"] == [650, 4000], "early storage change")
     require(frames[606]["eco"]["max"] == [730, 4000], "factory did not open")
     engineer = unit[:3] + "0105"
-    production = [
-        (f["tick"], u[7]) for f in frames for u in f["own"] if u[1] == engineer
-    ]
-    require(production and production[0] == (608, 0), "wrong engineer start")
-    require(production[-1][1] > 0.9, "engineer production stalled")
+    production = {}
+    for frame in frames:
+        for u in frame["own"]:
+            if u[1] == engineer:
+                production.setdefault(u[0], []).append((frame["tick"], u))
+    require(len(production) == 2, "expected two engineers")
+    first, second = production.values()
+    require(first[0][0] == 608 and first[0][1][7] == 0, "wrong engineer start")
+    require(frames[738]["eco"]["max"] == [730, 4000], "early rollout")
+    require(frames[739]["eco"]["max"] == [740, 4000], "missing engineer storage")
+    require(first[-1][1][7] == 1, "unfinished first engineer")
+    require(first[-1][1][2:5] != first[0][1][2:5], "engineer stayed in factory")
+    start = 778 if personality == "easy" else 759
+    require(second[0][0] == start and second[0][1][7] == 0, "wrong second engineer start")
+    require(second[-1][1][7] > 0.4, "second engineer production stalled")
     pumps = [
         {"position": u[2:5], "progress": u[7]}
         for u in frames[-1]["own"] if u[1] == stem + "1103"
@@ -50,8 +60,10 @@ def check_base(frames):
         "factory_start": 305,
         "factory_active": 606,
         "engineer": engineer,
-        "engineer_start": production[0][0],
-        "engineer_progress": production[-1][1],
+        "engineer_start": first[0][0],
+        "engineer_position": first[-1][1][2:5],
+        "second_start": second[0][0],
+        "second_progress": second[-1][1][7],
         "extractors": pumps,
     }
 
@@ -79,15 +91,17 @@ def opening(pair, reference, seed, personality, factions, scenario='basin'):
     for army in range(2, 2 + bots):
         with (run / "offer" / f"army{army}/view.jsonl").open() as f:
             next(f)
-            results.append(check_base([json.loads(next(f)) for _ in range(WIRE_END + DRAIN + 1)]))
+            frames = [json.loads(next(f)) for _ in range(WIRE_END + DRAIN + 1)]
+            results.append(check_base(frames, personality))
     if scenario == "delta":
         require(all(row["extractors"] for row in results), "base without extractor site")
         if seed == 91 and personality == "rush" and tuple(factions) == (1, 2):
-            # Four commanders still have their first extractor under construction.
+            sites = [len(row["extractors"]) for row in results]
+            require(sites == [3, 3, 2, 3, 3, 3, 3, 3, 3, 3, 2, 2, 3, 3], "wrong extractor sites")
             completed = [
                 sum(site["progress"] == 1 for site in row["extractors"]) for row in results
             ]
-            require(completed == [1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1], "wrong extractor counts")
+            require(completed == [2, 2, 2, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2], "wrong extractor counts")
     (run / "bases.json").write_text(json.dumps(results, indent=2) + "\n")
     print(
         f"PASS {pair} {personality} seed {seed} {factions}, {bots} bases on {scenario} through tick {WIRE_END}",
