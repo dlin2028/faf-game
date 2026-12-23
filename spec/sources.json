@@ -160,7 +160,7 @@
     "source": "spec/sources/mission.md"
   },
   "warfare/mission/highplain_orders.lua": {
-    "sha256": "7e56dfba8f627845bb299109b20d570ab5d38b5fa2019c38fec77b1d7224bb30",
+    "sha256": "d1398a1bf1ff146e87d34841d27e89dad5e94adb176961b8917417c2c6348c93",
     "source": "spec/sources/mission.md"
   },
   "warfare/mission/highplain_report.lua": {
@@ -168,7 +168,7 @@
     "source": "spec/sources/field-report.md"
   },
   "warfare/mission/highplain_script.lua": {
-    "sha256": "769ec4f2792020cda3aad0d8ac12ae260d6827d7c410415dc3cdd898f9ccf625",
+    "sha256": "2701b370646480edf1841f80f75ef1ca3435ec475e516482bed815d635050941",
     "source": "spec/sources/mission.md"
   },
   "web/highplain/field.css": {

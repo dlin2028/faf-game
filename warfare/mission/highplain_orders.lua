@@ -54,7 +54,7 @@ function DoCallback(name,args,selectedUnits)
     local selected, ids = {}, {}
     for i, native in ipairs(selectedUnits or {}) do
         if i > 128 or native:GetArmy() ~= source then return end
-        local u = session.byId[native:GetEntityId()]
+        local u = session.byId[tonumber(native:GetEntityId())]
         if not u or u.army ~= source or ids[u.id] then return end
         ids[u.id] = true
         selected[i] = u

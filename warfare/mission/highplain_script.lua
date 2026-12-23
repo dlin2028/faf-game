@@ -76,7 +76,7 @@ local function spawn(world, army, role, x, z)
         native:SetProductionActive(true)
     end
     local u = {
-        id=native:GetEntityId(), unit=native, army=army.id, team=army.team, role=role,
+        id=tonumber(native:GetEntityId()), unit=native, army=army.id, team=army.team, role=role,
         x=x, y=GetTerrainHeight(x,z), z=z, hp=native:GetHealth(), maxHp=native:GetMaxHealth(),
         dead=false, queue={}, seen=0, cooldown=0, born=world.tick,
     }

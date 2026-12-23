@@ -28,3 +28,11 @@ I checked these new integration inputs under `.audit/interop`.
 The local `checks.py` uses `synthetic.py`, `synthetic.lua` and the test-only Lua 5.1 interpreter to exercise orders, growth, spending, commander deaths, simultaneous losses, and final frame timing. The synthetic model uses simplified movement and invented health values. `trials.py` compares outcomes for different seeds. Native live and replay verification runs separately.
 
 The `recommended/warfare/mission` set keeps the original entry point and economy. I revised `highplain_general.lua` to try a flanking route when the force loses an army's worth of units without spotting a distant commander. I revised `highplain_orders.lua` to apply a building order to a single selected builder and reject duplicate sites. I tested the combined set with `PYTHONPATH=../deps python3 -B checks.py -v` from the private trial directory. The six checks cover growth, command ownership, cost and timing, site capture and duplicate orders, changes of route, and commander losses. `options.py` exercises the general on multiple seeds with the same synthetic movement model.
+
+## Portable mission tests
+
+I adapted my synthetic trial into `tests/test_highplain_mission.py` and `tests/mission_double.lua`. The tests use the project's `tools/highplain.py` functions `layout()` and `lua()` for original starts and deposits. They load the six public `warfare/mission/highplain_*.lua` modules with optional test-only `lupa.lua51`. The engine double uses invented unit statistics, a flat field, linear travel and simplified storage. It exercises mission behavior without native game files or network access.
+
+## Native entity IDs
+
+The `cfunc_EntityGetEntityIdL` binding in `scfa-re/src/moho/entity/EntityLuaFunctions.cpp` returns a decimal string. I updated `highplain_script.lua` and `highplain_orders.lua` to convert those strings to numbers at unit creation and selection. This keeps the unit index, recorded target numbers and combat tie breaks consistent. The Lua test double returns strings. The new tests cover guarding ID 0, explicit focus fire on ID 15728640 despite a nearer target, and removal of a destroyed unit from the index. All ten mission tests passed with the updated modules.
