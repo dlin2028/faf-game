@@ -46,7 +46,13 @@ function Wreck(unit,bp,fraction)
     -- of remaining mass. Apply the loss to the yield before multiplying.
     hull.salvage=bp.Economy.BuildCostMass*(fraction*.9)
     hull.remaining=fraction
-    hull.plume={phase=Random(),duration=100+900*Random(),scale=.25+.75*Random()}
+    -- The factory wreck has two emitters. Choose both before sampling
+    -- their lifetimes and sizes, in that order.
+    local count=EntityCategoryContains(categories.FACTORY,unit) and 2 or 1
+    hull.plumes={}
+    for i=1,count do hull.plumes[i]={phase=Random()} end
+    for i=1,count do hull.plumes[i].duration=100+900*Random() end
+    for i=1,count do hull.plumes[i].scale=.25+.75*Random() end
     return hull
 end
 
@@ -55,9 +61,12 @@ function BreakUp(unit,bp,excess)
     local delay=.5*Random()
     coroutine.yield(math.max(2,math.floor(delay*10)))
     if unit:BeenDestroyed() then return end
-    -- All hulls schedule a death delay, including those caught in the
-    -- final blast. Only light vehicles currently model physical debris.
-    if not EntityCategoryContains(categories.MOBILE-categories.COMMAND,unit) then
+    -- A generator hit by ordinary fire can ignite its neighbors before
+    -- the wreck materializes. A lethal commander blast leaves no hull.
+    local generator=EntityCategoryContains(categories.ENERGYPRODUCTION,unit) and excess<1
+    if generator then
+        DamageArea(unit,unit:GetPosition(),2,250,'Normal',true,false)
+    elseif not EntityCategoryContains(categories.MOBILE-categories.COMMAND,unit) then
         unit:Destroy()
         return
     end
@@ -66,7 +75,7 @@ function BreakUp(unit,bp,excess)
     end
     -- Keep the destruction in the original thread. When another hull
     -- breaks on the next tick this preserves entity insertion order.
-    ForkThread(scatter,unit,bp)
+    if generator then scatter(unit,bp) else ForkThread(scatter,unit,bp) end
     coroutine.yield(2)
     unit:Destroy()
 end

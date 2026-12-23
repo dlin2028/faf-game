@@ -65,10 +65,10 @@ local function restart(brain,unit,spec)
     -- An air opening with a single surviving yard first restores
     -- ground production. Other rebuilds can pick either yard.
     if recovery or (brain.buildPriority==100 and factoryReady()) then choices={spec.land} end
-    local id=choices[Random(1,table.getn(choices))]
-    ForkThread(function()
+    local choose
+    local function place(id)
         local home=unit:GetPosition()
-        local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-5,4,0},{7,-2,0}}
+        local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-5,4,0},{7,-2,0},{11,0,0},{13,0,0}}
         local pos=brain:FindPlaceToBuild('Factory',id,{slots},true,unit,nil,home[1],home[3])
         if not pos then return end
         local job={id=id,at={home[1]+pos[1],home[3]+pos[2],0}}
@@ -77,6 +77,16 @@ local function restart(brain,unit,spec)
         brain:BuildStructure(unit,id,job.at,false)
         unit.projects={list={job},brain=brain,assigned=GetGameTick()}
         unit.advance(unit)
+        -- A rejected site leaves a reservation and no native build order.
+        -- Sample the next economy grant before the four-tick retry.
+        if unit.projects and table.getn(unit.projects.list)==0 and table.getn(unit:GetCommandQueue())==0 then
+            local project=unit.projects
+            coroutine.yield(2)
+            local funded=industry.HasSurplus(brain)
+            coroutine.yield(4)
+            if possible() and unit.projects==project and funded then ForkThread(choose) end
+            return
+        end
         -- An order placed directly under the commander requires it to
         -- clear the site. Recheck that path before it reaches the edge.
         if math.abs(pos[1])>1 or math.abs(pos[2])>1 then return end
@@ -88,14 +98,19 @@ local function restart(brain,unit,spec)
                 brain:BuildStructure(unit,id,job.at,false)
             end
         end
-    end)
+    end
+    choose=function()
+        ForkThread(place,choices[Random(1,table.getn(choices))])
+    end
+    choose()
 end
 
 local function danger(brain,p)
     for _,v in ipairs(brain:GetUnitsAroundPoint(categories.MOBILE*categories.LAND,p,10,'Enemy')) do
         if EntityCategoryContains(categories.SCOUT+categories.COMMAND,v) then return true end
     end
-    return false
+    return brain:GetNumUnitsAroundPoint(categories.FACTORY,p,10,'Enemy')>0 and
+        brain:GetNumUnitsAroundPoint(categories.ENGINEER,p,10,'Enemy')==0
 end
 
 -- A scout in the yard interrupts the replacement order. Check for idle
@@ -117,17 +132,32 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
             end
         end)
     end
+    local function checkSite()
+        if occupied or brain:GetNumUnitsAroundPoint(categories.FACTORY,p,10,'Enemy')>0 then
+            survey()
+        else
+            ForkThread(survey)
+        end
+    end
     if math.mod(GetGameTick()+1-assigned,6)==3 then
         coroutine.yield(2)
-        if occupied then survey() else ForkThread(survey) end
+        checkSite()
         coroutine.yield(15)
     else
         coroutine.yield((brain.urgent or not occupied) and 16 or 15)
     end
-    while not unit:BeenDestroyed() and unit:GetHealth()>0 and not unit.projects and unit:IsIdleState() do
-        if occupied then survey() else ForkThread(survey) end
-        coroutine.yield(16)
+    local function tryAgain()
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects or not unit:IsIdleState() then return end
+        checkSite()
+        -- The next assignment gets its own thread after the queue check.
+        -- This orders its draw after welders already on duty.
+        coroutine.yield(7)
+        ForkThread(function()
+            coroutine.yield(10)
+            tryAgain()
+        end)
     end
+    tryAgain()
 end
 
 local function nextProject(unit)
@@ -308,12 +338,7 @@ local function surveyDefense(brain,leader)
     while not leader:BeenDestroyed() and leader:GetHealth()>0 do
         coroutine.yield(110)
         if leader:BeenDestroyed() or leader:GetHealth()<=0 then return end
-        local site=distress(brain,leader,true)
-        if site and brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1 then
-            brain.incursion=site
-        else
-            brain.incursion=nil
-        end
+        brain.incursion=distress(brain,leader,true)
     end
 end
 
@@ -325,7 +350,12 @@ local function aid(brain,leader)
         -- During an active alarm, a worker still leaving the factory
         -- stays with its current job. An idle garrison can be recalled.
         local available=not leader.freeAt or leader.freeAt<GetGameTick()
-        if available and not leader.projects and leader:IsIdleState() then table.insert(crew,leader) end
+        -- Workers respond to structure threats too. The commander needs
+        -- a surface threat and can be redirected during a previous call.
+        if available and not leader.projects and (leader:IsIdleState() or brain.sent) and
+           brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1 then
+            table.insert(crew,leader)
+        end
         for _,u in ipairs(brain.garrison or {}) do
             if not u:BeenDestroyed() and u:GetHealth()>0 and not u.forwardSite and not u.underway and
                (available or table.getn(u:GetCommandQueue())==0) then
@@ -348,9 +378,9 @@ local function aid(brain,leader)
     -- order replaces the return leg even if the destination is identical.
     call('fieldAlarm',brain.outpost)
     -- A remote outpost has its own alarm. Restrict the second survey
-    -- to the home sector when the first call was more than two cells away.
+    -- to threats within 40 units of home when the first call was farther away.
     local center=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
-    if VDist2(site[1],site[3],center[1],center[3])>64 then
+    if VDist2(site[1],site[3],center[1],center[3])>40 then
         site=distress(brain,leader,true,center)
     end
     if site then call('homeAlarm',center) end

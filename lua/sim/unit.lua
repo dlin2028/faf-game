@@ -334,7 +334,11 @@ function methods:OnStopBeingBuilt()
         ForkThread(fade,self.glow,phase,short and 4 or 8)
     end
     if bp.Physics.FlattenSkirt then
-        self:SetIntelRadius('Vision',bp.Intel.VisionRadius or 0)
+        local sight=bp.Intel.VisionRadius or 0
+        if sight>0 then
+            self:InitIntel(self:GetArmy(),'Vision',sight)
+            self:EnableIntel('Vision')
+        end
         if factory then
             self:SetProductionActive(true)
             foundry.Commission(self)
@@ -424,6 +428,7 @@ function methods:OnHealthChanged(now, before)
     self.scars[before] = layer
     local variants = (factory and factory.plumes) or (bp.BlueprintId=='uab2101' and plumes[.50]) or plumes[before]
     if bp.BlueprintId=='uab1101' and before==.5 then variants=exhaust end
+    if bp.BlueprintId=='uab1101' and before==.25 then variants=plumes[.50] end
     local count = factory and factory.count or (vehicle and 1 or 2)
     -- The lowest band on an Aeon land yard emits three plumes per
     -- damaged socket. Each vent choice advances the simulation RNG.
@@ -512,6 +517,9 @@ function methods:OnKilled(instigator,kind,excess)
     if bp.Defense.ArmorType == 'Pilot' then
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
         ForkThread(release, self, pulse)
+    end
+    if EntityCategoryContains(categories.ENERGYPRODUCTION,self) and (excess or 0)<1 then
+        self.pad={pattern=pavings[Random(1,table.getn(pavings))],turn=Random(1,4)}
     end
     ForkThread(salvage.BreakUp,self,bp,excess or 0)
 end

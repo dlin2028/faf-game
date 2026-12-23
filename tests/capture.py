@@ -12,9 +12,9 @@ from tools.lockstep import ROOT, require
 
 # Measured with the original game on unmodified server 3b137b2cb. Beat
 # zero is checked separately because it includes the role's catalog.
-LAST = 1608
+LAST = 1868
 DRAIN = 8
-GAMEPLAY = "bc44aa5f853e9a1b7213a70381c226c3ac6af5bba080c21029a94743f0eb38ac"
+GAMEPLAY = "1015cabdbfe95fc5fee3c4ad5332da5f9bad70483793717d8eb1964c6175bd97"
 
 
 def verify_trace(peer, role, reference):
@@ -67,7 +67,15 @@ def check_captures(peer):
         ("uab1101", 83.5, 63.5): (2, 11, 1399),
         ("uab1101", 83.5, 65.5): (2, 11, 1421),
     }
-    removed = {("uab1101", 81.5, 63.5): 1436}
+    neighbor = ("uab1101", 83.5, 63.5)
+    removed = {
+        ("uab1101", 81.5, 63.5): 1436,
+        ("uab1101", 81.5, 65.5): 1645,
+        ("uab1101", 83.5, 65.5): 1719,
+        ("uab0101", 76.5, 64.5): 1837,
+        neighbor: 1856,
+    }
+    health = {}
     # The two factories are working on different hulls when taken.
     bays = {
         ("uel0105", 41.5, 64.8): (1, 1289),
@@ -84,6 +92,8 @@ def check_captures(peer):
                 require(frame["beat"] == tick, "view jumped over a simulation tick")
                 for u in frame["own"]:
                     site = (u[1], u[2], u[4])
+                    if site == neighbor and army == 11 and 1718 <= tick <= 1722:
+                        health[tick] = u[5]
                     if site in bays and tick >= bays[site][1]:
                         require(0 < u[7] < 1, "expected a partially built unit")
                         unfinished.append((site, army, tick))
@@ -97,6 +107,8 @@ def check_captures(peer):
         for t in range(tick, LAST + 1):
             owners = [new] if t < removed.get(site, LAST + 1) else []
             require(ownership.get((site, t), []) == owners, f"incorrect owner at {site} on tick {t}")
+    require(health == {1718: 356, 1719: 356, 1720: 356, 1721: 106, 1722: 106},
+            "blast must damage the neighboring generator two ticks after the first loss")
     require(sorted(unfinished) == sorted((site, *state) for site, state in bays.items()),
             "factory capture failed to cancel the unfinished engineer or tank")
 

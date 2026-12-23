@@ -367,7 +367,13 @@ end
 
 local function produce(station,brain,spec)
     if station:BeenDestroyed() then return end
-    local hands=brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)-(brain.advanceParties or 0)
+    -- Keep the reservation after losing an advance party. Only living
+    -- engineers count against the factory's staffing target.
+    local count=0
+    for _,worker in pairs(brain.claimed or {}) do
+        if not worker:BeenDestroyed() and worker:GetHealth()>0 then count=count+1 end
+    end
+    local hands=brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)-count
     local orders={hands>=3 and spec.scout or spec.engineer}
     -- Contact promotes armor above scouting, but it still competes
     -- with engineers when the crew is below its target strength.
@@ -488,7 +494,12 @@ end
 function HasSurplus(brain)
     if not brain.samples then return false end
     local m,e=efficiency(brain)
-    -- The fifty single-precision additions can put an exactly balanced
-    -- 3:2 ratio a few millionths above the threshold.
+    -- A working garrison can support expansion with a smaller surplus.
+    if m>1.1 and e>1.1 and brain.garrison then
+        for _,member in ipairs(brain.garrison) do
+            if not member:BeenDestroyed() and member.underway then return true end
+        end
+    end
+    -- Fifty single-precision samples can put a balanced 3:2 ratio just above 1.5.
     return m>1.5+1e-5 and e>1.1
 end

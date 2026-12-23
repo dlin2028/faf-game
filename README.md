@@ -1383,13 +1383,17 @@ changes on transfer, and a later unit can reuse the old ID.
 
 Capturing a factory cancels its unfinished unit. The test checks an engineer
 in the UEF factory and a light tank in the Aeon one. Army 7 loses its
-captured generator at tick 1,436. Each other transfer must persist through
-the end of the run.
+captured generator at tick 1,436 and army 5 loses its own at tick 1,645.
+Army 11 loses a generator at tick 1,719.
+The blast hits its neighbor at tick 1,721, reducing health from 356 to 106.
+The test also checks the loss of army 11's captured factory at tick 1,837
+and the remaining generator at 1,856. The other four structures must stay
+with their new owners through the end of the run.
 
-Both UDP streams must include every checksum through tick 1,600. The peers
+Both UDP streams must include every checksum through tick 1,860. The peers
 run eight more ticks for packet delivery. The test also checks extra packets,
 both simulations and all sixteen replay views. Every gameplay checksum
-through tick 1,608 must match the unmodified reference server. The opening
+through tick 1,868 must match the unmodified reference server. The opening
 ends at a scheduled stop with no winner.
 
 To check radar selection in a recorded frame, pass the printed pair directory
@@ -1398,9 +1402,9 @@ to `node tests/capture_browser.mjs RUN_DIRECTORY`. It loads army 8 at tick
 uses a saved view and sends no live orders.
 
 A separate full reference run reached an Aeon win after 3,406 ticks. The
-independent replay first diverges at tick 1,618 when army 9 orders another
-land factory on the reference side. Sustained factory production and full
-commander elimination with sixteen in-engine bots remain open.
+independent replay first diverges at tick 1,878. Army 16's scout receives
+a move order earlier on the reference side. Sustained factory production
+and full commander elimination with sixteen in-engine bots remain open.
 
 ## Quarry economic victory with sixteen native AI players
 
