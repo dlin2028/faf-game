@@ -234,6 +234,59 @@ def stop(process):
             process.wait()
 
 
+def launch(stack, directory, engine, init, seat, signal, bind, pace, stock=False):
+    # Native schedules use elapsed seconds and burst size, not sim ticks.
+    schedule = "0.05 3\n0.25 3\n0.75 3\n1.50 3\n" if stock else ""
+    (directory / "schedule.txt").write_text(schedule)
+    command = [
+        str(engine), "/init", str(init), "/notelemetry",
+        "/prefs", str(directory / "yard.prefs"), "--disk-trace", "files.tsv",
+        "/log", str(directory / "sim.log"), "--live-match", str(ROOT / "spec" / "launch.lua"),
+        "--live-uid", str(101 + seat), "--live-signal-dir", str(signal),
+        "--live-bind", bind, "--live-connect-seconds", "20",
+        "--pace", str(pace), "--checksum-period", "1", "--focus", str(seat),
+        "--orders", "schedule.txt", "--order-log", "orders.csv", "--link-log", "links.csv",
+        "--record", "match.scfareplay", "--digests", "digests.txt",
+        "--bot-obs", "view.jsonl", "--bot-obs-every", "1",
+    ]
+    env = os.environ.copy()
+    env.pop("SWITCHYARD_FD", None)
+    local = None
+    inherited = ()
+    with contextlib.ExitStack() as handles:
+        output = handles.enter_context((directory / "stdout.txt").open("wb"))
+        if not stock:
+            local, native = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
+            stack.enter_context(local)
+            handles.enter_context(native)
+            local.setblocking(False)
+            env["SWITCHYARD_FD"] = str(native.fileno())
+            inherited = (native.fileno(),)
+        process = subprocess.Popen(command, cwd=directory, env=env, pass_fds=inherited,
+                                   stdout=output, stderr=subprocess.STDOUT)
+        stack.callback(stop, process)
+    return process, local
+
+
+def controller(stack, seat, local, human, portals):
+    if human:
+        server = stack.enter_context(Portal(seat, local))
+        threading.Thread(target=server.serve_forever, args=(0.05,), daemon=True).start()
+        stack.callback(server.shutdown)
+        portals.append(server)
+        return None
+    brain = pilot(local, seat)
+    next(brain)
+    return brain
+
+
+def open_portals(portals, no_open):
+    for server in portals:
+        print(SIDES[server.seat].title(), server.url, flush=True)
+        if not no_open:
+            threading.Thread(target=webbrowser.open_new_tab, args=(server.url,), daemon=True).start()
+
+
 def play(stack, run, args, portals):
     (run / "signal").mkdir()
     jobs = []
@@ -242,51 +295,15 @@ def play(stack, run, args, portals):
     for seat, side in enumerate(SIDES):
         directory = run / side
         directory.mkdir()
-        # Native schedules use elapsed seconds and burst size, not sim ticks.
-        schedule = "0.05 3\n0.25 3\n0.75 3\n1.50 3\n" if args.stock else ""
-        (directory / "schedule.txt").write_text(schedule)
-        command = [
-            str(args.engine), "/init", str(args.inits[seat]), "/notelemetry",
-            "/prefs", str(directory / "yard.prefs"), "--disk-trace", "files.tsv",
-            "/log", str(directory / "sim.log"), "--live-match", str(ROOT / "spec" / "launch.lua"),
-            "--live-uid", str(101 + seat), "--live-signal-dir", str(run / "signal"),
-            "--live-bind", "127.0.0.1", "--live-connect-seconds", "20",
-            "--pace", str(args.pace), "--checksum-period", "1", "--focus", str(seat),
-            "--orders", "schedule.txt", "--order-log", "orders.csv", "--link-log", "links.csv",
-            "--record", "match.scfareplay", "--digests", "digests.txt",
-            "--bot-obs", "view.jsonl", "--bot-obs-every", "1",
-        ]
-        env = os.environ.copy()
-        env.pop("SWITCHYARD_FD", None)
-        inherited = ()
-        with contextlib.ExitStack() as launch:
-            output = launch.enter_context((directory / "stdout.txt").open("wb"))
-            if not args.stock:
-                local, native = socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
-                stack.enter_context(local)
-                launch.enter_context(native)
-                local.setblocking(False)
-                env["SWITCHYARD_FD"] = str(native.fileno())
-                inherited = (native.fileno(),)
-                if seat < players:
-                    server = stack.enter_context(Portal(seat, local))
-                    threading.Thread(target=server.serve_forever, args=(0.05,), daemon=True).start()
-                    stack.callback(server.shutdown)
-                    portals.append(server)
-                else:
-                    brain = pilot(local, seat)
-                    next(brain)
-                    bots.append(brain)
-            process = subprocess.Popen(command, cwd=directory, env=env, pass_fds=inherited,
-                                       stdout=output, stderr=subprocess.STDOUT)
-            stack.callback(stop, process)
-            jobs.append(process)
+        process, local = launch(stack, directory, args.engine, args.inits[seat], seat,
+                                run / "signal", "127.0.0.1", args.pace, args.stock)
+        jobs.append(process)
+        if local is not None:
+            brain = controller(stack, seat, local, seat < players, portals)
+            if brain is not None:
+                bots.append(brain)
 
-    for server in portals:
-        print(SIDES[server.seat].title(), server.url, flush=True)
-        if not args.no_open:
-            threading.Thread(target=webbrowser.open_new_tab, args=(server.url,), daemon=True).start()
-
+    open_portals(portals, args.no_open)
     frames = observations(run)
     deadline = time.monotonic() + 90 + 1.5 * args.pace
     last = None
@@ -348,29 +365,38 @@ def arguments(argv=None):
     return args
 
 
-def main(argv=None):
-    args = arguments(argv)
+def new_run():
     runs = ROOT / ".local" / "runs"
     runs.mkdir(parents=True, exist_ok=True)
     run = Path(tempfile.mkdtemp(prefix="yard-", dir=runs))
     print("Run", run, flush=True)
+    return run
+
+
+def finish(portals, result):
+    for server in portals:
+        field = server.snapshot[0]
+        if result["ok"]:
+            field = Field(result["tick"], tuple(result["score"]), field.units)
+        server.snapshot = (field, False, result.get("winner"), result.get("error"))
+    print(json.dumps(result), flush=True)
+    # Keep the final verdict accessible to a background tab or an irregular poller.
+    until = time.monotonic() + 10
+    for server in portals:
+        server.delivered.wait(max(0, until - time.monotonic()))
+    return 0 if result["ok"] else 1
+
+
+def main(argv=None):
+    args = arguments(argv)
+    run = new_run()
     portals = []
     with contextlib.ExitStack() as stack:
         try:
             result = play(stack, run, args, portals)
         except (OSError, ValueError, RuntimeError, ImportError) as exc:
             result = {"ok": False, "error": str(exc)}
-        for server in portals:
-            field = server.snapshot[0]
-            if result["ok"]:
-                field = Field(result["tick"], tuple(result["score"]), field.units)
-            server.snapshot = (field, False, result.get("winner"), result.get("error"))
-        print(json.dumps(result), flush=True)
-        # Keep the final verdict accessible to a background tab or an irregular poller.
-        until = time.monotonic() + 10
-        for server in portals:
-            server.delivered.wait(max(0, until - time.monotonic()))
-    return 0 if result["ok"] else 1
+        return finish(portals, result)
 
 
 if __name__ == "__main__":
