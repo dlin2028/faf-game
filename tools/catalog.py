@@ -29,6 +29,8 @@ def verify(role, root):
     manifest = json.loads(PROFILE.read_text())
     if fingerprint(ROOT, ['maps']) != manifest['maps']:
         raise ValueError('Unapproved map content')
+    if role in ('r', 'd') and fingerprint(ROOT, ['interop/headless']) != manifest['headless']:
+        raise ValueError('Unapproved headless hook')
     if role in ('i', 'd') and fingerprint(root if role == 'i' else ROOT, ['rigs']) != manifest['rigs']:
         raise ValueError('Unapproved duel geometry')
     if role == 'd':

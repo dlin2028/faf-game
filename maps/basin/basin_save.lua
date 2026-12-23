@@ -13,3 +13,5 @@ for name, start in starts do
         Units={type='GROUP', Units={INITIAL={type='GROUP', Units={}}}},
     }
 end
+Scenario.Props = {}
+Scenario.Resources = {}

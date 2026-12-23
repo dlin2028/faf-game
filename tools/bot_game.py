@@ -9,12 +9,20 @@ import tempfile
 from pathlib import Path
 
 if __package__:
-    from .lockstep import ENGINE, ROOT, check_sim, digests, match, require
-    from .reference_ai import headless_init, replay
+    from .lockstep import (
+        ENGINE,
+        ROOT,
+        check_sim,
+        digests,
+        headless_init,
+        match,
+        require,
+    )
+    from .reference_ai import replay
     from .terrain import terrain
 else:
-    from lockstep import ENGINE, ROOT, check_sim, digests, match, require
-    from reference_ai import headless_init, replay
+    from lockstep import ENGINE, ROOT, check_sim, digests, headless_init, match, require
+    from reference_ai import replay
     from terrain import terrain
 
 

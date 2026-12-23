@@ -3,7 +3,8 @@
 This is a two-peer interoperability experiment for a personal
 build of scfa-re at `3b137b2cb3253e84542a7d537c760cb0808627fb`. Both peers
 run the same executable. The reference seat loads its own retail archives.
-The stock reference profile shares only the map. The explicit `d` profile
+Both reference profiles load the shared map and a headless Lua hook
+that omits unsupported texture prefetch requests. The explicit `d` profile
 also mounts the four independently generated mesh and walk files in `rigs/`
 ahead of the retail archives. The engine checks the same full reference
 rules digest for either reference profile. The negotiated role byte binds
@@ -51,6 +52,7 @@ original protocol. With it, the opening beat changes as follows.
    ignored. The baseline covers all reference `gamedata` files and the
    independent `bin` and `lua` directories. The `i` and `d` launchers also
    verify the entire `rigs` directory against a separate SHA-256 pin.
+   Both reference profiles check the `interop/headless` hook directory.
 2. Each engine computes its normal native rules digest in full. The new
    code checks it against the compiled pin for that seat. There is no attempt
    to make the two native catalog digests equal.

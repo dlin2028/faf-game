@@ -240,22 +240,35 @@ def check_verdict(report, negative):
 PAIRS = ['rr', 'ii', 'ri', 'ir', 'dd', 'di', 'id']
 
 
-def reference_map(path, original, duel=False):
-    # Role d mounts an explicit four-file rig pack. Stock r never loads it.
-    game = original.resolve().parents[1].as_posix()
-    maps = (ROOT / 'maps').as_posix()
-    require((original.parents[1] / 'gamedata/lua.scd').is_file(), 'missing stock archive')
-    require(']]' not in game+maps, 'invalid mount path')
-    skin = f"    {{dir=[[{ROOT/'rigs'}]], mountpoint='/'}},\n" if duel else ''
-    path.write_text(f"""path = {{
-{skin}    {{dir=[[{maps}]], mountpoint='/maps'}},
-    {{dir=[[{game}/gamedata/*.scd]], mountpoint='/'}},
-    {{dir=[[{game}]], mountpoint='/'}},
-}}
-hook = {{'/schook'}}
-protocols = {{}}
-""")
+def headless_init(path, game, maps=None, finish=False, duel=False):
+    game = game.resolve()
+    require((game / "gamedata/schook.scd").is_file(), "missing reference hook archive")
+    mounts = [(ROOT / "interop/headless", "/headless")]
+    hooks = ["/schook", "/headless"]
+    if duel:
+        mounts.append((ROOT / "rigs", "/"))
+    if maps:
+        mounts.append((maps.resolve(), "/maps"))
+    if finish:
+        mounts.append((ROOT / "interop/finish", "/finish"))
+        hooks.append("/finish")
+    mounts.extend([(game / "gamedata/*.scd", "/"), (game, "/")])
+    require(all("]]" not in str(source) for source, _ in mounts), "invalid path")
+    entries = "".join(
+        f"    {{dir=[[{source}]], mountpoint='{dest}'}},\n" for source, dest in mounts
+    )
+    path.write_text(
+        "path = {\n"
+        + entries
+        + "}\nhook = {"
+        + ", ".join(map(repr, hooks))
+        + "}\nprotocols = {}\n"
+    )
     return path
+
+
+def reference_map(path, original, duel=False):
+    return headless_init(path, original.resolve().parents[1], ROOT / 'maps', duel=duel)
 
 
 def sockets():

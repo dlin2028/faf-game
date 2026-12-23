@@ -16,8 +16,8 @@ The first letter is the ICE offerer and the second is the answerer.
 | Role | Data loaded |
 | --- | --- |
 | `i` | This project alone, including its original commander rigs |
-| `r` | Local reference archives and the shared Basin map |
-| `d` | Reference archives, Basin and four locally mounted replacement rig files |
+| `r` | Local reference archives, the shared Basin map and the headless prefetch hook |
+| `d` | Same as `r` plus four locally mounted replacement rig files |
 
 Use **`ii`** to play without the original installation. Use **`id`** or
 **`di`** for a duel with a friend using their own reference data. The
@@ -145,9 +145,11 @@ every tick at period 1. A scheduled stop returns engine code 2 and does not
 count as a finished game. The negative control changes one launch seed and
 requires divergent simulation digests and live desync reports at both peers.
 
-The stock headless run logs a missing user preference binding and an unavailable
-texture prefetch type at startup. The stock bot probe also encountered a
-Lua plan execution error. Such runtime errors fail the test even if hashes agree.
+A direct stock launch logs a missing user preference binding and an unavailable
+texture prefetch type at startup. The latter interrupts setup for stock AI.
+Use the installed AI benchmarks below for bot runs. The Basin reference
+profiles also exclude the unsupported texture prefetch requests so the
+installed initialization hook can finish. The preference warning remains.
 
 ## Mixed compatibility
 

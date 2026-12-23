@@ -8,34 +8,9 @@ import tempfile
 from pathlib import Path
 
 if __package__:
-    from .lockstep import ENGINE, ROOT, check_sim, digests, play, require
+    from .lockstep import ENGINE, ROOT, check_sim, digests, headless_init, play, require
 else:
-    from lockstep import ENGINE, ROOT, check_sim, digests, play, require
-
-
-def headless_init(path, game, maps=None, finish=False):
-    game = game.resolve()
-    require((game / "gamedata/schook.scd").is_file(), "missing reference hook archive")
-    mounts = [(ROOT / "interop/headless", "/headless")]
-    hooks = ["/schook", "/headless"]
-    if maps:
-        mounts.append((maps.resolve(), "/maps"))
-    if finish:
-        mounts.append((ROOT / "interop/finish", "/finish"))
-        hooks.append("/finish")
-    mounts.extend([(game / "gamedata/*.scd", "/"), (game, "/")])
-    require(all("]]" not in str(source) for source, _ in mounts), "invalid path")
-    entries = "".join(
-        f"    {{dir=[[{source}]], mountpoint='{dest}'}},\n" for source, dest in mounts
-    )
-    path.write_text(
-        "path = {\n"
-        + entries
-        + "}\nhook = {"
-        + ", ".join(map(repr, hooks))
-        + "}\nprotocols = {}\n"
-    )
-    return path
+    from lockstep import ENGINE, ROOT, check_sim, digests, headless_init, play, require
 
 
 def compare(trace, path):
