@@ -19,8 +19,17 @@ else:
     from lockstep import PAIRS, ROOT, play
 
 
+# Public Delta markers from the map definition. Commands must hit the
+# center of a resource cell, including its half-unit offset.
+DEPOSITS = [(base + dx, 23.5 + 30 * row + dz)
+            for row in range(8) for base in (76.5, 180.5)
+            for dx in (-8, 8) for dz in (-7, 7)]
+
+
 class Seat:
-    def __init__(self, folder, channel, index):
+    def __init__(self, folder, channel, index, quarry=False):
+        self.quarry = quarry
+        self.score = [0, 0]
         self.folder = folder
         self.channel = channel
         self.index = index
@@ -48,6 +57,10 @@ class Seat:
                         if not line.endswith(b'\n'):
                             break
                         self.log_offset += len(line)
+                        if self.quarry:
+                            score = re.search(rb'QUARRY score (\d+) (\d+) at ', line)
+                            if score:
+                                self.score = [int(score[1]), int(score[2])]
                         victory = re.search(rb'BASIN victory ([012]) at (\d+)', line)
                         if victory:
                             self.outcome = dict(winner=int(victory[1]), tick=int(victory[2]))
@@ -74,11 +87,12 @@ class Seat:
         unit, x, z = data['unit'], float(data['x']), float(data['z'])
         if sample is None:
             sample = self.read()
+        edge = 255 if self.quarry else 127
         if not (self.desync is None and self.outcome is None and sample and type(unit) is int and any(u[0] == unit for u in sample['own'])
-                and 1 <= x <= 127 and 1 <= z <= 127):
+                and 1 <= x <= edge and 1 <= z <= edge):
             raise ValueError('invalid order')
         message = struct.pack('=Iff', unit, x, z)
-        if action in ('build', 'foundry', 'fitter'):
+        if action in ('build', 'foundry', 'fitter', 'pump'):
             builder = next(u for u in sample['own'] if u[0] == unit)
             if len(builder) > 7 and builder[7] < 1:
                 raise ValueError('unfinished builder')
@@ -87,7 +101,11 @@ class Seat:
                 product = {'ueb0101': 7, 'uab0101': 8}.get(builder[1])
             else:
                 product = builders.get(builder[1])
-                if not x.is_integer() or not z.is_integer():
+                if action == 'pump':
+                    if not self.quarry or (x, z) not in DEPOSITS or not product:
+                        raise ValueError('expected a mass deposit')
+                    product += 8
+                elif not x.is_integer() or not z.is_integer():
                     raise ValueError('expected a grid coordinate')
                 if action == 'foundry' and product:
                     product += 4
@@ -126,7 +144,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         seat, path = self.route()
         if path == 'state':
-            self.reply(json.dumps(dict(seat=seat.index, allies=self.server.allies, front=self.server.front, automated=seat.index in self.server.bots, rival=self.server.bots.get(1-seat.index), view=seat.read(), desync=seat.desync, outcome=seat.confirmed)).encode())
+            state = dict(seat=seat.index, allies=self.server.allies, front=self.server.front,
+                         automated=seat.index in self.server.bots, rival=self.server.bots.get(1-seat.index),
+                         view=seat.read(), desync=seat.desync, outcome=seat.confirmed)
+            if seat.quarry:
+                state.update(score=seat.score, deposits=DEPOSITS)
+            self.reply(json.dumps(state).encode())
         elif path in self.server.assets:
             self.reply(*self.server.assets[path])
         else:
@@ -134,7 +157,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         seat, path = self.route()
-        if (not seat or seat.index in self.server.bots or path not in ('move', 'build', 'foundry', 'fitter') or self.headers.get('Origin') != 'http://' + self.server.address
+        if (not seat or seat.index in self.server.bots or path not in ('move', 'build', 'foundry', 'fitter', 'pump') or self.headers.get('Origin') != 'http://' + self.server.address
                 or self.headers.get('Content-Type') != 'application/json'):
             return self.send_error(403)
         try:
@@ -148,7 +171,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class PlayerWindows:
-    def __init__(self, auto_open, port, bots=None, allies=None, front=False):
+    def __init__(self, auto_open, port, bots=None, allies=None, front=False, quarry=False):
         self.auto_open = auto_open
         self.writers, self.inputs = zip(*(socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
                                           for _ in range(2)))
@@ -157,6 +180,7 @@ class PlayerWindows:
         self.http.bots = bots or {}
         self.http.allies = allies
         self.http.front = front
+        self.quarry = quarry
         self.controllers = []
         self.http.assets = {}
         for name in ['index.html', 'hud.css', 'game.js', 'world.js', 'combat.js', 'three.module.js', 'three.core.js']:
@@ -167,13 +191,13 @@ class PlayerWindows:
 
     def start(self, run, seats=(0, 1)):
         for i, style in self.http.bots.items():
-            cpu = Seat(run / ('offer', 'answer')[i], self.writers[i], i)
+            cpu = Seat(run / ('offer', 'answer')[i], self.writers[i], i, self.quarry)
             controller = pilot.Controller(cpu, style, self.http.front)
             self.controllers.append(controller)
             controller.thread.start()
         humans = [i for i in seats if i not in self.http.bots]
         seats = humans or [seats[0]]
-        self.http.seats = [Seat(run / ('offer', 'answer')[i], self.writers[i], i) for i in seats]
+        self.http.seats = [Seat(run / ('offer', 'answer')[i], self.writers[i], i, self.quarry) for i in seats]
         self.thread.start()
         for seat in self.http.seats:
             address = 'http://' + self.http.address + seat.route
@@ -220,9 +244,11 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pair', choices=PAIRS, default='ii')
     parser.add_argument('--bot', choices=['1','2','both'], help='automate a Duel seat or watch two pilots')
-    parser.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
+    maps = parser.add_mutually_exclusive_group()
+    maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
+    maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
     parser.add_argument('--allies', choices=['adaptive', 'rush'], help='add a native AI teammate to each side')
-    parser.add_argument('--style', choices=['charge','builder'], default='charge')
+    parser.add_argument('--style', choices=['charge','builder','mining'])
     parser.add_argument('--seed', type=int, default=127)
     parser.add_argument('--factions', nargs=2, choices=[1,2], type=int, default=(1,2))
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
@@ -231,19 +257,27 @@ if __name__ == '__main__':
     parser.add_argument('--last', type=int, default=6000)
     parser.add_argument('--pace', type=int, default=100)
     args = parser.parse_args()
-    if args.front:
+    if args.quarry:
+        if 'd' in args.pair or args.style not in (None, 'mining'):
+            parser.error('Quarry uses the original geometry on reference seats and mining pilots')
+        args.style = 'mining'
+    elif args.style == 'mining':
+        parser.error('Mining pilots require --quarry')
+    else:
+        args.style = args.style or 'charge'
+    if args.front or args.quarry:
         args.allies = args.allies or 'rush'
     if not (ROOT/'node_modules/three/build/three.module.js').is_file():
         parser.error('Install Three.js with npm ci first')
     if args.pace < 1 or args.last < 1:
         parser.error('Use a positive tick limit and pace')
     bots = {i: args.style for i in range(2) if args.bot in ('both',str(i+1))}
-    windows = PlayerWindows(not args.no_open, args.port, bots, args.allies, args.front)
+    windows = PlayerWindows(not args.no_open, args.port, bots, args.allies, args.front, args.quarry)
     try:
         inits = [(ROOT if role == 'i' else args.reference) / 'bin/SupComDataPath.lua' for role in args.pair]
-        run = play(ROOT/'.runs/basin-peer', inits, 'front' if args.front else 'basin', last=args.last, pace=args.pace,
+        run = play(ROOT/'.runs/basin-peer', inits, 'quarry' if args.quarry else 'front' if args.front else 'basin', last=args.last, pace=args.pace,
              timeout=60 + args.last*args.pace/500, negotiate=args.pair[0] != args.pair[1], controls=windows,
-             bots=14 if args.front else 2 if args.allies else 0, personality=args.allies or 'adaptive',
+             bots=14 if args.front or args.quarry else 2 if args.allies else 0, personality=args.allies or 'adaptive',
              duel='d' in args.pair, seed=args.seed, factions=args.factions)
         report = json.loads((run/'report.json').read_bytes())
         windows.verify_bots(run, report)

@@ -26,7 +26,8 @@ static_assert(sizeof(Order) == 16);
 inline moho::RUnitBlueprint* lookup(moho::ISTIDriver& driver, unsigned which) {
     constexpr const char* ids[] = {
         "ueb1101", "uab1101", "urb1101", "xsb1101",
-        "ueb0101", "uab0101", "uel0105", "ual0105"
+        "ueb0101", "uab0101", "uel0105", "ual0105",
+        "ueb1103", "uab1103"
     };
     if (which < 1 || which > sizeof(ids)/sizeof(ids[0])) return nullptr;
     const auto* sim = static_cast<moho::CSimDriver&>(driver).GetSimForReplayCheck();
@@ -70,11 +71,15 @@ bool read_order(Live& game, double now, moho::ISTIDriver& driver, Order& order,
     if (fd < 3) return false;
     const auto n = ::recv(fd, &order, sizeof order, MSG_DONTWAIT);
     if (n != 12 && n != 16) return false;
-    if (!game.units.contains(order.id) || !(order.x >= 1 && order.x <= 127 &&
-                                            order.z >= 1 && order.z <= 127)) return false;
+    const bool quarry = std::getenv("BASIN_QUARRY") != nullptr;
+    const float edge = quarry ? 255.f : 127.f;
+    if (!game.units.contains(order.id) || !(order.x >= 1 && order.x <= edge &&
+                                            order.z >= 1 && order.z <= edge)) return false;
     if (n == 16) {
         blueprint = lookup(driver, order.product);
         if (!blueprint) return false;
+        if (order.product >= 9 && (!quarry || order.x - std::floor(order.x) != .5f ||
+                                   order.z - std::floor(order.z) != .5f)) return false;
         if (order.product <= 6 && (order.x != std::round(order.x) || order.z != std::round(order.z)))
             return false;
     }

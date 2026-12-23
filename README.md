@@ -4,7 +4,8 @@ An independent game data project for [scfa-re](https://github.com/Draiget/scfa-r
 Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
 one AI teammate on each side. Front adds an 8v8 formation with seven
 AI allies per side. Quarry supports an economic race between two teams
-of eight native AI players. Movement, construction, economy, vision
+of eight, including sixteen native AI players or two network seats and
+fourteen AI teammates. Movement, construction, economy, vision
 and combat run in the engine. The 3D browser client displays its per-army
 observations. The tested factions are UEF and Aeon. Full standard matches,
 combat against the original commander geometry, sustained military AI and
@@ -22,7 +23,9 @@ The first letter is the ICE offerer and the second is the answerer.
 | `r` | Local reference archives, the shared map and the headless prefetch hook |
 | `d` | Same as `r` plus seven locally mounted replacement rig files |
 
-Use **`ii`** to play without the original installation. Use **`id`** or
+Use **`ii`** to play without the original installation. For Quarry,
+**`ir`** and **`ri`** support complete economic matches with the
+original geometry on the reference seat. Use **`id`** or
 **`di`** for a duel with a friend using their own reference data. The
 reference player needs the same private engine build and the Duel geometry
 pack in this repository. Both use the same map script. Each installation
@@ -50,6 +53,7 @@ cancels targeting or clears the selection.
 | Order | Control | Cost |
 | --- | --- | --- |
 | Move | Right-click the ground or minimap, or press M then left-click | Free |
+| Build a pump in Quarry | Select a builder and click a deposit, or use P and the minimap | 36 mass, 360 energy |
 | Build a Dynamo generator | Select a commander or engineer, press B and click a site | 75 mass, 750 energy |
 | Build a Foundry land factory | Select a commander or engineer, press F and click a site | 240 mass, 2,100 energy |
 | Produce a Fitter engineer | Select a completed Foundry and press E | 52 mass, 260 energy |
@@ -58,8 +62,8 @@ The HUD shows the selected unit's health, resource totals, net production
 per second and work progress. Trees and stones are decorative. The two
 commanders use the same original model with different team colors.
 
-Move within 22 map units of the opponent to fire automatically. The first
-team to lose a commander loses the game. Simultaneous team losses draw. A delayed reactor
+Move within 22 map units of the opponent to fire automatically. On Basin
+and Front, the first team to lose a commander loses the game. Simultaneous team losses draw. A delayed reactor
 blast can kill the winning commander after the decision. This is a custom
 map rule. The colored trails show confirmed damage between visible combatants.
 The engine calculates projectile flight, impacts, regeneration and deaths.
@@ -206,6 +210,61 @@ central starts five units farther back on each side extended the battle
 past the first engineer deaths. Checksums then diverged at tick 1,340.
 The stock-geometry combat gap also applies to Front. For a separate test
 with sixteen native bots and no network pilots, see the Delta opening below.
+
+## Play Quarry with a friend or computer pilots
+
+Quarry is an 8v8 economic race on Delta. Capture deposits with pumps.
+The first team to control sixteen active pumps wins. Seven AI allies
+per side run independently on each peer. The reference side uses its
+installed geometry, AI and gameplay scripts. Both sides need the custom
+map and the same private engine build.
+
+```sh
+python3 tools/play.py --pair ii --quarry --bot 2
+python3 tools/play.py --pair ir --quarry --seed 91
+python3 tools/play.py --pair ri --quarry --bot both --seed 91
+```
+
+Select a commander or Fitter and click a green deposit, or press **P**
+and click the field or strategic map. A pump costs 36 mass and 360 energy.
+Control four deposits near your start, then expand toward other deposits.
+The team score updates when construction finishes. Scroll out to see the
+whole map. Press **Space** to return to your commander.
+
+For separate launchers, use the LAN instructions below with **`--quarry`**
+and the same **`--pair ir`** or **`--pair ri`** on both sides. Local loopback
+tests used two independent launchers, one pump order per network seat and
+fourteen Rush allies. Physical machines on a LAN remain untested.
+
+![Four pumps controlled by the first player in Quarry](docs/quarry.png)
+
+[Watch a complete 36-second accelerated game](docs/quarry.mp4). Both
+the screenshot and video show the independent client in an `ii` game.
+The browser test controls the first commander through the UI. A mining
+pilot controls the other network seat using its own army observations.
+
+```sh
+python3 tests/quarry_network.py
+python3 tests/lan_match.py --quarry --pair ir
+python3 tests/lan_match.py --quarry --pair ri
+node tests/quarry_browser.mjs ir
+python3 tests/ai_divergence.py
+```
+
+The network regression uses two mining pilots and fourteen native Rush
+bots. At seed 91, all four pairings (`rr`, `ii`, `ir`, `ri`) finished 15–16
+at tick 809. It verifies eight construction commands, both histories,
+all 811 ticks including the closing packet and all sixteen replay views.
+The test also recounts completed pumps in the army views and compares
+the results and score history with the map's verdict. The separate
+[all-native test](#quarry-economic-victory-with-sixteen-native-ai-players)
+uses no pilots. These victories cover economic play. Moving into combat
+with original commander geometry can still cause a desync.
+
+The final command deliberately changes only army 3 from Rush to Easy on
+one side of a four-army Basin opening. Both peers detected the first
+different checksum at tick 10 in both mixed directions, with identical
+seeds and the same six human orders.
 
 ## Separate players on a trusted LAN
 

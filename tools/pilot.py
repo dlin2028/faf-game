@@ -16,6 +16,7 @@ class Pilot:
     def __init__(self, index, style, front=False):
         self.front = front
         self.style = style
+        self.deposit = None
         self.destination = None
         self.last_contact = None
         self.seen = -100
@@ -55,6 +56,20 @@ class Pilot:
                 "action": action,
                 "data": {"unit": unit[0], "x": point[0], "z": point[1]},
             }
+
+        if self.style == "mining":
+            # Survey the home deposits. Wait for a completed pump before
+            # issuing another order, allowing time for movement and building.
+            x = 180.5 if self.index else 76.5
+            sites = [(x + dx, 23.5 + dz) for dx in (-8, 8) for dz in (-7, 7)]
+            built = {(u[2], u[4]) for u in frame["own"] if u[1].endswith("1103") and u[7] == 1}
+            if self.deposit and self.deposit not in built and tick < self.next_order + 240:
+                return None
+            free = [p for p in sites if p not in built]
+            if not free or frame["eco"]["stored"][0] < 36:
+                return None
+            self.deposit = min(free, key=lambda p: math.dist(p, here))
+            return send(self.deposit, "extract", "pump")
 
         rival = next(
             (
@@ -160,7 +175,7 @@ def verify(folder, index, style, ticks, *, observations=None, front=False):
     require(len(orders) == len(decisions) > 0, "pilot order missing")
     for decision, cmd in zip(decisions, orders):
         data = decision["data"]
-        expected = "BuildMobile" if decision["action"] == "build" else "Move"
+        expected = "BuildMobile" if decision["action"] in ("build", "pump") else "Move"
         require(
             cmd["type"] == expected
             and cmd["units"] == [data["unit"]]

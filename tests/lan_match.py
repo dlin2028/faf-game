@@ -11,12 +11,12 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def drive(base, duel, front):
+def drive(base, duel, front, quarry):
     deadline = time.monotonic()+10
     while True:
         with urlopen(base+'state', timeout=3) as response:
             state = json.load(response)
-        if state['view'] and state['view']['own'] and (not front or state['view']['tick'] >= 30):
+        if state['view'] and state['view']['own'] and (not (front or quarry) or state['view']['tick'] >= (60 if quarry else 30)):
             break
         if time.monotonic() >= deadline:
             raise RuntimeError('no unit')
@@ -25,21 +25,25 @@ def drive(base, duel, front):
     order = dict(unit=state['view']['own'][0][0], x=33+62*state['seat'], z=68)
     if duel:
         order.update(x=(60.5, 68.5)[state['seat']], z=64.5)
-    request = Request(base+'move', data=json.dumps(order).encode(),
+    if quarry:
+        order.update(x=172.5 if state['seat'] else 68.5, z=16.5)
+    request = Request(base+('pump' if quarry else 'move'), data=json.dumps(order).encode(),
                       headers={'Content-Type':'application/json', 'Origin':origin})
     with urlopen(request, timeout=3) as response:
         if response.status != 200:
             raise ValueError('order rejected')
 
 
-def run(pair, reference, interactive, allies=None, front=False):
+def run(pair, reference, interactive, allies=None, front=False, quarry=False):
     duel = front or 'd' in pair
     processes = []
 
     def launch(index, *connection):
         source = reference if pair[index] != 'i' else ROOT/'.runs/no-original-installation'
         command = [sys.executable, 'tools/lan.py', '--pair', pair, '--no-open',
-                   '--reference', source, '--last', '1850' if duel else '200', '--pace', '7' if duel else '25', *connection]
+                   '--reference', source, '--last', '1850' if duel or quarry else '200', '--pace', '7' if duel else '12' if quarry else '25', *connection]
+        if quarry:
+            command.append('--quarry')
         if front:
             command.append('--front')
         if allies:
@@ -62,7 +66,7 @@ def run(pair, reference, interactive, allies=None, front=False):
                 line = p.stdout.readline()
                 if not line.startswith('Player '):
                     raise RuntimeError(f"engine did not start, inspect {host} and {join}")
-                drive(line.split()[-1], duel, front)
+                drive(line.split()[-1], duel, front, quarry)
         for p in processes:
             out, _ = p.communicate(timeout=45)
             if p.returncode or 'PASS' not in out:
@@ -70,7 +74,7 @@ def run(pair, reference, interactive, allies=None, front=False):
         results = []
         for i, folder in enumerate((host, join)):
             record = json.loads((folder/'receipt.json').read_bytes())
-            if record.get('allies') != allies or record.get('map') != ('front' if front else 'basin'):
+            if record.get('allies') != allies or record.get('map') != ('quarry' if quarry else 'front' if front else 'basin'):
                 raise ValueError('wrong team layout')
             if record.pop('seat') != i or record['commands'] != (2 if interactive else 6):
                 raise ValueError('wrong seat or orders')
@@ -78,6 +82,14 @@ def run(pair, reference, interactive, allies=None, front=False):
                 raise ValueError('unexpected second seat')
             if duel and (not record['ending'] or record['ending']['winner'] != 1):
                 raise ValueError('no UEF victory')
+            if quarry:
+                if not record['ending'] or record['ending']['winner'] != 2:
+                    raise ValueError('no economic victory')
+                root = folder/('offer', 'answer')[i]
+                with (root/'view.jsonl').open() as f:
+                    frames = [json.loads(line) for line in f if '"beat"' in line]
+                if not any(u[1].endswith('1103') and u[7] == 1 for u in frames[-1]['own']):
+                    raise ValueError('missing pump')
             results.append(record)
         if results[0] != results[1]:
             raise ValueError('mismatched receipts')
@@ -95,10 +107,14 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
     parser.add_argument('--pair', choices=['ii','rr','ri','ir','di','id'])
     parser.add_argument('--allies', choices=['adaptive', 'rush'])
-    parser.add_argument('--front', action='store_true')
+    maps = parser.add_mutually_exclusive_group()
+    maps.add_argument('--quarry', action='store_true')
+    maps.add_argument('--front', action='store_true')
     args = parser.parse_args()
-    if args.front:
+    if args.front or args.quarry:
         args.allies = args.allies or 'rush'
     suite = ['ii', 'di', 'id'] if args.front else ['ii','rr','ri','ir','di','id']
+    if args.quarry:
+        suite = ['ii', 'rr', 'ir', 'ri']
     for pair in [args.pair] if args.pair else suite:
-        run(pair, args.reference, args.front or pair in ('ri','ir','di','id'), args.allies, args.front)
+        run(pair, args.reference, args.quarry or args.front or pair in ('ri','ir','di','id'), args.allies, args.front, args.quarry)

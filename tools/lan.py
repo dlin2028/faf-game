@@ -126,8 +126,8 @@ def receipt(histories, orders):
 def play(args):
     i = int(args.join is not None)
     role = args.pair[i]
-    scenario = 'front' if args.front else 'basin'
-    bots = 14 if args.front else 2 if args.allies else 0
+    scenario = 'quarry' if args.quarry else 'front' if args.front else 'basin'
+    bots = 14 if args.front or args.quarry else 2 if args.allies else 0
     root = net.ROOT if role == 'i' else args.reference.resolve()
     engine = net.ROOT / '.runs/basin-peer'
     net.require(engine.is_file(), 'run python3 tools/build_peer.py first')
@@ -143,7 +143,7 @@ def play(args):
     with ExitStack() as stack:
         windows = None
         if not args.scripted:
-            windows = PlayerWindows(not args.no_open, 0, allies=args.allies, front=args.front)
+            windows = PlayerWindows(not args.no_open, 0, allies=args.allies, front=args.front, quarry=args.quarry)
             stack.callback(windows.close)
         channel = stack.enter_context(connect(args))
         send(channel, config)
@@ -197,7 +197,9 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, default=net.ROOT.parent/'game')
     parser.add_argument('--no-open', action='store_true')
     parser.add_argument('--scripted', action='store_true', help='use the six test moves without a browser')
-    parser.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
+    maps = parser.add_mutually_exclusive_group()
+    maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
+    maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
     parser.add_argument('--allies', choices=['adaptive','rush'], help='add a native AI teammate to each side')
     parser.add_argument('--seed', type=int, default=127)
     parser.add_argument('--last', type=int, default=6000)
@@ -205,6 +207,8 @@ if __name__ == '__main__':
     options = parser.parse_args()
     net.require(1 <= options.seed < 2**24-1 and options.last > 0 and options.pace > 0,
                 'invalid seed, length or pace')
-    if options.front:
+    if options.quarry and 'd' in options.pair:
+        parser.error('Quarry uses stock geometry on reference seats')
+    if options.front or options.quarry:
         options.allies = options.allies or 'rush'
     play(options)

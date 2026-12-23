@@ -3,7 +3,8 @@ import * as T from './three.module.js';
 let seed = 3981;
 const random = () => ((seed = Math.imul(seed, 1664525) + 1013904223 >>> 0) / 4294967296);
 const {sin, cos, abs, max, min, PI} = Math;
-export const height = (x,z) => Math.round(128*(12 + .6*cos(x/11)*sin(z/15)))/128;
+let flat=false;
+export const height = (x,z) => flat?12:Math.round(128*(12 + .6*cos(x/11)*sin(z/15)))/128;
 const blend = (a,b,t) => a+(b-a)*t;
 const smooth = t=>t*t*(3-2*t);
 const randomTable = Float32Array.from({length:65536},random);
@@ -55,27 +56,29 @@ function scatter(scene,geometry,instances,shadows) {
   mesh.receiveShadow=true;
   scene.add(mesh);
 }
-export function terrain(scene) {
-  const field=new T.PlaneGeometry(128,128,128,128);
+export function terrain(scene,extent=128) {
+  flat=extent===256;
+  const field=new T.PlaneGeometry(extent,extent,128,128);
   field.rotateX(-PI/2);
   const p=field.attributes.position;
-  for(let i=0;i<p.count;i++) p.setY(i,height(p.getX(i)+64,p.getZ(i)+64));
+  for(let i=0;i<p.count;i++) p.setY(i,height(p.getX(i)+extent/2,p.getZ(i)+extent/2));
   field.computeVertexNormals();
   const surface=groundTexture();
   const ground=new T.Mesh(field,new T.MeshStandardMaterial({map:surface,roughness:1}));
-  ground.position.set(64,0,64);
+  ground.position.set(extent/2,0,extent/2);
   ground.receiveShadow=true;
   scene.add(ground);
   // A cut edge marks the exact simulation boundary.
-  const ledge=new T.Mesh(new T.BoxGeometry(128,10,128),new T.MeshStandardMaterial({color:0x564739}));
-  ledge.position.set(64,6.28,64);
+  const ledge=new T.Mesh(new T.BoxGeometry(extent,10,extent),new T.MeshStandardMaterial({color:0x564739}));
+  ledge.position.set(extent/2,6.28,extent/2);
   scene.add(ledge);
   const forest=[],stones=[],bushes=[],trunks=[],grass=[];
   const tint=palette=>palette[Math.floor(random()*palette.length)];
   const spruce=[0x244b40,0x355844,0x204035,0x395944,0x415c40];
   for(let i=0;i<22000;i++) {
-    const x=random()*128,z=random()*128,y=height(x,z);
+    const x=random()*extent,z=random()*extent,y=height(x,z);
     const size=.3+.7*random(), a=random()*PI*2;
+    if(flat && Math.min(abs(x-76.5),abs(x-180.5))<11 && abs(z-23.5-30*Math.round((z-23.5)/30))<9) continue;
     if(path(x,z)<2.1 && random()<.94) continue;
     const cover=grove(x,z);
     if((cover>.67 || (z<61 && z>56 && x<31 && x>20)) && random()<.55 && abs(z-64)>3.5) {
@@ -95,7 +98,8 @@ export function terrain(scene) {
     }
   }
   for(let i=0;i<240;i++) {
-    const x=random()*128, z=random()*128;
+    const x=random()*extent, z=random()*extent;
+    if(flat && Math.min(abs(x-76.5),abs(x-180.5))<14) continue;
     if(abs(z-64)<5) continue;
     for(let j=0;j<10;j++) {
       const xx=x+random()*3, zz=z+random()*2;
@@ -179,8 +183,8 @@ export function marshal(team) {
   return root;
 }
 
-export function ring(radius,thickness,tint) {
-  const mesh = new T.Mesh(new T.RingGeometry(radius-thickness,radius,72),
+export function ring(radius,thickness,tint,start=0,arc=PI*2) {
+  const mesh = new T.Mesh(new T.RingGeometry(radius-thickness,radius,72,1,start,arc),
     new T.MeshBasicMaterial({color:tint,side:T.DoubleSide,transparent:true,opacity:.93,depthWrite:false}));
   mesh.rotation.x=-PI/2;
   return mesh;
@@ -302,4 +306,87 @@ export function sentry(team) {
     axle(root,0x233644,x,.71,.49,.086,.66,.086).rotation.x=PI/2;
   }
   return root;
+}
+
+
+export function pump(team) {
+  const root=new T.Group(),steel=0x40515a,dark=0x1c2b33,silver=0xe4e1cb;
+  axle(root,dark,0,.09,0,.74,.18,.74);
+  axle(root,team,0,.22,0,.63,.12,.63);
+  for(const x of [-.39,.39]) {
+    box(root,steel,x,.64,0,.19,.87,.44);
+    box(root,silver,x,.9,0,.21,.29,.49);
+    box(root,team,x,1.1,0,.21,.11,.5);
+  }
+  box(root,dark,0,1.23,0,1.12,.18,.54);
+  const piston=new T.Group();
+  axle(piston,silver,0,1.04,0,.114,.95,.114);
+  axle(piston,team,0,1.55,0,.23,.17,.23);
+  axle(piston,0x83faff,0,.64,0,.27,.25,.27);
+  axle(piston,steel,0,.48,0,.32,.14,.32);
+  root.add(piston);
+  root.userData.piston=piston;
+  return root;
+}
+
+export function deposit(x,z) {
+  const root=new T.Group();
+  root.position.set(x,12.035,z);
+  const light=0xd6ff53;
+  const rim=ring(1.24,.115,light);
+  rim.material.toneMapped=false;
+  root.add(rim);
+  for(const sign of [-1,1]) {
+    const arm=ring(.92,.15,light,sign*PI/2-.86,1.72);
+    root.add(arm);
+  }
+  const stone=new T.Mesh(new T.OctahedronGeometry(.37),
+    new T.MeshStandardMaterial({color:0xb4da33,emissive:0x51680d,flatShading:true}));
+  stone.position.y=.37;
+  root.add(stone);
+  return root;
+}
+
+
+// Silhouettes remain upright when the camera rotates toward the map view.
+const iconMaterials=new Map();
+export function strategicIcon(kind,tint) {
+  const key=kind+tint;
+  if(!iconMaterials.has(key)) {
+    const tile=document.createElement('canvas');
+    tile.width=tile.height=96;
+    const ctx=tile.getContext('2d');
+    const paths={
+      commander:'M48 5 89 29 80 72 48 91 16 72 7 29Z',
+      factory:'M8 16H88V80H8Z',
+      engineer:'M8 48 48 8 88 48 48 88Z',
+      generator:'M15 12H81V84H15Z',
+      sentry:'M48 6 92 84H4Z',
+      pump:'M48 4 86 26V70L48 92 10 70V26Z'
+    };
+    const marks={
+      commander:'M22 32 48 47 74 32V51L48 66 22 51Z',
+      factory:'M22 31H74V64H61V45H35V64H22Z',
+      engineer:'M40 26H56V40H70V56H56V70H40V56H26V40H40Z',
+      generator:'M50 20H69L52 42H68L35 77 42 54H29Z',
+      sentry:'M40 38H56V68H40Z',
+      pump:'M34 36H62V61H34Z'
+    };
+    const shape=new Path2D(paths[kind]);
+    ctx.fillStyle='#101e29';
+    ctx.lineJoin='round';
+    ctx.lineWidth=9;
+    ctx.strokeStyle=ctx.fillStyle;
+    ctx.stroke(shape);
+    ctx.fillStyle='#'+tint.toString(16).padStart(6,'0');
+    ctx.fill(shape);
+    ctx.fillStyle='#102233';
+    ctx.fill(new Path2D(marks[kind]));
+    const map=new T.CanvasTexture(tile);
+    map.colorSpace=T.SRGBColorSpace;
+    iconMaterials.set(key,new T.SpriteMaterial({map,toneMapped:false,fog:false,depthTest:false,depthWrite:false}));
+  }
+  const icon=new T.Sprite(iconMaterials.get(key));
+  icon.renderOrder=kind==='commander'?5:kind==='engineer'?4:3;
+  return icon;
 }

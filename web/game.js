@@ -1,6 +1,6 @@
 import {combat} from './combat.js';
 import * as T from './three.module.js';
-import {height, terrain, marshal, dynamo, foundry, fitter, sentry, ring} from './world.js';
+import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, sentry, ring, strategicIcon} from './world.js';
 
 const $=id=>document.getElementById(id);
 const screen=$('field'), radar=$('radar');
@@ -22,7 +22,11 @@ Object.assign(light.shadow.camera,{left:-18,right:18,top:18,bottom:-18,near:1,fa
 light.shadow.normalBias=.018;
 light.shadow.bias=-.00022;
 scene.add(light,light.target,new T.HemisphereLight(0xd6edff,0xc5a27d,1.7));
-const ground=terrain(scene);
+const {deposits}=await (await fetch('./state')).json();
+const extent=deposits ? 256 : 128;
+const ground=terrain(scene,extent);
+const markers=(deposits || []).map(([x,z])=>deposit(x,z));
+for(const marker of markers) scene.add(marker);
 const colors=[0x21ddc3,0xff7143];
 const effects=combat(scene,colors);
 const actors=new Map(), keys=new Set();
@@ -55,8 +59,8 @@ function look() {
   const fraction=clamp((distance-9)/135,0,1);
   const slope=.67+.89*fraction;
   const span=distance*Math.cos(slope);
-  focus.x=clamp(focus.x,0,128);
-  focus.z=clamp(focus.z,0,128);
+  focus.x=clamp(focus.x,0,extent);
+  focus.z=clamp(focus.z,0,extent);
   focus.y=height(focus.x,focus.z);
   const angle=.35*(1-fraction);
   camera.position.set(focus.x+span*Math.sin(angle),focus.y+distance*Math.sin(slope),focus.z+span*Math.cos(angle));
@@ -76,14 +80,15 @@ function pick(x,y) {
 function center() {
   if(!me) return;
   focus.copy(me.goal);
-  desired=12;
+  desired=deposits?36:12;
   select(me);
 }
 const units={
   commander:['Marshal','Commander'], engineer:['Fitter','Engineer'],
+  pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
   factory:['Foundry','Land factory'], generator:['Dynamo','Generator']
 };
-const actions=['move','build','foundry','fitter'];
+const actions=['move','build','foundry','fitter','pump'];
 function select(actor) {
   if(actor!==selected) destination=null;
   selected=actor;
@@ -100,7 +105,7 @@ function panel() {
   document.querySelector('.hp i').style.width=100*hp/max+'%';
   $('coords').textContent='X '+goal.x.toFixed(1)+'   Z '+goal.z.toFixed(1);
   const active=!watching && fraction===1;
-  for(const id of actions) $(id).hidden=!active || (id==='fitter'?kind!=='factory':selected.structure);
+  for(const id of actions) $(id).hidden=!active || (id==='pump' && !deposits) || (id==='fitter'?kind!=='factory':selected.structure);
 }
 function mode(next) {
   if(watching || (next && (!selected || $(next).hidden))) next=null;
@@ -108,11 +113,13 @@ function mode(next) {
   preview.visible=false;
   for(const button of actions) $(button).classList.toggle('active',action===button);
   $('tip').textContent=watching?'Watching computer pilots  ·  Space to focus  ·  Scroll to zoom  ·  Drag to pan':
+    action==='pump'?'Choose a green deposit  ·  36 mass  /  360 energy  ·  Esc to cancel':
     action==='build'?'Place Dynamo  ·  75 mass  /  750 energy  ·  Esc to cancel':
     action==='foundry'?'Place Foundry  ·  240 mass  /  2,100 energy  ·  Esc to cancel':
     action==='move'?'Click a destination  ·  Esc to cancel':
     selected?.kind==='factory'?'Fitter  ·  52 mass  /  260 energy  ·  Tab to cycle units':
     selected?.structure?'Space to focus commander  ·  Tab to cycle units':
+    selected && deposits?'Click a green deposit to build a pump  ·  Scroll to zoom':
     selected?'Right-click to move  ·  Tab to cycle units  ·  Scroll to zoom':'Click a unit to select  ·  Space to focus';
 }
 $('focus').onclick=center;
@@ -121,7 +128,7 @@ for(const name of actions) $(name).onclick=()=>{
   else mode(action===name?null:name);
 };
 function cycle() {
-  const local=[...actors.values()].filter(a=>a.own && a.kind!=='generator' && a.fraction===1);
+  const local=[...actors.values()].filter(a=>a.own && (!a.structure || a.kind==='factory') && a.fraction===1);
   if(!local.length) return;
   const next=local[(local.indexOf(selected)+1)%local.length];
   select(next);
@@ -136,10 +143,11 @@ async function issue(point, command=action || 'move') {
   if($(command).hidden) return;
   const source=selected;
   mode(null);
-  const structure=command==='build' || command==='foundry';
+  const structure=command==='build' || command==='foundry' || command==='pump';
   const site=grid(point,command);
-  const x=structure?site.x:clamp(point.x,1,127);
-  const z=structure?site.z:clamp(point.z,1,127);
+  if(!site) return notice('Choose a green deposit');
+  const x=structure?site.x:clamp(point.x,1,extent-1);
+  const z=structure?site.z:clamp(point.z,1,extent-1);
   const response=await fetch('./'+command,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({unit:source.id,x,z})}).catch(()=>null);
   if(!response?.ok) return notice('Order rejected');
@@ -165,19 +173,29 @@ function pan(x,y) {
 function grid(point,order=action) {
   // A one-cell footprint is centered half a cell beyond its origin.
   // Integer center orders round ties to an even origin in the live driver.
+  if(order==='pump') {
+    let closest=null, radius=clamp(distance*.03,1.7,6);
+    for(const marker of markers) {
+      const {x,z}=marker.position, d=Math.hypot(point.x-x,point.z-z);
+      if(marker.visible && d<radius) {closest={x,z}; radius=d;}
+    }
+    return closest;
+  }
   const margin=order==='foundry'?4:2;
-  const cell=v=>clamp(2*Math.round((v-.5)/2),margin,128-margin);
+  const cell=v=>clamp(2*Math.round((v-.5)/2),margin,extent-margin);
   return {x:cell(point.x),z:cell(point.z)};
 }
 screen.onpointermove=e=>{
-  if(action==='build' || action==='foundry') {
+  if(action==='build' || action==='foundry' || action==='pump') {
     const size=action==='foundry'?4.1:1;
     preview.scale.set(size,1,size);
     const hit=pick(e.clientX,e.clientY);
-    preview.visible=!!hit;
-    if(hit) {
-      const {x,z}=grid(hit);
-      preview.position.set(x+.5,height(x+.5,z+.5)+.09,z+.5);
+    const site=hit && grid(hit);
+    preview.visible=!!site;
+    if(site) {
+      const offset=action==='pump'?0:.5;
+      const x=site.x+offset,z=site.z+offset;
+      preview.position.set(x,height(x,z)+.09,z);
     }
   }
   if(!click) return;
@@ -213,21 +231,24 @@ screen.onpointerup=e=>{
       if(delta<radius) { radius=delta; picked=a; }
     }
   }
+  if(!picked && point && selected && !selected.structure && deposits && grid(point,'pump'))
+    return issue(point,'pump');
   select(picked);
 };
 screen.onpointercancel=()=>click=null;
 screen.addEventListener('wheel',e=>{
   e.preventDefault();
   const hit=pick(e.clientX,e.clientY);
-  const full=235/Math.min(1,camera.aspect);
+  const full=235*(extent/128)/Math.min(1,camera.aspect);
   const newDistance=clamp(desired*Math.exp(clamp(e.deltaY*.002,-.5,.5)),4.5,full);
   if(newDistance<desired && hit) focus.lerp(hit,1-newDistance/desired);
-  if(newDistance>desired) focus.lerp(new T.Vector3(64,12,64),clamp((newDistance-desired)/(full-desired),0,1));
+  if(newDistance>desired) focus.lerp(new T.Vector3(extent/2,12,extent/2),clamp((newDistance-desired)/(full-desired),0,1));
   desired=newDistance;
 },{passive:false});
 window.onkeydown=e=>{
   if(e.code==='Space') {e.preventDefault();center();}
   if(e.code==='Tab') {e.preventDefault();cycle();}
+  if(e.code==='KeyP' && selected && deposits) mode('pump');
   if(e.code==='KeyF' && selected) mode('foundry');
   if(e.code==='KeyE' && selected && !e.repeat && !$('fitter').hidden) issue(selected.goal,'fitter');
   if(e.code==='KeyB' && selected) mode('build');
@@ -240,7 +261,7 @@ window.onblur=()=>keys.clear();
 radar.oncontextmenu=e=>e.preventDefault();
 radar.onpointerdown=e=>{
   const r=radar.getBoundingClientRect();
-  const x=(e.clientX-r.left)*128/r.width,z=(e.clientY-r.top)*128/r.height;
+  const x=(e.clientX-r.left)*extent/r.width,z=(e.clientY-r.top)*extent/r.height;
   if(e.button===2 || action) issue(new T.Vector3(x,0,z)); else focus.set(x,height(x,z),z);
 };
 function minimap() {
@@ -253,25 +274,28 @@ function minimap() {
   for(let n=0;n<384;n+=48) {
     ctx.beginPath();ctx.moveTo(n,0);ctx.lineTo(n,384);ctx.moveTo(0,n);ctx.lineTo(384,n);ctx.stroke();
   }
+  const scale=384/extent;
+  ctx.fillStyle='#d6ff53';
+  for(const m of markers) if(m.visible) ctx.fillRect(m.position.x*scale-3,m.position.z*scale-3,6,6);
   ctx.strokeStyle='#f9ffef';
   ctx.lineWidth=2;
-  ctx.strokeRect(focus.x*3-distance*camera.aspect*1.25,focus.z*3-distance*1.35,
-                 distance*camera.aspect*2.5,distance*2.7);
+  const w=distance*scale*camera.aspect*.83, h=distance*scale*.9;
+  ctx.strokeRect(focus.x*scale-w/2,focus.z*scale-h/2,w,h);
   for(const actor of actors.values()) {
     ctx.fillStyle=actor.own?'#68ffe5':actor.ally?'#69baff':'#ff7359';
-    ctx.fillRect(actor.goal.x*3-5,actor.goal.z*3-5,10,10);
+    ctx.fillRect(actor.goal.x*scale-5,actor.goal.z*scale-5,10,10);
   }
 }
 function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
-  const kind=bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':
+  const kind=bp?.endsWith('1103')?'pump':bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':
     bp?.endsWith('0101') || bp?.endsWith('0102')?'factory':
     bp?.endsWith('0105')?'engineer':'commander';
-  const structure=kind==='factory' || kind==='generator' || kind==='sentry';
+  const structure=kind==='pump' || kind==='factory' || kind==='generator' || kind==='sentry';
   let a=actors.get(id);
   if(!a) {
     const tint=ally?0x57aaff:colors[own?seat:1-seat];
-    const model={sentry,factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
-    const mesh=model(tint,bp==='ual0105'), icon=ring(1,structure ? .72 : .42,tint);
+    const model={pump,sentry,factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
+    const mesh=model(tint,bp==='ual0105'), icon=strategicIcon(kind,tint);
     mesh.position.set(x,y,z);
     mesh.rotation.y=structure?0:own && seat===0 ? .86 : -.86;
     scene.add(mesh,icon);
@@ -299,6 +323,12 @@ function update(data) {
   $('time').textContent=[Math.floor(frame.tick/600),Math.floor(frame.tick/10)%60]
       .map(v=>String(v).padStart(2,'0')).join(':');
   if(first) {
+    if(deposits) {
+      document.querySelector('.ident b').textContent='QUARRY';
+      document.title='Quarry · faf-game';
+      screen.setAttribute('aria-label','Quarry battlefield');
+      document.querySelector('aside .row span:last-child').textContent='256 × 256';
+    }
     if(data.front) {
       document.querySelector('.ident b').textContent='FRONT';
       document.title='Front · faf-game';
@@ -355,7 +385,14 @@ function update(data) {
     }
   }
   $('ally').hidden=!data.allies;
-  if(data.allies) {
+  if(deposits) {
+    const active=[...actors.values()].filter(a=>a.kind==='pump' && a.beat===frame.beat);
+    for(const m of markers) m.visible=!active.some(a=>a.goal.distanceTo(m.position)<1);
+    $('ally').querySelector('small').textContent='FIRST TO 16 PUMPS  /  8 VS 8';
+    $('ally').querySelector('b').textContent='Our team  '+data.score[seat]+'   ·   Rival  '+data.score[1-seat];
+    const count=active.filter(a=>a.own && a.fraction===1).length;
+    $('ally').querySelector('span').textContent=count+' active '+(count===1?'pump':'pumps')+' in your base';
+  } else if(data.allies) {
     const label=data.front?'FRONT  /  8 VS 8':'ALLY 0'+(seat+3);
     $('ally').querySelector('small').textContent=label+'  /  '+data.allies.toUpperCase();
     $('ally').querySelector('b').textContent=friend?
@@ -397,8 +434,8 @@ async function poll() {
       $('link').textContent='FINAL';
       $('result').hidden=false;
       $('result').querySelector('strong').textContent=!winner?'Draw':winner===seat+1?'Victory':'Defeat';
-      if(data.allies) $('result').querySelector('small').textContent=data.front?'FRONT  /  8 VS 8':'BASIN  /  2 VS 2';
-      const detail=data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
+      if(data.allies) $('result').querySelector('small').textContent=deposits?'QUARRY  /  8 VS 8':data.front?'FRONT  /  8 VS 8':'BASIN  /  2 VS 2';
+      const detail=deposits?data.score[seat]+' – '+data.score[1-seat]+' pumps':data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
         (!winner?'Both commanders lost':
         'Pilot 0'+(3-winner)+' lost their commander');
       $('result').querySelector('span').textContent=detail+'  ·  Tick '+tick;
@@ -424,6 +461,7 @@ function draw(now) {
     const {mesh,goal,icon}=a;
     if(a.structure) {
       mesh.scale.y=.12+.88*a.fraction;
+      if(mesh.userData.piston && a.fraction>=1) mesh.userData.piston.position.y=.16*Math.sin(now*.005+a.goal.x);
       if(mesh.userData.fan && a.fraction>=1) mesh.userData.fan.rotation.y+=dt*3.5;
       if(a.kind==='factory') {
         const {gantry,head}=mesh.userData;
@@ -462,7 +500,8 @@ function draw(now) {
     icon.visible=!mesh.visible;
     icon.position.copy(mesh.position);
     icon.position.y+=.3;
-    icon.scale.setScalar(distance*.012);
+    const pixels=a.kind==='commander'?25:a.kind==='factory'?18:15;
+    icon.scale.setScalar(distance*.83*pixels/innerHeight);
   }
   outline.visible=!!selected;
   if(selected) {
@@ -477,6 +516,7 @@ function draw(now) {
     reticle.scale.setScalar(1+.13*Math.sin(now*.006));
   }
   effects.step(dt);
+  for(const m of markers) m.scale.setScalar(Math.max(1,distance*.005));
   minimap();
   renderer.render(scene,camera);
   requestAnimationFrame(draw);

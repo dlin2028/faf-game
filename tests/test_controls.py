@@ -50,6 +50,21 @@ class ControlsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.seat.order(dict(unit=unit, x=10, z=10), action)
 
+    def test_quarry_deposits_and_bounds(self):
+        self.view.write_text(json.dumps(dict(beat=1, own=[[0, 'uel0001'], [1, 'ual0105']])) + '\n')
+        site = dict(unit=0, x=68.5, z=16.5)
+        with self.assertRaises(ValueError):
+            self.seat.order(site, 'pump')
+        self.seat.quarry = True
+        for x in (68, 69.5, 172, 256, float('nan')):
+            with self.assertRaises(ValueError):
+                self.seat.order(dict(site, x=x), 'pump')
+        for unit, x in enumerate([68.5, 172.5]):
+            self.seat.order(dict(site, unit=unit, x=x), 'pump')
+            self.assertEqual(struct.unpack('=IffI', self.receive.recv(32)), (unit, x, 16.5, 9+unit))
+        self.seat.order(dict(unit=0, x=254, z=255))
+        self.assertEqual(struct.unpack('=Iff', self.receive.recv(32)), (0, 254, 255))
+
     def test_only_complete_samples(self):
         with self.view.open('a') as stream:
             stream.write('{"beat":2,')

@@ -37,8 +37,13 @@ order adds a product index. The driver looks up the local blueprint.
 For structures it computes the footprint cell and issues a native
 `BuildMobile` command. To train a unit it sends `BuildFactory` with no
 ground target. The browser service chooses the matching faction's
-generator or land factory for a UEF or Aeon builder and the matching
-engineer for a land factory. The renderer reads the engine's per-army
+generator, pump or land factory for a UEF or Aeon builder and the matching
+engineer for a land factory. Quarry sets `BASIN_QUARRY` for interactive
+seats. The local driver then accepts coordinates up to 255 on the
+256-unit map and two more blueprint indices for pump orders. The launcher
+checks the deposit centers and the engine adapter checks half-cell alignment.
+On the other maps the coordinate limit remains 127 and pump orders are
+disabled. The renderer reads the engine's per-army
 output. At a natural game end with local controls or catalog negotiation,
 the private driver keeps its game link alive for another 750 ms so that a
 slower peer can receive its final packet before teardown. This delay adds
