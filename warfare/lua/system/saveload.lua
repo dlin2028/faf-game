@@ -1,0 +1,1 @@
+-- High Plain uses command recordings, with no saved game state.

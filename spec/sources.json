@@ -83,6 +83,70 @@
     "sha256": "43317cf8be560bf1f5a648a27b326605f4a3ec3f73021636bbda04490a7c8d93",
     "source": "spec/sources/simulation.md"
   },
+  "warfare/bin/start.lua": {
+    "sha256": "fc72d45c36ceaa775b43e7557a1df7e685634d7986adcb3be810c6b384d49268",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/SessionInit.lua": {
+    "sha256": "69235cf1dda7535f80365d7b390bdb2fd6b64856b7361f33648b5995983196d6",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/TerrainTypes.lua": {
+    "sha256": "311cbb37e7e33c71a75c4d4b203ae839d1ff55c029845c3b6b1105f3e642debb",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/aibrain.lua": {
+    "sha256": "517669b7c853309f6b548cb8af4a28eeb9689a16a8689cdefd795a182a280896",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/armordefinition.lua": {
+    "sha256": "7df47990cd45aa86e5e7645dba0e50ada17e25612b13bb08f0b773a5e2557c31",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/dataInit.lua": {
+    "sha256": "3099e8cf0dd51772e5318e78c9c8d7d4ab21b1d98c07033b45af49b5b880d1fe",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/gameColors.lua": {
+    "sha256": "7e370f07ff5c5e21fe3633b1d52abe88c29ef990132c746105c2f29d9dab4363",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/platoon.lua": {
+    "sha256": "5bd182b687ffc41a12b317d4e86dbd265065382c17b574e8681016c5fe76f61e",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/sim/Blip.lua": {
+    "sha256": "dfeba6c5c0d4696a4021443d23b0ef0d37df03a2f8f6ab153972ca43ee0a87a4",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/sim/Navigator.lua": {
+    "sha256": "c7bcb81fb5fce9ed1eabb43b190e9d2cd65cd9256d0c3bfa92816fd4dad1bfd8",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/sim/Weapon.lua": {
+    "sha256": "1ce44b3a7b798f64773f2e875c7a8b8aa96ab2477c06c407ffa59091a1ab3ebc",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/sim/projectile.lua": {
+    "sha256": "7440ff3cbfbd2b94643f4d31aec6051cd5ecf17175259ec9f1fbb8246e2e4576",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/sim/prop.lua": {
+    "sha256": "41859d2ed6f23640917466a24dccf5de787f9710342f78ba7bfed39a8f80df12",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/sim/unit.lua": {
+    "sha256": "c858aec91b88b2cdce1ac41a633bb0713e7a3e86be17bcc93baee9a47a2ccb83",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/simInit.lua": {
+    "sha256": "7628a260a1328f4c0b14975532e5b5e0f0292cf3cc6c722fe36ecb6deba42009",
+    "source": "spec/sources/field.md"
+  },
+  "warfare/lua/system/saveload.lua": {
+    "sha256": "25b7f4be896ce56dbc43a45bf716e180cdaca1cacd319dbc0cf4cb5eacbf0c3b",
+    "source": "spec/sources/field.md"
+  },
   "web/index.html": {
     "sha256": "97e76e3ad2eb999569127c682681e1202ae724981bab470f9dd087988e95002c",
     "source": "spec/sources/web.md"

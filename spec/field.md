@@ -46,7 +46,7 @@ The first three operations are native replacement commands. The remainder use th
 | 2 | Patrol | selection, x, z |
 | 3 | Advance and engage | selection, x, z and optional target |
 | 4 | Construct | commander or engineer, x, z, option 12..16 |
-| 5 | Train one | factory, option 2..7 on land or 8..11 in air |
+| 5 | Train one or research | factory, option 2..7 on land or 8..11 in air, or commander, option 17 for tier 2 or 18 for tier 3 |
 | 6 | Rally | factory, x, z |
 | 7 | Automation | no selection, option 0 manual or 1 automatic |
 | 8 | Guard | selection and friendly target |

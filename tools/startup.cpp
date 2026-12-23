@@ -1,4 +1,5 @@
 #include <filesystem>
+#include "highplain.h"
 #include <mutex>
 #include "lua/LuaObject.h"
 #include "moho/lua/CScrLuaBinder.h"
@@ -66,6 +67,7 @@ void mountMap(const std::filesystem::path& path) {
     if (!scenario) throw std::runtime_error("map has no *_scenario.lua file");
     if (!moho::DISK_MountDirectoryNow(root, mount.c_str()))
         throw std::runtime_error("cannot mount " + root.string());
+    highplain::mounted = name == "highplain";
     std::fprintf(stdout, "Mounted map %s at %s\n", root.c_str(), mount.c_str());
 }
 }

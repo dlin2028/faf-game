@@ -7,7 +7,7 @@ import subprocess
 import sys
 
 
-MOUNTS = {"bin", "lua", "maps", "web", "adapter"}
+MOUNTS = {"bin", "lua", "maps", "web", "adapter", "warfare"}
 GENERATED = {
     "lua/runner.scm": ("tools/mesh.py", "build"),
     "maps/switchyard/switchyard.scmap": ("tools/terrain.py", "terrain"),

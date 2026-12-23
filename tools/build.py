@@ -23,6 +23,7 @@ def recipes(build, scratch):
         ("/headless/LiveLockstep.cpp", "seat.cpp"),
         ("/headless/HeadlessMain.cpp", "startup.cpp"),
         ("/moho/serialization/CPrefetchSet.cpp", "prefetch.cpp"),
+        ("/moho/sim/Sim.cpp", "map_orders.cpp"),
     ):
         matches = [row for row in entries if row["file"].endswith(source)
                    and Path(row["directory"]).resolve() == build
