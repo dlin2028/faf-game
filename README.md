@@ -8,7 +8,7 @@ of eight, including sixteen native AI players or two network seats and
 fourteen AI teammates. Movement, construction, economy, vision
 and combat run in the engine. The 3D browser client displays its per-army
 observations. The tested factions are UEF and Aeon. Full standard matches,
-combat while moving with original commander geometry, sustained military AI and
+combat with the original walking animations, sustained military AI and
 other factions remain open.
 
 ![Independent commanders exchanging fire in the 3D client](docs/basin-duel.png)
@@ -28,14 +28,13 @@ Use **`ii`** to play without the original installation. For Quarry,
 original geometry on the reference seat, including the scout and tank fights
 described below. They also support [a siege on Basin](#siege-on-basin)
 against a stationary UEF or Aeon commander with the reference files intact.
-For a mixed commander duel with the installed models, use
-[the Rally option](#rally-deployment) and finish moving before combat.
-Use **`id`** or
-**`di`** for a duel with a friend using their own reference data. The
-reference player needs the same private engine build and the Duel geometry
-pack in this repository. Both use the same map script. Each installation
-runs its own unit, weapon and projectile scripts. **`ir` and `ri` still
-desynchronize in moving commander duels** with the original geometry.
+For a moving commander duel with the installed models, choose
+[March](#march) on both peers. The custom map supplies a shared foot
+animation. [Rally](#rally-deployment) uses the original animations on the
+reference seat with a deployment phase. Finish moving before combat in
+Rally. The older `id` and `di` Duel profiles mount four shared rig files.
+**A moving duel on plain Basin with `ir` or `ri` still desynchronizes**
+when only one side uses the original walking animation.
 
 ## Play locally
 
@@ -162,6 +161,75 @@ browser against a computer opponent and saves the recording locally.
 `tools/review.py` reconstructs the pilots' decisions from each peer's
 replay and compares the units, actions and destinations to the decoded
 network orders. Timing on the wire can vary across separate matches.
+
+## March
+
+[Watch a full raid](docs/march.mp4) recorded with two independent seats.
+The first player builds a factory, dispatches a scout and engages the
+other commander. Both replays reproduced all 2,246 ticks.
+
+![The two commanders exchange fire across the valley](docs/march.png)
+
+Use `--march` to fight while moving. March uses the Basin landscape and
+sudden-death rule. March Front adds seven AI allies per side. The custom
+map assigns the same two independent foot animations on both machines.
+The upper body remains available to the engine's gun and construction
+controllers. Each side loads its own skeletons, weapons and AI. March
+keeps normal firing states from the start. It changes which walk cycle
+the reference seat plays, so these results apply to the custom map.
+
+To play a friend on a trusted LAN, replace the example address with
+the host's LAN address. Use the same pair order on both computers.
+See [LAN setup](#separate-players-on-a-trusted-lan) for network details.
+
+```sh
+# Independent host
+python3 tools/lan.py --host 192.168.1.5 --pair ir --march
+# Guest with a local installation
+python3 tools/lan.py --join INVITATION --pair ir --march --reference /path/to/game
+```
+
+Swap to `ri` on both machines for a reference host. Add `--allies adaptive`
+on both to play 2v2 or `--front` for 8v8. To try March on one computer,
+run one of these commands. The first opens two player tabs, the second
+gives seat two to a computer pilot and the third automates both seats.
+
+```sh
+python3 tools/play.py --pair ii --march
+python3 tools/play.py --pair ri --march --bot 2 --front
+python3 tools/play.py --pair ir --march --bot both
+```
+
+The direct duel regression requires both commanders to take damage
+during movement. UEF won in all four pairings at seed 127. Both recordings
+reproduced all 1,458 ticks. The mixed raid exercises a Foundry, scout
+production, radar, mobile combat and commander attack-move on each seat.
+The first scout loss and the final commander loss agreed over 2,245 ticks.
+
+```sh
+for pair in ii rr ri ir; do python3 tools/duel.py --march --pair "$pair"; done
+for pair in ir ri; do
+    python3 tests/raid.py --march --pair "$pair"
+    python3 tests/lan_match.py --march --allies adaptive --pair "$pair"
+    python3 tools/duel.py --march --allies rush --seed 311 --factions 2 1 --pair "$pair"
+    python3 tests/pilot_matches.py --march --pair "$pair"
+    python3 tests/pilot_matches.py --march --front --pair "$pair"
+    python3 tests/pilot_matches.py --march --front --pair "$pair" --swap --seed 311
+done
+node tests/duel_browser.mjs ir march raid
+node tests/duel_browser.mjs ri march bot front
+```
+
+The two-launcher checks use loopback and each replay includes both native
+allies. The reversed 2v2 games ended in a UEF victory from seat two.
+March Front with Rush allies runs fourteen native bots and two network
+pilots. The pilots issue their own orders from visible observations.
+At seed 127 with the UEF pilot in seat one, both mixed directions agreed
+on all 1,328 ticks from all sixteen perspectives. UEF also won the reversed
+game at seed 311. Both mixed directions completed the charge and builder
+strategies in 1v1, lasting 1,473 and 1,643 ticks respectively.
+These checks cover the specified openings. Later AI decisions and other
+player choices can still diverge.
 
 ## Rally deployment
 
@@ -301,7 +369,7 @@ These checks cover the tested timings and shared rigs. Other engagements
 can still diverge. Reclaim orders, structure wreckage and sustained
 production after the opening are unverified. The client only receives
 unit observations and does not draw the individual simulation fragments.
-The stock-geometry combat gap also applies to Front. For a separate test
+The original walking animation also affects Front. Use March Front for moving combat. For a separate test
 with sixteen native bots and no network pilots, see the Delta opening below.
 
 ### Rally Front with original commander geometry
@@ -732,7 +800,7 @@ cycles through a temporary search path. The reference installation stays
 intact. When `d` is present the independent player uses `bin/Duel.lua`
 to select the shared rig as well. Otherwise `bin/SupComDataPath.lua`
 loads both standard models first. Run `python3 tools/duelrig.py` to
-recreate all six files.
+recreate all six rig files and the two March map clips.
 The reference player keeps the installed engineer models and animation.
 The independent player uses the target points in `tools/rig.py`. These
 affect projectile trajectories in Front and Delta.
@@ -825,8 +893,8 @@ controls targeting, impact, radar loss and wreckage. Only the independent
 side loads the scout sockets generated by `tools/rig.py`. These use measured
 functional axis heights, pitch and barrel lengths. A local comparison
 against the original geometry matched through the scout engagement and
-first differed at tick 1,016 during commander combat. Use the `d` profile
-for the full raid.
+first differed at tick 1,016 during commander combat. Use `--march`
+or the `d` profile for the full raid.
 
 ## Factory and engineer regression
 

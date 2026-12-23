@@ -14,7 +14,7 @@ class Advance(Patrol):
     route = [(32, (60.5, 68.5))]
 
 
-def duel(pair, reference, seed, factions, allies=None, rally=False):
+def duel(pair, reference, seed, factions, allies=None, rally=False, march=False):
     inits = [
         (ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair
     ]
@@ -22,7 +22,7 @@ def duel(pair, reference, seed, factions, allies=None, rally=False):
         run = play(
             ROOT / ".runs/basin-peer",
             inits,
-            "rally" if rally else "basin",
+            "march" if march else "rally" if rally else "basin",
             seed=seed,
             last=1850,
             pace=10 if allies else 6,
@@ -43,6 +43,14 @@ def duel(pair, reference, seed, factions, allies=None, rally=False):
             next(stream)
             frames = [json.loads(next(stream)) for _ in range(report["ticks"])]
         health = [frame["own"][0][5] if frame["own"] else 0 for frame in frames]
+        if march:
+            require(report["map"] == "march", "missing march rule")
+            log = (run / name / "sim.log").read_text()
+            for faction in set(factions):
+                bp = "uel0001" if faction == 1 else "ual0001"
+                require(f"MARCH stride /maps/march/{bp}.sca" in log, "missing walk cycle")
+            moved = [n for n in range(1, 350) if frames[n]["own"][0][2:5] != frames[n-1]["own"][0][2:5]]
+            require(any(health[n] < health[0] for n in moved), "expected damage during movement")
         if rally:
             require(len(set(health[:351])) == 1, "commander took damage during deployment")
             require("RALLY weapons free at 350" in (run / name / "sim.log").read_text(), "no release")
@@ -83,8 +91,10 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=127)
     parser.add_argument("--factions", type=int, choices=[1, 2], nargs=2, default=(1, 2))
     parser.add_argument("--allies", choices=["adaptive", "rush"], help="one native AI teammate per side")
-    parser.add_argument("--rally", action="store_true", help="commanders hold fire for the first 35 seconds")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--march", action="store_true", help="use the map walk cycle during combat")
+    mode.add_argument("--rally", action="store_true", help="commanders hold fire for the first 35 seconds")
     args = parser.parse_args()
-    if args.rally and 'd' in args.pair:
-        parser.error("Rally uses stock geometry on reference seats")
-    duel(args.pair, args.reference, args.seed, args.factions, args.allies, args.rally)
+    if (args.rally or args.march) and 'd' in args.pair:
+        parser.error("Rally and March use stock geometry on reference seats")
+    duel(args.pair, args.reference, args.seed, args.factions, args.allies, args.rally, args.march)

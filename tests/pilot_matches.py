@@ -13,7 +13,7 @@ from tools.review import review
 
 def front_armies(run, report):
     """Both network seats and fourteen in-sim AIs must participate."""
-    require(report["map"] in ("front", "rallyfront") and report["bots"] == 14, "incomplete teams")
+    require(report["map"] in ("front", "rallyfront", "marchfront") and report["bots"] == 14, "incomplete teams")
     require(report["sources"] == 2 and report["commands"] == 2, "network orders")
     defenses = {}
     losses = [0, 0]
@@ -85,7 +85,7 @@ def check(run, reference, style, allies, front=False, seed=127, swap=False):
         front_armies(run, report)
 
 
-def launch(pair, style, reference, allies, front=False, seed=127, swap=False, rally=False):
+def launch(pair, style, reference, allies, front=False, seed=127, swap=False, rally=False, march=False):
     command = [
         sys.executable,
         ROOT / "tools/play.py",
@@ -107,6 +107,8 @@ def launch(pair, style, reference, allies, front=False, seed=127, swap=False, ra
     ]
     if rally:
         command += ["--rally"]
+    if march:
+        command += ["--march"]
     if swap:
         command += ["--factions", "2", "1"]
     if front:
@@ -118,6 +120,9 @@ def launch(pair, style, reference, allies, front=False, seed=127, swap=False, ra
     )
     run = Path(child.stdout.splitlines()[0])
     print(run, flush=True)
+    if march:
+        report = json.loads((run / "report.json").read_text())
+        require(report["map"] == ("marchfront" if front else "march"), "expected shared stride")
     if rally:
         report = json.loads((run / "report.json").read_text())
         require(report["map"] == ("rallyfront" if front else "rally"), "wrong deployment rules")
@@ -137,19 +142,22 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=127)
     parser.add_argument("--swap", action="store_true", help="put the UEF pilot in seat two")
     parser.add_argument("--front", action="store_true", help="8v8 with two charge pilots and 14 in-sim bots")
-    parser.add_argument("--rally", action="store_true", help="use the commander deployment phase")
+    rules = parser.add_mutually_exclusive_group()
+    rules.add_argument("--march", action="store_true", help="use the shared commander walk cycle")
+    rules.add_argument("--rally", action="store_true", help="use the commander deployment phase")
     args = parser.parse_args()
-    if args.rally and "d" in (args.pair or ""):
-        parser.error("Rally uses standard seats on the valley map")
-    if args.pair in ("ri", "ir") and not args.rally:
-        parser.error("Original commander geometry requires --rally in this regression")
+    standard = args.rally or args.march
+    if standard and "d" in (args.pair or ""):
+        parser.error("Rally and March use standard seats on the valley map")
+    if args.pair in ("ri", "ir") and not standard:
+        parser.error("Original commander geometry requires --rally or --march in this regression")
     if args.front:
         args.allies = args.allies or "rush"
         args.style = args.style or "charge"
         if args.style != "charge":
             parser.error("the Front regression exercises charge pilots")
 
-    pairs = ["ii", "rr", "ri", "ir"] if args.rally else ["ii", "dd" if args.front else "rr", "di", "id"]
+    pairs = ["ii", "rr", "ri", "ir"] if standard else ["ii", "dd" if args.front else "rr", "di", "id"]
     for pair in [args.pair] if args.pair else pairs:
         for style in [args.style] if args.style else ("charge", "builder"):
-            launch(pair, style, args.reference, args.allies, args.front, args.seed, args.swap, args.rally)
+            launch(pair, style, args.reference, args.allies, args.front, args.seed, args.swap, args.rally, args.march)

@@ -5,6 +5,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from tools import catalog, lockstep
 
@@ -21,6 +22,17 @@ class CatalogTests(unittest.TestCase):
             source.write_text(source.read_text().replace('12000', '12001'))
             with self.assertRaisesRegex(ValueError, 'Unapproved i'):
                 catalog.verify('i', Path(tmp))
+
+    def test_march_clip_is_part_of_the_map_commitment(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            shutil.copytree(catalog.ROOT/'maps', root/'maps')
+            clip = root / 'maps/march/uel0001.sca'
+            clip.write_bytes(clip.read_bytes()[:-1])
+            with patch.object(catalog, 'ROOT', root):
+                for role in ('r', 'i'):
+                    with self.assertRaisesRegex(ValueError, 'Unapproved map content'):
+                        catalog.verify(role, root)
 
     def test_changed_blueprint_rejected_by_engine(self):
         engine = catalog.ROOT / '.runs/basin-peer'

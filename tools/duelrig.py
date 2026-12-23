@@ -269,4 +269,5 @@ if __name__ == "__main__":
         folder = root / "units" / name
         folder.mkdir(parents=True, exist_ok=True)
         (folder / (name + "_lod0.scm")).write_bytes(encode(gantry(i)))
+        (root.parent / "maps/march" / (name + ".sca")).write_bytes(walk(i))
         (folder / (name + ("_awalk.sca" if i else "_a001.sca"))).write_bytes(walk(i))

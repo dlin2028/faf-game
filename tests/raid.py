@@ -70,10 +70,10 @@ def verify(run):
     print(f"PASS both factories produced scouts, UEF won both engagements in {report['ticks']} ticks")
 
 
-def raid(pair, reference):
+def raid(pair, reference, march=False):
     inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
     with ExitStack() as stack:
-        run = play(ROOT / ".runs/basin-peer", inits, "basin", seed=127, last=2550, pace=9,
+        run = play(ROOT / ".runs/basin-peer", inits, "march" if march else "basin", seed=127, last=2550, pace=9,
                    timeout=80, duel="d" in pair, negotiate=pair[0] != pair[1],
                    controls=Raid(stack, False), factions=(1, 2))
     review(run, reference)
@@ -82,8 +82,12 @@ def raid(pair, reference):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pair", choices=["ii", "rr", "dd", "di", "id"])
+    parser.add_argument("--pair", choices=["ii", "rr", "dd", "di", "id", "ir", "ri"])
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
+    parser.add_argument("--march", action="store_true", help="use the shared stride and standard commander rigs")
     args = parser.parse_args()
-    for pair in ([args.pair] if args.pair else ["ii", "dd", "di", "id"]):
-        raid(pair, args.reference)
+    if args.march and "d" in (args.pair or ""):
+        parser.error("March uses standard seats")
+    suite = ["ii", "rr", "ri", "ir"] if args.march else ["ii", "dd", "di", "id"]
+    for pair in ([args.pair] if args.pair else suite):
+        raid(pair, args.reference, args.march)

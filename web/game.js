@@ -369,13 +369,14 @@ function update(data) {
       screen.setAttribute('aria-label','Quarry battlefield');
       document.querySelector('aside .row span:last-child').textContent='256 × 256';
     }
-    if(data.rally) {
-      const label=data.front?'Rally Front':'Rally';
+    if(data.rally || data.march) {
+      const name=data.march?'March':'Rally';
+      const label=data.front?name+' Front':name;
       document.querySelector('.ident b').textContent=label.toUpperCase();
       document.title=label+' · faf-game';
       screen.setAttribute('aria-label',label+' battlefield');
-      $('result').querySelector('small').textContent=data.front?'RALLY FRONT  /  8 VS 8':
-        data.allies?'RALLY  /  2 VS 2':'RALLY DUEL';
+      const size=data.front?'  /  8 VS 8':data.allies?'  /  2 VS 2':' DUEL';
+      $('result').querySelector('small').textContent=label.toUpperCase()+size;
     } else if(data.front) {
       document.querySelector('.ident b').textContent='FRONT';
       document.title='Front · faf-game';

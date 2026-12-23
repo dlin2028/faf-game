@@ -15,6 +15,16 @@ class DuelTests(unittest.TestCase):
             animation = folder / (name + ("_awalk.sca" if i else "_a001.sca"))
             self.assertEqual(mesh.read_bytes(), duelrig.encode(duelrig.gantry(i)))
             self.assertEqual(animation.read_bytes(), duelrig.walk(i))
+            stride = lockstep.ROOT / "maps/march" / (name + ".sca")
+            self.assertEqual(stride.read_bytes(), duelrig.walk(i))
+
+    def test_march_layouts(self):
+        for front in (False, True):
+            self.assertEqual(lockstep.battlefield(front, False, False, True),
+                             "marchfront" if front else "march")
+            for quarry, rally in ((True, False), (False, True)):
+                with self.assertRaises(ValueError):
+                    lockstep.battlefield(front, quarry, rally, True)
 
     def test_standard_model(self):
         for i, name in enumerate(("uel0001", "ual0001")):

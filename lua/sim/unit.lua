@@ -421,9 +421,22 @@ end
 function methods:OnMotionHorzEventChange(now,old)
     if self:GetHealth()<=0 then return end
     local id=self:GetBlueprint().BlueprintId
+    local clip=self:GetBlueprint().Display.AnimationWalk
+    if clip then
+        if now=='Stopped' then
+            if self.stride then
+                moho.manipulator_methods.Destroy(self.stride)
+                self.stride=nil
+            end
+        elseif not self.stride then
+            self.stride=CreateAnimator(self,true)
+            self.stride:PlayAnim(clip,true)
+            assert(self.stride:GetAnimationDuration()>0)
+        end
+    end
     -- A moving Aeon shoulder sweeps more slowly than the resting rig.
     -- Both rates affect the first tick the native arm reports on target.
-    if id=='ual0001' and self.arm then
+    if id=='ual0001' and self.arm and not clip then
         self.arm:SetAimingArc(-180,180,now=='Stopped' and 360 or 345,-90,90,360)
     end
     if not EntityCategoryContains(categories.MOBILE-categories.COMMAND,self) then return end

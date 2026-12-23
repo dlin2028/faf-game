@@ -14,6 +14,18 @@ In a match with a `d` peer, `bin/Duel.lua` instead selects the same four
 shared files as that peer. Both startup scripts and all six files are
 pinned. Playback uses the same selection as live play.
 
+### March map rule
+
+With `--march` both peers load the March or March Front scenario. Its
+Lua startup sets `Display.AnimationWalk` for UEF and Aeon commanders to
+independent clips under `maps/march`. The setting lives only in that
+simulation. The reference player keeps the installed models and their
+native aiming controllers. All map files, including the two clips, are
+covered by the map fingerprint and profile check. The launcher and
+replay tool verify the same profile. This rule needs no engine changes.
+A match using the installed walk cycle on one side still differs from
+March in the motion of the weapon and its targets.
+
 ## Why a local engine change is needed
 
 In a normal game the first beat fingerprints the complete catalog. It is

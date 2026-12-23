@@ -36,7 +36,7 @@ def review_seats(host, guest, reference, engine=None):
     net.require(records[0] == records[1] and not record['desync_reports'], 'LAN receipts disagree')
     net.require(record['profile'] == sha256(net.catalog.PROFILE.read_bytes()).hexdigest(), 'profile changed')
     roles = record['pair']
-    bots = 14 if record['map'] in ('front', 'rallyfront', 'quarry') else 2 if record['allies'] else 0
+    bots = 14 if record['map'] in ('front', 'rallyfront', 'marchfront', 'quarry') else 2 if record['allies'] else 0
     raw = [net.catalog.verify(role, net.ROOT if role == 'i' else reference.resolve()) for role in roles]
     for i, peer in enumerate(peers):
         net.verify_peer_opening(peer, i, roles, raw)
@@ -117,7 +117,7 @@ def replay(peers, report, reference, engine):
             if cpu:
                 live = peers[focus]
                 decisions = pilot.verify(live, focus, cpu['style'], ticks, observations=out/'view.jsonl',
-                                         front=report.get('map') in ('front', 'rallyfront'))
+                                         front=report.get('map') in ('front', 'rallyfront', 'marchfront'))
                 net.require(decisions == cpu['decisions'], 'replayed pilot changed its decisions')
             views.append(data)
         for t, (a, b) in enumerate(zip(*views)):

@@ -29,12 +29,15 @@ def require(condition, what):
 
 # Each shared scenario declares the supported number of in-sim allies.
 LAYOUTS = {
-    'basin': (0, 2), 'rally': (0, 2),
+    'basin': (0, 2), 'rally': (0, 2), 'march': (0, 2), 'marchfront': (14,),
     'front': (14,), 'rallyfront': (14,), 'delta': (14,), 'quarry': (14,),
 }
 
 
-def battlefield(front, quarry, rally):
+def battlefield(front, quarry, rally, march=False):
+    if march:
+        require(not quarry and not rally, 'March requires Basin or Front without a deployment phase')
+        return 'marchfront' if front else 'march'
     if quarry:
         require(not front and not rally, 'Quarry cannot be combined with Front or Rally')
         return 'quarry'
