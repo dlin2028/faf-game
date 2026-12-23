@@ -342,6 +342,10 @@ function methods:OnStopBeingBuilt()
         if factory then
             self:SetProductionActive(true)
             foundry.Commission(self)
+        elseif bp.BlueprintId==spec.radar then
+            self:InitIntel(self:GetArmy(),'Radar',bp.Intel.RadarRadius)
+            self:EnableIntel('Radar')
+            ForkThread(foundry.PowerSensor,self)
         else
             self.loop = anchor(self)
             if bp.BlueprintId==spec.generator or bp.BlueprintId==spec.extractor then ForkThread(foundry.Feed,self) end
@@ -600,7 +604,10 @@ function methods:OnStopCapture()
 end
 
 function methods:GetReclaimCosts(target)
-    if target.salvage then return target.salvage*target.remaining/(10*self:GetBuildRate()),0,target.salvage end
+    if target.salvage then
+        local seconds=(target.salvage/self:GetBuildRate())*target.remaining/10
+        return seconds,0,target.salvage
+    end
     local costs=target:GetBlueprint().Economy
     local energy,mass=costs.BuildCostEnergy or 0,costs.BuildCostMass or 0
     return math.max(energy/10,mass/2)/self:GetBuildRate(),energy,mass
@@ -639,7 +646,7 @@ function methods:OnReclaimed()
 end
 
 function methods:CreateWreckageProp(excess)
-    return salvage.Wreck(self,self:GetBlueprint(),1-(excess or 0))
+    return salvage.Wreck(self,self:GetBlueprint(),excess or 0)
 end
 
 -- Stop the welder before ownership changes. Destruction runs at the

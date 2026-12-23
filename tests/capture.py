@@ -12,9 +12,9 @@ from tools.lockstep import ROOT, require
 
 # Measured with the original game on unmodified server 3b137b2cb. Beat
 # zero is checked separately because it includes the role's catalog.
-LAST = 1868
+LAST = 2448
 DRAIN = 8
-GAMEPLAY = "1015cabdbfe95fc5fee3c4ad5332da5f9bad70483793717d8eb1964c6175bd97"
+GAMEPLAY = "5d418d7abc99a752c89dfce2e2dc21559f03ba5e535887ec788881636bbbc653"
 
 
 def verify_trace(peer, role, reference):
@@ -76,6 +76,7 @@ def check_captures(peer):
         neighbor: 1856,
     }
     health = {}
+    radar = {}
     # The two factories are working on different hulls when taken.
     bays = {
         ("uel0105", 41.5, 64.8): (1, 1289),
@@ -90,6 +91,17 @@ def check_captures(peer):
             for tick in range(LAST + 1):
                 frame = json.loads(next(stream))
                 require(frame["beat"] == tick, "view jumped over a simulation tick")
+                if army == 8 and tick in (2406, 2407):
+                    leader, = (u for u in frame["contacts"] if u[1] == "uel0001" and u[-1] == 0)
+                    radar[tick] = len(frame["contacts"]), leader[7]
+                    require(any(u[1] == "uab3101" and u[7] == 1 for u in frame["own"]),
+                            "expected the radar station at the eighth base")
+                if army == 16 and tick == 2448:
+                    ready = [u[1] for u in frame["own"] if u[7] == 1]
+                    require(ready.count("ual0201") == 3 and ready.count("ual0101") == 3,
+                            "expected three tanks and three scouts in army 16")
+                    require(any(u[1] == "ual0101" and (u[2], u[4]) == (15.7, 17.5) for u in frame["own"]),
+                            "the first scout did not reach the far corner")
                 for u in frame["own"]:
                     site = (u[1], u[2], u[4])
                     if site == neighbor and army == 11 and 1718 <= tick <= 1722:
@@ -107,6 +119,8 @@ def check_captures(peer):
         for t in range(tick, LAST + 1):
             owners = [new] if t < removed.get(site, LAST + 1) else []
             require(ownership.get((site, t), []) == owners, f"incorrect owner at {site} on tick {t}")
+    require(radar == {2406: (124, 28), 2407: (145, 29)},
+            "radar should reveal 21 more contacts and reacquire the opposing commander")
     require(health == {1718: 356, 1719: 356, 1720: 356, 1721: 106, 1722: 106},
             "blast must damage the neighboring generator two ticks after the first loss")
     require(sorted(unfinished) == sorted((site, *state) for site, state in bays.items()),

@@ -168,6 +168,17 @@ local function probe(brain,unit,spec)
     end
     brain.advanceParties=(brain.advanceParties or 0)+1
     brain.claimed[target.name]=unit
+    -- Nearby outposts can dispatch a scout independently of home.
+    -- Distance here is squared and measured between base centers.
+    if brain.dispatch and target.dist<100*100 then
+        ForkThread(function()
+            coroutine.yield(brain.buildPriority==100 and 14 or 12)
+            while true do
+                brain.dispatch()
+                coroutine.yield(50)
+            end
+        end)
+    end
     brain.outpost=brain.outpost or target.position
     local x,z=target.position[1],target.position[3]
     local gun,plant={{'Battery'}},{{'Workshop'}}
@@ -248,6 +259,9 @@ local function reinforce(brain,unit,spec,rollout)
     end
     table.insert(slots,{home[1],home[3]-3,0})
     table.insert(slots,{home[1],home[3]+3,0})
+    if not rollout and not unit.advance then
+        table.insert(slots,{home[1]-10,home[3]+3,0})
+    end
     local pos=brain:FindPlaceToBuild('Dynamo',spec.generator,{slots},false,unit)
     if not pos then return end
     IssueClearCommands({unit})
@@ -414,6 +428,21 @@ local function workshop(brain,unit,id)
     continueBuild(brain,unit,id)
 end
 
+-- Check reserve engineers every 49 ticks. A new power job can preempt
+-- the return trip from a defense order.
+local function standby(brain,unit,spec)
+    while not unit:BeenDestroyed() and unit:GetHealth()>0 do
+        coroutine.yield(50)
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.underway or unit.forwardSite then return end
+        local m,e=efficiency(brain)
+        if m>.8 and e>.5 and e<1.25 then
+            local plans={reinforce}
+            ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec)
+            return
+        end
+    end
+end
+
 function Deploy(unit,station)
     local brain=station:GetAIBrain()
     local army=ScenarioInfo.ArmySetup[brain.Name]
@@ -449,7 +478,8 @@ function Deploy(unit,station)
             explore=false
         end
     end
-    if unit:GetBlueprint().BlueprintId==spec.engineer then
+    local engineer=unit:GetBlueprint().BlueprintId==spec.engineer
+    if engineer then
         local mass,energy=efficiency(brain)
         local yards=brain:GetCurrentUnits(categories.FACTORY)
         local radar=brain.advanceParties==1 and brain.basePriority==100 and
@@ -482,10 +512,14 @@ function Deploy(unit,station)
             end
             brain.garrison=brain.garrison or {}
             table.insert(brain.garrison,unit)
-            if station.delivered==3 then ForkThread(defend,brain,unit,spec) end
+            if station.delivered==3 then
+                ForkThread(defend,brain,unit,spec)
+            elseif station.delivered>3 then
+                ForkThread(standby,brain,unit,spec)
+            end
         end
     end
-    ForkThread(restock,station,brain,spec,explore or recon)
+    ForkThread(restock,station,brain,spec,(explore and engineer) or recon)
 end
 
 function NeedsPower(brain)

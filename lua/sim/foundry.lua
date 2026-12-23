@@ -22,7 +22,12 @@ local function conduit(factory, supply)
     local x,z = g[1]-p[1],g[3]-p[3]
     local vertical=math.abs(z)==5 and math.abs(x)<5
     local a,b
-    if vertical then
+    local radar=EntityCategoryContains(categories.RADAR,factory)
+    if radar then
+        if math.abs(x)+math.abs(z)~=2 or x*z~=0 or not EntityCategoryContains(categories.ENERGYPRODUCTION,supply) then return end
+        a=connector(factory,p[1]+x*bp.SizeX*.25,p[3]+z*bp.SizeZ*.25)
+        b=connector(factory,g[1]-x*other.SizeX*.25,g[3]-z*other.SizeZ*.25)
+    elseif vertical then
         local side=z>0 and .5 or -.5
         a=connector(factory,tap(p[1],bp.SizeX,x),p[3]+side*bp.SizeZ)
         b=connector(factory,g[1],g[3]-side*other.SizeZ)
@@ -45,7 +50,7 @@ local function conduit(factory, supply)
     local function place(px,pz)
         table.insert(path,connector(factory,px,pz,factory))
     end
-    if bp.BlueprintId=='ueb0101' or bp.BlueprintId=='ueb0102' then
+    if bp.BlueprintId=='ueb0101' or bp.BlueprintId=='ueb0102' or bp.BlueprintId=='ueb3101' then
         if vertical then
             local mid=.5*(u[3]+v[3])
             place(u[1],mid)
@@ -86,6 +91,25 @@ function Feed(site)
     for _,station in ipairs(site:GetAIBrain():GetListOfUnits(categories.FACTORY,false)) do
         if station.grid then conduit(station,site) end
     end
+end
+
+-- The supply and the receiver each create a set of joints. Charge the
+-- radar only once per adjacent generator.
+function PowerSensor(site)
+    site.grid={}
+    site:SetConsumptionActive(true)
+    local count=0
+    for _,supply in ipairs(site:GetAIBrain():GetListOfUnits(categories.ENERGYPRODUCTION,false)) do
+        if supply:GetFractionComplete()==1 then
+            local prior=site.feeds or 0
+            conduit(site,supply)
+            if (site.feeds or 0)>prior then
+                conduit(site,supply)
+                count=count+1
+            end
+        end
+    end
+    site:SetConsumptionPerSecondEnergy(site:GetBlueprint().Economy.MaintenanceConsumptionPerSecondEnergy*(1-count/16))
 end
 
 function Connect(site)
@@ -176,7 +200,8 @@ local function staff(station, spec)
     -- are active, defer extra air-factory staff during mass starvation.
     local funded=brain:GetEconomyIncome('MASS')>=brain:GetEconomyRequested('MASS')
     if land or n<3 or funded then
-        local jobs={land and n>=3 and spec.scout or spec.engineer}
+        local tank=brain.hostile and brain:GetCurrentUnits(categories.SCOUT)>0
+        local jobs={land and n>=3 and (tank and spec.tank or spec.scout) or spec.engineer}
         IssueBuildFactory({station},jobs[Random(1,table.getn(jobs))],1)
     end
     coroutine.yield(9)

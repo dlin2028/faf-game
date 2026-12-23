@@ -28,7 +28,7 @@ end
 -- Reassign the commander when a defense alert exhausted its queue.
 -- A commander released from a five-second hold has already waited for
 -- the job survey. Others first check power and then reconsider factories.
-local function restart(brain,unit,spec)
+local function restart(brain,unit,spec,continuing)
     local urgent=brain.urgent
     local industry=import('/lua/sim/expansion.lua')
     local function possible()
@@ -38,7 +38,7 @@ local function restart(brain,unit,spec)
         return brain:GetCurrentUnits(categories.FACTORY)>0
     end
     local released=brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
-    if not released then coroutine.yield(10) end
+    if not continuing and not released then coroutine.yield(10) end
     local recovery=not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
     if recovery and (brain.buildPriority~=100 or brain:GetCurrentUnits(categories.FACTORY)>1) then
         local jobs={spec.generator}
@@ -52,7 +52,7 @@ local function restart(brain,unit,spec)
         end)
         return
     end
-    if not urgent and not released and not recovery then coroutine.yield(50) end
+    if not continuing and not urgent and not released and not recovery then coroutine.yield(50) end
     if not possible() then return end
     -- A captured yard remains on the last perimeter survey until the
     -- next pass. A new one is available as soon as it finishes.
@@ -64,11 +64,12 @@ local function restart(brain,unit,spec)
     local choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
     -- An air opening with a single surviving yard first restores
     -- ground production. Other rebuilds can pick either yard.
-    if recovery or (brain.buildPriority==100 and factoryReady()) then choices={spec.land} end
+    if recovery or (not continuing and brain.buildPriority==100 and factoryReady()) then choices={spec.land} end
     local choose
     local function place(id)
         local home=unit:GetPosition()
         local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-5,4,0},{7,-2,0},{11,0,0},{13,0,0}}
+        if continuing then table.insert(slots,2,{-3,4,0}) end
         local pos=brain:FindPlaceToBuild('Factory',id,{slots},true,unit,nil,home[1],home[3])
         if not pos then return end
         local job={id=id,at={home[1]+pos[1],home[3]+pos[2],0}}
@@ -84,7 +85,9 @@ local function restart(brain,unit,spec)
             coroutine.yield(2)
             local funded=industry.HasSurplus(brain)
             coroutine.yield(4)
-            if possible() and unit.projects==project and funded then ForkThread(choose) end
+            if possible() and unit.projects==project and funded and (not continuing or industry.HasSurplus(brain)) then
+                ForkThread(choose)
+            end
             return
         end
         -- An order placed directly under the commander requires it to
@@ -196,7 +199,16 @@ local function nextProject(unit)
         end
     end
     unit.projects = nil
-    if pending.spec and unit.underway==nil then ForkThread(restart,pending.brain,unit,pending.spec) end
+    if pending.spec and not unit.underway then
+        ForkThread(restart,pending.brain,unit,pending.spec)
+    elseif pending.placing and not unit.underway then
+        -- A replacement yard can lead directly into another placement.
+        -- The existing job has already paid the initial survey delay.
+        local brain=pending.brain
+        if import('/lua/sim/expansion.lua').HasSurplus(brain) then
+            ForkThread(restart,brain,unit,Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction],true)
+        end
+    end
 end
 
 local function survey(brain, unit, spec, easy)
@@ -239,19 +251,6 @@ local function survey(brain, unit, spec, easy)
     nextProject(unit)
 end
 
--- Check for arrival every three seconds. Confirm the destination once
--- the initial trip and the factory waypoints have cleared.
-local function scoutWatch(scout,point)
-    while not scout:BeenDestroyed() do
-        coroutine.yield(31)
-        if scout:BeenDestroyed() or scout:GetHealth()<=0 then return end
-        if scout:IsIdleState() then
-            IssueMove({scout},point)
-            return
-        end
-    end
-end
-
 function DispatchScouts(brain)
     coroutine.yield(11)
     if brain.buildPriority==100 then coroutine.yield(2) end
@@ -269,25 +268,56 @@ function DispatchScouts(brain)
         local dx,dz=p[1]-home[1],p[3]-home[3]
         return dx*dx+dz*dz
     end
+    local reserve={}
+    for name,marker in markers do
+        local number=tonumber(string.sub(name,6))
+        if string.sub(name,1,5)=='ARMY_' and number and number>8 then table.insert(reserve,marker.position) end
+    end
+    -- A round visits the known enemy starts, then one of the remaining
+    -- markers. The initial order comes from the map. Sort the unvisited
+    -- positions by distance only after dispatching the first scout.
+    local function closer(a,b)
+        local left,right=distance(a),distance(b)
+        return left<right or (left==right and a[3]>b[3])
+    end
     local targets={}
+    local function nextPoint()
+        if not targets[1] then
+            targets={}
+            for i,p in ipairs(starts) do targets[i]=p end
+            local first=table.remove(targets,1)
+            table.sort(targets,closer)
+            if reserve[1] then
+                table.insert(targets,table.remove(reserve,1))
+                table.sort(reserve,closer)
+            end
+            return first
+        end
+        return table.remove(targets,1)
+    end
+    local function patrol(scout)
+        if scout:BeenDestroyed() or scout:GetHealth()<=0 then return end
+        local point=nextPoint()
+        ForkThread(function() IssueMove({scout},point) end)
+        ForkThread(function()
+            repeat
+                coroutine.yield(25)
+                if scout:BeenDestroyed() or scout:GetHealth()<=0 then return end
+            until scout:IsIdleState()
+            -- One more assignment pass when the low-priority list is empty.
+            coroutine.yield((targets[1] or reserve[1]) and 10 or 19)
+            patrol(scout)
+        end)
+    end
+    local function dispatch()
+        local scout=brain.recon
+        brain.recon=nil
+        if scout and starts[1] then patrol(scout) end
+    end
+    brain.dispatch=dispatch
     while true do
         coroutine.yield(51)
-        local scout=brain.recon
-        if scout and not scout:BeenDestroyed() and starts[1] then
-            if not targets[1] then
-                targets={}
-                for i,p in ipairs(starts) do targets[i]=p end
-            end
-            -- Send scouts after the station callbacks and before interrupted projects.
-            local point=table.remove(targets,1)
-            ForkThread(function() IssueMove({scout},point) end)
-            ForkThread(scoutWatch,scout,point)
-            table.sort(targets,function(a,b)
-                local left,right=distance(a),distance(b)
-                return left<right or (left==right and a[3]>b[3])
-            end)
-        end
-        brain.recon=nil
+        dispatch()
     end
 end
 
@@ -339,6 +369,8 @@ local function surveyDefense(brain,leader)
         coroutine.yield(110)
         if leader:BeenDestroyed() or leader:GetHealth()<=0 then return end
         brain.incursion=distress(brain,leader,true)
+        local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+        brain.localAlarm=distress(brain,leader,true,home)
     end
 end
 
@@ -346,13 +378,20 @@ local function aid(brain,leader)
     local site=brain.incursion
     if not site then return end
     local crew={}
+    -- An unfinished scout cannot leave the rail, but an order to the
+    -- whole pool also restarts its weapon's native target search.
+    if brain.garrison then
+        for _,scout in ipairs(brain:GetListOfUnits(categories.SCOUT,false)) do
+            if scout:GetFractionComplete()<1 then table.insert(crew,scout) end
+        end
+    end
     if brain.garrison or brain:GetCurrentUnits(categories.FACTORY)>1 then
         -- During an active alarm, a worker still leaving the factory
         -- stays with its current job. An idle garrison can be recalled.
         local available=not leader.freeAt or leader.freeAt<GetGameTick()
         -- Workers respond to structure threats too. The commander needs
         -- a surface threat and can be redirected during a previous call.
-        if available and not leader.projects and (leader:IsIdleState() or brain.sent) and
+        if available and not leader.recalled and not leader.projects and (leader:IsIdleState() or brain.sent) and
            brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1 then
             table.insert(crew,leader)
         end
@@ -381,7 +420,7 @@ local function aid(brain,leader)
     -- to threats within 40 units of home when the first call was farther away.
     local center=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     if VDist2(site[1],site[3],center[1],center[3])>40 then
-        site=distress(brain,leader,true,center)
+        site=brain.localAlarm
     end
     if site then call('homeAlarm',center) end
 end
@@ -474,7 +513,21 @@ function Alert(brain,unit)
     local limit=unit:GetBlueprint().Defense.SurfaceThreatLevel*.5
     coroutine.yield(2)
     while not unit:BeenDestroyed() and unit:GetHealth()>0 do
-        if close(unit,26) and brain:GetNumUnitsAroundPoint(categories.LAND,home,range,'Enemy')>0 then
+        -- The recall follows the perimeter check by one tick. Append a
+        -- stop and the trip home without clearing the pursuit in progress.
+        if not close(unit,40) then
+            coroutine.yield(2)
+            if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
+        end
+        while not close(unit,40) do
+            unit.recalled=true
+            IssueStop({unit})
+            IssueMove({unit},home)
+            coroutine.yield(70)
+            if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
+        end
+        unit.recalled=nil
+        if close(unit,26) and brain:GetNumUnitsAroundPoint(categories.LAND-categories.SCOUT,home,range,'Enemy')>0 then
             local site=unit.underway
             local group=brain:MakePlatoon('','')
             brain:AssignUnitsToPlatoon(group,{unit},'Support','None')

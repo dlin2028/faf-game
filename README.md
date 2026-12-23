@@ -1390,10 +1390,15 @@ The test also checks the loss of army 11's captured factory at tick 1,837
 and the remaining generator at 1,856. The other four structures must stay
 with their new owners through the end of the run.
 
-Both UDP streams must include every checksum through tick 1,860. The peers
+The test follows the first scout from army 16 as it crosses the map. By
+tick 2,448 the army fields three tanks and three scouts. Army 8's radar
+switches on at tick 2,407. Its contact list grows from 124 to 145 entries
+and the opposing commander becomes visible on radar.
+
+Both UDP streams must include every checksum through tick 2,440. The peers
 run eight more ticks for packet delivery. The test also checks extra packets,
 both simulations and all sixteen replay views. Every gameplay checksum
-through tick 1,868 must match the unmodified reference server. The opening
+through tick 2,448 must match the unmodified reference server. The opening
 ends at a scheduled stop with no winner.
 
 To check radar selection in a recorded frame, pass the printed pair directory
@@ -1402,9 +1407,11 @@ to `node tests/capture_browser.mjs RUN_DIRECTORY`. It loads army 8 at tick
 uses a saved view and sends no live orders.
 
 A separate full reference run reached an Aeon win after 3,406 ticks. The
-independent replay first diverges at tick 1,878. Army 16's scout receives
-a move order earlier on the reference side. Sustained factory production
-and full commander elimination with sixteen in-engine bots remain open.
+independent replay first diverges at tick 2,451. The reference gathers
+three tanks and two scouts at army 16's starting position. Forming combat
+groups and finishing a commander elimination match with sixteen native
+bots remain open. Outpost scouting range, the choice of factory sites and
+reserve engineer jobs are approximations tested on these starts.
 
 ## Quarry economic victory with sixteen native AI players
 

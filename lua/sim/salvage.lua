@@ -31,7 +31,7 @@ local function scatter(unit,bp)
     emitter:Destroy()
 end
 
-function Wreck(unit,bp,fraction)
+function Wreck(unit,bp,excess)
     local p=unit:GetPosition()
     local hull=CreateProp({p[1],GetTerrainHeight(p[1],p[3]),p[3]},Hulk)
     hull:SetScale(bp.Display.UniformScale or 1)
@@ -42,10 +42,12 @@ function Wreck(unit,bp,fraction)
     hull:SetMaxHealth(hp)
     hull:SetHealth(unit,hp*.9)
     hull.source=bp.BlueprintId
-    -- Overkill reduces both the available mass and the time per unit
-    -- of remaining mass. Apply the loss to the yield before multiplying.
-    hull.salvage=bp.Economy.BuildCostMass*(fraction*.9)
-    hull.remaining=fraction
+    -- The simulation rounds each step to a float. Deduct the destroyed
+    -- mass before scaling the remainder by construction progress.
+    local potential=bp.Economy.BuildCostMass*.9
+    hull.potential=potential
+    hull.salvage=(potential-potential*excess)*unit:GetFractionComplete()
+    hull.remaining=1-excess
     -- The factory wreck has two emitters. Choose both before sampling
     -- their lifetimes and sizes, in that order.
     local count=EntityCategoryContains(categories.FACTORY,unit) and 2 or 1
@@ -71,7 +73,7 @@ function BreakUp(unit,bp,excess)
         return
     end
     if excess<1 then
-        Wreck(unit,bp,1-excess)
+        Wreck(unit,bp,excess)
     end
     -- Keep the destruction in the original thread. When another hull
     -- breaks on the next tick this preserves entity insertion order.
