@@ -9,9 +9,9 @@ also mounts four independent commander rig files in `rigs/`
 ahead of the retail archives. The engine checks the same full reference
 rules digest for either reference profile. The negotiated role byte binds
 the chosen geometry mode into the opening commitment. The independent
-player uses the standard UEF sockets in `rigs/standard` by default.
+player uses the standard UEF and Aeon sockets in `rigs/standard` by default.
 In a match with a `d` peer, `bin/Duel.lua` instead selects the same four
-shared files as that peer. Both startup scripts and all five files are
+shared files as that peer. Both startup scripts and all six files are
 pinned. Playback uses the same selection as live play.
 
 ## Why a local engine change is needed

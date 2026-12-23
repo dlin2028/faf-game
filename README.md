@@ -27,7 +27,7 @@ Use **`ii`** to play without the original installation. For Quarry,
 **`ir`** and **`ri`** support complete economic matches with the
 original geometry on the reference seat, including the scout and tank fights
 described below. They also support [a siege on Basin](#siege-on-basin)
-against a stationary UEF commander with the reference files intact.
+against a stationary UEF or Aeon commander with the reference files intact.
 Use **`id`** or
 **`di`** for a duel with a friend using their own reference data. The
 reference player needs the same private engine build and the Duel geometry
@@ -575,13 +575,14 @@ Previously, inheriting a rounding error from that turn changed tick 30.
 
 ![Independent tank formation attacking the UEF commander](docs/basin-siege.png)
 
-An Aeon army can defeat a stationary UEF commander in a complete
+An Aeon army can defeat a stationary UEF or Aeon commander in a complete
 mixed match. Both `ir` and `ri` keep the installed reference commander
 files. Both players use the same custom Basin map and its first-loss rule.
 
 ```sh
 python3 tests/siege.py
 python3 tests/siege.py --pair ir --seed 311
+python3 tests/siege.py --defender 2
 python3 tests/lan_match.py --siege --pair ir
 python3 tests/lan_match.py --siege --pair ri
 node tests/siege_browser.mjs ri
@@ -613,12 +614,12 @@ observed damage and draws a trail only when a single visible gun is in
 range. The engine supplies health changes and visibility, without naming
 the shooter in the observation.
 
-The independent standard model in `rigs/standard` adds the UEF firing
-chain and targeting positions in the resting pose. The generator uses
+The standard models in `rigs/standard` provide UEF and Aeon firing
+chains and targeting positions in the resting pose. The generator uses
 single-precision functional coordinates and axes. It has no render
 triangles. The independent foot cycle does not reproduce moving weapon
-mounts. This case establishes neither parity for an attacking commander
-on the move nor counterfire from an Aeon commander.
+mounts. The tests cover stationary counterfire for both factions. Movement
+during combat can still cause desyncs.
 
 ## Complete duels
 
@@ -647,8 +648,8 @@ profile substitutes only the UEF and Aeon commander skeletons and walk
 cycles through a temporary search path. The reference installation stays
 intact. When `d` is present the independent player uses `bin/Duel.lua`
 to select the shared rig as well. Otherwise `bin/SupComDataPath.lua`
-loads the standard UEF model first. Run `python3 tools/duelrig.py` to
-recreate all five files.
+loads both standard models first. Run `python3 tools/duelrig.py` to
+recreate all six files.
 The reference player keeps the installed engineer models and animation.
 The independent player uses the target points in `tools/rig.py`. These
 affect projectile trajectories in Front and Delta.

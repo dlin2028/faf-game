@@ -17,9 +17,10 @@ class DuelTests(unittest.TestCase):
             self.assertEqual(animation.read_bytes(), duelrig.walk(i))
 
     def test_standard_model(self):
-        mesh = lockstep.ROOT / "rigs/standard/units/uel0001/uel0001_lod0.scm"
-        self.assertEqual(mesh.read_bytes(), duelrig.standard())
-        self.assertNotEqual(duelrig.standard(), duelrig.encode(duelrig.gantry(False)))
+        for i, name in enumerate(("uel0001", "ual0001")):
+            mesh = lockstep.ROOT / "rigs/standard/units" / name / (name + "_lod0.scm")
+            self.assertEqual(mesh.read_bytes(), duelrig.standard(i))
+            self.assertNotEqual(duelrig.standard(i), duelrig.encode(duelrig.gantry(i)))
         for pair in ("ii", "ir", "ri", "di", "id"):
             init = lockstep.independent_init(pair)
             self.assertEqual("rigs/standard" in init.read_text(), "d" not in pair)

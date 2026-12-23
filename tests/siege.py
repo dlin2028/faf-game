@@ -1,4 +1,4 @@
-"""Defeat a stationary UEF commander on Basin with a scout and four tanks."""
+"""Defeat a stationary commander on Basin with a scout and four tanks."""
 
 import argparse
 from contextlib import ExitStack
@@ -16,8 +16,8 @@ from review import review
 
 # Tick, seat, producer, ordinal, action and ground coordinates. Each move
 # is issued after rollout and before any previous tank can be destroyed.
-def orders():
-    yield 65, 0, "uel0001", 0, "build", 18, 64
+def orders(defender=1):
+    yield 65, 0, "uel0001" if defender == 1 else "ual0001", 0, "build", 18, 64
     yield 65, 1, "ual0001", 0, "foundry", 96, 64
     yield 415, 1, "uab0101", 0, "kite", 96, 64
     for k in range(4):
@@ -34,9 +34,13 @@ def request(view, bp, index, action, x, z):
 
 
 class Siege(Builders):
+    def __init__(self, stack, defender):
+        super().__init__(stack, False)
+        self.defender = defender
+
     def start(self, run):
         seats = [Seat(run / name, self.writers[i], i) for i, name in enumerate(("offer", "answer"))]
-        for tick, i, bp, index, action, x, z in orders():
+        for tick, i, bp, index, action, x, z in orders(self.defender):
             seat = seats[i]
             deadline = time.monotonic() + 25
             while True:
@@ -50,7 +54,11 @@ class Siege(Builders):
             seat.order(request(view, bp, index, action, x, z), action)
 
 
-def verify(offer, answer, ticks):
+def verify(offer, answer, ticks, defender=1):
+    commander, plant, health = (
+        ("uel0001", "ueb1101", 12000) if defender == 1 else ("ual0001", "uab1101", 11000)
+    )
+
     def views(peer):
         with (peer / "view.jsonl").open() as stream:
             next(stream)
@@ -59,7 +67,7 @@ def verify(offer, answer, ticks):
     defenders, attackers = views(offer), views(answer)
     for seat, frames in enumerate((defenders, attackers)):
         expected = (
-            [("BuildMobile", "ueb1101")]
+            [("BuildMobile", plant)]
             if not seat
             else [
                 ("BuildMobile", "uab0101"),
@@ -72,7 +80,7 @@ def verify(offer, answer, ticks):
         require([(c["type"], c.get("bp")) for c in cmds] == expected, "unexpected siege orders")
         positions = {tuple(u[2:5]) for f in frames for u in f["own"] if u[1].endswith("0001")}
         require(len(positions) == 1, "commander moved")
-    sight = [f["beat"] for f in attackers if any(c[1] == "uel0001" for c in f["contacts"])]
+    sight = [f["beat"] for f in attackers if any(c[1] == commander for c in f["contacts"])]
     require(sight and sight[0] < 660, "Kite failed to acquire the commander")
     formation = [u for u in attackers[1170]["own"] if u[1] in ("ual0101", "ual0201") and u[7] == 1]
     require(
@@ -86,13 +94,13 @@ def verify(offer, answer, ticks):
         survivors.intersection(u[0] for u in formation) == {u[0] for u in formation} - hit,
         "unexpected casualties before reactor blast",
     )
-    hp = [u[5] for f in defenders for u in f["own"] if u[1] == "uel0001"]
+    hp = [u[5] for f in defenders for u in f["own"] if u[1] == commander]
     require(
-        hp[0] == 12000 and sum(a - b >= 39 for a, b in zip(hp, hp[1:])) >= 300,
+        hp[0] == health and sum(a - b >= 39 for a, b in zip(hp, hp[1:])) >= 300,
         "missing sustained tank damage",
     )
     require(
-        [(u[1], u[5]) for u in defenders[-1]["own"]] == [("ueb1101", 100)],
+        [(u[1], u[5]) for u in defenders[-1]["own"]] == [(plant, 100)],
         "unexpected blast damage to the defender's generator",
     )
     require(
@@ -102,7 +110,7 @@ def verify(offer, answer, ticks):
     print(f"PASS commander sighted at {sight[0]}, one tank lost to counterfire, Aeon wins in {ticks} ticks")
 
 
-def siege(pair, reference, seed):
+def siege(pair, reference, seed, defender):
     inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
     with ExitStack() as stack:
         run = play(
@@ -114,8 +122,8 @@ def siege(pair, reference, seed):
             pace=8,
             timeout=90,
             negotiate=pair[0] != pair[1],
-            controls=Siege(stack, False),
-            factions=(1, 2),
+            controls=Siege(stack, defender),
+            factions=(defender, 2),
         )
     audit(run, reference)
 
@@ -124,7 +132,7 @@ def audit(run, reference):
     review(run, reference)
     report = json.loads((run / "report.json").read_text())
     require(report["ended"] and report["winner"] == 2 and report["commands"] == 12, "incomplete siege")
-    verify(run / "offer", run / "answer", report["ticks"])
+    verify(run / "offer", run / "answer", report["ticks"], report["factions"][0])
 
 
 if __name__ == "__main__":
@@ -135,9 +143,10 @@ if __name__ == "__main__":
     mode.add_argument("--audit", type=Path, help="check a recorded browser siege")
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument("--seed", type=int, default=127)
+    parser.add_argument("--defender", type=int, choices=(1, 2), default=1, help="1 for UEF or 2 for Aeon")
     args = parser.parse_args()
     if args.audit:
         audit(args.audit, args.reference)
     else:
         for pair in [args.pair] if args.pair else pairs:
-            siege(pair, args.reference, args.seed)
+            siege(pair, args.reference, args.seed, args.defender)

@@ -86,17 +86,34 @@ def walk(aeon):
     return data
 
 
-def standard():
-    """Functional target and firing locations for a stationary UEF commander.
+def standard(aeon=False):
+    """Functional target and firing locations for a stationary commander.
 
     Tiny offsets and rotations in the firing chain affect the native gun
     controller's single-precision shot vectors. Keep the same independent
-    foot cycle, auxiliary joints and joint indices as the Duel model.
+    foot cycle and auxiliary joints as the Duel model.
     """
-    joints = gantry(False)
+    joints = gantry(aeon)
+    if aeon:
+        # Orient the barrel independently of the right shoulder. The
+        # emitter now follows the barrel and must come after it.
+        barrel = next(j for j in joints if j[0] == "Right_Turret_Barrel")
+        joints.remove(barrel)
+        joints.insert(
+            next(i for i, j in enumerate(joints) if j[0] == "Right_Turret_Muzzle"),
+            barrel,
+        )
     index = {name: i for i, (name, _, _) in enumerate(joints)}
     rotations = {}
-    sockets = [
+    sockets = aeon_sockets() if aeon else uef_sockets()
+    for name, parent, offset, rotation in sockets:
+        joints[index[name]] = name, index[parent] if parent != -1 else -1, offset
+        rotations[name] = rotation
+    return encode(joints, rotations)
+
+
+def uef_sockets():
+    return [
         (
             "Frame",
             -1,
@@ -148,21 +165,66 @@ def standard():
         ("Head", "Torso", (0, 5.5788393, 1.20547092), (1, 0, 0, 0)),
         ("Left_Arm_B01", "Torso", (2.88819051, 4.90425777, 0.177684844), (1, 0, 0, 0)),
     ]
-    for name, parent, offset, rotation in sockets:
-        joints[index[name]] = name, index[parent] if parent != -1 else -1, offset
-        rotations[name] = rotation
-    return encode(joints, rotations)
+
+
+def aeon_sockets():
+    return [
+        ("Frame", -1, (0, 60.4870605, 0), (0.99999994, 2**-24, 0, 0)),
+        (
+            "Torso",
+            "Frame",
+            (-4.37113137e-8, 5.00000763, -0.999992073),
+            (1, 7.15255737e-7, 0, 0),
+        ),
+        ("Head", "Torso", (-4.37114061e-8, 31, -0.499998212), (1, 0, 0, 0)),
+        (
+            "Left_Leg_B01",
+            "Frame",
+            (7.49999857, 7.62939453e-6, 0.500007629),
+            (1, 0, 0, 0),
+        ),
+        (
+            "Right_Leg_B01",
+            "Frame",
+            (-7.50000048, 7.62939453e-6, 0.500007629),
+            (1, 0, 0, 0),
+        ),
+        ("Left_Arm_B01", "Torso", (14.6125088, 24.4999924, -3.07670021), (1, 0, 0, 0)),
+        ("Right_Arm_B01", "Torso", (-14.499999, 24.4999924, -2.99999619), (1, 0, 0, 0)),
+        (
+            "Right_Arm_B02",
+            "Right_Arm_B01",
+            (-4.49999905, -2.49999237, -1.43051147e-6),
+            (0.99619472, 0, 0, -0.0871557444),
+        ),
+        (
+            "Right_Turret",
+            "Right_Arm_B02",
+            (-1.14440918e-5, -15.9999619, 0.999999285),
+            (0.99619472, -6.20587812e-8, 5.42943912e-9, 0.0871557295),
+        ),
+        (
+            "Right_Turret_Barrel",
+            "Right_Turret",
+            (3.81469727e-6, -0.000144958496, 25.0000076),
+            (1, 0, -1.77638394e-15, 0),
+        ),
+        (
+            "Right_Turret_Muzzle",
+            "Right_Turret_Barrel",
+            (0.000364303589, 3.05175781e-5, 21.9999752),
+            (1, -7.74860325e-7, -1.77634985e-15, 1.37642299e-21),
+        ),
+    ]
 
 
 if __name__ == "__main__":
-    model = (
-        Path(__file__).resolve().parents[1]
-        / "rigs/standard/units/uel0001/uel0001_lod0.scm"
-    )
-    model.parent.mkdir(parents=True, exist_ok=True)
-    model.write_bytes(standard())
+    root = Path(__file__).resolve().parents[1] / "rigs"
     for i, name in enumerate(("uel0001", "ual0001")):
-        folder = Path(__file__).resolve().parents[1] / "rigs/units" / name
+        model = root / "standard/units" / name / (name + "_lod0.scm")
+        model.parent.mkdir(parents=True, exist_ok=True)
+        model.write_bytes(standard(i))
+        folder = root / "units" / name
         folder.mkdir(parents=True, exist_ok=True)
         (folder / (name + "_lod0.scm")).write_bytes(encode(gantry(i)))
         (folder / (name + ("_awalk.sca" if i else "_a001.sca"))).write_bytes(walk(i))
