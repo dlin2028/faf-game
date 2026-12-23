@@ -55,7 +55,7 @@ def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai
     mode = ''
     if watch is not None:
         require(watch in ('easy', 'adaptive', 'rush') and not ai_lead, 'invalid observer setup')
-        require(scenario in ('quarry', 'firstblood') and bots == 14, 'unsupported exhibition')
+        require(scenario in ('quarry', 'firstblood', 'marchfront') and bots == 14, 'unsupported exhibition')
         mode = f"BasinWatch='{watch}', "
     if opponent is not None:
         require(opponent in ('easy', 'adaptive', 'rush') and not ai_lead and not watch, 'invalid opponent')

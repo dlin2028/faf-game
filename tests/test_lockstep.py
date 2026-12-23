@@ -16,6 +16,12 @@ class LockstepTests(unittest.TestCase):
         self.assertNotIn('BasinWatch', match('quarry', 91, bots=14))
         self.assertNotIn('BasinWatch', match('quarry', 91, bots=14, ai_lead='adaptive'))
 
+    def test_front_opening_controllers(self):
+        game = match('marchfront', 127, bots=14, personality='rush', watch='rush')
+        self.assertIn("BasinWatch='rush'", game)
+        self.assertEqual(game.count('Human=true'), 2)
+        self.assertEqual(game.count("AIPersonality='rush'"), 14)
+
     def test_invalid_exhibition_settings(self):
         for options in (dict(scenario='delta', bots=14), dict(scenario='quarry', bots=2),
                         dict(scenario='firstblood', bots=14, ai_lead='easy')):

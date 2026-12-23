@@ -68,7 +68,7 @@ local function clearSite(brain,unit,position)
     local blocked=false
     for _,other in ipairs(near) do
         if other:GetHealth()>0 then
-            if EntityCategoryContains(categories.STRUCTURE,other) then
+            if EntityCategoryContains(categories.STRUCTURE+categories.DIRECTFIRE,other) then
                 IssueCapture({unit},other)
             else
                 IssueReclaim({unit},other)
@@ -83,8 +83,8 @@ local function world(goal)
     return {goal[1],GetSurfaceHeight(goal[1],goal[2]),goal[2]}
 end
 
-local function contest(unit)
-    if not unit.forwardSite or unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
+local function contest(unit,interrupted)
+    if not unit.forwardSite or unit:BeenDestroyed() or unit:GetHealth()<=0 or (not interrupted and not unit:IsIdleState()) then return end
     local pos=world(unit.forwardSite)
     IssueClearCommands({unit})
     if unit:CanPathTo(pos) then clearSite(unit:GetAIBrain(),unit,pos) end
@@ -323,6 +323,23 @@ function Survey(brain)
     if not brain.samples then ForkThread(monitor,brain) end
 end
 
+-- A worker on the assembly rail reserves the site before rollout.
+-- A worker already at home can start the path check on the same tick.
+local function radar(brain,unit,spec,rollout)
+    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    local ids={spec.radar}
+    local id=ids[Random(1,table.getn(ids))]
+    ForkThread(function()
+        local at={home[1],home[3]+3,0}
+        IssueClearCommands({unit})
+        unit.forwardSite=at
+        clearSite(brain,unit,world(at))
+        brain:BuildStructure(unit,id,at,false)
+        if rollout then coroutine.yield(60) end
+        continueBuild(brain,unit,id)
+    end)
+end
+
 -- At a resource-poor base the first two engineers form advance parties.
 -- Give the home crew a full economy sample before committing to a tower.
 local function defend(brain,unit,spec)
@@ -335,22 +352,11 @@ local function defend(brain,unit,spec)
         return
     end
     if mass<.8 or energy<1.05 then
-        if not spec.radar then return end
         coroutine.yield(50)
         if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
         mass,energy=efficiency(brain)
         if mass<1.5 or energy<1.5 then return end
-        local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
-        local ids={spec.radar}
-        local id=ids[Random(1,table.getn(ids))]
-        ForkThread(function()
-            local at={home[1],home[3]+3,0}
-            IssueClearCommands({unit})
-            unit.forwardSite=at
-            clearSite(brain,unit,world(at))
-            brain:BuildStructure(unit,id,at,false)
-            continueBuild(brain,unit,id)
-        end)
+        radar(brain,unit,spec)
         return
     end
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
@@ -391,6 +397,22 @@ local function restock(station,brain,spec,explore)
     end
 end
 
+local function workshop(brain,unit,id)
+    local here=unit:GetPosition()
+    local slots={{'Workshop'},{-1,-8,0},{-1,8,0},{7,0,0},{-9,0,0}}
+    local offset=brain:FindPlaceToBuild('Workshop',id,{slots},true,unit,nil,here[1],here[3])
+    if not offset then return end
+    local at={here[1]+offset[1],here[3]+offset[2],0}
+    unit.forwardSite=at
+    unit.expedition=id
+    unit.contest=contest
+    IssueClearCommands({unit})
+    clearSite(brain,unit,world(at))
+    brain:BuildStructure(unit,id,at,false)
+    coroutine.yield(60)
+    continueBuild(brain,unit,id)
+end
+
 function Deploy(unit,station)
     local brain=station:GetAIBrain()
     local army=ScenarioInfo.ArmySetup[brain.Name]
@@ -427,7 +449,16 @@ function Deploy(unit,station)
         end
     end
     if unit:GetBlueprint().BlueprintId==spec.engineer then
-        if explore then
+        local mass,energy=efficiency(brain)
+        if station.delivered==3 and brain.advanceParties==1 and mass>1.5 and energy>1.5 then
+            radar(brain,unit,spec,true)
+            explore=true
+        elseif station.delivered>3 and HasSurplus(brain) and brain:GetCurrentUnits(categories.FACTORY)<2 then
+            local choices={spec.land,spec.air}
+            local job=choices[Random(1,2)]
+            ForkThread(workshop,brain,unit,job)
+            explore=true
+        elseif explore then
             local plans={task}
             ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
         elseif army.AIPersonality=='easy' and not brain.mine then

@@ -96,11 +96,13 @@ def bot_game(server, reference, scenario, seed, factions, lead, others, opening=
         "delta": ("delta",),
         "quarry": ("delta", "quarry"),
         "firstblood": ("basin", "front", "march", "firstblood"),
+        "marchfront": ("basin", "front", "march", "marchfront"),
     }
     if independent:
         require(scenario in maps_for_match and all(n in (1, 2) for n in factions),
-                "expected Delta, First Blood or Quarry and UEF/Aeon")
-        require(scenario != "delta" or opening is not None, "independent Delta requires a timed opening")
+                "expected Delta, First Blood, March Front or Quarry and UEF/Aeon")
+        require(scenario not in ("delta", "marchfront") or opening is not None,
+                "independent Delta and March Front require timed openings")
     require(1 <= seed < 2**24 - 1, "invalid seed")
     require(opening is None or opening > 0, "invalid opening length")
     require(server.is_file() and ENGINE.is_file(), "build both server and headless")
@@ -118,7 +120,7 @@ def bot_game(server, reference, scenario, seed, factions, lead, others, opening=
     else:
         require(
             re.fullmatch(r"(scmp|x1mp)_\d{3}", scenario),
-            "expected stock map ID, delta, quarry or firstblood",
+            "expected stock map ID, delta, marchfront, quarry or firstblood",
         )
         count = 2
     if independent:
@@ -166,7 +168,7 @@ if __name__ == "__main__":
     parser.add_argument("--server", type=Path, default=ENGINE.with_name("server"))
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument(
-        "--map", default="delta", help="delta, quarry or firstblood for 8v8 or a stock map for 1v1"
+        "--map", default="delta", help="delta, marchfront, quarry or firstblood for 8v8 or a stock map for 1v1"
     )
     parser.add_argument(
         "--factions", nargs=2, type=int, choices=range(1, 5), default=(1, 2)
@@ -183,7 +185,7 @@ if __name__ == "__main__":
         type=int,
         help="stop early at this beat, skip full-game requirement",
     )
-    parser.add_argument("--independent", action="store_true", help="run First Blood, Quarry or a timed Delta opening without the installation")
+    parser.add_argument("--independent", action="store_true", help="run First Blood, Quarry or a timed Delta or March Front opening without the installation")
     args = parser.parse_args()
     bot_game(
         args.server,

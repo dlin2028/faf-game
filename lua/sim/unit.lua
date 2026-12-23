@@ -126,7 +126,7 @@ function methods:CheckBuildRestriction(bp)
     return bp and bp.BlueprintId and self:CanBuild(bp.BlueprintId)
 end
 
-function methods:OnStartBeingBuilt()
+function methods:OnCreate()
     local spec = self:GetBlueprint().Physics
     if spec.FlattenSkirt then
         local pos = self:GetPosition()
@@ -141,7 +141,7 @@ end
 local foundry = import('/lua/sim/foundry.lua')
 
 local foundations = {
-    uab2101=true, uab2104=true, uab1101=true, uab1103=true, uab0101=true, uab0102=true,
+    uab3101=true, uab2101=true, uab2104=true, uab1101=true, uab1103=true, uab0101=true, uab0102=true,
 }
 local extents = {
     ueb2101={1.1,1.15,1.1}, ueb2104={1.1,1.15,1.1},
@@ -327,7 +327,7 @@ function methods:OnStopBeingBuilt()
     local bp=self:GetBlueprint()
     local economy=bp.Economy
     local spec=Commanders[ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Faction]
-    local factory=bp.BlueprintId==spec.land or bp.BlueprintId==spec.air
+    local factory=EntityCategoryContains(categories.FACTORY,self)
     if self.glow then
         local phase=GetGameTick()-self.began
         local short=bp.BlueprintId==spec.extractor or bp.BlueprintId==spec.air
@@ -473,6 +473,12 @@ function methods:OnDecayed()
 end
 
 function methods:OnDestroy()
+    if self.product and not self.product:BeenDestroyed() and self.product:GetFractionComplete()<1 then
+        self.product:Destroy()
+    end
+    if self.welder then self.welder:Destroy() end
+    if self.branches then foundry.Disconnect(self) end
+    if self.captureSound then self.captureSound:Destroy() end
     if self.motor then self.motor:Destroy() end
     if self.loop then self.loop:Destroy() end
     if self.sound then self.sound:Destroy() end
@@ -559,11 +565,12 @@ function methods:GetCaptureCosts(target)
 end
 
 function methods:OnStartCapture()
-    if self.captureSound then self.captureSound:Destroy() end
+    if self.captureSound then return end
     self.captureSound=anchor(self)
 end
 
 function methods:OnStopCapture()
+    if self.contest then ForkThread(self.contest,self,true) end
     restoreWeapon(self)
     if self.captureSound then
         self.captureSound:Destroy()
@@ -572,7 +579,7 @@ function methods:OnStopCapture()
 end
 
 function methods:GetReclaimCosts(target)
-    if target.salvage then return target.salvage/(10*self:GetBuildRate()),0,target.salvage end
+    if target.salvage then return target.salvage*target.remaining/(10*self:GetBuildRate()),0,target.salvage end
     local costs=target:GetBlueprint().Economy
     local energy,mass=costs.BuildCostEnergy or 0,costs.BuildCostMass or 0
     return math.max(energy/10,mass/2)/self:GetBuildRate(),energy,mass
@@ -590,7 +597,11 @@ function methods:OnStartReclaim(target)
     end)
 end
 
-function methods:OnStopReclaim()
+function methods:OnStopReclaim(other)
+    if self.expedition and (not other or not self.reassigned) then
+        self.reassigned=true
+        ForkThread(self.contest,self,true)
+    end
     if self.arm and EntityCategoryContains(categories.COMMAND,self) then
         moho.manipulator_methods.Disable(self.arm)
     end
@@ -611,4 +622,11 @@ end
 
 function methods:CreateWreckageProp(excess)
     return salvage.Wreck(self,self:GetBlueprint(),1-(excess or 0))
+end
+
+-- Stop the welder before ownership changes. Destruction runs at the
+-- end of the tick, after the next pass of the construction threads.
+function methods:OnCaptured(builder)
+    if self.product then self.product.aborted=true end
+    ChangeUnitArmy(self,builder:GetArmy())
 end

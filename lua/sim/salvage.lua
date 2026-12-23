@@ -42,7 +42,10 @@ function Wreck(unit,bp,fraction)
     hull:SetMaxHealth(hp)
     hull:SetHealth(unit,hp*.9)
     hull.source=bp.BlueprintId
-    hull.salvage=bp.Economy.BuildCostMass*.9*fraction
+    -- Overkill reduces both the available mass and the time per unit
+    -- of remaining mass. Apply the loss to the yield before multiplying.
+    hull.salvage=bp.Economy.BuildCostMass*(fraction*.9)
+    hull.remaining=fraction
     hull.plume={phase=Random(),duration=100+900*Random(),scale=.25+.75*Random()}
     return hull
 end

@@ -54,7 +54,11 @@ local function restart(brain,unit,spec)
     end
     if not urgent and not released and not recovery then coroutine.yield(50) end
     if not possible() then return end
-    if not recovery and factoryReady() and not industry.HasSurplus(brain) then return end
+    while not recovery and factoryReady() and not industry.HasSurplus(brain) do
+        if not unit.freeAt then return end
+        coroutine.yield(50)
+        if not possible() then return end
+    end
     local choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
     -- An air opening with a single surviving yard first restores
     -- ground production. Other rebuilds can pick either yard.
@@ -62,7 +66,7 @@ local function restart(brain,unit,spec)
     local id=choices[Random(1,table.getn(choices))]
     ForkThread(function()
         local home=unit:GetPosition()
-        local slots={{'Factory'},{-1,2,0},{3,2,0},{-5,4,0},{7,-2,0}}
+        local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-5,4,0},{7,-2,0}}
         local pos=brain:FindPlaceToBuild('Factory',id,{slots},true,unit,nil,home[1],home[3])
         if not pos then return end
         local job={id=id,at={home[1]+pos[1],home[3]+pos[2],0}}
@@ -71,6 +75,17 @@ local function restart(brain,unit,spec)
         brain:BuildStructure(unit,id,job.at,false)
         unit.projects={list={job},brain=brain,assigned=GetGameTick()}
         unit.advance(unit)
+        -- An order placed directly under the commander requires it to
+        -- clear the site. Recheck that path before it reaches the edge.
+        if math.abs(pos[1])>1 or math.abs(pos[2])>1 then return end
+        local project=unit.projects
+        coroutine.yield(15)
+        if project and unit.projects==project and not unit:BeenDestroyed() and not unit.underway and not unit:IsIdleState() then
+            IssueClearCommands({unit})
+            if unit:CanPathTo({job.at[1],0,job.at[2]}) then
+                brain:BuildStructure(unit,id,job.at,false)
+            end
+        end
     end)
 end
 
@@ -302,9 +317,15 @@ local function aid(brain,leader)
     if not site then return end
     local crew={}
     if brain.garrison then
-        if not leader.projects and leader:IsIdleState() then table.insert(crew,leader) end
+        -- During an active alarm, a worker still leaving the factory
+        -- stays with its current job. An idle garrison can be recalled.
+        local available=not leader.freeAt or leader.freeAt<GetGameTick()
+        if available and not leader.projects and leader:IsIdleState() then table.insert(crew,leader) end
         for _,u in ipairs(brain.garrison) do
-            if not u:BeenDestroyed() and u:GetHealth()>0 then table.insert(crew,u) end
+            if not u:BeenDestroyed() and u:GetHealth()>0 and
+               (available or table.getn(u:GetCommandQueue())==0) then
+                table.insert(crew,u)
+            end
         end
     end
     local function call(name,base)

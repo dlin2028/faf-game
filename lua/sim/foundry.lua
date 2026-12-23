@@ -65,6 +65,11 @@ local function conduit(factory, supply)
                   u[3]+dz*(i*.25) + (dx*.35+(p[2]-g[2]))*offset)
         end
     end
+    supply.branches=supply.branches or {}
+    local link={station=factory,a.node}
+    for _,joint in ipairs(path) do table.insert(link,joint.node) end
+    table.insert(link,b.node)
+    table.insert(supply.branches,link)
     -- Face the preceding joint along each line segment.
     local prev=b.point
     for i=table.getn(path),1,-1 do
@@ -98,7 +103,7 @@ local function weld(site)
     local point=_c_CreateEntity(setmetatable({},entity), {})
     site.welder=point
     local cadence=math.floor(3+12*Random())
-    while site.welder and not site:BeenDestroyed() do
+    while site.welder and not site.aborted and not site:BeenDestroyed() do
         local p=site:GetPosition()
         local yaw=site:GetHeading()
         local dx=Random()*bp.SizeX-bp.SizeX/2
@@ -182,7 +187,9 @@ function Commission(station)
     ForkThread(Connect,station)
     local army=ScenarioInfo.ArmySetup[station:GetAIBrain().Name]
     local spec=Commanders[army.Faction]
-    if not army.Human then
+    -- A captured foreign yard does not accept the new owner's roster.
+    local id=station:GetBlueprint().BlueprintId
+    if not army.Human and (id==spec.land or id==spec.air) then
         ForkThread(staff,station,spec)
     end
 end
@@ -196,4 +203,17 @@ function Launch(unit,factory)
     local reach=uef and 3 or 2.75
     expansion.Deploy(unit,factory)
     return IssueMove({unit},{p[1]+reach,p[2],z})
+end
+
+function Disconnect(site)
+    for _,branch in ipairs(site.branches) do
+        for _,node in ipairs(branch) do node:Destroy() end
+        local station=branch.station
+        local key=EntityCategoryContains(categories.MASSEXTRACTION,site) and 'mines' or 'feeds'
+        if not station:BeenDestroyed() then
+            station[key]=station[key]-1
+            if station.underway then station:PriceBuild(station.underway) end
+        end
+    end
+    site.branches=nil
 end

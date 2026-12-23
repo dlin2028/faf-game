@@ -1325,10 +1325,44 @@ for team one after the second army lost its first engineer.
 The Easy match exercises resource patrols, an energy discount changing
 during production, interrupted construction and reclaiming a mobile
 enemy. The Rush and Adaptive openings include forward crews trying to
-capture structures at occupied sites. In a separate run continuing the
-Rush opening past the first casualty, the Aeon commander chose a different
-target at tick 1,145. Repeated distress calls, extended capture and reclaim,
-and normal elimination with sixteen independent bots remain unverified.
+capture structures at occupied sites. March Front continues past the first
+casualty and exercises the actual transfers.
+
+## Captures in the 8v8 March Front opening
+
+This timed regression runs sixteen Rush bots with seed 127. Both live
+peers simulate all sixteen armies. No external orders are sent. Run just
+the independent pair, run all four pairings, or add a separate unmodified
+server and replay check with the third command.
+
+```sh
+python3 tests/capture.py --pair ii
+python3 tests/capture.py
+python3 tests/capture.py --server /path/to/server
+```
+
+The test follows each structure at its original location. Its native ID
+changes on transfer, and a later unit can reuse the old ID.
+
+| Tick | Structure | From army | To army |
+| --- | --- | --- | --- |
+| 1,145 | UEF generator | 1 | 12 |
+| 1,183 | UEF generator | 1 | 12 |
+| 1,196 | Aeon generator | 2 | 7 |
+| 1,264 | Aeon generator | 2 | 5 |
+| 1,290 | UEF land factory | 1 | 12 |
+
+The unfinished engineer inside the factory disappears when it changes
+hands. Both UDP streams must include every checksum through tick 1,291.
+The peers run eight more ticks for packet delivery. The test also checks
+the extra packets, both simulations and all sixteen replay views. Every
+gameplay checksum through tick 1,299 must match the unmodified reference
+server. The opening ends at a scheduled stop with no winner.
+
+A separate full reference run reached an Aeon win after 3,406 ticks.
+The independent replay diverges at tick 1,312 during defense orders.
+Later factory production after a capture and full commander elimination
+with sixteen in-engine bots remain open.
 
 ## Quarry economic victory with sixteen native AI players
 
