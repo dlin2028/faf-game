@@ -177,6 +177,17 @@ local function probe(brain,unit,spec)
     local draw=Random(1,varied and 2 or 1)
     brain.stations=brain.stations or {MAIN=brain.buildPriority==100 and 'air' or 'land'}
     brain.stations[target.name]=varied and draw or 'rush'
+    -- The outpost checks its guard before sending individual scouts.
+    -- It can claim vehicles that are still leaving the home factory.
+    if brain.mobilize and target.dist<100*100 then
+        ForkThread(function()
+            coroutine.yield(varied and draw==1 and 2 or 3)
+            while true do
+                brain.mobilize(target.position)
+                coroutine.yield(50)
+            end
+        end)
+    end
     if brain.dispatch and target.dist<100*100 then
         ForkThread(function()
             local delay=12
@@ -413,6 +424,7 @@ local function tower(brain,unit,blueprint,rollout,reserve)
             end
         end
     end
+    unit.towerPlan=blueprint
     local ids={blueprint}
     local id=ids[Random(1,table.getn(ids))]
     ForkThread(function()
@@ -477,7 +489,22 @@ local function defend(brain,unit,spec)
         end
         if easy then
             if mass<1 or energy<2 then return end
-        elseif mass<1.5 or energy<1.5 then return end
+        elseif mass<1.5 or energy<1.5 then
+            -- An idle engineer returns to the defense queue on each
+            -- survey. Rejoin after other work started on the prior pass.
+            local function rescan()
+                coroutine.yield(50)
+                if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.underway or unit.forwardSite then return end
+                local m,e=efficiency(brain)
+                if m>.9 and e>1.2 then
+                    tower(brain,unit,spec.flak)
+                else
+                    ForkThread(rescan)
+                end
+            end
+            ForkThread(rescan)
+            return
+        end
         tower(brain,unit,spec.radar)
         return
     end
@@ -503,11 +530,17 @@ local function produce(station,brain,spec)
         if not worker:BeenDestroyed() and worker:GetHealth()>0 then count=count+1 end
     end
     local hands=brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)-count
-    local orders={(hands>=3 or TrainingEngineer(brain)) and spec.scout or spec.engineer}
+    local training=TrainingEngineer(brain)
+    local orders={(hands>=3 or training) and spec.scout or spec.engineer}
     -- Contact promotes armor above scouting, but it still competes
     -- with engineers when the crew is below its target strength.
     local mass,energy=efficiency(brain)
-    if ScenarioInfo.ArmySetup[brain.Name].AIPersonality~='easy' and brain.hostile and mass>=.7 and energy>=1.05 then
+    -- The hangar can add a fourth worker while land production moves
+    -- on to vehicles. It cannot build a scout or tank from this roster.
+    if station:GetBlueprint().BlueprintId==spec.air then
+        if hands>3 or training then return end
+        orders={spec.engineer}
+    elseif ScenarioInfo.ArmySetup[brain.Name].AIPersonality~='easy' and brain.hostile and mass>=.7 and energy>=1.05 then
         if hands>=3 then orders={} end
         table.insert(orders,spec.tank)
     end
@@ -556,6 +589,10 @@ standby=function(brain,unit,spec,retry)
             end
             ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec,false,resume)
             return
+        elseif retry=='yard' and m>.9 and e>1.2 and brain:GetEconomyIncome('MASS')>.5 and
+               brain:GetEconomyIncome('ENERGY')>15 and brain:GetCurrentUnits(categories.RADAR)==0 then
+            tower(brain,unit,spec.radar,false,true)
+            return
         elseif m>(retry and 1.1 or 1.5) and e>1.1 and (retry=='radar' or brain:GetCurrentUnits(categories.FACTORY)<2) then
             local function evaluate()
                 local landOnly=brain.reservingAir or retry=='radar'
@@ -582,6 +619,14 @@ standby=function(brain,unit,spec,retry)
             evaluate()
             return
         elseif m>=1 and e>1.05 then
+            -- A reservation counts even before its builder reaches the site.
+            for _,member in ipairs(brain.garrison or {}) do
+                if member~=unit and not member:BeenDestroyed() and member.towerPlan==spec.flak
+                   and (member.underway or member.forwardSite) then
+                    ForkThread(standby,brain,unit,spec,retry)
+                    return
+                end
+            end
             tower(brain,unit,spec.flak,false,true)
             return
         elseif retry then
@@ -603,9 +648,10 @@ function Deploy(unit,station)
         table.insert(brain.recon,1,unit)
     end
     -- Send up to two advance parties when the survey found no deposits.
-    local explore=table.getn(brain.expansion or {})==0 or (army.AIPersonality~='easy' and
-        (station.delivered==1 or (station.delivered==2 and nextBase(brain))))
-    if table.getn(brain.expansion or {})>0 then
+    local land=station:GetBlueprint().BlueprintId==spec.land
+    local explore=land and (table.getn(brain.expansion or {})==0 or (army.AIPersonality~='easy' and
+        (station.delivered==1 or (station.delivered==2 and nextBase(brain)))))
+    if land and table.getn(brain.expansion or {})>0 then
         local base=nextBase(brain)
         -- A lost advance party frees its worker slot. Keep its marker
         -- reserved and send the replacement to the next unclaimed site.

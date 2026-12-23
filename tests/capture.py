@@ -1,64 +1,11 @@
 """Verify a full 16-bot March Front battle, including cross-faction captures."""
-import argparse
-from hashlib import sha256
 import json
-from pathlib import Path
-import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tools import catalog, lockstep, review
-from tools.bot_game import bot_game, results
-from tools.lockstep import ROOT, require
+from march_battle import require, run_battle
 
-# Measured with the original game on unmodified server 3b137b2cb. Beat
-# zero is checked separately because it includes the role's catalog.
+# Measured on the unmodified server at revision 3b137b2cb with the original game.
 LAST = 3405
-VERDICTS = [(n, "victory" if n % 2 == 0 else "defeat", LAST) for n in range(1, 17)]
 GAMEPLAY = "2f0df51402b9231722e0091956e4d4375481cf271687d317a275ae1a41a0d12d"
-
-
-def verify_trace(peer, role, reference, *, live=False):
-    # The network peers also exchange a final non-advancing tick.
-    trace = lockstep.digests(peer / "digests", LAST + int(live))
-    if role:
-        require(trace[0] == catalog.verify(role, ROOT if role == "i" else reference), "raw rules changed")
-    rows = "".join(f"{n} {trace[n]}\n" for n in range(1, LAST + 1))
-    require(sha256(rows.encode()).hexdigest() == GAMEPLAY, "drift from native server")
-
-
-def offline(server, reference, role):
-    run = bot_game(server, reference, "marchfront", 127, (1, 2), "rush", "rush",
-                   independent=role == "i")
-    verify_trace(run, role, reference)
-    require(results(run / "out/server.log") == VERDICTS, "wrong offline army results")
-
-
-def network(pair, reference):
-    inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
-    run = lockstep.play(
-        ROOT / ".runs/basin-peer", inits, "marchfront", seed=127, bots=14,
-        factions=(1, 2), personality="rush", watch="rush", last=LAST + 40,
-        pace=7, timeout=120, negotiate=pair[0] != pair[1],
-    )
-    report = json.loads((run / "report.json").read_bytes())
-    require(report["ended"] and report["ticks"] == LAST + 2, "expected a natural finish")
-    require(report["winner"] == 2 and report["decided"] == LAST, "wrong result")
-    require(report["native_ai"] == 16 and report["sources"] == 2 and not report["commands"],
-            "expected 16 native armies without player input")
-    for name, role in zip(("offer", "answer"), pair):
-        peer = run / name
-        log = (peer / "sim.log").read_text(errors="replace")
-        for seat in (1, 2):
-            require(log.count(f"BASIN native AI {seat} rush") == 1, "wrong seat controller")
-        require(results(peer / "sim.log") == VERDICTS, "wrong live army results")
-        verify_trace(peer, None if report["negotiated"] else role, reference, live=True)
-    review.review(run, reference)
-    for name in ("offer", "answer"):
-        for army in range(16):
-            require(results(run / name / f"army{army}/sim.log") == VERDICTS,
-                    "replayed army verdicts changed")
-    check_captures(run / "offer")
-    print(f"PASS {pair} March Front, 16 native bots, team 2 wins at tick {LAST}")
 
 
 def check_captures(peer):
@@ -148,13 +95,4 @@ def check_captures(peer):
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
-    parser.add_argument("--pair", choices=("ii", "rr", "ir", "ri"))
-    parser.add_argument("--server", type=Path, help="also verify on an unmodified offline server")
-    args = parser.parse_args()
-    if args.server:
-        for role in dict.fromkeys(args.pair or "ir"):
-            offline(args.server, args.reference, role)
-    for pair in [args.pair] if args.pair else ("ii", "rr", "ir", "ri"):
-        network(pair, args.reference)
+    run_battle(__doc__, "rush", 127, LAST, GAMEPLAY, check_captures)

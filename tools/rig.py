@@ -128,6 +128,22 @@ def fitter(faction):
     return encode(joints, {'Frame': (.99999994, 8.4293696e-8, 0, 0)})
 
 
+def lift():
+    """Uniform descent from the hangar rail toward the south ramp.
+
+    The attached engineer inherits the lift's small pitch. Keep this
+    single-precision bearing through release to preserve its velocity.
+    """
+    track = b'Rail\0\0\0\0'
+    frames = 6
+    data = pack('<4sIIf4I', b'ANIM', 5, frames, .5, 1, 32, 40, 44)
+    data += track + pack('<i7f', -1, 0, 0, 0, 1, 0, 0, 0)
+    for step in range(frames):
+        height = 1.35 - .15264375 * step
+        data += pack('<fI7f', step / 10, 0, 0, height, 0, 1, 8.42937027e-8, 0, 0)
+    return data
+
+
 def hangar():
     """Raise the attached engineer above the air factory deck."""
     return encode([('Base', -1, (0, 0, 0)), ('Rail', 0, (0, 1.35002556, 0)),
@@ -168,6 +184,7 @@ def yard(faction):
 
 if __name__ == '__main__':
     destination = Path(__file__).resolve().parents[1] / 'lua'
+    (destination / 'lift.sca').write_bytes(lift())
     (destination / 'hangar.scm').write_bytes(hangar())
     (destination / 'sentry.scm').write_bytes(sentry())
     (destination / 'pump.scm').write_bytes(pump())

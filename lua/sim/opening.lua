@@ -121,13 +121,17 @@ local function restart(brain,unit,spec,continuing,followup)
                     end
                     return
                 end
-                local function survey()
+                -- The first pass still follows the previous order's idle
+                -- check. Later surveys own a fresh thread before the wait.
+                local function survey(resumed)
                     if unit.projects or not possible() then return end
                     if industry.CanRetry(brain) then
-                        ForkThread(choose)
+                        if resumed and not followup then choose() else ForkThread(choose) end
                     else
-                        coroutine.yield(50)
-                        ForkThread(survey)
+                        ForkThread(function()
+                            coroutine.yield(50)
+                            survey(true)
+                        end)
                     end
                 end
                 survey()
@@ -246,9 +250,9 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
         end
         -- The next assignment gets its own thread after the queue check.
         -- This orders its draw after welders already on duty.
-        coroutine.yield(7)
+        coroutine.yield(10)
         ForkThread(function()
-            coroutine.yield(10)
+            coroutine.yield(7)
             tryAgain()
         end)
     end
@@ -511,6 +515,7 @@ local function aid(brain,leader)
         local available=not leader.freeAt or leader.freeAt<GetGameTick() or (withoutYard and delay and delay>=7 and delay<=9)
         -- Workers respond to structure threats too. The commander needs
         -- a surface threat and can be redirected during a previous call.
+        if leader.responding and not leader.projects and leader:IsIdleState() then leader.responding=nil end
         if available and not leader.responding and not leader.recalled and not leader.projects and (leader:IsIdleState() or brain.sent) and
            brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1 then
             table.insert(crew,leader)
@@ -604,19 +609,23 @@ end
 
 local function muster(brain)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
-    coroutine.yield(51)
-    while true do
+    local function mobilize(base)
         local selected={}
         for _,u in ipairs(brain:GetListOfUnits(categories.MOBILE*categories.LAND-categories.ENGINEER,false)) do
-            if not u:BeenDestroyed() and u:GetHealth()>0 and u:GetFractionComplete()==1 and not u.guarding and not u.scouting then
+            if not u:BeenDestroyed() and u:GetHealth()>0 and u:GetFractionComplete()==1
+               and not u.guarding and not u.scouting and VDist3(base,u:GetPosition())<100 then
                 table.insert(selected,u)
             end
         end
         if table.getn(selected)>=5 then
             for _,u in ipairs(selected) do u.guarding=true end
-            ForkThread(hold,brain,selected,home)
+            ForkThread(hold,brain,selected,base)
         end
+    end
+    brain.mobilize=mobilize
+    while true do
         coroutine.yield(51)
+        mobilize(home)
     end
 end
 

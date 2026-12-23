@@ -1,35 +1,11 @@
-"""Check a vehicle capture and two promotions during a timed Adaptive 8v8 opening."""
-import argparse
-from hashlib import sha256
+"""Verify ownership, promotion and construction in a complete Adaptive 8v8 battle."""
 import json
-from pathlib import Path
-import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from tools import catalog, lockstep, review
-from tools.bot_game import bot_game
-from tools.lockstep import ROOT, require
+from march_battle import require, run_battle
 
-# Original files on the unmodified server, revision 3b137b2cb. Tick zero
-# authenticates each catalog separately and is excluded from this digest.
-LAST = 3108
-GAMEPLAY = "36c8efc6b6ca55f8c50409a11090916512a8d2347426514daf93878ce564da81"
-
-
-def trace(peer, rules=None):
-    values = lockstep.digests(peer / "digests", LAST)
-    if rules is not None:
-        require(values[0] == rules, "wrong rules digest")
-    data = "".join(f"{t} {values[t]}\n" for t in range(1, LAST + 1))
-    require(sha256(data.encode()).hexdigest() == GAMEPLAY, "Adaptive opening differs from server")
-    return values
-
-
-def offline(server, reference, role):
-    rules = catalog.verify(role, ROOT if role == "i" else reference)
-    run = bot_game(server, reference, "marchfront", 91, (1, 2), "adaptive", "adaptive",
-                   LAST, independent=role == "i")
-    return trace(run, rules)
+# Measured on the unmodified server at revision 3b137b2cb with the original game.
+LAST = 4152
+GAMEPLAY = "48960ccce1b8801c8d011fca45615aa316d2610a5d9238ccf077ddc047cf1d0b"
 
 
 def check_transfer(peer):
@@ -81,6 +57,13 @@ def check_bases(peer):
             2420: (18.5, 43.5, 1565.4, .35),
             2421: (18.5, 43.5, 1463.2, .35),
         },
+        (16, "uab3101"): {
+            3535: (116.5, 112.5, 4.3, .43),
+        },
+        (12, "ual0101"): {
+            3630: (108.5, 81.5, 20, 1),
+            3800: (70.2, 68.2, 20, 1),
+        },
         (16, "ual0101"): {
             2760: (111.5, 114.4, 20, 1),
             2800: (112.5, 115.7, 20, 1),
@@ -103,40 +86,32 @@ def check_bases(peer):
                 entity = matches[0]
 
 
-def network(pair, reference):
-    inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
-    run = lockstep.play(
-        ROOT / ".runs/basin-peer", inits, "marchfront", seed=91, bots=14,
-        factions=(1, 2), personality="adaptive", watch="adaptive", last=LAST - 8,
-        drain=8, pace=7, timeout=120, negotiate=pair[0] != pair[1],
-    )
-    report = json.loads((run / "report.json").read_bytes())
-    require(not report["ended"] and report["ticks"] == LAST + 1, "wrong opening length")
-    require(report["native_ai"] == 16 and report["sources"] == 2 and not report["commands"],
-            "expected 16 native bots and two network sources")
-    for name, role in zip(("offer", "answer"), pair):
-        peer = run / name
-        log = (peer / "sim.log").read_text(errors="replace")
-        for seat in (1, 2):
-            require(log.count(f"BASIN native AI {seat} adaptive") == 1, "incorrect AI assignment")
-        rules = catalog.verify(role, ROOT if role == "i" else reference)
-        trace(peer, None if report["negotiated"] else rules)
-    review.review(run, reference)
-    for name in ("offer", "answer"):
-        check_transfer(run / name)
-        check_bases(run / name)
-    print(f"PASS {pair} Adaptive opening through tick {LAST}, captured tank promotes at tick 1710")
+def check_hangar(peer):
+    # The first worker descends on the platform before driving south.
+    # The hangar takes a second order while the land line makes scouts.
+    path = {3919: (12.8, 91.5), 3924: (12.2, 91.5), 3945: (12, 94.2), 3958: (12, 96.1)}
+    with (peer / "army12/view.jsonl").open() as stream:
+        next(stream)
+        worker = None
+        for tick in range(max(path) + 1):
+            row = next(stream)
+            if tick not in path:
+                continue
+            frame = json.loads(row)
+            require(frame["beat"] == tick, "hangar frame missing")
+            units = [u for u in frame["own"] if u[1] == "uel0105" and u[2] == 18.5]
+            ready = [u[0] for u in units if tuple(u[3:5]) == path[tick] and u[7] == 1]
+            require(len(ready) == 1 and worker in (None, ready[0]), "engineer rollout drift")
+            worker = ready[0]
+        require(any(u[0] != worker and u[4] == 91.5 and u[7] == 0 for u in units),
+                "missing second hangar engineer")
+
+
+def check_battle(peer):
+    check_transfer(peer)
+    check_bases(peer)
+    check_hangar(peer)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pair", choices=("rr", "ii", "ir", "ri"))
-    parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
-    parser.add_argument("--server", type=Path, help="also run the unmodified offline server and replays")
-    args = parser.parse_args()
-    pairs = [args.pair] if args.pair else ["rr", "ii", "ir", "ri"]
-    if args.server:
-        for role in sorted(set("".join(pairs))):
-            offline(args.server, args.reference, role)
-    for pair in pairs:
-        network(pair, args.reference)
+    run_battle(__doc__, "adaptive", 91, LAST, GAMEPLAY, check_battle)

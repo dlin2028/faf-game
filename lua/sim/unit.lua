@@ -302,6 +302,15 @@ function methods:OnStopBuild(target)
             if self:BeenDestroyed() or unit:BeenDestroyed() then return end
             self:SetBusy(true)
             self:SetBlockCommandQueue(true)
+            -- Keep the vehicle attached during the five-tick descent.
+            -- It can start down the ramp only once the deck catches it.
+            if self:GetBlueprint().BlueprintId==Commanders[1].air then
+                local lift=CreateAnimator(self)
+                lift:PlayAnim('/lua/lift.sca',false)
+                coroutine.yield(6)
+                if self:BeenDestroyed() or unit:BeenDestroyed() then return end
+                moho.manipulator_methods.Destroy(lift)
+            end
             foundry.Release(unit)
             self:DetachAll('Rail')
             -- The yard checks the exit lane once every four ticks.
@@ -351,6 +360,9 @@ function methods:OnStopBeingBuilt()
             self.loop = anchor(self)
             if bp.BlueprintId==spec.generator or bp.BlueprintId==spec.extractor then ForkThread(foundry.Feed,self) end
         end
+    elseif bp.BlueprintId==spec.flak then
+        self:InitIntel(self:GetArmy(),'Vision',bp.Intel.VisionRadius)
+        self:EnableIntel('Vision')
     elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout or bp.BlueprintId==spec.tank then
         self:SetProductionActive(true)
         if bp.BlueprintId==Commanders[1].engineer then
@@ -542,6 +554,8 @@ end
 
 function methods:OnKilled(instigator,kind,excess)
     credit(instigator,self)
+    -- Remove adjacency on the killing blow, before delayed wreckage.
+    if self.branches then foundry.Disconnect(self) end
     if self.sound then
         self.sound:Destroy()
         self.sound=nil

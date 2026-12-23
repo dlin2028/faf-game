@@ -244,11 +244,13 @@ end
 Assist=expansion.Assist
 
 function Launch(unit,factory)
-    local uef=factory:GetBlueprint().BlueprintId==Commanders[1].land
+    local id=factory:GetBlueprint().BlueprintId
+    local uef=id==Commanders[1].land
     local p=factory:GetPosition()
     local z=p[3]+(uef and 0 or .35)
     local reach=uef and 3 or 2.75
     expansion.Deploy(unit,factory)
+    if id==Commanders[1].air then return IssueMove({unit},{p[1],p[2],p[3]+3}) end
     return IssueMove({unit},{p[1]+reach,p[2],z})
 end
 

@@ -1,12 +1,23 @@
 -- Represent the collision deck as horizontal strips between height samples.
-local function deck(uef)
+local function deck(uef,air)
     local faces={}
     local function strip(x0,x1,z0,z1,h0,h1)
         for _,z in ipairs({z0,z1}) do
             for _,point in ipairs({x0,z,h0,x1,z,h1}) do table.insert(faces,point) end
         end
     end
-    if uef then
+    if air then
+        if not uef then return end
+        strip(-1.6,2,-2,1.6,.18,.18)
+        strip(-1.75,-1.6,-2,1.6,0,.18)
+        for _,edge in ipairs({{1.6,.18},{1.75,0}}) do
+            for _,x in ipairs({-2,2}) do
+                table.insert(faces,x)
+                table.insert(faces,edge[1])
+                table.insert(faces,edge[2])
+            end
+        end
+    elseif uef then
         strip(-1.1,1.1,-1.6,1.9,.5,.5)
         strip(-2,-1.1,-1.6,1.9,0,.5)
         strip(1.1,2,-1.6,1.9,.5,0)
@@ -208,7 +219,7 @@ function registerIndustry(faction)
             SizeX=size[1], SizeY=size[2], SizeZ=size[3],
             StrategicIconName=air and 'icon_factory1_air' or 'icon_factory1_land',
             Footprint={SizeX=5,SizeZ=5},
-            Physics={MotionType='RULEUMT_None', RaisedPlatforms=not air and deck(uef) or nil,
+            Physics={MotionType='RULEUMT_None', RaisedPlatforms=deck(uef,air),
                      BuildOnLayerCaps={LAYER_Land=true}, FlattenSkirt=true,
                     SkirtOffsetX=-1.5, SkirtOffsetZ=-1.5, SkirtSizeX=8, SkirtSizeZ=8},
         }

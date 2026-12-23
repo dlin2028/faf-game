@@ -9,10 +9,13 @@ import {chromium} from 'playwright-core';
 const pair=process.argv[2]??'ii';
 const scenario=process.argv[3]??'firstblood';
 const quarry=scenario==='quarry', front=scenario==='marchfront';
+const adaptive=process.argv[4]==='adaptive';
+if (process.argv[4]) assert.ok(front && adaptive,'expected marchfront adaptive');
+const options=adaptive?['--allies','adaptive','--seed','91']:[];
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
-const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',front?'3600':'1300',
-  '--pace','32','--watch',scenario],{stdio:['ignore','pipe','inherit']});
+const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',adaptive?'4400':front?'3600':'1300',
+  '--pace','32','--watch',scenario,...options],{stdio:['ignore','pipe','inherit']});
 const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
 const done=once(child,'close');
 try {
@@ -90,6 +93,17 @@ try {
     await page.screenshot({path:run+'/clash.png'});
     await at('05:28');
     await page.screenshot({path:run+'/last-stand.png'});
+    if(adaptive) {
+      await page.keyboard.press('Space');
+      await at('05:54');
+      await page.screenshot({path:run+'/defense.png'});
+      await page.mouse.wheel(0,570);
+      await at('06:25');
+      await page.screenshot({path:run+'/guard.png'});
+      await page.keyboard.press('Space');
+      await at('06:48');
+      await page.screenshot({path:run+'/final.png'});
+    }
   }
   await page.locator('#result').waitFor({state:'visible',timeout:20000});
   await page.screenshot({path:run+'/result.png'});
@@ -106,7 +120,7 @@ try {
   assert.equal(report.map,scenario);
   assert.equal(report.native_ai,16);
   assert.equal(report.commands,0);
-  assert.equal(report.decided,quarry?898:front?3405:1115);
+  assert.equal(report.decided,quarry?898:adaptive?4152:front?3405:1115);
   assert.equal(report.ended,true);
   assert.equal(report.differences,0);
   assert.deepEqual(report.desync_reports,[0,0]);
