@@ -30,7 +30,7 @@ function registerIndustry(faction)
         BlueprintId=Commanders[faction].extractor, Source='/lua/factories.lua',
         Categories={'ALLUNITS','STRUCTURE','TECH1','SELECTABLE','VISIBLETORECON',
                     'MASSEXTRACTION','MASSPRODUCTION','INDUSTRY'..faction},
-        Defense={ArmorType='Building', MaxHealth=600, Health=600},
+        Defense={ArmorType='Building', EconomyThreatLevel=1000, MaxHealth=600, Health=600},
         Economy={BuildCostEnergy=360, BuildCostMass=36, BuildTime=60, BuildRate=10,
                  ProductionPerSecondMass=2, MaintenanceConsumptionPerSecondEnergy=2},
         General={UnitName='Pump', Category='Economy'},
@@ -47,7 +47,7 @@ function registerIndustry(faction)
         BlueprintId=Commanders[faction].guard,Source='/lua/factories.lua',
         Categories={'ALLUNITS','STRUCTURE','LAND','DEFENSE','TECH1','SELECTABLE',
                     'VISIBLETORECON','INDUSTRY'..faction},
-        Defense={ArmorType='Building',MaxHealth=1300,Health=1300},
+        Defense={ArmorType='Building',MaxHealth=1300,Health=1300,SurfaceThreatLevel=6,EconomyThreatLevel=3},
         Economy={BuildCostEnergy=2000,BuildCostMass=250,BuildTime=250},
         StrategicIconName='icon_structure1_directfire',
         General={UnitName='Sentry',Category='Defense'},
@@ -58,9 +58,16 @@ function registerIndustry(faction)
                  FlattenSkirt=false,SkirtOffsetX=0,SkirtOffsetZ=0,SkirtSizeX=1,SkirtSizeZ=1},
     }
     local hp = uef and 150 or 120
+    local id=Commanders[faction].engineer
+    local frame='/lua/fitter'..faction..'_mesh'
+    RegisterMeshBlueprint {
+        BlueprintId=frame, Source=frame..'.bp',
+        LODs={{MeshName='/units/'..id..'/'..id..'_lod0.scm', LODCutoff=200}},
+    }
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].engineer, Source='/lua/factories.lua',
-        Display={MeshBlueprint='/lua/marshal_mesh',UniformScale=1,SpawnRandomRotation=not uef},
+        AI={TargetBones=uef and {"Turret"} or {"Panel_01","Panel_02","Panel_03","Panel_04"}},
+        Display={MeshBlueprint=frame,UniformScale=uef and .075 or .08,SpawnRandomRotation=not uef},
         Categories={'ALLUNITS','LAND','MOBILE','ENGINEER','CONSTRUCTION','TECH1','SELECTABLE','VISIBLETORECON'},
         Defense={ArmorType='Normal',MaxHealth=hp,Health=hp},
         Economy={BuildRate=5,StorageMass=10,BuildTime=260,BuildCostEnergy=260,BuildCostMass=52,MaxBuildDistance=5,
@@ -73,6 +80,7 @@ function registerIndustry(faction)
                  MaxSteerForce=uef and 15 or 1000,Elevation=uef and 0 or .5,DragCoefficient=.2,MaxBrake=1.9,
                  MaxSpeed=1.9,MaxAcceleration=1.9,MaxSpeedReverse=uef and 1.5 or 0,TurnRate=120},
         Footprint={SizeX=1,SizeZ=1},
+        CollisionOffsetY=-.25,CollisionOffsetZ=uef and -.1 or 0,SelectionSizeX=.4,SelectionSizeZ=.4,
         SizeX=uef and .7 or .8,SizeY=uef and .8 or .7,SizeZ=uef and .6 or .8, Intel={VisionRadius=18},
         StrategicIconName='icon_land1_engineer',
     }
@@ -89,7 +97,7 @@ function registerIndustry(faction)
             BlueprintId=Commanders[faction][domain], Source='/lua/factories.lua',
             Categories={'ALLUNITS','STRUCTURE','FACTORY','RALLYPOINT','TECH1','SELECTABLE',
                 'VISIBLETORECON',air and 'AIR' or 'LAND','INDUSTRY'..faction},
-            Defense={ArmorType='Building', MaxHealth=hull.hp,Health=hull.hp},
+            Defense={ArmorType='Building', EconomyThreatLevel=3, MaxHealth=hull.hp,Health=hull.hp},
             Economy={BuildCostEnergy=air and 2400 or 2100, BuildCostMass=air and 210 or 240,
                      BuildTime=300, BuildRate=20, StorageMass=80,
                      BuildableCategory={air and 'AIR MOBILE TECH1' or 'LAND MOBILE TECH1'}},

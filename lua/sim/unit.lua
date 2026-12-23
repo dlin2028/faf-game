@@ -27,8 +27,8 @@ local function scan(site,builder, one, two, dx, dz, width, height, depth)
     local sign = builder:GetPosition()[axis]<p[axis] and -1 or 1
     local x, z = p[1]+.5*width*dx, p[3]+.5*depth*dz
     local tx, tz = width*math.abs(dz), depth*math.abs(dx)
-    coroutine.yield(8)
-    while site.markers do
+    if GetGameTick()==site.poured then coroutine.yield(8) end
+    while site.markers and not site:BeenDestroyed() and not one:BeenDestroyed() do
         local level = ceiling - height * site:GetFractionComplete()
         for _, spark in ipairs(two and {one,two} or {one}) do
             Warp(spark, {x+.5*sign*tx, level, z+.5*sign*tz})
@@ -41,6 +41,9 @@ local function scan(site,builder, one, two, dx, dz, width, height, depth)
 end
 
 local function assemble(site, builder, width, height, depth)
+    -- A single scaffold carries a pair of welding tips per commander or a
+    -- single tip per engineer. A builder can leave before the site finishes.
+    local assist=site.markers~=nil
     local p, b = site:GetPosition(), builder:GetPosition()
     local dx, dz = b[1]-p[1], b[3]-p[3]
     if math.abs(dx) > math.abs(dz) then
@@ -48,9 +51,11 @@ local function assemble(site, builder, width, height, depth)
     else
         dx, dz = 0, dz > 0 and 1 or -1
     end
-    site.markers = {}
-    site.poured=GetGameTick()
-    marker(site, Plane, 0,0,0)
+    if not assist then
+        site.markers = {}
+        site.poured=GetGameTick()
+        marker(site, Plane, 0,0,0)
+    end
     local tx, tz = width*math.abs(dz), depth*math.abs(dx)
     if b[1]<p[1] then tx=-tx end
     if b[3]<p[3] then tz=-tz end
@@ -58,7 +63,9 @@ local function assemble(site, builder, width, height, depth)
     local start=single and 0 or 1
     local left = marker(site, Seam, .5*(width*dx+start*tx),0,.5*(depth*dz+start*tz))
     local right = not single and marker(site, Seam, .5*(width*dx-tx),0,.5*(depth*dz-tz))
+    builder.tips={left,right}
     ForkThread(scan, site, builder, left, right, dx, dz, width, height, depth)
+    if assist then return end
     coroutine.yield(1)
     if not site.markers then return end
     local shell = marker(site, Frame, 0,-height,0)
@@ -67,17 +74,24 @@ local function assemble(site, builder, width, height, depth)
     if not site.markers then return end
     shell:SetVelocity(0,0,0)
     coroutine.yield(3)
-    while site.markers do
-        local offset = height * (1 - site:GetFractionComplete())
-        marker(site, Plane, 0,offset,0, shell)
+    local last
+    while site.markers and not site:BeenDestroyed() do
+        local progress=site:GetFractionComplete()
+        if not last or progress>last then
+            local offset = height * (1 - progress)
+            marker(site, Plane, 0,offset,0, shell)
+            last=progress
+        end
         coroutine.yield(12)
     end
 end
 
 local function base(site, builder)
-    site.began = GetGameTick()
+    local joined=site.began
+    site.began = joined or GetGameTick()
     builder.beam = anchor()
     Warp(builder.beam, site:GetPosition())
+    if joined then return end
     coroutine.yield(1)
     local glow = site:CreateProjectile(Foundation)
     glow:SetOrientation(site:GetOrientation(), true)
@@ -111,13 +125,14 @@ end
 local foundry = import('/lua/sim/foundry.lua')
 
 function methods:OnStartBuild(site)
+    self.underway=site
     self.forwardSite=nil
     local plan = site:GetBlueprint().Economy
     local duration = plan.BuildTime / self:GetBuildRate()
     self:SetConsumptionPerSecondMass(plan.BuildCostMass / duration)
     self:SetConsumptionPerSecondEnergy(plan.BuildCostEnergy / duration * (1-(self.feeds or 0)/64))
     self:SetConsumptionActive(true)
-    if site:GetBlueprint().Physics.FlattenSkirt and not site.pad then
+    if site:GetBlueprint().Physics.FlattenSkirt and (not site.pad or self:GetBlueprint().BlueprintId==Commanders[1].id) then
         local surface = pavings[Random(1, table.getn(pavings))]
         site.pad = {pattern=surface, turn=Random(1,4)}
     end
@@ -135,6 +150,13 @@ function methods:OnStartBuild(site)
 end
 
 function methods:OnPrepareArmToBuild()
+    if self:GetBlueprint().Defense.ArmorType=='Pilot' and self:GetWeaponCount()>0 then
+        local gun=self:GetWeapon(1)
+        gun:SetEnabled(false)
+        gun.aim:SetEnabled(false)
+        moho.manipulator_methods.SetPrecedence(self.arm,20)
+        self.arm:SetHeadingPitch(gun.aim:GetHeadingPitch())
+    end
     if not self.arm then return end
     if self:GetBlueprint().BlueprintId==Commanders[1].engineer then
         ForkThread(function()
@@ -146,12 +168,31 @@ function methods:OnPrepareArmToBuild()
     end
 end
 
-function methods:OnStopBuild()
+-- An interrupted factory resets its rally point after nine ticks, including
+-- when the commander resumes the same structure as a repair in the meantime.
+function methods:OnStopBuild(target)
+    self.underway=nil
+    if target and target:GetFractionComplete()<1 and EntityCategoryContains(categories.FACTORY,target) and not ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Human then
+        ForkThread(function()
+            coroutine.yield(10)
+            if not target:BeenDestroyed() then
+                IssueClearFactoryCommands({target})
+                IssueFactoryRallyPoint({target},target:GetPosition())
+            end
+        end)
+    end
+    if self:GetBlueprint().Defense.ArmorType=='Pilot' and self:GetWeaponCount()>0 then
+        local gun=self:GetWeapon(1)
+        moho.manipulator_methods.SetPrecedence(self.arm,0)
+        gun:SetEnabled(true)
+        gun.aim:SetEnabled(true)
+        gun.aim:SetHeadingPitch(self.arm:GetHeadingPitch())
+    end
     if self.arm then moho.manipulator_methods.Disable(self.arm) end
     local site = self.project
-    if site and site.markers then
-        site.markers[2]:Destroy()
-        if site.markers[3] and self:GetBlueprint().BlueprintId~=Commanders[1].engineer then site.markers[3]:Destroy() end
+    if site and site.markers and self.tips then
+        for _,t in ipairs(self.tips) do t:Destroy() end
+        self.tips=nil
         self.project = nil
     end
     if self.beam then
@@ -162,7 +203,7 @@ function methods:OnStopBuild()
         self.sound:Destroy()
         self.sound = nil
     end
-    if site and site.markers then
+    if site and site.markers and site:GetFractionComplete()>=1 then
         local active = site.markers
         site.markers = nil
         -- Retire the remaining scaffold after the builders finish this tick.
@@ -175,9 +216,9 @@ function methods:OnStopBuild()
             end
         end)
     end
-    self:SetConsumptionActive(false)
-    self:SetConsumptionPerSecondMass(0)
     self:SetConsumptionPerSecondEnergy(0)
+    self:SetConsumptionPerSecondMass(0)
+    self:SetConsumptionActive(false)
     if self.product and not self.product:BeenDestroyed() then
         local unit=self.product
         self.product=nil
@@ -220,7 +261,7 @@ function methods:OnStopBeingBuilt()
     elseif bp.BlueprintId==spec.engineer then
         self:SetProductionActive(true)
         if bp.BlueprintId==Commanders[1].engineer then
-            self.arm=CreateBuilderArmController(self,'pivot','tool',0)
+            self.arm=CreateBuilderArmController(self,'Turret','Turret_Barrel',0)
             self.arm:SetAimingArc(-180,180,360,-90,90,360)
             moho.manipulator_methods.Disable(self.arm)
         end
@@ -321,6 +362,7 @@ function methods:OnKilled()
 end
 
 function methods:OnMotionHorzEventChange(now,old)
+    if self:GetHealth()<=0 then return end
     local id=self:GetBlueprint().BlueprintId
     if id~=Commanders[1].engineer and id~=Commanders[2].engineer then return end
     local moving=now=='TopSpeed' or now=='Cruise'
@@ -330,4 +372,12 @@ function methods:OnMotionHorzEventChange(now,old)
         self.motor:Destroy()
         self.motor=nil
     end
+end
+
+-- The engine calls both stop and failure on an interrupted mobile build.
+-- The unspent part of the previous economy grant is returned by each callback.
+function methods:OnFailedToBuild()
+    self:SetConsumptionPerSecondEnergy(0)
+    self:SetConsumptionPerSecondMass(0)
+    self:SetConsumptionActive(false)
 end

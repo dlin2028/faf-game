@@ -13,7 +13,8 @@ else:
 class Pilot:
     """Decide from one army's observations and the public start markers."""
 
-    def __init__(self, index, style):
+    def __init__(self, index, style, front=False):
+        self.front = front
         self.style = style
         self.destination = None
         self.last_contact = None
@@ -34,7 +35,7 @@ class Pilot:
 
     def decide(self, frame):
         tick = frame["tick"]
-        if tick < 55 or tick % 10 or tick < self.next_order:
+        if tick < (30 if self.front and self.style == "charge" else 55) or tick % 10 or tick < self.next_order:
             return None
         unit = next(
             (u for u in frame["own"] if u[1] in ("uel0001", "ual0001") and u[5] > 0),
@@ -85,7 +86,8 @@ class Pilot:
         if self.style == "builder" and not self.job:
             self.job = True
             if frame["eco"]["stored"][0] >= 75 and frame["eco"]["stored"][1] >= 750:
-                decision = send((102, 68) if self.index else (24, 60), "power", "build")
+                x = (80 if self.index else 46) if self.front else (102 if self.index else 24)
+                decision = send((x, 68 if self.index else 60), "power", "build")
                 self.next_order = tick + 170
                 return decision
 
@@ -108,7 +110,8 @@ class Pilot:
 
 
 class Controller:
-    def __init__(self, seat, style):
+    def __init__(self, seat, style, front=False):
+        self.front = front
         self.seat = seat
         self.style = style
         self.stop = threading.Event()
@@ -117,7 +120,7 @@ class Controller:
 
     def run(self):
         try:
-            pilot = Pilot(self.seat.index, self.style)
+            pilot = Pilot(self.seat.index, self.style, self.front)
             with (self.seat.folder / "decisions.jsonl").open("w") as record:
                 while not self.stop.is_set():
                     for frame in self.seat.frames():
@@ -136,8 +139,8 @@ class Controller:
             raise self.failure
 
 
-def verify(folder, index, style, ticks, *, observations=None):
-    pilot = Pilot(index, style)
+def verify(folder, index, style, ticks, *, observations=None, front=False):
+    pilot = Pilot(index, style, front)
     decisions = []
     orders = []
     with (observations or folder / "view.jsonl").open() as stream:

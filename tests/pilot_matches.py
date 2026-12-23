@@ -11,14 +11,43 @@ from tools.lockstep import ROOT, require
 from tools.review import review
 
 
-def check(run, reference, style, allies):
+def front_armies(run, report):
+    """Both network seats and fourteen in-sim AIs must participate."""
+    require(report["map"] == "front" and report["bots"] == 14, "incomplete teams")
+    require(report["sources"] == 2 and report["commands"] == 2, "network orders")
+    defenses = {}
+    for army in range(2, 16):
+        path = run / "offer" / f"army{army}" / "view.jsonl"
+        with path.open() as f:
+            next(f)
+            first = json.loads(next(f))["own"]
+            for _ in range(report["decided"] - 1):
+                line = next(f)
+            base = json.loads(line)["own"]
+        require(len(first) == 1 and first[0][0] == army << 20, "incorrect AI spawn")
+        require(any(u[1].endswith("0101") and u[7] == 1 for u in base), "no factory")
+        engineers = [u for u in base if u[1].endswith("0105") and u[7] == 1]
+        require(len(engineers) >= 2, "insufficient production")
+        require(any(abs(u[2] - first[0][2]) > 48 for u in engineers), "no advance")
+        # Several armies cooperate on the same Sentry. Only its owner lists it.
+        for unit in base:
+            if unit[1].endswith("2101") and unit[5] > 0:
+                defenses[army % 2] = unit
+    require(set(defenses) == {0, 1}, "both teams must build forward defenses")
+    for side, unit in defenses.items():
+        require(unit[7] > 0.1 and abs(unit[2] - (46.5 if side else 81.5)) < 5,
+                "insufficient construction at opposing base")
+    print("PASS all 14 allies advanced engineers and both teams built forward defenses")
+
+
+def check(run, reference, style, allies, front=False):
     report = json.loads((run / "report.json").read_bytes())
     require(
         report["ended"] and report["winner"] == 1, "expected a complete UEF victory"
     )
     require(report["differences"] == 0 and report["desync_reports"] == [0, 0], "desync")
     if allies:
-        require(report["bots"] == 2 and report["personality"] == allies, "missing native teammate")
+        require(report["bots"] == (14 if front else 2) and report["personality"] == allies, "missing native teammate")
     require(set(report["pilots"]) == {"1", "2"}, "missing pilot")
     for seat, log in report["pilots"].items():
         require(log["style"] == style, "wrong strategy")
@@ -40,9 +69,11 @@ def check(run, reference, style, allies):
             require(any(u[5] == 600 for u in plants), "no completed generator")
             require(plants[-1][5] == 550, "incorrect outer blast damage")
     review(run, reference)
+    if front:
+        front_armies(run, report)
 
 
-def launch(pair, style, reference, allies):
+def launch(pair, style, reference, allies, front=False):
     command = [
         sys.executable,
         ROOT / "tools/play.py",
@@ -53,13 +84,15 @@ def launch(pair, style, reference, allies):
         "--style",
         style,
         "--pace",
-        "6",
+        "10" if front else "6",
         "--last",
         "2200",
         "--no-open",
         "--reference",
         reference,
     ]
+    if front:
+        command += ["--front"]
     if allies:
         command += ["--allies", allies]
     child = subprocess.run(
@@ -67,17 +100,24 @@ def launch(pair, style, reference, allies):
     )
     run = Path(child.stdout.splitlines()[0])
     print(run, flush=True)
-    check(run, reference, style, allies)
+    check(run, reference, style, allies, front)
     print(f"PASS {pair} {style}", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
-    parser.add_argument("--pair", choices=["rr", "ii", "di", "id"])
+    parser.add_argument("--pair", choices=["rr", "ii", "dd", "di", "id"])
     parser.add_argument("--allies", choices=["adaptive", "rush"])
     parser.add_argument("--style", choices=["charge", "builder"])
+    parser.add_argument("--front", action="store_true", help="8v8 with two charge pilots and 14 in-sim bots")
     args = parser.parse_args()
-    for pair in [args.pair] if args.pair else ["ii", "rr", "di", "id"]:
+    if args.front:
+        args.allies = args.allies or "rush"
+        args.style = args.style or "charge"
+        if args.style != "charge":
+            parser.error("the Front regression exercises charge pilots")
+
+    for pair in [args.pair] if args.pair else ["ii", "dd" if args.front else "rr", "di", "id"]:
         for style in [args.style] if args.style else ("charge", "builder"):
-            launch(pair, style, args.reference, args.allies)
+            launch(pair, style, args.reference, args.allies, args.front)

@@ -60,6 +60,7 @@ function InitializeArmies()
         if not army.Human and c.land then
             ForkThread(OpenBase, brain, u, c)
             ForkThread(WatchBase, brain, u)
+            ForkThread(Alert, brain, u)
         end
         if ScenarioInfo.Options.PrebuiltUnits == 'Off' then ForkThread(deploy, u) end
         for j = 1,table.getn(ArmyBrains) do

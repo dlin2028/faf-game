@@ -110,10 +110,13 @@ local function lightRail(site,station)
     light:SetMaxHealth(1)
     light:SetHealth(site,1)
     Warp(light,{p[1],p[2]-site:GetBlueprint().SizeY*.5-.05,p[3]})
-    -- Allow one five-tick fade interval after the last light pulse.
-    local ticks=site:GetBlueprint().Economy.BuildTime*10/station:GetBuildRate()
-    coroutine.yield(math.ceil(ticks*.8/5)*5+5)
-    while not site:BeenDestroyed() and site:GetFractionComplete()<.8 do coroutine.yield(5) end
+    -- Mass shortages slow progress. Keep pulsing until the hull reaches
+    -- four fifths of its build, then allow a final interval to fade.
+    coroutine.yield(2)
+    while not site:BeenDestroyed() and site:GetFractionComplete()<.8 do
+        coroutine.yield(5)
+    end
+    coroutine.yield(5)
     if not light:BeenDestroyed() then light:Destroy() end
 end
 

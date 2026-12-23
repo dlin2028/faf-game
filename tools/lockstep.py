@@ -312,7 +312,7 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
                bind='127.0.0.1', scenario='basin', factions=(1, 2), bots=0, personality='adaptive'):
     p = run / ('offer', 'answer')[i]
     p.mkdir()
-    if scenario in ('basin', 'delta') and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
+    if scenario in ('basin', 'front', 'delta') and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
         init = reference_map(p / 'reference.lua', init, roles[i] == 'd')
     (p / 'launch.lua').write_text(match(scenario, seed, factions, bots, personality))
     if controls:
@@ -355,12 +355,13 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
     seeds = [seed, seed+int(negative)]
     roles = ''.join('i' if p.resolve() == ROOT / 'bin/SupComDataPath.lua' else 'r' for p in inits)
     if duel:
-        require(scenario == 'basin' and bots in (0, 2), 'expected two or four Basin armies')
+        require((scenario == 'basin' and bots in (0, 2)) or (scenario == 'front' and bots == 14),
+                'Duel supports two or four armies on Basin, sixteen on Front')
         roles = roles.replace('r', 'd')
     pipes = ()
     if negotiate:
-        require(len(roles) == 2 and bots in {'basin': (0, 2), 'delta': (14,)}.get(scenario, ()),
-                'expected two network seats with 0 or 2 bots on Basin or 14 on Delta')
+        require(len(roles) == 2 and bots in {'basin': (0, 2), 'delta': (14,), 'front': (14,)}.get(scenario, ()),
+                'expected two network seats with 0 or 2 bots on Basin or 14 on Delta or Front')
         checked = {role: catalog.verify(role, init.resolve().parents[1])
                    for role, init in dict(zip(roles, inits)).items()}
         raw = [checked[r] for r in roles]

@@ -2,7 +2,8 @@
 
 An independent game data project for [scfa-re](https://github.com/Draiget/scfa-re).
 Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
-one AI teammate on each side. Movement, construction, economy, vision
+one AI teammate on each side. Front adds an 8v8 formation with seven
+AI allies per side. Movement, construction, economy, vision
 and combat run in the engine. The 3D browser client displays its per-army
 observations. The tested factions are UEF and Aeon. Full standard matches,
 combat against the original commander geometry, sustained military AI and
@@ -16,9 +17,9 @@ The first letter is the ICE offerer and the second is the answerer.
 
 | Role | Data loaded |
 | --- | --- |
-| `i` | This project alone, including its original commander rigs |
-| `r` | Local reference archives, the shared Basin map and the headless prefetch hook |
-| `d` | Same as `r` plus four locally mounted replacement rig files |
+| `i` | This project alone, including its commander and engineer rigs |
+| `r` | Local reference archives, the shared map and the headless prefetch hook |
+| `d` | Same as `r` plus seven locally mounted replacement rig files |
 
 Use **`ii`** to play without the original installation. Use **`id`** or
 **`di`** for a duel with a friend using their own reference data. The
@@ -97,7 +98,7 @@ firing position, and search if the enemy slips away.
 These are independent network players. Each uses only the public starting
 positions and observations from its own seat. Their commands travel through
 the same engine and UDP link as player input. They do not reproduce any
-of the installed AI personalities. The four-army tests below use a separate
+of the installed AI personalities. The four-army and sixteen-army tests below use a separate
 planner inside the simulation.
 
 ```sh
@@ -153,6 +154,51 @@ The Adaptive and Rush runs above completed in 1,458 ticks with the UEF
 player winning on opposite sides. The LAN tests use two separate player
 processes and the browser test uses one player and one computer pilot in
 addition to the two native teammates.
+
+## Front 8v8
+
+Front reuses the Basin terrain. Seven bases on each flank support two
+commanders in the valley. The first lost commander decides the match.
+Use `--front` on both LAN launchers or run a local game.
+
+```sh
+python3 tools/play.py --pair ii --front
+python3 tools/play.py --pair id --front --bot 2
+python3 tools/play.py --pair di --front --bot both
+```
+
+The live engine requires two network seats. With `--bot both`, two
+observation-driven pilots send native commands over the network. Each
+simulation also runs 14 Rush armies using its own AI scripts. These armies
+build factories, pool engineers to construct forward defenses and interrupt
+construction in response to approaching enemies. No AI orders for those
+armies are supplied by the test. The client reports total allied commander
+health and the factory and engineer counts visible to the player.
+
+```sh
+python3 tests/pilot_matches.py --front
+python3 tests/lan_match.py --pair id --front
+node tests/duel_browser.mjs di bot front
+```
+
+The automated match suite uses seed 127, UEF against Aeon, and two
+charge pilots. It runs `ii`, `dd`, `di` and `id`. Each recorded game
+must finish naturally, report the expected winner, reproduce both pilots'
+decisions and agree on every tick from all 16 perspectives. Every native
+bot must finish a factory, train at least two engineers and advance across
+the map. Each side must start a defense near the opposing commander's base.
+On the tested build UEF won at tick 1,325 and 1,327 ticks were verified.
+The browser test captures the battle, an allied base, the strategic view
+and the result along with a WebM recording in its run directory.
+
+The 8v8 result applies to this formation and route with the shared geometry.
+Other timings can expose differences in target selection, engineer deaths,
+wreckage and subsequent AI decisions. In development, moving the two
+central starts five units farther back on each side extended the battle
+past the first engineer deaths. Checksums then diverged at tick 1,340.
+A mixed Front run with Adaptive allies and seed 91 first disagreed at
+tick 891. The stock-geometry combat gap also applies to Front. For a separate test
+with sixteen native bots and no network pilots, see the Delta opening below.
 
 ## Separate players on a trusted LAN
 
@@ -325,9 +371,11 @@ both result screens. Its PNGs and WebM are under the printed run directory.
 The screenshot above was captured with `ii`.
 
 The `rr` game uses the original motion geometry on both seats. The `d`
-profile substitutes only the UEF and Aeon commander skeletons and walk
-cycles through a temporary search path. Nothing is written to the reference
-installation. Run `python3 tools/duelrig.py` to recreate all four files.
+profile substitutes the UEF and Aeon commander skeletons and walk cycles,
+both engineer skeletons and the Aeon engineer's deployment motion through
+a temporary search path. Nothing is written to the reference installation.
+Run `python3 tools/duelrig.py` to recreate all seven files. The engineer
+rigs supply target points that affect projectile trajectories in Front.
 The independent geometry has fixed weapon mounts and moving feet. The
 reference walk cycle also moves the muzzle and aim points. Using the
 original motion geometry on just one seat changed the first projectile's

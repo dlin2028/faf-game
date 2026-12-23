@@ -299,6 +299,11 @@ function update(data) {
   $('time').textContent=[Math.floor(frame.tick/600),Math.floor(frame.tick/10)%60]
       .map(v=>String(v).padStart(2,'0')).join(':');
   if(first) {
+    if(data.front) {
+      document.querySelector('.ident b').textContent='FRONT';
+      document.title='Front · faf-game';
+      screen.setAttribute('aria-label','Front battlefield');
+    }
     watching=data.automated;
     $('call').textContent=watching?'SPECTATOR':'PILOT 0'+(seat+1)+(data.rival?'  /  VS CPU':'');
     if(watching) {
@@ -329,18 +334,21 @@ function update(data) {
     }
   }
   if(selected) panel();
-  let rival=null, friend=null, engineers=0, plants=0;
+  let rival=null, friend=0, engineers=0, plants=0, allies=0;
   for(const [id,bp,,,x,y,z,,hp,max,army] of frame.contacts) {
     const ally=army%2===seat;
     const a=actor(id,bp,x,y,z,false,1,ally);
     if(ally) {
-      if(a.kind==='commander') friend=hp;
+      if(a.kind==='commander' && hp>0) {
+        allies++;
+        friend+=hp;
+      }
       if(a.kind==='engineer') engineers++;
       if(a.kind==='factory') plants++;
       continue;
     }
     track(a,hp);
-    if(a.kind==='commander' && max>0) {
+    if(a.kind==='commander' && max>0 && (army===1-seat || !rival)) {
       rival=a;
       $('enemy').querySelector('b').textContent=hp.toLocaleString('en-US')+' HP';
       $('enemy').querySelector('i').style.width=100*hp/max+'%';
@@ -348,14 +356,18 @@ function update(data) {
   }
   $('ally').hidden=!data.allies;
   if(data.allies) {
-    $('ally').querySelector('small').textContent='ALLY 0'+(seat+3)+'  /  '+data.allies.toUpperCase();
-    $('ally').querySelector('b').textContent=friend?friend.toLocaleString('en-US')+' HP':'No contact';
+    const label=data.front?'FRONT  /  8 VS 8':'ALLY 0'+(seat+3);
+    $('ally').querySelector('small').textContent=label+'  /  '+data.allies.toUpperCase();
+    $('ally').querySelector('b').textContent=friend?
+        (data.front?allies+' allies  ·  ':'')+friend.toLocaleString('en-US')+' HP':'No contact';
     $('ally').querySelector('span').textContent='Factories '+plants+'  ·  Engineers '+engineers;
   }
   $('enemy').hidden=!rival;
   if(me && rival) {
     for(const a of actors.values()) {
-      if(!a.hit || a.beat!==frame.beat) continue;
+      // Contacts do not report the shooter. Only infer a beam between
+      // the two commanders in the visible duel.
+      if(!a.hit || a.beat!==frame.beat || (a!==me && a!==rival)) continue;
       const source=a.own?rival:me;
       effects.hit(source,a,a.own?1-seat:seat);
       const offset=a.goal.clone().sub(source.goal);
@@ -385,7 +397,7 @@ async function poll() {
       $('link').textContent='FINAL';
       $('result').hidden=false;
       $('result').querySelector('strong').textContent=!winner?'Draw':winner===seat+1?'Victory':'Defeat';
-      if(data.allies) $('result').querySelector('small').textContent='BASIN  /  2 VS 2';
+      if(data.allies) $('result').querySelector('small').textContent=data.front?'FRONT  /  8 VS 8':'BASIN  /  2 VS 2';
       const detail=data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
         (!winner?'Both commanders lost':
         'Pilot 0'+(3-winner)+' lost their commander');

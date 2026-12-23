@@ -84,6 +84,40 @@ function WatchBase(brain, unit)
     coroutine.yield(10)
     while not unit:BeenDestroyed() do
         brain.enemyBases = brain:GetThreatsAroundPosition(origin,16,true,'StructuresNotMex')
-        coroutine.yield(49)
+        coroutine.yield(50)
+    end
+end
+
+-- Reassess the base perimeter every three ticks. Stopping a platoon
+-- resets the native target search. Release the commander to engage once
+-- local enemy firepower falls below half the commander's threat.
+local function resume(unit, site)
+    if unit:BeenDestroyed() or site:BeenDestroyed() then return end
+    IssueClearCommands({unit})
+    local pos=site:GetPosition()
+    if unit:CanPathTo({pos[1],0,pos[3]}) then IssueRepair({unit},site) end
+end
+
+function Alert(brain,unit)
+    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    local range=unit:GetBlueprint().Weapon[1].MaxRadius
+    local limit=unit:GetBlueprint().Defense.SurfaceThreatLevel*.5
+    coroutine.yield(2)
+    while not unit:BeenDestroyed() do
+        if brain:GetNumUnitsAroundPoint(categories.LAND,home,range,'Enemy')>0 then
+            local site=unit.underway
+            local group=brain:MakePlatoon('','')
+            brain:AssignUnitsToPlatoon(group,{unit},'Support','None')
+            group:Stop()
+            local foe=group:FindClosestUnit('Support','Enemy',true,categories.MOBILE)
+            if foe then
+                if site and not site.retried and not site:BeenDestroyed() and site:GetFractionComplete()<1 then
+                    site.retried=true
+                    ForkThread(resume,unit,site)
+                end
+                if brain:GetThreatAtPosition(foe:GetPosition(),1,true,'AntiSurface')<limit then return end
+            end
+        end
+        coroutine.yield(4)
     end
 end

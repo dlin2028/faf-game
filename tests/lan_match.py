@@ -11,12 +11,12 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def drive(base, duel):
+def drive(base, duel, front):
     deadline = time.monotonic()+10
     while True:
         with urlopen(base+'state', timeout=3) as response:
             state = json.load(response)
-        if state['view'] and state['view']['own']:
+        if state['view'] and state['view']['own'] and (not front or state['view']['tick'] >= 30):
             break
         if time.monotonic() >= deadline:
             raise RuntimeError('no unit')
@@ -32,14 +32,16 @@ def drive(base, duel):
             raise ValueError('order rejected')
 
 
-def run(pair, reference, interactive, allies=None):
-    duel = 'd' in pair
+def run(pair, reference, interactive, allies=None, front=False):
+    duel = front or 'd' in pair
     processes = []
 
     def launch(index, *connection):
         source = reference if pair[index] != 'i' else ROOT/'.runs/no-original-installation'
         command = [sys.executable, 'tools/lan.py', '--pair', pair, '--no-open',
                    '--reference', source, '--last', '1850' if duel else '200', '--pace', '7' if duel else '25', *connection]
+        if front:
+            command.append('--front')
         if allies:
             command.extend(['--allies', allies])
         if not interactive:
@@ -60,7 +62,7 @@ def run(pair, reference, interactive, allies=None):
                 line = p.stdout.readline()
                 if not line.startswith('Player '):
                     raise RuntimeError(f"engine did not start, inspect {host} and {join}")
-                drive(line.split()[-1], duel)
+                drive(line.split()[-1], duel, front)
         for p in processes:
             out, _ = p.communicate(timeout=45)
             if p.returncode or 'PASS' not in out:
@@ -68,7 +70,7 @@ def run(pair, reference, interactive, allies=None):
         results = []
         for i, folder in enumerate((host, join)):
             record = json.loads((folder/'receipt.json').read_bytes())
-            if record.get('allies') != allies:
+            if record.get('allies') != allies or record.get('map') != ('front' if front else 'basin'):
                 raise ValueError('wrong team layout')
             if record.pop('seat') != i or record['commands'] != (2 if interactive else 6):
                 raise ValueError('wrong seat or orders')
@@ -93,6 +95,10 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
     parser.add_argument('--pair', choices=['ii','rr','ri','ir','di','id'])
     parser.add_argument('--allies', choices=['adaptive', 'rush'])
+    parser.add_argument('--front', action='store_true')
     args = parser.parse_args()
-    for pair in [args.pair] if args.pair else ['ii','rr','ri','ir','di','id']:
-        run(pair, args.reference, pair in ('ri','ir','di','id'), args.allies)
+    if args.front:
+        args.allies = args.allies or 'rush'
+    suite = ['ii', 'di', 'id'] if args.front else ['ii','rr','ri','ir','di','id']
+    for pair in [args.pair] if args.pair else suite:
+        run(pair, args.reference, args.front or pair in ('ri','ir','di','id'), args.allies, args.front)

@@ -11,21 +11,46 @@ local function prospect(brain,unit,spec)
     return true
 end
 
-local function probe(brain,unit,spec,profile)
-    local options={}
-    for _, enemy in ipairs(ArmyBrains) do
-        if IsEnemy(brain:GetArmyIndex(),enemy:GetArmyIndex()) then
-            table.insert(options,enemy)
+-- A forward team claims an off-axis start only once. Keep the marker
+-- traversal order as the tie breaker for equidistant starts.
+local function approaches(brain)
+    local markers=Scenario.MasterChain._MASTERCHAIN_.Markers
+    local base=markers[brain.Name].position
+    local choices={}
+    brain.claimed=brain.claimed or {}
+    for name,marker in markers do
+        if string.sub(name,1,5)=='ARMY_' and not brain.claimed[name] then
+            local point=marker.position
+            local dx,dz=point[1]-base[1],point[3]-base[3]
+            if dx~=0 and dz~=0 and IsEnemy(brain:GetArmyIndex(),tonumber(string.sub(name,6))) then
+                table.insert(choices,{name=name,position=point,dist=dx*dx+dz*dz})
+            end
         end
     end
-    if table.getn(options)==0 then return end
-    -- Survey the first enemy start and keep a fallback for blocked sites.
-    local fallback=options[Random(1,profile=='rush' and 1 or table.getn(options))]
-    local markers=Scenario.MasterChain._MASTERCHAIN_.Markers
-    local target=markers[options[1].Name] or markers[fallback.Name]
-    if not target then return end
+    return choices
+end
+
+local function probe(brain,unit,spec,profile)
+    local options=approaches(brain)
+    if not options[1] then return end
+    local target=options[Random(1,profile=='rush' and 1 or table.getn(options))]
+    for _,option in ipairs(options) do
+        if option.dist<target.dist then target=option end
+    end
+    brain.claimed[target.name]=true
     local x,z=target.position[1],target.position[3]
-    local layout={{{'Battery'},{x,z-1,0}},{{'Workshop'},{x-1,z+4,0}}}
+    local gun,plant={{'Battery'}},{{'Workshop'}}
+    for d=1,5,2 do
+        for offset=0,4,2 do
+            local sign=offset==4 and 1 or -1
+            table.insert(gun,{x+offset,z+sign*d,0})
+            table.insert(gun,{x+offset,z-sign*d,0})
+        end
+    end
+    for _,o in ipairs({{-1,4},{-5,0},{3,-6},{3,6},{7,0},{7,-2},{7,2},{-5,-8},{11,0}}) do
+        table.insert(plant,{x+o[1],z+o[2],0})
+    end
+    local layout={gun,plant}
     IssueClearCommands({unit})
     for _,job in ipairs({{'Battery',spec.guard},{'Workshop',spec.land}}) do
         local at=brain:FindPlaceToBuild(job[1],job[2],layout,false,unit,nil,x,z)
@@ -64,14 +89,15 @@ function Deploy(unit,station)
     local spec=Commanders[army.Faction]
     local easy=army.AIPersonality=='easy'
     if station.delivered>3 then return end
-    -- Keep the second engineer local if the initial survey found no deposits.
-    local explore=station.delivered==1 or table.getn(brain.expansion or {})==0
+    -- Send up to two advance parties when the survey found no deposits.
+    local survey=table.getn(brain.expansion or {})==0
+    local explore=survey or station.delivered==1 or (station.delivered==2 and approaches(brain)[1])
     if not easy and explore then
         local plans={task}
         ForkThread(plans[Random(1,table.getn(plans))],unit,spec,army.AIPersonality)
     end
     ForkThread(function()
-        coroutine.yield((station.delivered>=2 or easy) and 39 or 20)
+        coroutine.yield((station.delivered>=3 or easy or not explore or (survey and station.delivered>=2)) and 39 or 20)
         if station:BeenDestroyed() then return end
         local orders={spec.engineer}
         IssueBuildFactory({station},orders[Random(1,table.getn(orders))],1)
