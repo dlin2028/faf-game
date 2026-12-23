@@ -1,11 +1,30 @@
 # faf-game
 
 An independent game data project for [scfa-re](https://github.com/Draiget/scfa-re).
-The current build lets two players move commanders on Basin in a 3D browser
-view. It has four commander definitions, a generated map, native movement,
-resource production, initial storage, enemy detection and a simulated arrival beacon.
-UEF and Aeon commanders can build power generators. Combat, victory and bots
-are still missing. Sessions have a time limit and cannot play a complete match.
+Basin Duel is a playable two-commander game with native movement, construction,
+resource flow, vision, automatic fire and a win condition. The browser displays
+the engine's per-army observations. Only the UEF and Aeon duel is supported.
+This is an early compatibility experiment. Standard multiplayer, AI and
+unmodified mixed combat remain open.
+
+![Independent commanders exchanging fire in the 3D client](docs/basin-duel.png)
+
+## Choose a pairing
+
+The first letter is the ICE offerer and the second is the answerer.
+
+| Role | Data loaded |
+| --- | --- |
+| `i` | This project alone, including its original commander rigs |
+| `r` | Local reference archives and the shared Basin map |
+| `d` | Reference archives, Basin and four locally mounted replacement rig files |
+
+Use **`ii`** to play without the original installation. Use **`id`** or
+**`di`** for a duel with a friend using their own reference data. The
+reference player needs the same private engine build and the Duel geometry
+pack in this repository. Both use the same map script. Each installation
+runs its own unit, weapon and projectile scripts. **`ir` and `ri` still
+desynchronize in combat** with the original geometry.
 
 ## Play locally
 
@@ -28,8 +47,12 @@ targeting or clears selection. The HUD shows the simulation's resource totals,
 net production per second, health and construction progress. Trees and stones are decorative. The two
 commanders use the same original model with different team colors.
 
-Use `--pair ri` or `--pair ir` to run one seat with the reference installation
-and the other with this repository. This enables the negotiated opening.
+Move within 22 map units of the opponent to fire automatically. The first
+commander loss decides the game. Simultaneous losses draw. A delayed reactor
+blast can kill the winning commander after the decision. This is a custom
+map rule. The colored trails show confirmed damage between visible combatants.
+The engine calculates projectile flight, impacts, regeneration and deaths.
+The client shows the result after both sides agree.
 The default limit is 6,000 ticks at 100 ms per tick. The local web server
 closes when the processes exit. The launcher audits both recordings after
 the last tick. A detected native desync disables input.
@@ -50,20 +73,20 @@ python3 tools/review.py RUN_DIRECTORY
 Each player needs the same revision and local build above. Only the player
 using the reference data needs that installation. The host supplies an
 explicit private IPv4 address assigned to their computer. The following
-example uses an independent host and a reference guest.
+example uses an independent host and a reference guest using the Duel rigs.
 
 ```sh
-python3 tools/lan.py --host 192.168.1.5 --pair ir
+python3 tools/lan.py --host 192.168.1.5 --pair id
 ```
 
 Send the printed invitation privately to the guest. On the guest's computer
 replace INVITATION with the full value and keep the same pair order.
 
 ```sh
-python3 tools/lan.py --join INVITATION --pair ir --reference /path/to/game
+python3 tools/lan.py --join INVITATION --pair id --reference /path/to/game
 ```
 
-Use `ri` for a reference host, `ii` for two independent installations.
+Use `di` for a reference host with Duel rigs, `ii` for two independent installations.
 Both players must choose the same options. The launcher starts only one
 seat, verifies only its local data and opens a local browser tab. It exchanges
 the native ICE addresses, pinned catalog reports and final test receipts over
@@ -73,11 +96,14 @@ lobby or shared directory. Invitations expire after one connection attempt
 or three minutes. Signalling is plaintext. Use only with a trusted peer and
 network. Do not expose this experiment to the Internet.
 
-Run `python3 tests/lan_match.py` to exercise all four pairings with two
+Run `python3 tests/lan_match.py` to exercise six pairings with two
 separate launchers on loopback. The mixed tests send input through each
 player's local HTTP service. Both sides compare the full command payloads
 and source checksum histories using SHA-256 receipts. Every displayed tick
-must be present. Each recorder also compares simultaneous checksums from any
+must be present. At a natural game end, the launchers also exchange up to
+16 final digests over TCP because a recording can close before all UDP
+checksums are written. The overlap must match and neither source may have
+an interior gap. See the [terminal checks](interop/README.md#terminal-checks). Each recorder also compares simultaneous checksums from any
 extra ticks the simulation ran ahead of the display. This has been tested
 on one Mac. A physical two-computer test is still outstanding.
 
@@ -89,7 +115,7 @@ Use Python 3.9+ and a separately built scfa-re **headless** executable with
 Override with `--engine PATH`. Only the reference tests need a local Forged Alliance
 installation in `../game` or `--reference PATH`. Basin uses a temporary mount file to expose the same map to stock game data.
 The reference peer loads the original game archives and its own Lua scripts.
-The independent peer mounts only this repository's `lua/` and `maps/`.
+The independent peer mounts only this repository's `lua/`, `rigs/` and `maps/`.
 Neither loads a FAF update. For a stock map, `--pair rr --map scmp_001` uses
 the original `bin/SupComDataPath.lua` directly.
 
@@ -183,11 +209,45 @@ recordings, both army views, acquisition and loss of contact and the absence of
 damage through tick 480. Under the negotiated protocol this works in both
 mixed directions. The contact may appear to one army a tick before the other.
 
-**Known combat divergence.** In a separate probe, moving both commanders
-closer together triggered native weapon targeting on the reference side.
-The first differing gameplay tick in that recording was 231. The independent
-commanders currently lack the corresponding weapons. The patrol is a test of
-vision and movement only.
+## Complete duels
+
+```sh
+python3 tools/duel.py --pair ii
+python3 tools/duel.py --pair rr
+python3 tools/duel.py --pair dd
+python3 tools/duel.py --pair di
+python3 tools/duel.py --pair id
+python3 tools/duel.py --pair di --seed 991 --factions 2 1
+python3 tools/duel.py --pair id --seed 1250 --factions 1 1
+python3 tools/duel.py --pair di --seed 24 --factions 2 2
+node tests/duel_browser.mjs id
+```
+
+Each automated duel delivers one movement command per seat. Native targeting
+and combat determine the outcome. The test requires a native game-over packet,
+a map verdict, sustained damage, regeneration, a commander loss and agreement
+between the observed loss order and the winner. It replays both captures from
+each perspective. The browser test issues actual minimap clicks and checks
+both result screens. Its PNGs and WebM are under the printed run directory.
+The screenshot above was captured with `ii`.
+
+The `rr` game uses the original motion geometry on both seats. The `d`
+profile substitutes only the UEF and Aeon commander skeletons and walk
+cycles through a temporary search path. Nothing is written to the reference
+installation. Run `python3 tools/duelrig.py` to recreate all four files.
+The independent geometry has fixed weapon mounts and moving feet. The
+reference walk cycle also moves the muzzle and aim points. Using the
+original motion geometry on just one seat changed the first projectile's
+transform at tick 232 in a recorded test. Native checksums rejected it on
+both peers. Changing geometry changes the game, even though the scripts
+are untouched. Neither this test nor the earlier movement tests establish
+full reference compatibility.
+
+The tests cover a head-on encounter. They do not establish parity for free
+maneuvering, firing while building, other structures, destruction of bases,
+teams, upgrades, orders against specific targets or other maps. A successful
+Duel ends on the first loss. A longer simulation of the aftermath, wreckage
+and stock victory processing is outside this mode.
 
 ## Power generation regression
 
@@ -201,7 +261,7 @@ python3 tools/power.py --pair ir --seed 991 --factions 2 1
 python3 tools/power.py --pair ri --seed 383 --factions 1 1 --vertical
 ```
 
-The rig generator reproduces the four-joint construction arm in
+The rig generator reproduces the fallback four-joint construction arm in
 `lua/marshal.scm`. This is a headless skeleton with no render geometry.
 The renderer builds its own models. The live driver issues a native
 `BuildMobile` order on each seat. The test checks both recordings and both

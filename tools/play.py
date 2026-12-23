@@ -8,12 +8,13 @@ import secrets
 import socket
 import struct
 import threading
+import time
 import webbrowser
 
 if __package__:
-    from .lockstep import ROOT, play
+    from .lockstep import PAIRS, ROOT, play
 else:
-    from lockstep import ROOT, play
+    from lockstep import PAIRS, ROOT, play
 
 
 class Seat:
@@ -26,6 +27,8 @@ class Seat:
         self.offset = 0
         self.log_offset = 0
         self.desync = None
+        self.outcome = None
+        self.confirmed = None
         self.lock = threading.Lock()
 
     def read(self):
@@ -38,6 +41,9 @@ class Seat:
                         if not line.endswith(b'\n'):
                             break
                         self.log_offset += len(line)
+                        victory = re.search(rb'BASIN victory ([012]) at (\d+)', line)
+                        if victory:
+                            self.outcome = dict(winner=int(victory[1]), tick=int(victory[2]))
                         found = re.search(rb'Beat (\d+) checksum does not match', line)
                         if found:
                             self.desync = int(found[1])
@@ -58,7 +64,7 @@ class Seat:
     def order(self, data, action="move"):
         unit, x, z = data['unit'], float(data['x']), float(data['z'])
         sample = self.read()
-        if not (self.desync is None and sample and type(unit) is int and any(u[0] == unit for u in sample['own'])
+        if not (self.desync is None and self.outcome is None and sample and type(unit) is int and any(u[0] == unit for u in sample['own'])
                 and 1 <= x <= 127 and 1 <= z <= 127):
             raise ValueError('invalid order')
         message = struct.pack('=Iff', unit, x, z)
@@ -100,7 +106,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         seat, path = self.route()
         if path == 'state':
-            self.reply(json.dumps(dict(seat=seat.index, view=seat.read(), desync=seat.desync)).encode())
+            self.reply(json.dumps(dict(seat=seat.index, view=seat.read(), desync=seat.desync, outcome=seat.confirmed)).encode())
         elif path in self.server.assets:
             self.reply(*self.server.assets[path])
         else:
@@ -129,7 +135,7 @@ class PlayerWindows:
         self.http = ThreadingHTTPServer(('127.0.0.1', port), Handler)
         self.http.address = '127.0.0.1:' + str(self.http.server_port)
         self.http.assets = {}
-        for name in ['index.html', 'hud.css', 'game.js', 'world.js', 'three.module.js', 'three.core.js']:
+        for name in ['index.html', 'hud.css', 'game.js', 'world.js', 'combat.js', 'three.module.js', 'three.core.js']:
             directory = ROOT / ('node_modules/three/build' if name.startswith('three.') else 'web')
             kind = {'js': 'text/javascript', 'css': 'text/css', 'html': 'text/html'}[name.split('.')[-1]]
             self.http.assets['' if name == 'index.html' else name] = ((directory / name).read_bytes(), kind)
@@ -144,6 +150,18 @@ class PlayerWindows:
             if self.auto_open:
                 webbrowser.open_new_tab(address)
 
+    def finish(self, report):
+        if not report:
+            return
+        for seat in self.http.seats:
+            seat.read()
+            expected = dict(winner=report['winner'], tick=report['decided'])
+            if seat.outcome != expected:
+                raise ValueError('observed result differs from match verdict')
+            seat.confirmed = expected
+        # Leave time for each tab to fetch the verified result before shutdown.
+        time.sleep(2)
+
     def close(self):
         if self.thread.is_alive():
             self.http.shutdown()
@@ -154,7 +172,7 @@ class PlayerWindows:
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--pair', choices=['ii', 'ri', 'ir', 'rr'], default='ii')
+    parser.add_argument('--pair', choices=PAIRS, default='ii')
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
     parser.add_argument('--no-open', action='store_true')
     parser.add_argument('--port', type=int, default=0)
@@ -167,9 +185,13 @@ if __name__ == '__main__':
         parser.error('Use a positive tick limit and pace')
     windows = PlayerWindows(not args.no_open, args.port)
     try:
-        inits = [(args.reference if role == 'r' else ROOT) / 'bin/SupComDataPath.lua' for role in args.pair]
-        play(ROOT/'.runs/basin-peer', inits, 'basin', last=args.last, pace=args.pace,
-             timeout=60 + args.last*args.pace/500, negotiate=args.pair in ('ir', 'ri'), controls=windows)
+        inits = [(ROOT if role == 'i' else args.reference) / 'bin/SupComDataPath.lua' for role in args.pair]
+        run = play(ROOT/'.runs/basin-peer', inits, 'basin', last=args.last, pace=args.pace,
+             timeout=60 + args.last*args.pace/500, negotiate=args.pair[0] != args.pair[1], controls=windows,
+             duel='d' in args.pair)
+        report = json.loads((run/'report.json').read_bytes())
+        if report['ended']:
+            windows.finish(report)
     except KeyboardInterrupt:
         print('Stopped the local session.')
     finally:

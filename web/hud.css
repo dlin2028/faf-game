@@ -47,3 +47,11 @@ kbd{position:absolute;right:6px;top:4px}
 #work meter{width:95px;height:5px}
 #work meter::-webkit-meter-optimum-value{background:var(--team)}
 @media(max-width:960px){#selection{left:auto;right:12px;transform:none}#work{top:72px}}
+#enemy,#result{position:absolute;pointer-events:none}
+#enemy{top:95px;right:20px;width:178px;padding:11px 14px}
+#enemy b{display:block;margin:5px 0;font:600 14px ui-monospace,monospace}
+#enemy div{height:4px;background:#ffffff24}
+#enemy i{display:block;height:100%;background:#ff8359}
+#result{top:23%;left:50%;transform:translateX(-50%);padding:25px 48px;text-align:center;border-top:3px solid var(--team)}
+#result strong{display:block;color:var(--team);font-size:42px;margin:6px 0 10px}
+#result span{color:#dfebed}

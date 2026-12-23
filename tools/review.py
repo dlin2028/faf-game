@@ -26,8 +26,8 @@ def review(run, reference, engine=None):
         init = root / 'bin/SupComDataPath.lua'
         if protocol:
             net.require(net.catalog.verify(role, root) == report['native_rules'][i], 'profile changed')
-        if role == 'r' and report.get('map', 'basin') == 'basin':
-            init = net.reference_map(run / 'review.lua', init)
+        if role != 'i' and report.get('map', 'basin') == 'basin':
+            init = net.reference_map(run / 'review.lua', init, role == 'd')
         inits.append(init)
     for focus in range(2):
         views = []
@@ -67,6 +67,8 @@ def review(run, reference, engine=None):
             out = peer / f'army{focus}'
             actual = (out/'digests').read_text().splitlines()
             net.require(actual[:ticks] == (peer/'digests').read_text().splitlines(), 'playback drift')
+            if report.get('ended'):
+                net.require(net.finish(out, ticks-1) == net.finish(peer, ticks-1), 'different replay verdict')
             with (out/'view.jsonl').open() as stream:
                 net.require(json.loads(next(stream))['army'] == focus, 'wrong view')
                 data = [json.loads(next(stream)) for _ in range(ticks)]
@@ -82,7 +84,9 @@ def review(run, reference, engine=None):
             net.require(expected == 3, 'expected three decoded moves')
             net.require(any(f['own'][0][2:5] != start[2:5] for f in frames), 'unit never moved')
         net.require(any(f['eco']['stored'] == [650, 4000] for f in frames), 'missing initial resources')
-        print(f'Army {focus+1}: {start[1]} start {start[2:5]}, end {frames[-1]["own"][0][2:5]}')
+        remaining = [u for u in frames[-1]['own'] if u[0] == start[0]]
+        end = remaining[0][2:5] if remaining else 'destroyed'
+        print(f'Army {focus+1}: {start[1]} start {start[2:5]}, end {end}')
     print(f'PASS: both views match for {ticks} ticks, both recordings reproduce the live checksums')
 
 

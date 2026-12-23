@@ -164,3 +164,70 @@ Unit = {
         return methods[name] or moho.unit_methods[name] or moho.entity_methods[name]
     end,
 }
+
+function methods:GetWeaponClass(label)
+    return import('/lua/sim/weapon.lua').Weapon
+end
+
+function methods:OnCollisionCheck(other)
+    return self:GetArmy() ~= other:GetArmy()
+end
+
+function methods:OnDamage(instigator, amount, direction, kind)
+    self:AdjustHealth(instigator, -amount)
+    if self:GetHealth() <= 0 then self:Kill(instigator, kind, 0) end
+end
+
+-- Damage overlays are picked on downward crossings of the three hull bands.
+local plumes = {
+    [0.75] = {'smoke'}, [0.50] = {'smoke','flame','embers'}, [0.25] = {'flame','embers'},
+}
+function methods:OnHealthChanged(now, before)
+    local bp = self:GetBlueprint()
+    if not bp.Economy.BuildRate then return end
+    self.scars = self.scars or {}
+    if now > before then self.scars[now] = nil return end
+    if not plumes[before] then return end
+    local layer = {}
+    self.scars[before] = layer
+    for n=1,2 do
+        local group = Random(1,2) == 1 and plumes[before] or {'sparks'}
+        local joint = Random(1,self:GetBoneCount()) - 1
+        for _,effect in ipairs(group) do
+            local vent = bp.BlueprintId == 'uel0001' and Random(1,3) or nil
+            table.insert(layer, {kind=effect, bone=joint, vent=vent})
+        end
+    end
+end
+
+function methods:CheckCanBeKilled() return true end
+local function ignition(source, key)
+    local shell = key == Halo and source:CreateProjectile(key) or source:CreateProjectile(key,0,0,0)
+    shell:SetMaxHealth(1)
+    shell:SetHealth(source,1)
+    return shell
+end
+
+local function release(self, pulse)
+    if self:GetBlueprint().BlueprintId == 'ual0001' then
+        -- First flare of the reactor cloud. Its spread and lifetime are
+        -- chosen before the distortion front and either damage ring.
+        pulse.flare = {
+            driftX=math.sin((Random() - .5) * .4),
+            driftZ=math.cos((Random() - .5) * .4),
+            lifetime=.05 + .1 * Random(),
+        }
+        ignition(pulse, Halo)
+    end
+    DamageArea(self, self:GetPosition(), 30, 45000, 'Deathnuke', true, true)
+    DamageArea(self, self:GetPosition(), 40, 5000, 'Deathnuke', true, true)
+end
+
+function methods:OnKilled()
+    self:DisableIntel('Omni')
+    local bp = self:GetBlueprint()
+    if bp.Economy.BuildRate then
+        local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
+        ForkThread(release, self, pulse)
+    end
+end

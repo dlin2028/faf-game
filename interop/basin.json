@@ -1,12 +1,13 @@
 {
   "protocol": "basin-1",
-  "maps": "33cea71132553e9ad990bf8027f5723c55241e8db0288611386aa4b23398dddd",
+  "maps": "47f3c7c09b10d1e5fd36497dfbc9b04c8a408d9daeec47cc490ee87608be0314",
   "r": {
     "files": "e82503f28ccaf6520704a20b001c8d5be811275b585012edd3adda195bb3e135",
     "rules": "0e2119fa5163cbe9eaae80f7e97098df"
   },
   "i": {
-    "files": "3fa98b7b241228f474f234ca93a7b6c303fad727d9ff501658a51a2a4ee813ea",
-    "rules": "3f1f939a4b770ecc0abb679d486caf52"
-  }
+    "files": "a90b2c72a80a6406dc42e62f3cb59e9bfcfebf01f046a03c7719f781dec9116a",
+    "rules": "5653446f730f1f68c6109ce5558fb140"
+  },
+  "rigs": "885e813536902117660969a8197ca6769ee4239c370373f2f254aa7c50d95c18"
 }

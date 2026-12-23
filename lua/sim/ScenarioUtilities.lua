@@ -35,7 +35,13 @@ function InitializeArmies()
             moho.entity_methods.InitIntel(u, name, sensor, 26)
             moho.entity_methods.EnableIntel(u, sensor)
         end
-        u.arm = CreateBuilderArmController(u, 'pivot', 'tool', 'probe')
+        if army.Faction==1 then
+            u.arm=CreateBuilderArmController(u, 'Torso','Left_Arm_Barrel','Left_Arm_Muzzle')
+        elseif army.Faction==2 then
+            u.arm=CreateBuilderArmController(u, 'Torso','Left_Turret','Left_Turret_Muzzle')
+        else
+            u.arm=CreateBuilderArmController(u,'pivot','tool','probe')
+        end
         u.arm:SetAimingArc(-180, 180, 360, -90, 90, 360)
         u:SetCustomName(brain.Nickname)
         ForkThread(fund, brain, c.reserveTick)

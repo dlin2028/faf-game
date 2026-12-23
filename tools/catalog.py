@@ -29,6 +29,10 @@ def verify(role, root):
     manifest = json.loads(PROFILE.read_text())
     if fingerprint(ROOT, ['maps']) != manifest['maps']:
         raise ValueError('Unapproved map content')
+    if role in ('i', 'd') and fingerprint(root if role == 'i' else ROOT, ['rigs']) != manifest['rigs']:
+        raise ValueError('Unapproved duel geometry')
+    if role == 'd':
+        role = 'r'
     dirs = ['gamedata'] if role == 'r' else ['lua', 'bin']
     if fingerprint(root, dirs) != manifest[role]['files']:
         raise ValueError(f'Unapproved {role} data files')

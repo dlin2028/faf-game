@@ -1,5 +1,6 @@
 local methods = {}
 function methods:OnImpact(kind, target)
+    if self.power and target then Damage(self:GetLauncher(), self:GetPosition(), target, self.power, 'Normal') end
     self:Destroy()
 end
 

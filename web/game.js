@@ -1,3 +1,4 @@
+import {combat} from './combat.js';
 import * as T from './three.module.js';
 import {height, terrain, marshal, dynamo, ring} from './world.js';
 
@@ -23,6 +24,7 @@ light.shadow.bias=-.00022;
 scene.add(light,light.target,new T.HemisphereLight(0xd6edff,0xc5a27d,1.7));
 const ground=terrain(scene);
 const colors=[0x21ddc3,0xff7143];
+const effects=combat(scene,colors);
 const actors=new Map(), keys=new Set();
 const ray=new T.Raycaster(), ndc=new T.Vector2();
 const focus=new T.Vector3(24.5,12,64.5);
@@ -220,6 +222,10 @@ function actor(id,bp,x,y,z,own,fraction=1) {
   a.beat=frame.beat;
   return a;
 }
+function track(a,hp) {
+  a.hit=hp!=null && hp<a.hp;
+  a.hp=hp;
+}
 function update(data) {
   const first=!frame;
   seat=data.seat;
@@ -243,6 +249,7 @@ function update(data) {
   $('work').hidden=true;
   for(const [id,bp,x,y,z,hp,max,fraction] of frame.own) {
     const a=actor(id,bp,x,y,z,true,fraction);
+    track(a,hp);
     if(a.structure) {
       if(fraction<1) {
         $('work').hidden=false;
@@ -259,8 +266,28 @@ function update(data) {
       $('coords').textContent='X '+x.toFixed(1)+'   Z '+z.toFixed(1);
     }
   }
-  for(const [id,bp,,,x,y,z] of frame.contacts) actor(id,bp,x,y,z,false);
+  let rival=null;
+  for(const [id,bp,,,x,y,z,,hp,max] of frame.contacts) {
+    const a=actor(id,bp,x,y,z,false);
+    track(a,hp);
+    if(!a.structure && max>0) {
+      rival=a;
+      $('enemy').querySelector('b').textContent=hp.toLocaleString('en-US')+' HP';
+      $('enemy').querySelector('i').style.width=100*hp/max+'%';
+    }
+  }
+  $('enemy').hidden=!rival;
+  if(me && rival) {
+    for(const a of actors.values()) {
+      if(!a.hit || a.beat!==frame.beat) continue;
+      const source=a.own?rival:me;
+      effects.hit(source,a,a.own?1-seat:seat);
+      const offset=a.goal.clone().sub(source.goal);
+      source.angle=Math.atan2(offset.x,offset.z);
+    }
+  }
   for(const [id,a] of actors) if(a.beat!==frame.beat) {
+    if(a.own || data.outcome) effects.burst(a.mesh.position.clone(),!a.structure);
     scene.remove(a.mesh,a.icon);
     actors.delete(id);
     if(a===me) {me=null;select(false);}
@@ -276,6 +303,18 @@ async function poll() {
       return;
     }
     if(data.view) update(data);
+    if(data.outcome) {
+      const {winner,tick}=data.outcome;
+      $('link').textContent='FINAL';
+      $('result').hidden=false;
+      $('result').querySelector('strong').textContent=!winner?'Draw':winner===seat+1?'Victory':'Defeat';
+      $('result').querySelector('span').textContent=(!winner?'Both commanders lost':
+        'Pilot 0'+(3-winner)+' lost their commander')+'  ·  Tick '+tick;
+      $('tip').hidden=true;
+      $('enemy').hidden=true;
+      select(false);
+      return;
+    }
   } catch { $('link').textContent='OFFLINE';notice('Session disconnected'); }
   setTimeout(poll,60);
 }
@@ -335,6 +374,7 @@ function draw(now) {
     route.computeLineDistances();
     reticle.scale.setScalar(1+.13*Math.sin(now*.006));
   }
+  effects.step(dt);
   minimap();
   renderer.render(scene,camera);
   requestAnimationFrame(draw);

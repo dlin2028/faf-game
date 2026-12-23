@@ -15,7 +15,7 @@ class CatalogTests(unittest.TestCase):
 
     def test_detect_local_change(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ('bin', 'lua'):
+            for name in ('bin', 'lua', 'rigs'):
                 shutil.copytree(catalog.ROOT/name, Path(tmp)/name)
             source = Path(tmp) / 'lua/commanders.lua'
             source.write_text(source.read_text().replace('12000', '12001'))
@@ -30,7 +30,7 @@ class CatalogTests(unittest.TestCase):
         # when the outer file verifier has not run. Never change the checkout.
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp)
-            for name in ('bin', 'lua', 'maps'):
+            for name in ('bin', 'lua', 'maps', 'rigs'):
                 shutil.copytree(catalog.ROOT/name, base/name)
             source = base / 'lua/commanders.lua'
             source.write_text(source.read_text().replace('12000', '12001'))

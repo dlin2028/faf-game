@@ -12,6 +12,8 @@ from review import review
 
 
 class Patrol:
+    route = [(32, (52.5, 75.5)), (290, (35.5, 92.5))]
+
     def __init__(self, stack):
         self.writers, self.inputs = zip(*(
             [stack.enter_context(s) for s in socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)]
@@ -20,7 +22,7 @@ class Patrol:
     def start(self, run):
         seats = [Seat(run / name, self.writers[i], i) for i, name in enumerate(('offer', 'answer'))]
         deadline = time.monotonic()+25
-        for beat, targets in [(32, (52.5, 75.5)), (290, (35.5, 92.5))]:
+        for beat, targets in self.route:
             while True:
                 samples = [seat.read() for seat in seats]
                 if all(view and view['beat'] >= beat for view in samples):

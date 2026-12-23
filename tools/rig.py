@@ -11,6 +11,10 @@ def skeleton():
         ('tool', 1, (-.55, .2, 0)),
         ('probe', 2, (0, 0, 1.1)),
     ]
+    return encode(joints)
+
+
+def encode(joints):
     names = bytearray()
     records = bytearray()
     positions = []

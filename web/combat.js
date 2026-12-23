@@ -1,0 +1,60 @@
+import * as T from './three.module.js';
+
+// The observation stream has per-army health and visibility, but no projectile
+// transforms. Draw a short trail and sparks only for an observed hit.
+export function combat(scene, colors) {
+  const pool=[];
+  const rod=new T.CylinderGeometry(.026,.026,1,6);
+  const sphere=new T.IcosahedronGeometry(1,2);
+  const chip=new T.IcosahedronGeometry(.055,0);
+  const up=new T.Vector3(0,1,0);
+  function instance(geometry, tint, position, seconds, motion) {
+    const mesh=new T.Mesh(geometry,new T.MeshBasicMaterial({
+      color:tint,transparent:true,depthWrite:false,toneMapped:false
+    }));
+    mesh.position.copy(position);
+    scene.add(mesh);
+    pool.push({mesh,life:seconds,duration:seconds,motion});
+    return mesh;
+  }
+  function burst(pos, large) {
+    instance(sphere,0xffe2a6,pos,large?1.1:.17,large?4:.43);
+    const count=large?54:9;
+    for(let n=0;n<count;n++) {
+      const a=n*2.39996;
+      const v=new T.Vector3(Math.sin(a),.5+(n%7)*.32,Math.cos(a)).multiplyScalar(large?4:2.4);
+      const spark=instance(chip,n%2?0xff9a39:0xffffba,pos,large?1.8:.44,v);
+      if(large) spark.scale.setScalar(2.7);
+    }
+  }
+  function hit(from,to,side) {
+    const muzzle=from.mesh.localToWorld(new T.Vector3(.58,1.15,.93));
+    const point=to.mesh.position.clone();
+    point.y+=to.structure?.45:1.32;
+    const delta=point.clone().sub(muzzle);
+    const trail=instance(rod,colors[side],muzzle.lerp(point,.5),.2,0);
+    trail.scale.y=delta.length();
+    trail.quaternion.setFromUnitVectors(up,delta.normalize());
+    burst(point,false);
+  }
+  function step(dt) {
+    for(let i=pool.length-1;i>=0;i--) {
+      const item=pool[i], {mesh,motion,duration}=item;
+      item.life-=dt;
+      if(item.life<=0) {
+        scene.remove(mesh);
+        mesh.material.dispose();
+        pool.splice(i,1);
+        continue;
+      }
+      mesh.material.opacity=Math.min(1,1.45*item.life/duration);
+      if(typeof motion==='number') {
+        if(motion) mesh.scale.setScalar(motion*Math.sqrt(1-item.life/duration));
+      } else {
+        motion.y-=dt*12;
+        mesh.position.addScaledVector(motion,dt);
+      }
+    }
+  }
+  return {hit,burst,step};
+}

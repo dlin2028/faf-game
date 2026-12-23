@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def drive(base):
+def drive(base, duel):
     deadline = time.monotonic()+10
     while True:
         with urlopen(base+'state', timeout=3) as response:
@@ -23,6 +23,8 @@ def drive(base):
         time.sleep(.05)
     origin = 'http://'+urlsplit(base).netloc
     order = dict(unit=state['view']['own'][0][0], x=33+62*state['seat'], z=68)
+    if duel:
+        order.update(x=(60.5, 68.5)[state['seat']], z=64.5)
     request = Request(base+'move', data=json.dumps(order).encode(),
                       headers={'Content-Type':'application/json', 'Origin':origin})
     with urlopen(request, timeout=3) as response:
@@ -31,12 +33,13 @@ def drive(base):
 
 
 def run(pair, reference, interactive):
+    duel = 'd' in pair
     processes = []
 
     def launch(index, *connection):
-        source = reference if pair[index] == 'r' else ROOT/'.runs/no-original-installation'
+        source = reference if pair[index] != 'i' else ROOT/'.runs/no-original-installation'
         command = [sys.executable, 'tools/lan.py', '--pair', pair, '--no-open',
-                   '--reference', source, '--last', '200', '--pace', '25', *connection]
+                   '--reference', source, '--last', '1850' if duel else '200', '--pace', '7' if duel else '25', *connection]
         if not interactive:
             command.append('--scripted')
         proc = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, text=True)
@@ -55,7 +58,7 @@ def run(pair, reference, interactive):
                 line = p.stdout.readline()
                 if not line.startswith('Player '):
                     raise RuntimeError(f"engine did not start, inspect {host} and {join}")
-                drive(line.split()[-1])
+                drive(line.split()[-1], duel)
         for p in processes:
             out, _ = p.communicate(timeout=45)
             if p.returncode or 'PASS' not in out:
@@ -67,6 +70,8 @@ def run(pair, reference, interactive):
                 raise ValueError('wrong seat or orders')
             if (folder/('offer', 'answer')[1-i]).exists():
                 raise ValueError('unexpected second seat')
+            if duel and (not record['ending'] or record['ending']['winner'] != 1):
+                raise ValueError('no UEF victory')
             results.append(record)
         if results[0] != results[1]:
             raise ValueError('mismatched receipts')
@@ -82,7 +87,7 @@ def run(pair, reference, interactive):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
-    parser.add_argument('--pair', choices=['ii','rr','ri','ir'])
+    parser.add_argument('--pair', choices=['ii','rr','ri','ir','di','id'])
     args = parser.parse_args()
-    for pair in [args.pair] if args.pair else ['ii','rr','ri','ir']:
-        run(pair, args.reference, pair in ('ri','ir'))
+    for pair in [args.pair] if args.pair else ['ii','rr','ri','ir','di','id']:
+        run(pair, args.reference, pair in ('ri','ir','di','id'))

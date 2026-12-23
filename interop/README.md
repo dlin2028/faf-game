@@ -3,7 +3,11 @@
 This is a two-peer interoperability experiment for a personal
 build of scfa-re at `3b137b2cb3253e84542a7d537c760cb0808627fb`. Both peers
 run the same executable. The reference seat loads its own retail archives.
-Only the custom map is shared between data installations.
+The stock reference profile shares only the map. The explicit `d` profile
+also mounts the four independently generated mesh and walk files in `rigs/`
+ahead of the retail archives. The engine checks the same full reference
+rules digest for either reference profile. The negotiated role byte binds
+the chosen geometry mode into the opening commitment.
 
 ## Why a local engine change is needed
 
@@ -32,7 +36,10 @@ order adds a generator index. The driver looks up the local blueprint,
 computes its footprint cell and issues a native `BuildMobile` command.
 The browser service limits construction to UEF and Aeon commanders and
 selects their corresponding generator. The renderer uses the engine's existing per-army observation
-output. The web server listens only on loopback. Keep the seat URLs private.
+output. At a natural game end with local controls or catalog negotiation,
+the private driver keeps its game link alive for another 750 ms so that a
+slower peer can receive its final packet before teardown. This delay adds
+no gameplay beats. The web server listens only on loopback. Keep the seat URLs private.
 
 The negotiation is opt-in. Without the supplied socket the engine uses its
 original protocol. With it, the opening beat changes as follows.
@@ -42,7 +49,8 @@ original protocol. With it, the opening beat changes as follows.
    contributes its relative POSIX path, a zero byte and the binary SHA-256 of
    its contents. Directory groups and files are sorted. Finder metadata is
    ignored. The baseline covers all reference `gamedata` files and the
-   independent `bin` and `lua` directories.
+   independent `bin` and `lua` directories. The `i` and `d` launchers also
+   verify the entire `rigs` directory against a separate SHA-256 pin.
 2. Each engine computes its normal native rules digest in full. The new
    code checks it against the compiled pin for that seat. There is no attempt
    to make the two native catalog digests equal.
@@ -87,3 +95,23 @@ test starts **both** seats. Use `--pair ii` to test without any reference.
 Changing any covered input requires separate review, new measurements of
 each affected catalog on the stock engine, a profile update and a rebuild.
 Never learn or accept new expected fingerprints from the other seat.
+
+## Terminal checks
+
+The headless engine can close a recording with the last few source
+checksums in flight. At a map-declared end the verifier requires a native
+`ended=True` verdict and a game-over packet one beat after the decision.
+The game-over packet has no new simulation tick. Both LAN launchers send
+their own last 16 logged digests, winner and decision tick over the
+signalling connection. For paired local tests the launcher reads both
+engine logs directly. The verifier rejects unequal terminal reports,
+missing earlier beats, a gap anywhere within a recorded stream and any
+disagreement between recorded and logged digests. Each source must have
+at least one recorded digest in the exchanged interval. Only the terminal
+suffix can come from this second channel. The two logs must be complete.
+
+`terminal.json` beside a replay records the native source lengths and
+the final checksums. The original recording is never rewritten. The
+ordinary time-limited tests still require every checksum in both
+recordings and cannot use a closing report. Neither path suppresses
+a native desync report.

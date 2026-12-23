@@ -45,7 +45,7 @@ void negotiate(Context& context) {
     const char* roles = std::getenv("BASIN_ROLES");
     const char* seat = std::getenv("BASIN_SEAT");
     if (!roles || !seat || std::string_view(roles).size() != 2 ||
-        std::string_view(roles).find_first_not_of("ri") != std::string_view::npos ||
+        std::string_view(roles).find_first_not_of("rid") != std::string_view::npos ||
         std::string_view(seat).size() != 1 || (*seat != '0' && *seat != '1'))
         reject("invalid match");
     const int fd = std::atoi(descriptor);

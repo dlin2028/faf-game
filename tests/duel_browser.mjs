@@ -1,0 +1,72 @@
+// Full game driven by clicks on each player's strategic map.
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {readFile} from 'node:fs/promises';
+import {createInterface} from 'node:readline';
+import {chromium} from 'playwright-core';
+
+const pair=process.argv[2]??'ii';
+const browser=await chromium.launch({channel:'chrome',headless:true,
+  args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
+const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last','1850','--pace','26'],
+  {stdio:['ignore','pipe','inherit']});
+const done=once(child,'close');
+const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
+try {
+  const {value:run}=await lines.next();
+  console.log(run);
+  const urls=[],errors=[];
+  for(let i=0;i<2;i++) urls.push((await lines.next()).value.split(' ').at(-1));
+  const viewport={width:1280,height:800};
+  const pages=await Promise.all(urls.map(async(url,i)=>{
+    const page=await browser.newPage({viewport,...(i?{}:{recordVideo:{dir:run,size:viewport}})});
+    page.on('pageerror',e=>errors.push(e.message));
+    await page.goto(url);
+    await page.waitForFunction(()=>document.querySelector('#link').textContent==='LIVE');
+    return page;
+  }));
+  async function mapClick(page,x,button) {
+    const r=await page.locator('#radar').boundingBox();
+    await page.mouse.click(r.x+x*r.width/128,r.y+64.5*r.height/128,{button});
+  }
+  const [one,two]=pages;
+  await Promise.all(pages.map((p,i)=>mapClick(p,i?68.5:60.5,'right')));
+  await one.mouse.move(640,400);
+  await one.mouse.wheel(0,680);
+  await mapClick(one,64,'left');
+  await one.waitForTimeout(1300);
+  await one.screenshot({path:run+'/approach.png'});
+  await one.locator('#enemy').waitFor({state:'visible',timeout:16000});
+  await one.mouse.move(640,400);
+  await one.mouse.wheel(0,-560);
+  await mapClick(one,64,'left');
+  await one.waitForTimeout(3300);
+  await one.screenshot({path:run+'/duel.png'});
+  await one.waitForTimeout(6300);
+  await one.mouse.wheel(0,-160);
+  await one.waitForTimeout(2200);
+  await one.screenshot({path:run+'/exchange.png'});
+  await one.mouse.wheel(0,210);
+  await Promise.all(pages.map(p=>p.locator('#result').waitFor({state:'visible',timeout:45000})));
+  assert.deepEqual(await Promise.all(pages.map(p=>p.locator('#result strong').textContent())),['Victory','Defeat']);
+  await one.screenshot({path:run+'/victory.png'});
+  await two.screenshot({path:run+'/defeat.png'});
+  await one.waitForTimeout(1800);
+  const video=one.video();
+  await Promise.all(pages.map(page=>page.context().close()));
+  console.log(await video.path());
+  for await(const line of lines) console.log(line);
+  assert.deepEqual(await done,[0,null]);
+  assert.deepEqual(errors,[]);
+  const report=JSON.parse(await readFile(run+'/report.json','utf8'));
+  assert.equal(report.commands,2);
+  assert.equal(report.winner,1);
+  assert.equal(report.ticks,report.decided+2);
+  assert.equal(report.ended,true);
+  assert.equal(report.differences,0);
+  assert.deepEqual(report.desync_reports,[0,0]);
+} finally {
+  if(child.exitCode===null) child.kill('SIGINT');
+  await browser.close();
+}

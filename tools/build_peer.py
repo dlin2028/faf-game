@@ -65,6 +65,15 @@ constexpr auto independent = "{pins['i']['rules']}";
 """ + driver[before:after] + """
         if (interactive) faf_game::target(data, input, building);
 """ + driver[after:])
+        # Keep the ICE ticker and native issue thread alive at natural game
+        # over while a slower peer finishes its last non-advancing packet.
+        marker = driver.index('    live.shownBeat = packet.mCurBeat;')
+        driver = driver[:marker] + """
+    if (packet.mGameOver && (std::getenv("BASIN_INPUT_FD") || std::getenv("BASIN_CONNECTED_FD"))) {
+        std::fflush(nullptr);
+        std::this_thread::sleep_for(std::chrono::milliseconds(750));
+    }
+""" + driver[marker:]
         (temp/live.name).write_text('#include "controls.hpp"\n' + driver)
         for module in (source/'Sim.cpp', live):
             compiler, = [shlex.split(line) for line in commands.splitlines()

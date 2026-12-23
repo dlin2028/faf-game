@@ -128,11 +128,45 @@ def table(path):
         return list(csv.DictReader(f))
 
 
-def audit_peer(p, i, last, seed, armies, interactive):
+def finish(p, limit):
+    """Only a map verdict followed by a native game-over packet can shorten the run."""
+    status = (p/'stdout').read_text()
+    results = re.findall(r'BASIN victory ([012]) at (\d+)', (p/'sim.log').read_text(errors='replace'))
+    if 'VERDICT ended=True' not in status:
+        require(not results and 'game-over=True' not in status, 'missing terminal packet')
+        return None
+    require(len(results) == 1 and 'game-over=True' in status, 'missing or ambiguous outcome')
+    winner, tick = map(int, results[0])
+    last = tick + 1  # one final, non-advancing game-over packet
+    require(1 <= tick and last <= limit, 'outcome outside test interval')
+    trace = digests(p/'digests', last)
+    # The native recorder can close while the last UDP checksums are still in
+    # flight. The two LAN launchers also exchange these actual log entries.
+    return dict(winner=winner, decided=tick, last=last, terminal_checksums=trace[-16:])
+
+
+def histories(sums, last, closing=None):
+    result = []
+    for source in sums:
+        require(set(source) == set(range(len(source))), 'non-contiguous wire history')
+        stream = [source[t] for t in range(min(last+1, len(source)))]
+        if closing:
+            tail = closing['terminal_checksums']
+            start = last+1-len(tail)
+            require(0 < len(tail) <= 16 and len(stream) > start >= 0,
+                    'no overlap with final exchange')
+            require(stream[start:] == tail[:len(stream)-start], 'terminal checksum mismatch')
+            stream.extend(tail[len(stream)-start:])
+        require(len(stream) == last+1, 'incomplete source checksum history')
+        result.append(stream)
+    return result
+
+
+def audit_peer(p, i, last, seed, armies, interactive, closing=None):
     trace = digests(p / 'digests', last)
     log = (p / 'stdout').read_text()
     sim = (p / 'sim.log').read_text(errors='replace')
-    require(not re.search(r'SCR_LuaDoFileConcat:.*failed|Script module .* is not defined|Fault running lua|Fault in file /lua/RuleInit|Fault in lua|BeginSession\(\) choked|Error calling', sim),
+    require(not re.search(r'SCR_LuaDoFileConcat:.*failed|Script module .* is not defined|Failed to run .*? script|Fault running lua|Fault in file /lua/RuleInit|Fault in lua|BeginSession\(\) choked|Error calling', sim),
             f'{p}: runtime Lua failure')
     reports = int(re.search(r'desync-reports=(\d+)', log)[1])
     require('crash=False' in log and 'timeout=True' not in log, f'{p}: abnormal end')
@@ -157,26 +191,32 @@ def audit_peer(p, i, last, seed, armies, interactive):
     require(all(0 < t <= last for t, _, _ in orders), 'order outside the observed interval')
     # The simulation can lead the displayed stop by several ticks. The local
     # digest log ends at the displayed stop. Check every common extra beat too.
-    for source in sums:
-        require(len(source) > last and set(source) == set(range(len(source))),
-                f'{p}: incomplete source checksum history')
     if not reports:
         require(all(sums[0][t] == sums[1][t] for t in sums[0].keys() & sums[1].keys()),
                 f'{p}: divergent source histories')
-    histories = [[source[t] for t in range(last+1)] for source in sums]
-    require(histories[i] == trace, f'{p}: wrong local wire checksum')
-    return reports, histories, orders
+    streams = histories(sums, last, closing)
+    require(streams[i] == trace, f'{p}: wrong local wire checksum')
+    if closing:
+        require(finish(p, last) == closing, 'peer closing record differs')
+        (p/'terminal.json').write_text(json.dumps(dict(closing, native_counts=list(map(len, sums))), indent=2)+'\n')
+    return reports, streams, orders
 
 
 def audit(run, last, seeds, armies, interactive=False):
-    results = [audit_peer(run / name, i, last, seeds[i], armies, interactive)
+    endings = [finish(run/name, last) for name in ('offer', 'answer')]
+    require(endings[0] == endings[1], 'outcomes or final checksums disagree')
+    closing = endings[0]
+    if closing:
+        last = closing['last']
+    results = [audit_peer(run / name, i, last, seeds[i], armies, interactive, endings[1-i])
                for i, name in enumerate(('offer', 'answer'))]
     reports, histories, inputs = zip(*results)
     require(inputs[0] == inputs[1], 'recorded command payloads differ')
     require(histories[0] == histories[1], 'recorded checksum streams differ')
     a, b = histories[0]
     splits = [t for t in range(last+1) if a[t] != b[t]]
-    return dict(ticks=last+1, commands=len(inputs[0]), sources=2, desync_reports=list(reports),
+    return dict(ticks=last+1, ended=bool(closing), winner=closing and closing['winner'],
+                decided=closing and closing['decided'], commands=len(inputs[0]), sources=2, desync_reports=list(reports),
                 differences=len(splits), first_divergence=splits[0] if splits else None,
                 first_gameplay_divergence=next((t for t in splits if t > 0), None))
 
@@ -190,14 +230,18 @@ def check_verdict(report, negative):
                 f"desync at tick {report['first_divergence']}")
 
 
-def reference_map(path, original):
-    # Mount only the custom map alongside the reference archives. No gameplay overrides.
+PAIRS = ['rr', 'ii', 'ri', 'ir', 'dd', 'di', 'id']
+
+
+def reference_map(path, original, duel=False):
+    # Role d mounts an explicit four-file rig pack. Stock r never loads it.
     game = original.resolve().parents[1].as_posix()
     maps = (ROOT / 'maps').as_posix()
     require((original.parents[1] / 'gamedata/lua.scd').is_file(), 'missing stock archive')
     require(']]' not in game+maps, 'invalid mount path')
+    skin = f"    {{dir=[[{ROOT/'rigs'}]], mountpoint='/'}},\n" if duel else ''
     path.write_text(f"""path = {{
-    {{dir=[[{maps}]], mountpoint='/maps'}},
+{skin}    {{dir=[[{maps}]], mountpoint='/maps'}},
     {{dir=[[{game}/gamedata/*.scd]], mountpoint='/'}},
     {{dir=[[{game}]], mountpoint='/'}},
 }}
@@ -233,7 +277,7 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
     p = run / ('offer', 'answer')[i]
     p.mkdir()
     if scenario == 'basin' and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
-        init = reference_map(p / 'reference.lua', init)
+        init = reference_map(p / 'reference.lua', init, roles[i] == 'd')
     (p / 'launch.lua').write_text(match(scenario, seed, factions, bots, personality))
     if controls:
         (p / 'schedule').touch()
@@ -264,7 +308,7 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
 
 
 def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bots=0,
-         factions=(1, 2), personality='adaptive', timeout=45, negotiate=False, controls=None):
+         factions=(1, 2), personality='adaptive', timeout=45, negotiate=False, controls=None, duel=False):
     require(1 <= seed < 2**24-1 and 0 <= bots <= 14, 'unsupported seed or bot count')
     require(all(f.is_file() for f in (engine, *inits)), 'missing executable or init file')
     runs = ROOT / '.runs'
@@ -273,6 +317,9 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
     print(run, flush=True)
     seeds = [seed, seed+int(negative)]
     roles = ''.join('i' if p.resolve() == ROOT / 'bin/SupComDataPath.lua' else 'r' for p in inits)
+    if duel:
+        require(scenario == 'basin' and not bots, 'duel requires two Basin armies')
+        roles = roles.replace('r', 'd')
     pipes = ()
     if negotiate:
         require(scenario == 'basin' and bots == 0 and len(roles) == 2,
@@ -322,8 +369,8 @@ if __name__ == '__main__':
     parser.add_argument('--negotiate', action='store_true',
                         help='use the separately built Basin catalog exchange protocol')
     parser.add_argument('--reference', type=Path, default=ROOT.parent / 'game')
-    parser.add_argument('--pair', choices=['rr', 'ii', 'ri', 'ir'], required=True,
-                        help='offerer then answerer (r=reference, i=independent)')
+    parser.add_argument('--pair', choices=PAIRS, required=True,
+                        help='offerer then answerer (r=reference, i=independent, d=reference with Duel rigs)')
     parser.add_argument('--negative', action='store_true', help='change only the answerer seed')
     parser.add_argument('--map', default='basin')
     parser.add_argument('--factions', type=int, nargs=2, choices=range(1, 5), default=(1, 2))
@@ -333,7 +380,7 @@ if __name__ == '__main__':
     parser.add_argument('--pace', type=int, default=20)
     parser.add_argument('--timeout', type=float, default=45)
     args = parser.parse_args()
-    inits = [(args.reference if c == 'r' else ROOT) / 'bin/SupComDataPath.lua' for c in args.pair]
+    inits = [(ROOT if c == 'i' else args.reference) / 'bin/SupComDataPath.lua' for c in args.pair]
     engine = args.engine or (ROOT / '.runs/basin-peer' if args.negotiate else ENGINE)
     play(engine, inits, args.map, args.seed, args.last, args.pace,
-         args.negative, args.bots, factions=args.factions, timeout=args.timeout, negotiate=args.negotiate)
+         args.negative, args.bots, factions=args.factions, timeout=args.timeout, negotiate=args.negotiate, duel="d" in args.pair)
