@@ -405,7 +405,7 @@ end
 -- Damage overlays are picked on downward crossings of the three hull bands.
 -- Small chassis expose one damage group. The number of possible
 -- attachment points includes emitters omitted by the headless rigs.
-local damagePoints={uab1101=2,ueb1101=8,uel0105=13,ual0105=11,ueb2101=4,uab2101=4}
+local damagePoints={uel0101=6,uab1101=2,ueb1101=8,uel0105=13,ual0105=11,ueb2101=4,uab2101=4}
 local vents={uab1101=4,uel0001=3,uab2101=1,uab0101=8,uab0102=5}
 -- A funding change can take a factory under construction below a
 -- health threshold. Both the sockets and the number of plumes matter.

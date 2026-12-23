@@ -7,10 +7,10 @@ AI allies per side. [March](#duel-a-native-ai-commander) lets you assault
 a native AI base in 1v1, 2v2 or [8v8](#assault-an-ai-base-on-march-front). Quarry supports an economic race between two teams
 of eight with zero, one or two human players. [Play against native AI](#play-quarry-against-native-ai)
 or [watch two teams of native bots](#watch-a-live-8v8-ai-game)
-compete on First Blood or Quarry. Movement, construction, economy, vision
+compete on March Front, First Blood or Quarry. Movement, construction, economy, vision
 and combat run in the engine. The 3D browser client displays its per-army
 observations. The tested factions are UEF and Aeon. Full standard matches,
-combat with the original walking animations, sustained military AI and
+combat with the original walking animations, unrestricted AI play and
 other factions remain open.
 
 ![Independent commanders exchanging fire in the 3D client](docs/basin-duel.png)
@@ -540,7 +540,7 @@ can still diverge. Reclaim orders, structure wreckage and sustained
 production after the opening are unverified. The client only receives
 unit observations and does not draw the individual simulation fragments.
 The original walking animation also affects Front. Use March Front for moving combat. For a separate test
-with sixteen native bots and no network pilots, see the Delta opening below.
+with sixteen native bots and no network pilots, see [March Front](#march-front-with-sixteen-native-rush-bots).
 
 ### Longer March Front games
 
@@ -1267,23 +1267,25 @@ therefore failed the wire check as well.
 
 ## Watch a live 8v8 AI game
 
-After building the private peer and installing the client, run either game
+After building the private peer and installing the client, run any of these games
 without an original installation. Click **View army** to switch between
 the two lead armies. Each view follows that army's normal visibility.
 Tab selects another unit and Space centers the camera.
 
 ```sh
+python3 tools/play.py --pair ii --watch marchfront
 python3 tools/play.py --pair ii --watch firstblood
 python3 tools/play.py --pair ii --watch quarry
 ```
 
 For a mixed game on the same machine, use `ir` or `ri` and specify
-`--reference /path/to/game` if needed. The default First Blood game
-uses Rush and seed 127. Quarry uses an Adaptive lead with fifteen Rush
+`--reference /path/to/game` if needed. March Front and First Blood
+default to Rush and seed 127. Quarry uses an Adaptive lead with fifteen Rush
 armies and seed 91. Use `--allies` to set all sixteen personalities and
 `--lead` to override army one. The tables below list the tested setups.
 
 ```sh
+python3 tools/play.py --pair ir --watch marchfront
 python3 tools/play.py --pair ir --watch firstblood --allies easy --seed 841
 python3 tools/play.py --pair ri --watch quarry --allies adaptive --lead rush --seed 311 --factions 2 1
 ```
@@ -1353,17 +1355,27 @@ enemy. The Rush and Adaptive openings include forward crews trying to
 capture structures at occupied sites. March Front continues past the first
 casualty and exercises the actual transfers.
 
-## Captures in the 8v8 March Front opening
+## March Front with sixteen native Rush bots
 
-This timed regression runs sixteen Rush bots with seed 127. Both live
+The teams fight until one loses a commander. Run
+`python3 tools/play.py --watch marchfront --pair ii` to watch an independent
+game or use `--pair ir` or `--pair ri` with an installed opponent.
+
+![UEF base before the first factory changes hands](docs/march-front.png)
+
+[Watch the independent game through commander loss](docs/march-front.mp4)
+
+This regression uses UEF against Aeon with seed 127. Both live
 peers simulate all sixteen armies. No external orders are sent. Run just
 the independent pair, run all four pairings, or add a separate unmodified
-server and replay check with the third command.
+server and replay check with the third command. The fourth command records
+the spectator client and checks that neither army accepts player input.
 
 ```sh
 python3 tests/capture.py --pair ii
 python3 tests/capture.py
 python3 tests/capture.py --server /path/to/server
+node tests/native_browser.mjs ii marchfront
 ```
 
 The test follows each structure at its original location. Its native ID
@@ -1387,31 +1399,48 @@ captured generator at tick 1,436 and army 5 loses its own at tick 1,645.
 Army 11 loses a generator at tick 1,719.
 The blast hits its neighbor at tick 1,721, reducing health from 356 to 106.
 The test also checks the loss of army 11's captured factory at tick 1,837
-and the remaining generator at 1,856. The other four structures must stay
-with their new owners through the end of the run.
+and the remaining generator at 1,856. The damaged UEF generator falls in the final
+commander blast. The other three captured structures stay with army 12.
 
 The test follows the first scout from army 16 as it crosses the map. By
 tick 2,448 the army fields three tanks and three scouts. Army 8's radar
 switches on at tick 2,407. Its contact list grows from 124 to 145 entries
 and the opposing commander becomes visible on radar.
 
-Both UDP streams must include every checksum through tick 2,440. The peers
-run eight more ticks for packet delivery. The test also checks extra packets,
-both simulations and all sixteen replay views. Every gameplay checksum
-through tick 2,448 must match the unmodified reference server. The opening
-ends at a scheduled stop with no winner.
+At tick 2,451 army 16 forms a guard platoon of three light tanks and
+two scouts. A reserve engineer starts an anti-air tower at tick 2,640.
+Two scouts leave separate factories for different enemy bases. Army 16
+starts a Skipper assault bot at tick 2,714. The platoon pursues an
+enemy scout at tick 3,284 with tanks in the center of the formation.
+The UEF commander has 63 HP at tick 3,403 and dies on the next tick.
+Aeon wins at tick 3,405. The blast leaves its lead commander at 8,501 HP.
+
+The test checks all 3,405 gameplay checksums against an unmodified
+reference server, both network sources, every army's result and all
+sixteen views in both replays. The opening catalog and non-advancing
+final tick bring the live total to 3,407. As in the other natural finishes,
+the live audit checks both native peer logs for any final checksums
+that arrived after the recorder closed.
 
 To check radar selection in a recorded frame, pass the printed pair directory
 to `node tests/capture_browser.mjs RUN_DIRECTORY`. It loads army 8 at tick
 1,608 in Chrome and saves `beacon.png` in that directory. This rendering test
 uses a saved view and sends no live orders.
 
-A separate full reference run reached an Aeon win after 3,406 ticks. The
-independent replay first diverges at tick 2,451. The reference gathers
-three tanks and two scouts at army 16's starting position. Forming combat
-groups and finishing a commander elimination match with sixteen native
-bots remain open. Outpost scouting range, the choice of factory sites and
-reserve engineer jobs are approximations tested on these starts.
+This result covers the specified lineup, map rule and seed. The outpost
+schedules, factory choices, guard formation, commander alerts and reserve
+jobs are partial implementations. Skipper production is exercised only
+through 78 percent completion. Its rollout and gun are unverified.
+The following full reference games currently diverge on independent
+replay. All armies in a row used the same personality.
+
+| Seed | Personality | Sides | First different tick | Reference decision |
+| --- | --- | --- | --- | --- |
+| 91 | Adaptive | UEF vs Aeon | 1,209 | 4,152 |
+| 311 | Rush | Aeon vs UEF | 1,041 | 2,877 |
+| 841 | Easy | UEF vs Aeon | 1,039 | 4,089 |
+
+Standard annihilation games remain unverified.
 
 ## Quarry economic victory with sixteen native AI players
 

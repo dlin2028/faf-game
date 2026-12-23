@@ -27,7 +27,15 @@ local function suddenDeath()
         end
         if losses[1] or losses[2] then
             local winner=losses[1] and (losses[2] and 0 or 2) or 1
-            LOG('BASIN victory '..winner..' at '..GetGameTick())
+            local tick=GetGameTick()
+            Sync.GameResult={}
+            for index,brain in ipairs(ArmyBrains) do
+                local team=ScenarioInfo.ArmySetup[brain.Name].Team-1
+                local outcome=winner==0 and 'draw' or team==winner and 'victory' or 'defeat'
+                table.insert(Sync.GameResult,{index,outcome})
+                LOG('DELTA result '..index..' '..outcome..' '..tick)
+            end
+            LOG('BASIN victory '..winner..' at '..tick)
             Sync.GameEnded=true
             EndGame()
             return

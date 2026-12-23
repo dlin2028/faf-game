@@ -101,8 +101,8 @@ def bot_game(server, reference, scenario, seed, factions, lead, others, opening=
     if independent:
         require(scenario in maps_for_match and all(n in (1, 2) for n in factions),
                 "expected Delta, First Blood, March Front or Quarry and UEF/Aeon")
-        require(scenario not in ("delta", "marchfront") or opening is not None,
-                "independent Delta and March Front require timed openings")
+        require(scenario != "delta" or opening is not None,
+                "independent Delta requires a timed opening")
     require(1 <= seed < 2**24 - 1, "invalid seed")
     require(opening is None or opening > 0, "invalid opening length")
     require(server.is_file() and ENGINE.is_file(), "build both server and headless")
@@ -185,7 +185,7 @@ if __name__ == "__main__":
         type=int,
         help="stop early at this beat, skip full-game requirement",
     )
-    parser.add_argument("--independent", action="store_true", help="run First Blood, Quarry or a timed Delta or March Front opening without the installation")
+    parser.add_argument("--independent", action="store_true", help="run First Blood, Quarry, March Front or a timed Delta opening without the installation")
     args = parser.parse_args()
     bot_game(
         args.server,

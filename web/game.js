@@ -1,7 +1,7 @@
 import {Squads,mobile,destinations} from './squad.js';
 import {combat} from './combat.js';
 import * as T from './three.module.js';
-import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, lance, sentry, beacon, watchtower, ring, strategicIcon} from './world.js';
+import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, lance, skipper, sentry, beacon, watchtower, ring, strategicIcon} from './world.js';
 
 const $=id=>document.getElementById(id);
 const screen=$('field'), radar=$('radar');
@@ -87,7 +87,7 @@ function center() {
 }
 const units={
   commander:['Marshal','Commander'], engineer:['Fitter','Engineer'],
-  tank:['Lance','Light tank'], scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
+  skipper:['Skipper','Light assault bot'], tank:['Lance','Light tank'], scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
   beacon:['Beacon','Radar'], watchtower:['Watchtower','Air defense'],
   factory:['Foundry','Land factory'], generator:['Dynamo','Generator']
 };
@@ -163,7 +163,7 @@ function panel() {
   const active=!watching && fraction===1;
   for(const id of actions) {
     $(id).hidden=!active || (id==='pump' && !deposits) || (id==='engage' && kind!=='commander' && kind!=='tank') ||
-      ((kind==='scout' || kind==='tank') && construction.includes(id)) ||
+      ((kind==='scout' || kind==='tank' || kind==='skipper') && construction.includes(id)) ||
       (products.includes(id)?kind!=='factory':selected.structure);
   }
 }
@@ -422,7 +422,7 @@ function forget(a) {
 }
 function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   const kind=!bp?'contact':bp==='uel0101' || bp==='ual0101'?'scout':
-    bp==='uel0201' || bp==='ual0201'?'tank':
+    bp==='ual0106'?'skipper':bp==='uel0201' || bp==='ual0201'?'tank':
     bp?.endsWith('3101')?'beacon':
     bp?.endsWith('2104')?'watchtower':
     bp?.endsWith('1103')?'pump':bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':
@@ -437,7 +437,7 @@ function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   if(!a) {
     if(structure) ground.userData.clearSite(x,z,kind==='factory'?4:2.25);
     const tint=kind==='contact'?0xffd966:ally?0x57aaff:colors[own?seat:1-seat];
-    const model={pump,sentry,beacon,watchtower,tank:lance,scout:kite,contact:()=>new T.Group(),factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
+    const model={pump,skipper,sentry,beacon,watchtower,tank:lance,scout:kite,contact:()=>new T.Group(),factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
     const mesh=model(tint,bp?.startsWith('ual')), icon=strategicIcon(kind,tint);
     mesh.position.set(x,y,z);
     mesh.rotation.y=structure?0:own && seat===0 ? .86 : -.86;
@@ -493,7 +493,11 @@ function update(data) {
       $('switch').hidden=false;
       $('switch').href=data.other;
       $('switch').textContent='View army 0'+(2-seat)+' →';
-      if(exhibition==='firstblood') {
+      if(exhibition==='marchfront') {
+        $('rally').hidden=false;
+        $('rally').querySelector('small').textContent='8 VS 8  /  MARCH FRONT';
+        $('rally').querySelector('b').textContent='First team to lose a commander loses';
+      } else if(exhibition==='firstblood') {
         document.querySelector('.ident b').textContent='FIRST BLOOD';
         document.title='First Blood · faf-game';
         screen.setAttribute('aria-label','First Blood battlefield');
@@ -575,10 +579,10 @@ function update(data) {
   // show the impact without guessing which vehicle fired.
   const visible=[...actors.values()].filter(a=>a.beat===frame.beat && a.hp!=null);
   for(const target of visible) {
-    if(!target.damage || !['scout','tank','commander'].includes(target.kind)) continue;
+    if(!target.damage || !['scout','tank','skipper','commander'].includes(target.kind)) continue;
     const sources=visible.filter(u=>{
       if(u.hp<=0 || u.fraction<1 || (u.own || u.ally)===(target.own || target.ally)) return false;
-      const range=u.kind==='tank'?tankRange(u.bp):u.kind==='commander'?22:u.kind==='scout'?25:0;
+      const range=u.kind==='tank'?tankRange(u.bp):u.kind==='commander'?22:u.kind==='scout'?25:u.kind==='skipper'?14:0;
       return range && u.goal.distanceTo(target.goal)<=range+1;
     });
     if(sources.length===1) {
@@ -591,7 +595,7 @@ function update(data) {
     } else {
       effects.impact(target);
       for(const u of sources) {
-        if(u.kind==='tank') u.mesh.userData.turret.lookAt(target.mesh.position);
+        if(u.mesh.userData.turret) u.mesh.userData.turret.lookAt(target.mesh.position);
       }
     }
   }
@@ -621,10 +625,10 @@ async function poll() {
       if(data.allies && !data.rally) $('result').querySelector('small').textContent=deposits?'QUARRY  /  8 VS 8':data.front?'FRONT  /  8 VS 8':'BASIN  /  2 VS 2';
       if(exhibition) {
         $('result').querySelector('strong').textContent=winner?'Team 0'+winner+' wins':'Draw';
-        if(!deposits) $('result').querySelector('small').textContent='FIRST BLOOD  /  8 VS 8';
+        if(!deposits) $('result').querySelector('small').textContent=(exhibition==='marchfront'?'MARCH FRONT':'FIRST BLOOD')+'  /  8 VS 8';
       }
       const detail=exhibition?(deposits?data.score.join(' – ')+' pumps':
-        (winner?'Team 0'+(3-winner)+' lost a mobile unit':'Simultaneous losses')):
+        (winner?'Team 0'+(3-winner)+(exhibition==='marchfront'?' lost a commander':' lost a mobile unit'):'Simultaneous losses')):
         deposits?data.score[seat]+' – '+data.score[1-seat]+' pumps':data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
         (!winner?'Both commanders lost':
         'Pilot 0'+(3-winner)+' lost their commander');

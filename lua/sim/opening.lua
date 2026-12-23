@@ -126,17 +126,30 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
         if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
         local job=jobs[Random(1,table.getn(jobs))]
         ForkThread(function()
+            -- A displaced commander can be moving during the next survey.
+            -- Recompute the footprint before testing hostile builders.
+            if brain.wasDisplaced and brain.sent then
+                local origin=unit:GetPosition()
+                local slots={{'Factory'},{-1,0,0},{-1,2,0},{-1,-2,0},{3,0,0},{3,2,0},{-1,4,0},{3,4,0},{5,0,0},{7,0,0}}
+                local offset=brain:FindPlaceToBuild('Factory',job,{slots},true,unit,nil,origin[1],origin[3])
+                if offset then
+                    site={origin[1]+offset[1],origin[3]+offset[2],0}
+                    p={site[1],0,site[2]}
+                end
+            end
             obstructed(brain,unit,site)
             brain:BuildStructure(unit,job,site,false)
             IssueClearCommands({unit})
-            if unit:CanPathTo(p) and not obstructed(brain,unit,site) and not danger(brain,p) then
+            if unit:CanPathTo(p) and not obstructed(brain,unit,site) and
+               not (brain.wasDisplaced and brain.sent and brain.incursion) and not danger(brain,p) then
                 unit.projects={list={{id=job,at=site}},brain=brain,assigned=GetGameTick()}
                 unit.advance(unit)
             end
         end)
     end
     local function checkSite()
-        if occupied or brain:GetNumUnitsAroundPoint(categories.FACTORY,p,10,'Enemy')>0 then
+        unit.lastSurvey=GetGameTick()
+        if occupied or (brain.wasDisplaced and brain.sent) or brain:GetNumUnitsAroundPoint(categories.FACTORY,p,10,'Enemy')>0 then
             survey()
         else
             ForkThread(survey)
@@ -297,6 +310,7 @@ function DispatchScouts(brain)
     end
     local function patrol(scout)
         if scout:BeenDestroyed() or scout:GetHealth()<=0 then return end
+        scout.scouting=true
         local point=nextPoint()
         ForkThread(function() IssueMove({scout},point) end)
         ForkThread(function()
@@ -310,9 +324,10 @@ function DispatchScouts(brain)
         end)
     end
     local function dispatch()
-        local scout=brain.recon
+        for _,scout in ipairs(brain.recon or {}) do
+            if not scout.guarding and starts[1] then patrol(scout) end
+        end
         brain.recon=nil
-        if scout and starts[1] then patrol(scout) end
     end
     brain.dispatch=dispatch
     while true do
@@ -355,7 +370,9 @@ local function distress(brain,unit,crew,center)
             end
         end
         local threat=brain:GetThreatAtPosition({x,0,z},0,true,'Overall')
-        if threat>level and (not center or VDist2(x,z,center[1],center[3])<40) then
+        local range=center and VDist2(x,z,center[1],center[3])
+        if threat>level and (not center or range<40 or
+            (range<75 and brain:GetThreatAtPosition({x,0,z},0,true,'AntiSurface')>=75)) then
             level=threat
             best={x,GetSurfaceHeight(x,z),z}
         end
@@ -368,7 +385,11 @@ local function surveyDefense(brain,leader)
     while not leader:BeenDestroyed() and leader:GetHealth()>0 do
         coroutine.yield(110)
         if leader:BeenDestroyed() or leader:GetHealth()<=0 then return end
+        local previous=brain.incursion
         brain.incursion=distress(brain,leader,true)
+        if not brain.incursion and previous and brain:GetThreatAtPosition(previous,0,true,'AntiSurface')>1 then
+            brain.incursion=previous
+        end
         local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
         brain.localAlarm=distress(brain,leader,true,home)
     end
@@ -377,21 +398,33 @@ end
 local function aid(brain,leader)
     local site=brain.incursion
     if not site then return end
+    if brain.localAlarm and brain.outpost and VDist3(brain.outpost,brain.localAlarm)<25 and
+       brain:GetThreatAtPosition(brain.localAlarm,0,true,'AntiSurface')>=75 then
+        site=brain.localAlarm
+    end
+    local withoutYard=brain:GetCurrentUnits(categories.FACTORY)==0
+    if withoutYard and not brain.wasDisplaced then
+        brain.wasDisplaced=true
+        brain.homeAlarm=nil
+        brain.fieldAlarm=nil
+    end
     local crew={}
-    -- An unfinished scout cannot leave the rail, but an order to the
-    -- whole pool also restarts its weapon's native target search.
+    -- Include units on the production rail. A pool order also restarts
+    -- the target search on weapons that have yet to roll out.
     if brain.garrison then
-        for _,scout in ipairs(brain:GetListOfUnits(categories.SCOUT,false)) do
-            if scout:GetFractionComplete()<1 then table.insert(crew,scout) end
+        for _,scout in ipairs(brain:GetListOfUnits(categories.SCOUT+categories.ENGINEER,false)) do
+            if scout:GetFractionComplete()<1 or (EntityCategoryContains(categories.SCOUT,scout) and
+               not scout.scouting and not scout.guarding) then table.insert(crew,scout) end
         end
     end
     if brain.garrison or brain:GetCurrentUnits(categories.FACTORY)>1 then
         -- During an active alarm, a worker still leaving the factory
         -- stays with its current job. An idle garrison can be recalled.
-        local available=not leader.freeAt or leader.freeAt<GetGameTick()
+        local delay=leader.lastSurvey and GetGameTick()-leader.lastSurvey
+        local available=not leader.freeAt or leader.freeAt<GetGameTick() or (withoutYard and delay and delay>=7 and delay<=9)
         -- Workers respond to structure threats too. The commander needs
         -- a surface threat and can be redirected during a previous call.
-        if available and not leader.recalled and not leader.projects and (leader:IsIdleState() or brain.sent) and
+        if available and not leader.responding and not leader.recalled and not leader.projects and (leader:IsIdleState() or brain.sent) and
            brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1 then
             table.insert(crew,leader)
         end
@@ -402,6 +435,7 @@ local function aid(brain,leader)
             end
         end
     end
+    table.sort(crew,function(a,b) return a:GetEntityId()<b:GetEntityId() end)
     local function call(name,base)
         local now=GetGameTick()
         if not base or (brain[name] and now-brain[name]<200) then return end
@@ -415,9 +449,18 @@ local function aid(brain,leader)
     end
     -- A simultaneous call sends both orders in this sequence. The home
     -- order replaces the return leg even if the destination is identical.
-    call('fieldAlarm',brain.outpost)
-    -- A remote outpost has its own alarm. Restrict the second survey
-    -- to threats within 40 units of home when the first call was farther away.
+    local outpost=brain.outpost
+    if withoutYard and brain.claimed then
+        local best
+        for name in pairs(brain.claimed) do
+            local marker=Scenario.MasterChain._MASTERCHAIN_.Markers[name].position
+            local dist=VDist2(marker[1],marker[3],site[1],site[3])
+            if not best or dist<best then best,outpost=dist,marker end
+        end
+    end
+    call('fieldAlarm',outpost)
+    -- Distant outposts have their own alarms. The home base can also
+    -- answer commander-strength threats further out than a routine call.
     local center=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     if VDist2(site[1],site[3],center[1],center[3])>40 then
         site=brain.localAlarm
@@ -454,7 +497,45 @@ local function respond(brain,unit)
     end
 end
 
+-- A base defense party returns by ordinary move. In pursuit it uses
+-- native platoon movement, which asks formations.lua for attack slots.
+local function hold(brain,units,home)
+    local party=brain:MakePlatoon('','')
+    brain:AssignUnitsToPlatoon(party,units,'Attack','None')
+    while brain:PlatoonExists(party) do
+        local target=party:FindClosestUnit('Attack','Enemy',true,categories.ALLUNITS)
+        local center=party:GetPlatoonPosition()
+        if not center then return end
+        party:Stop()
+        if target and not target:BeenDestroyed() and VDist3(target:GetPosition(),center)<75 then
+            party:AggressiveMoveToLocation(target:GetPosition())
+        else
+            IssueMove(party:GetPlatoonUnits(),home)
+        end
+        coroutine.yield(50)
+    end
+end
+
+local function muster(brain)
+    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    coroutine.yield(51)
+    while true do
+        local selected={}
+        for _,u in ipairs(brain:GetListOfUnits(categories.MOBILE*categories.LAND-categories.ENGINEER,false)) do
+            if not u:BeenDestroyed() and u:GetHealth()>0 and u:GetFractionComplete()==1 and not u.guarding and not u.scouting then
+                table.insert(selected,u)
+            end
+        end
+        if table.getn(selected)>=5 then
+            for _,u in ipairs(selected) do u.guarding=true end
+            ForkThread(hold,brain,selected,home)
+        end
+        coroutine.yield(51)
+    end
+end
+
 function WatchBase(brain, unit)
+    ForkThread(muster,brain)
     local p = unit:GetPosition()
     local origin = {p[1],0,p[3]}
     ForkThread(surveyDefense,brain,unit)
@@ -552,7 +633,16 @@ function Alert(brain,unit)
                         coroutine.yield(50)
                         if unit:BeenDestroyed() then return end
                     end
-                    if not site or not holding() then interrupt(group,unit) end
+                    if not site or not holding() then
+                        local gun=unit:GetWeapon(1)
+                        if site or unit.projects or unit.underway or gun:WeaponHasTarget() then
+                            interrupt(group,unit)
+                        -- Reset the idle commander's target scan on its first release.
+                        elseif not unit.released then
+                            IssueClearCommands({unit})
+                            unit.released=true
+                        end
+                    end
                 end
             end
         end

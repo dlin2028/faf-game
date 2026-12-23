@@ -146,6 +146,7 @@ local function startWeld(site)
 end
 
 local function rail(site)
+    if site:GetBlueprint().BlueprintId=='ual0106' then return 'Cradle' end
     if EntityCategoryContains(categories.DIRECTFIRE,site) then return 'Track' end
     return EntityCategoryContains(categories.SCOUT,site) and 'Scout' or 'Rail'
 end
@@ -199,9 +200,28 @@ local function staff(station, spec)
     -- The first land line always staffs the base. Once three engineers
     -- are active, defer extra air-factory staff during mass starvation.
     local funded=brain:GetEconomyIncome('MASS')>=brain:GetEconomyRequested('MASS')
-    if land or n<3 or funded then
+    -- An air line waits for a worker already in training. Recheck
+    -- at the factory's 19-tick polling interval, independent of rally.
+    if not land and expansion.TrainingEngineer(brain) then
+        ForkThread(function()
+            repeat
+                coroutine.yield(20)
+                if station:BeenDestroyed() then return end
+            until not expansion.TrainingEngineer(brain)
+            if brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)<3 then
+                local jobs={spec.engineer}
+                IssueBuildFactory({station},jobs[Random(1,table.getn(jobs))],1)
+            end
+        end)
+    elseif land or n<3 or funded then
         local tank=brain.hostile and brain:GetCurrentUnits(categories.SCOUT)>0
-        local jobs={land and n>=3 and (tank and spec.tank or spec.scout) or spec.engineer}
+        local product=spec.engineer
+        if land and (n>=3 or expansion.TrainingEngineer(brain)) then
+            product=n>=3 and tank and spec.tank or spec.scout
+            local armor=brain:GetListOfUnits(categories.DIRECTFIRE*categories.MOBILE,false)
+            if spec==Commanders[2] and table.getn(armor)>=5 then product='ual0106' end
+        end
+        local jobs={product}
         IssueBuildFactory({station},jobs[Random(1,table.getn(jobs))],1)
     end
     coroutine.yield(9)

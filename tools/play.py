@@ -280,7 +280,7 @@ if __name__ == '__main__':
     players.add_argument('--bot', choices=['1','2','both'], help='automate a Duel seat or watch two pilots')
     players.add_argument('--opponent', choices=['rush','adaptive','easy'], help='give army two to the in-engine AI')
     maps = parser.add_mutually_exclusive_group()
-    maps.add_argument('--watch', choices=['firstblood','quarry'], help='watch 16 native AI armies, with no player orders')
+    maps.add_argument('--watch', choices=['firstblood','quarry','marchfront'], help='watch 16 native AI armies, with no player orders')
     parser.add_argument('--lead', choices=['rush','adaptive','easy'], help='personality for army one when watching')
     maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
     rules = parser.add_mutually_exclusive_group()
@@ -305,7 +305,8 @@ if __name__ == '__main__':
         if args.bot or args.style or args.rally or args.march or 'd' in args.pair:
             parser.error('Native AI matches use ii, rr, ir or ri and no player controls or other rules')
         args.quarry = args.watch == 'quarry'
-        args.front = args.watch == 'firstblood'
+        args.front = not args.quarry
+        args.march = args.watch == 'marchfront'
         args.lead = args.lead or args.allies or ('adaptive' if args.quarry else 'rush')
     if args.seed is None:
         args.seed = 91 if args.quarry and (args.opponent or args.watch) else 127

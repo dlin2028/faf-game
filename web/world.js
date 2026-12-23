@@ -341,6 +341,29 @@ export function kite(team,hover) {
   return root;
 }
 
+export function skipper(team) {
+  const root=new T.Group(), body=new T.Group(), turret=new T.Group();
+  const legs=[], shell=0x465b72, joint=0x142330;
+  root.add(body);
+  body.add(turret);
+  for(const side of [-1,1]) {
+    const leg=new T.Group();
+    root.add(leg);
+    legs.push(leg);
+    leg.position.x=side*.17;
+    box(leg,joint,0,.055,.045,.15,.11,.32);
+    box(leg,shell,0,.18,0,.12,.27,.13).rotation.x=.27;
+    box(leg,team,0,.225,.065,.16,.13,.11);
+  }
+  box(body,shell,0,.342,0,.42,.19,.35);
+  turret.position.y=.475;
+  axle(turret,team,0,0,0,.22,.175,.22);
+  box(turret,joint,0,.025,.205,.24,.125,.18);
+  box(turret,0xaefaff,0,.025,.3,.166,.045,.02);
+  root.userData={body,turret,legs,walk:0};
+  return root;
+}
+
 export function lance(team,hover) {
   const root=new T.Group(), body=new T.Group();
   const armor=0x425565, charcoal=0x172430, light=0xaefaff;
@@ -492,6 +515,7 @@ export function strategicIcon(kind,tint) {
     const paths={
       commander:'M48 5 89 29 80 72 48 91 16 72 7 29Z',
       factory:'M8 16H88V80H8Z',
+      skipper:'M48 6 90 48 48 90 6 48Z',
       tank:'M7 28 48 10 89 28V76H7Z',
       scout:'M48 5 90 85 48 69 6 85Z',
       contact:'M48 6 90 48 48 90 6 48Z',
@@ -505,6 +529,7 @@ export function strategicIcon(kind,tint) {
     const marks={
       commander:'M22 32 48 47 74 32V51L48 66 22 51Z',
       factory:'M22 31H74V64H61V45H35V64H22Z',
+      skipper:'M26 43 48 26 70 43V56L48 41 26 56Z',
       tank:'M40 25H56V43H72V63H24V43H40Z',
       scout:'M48 28 61 55 48 50 35 55Z',
       contact:'M30 39Q30 26 48 26Q66 26 66 39L53 55H43V49L54 38H42V39ZM42 60H54V71H42Z',

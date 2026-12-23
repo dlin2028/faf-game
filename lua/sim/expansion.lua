@@ -170,9 +170,14 @@ local function probe(brain,unit,spec)
     brain.claimed[target.name]=unit
     -- Nearby outposts can dispatch a scout independently of home.
     -- Distance here is squared and measured between base centers.
+    -- The air opening draws between two expansion schedules. Both
+    -- start with a sentry, but the scouting rounds have different phases.
+    local draw=Random(1,brain.buildPriority==100 and 2 or 1)
     if brain.dispatch and target.dist<100*100 then
         ForkThread(function()
-            coroutine.yield(brain.buildPriority==100 and 14 or 12)
+            local delay=12
+            if brain.buildPriority==100 then delay=draw==1 and 14 or 11 end
+            coroutine.yield(delay)
             while true do
                 brain.dispatch()
                 coroutine.yield(50)
@@ -192,10 +197,7 @@ local function probe(brain,unit,spec)
     for _,o in ipairs({{-1,4},{-5,0},{3,-6},{3,6},{7,0},{7,-2},{7,2},{-5,-8},{11,0}}) do
         table.insert(plant,{x+o[1],z+o[2],0})
     end
-    -- Pick a forward construction plan, then let the brain place each site.
-    -- Only the basic guard and factory plan is implemented.
-    local plans={{gun,plant}}
-    local layout=plans[Random(1,table.getn(plans))]
+    local layout={gun,plant}
     IssueClearCommands({unit})
     for _,job in ipairs({{'Battery',spec.guard},{'Workshop',spec.land}}) do
         local at=brain:FindPlaceToBuild(job[1],job[2],layout,false,unit,nil,x,z)
@@ -250,7 +252,7 @@ function Assist(unit,goal)
     end
 end
 
-local function reinforce(brain,unit,spec,rollout)
+local function reinforce(brain,unit,spec,rollout,afterPower)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     local slots={{'Dynamo'}}
     for dx=-6,-2,2 do
@@ -270,6 +272,7 @@ local function reinforce(brain,unit,spec,rollout)
     brain:BuildStructure(unit,spec.generator,pos,false)
     if rollout then coroutine.yield(60) end
     continueBuild(brain,unit,spec.generator)
+    if afterPower then unit.advance=afterPower end
 end
 
 -- A completed extractor frees the engineer to claim another deposit.
@@ -342,13 +345,19 @@ end
 -- A worker already at home can start the path check on the same tick.
 -- A third engineer can reserve a radar or a home defense as it rolls
 -- off the line. Let the engine finish the initial approach to that site.
-local function tower(brain,unit,blueprint,rollout)
+local function tower(brain,unit,blueprint,rollout,reserve)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     local ids={blueprint}
     local id=ids[Random(1,table.getn(ids))]
     ForkThread(function()
         local at={home[1],home[3]+3,0}
         if rollout and not brain:CanBuildStructureAt(id,world(at)) then at[1]=at[1]+2 end
+        if reserve then
+            for _,offset in ipairs({{0,3},{2,3},{4,-1},{4,1}}) do
+                at={home[1]+offset[1],home[3]+offset[2],0}
+                if brain:CanBuildStructureAt(id,world(at)) then break end
+            end
+        end
         IssueClearCommands({unit})
         unit.forwardSite=at
         clearSite(brain,unit,world(at))
@@ -379,6 +388,16 @@ local function defend(brain,unit,spec)
     tower(brain,unit,spec.flak)
 end
 
+-- Share the staffing check across all production lines in the army.
+function TrainingEngineer(brain)
+    for _,yard in ipairs(brain:GetListOfUnits(categories.FACTORY,false)) do
+        if yard.product and not yard.product:BeenDestroyed() and EntityCategoryContains(categories.ENGINEER,yard.product) then
+            return true
+        end
+    end
+    return false
+end
+
 local function produce(station,brain,spec)
     if station:BeenDestroyed() then return end
     -- Keep the reservation after losing an advance party. Only living
@@ -388,7 +407,7 @@ local function produce(station,brain,spec)
         if not worker:BeenDestroyed() and worker:GetHealth()>0 then count=count+1 end
     end
     local hands=brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)-count
-    local orders={hands>=3 and spec.scout or spec.engineer}
+    local orders={(hands>=3 or TrainingEngineer(brain)) and spec.scout or spec.engineer}
     -- Contact promotes armor above scouting, but it still competes
     -- with engineers when the crew is below its target strength.
     local mass,energy=efficiency(brain)
@@ -437,7 +456,15 @@ local function standby(brain,unit,spec)
         local m,e=efficiency(brain)
         if m>.8 and e>.5 and e<1.25 then
             local plans={reinforce}
-            ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec)
+            local function resume()
+                unit.advance=nil
+                unit.forwardSite=nil
+                standby(brain,unit,spec)
+            end
+            ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec,false,resume)
+            return
+        elseif m>=1 and e>1.05 then
+            tower(brain,unit,spec.flak,false,true)
             return
         end
     end
@@ -451,7 +478,8 @@ function Deploy(unit,station)
     local spec=Commanders[army.Faction]
     local recon=unit:GetBlueprint().BlueprintId==spec.scout
     if recon then
-        brain.recon=unit
+        brain.recon=brain.recon or {}
+        table.insert(brain.recon,1,unit)
     end
     -- Send up to two advance parties when the survey found no deposits.
     local explore=table.getn(brain.expansion or {})==0 or (army.AIPersonality~='easy' and

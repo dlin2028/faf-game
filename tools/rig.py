@@ -151,6 +151,8 @@ def yard(faction):
     x, y, z = center
     joints.append(('Scout', 0, (x, y-.2, z)))
     joints.append(('Track', 0, (x, y-(.15 if faction == 1 else .1), z)))
+    if faction == 2:
+        joints.append(('Cradle', 0, (x, y-.05, z)))
     # Repair orders and patrols choose one of these target points.
     if faction == 1:
         joints.extend([
@@ -160,7 +162,7 @@ def yard(faction):
             ('WestFoot', 0, (1.9,.14953804,1.82197571)),
         ])
     orientation = (.7071067, tilt, .7071067, tilt)
-    return encode(joints, {'Rail': orientation, 'Scout': orientation, 'Track': orientation})
+    return encode(joints, {name: orientation for name, _, _ in joints if name in ('Rail', 'Scout', 'Track', 'Cradle')})
 
 
 if __name__ == '__main__':

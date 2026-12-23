@@ -8,10 +8,10 @@ import {chromium} from 'playwright-core';
 
 const pair=process.argv[2]??'ii';
 const scenario=process.argv[3]??'firstblood';
-const quarry=scenario==='quarry';
+const quarry=scenario==='quarry', front=scenario==='marchfront';
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
-const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last','1300',
+const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',front?'3600':'1300',
   '--pace','32','--watch',scenario],{stdio:['ignore','pipe','inherit']});
 const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
 const done=once(child,'close');
@@ -63,10 +63,38 @@ try {
     await at('01:40');
     await page.screenshot({path:run+'/battle.png'});
   }
+  if(front) {
+    assert.equal(await page.title(),'March Front · faf-game');
+    await at('02:05');
+    await page.screenshot({path:run+'/capture.png'});
+    await page.locator('#switch').click();
+    await check(second,2);
+    await page.mouse.move(640,400);
+    await page.mouse.wheel(0,650);
+    await at('02:48');
+    await page.screenshot({path:run+'/counter.png'});
+    await page.mouse.wheel(0,1300);
+    await at('03:25');
+    await page.screenshot({path:run+'/reserves.png'});
+    await page.locator('#switch').click();
+    await check(first,1);
+    await at('04:08');
+    await page.mouse.move(640,400);
+    await page.mouse.wheel(0,520);
+    await page.screenshot({path:run+'/advance.png'});
+    await at('04:27');
+    await page.keyboard.press('Space');
+    await at('04:38');
+    await page.mouse.wheel(0,290);
+    await at('05:00');
+    await page.screenshot({path:run+'/clash.png'});
+    await at('05:28');
+    await page.screenshot({path:run+'/last-stand.png'});
+  }
   await page.locator('#result').waitFor({state:'visible',timeout:20000});
   await page.screenshot({path:run+'/result.png'});
-  assert.equal(await page.locator('#result strong').textContent(),quarry?'Team 02 wins':'Team 01 wins');
-  assert.match(await page.locator('#result span').textContent(),quarry?/15 – 18 pumps/:/lost a mobile unit/);
+  assert.equal(await page.locator('#result strong').textContent(),quarry || front?'Team 02 wins':'Team 01 wins');
+  assert.match(await page.locator('#result span').textContent(),quarry?/15 – 18 pumps/:front?/lost a commander/:/lost a mobile unit/);
   await page.waitForTimeout(900);
   const video=page.video();
   await page.context().close();
@@ -78,7 +106,7 @@ try {
   assert.equal(report.map,scenario);
   assert.equal(report.native_ai,16);
   assert.equal(report.commands,0);
-  assert.equal(report.decided,quarry?898:1115);
+  assert.equal(report.decided,quarry?898:front?3405:1115);
   assert.equal(report.ended,true);
   assert.equal(report.differences,0);
   assert.deepEqual(report.desync_reports,[0,0]);

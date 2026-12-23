@@ -1,4 +1,4 @@
-"""Check the opening of a 16-bot March Front match, including cross-faction captures."""
+"""Verify a full 16-bot March Front battle, including cross-faction captures."""
 import argparse
 from hashlib import sha256
 import json
@@ -7,18 +7,19 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools import catalog, lockstep, review
-from tools.bot_game import bot_game
+from tools.bot_game import bot_game, results
 from tools.lockstep import ROOT, require
 
 # Measured with the original game on unmodified server 3b137b2cb. Beat
 # zero is checked separately because it includes the role's catalog.
-LAST = 2448
-DRAIN = 8
-GAMEPLAY = "5d418d7abc99a752c89dfce2e2dc21559f03ba5e535887ec788881636bbbc653"
+LAST = 3405
+VERDICTS = [(n, "victory" if n % 2 == 0 else "defeat", LAST) for n in range(1, 17)]
+GAMEPLAY = "2f0df51402b9231722e0091956e4d4375481cf271687d317a275ae1a41a0d12d"
 
 
-def verify_trace(peer, role, reference):
-    trace = lockstep.digests(peer / "digests", LAST)
+def verify_trace(peer, role, reference, *, live=False):
+    # The network peers also exchange a final non-advancing tick.
+    trace = lockstep.digests(peer / "digests", LAST + int(live))
     if role:
         require(trace[0] == catalog.verify(role, ROOT if role == "i" else reference), "raw rules changed")
     rows = "".join(f"{n} {trace[n]}\n" for n in range(1, LAST + 1))
@@ -26,20 +27,22 @@ def verify_trace(peer, role, reference):
 
 
 def offline(server, reference, role):
-    run = bot_game(server, reference, "marchfront", 127, (1, 2), "rush", "rush", LAST,
+    run = bot_game(server, reference, "marchfront", 127, (1, 2), "rush", "rush",
                    independent=role == "i")
     verify_trace(run, role, reference)
+    require(results(run / "out/server.log") == VERDICTS, "wrong offline army results")
 
 
 def network(pair, reference):
     inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
     run = lockstep.play(
         ROOT / ".runs/basin-peer", inits, "marchfront", seed=127, bots=14,
-        factions=(1, 2), personality="rush", watch="rush", last=LAST - DRAIN,
-        drain=DRAIN, pace=7, timeout=90, negotiate=pair[0] != pair[1],
+        factions=(1, 2), personality="rush", watch="rush", last=LAST + 40,
+        pace=7, timeout=120, negotiate=pair[0] != pair[1],
     )
     report = json.loads((run / "report.json").read_bytes())
-    require(not report["ended"] and report["ticks"] == LAST + 1, "wrong opening length")
+    require(report["ended"] and report["ticks"] == LAST + 2, "expected a natural finish")
+    require(report["winner"] == 2 and report["decided"] == LAST, "wrong result")
     require(report["native_ai"] == 16 and report["sources"] == 2 and not report["commands"],
             "expected 16 native armies without player input")
     for name, role in zip(("offer", "answer"), pair):
@@ -47,10 +50,15 @@ def network(pair, reference):
         log = (peer / "sim.log").read_text(errors="replace")
         for seat in (1, 2):
             require(log.count(f"BASIN native AI {seat} rush") == 1, "wrong seat controller")
-        verify_trace(peer, None if report["negotiated"] else role, reference)
+        require(results(peer / "sim.log") == VERDICTS, "wrong live army results")
+        verify_trace(peer, None if report["negotiated"] else role, reference, live=True)
     review.review(run, reference)
+    for name in ("offer", "answer"):
+        for army in range(16):
+            require(results(run / name / f"army{army}/sim.log") == VERDICTS,
+                    "replayed army verdicts changed")
     check_captures(run / "offer")
-    print(f"PASS {pair} March Front, same captures and checksums through tick {LAST}")
+    print(f"PASS {pair} March Front, 16 native bots, team 2 wins at tick {LAST}")
 
 
 def check_captures(peer):
@@ -74,6 +82,7 @@ def check_captures(peer):
         ("uab1101", 83.5, 65.5): 1719,
         ("uab0101", 76.5, 64.5): 1837,
         neighbor: 1856,
+        ("ueb1101", 48.5, 63.5): LAST,  # destroyed in the commander's blast
     }
     health = {}
     radar = {}
@@ -91,6 +100,17 @@ def check_captures(peer):
             for tick in range(LAST + 1):
                 frame = json.loads(next(stream))
                 require(frame["beat"] == tick, "view jumped over a simulation tick")
+                if army == 1 and tick >= LAST - 2:
+                    hp = [u[5] for u in frame["own"] if u[1] == "uel0001"]
+                    require(hp == ([63] if tick == LAST - 2 else []), "wrong commander loss")
+                if army == 2 and tick >= LAST - 1:
+                    hp = [u[5] for u in frame["own"] if u[1] == "ual0001"]
+                    require(hp == ([11000] if tick < LAST else [8501]), "wrong blast damage")
+                if army == 16 and tick == LAST:
+                    armor = sorted((u[2], u[4]) for u in frame["own"] if u[1] == "ual0201" and u[7] == 1)
+                    require(armor == [(110.2, 100.5), (110.4, 106.8), (113.4, 112.1)], "guard formation drift")
+                    require(any(u[1] == "ual0106" and u[7] == .78 for u in frame["own"]),
+                            "missing assault bot under construction")
                 if army == 8 and tick in (2406, 2407):
                     leader, = (u for u in frame["contacts"] if u[1] == "uel0001" and u[-1] == 0)
                     radar[tick] = len(frame["contacts"]), leader[7]

@@ -214,3 +214,32 @@ function registerIndustry(faction)
         }
     end
 end
+
+-- Lightweight land assault unit deployed by established Aeon bases.
+local pulse='/projectiles/adfsonicpulsar01/adfsonicpulsar01_proj.bp'
+RegisterProjectileBlueprint {
+    Display={MeshBlueprint='/lua/marker_mesh'},Source=pulse,BlueprintId=pulse,
+    Physics={InitialSpeed=14,DestroyOnWater=true,UseGravity=true},
+}
+RegisterUnitBlueprint {
+    BlueprintId='ual0106',Source='/lua/factories.lua',
+    Categories={'ALLUNITS','RECLAIMABLE','LAND','MOBILE','DIRECTFIRE','BOT','TECH1','SELECTABLE','VISIBLETORECON'},
+    Defense={MaxHealth=70,Health=70,ArmorType='Normal',SurfaceThreatLevel=.33},
+    Display={MeshBlueprint='/lua/scout2_mesh',UniformScale=.08,SpawnRandomRotation=true},
+    General={UnitName='Skipper',Category='Direct Fire',CommandCaps={RULEUCC_Attack=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
+    Economy={BuildCostEnergy=140,BuildCostMass=35,BuildTime=140},
+    Intel={VisionRadius=18},Footprint={SizeX=1,SizeZ=1},SizeX=.6,SizeY=.6,SizeZ=.6,
+    Physics={MotionType='RULEUMT_Land',MaxAcceleration=4,MaxSpeed=4,MaxBrake=4,MaxSteerForce=7,
+             MaxSpeedReverse=0,MinSpeedPercent=0,TurnFacingRate=180,TurnRadius=1,TurnRate=45,
+             RotateBodyWhileMoving=true,DragCoefficient=.2,BankingSlope=0,Elevation=2},
+    Weapon={{
+        Label='Pulse',Damage=7,DamageType='Normal',MaxRadius=14,TrackingRadius=1.15,MuzzleVelocity=25,
+        ProjectileId=pulse,ProjectileLifetimeUsesMultiplier=1.15,RateOfFire=1,FiringTolerance=2,
+        BallisticArc='RULEUBA_LowArc',TargetCheckInterval=.5,AboveWaterTargetsOnly=true,
+        TargetPriorities={'MOBILE','STRUCTURE DEFENSE','ALLUNITS'},
+        Turreted=true,TurretBoneYaw='Turret',TurretBonePitch='Turret',TurretBoneMuzzle='Turret',
+        TurretYawRange=180,TurretPitchRange=60,TurretPitchSpeed=180,TurretYawSpeed=180,
+        FireTargetLayerCapsTable={Land='Land|Water|Seabed'},
+    }},
+    StrategicIconName='icon_bot1_directfire',
+}

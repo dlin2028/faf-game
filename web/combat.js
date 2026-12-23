@@ -36,10 +36,10 @@ export function combat(scene, colors) {
   function hit(from,to,side) {
     const point=impact(to);
     let muzzle;
-    if(from.kind==='tank') {
+    if(from.kind==='tank' || from.kind==='skipper') {
       const {turret,barrel}=from.mesh.userData;
       turret.lookAt(point);
-      muzzle=turret.localToWorld(new T.Vector3(0,0,.82));
+      muzzle=turret.localToWorld(new T.Vector3(0,0,from.kind==='skipper' ? .3 : .82));
       if(from.bp==='uel0201') barrel.position.z=-.14;
     } else {
       const port=from.kind==='scout'?new T.Vector3(0,.34,.24):new T.Vector3(.58,1.15,.93);
