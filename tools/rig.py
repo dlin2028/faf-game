@@ -200,6 +200,16 @@ def skipper():
     return encode(joints, rotations, ('Pitch', 'LeftPitch'))
 
 
+def mortar():
+    """Headless firing frame for the high-angle mobile battery."""
+    return encode([
+        ('Hull', -1, (0, 0, 0)),
+        ('Shelf', 0, (0, 1.7029748, -.723050475)),
+        ('Tube', 1, (.000438974763, 1.193717, -.233888626)),
+        ('Exit', 2, (-.000438974763, -.079994835, 8.23019981)),
+    ], {'Hull': (.99999994, 8.42936956e-8, 0, 0)})
+
+
 def yard(faction):
     """The scout rail holds the smaller chassis 0.2 units lower.
 
@@ -215,6 +225,8 @@ def yard(faction):
     joints.append(('Scout', 0, (x, y-.2, z)))
     joints.append(('Track', 0, (x, y-(.15 if faction == 1 else .1), z)))
     joints.append(('Cradle', 0, (x, y-(.1 if faction == 1 else .05), z)))
+    if faction == 2:
+        joints.append(('Battery', 0, (x, y-.225, z)))
     # Repair orders and patrols choose one of these target points.
     if faction == 1:
         joints.extend([
@@ -224,11 +236,12 @@ def yard(faction):
             ('WestFoot', 0, (1.9,.14953804,1.82197571)),
         ])
     orientation = (.7071067, tilt, .7071067, tilt)
-    return encode(joints, {name: orientation for name, _, _ in joints if name in ('Rail', 'Scout', 'Track', 'Cradle')})
+    return encode(joints, {name: orientation for name, _, _ in joints if name in ('Rail', 'Scout', 'Track', 'Cradle', 'Battery')})
 
 
 if __name__ == '__main__':
     destination = Path(__file__).resolve().parents[1] / 'lua'
+    (destination / 'mortar.scm').write_bytes(mortar())
     (destination / 'sky.scm').write_bytes(sky())
     (destination / 'skipper.scm').write_bytes(skipper())
     (destination / 'lift.sca').write_bytes(lift())

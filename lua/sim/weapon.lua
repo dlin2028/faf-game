@@ -46,6 +46,7 @@ local function launch(self)
     local bolt=self:CreateProjectile(spec.TurretBoneMuzzle)
     if bolt then
         bolt.power=spec.Damage
+        bolt.radius=spec.DamageRadius
         bolt:SetMaxHealth(1)
         bolt:SetHealth(bolt, 1)
         if (spec.RackRecoilDistance or 0)<0 then

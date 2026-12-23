@@ -29,12 +29,20 @@ export function combat(scene, colors) {
   }
   function impact(to) {
     const point=to.mesh.position.clone();
-    point.y+=to.kind==='scout' ? .27 : to.kind==='tank' || to.kind==='skipper' ? .36 : to.structure ? .45 : 1.32;
+    point.y+=to.kind==='scout' ? .27 : ['tank','skipper','mortar'].includes(to.kind) ? .36 : to.structure ? .45 : 1.32;
     burst(point,false);
     return point;
   }
   function hit(from,to,side) {
     const point=impact(to);
+    // The high arc cannot be reconstructed from a single damage event.
+    // Keep the impact and orient the carriage without drawing a flat ray.
+    if(from.kind==='mortar') {
+      const bearing=point.clone();
+      bearing.y=from.mesh.position.y+.246;
+      from.mesh.userData.turret.lookAt(bearing);
+      return;
+    }
     let muzzle;
     if(from.kind==='tank' || from.kind==='skipper') {
       const {turret,barrel}=from.mesh.userData;

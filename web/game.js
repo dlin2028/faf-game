@@ -1,7 +1,7 @@
 import {Squads,mobile,destinations} from './squad.js';
 import {combat} from './combat.js';
 import * as T from './three.module.js';
-import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, lance, skipper, sentry, beacon, watchtower, ring, strategicIcon} from './world.js';
+import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, lance, volley, skipper, sentry, beacon, watchtower, ring, strategicIcon} from './world.js';
 
 const $=id=>document.getElementById(id);
 const screen=$('field'), radar=$('radar');
@@ -87,7 +87,7 @@ function center() {
 }
 const units={
   commander:['Marshal','Commander'], engineer:['Fitter','Engineer'],
-  skipper:['Skipper','Light assault bot'], tank:['Lance','Light tank'], scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
+  mortar:['Volley','Mobile artillery'], skipper:['Skipper','Light assault bot'], tank:['Lance','Light tank'], scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
   beacon:['Beacon','Radar'], watchtower:['Watchtower','Air defense'],
   factory:['Foundry','Land factory'], generator:['Dynamo','Generator']
 };
@@ -177,7 +177,7 @@ function panel() {
   const active=!watching && fraction===1;
   for(const id of actions) {
     $(id).hidden=!active || (id==='pump' && !deposits) || (id==='engage' && kind!=='commander' && kind!=='tank') ||
-      ((kind==='scout' || kind==='tank' || kind==='skipper') && construction.includes(id)) ||
+      ((kind==='scout' || kind==='tank' || kind==='skipper' || kind==='mortar') && construction.includes(id)) ||
       (products.includes(id)?kind!=='factory':selected.structure);
   }
 }
@@ -412,8 +412,9 @@ function minimap() {
   ctx.lineWidth=2;
   const w=distance*scale*camera.aspect*.83, h=distance*scale*.9;
   ctx.strokeRect(focus.x*scale-w/2,focus.z*scale-h/2,w,h);
-  if(selected?.fraction===1 && (selected.kind==='scout' || selected.kind==='tank')) {
+  if(selected?.fraction===1 && ['scout','tank','mortar'].includes(selected.kind)) {
     const ranges=selected.kind==='tank' ? [[20,'#d4fff6'],[tankRange(selected.bp),'#ffad60']]
+      : selected.kind==='mortar' ? [[5,'#ffad60'],[18,'#d4fff6'],[30,'#ffad60']]
       : [[24,'#d4fff6'],[selected.bp==='uel0101'?45:50,'#54cde3']];
     for(const [r,color] of ranges) {
       ctx.strokeStyle=color;
@@ -436,7 +437,7 @@ function forget(a) {
 }
 function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   const kind=!bp?'contact':bp==='uel0101' || bp==='ual0101'?'scout':
-    bp==='uel0106' || bp==='ual0106'?'skipper':bp==='uel0201' || bp==='ual0201'?'tank':
+    bp==='ual0103'?'mortar':bp==='uel0106' || bp==='ual0106'?'skipper':bp==='uel0201' || bp==='ual0201'?'tank':
     bp?.endsWith('3101')?'beacon':
     bp?.endsWith('2104')?'watchtower':
     bp?.endsWith('1103')?'pump':bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':
@@ -451,7 +452,7 @@ function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   if(!a) {
     if(structure) ground.userData.clearSite(x,z,kind==='factory'?4:2.25);
     const tint=kind==='contact'?0xffd966:ally?0x57aaff:colors[own?seat:1-seat];
-    const model={pump,skipper,sentry,beacon,watchtower,tank:lance,scout:kite,contact:()=>new T.Group(),factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
+    const model={pump,mortar:volley,skipper,sentry,beacon,watchtower,tank:lance,scout:kite,contact:()=>new T.Group(),factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
     const mesh=model(tint,bp?.startsWith('ual')), icon=strategicIcon(kind,tint);
     mesh.position.set(x,y,z);
     mesh.rotation.y=structure?0:own && seat===0 ? .86 : -.86;
@@ -476,7 +477,7 @@ function update(data) {
   lastBeat=frame.beat;
   lastUpdate=performance.now();
   notice('');
-  $('link').textContent='LIVE';
+  $('link').textContent=data.replay?'REPLAY':'LIVE';
   $('time').textContent=[Math.floor(frame.tick/600),Math.floor(frame.tick/10)%60]
       .map(v=>String(v).padStart(2,'0')).join(':');
   if(first) {
@@ -505,8 +506,8 @@ function update(data) {
     $('call').textContent=watching?'SPECTATOR':'PILOT 0'+(seat+1)+(data.rival?'  /  VS CPU':'');
     if(data.opponent) $('call').textContent='PILOT 01  /  VS '+data.opponent.toUpperCase()+' AI';
     if(exhibition) {
-      $('call').textContent='ARMY 0'+(seat+1)+'  /  '+data.profile.toUpperCase();
-      $('switch').hidden=false;
+      $('call').textContent='ARMY '+String(data.army??seat+1).padStart(2,'0')+'  /  '+data.profile.toUpperCase();
+      $('switch').hidden=!data.other;
       $('switch').href=data.other;
       $('switch').textContent='View army 0'+(2-seat)+' →';
       if(exhibition==='marchfront') {
@@ -596,9 +597,10 @@ function update(data) {
   // show the impact without guessing which vehicle fired.
   const visible=[...actors.values()].filter(a=>a.beat===frame.beat && a.hp!=null);
   for(const target of visible) {
-    if(!target.damage || !['scout','tank','skipper','commander'].includes(target.kind)) continue;
+    if(!target.damage || !['scout','tank','skipper','mortar','commander'].includes(target.kind)) continue;
     const sources=visible.filter(u=>{
       if(u.hp<=0 || u.fraction<1 || (u.own || u.ally)===(target.own || target.ally)) return false;
+      if(u.kind==='mortar') return !target.structure && u.goal.distanceTo(target.goal)>=5 && u.goal.distanceTo(target.goal)<=31;
       const range=u.kind==='tank'?tankRange(u.bp):u.kind==='commander'?22:u.kind==='scout'?25:u.kind==='skipper'?14:0;
       return range && u.goal.distanceTo(target.goal)<=range+1;
     });

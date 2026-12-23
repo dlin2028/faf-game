@@ -1,6 +1,10 @@
 local methods = {}
 function methods:OnImpact(kind, target)
-    if self.power and target then Damage(self:GetLauncher(), self:GetPosition(), target, self.power, 'Normal') end
+    if (self.radius or 0)>0 then
+        DamageArea(self:GetLauncher(),self:GetPosition(),self.radius,self.power,'Normal',false,false)
+    elseif self.power and target then
+        Damage(self:GetLauncher(),self:GetPosition(),target,self.power,'Normal')
+    end
     self:Destroy()
 end
 

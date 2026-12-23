@@ -274,3 +274,38 @@ local function assault(uef)
 end
 assault(false)
 assault(true)
+
+local shell='/projectiles/aifmortar01/aifmortar01_proj.bp'
+RegisterProjectileBlueprint {
+    Display={MeshBlueprint='/lua/marker_mesh'},Source=shell,BlueprintId=shell,
+    Physics={InitialSpeed=14.6, InitialSpeedRange=3, InitialSpeedReduceDistance=30,
+             LeadTarget=false, VelocityAlign=true, DestroyOnWater=true, UseGravity=true},
+}
+RegisterMeshBlueprint {
+    BlueprintId='/lua/mortar_mesh', Source='/lua/mortar_mesh.bp',
+    LODs={{MeshName='/lua/mortar.scm', LODCutoff=200}},
+}
+RegisterUnitBlueprint {
+    BlueprintId='ual0103',Source='/lua/factories.lua',
+    Categories={'ALLUNITS','RECLAIMABLE','LAND','MOBILE','INDIRECTFIRE','TECH1','SELECTABLE','VISIBLETORECON'},
+    Defense={MaxHealth=150,Health=150,ArmorType='Normal',SurfaceThreatLevel=1.5},
+    Display={MeshBlueprint='/lua/mortar_mesh',UniformScale=.07,SpawnRandomRotation=true},
+    General={UnitName='Volley',Category='Indirect Fire',CommandCaps={RULEUCC_Attack=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
+    Economy={BuildCostEnergy=180,BuildCostMass=36,BuildTime=180},
+    Intel={VisionRadius=18},Footprint={SizeX=1,SizeZ=1},SizeX=.55,SizeY=.25,SizeZ=.6,
+    Physics={MotionType='RULEUMT_Land',MaxAcceleration=2.7,MaxSpeed=2.7,MaxBrake=2.7,MaxSteerForce=10,
+             MaxSpeedReverse=0,MinSpeedPercent=0,TurnRadius=2,TurnRate=90,RotateOnSpot=true,
+             RotateOnSpotThreshold=.1,DragCoefficient=.2,BankingSlope=0},
+    Weapon={{
+        Label='Pulse',Damage=200,DamageRadius=.5,DamageType='Normal',DamageFriendly=false,CollideFriendly=false,
+        MaxRadius=30,MinRadius=5,TrackingRadius=1.15,MuzzleVelocity=14,
+        SlavedToBody=true,SlavedToBodyArcRange=40,MuzzleVelocityReduceDistance=28,FiringRandomness=.35,
+        ProjectileId=shell,RateOfFire=.5,FiringTolerance=3,ArtilleryShieldBlocks=true,
+        BallisticArc='RULEUBA_HighArc',TargetCheckInterval=1,AboveWaterTargetsOnly=true,
+        TargetPriorities={'STRUCTURE DEFENSE','STRUCTURE','MOBILE','ALLUNITS'},
+        Turreted=true,TurretBoneYaw='Tube',TurretBonePitch='Tube',TurretBoneMuzzle='Exit',
+        TurretPitch=45,TurretYawRange=45,TurretPitchRange=90,TurretPitchSpeed=70,TurretYawSpeed=70,
+        FireTargetLayerCapsTable={Land='Land|Water|Seabed'},
+    }},
+    StrategicIconName='icon_land1_artillery',
+}

@@ -280,6 +280,9 @@ end
 function PowerSite(brain,unit,spec,rollout)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     local slots={{'Dynamo'}}
+    if not rollout and brain:GetCurrentUnits(categories.FACTORY*categories.AIR)>0 then
+        table.insert(slots,{home[1]-6,home[3]+3,0})
+    end
     for dx=-6,-2,2 do
         table.insert(slots,{home[1]+dx,home[3]-5,0})
         table.insert(slots,{home[1]+dx,home[3]+5,0})
@@ -518,6 +521,15 @@ local function defend(brain,unit,spec)
         if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
         local m,e=efficiency(brain)
         if easy then
+            if needsPower(brain) then
+                local plans={reinforce}
+                ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec)
+                return
+            end
+            if m>1.5 and e>1.1 and brain:GetCurrentUnits(categories.FACTORY)>0 and
+               table.getn(brain:GetListOfUnits(categories.FACTORY*categories.LAND,false))==0 then
+                return chooseYard(brain,unit,{spec.land})
+            end
             if addHangar(brain) then return chooseYard(brain,unit,{spec.air}) end
             local radar=m>=1 and e>=2 and brain:GetEconomyIncome('ENERGY')>15
                         and brain:GetCurrentUnits(categories.RADAR)==0
@@ -564,13 +576,23 @@ local function produce(station,brain,spec)
     -- Contact promotes armor above scouting, but it still competes
     -- with engineers when the crew is below its target strength.
     local mass,energy=efficiency(brain)
-    -- The hangar can add a fourth worker while land production moves
-    -- on to vehicles. It cannot build a scout or tank from this roster.
+    -- The hangar can add a fourth worker while the yard makes vehicles.
     if station:GetBlueprint().BlueprintId==spec.air then
-        if hands>3 or training then return end
+        -- While the only land factory is still under construction the
+        -- hangar supplies the builders for both production lines.
+        local rebuilding=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy'
+            and brain:GetCurrentUnits(categories.FACTORY*categories.LAND)==0
+            and table.getn(brain:GetListOfUnits(categories.FACTORY*categories.LAND,false))>0
+        if hands>=(rebuilding and 6 or 4) or training then return end
         orders={spec.engineer}
     elseif ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy' and orders[1]==spec.scout and brain:GetCurrentUnits(categories.SCOUT)>=4 then
-        orders={spec==Commanders[1] and 'uel0106' or 'ual0106'}
+        if spec==Commanders[1] then
+            orders={'uel0106'}
+        elseif brain:GetCurrentUnits(categories.INDIRECTFIRE)<2 then
+            orders={'ual0103'}
+        else
+            orders={spec.tank}
+        end
     elseif ScenarioInfo.ArmySetup[brain.Name].AIPersonality~='easy' and brain.hostile and mass>=.7 and energy>=1.05 then
         if hands>=3 then orders={} end
         table.insert(orders,spec.tank)

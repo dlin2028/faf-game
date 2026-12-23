@@ -572,7 +572,7 @@ end
 local function monitorSector(brain,point)
     while true do
         local level=brain:GetThreatAtPosition(point,0,true,'Overall')
-        if level<=1 then break end
+        if level<=0 then break end
         brain.emergency=point
         coroutine.yield(100)
     end
@@ -623,6 +623,7 @@ local function aid(brain,leader)
     local withoutYard=brain:GetCurrentUnits(categories.FACTORY)==0
     if withoutYard then brain.wasDisplaced=true end
     local crew={}
+    local holdPosition=false
     -- Include units on the production rail. A pool order also restarts
     -- the target search on weapons that have yet to roll out.
     if brain.garrison then
@@ -636,13 +637,19 @@ local function aid(brain,leader)
         -- During an active alarm, a worker still leaving the factory
         -- stays with its current job. An idle garrison can be recalled.
         local delay=leader.lastSurvey and GetGameTick()-leader.lastSurvey
-        local available=not leader.freeAt or leader.freeAt<GetGameTick() or (withoutYard and delay and delay>=7 and delay<=9)
+        -- A perimeter check and a base alarm can coincide. The pooled
+        -- orders still include the commander, but the perimeter platoon
+        -- keeps control of the gun and cancels the trip on the same tick.
+        local defending=emergency and leader.freeAt==GetGameTick()+2
+        local available=defending or not leader.freeAt or leader.freeAt<GetGameTick()
+            or (withoutYard and delay and delay>=7 and delay<=9)
         -- Workers respond to structure threats too. The commander needs
         -- a surface threat and can be redirected during a previous call.
         if leader.responding and not leader.projects and leader:IsIdleState() then leader.responding=nil end
         if available and not leader.responding and not leader.recalled and not leader.projects and (leader:IsIdleState() or brain.sent) and
            (emergency or brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1) then
             table.insert(crew,leader)
+            if defending then holdPosition=true end
         end
         for _,u in ipairs(brain.garrison or {}) do
             if not u:BeenDestroyed() and u:GetHealth()>0 and not u.forwardSite and not u.underway and
@@ -666,6 +673,11 @@ local function aid(brain,leader)
             IssueClearCommands(group)
             IssueAggressiveMove(group,site)
             IssueMove(group,base)
+            if holdPosition and group[1]==leader then
+                local perimeter=brain:MakePlatoon('','')
+                brain:AssignUnitsToPlatoon(perimeter,{leader},'Support','None')
+                perimeter:Stop()
+            end
             brain.sent=now
         end
     end
@@ -850,8 +862,15 @@ function Alert(brain,unit)
             local group=brain:MakePlatoon('','')
             brain:AssignUnitsToPlatoon(group,{unit},'Support','None')
             interrupt(group,unit)
-            local foe=group:FindClosestUnit('Support','Enemy',true,categories.MOBILE)
-            if close(foe,30) then
+            local foe
+            -- Prioritize artillery, then other land units, before including
+            -- commanders and buildings in a general defense search.
+            local troops=categories.MOBILE*categories.LAND-categories.COMMAND
+            for _,pool in ipairs({categories.INDIRECTFIRE,troops,categories.ALLUNITS}) do
+                local target=group:FindClosestUnit('Support','Enemy',true,pool)
+                if close(target,range*1.5) then foe=target break end
+            end
+            if foe then
                 unit.freeAt=GetGameTick()+2
                 if brain:GetThreatAtPosition(foe:GetPosition(),1,true,'AntiSurface')<limit then
                     -- Reevaluate every five seconds while the commander

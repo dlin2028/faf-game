@@ -373,6 +373,34 @@ export function skipper(team,aeon) {
   return root;
 }
 
+export function volley(team) {
+  const root=new T.Group(), body=new T.Group(), turret=new T.Group(), cradle=new T.Group();
+  const steel=0x465967, black=0x182736, trim=0xe1e2d6, lens=0xaefaff;
+  root.add(body);
+  box(body,steel,0,.115,0,.46,.18,.59);
+  for(const side of [-1,1]) {
+    const x=side*.23;
+    box(body,black,x,.089,0,.127,.165,.635);
+    for(const z of [-.2,0,.2]) axle(body,steel,x,.087,z,.082,.147,.082).rotation.z=PI/2;
+    box(body,team,x,.178,0,.154,.056,.59);
+    box(body,trim,x,.21,.182,.115,.015,.088);
+  }
+  box(body,team,0,.202,.193,.29,.074,.195).rotation.x=.16;
+  box(body,lens,0,.146,.299,.156,.035,.018);
+  turret.position.set(0,.246,-.09);
+  body.add(turret);
+  axle(turret,black,0,-.035,0,.182,.06,.182);
+  for(const x of [-.12,.12]) box(turret,team,x,.034,0,.085,.145,.215);
+  turret.add(cradle);
+  cradle.rotation.x=-Math.PI*.31;
+  for(const [z,length,radius,finish] of [[.046,.26,.085,steel],[.243,.16,.063,trim],
+                                         [.39,.14,.056,black],[.482,.085,.079,team],[.527,.01,.06,black]]) {
+    axle(cradle,finish,0,0,z,radius,length,radius).rotation.x=Math.PI/2;
+  }
+  root.userData={body,turret,legs:[],walk:0};
+  return root;
+}
+
 export function lance(team,hover) {
   const root=new T.Group(), body=new T.Group();
   const armor=0x425565, charcoal=0x172430, light=0xaefaff;
@@ -525,6 +553,7 @@ export function strategicIcon(kind,tint) {
       commander:'M48 5 89 29 80 72 48 91 16 72 7 29Z',
       factory:'M8 16H88V80H8Z',
       skipper:'M48 6 90 48 48 90 6 48Z',
+      mortar:'M8 18H88V78H8Z',
       tank:'M7 28 48 10 89 28V76H7Z',
       scout:'M48 5 90 85 48 69 6 85Z',
       contact:'M48 6 90 48 48 90 6 48Z',
@@ -539,6 +568,7 @@ export function strategicIcon(kind,tint) {
       commander:'M22 32 48 47 74 32V51L48 66 22 51Z',
       factory:'M22 31H74V64H61V45H35V64H22Z',
       skipper:'M26 43 48 26 70 43V56L48 41 26 56Z',
+      mortar:'M22 61 58 25H72V39L36 67H22Z',
       tank:'M40 25H56V43H72V63H24V43H40Z',
       scout:'M48 28 61 55 48 50 35 55Z',
       contact:'M30 39Q30 26 48 26Q66 26 66 39L53 55H43V49L54 38H42V39ZM42 60H54V71H42Z',

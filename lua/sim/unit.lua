@@ -378,7 +378,7 @@ function methods:OnStopBeingBuilt()
     elseif bp.BlueprintId==spec.flak then
         self:InitIntel(self:GetArmy(),'Vision',bp.Intel.VisionRadius)
         self:EnableIntel('Vision')
-    elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout or bp.BlueprintId==spec.tank or EntityCategoryContains(categories.BOT,self) then
+    elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout or bp.BlueprintId==spec.tank or EntityCategoryContains(categories.BOT+categories.INDIRECTFIRE,self) then
         self:SetProductionActive(true)
         if bp.BlueprintId==Commanders[1].engineer then
             self.arm=CreateBuilderArmController(self,'Turret','Turret_Barrel',0)
@@ -456,7 +456,7 @@ function methods:OnHealthChanged(now, before)
     local bp = self:GetBlueprint()
     local structure=structureEffects[bp.BlueprintId]
     local points=damagePoints[bp.BlueprintId]
-    local vehicle=points or EntityCategoryContains(categories.SCOUT+categories.DIRECTFIRE,self)
+    local vehicle=points or EntityCategoryContains(categories.SCOUT+categories.DIRECTFIRE+categories.INDIRECTFIRE,self)
     if bp.Defense.ArmorType != 'Pilot' and not structure and not vehicle then return end
     self.scars = self.scars or {}
     if now > before then self.scars[now] = nil return end
@@ -641,6 +641,10 @@ end
 -- The engine calls both stop and failure on an interrupted mobile build.
 -- The unspent part of the previous economy grant is returned by each callback.
 function methods:OnFailedToBuild()
+    -- Canceling an unfinished repair can bypass OnStopBuild entirely.
+    if self.arm and EntityCategoryContains(categories.COMMAND,self) then
+        moho.manipulator_methods.Disable(self.arm)
+    end
     restoreWeapon(self)
     -- A blocked hangar can fail before the builder reaches its site.
     local plan=self.projects

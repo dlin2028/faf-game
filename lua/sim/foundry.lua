@@ -29,7 +29,8 @@ local function conduit(factory, supply)
     local g = supply:GetPosition()
     local bp, other = factory:GetBlueprint(),supply:GetBlueprint()
     local x,z = g[1]-p[1],g[3]-p[3]
-    local vertical=math.abs(z)==5 and math.abs(x)<5
+    -- A generator centered on a corner has no edge tap.
+    local vertical=math.abs(z)==5 and math.abs(x)<4
     local a,b
     local radar=EntityCategoryContains(categories.RADAR,factory)
     if radar then
@@ -40,10 +41,14 @@ local function conduit(factory, supply)
         local side=z>0 and .5 or -.5
         a=connector(tap(p[1],bp.SizeX,x),p[3]+side*bp.SizeZ)
         b=connector(g[1],g[3]-side*other.SizeZ)
-    elseif math.abs(x)==5 and math.abs(z)<5 then
+    elseif math.abs(x)==5 and math.abs(z)<4 then
         local side=x>0 and .5 or -.5
-        a=connector(p[1]+side*bp.SizeX,tap(p[3],bp.SizeZ,z))
-        b=connector(g[1]-side*other.SizeX,g[3])
+        -- A straight feed into the hangar has two possible doglegs.
+        -- Offsetting the endpoints keeps both middle joints distinct.
+        local offset=0
+        if z==0 and bp.BlueprintId=='ueb0102' then offset=Random()<.5 and .12248 or -.12248 end
+        a=connector(p[1]+side*bp.SizeX,tap(p[3],bp.SizeZ,z)-offset)
+        b=connector(g[1]-side*other.SizeX,g[3]+offset)
     else
         return
     end
@@ -156,6 +161,7 @@ local function startWeld(site)
 end
 
 local function rail(site)
+    if EntityCategoryContains(categories.INDIRECTFIRE,site) then return 'Battery' end
     if EntityCategoryContains(categories.BOT,site) then return 'Cradle' end
     if EntityCategoryContains(categories.DIRECTFIRE,site) then return 'Track' end
     return EntityCategoryContains(categories.SCOUT,site) and 'Scout' or 'Rail'
@@ -223,7 +229,7 @@ local function staff(station, spec)
                 IssueBuildFactory({station},jobs[Random(1,table.getn(jobs))],1)
             end
         end)
-    elseif land or n<3 or funded then
+    elseif land or n<3 or funded or (n==3 and ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy') then
         local tank=brain.hostile and brain:GetCurrentUnits(categories.SCOUT)>0
         local product=spec.engineer
         if land and (n>=3 or expansion.TrainingEngineer(brain)) then

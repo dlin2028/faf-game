@@ -1470,6 +1470,7 @@ armies and seed 91. Use `--allies` to set all sixteen personalities and
 ```sh
 python3 tools/play.py --pair ir --watch marchfront
 python3 tools/play.py --pair ri --watch marchfront --allies adaptive --seed 91
+python3 tools/play.py --pair ir --watch marchfront --allies easy --seed 841
 python3 tools/play.py --pair ir --watch firstblood --allies easy --seed 841
 python3 tools/play.py --pair ri --watch quarry --allies adaptive --lead rush --seed 311 --factions 2 1
 ```
@@ -1696,23 +1697,38 @@ command even if both individual games replay successfully.
 python3 tools/bot_game.py --compare --server /path/to/server --map marchfront --lead adaptive --others adaptive --seed 91
 ```
 
-## March Front opening with sixteen native Easy bots
+## March Front with sixteen native Easy bots
 
-Seed 841 puts UEF on the west and Aeon on the east. The timed regression
-covers 2,889 ticks. The peers exchange checksums through tick 2,880 and
-compare eight additional simulated ticks. Both recordings must reproduce
-every army view, and each gameplay tick must match the baseline from the
-unmodified offline server. Neither network seat sends player orders.
+Seed 841 pits eight UEF commanders against eight Aeon commanders. Army 1
+has 49 HP at tick 4,087. Its commander dies one tick later and team 2 wins
+at tick 4,089. Both recordings cover 4,091 ticks including the opening rules
+and final exchange. The two network seats send checksums and empty command
+schedules. Each installation runs all sixteen brains.
 
 ```sh
+python3 tools/play.py --pair ii --watch marchfront --allies easy --seed 841
 python3 tests/easy_front.py --pair ii
 python3 tests/easy_front.py
-python3 tools/bot_game.py --compare --server /path/to/server --map marchfront --lead easy --others easy --seed 841 --opening 2888
+python3 tests/easy_front.py --pair ir --server /path/to/server
+node tests/native_browser.mjs ii marchfront easy
 ```
 
-The second command runs all four pairings. For the browser check, pass
-the printed pair directory to `node tests/capture_browser.mjs RUN_DIRECTORY`.
-The test selects a Skipper from army 1 at tick 2,531 and saves `skipper.png`.
+[Watch the independent Easy 8v8 match from both bases](docs/easy.mp4)
+
+Omit `--pair` on the Python test to exercise all four pairings. The test
+compares every gameplay tick to a digest measured with the original files
+on the unmodified server. It replays each recording from every army and
+checks all sixteen outcomes. The optional `--server` run rechecks the
+baseline on each distinct installation in the selected pairing.
+
+For the browser checks below, replace `RUN_DIRECTORY` with the pair
+directory printed by the Python test. The browser reads the recorded
+observations, selects the requested vehicle and checks its unit panel.
+
+```sh
+node tests/capture_browser.mjs RUN_DIRECTORY
+node tests/capture_browser.mjs RUN_DIRECTORY volley
+```
 
 ![Army 1’s last Skipper approaches the enemy commander](docs/skipper.png)
 
@@ -1729,21 +1745,26 @@ This shared map rule also applies on March Front, First Blood and Delta
 Duel. The headless rigs and collision surfaces come from `tools/rig.py`
 and `lua/factories.lua`. Assault bots are available to the AI only.
 
-The test stops before army 10 begins Aeon artillery production. This
-lineup still diverges in a full game. The standalone reference server
-reaches a commander loss at tick 4,089.
+Army 10 starts a Volley at tick 2,891 and another at 3,268. The battery
+turns its hull to bring the target into the barrel's firing arc. The
+minimap shows the minimum and maximum firing ranges in orange and the
+vision radius in white. Only the AI can order artillery in this build.
+
+![Two Volley mobile artillery vehicles from army 10 at tick 3,800](docs/volley.png)
+
+The game also exercises defense and recovery. An interrupted repair can
+leave a commander's shoulder in the path of a scout shot. A base alarm
+can dispatch the reserve crew while the commander stays behind. Army 2
+starts rebuilding its land factory at (88.5, 65.5) on tick 3,444. The
+hangar starts a sixth engineer while that factory is 76% complete.
 
 ### Remaining March Front gaps
 
-The following full reference games still diverge on independent replay.
-All armies in a row used the same personality.
-
-| Seed | Personality | Sides | First different tick | Reference decision |
-| --- | --- | --- | --- | --- |
-| 311 | Rush | Aeon vs UEF | 1,073 | 2,877 |
-| 841 | Easy | UEF vs Aeon | 2,891 | 4,089 |
-
-Standard annihilation games remain unverified.
+The reversed Rush pairing on seed 311 (Aeon vs UEF) diverged on tick 1,073
+in offline replay. The original match ended at tick 2,877. The successful
+lineups cover specific production choices, firing angles and alarm timing.
+Other seeds, arbitrary orders, wider artillery use and standard annihilation
+games still need validation.
 
 ## Quarry economic victory with sixteen native AI players
 
