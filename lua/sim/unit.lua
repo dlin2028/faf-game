@@ -523,6 +523,7 @@ local function credit(killer,loss)
     killer.kills=(killer.kills or 0)+1
     if killer.kills>5*step or math.mod(killer.kills,step)~=0 then return end
     local rank=killer.kills/step
+    killer.rank=rank
     -- Removing the previous bonus clamps health to the original hull.
     -- Read back the new cap before subtracting. Rounding the bonus on
     -- its own changes the last bit of a 29 HP scout's first promotion.
@@ -604,7 +605,16 @@ function methods:GetCaptureCosts(target)
     return costs.BuildTime/(2*self:GetBuildRate()),costs.BuildCostEnergy,0
 end
 
+-- The UEF capture pose settles four ticks after contact. A small
+-- depth shift on the turret changes the native aim point on the rig.
 function methods:OnStartCapture()
+    if self:GetBlueprint().BlueprintId=='uel0105' and not self.capturePose then
+        self.capturePose=CreateSlider(self,'Turret')
+        ForkThread(function()
+            coroutine.yield(5)
+            if not self:BeenDestroyed() then self.capturePose:SetGoal(0,0,-.000000119):SetSpeed(-1) end
+        end)
+    end
     if self.captureSound then return end
     self.captureSound=anchor(self)
 end
@@ -638,6 +648,7 @@ function methods:GetReclaimCosts(target)
 end
 
 function methods:OnStartReclaim(target)
+    deployPanels(self)
     self.reclaimSound=anchor(self)
     -- The ground marker stays at the contact point as the target moves.
     local p=target:GetPosition()
@@ -677,5 +688,15 @@ end
 -- end of the tick, after the next pass of the construction threads.
 function methods:OnCaptured(builder)
     if self.product then self.product.aborted=true end
-    ChangeUnitArmy(self,builder:GetArmy())
+    -- TransferUnit copies current health into a fresh unit. Restore
+    -- the promoted cap, regeneration and progress toward the next rank.
+    local kills,rank,limit=self.kills,self.rank,self:GetMaxHealth()
+    local successor=ChangeUnitArmy(self,builder:GetArmy())
+    if successor then
+        successor.kills,successor.rank=kills,rank
+        if rank then
+            successor:SetMaxHealth(limit)
+            successor:SetRegenRate(rank)
+        end
+    end
 end

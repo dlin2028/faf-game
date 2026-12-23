@@ -1479,14 +1479,67 @@ This result covers the specified lineup, map rule and seed. The outpost
 schedules, factory choices, guard formation, commander alerts and reserve
 jobs are partial implementations. Skipper production is exercised only
 through 78 percent completion. Its rollout and gun are unverified.
-The following full reference games currently diverge on independent
-replay. All armies in a row used the same personality.
+## Adaptive 8v8 capture and remaining gaps
+
+March Front with 16 Adaptive bots and seed 91 has a **timed opening**
+regression. All four pairings use native AI on both peers. Each recording
+must contain both network sources through tick 1,890. The test also checks
+every extra checksum shared by the sources, includes eight more ticks in
+the peer logs and checks all 16 replay perspectives through tick 1,898.
+Both peers must reproduce the same sequence as the original files on the
+unmodified server after the opening catalog check.
+
+```sh
+python3 tests/transfer.py --pair ii
+python3 tests/transfer.py
+python3 tests/transfer.py --server /path/to/server
+```
+
+The first command needs only the independent data. The second adds the
+reference pair and both host directions. The third also regenerates the
+two offline server histories. Watch for these transitions at the captured
+base near (82.3, 68.3).
+
+| Tick | Owner | Aeon light tank |
+| --- | --- | --- |
+| 1,437 | Army 2 | 140 of 140 HP |
+| 1,438 | Army 2 | Third kill raises the cap to 154 HP |
+| 1,670 | Army 2 | Five kills, still at 154 HP |
+| 1,671 | Army 3 | New entity ID, same 154 HP and partial progress |
+| 1,710 | Army 3 | Sixth kill raises the cap to 168 HP |
+| 1,756 | Army 3 | 5.7 of 168 HP |
+| 1,757 | Neither | Tank gone from both armies |
+
+The game restores the health cap and regeneration after the engine
+transfers the unit. The view check matters because a wrong cap on a
+captured vehicle can leave the live checksum unchanged. AI bases using
+the same production plan share a response cooldown, even across armies.
+Factories ask the engine when a vehicle has cleared the exit before
+choosing the next job. Construction retries, economy thresholds and
+defense decisions outside the measured battles remain incomplete.
+
+### Compare another lineup offline
+
+`--compare` runs two separate server sessions and replays both. It checks
+the native rules against each catalog, compares all gameplay ticks and
+checks each army's outcome and timing. The second run's directory contains
+`comparison.json`. A different length, outcome or checksum fails the
+command even if both individual games replay successfully.
+
+```sh
+python3 tools/bot_game.py --compare --server /path/to/server --map marchfront --lead adaptive --others adaptive --seed 91 --opening 1898
+python3 tools/bot_game.py --compare --server /path/to/server --map marchfront --lead adaptive --others adaptive --seed 91
+```
+
+The first command should pass. The second deliberately extends the same
+lineup to natural victory and currently reports a mismatch. The following
+full reference games currently diverge on independent replay. All armies in a row used the same personality.
 
 | Seed | Personality | Sides | First different tick | Reference decision |
 | --- | --- | --- | --- | --- |
-| 91 | Adaptive | UEF vs Aeon | 1,209 | 4,152 |
-| 311 | Rush | Aeon vs UEF | 1,041 | 2,877 |
-| 841 | Easy | UEF vs Aeon | 1,039 | 4,089 |
+| 91 | Adaptive | UEF vs Aeon | 1,949 | 4,152 |
+| 311 | Rush | Aeon vs UEF | 1,073 | 2,877 |
+| 841 | Easy | UEF vs Aeon | 1,140 | 4,089 |
 
 Standard annihilation games remain unverified.
 

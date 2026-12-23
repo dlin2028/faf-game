@@ -28,7 +28,9 @@ end
 -- Reassign the commander when a defense alert exhausted its queue.
 -- A commander released from a five-second hold has already waited for
 -- the job survey. Others first check power and then reconsider factories.
-local function restart(brain,unit,spec,continuing)
+-- After building power or pausing a second land factory, reassess
+-- immediately on release. The latter opens an air production line.
+local function restart(brain,unit,spec,continuing,followup)
     local urgent=brain.urgent
     local industry=import('/lua/sim/expansion.lua')
     local function possible()
@@ -39,36 +41,40 @@ local function restart(brain,unit,spec,continuing)
     end
     local released=brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
     if not continuing and not released then coroutine.yield(10) end
-    local recovery=not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
-    if recovery and (brain.buildPriority~=100 or brain:GetCurrentUnits(categories.FACTORY)>1) then
+    local recovery=not followup and not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
+    if recovery and ((not brain.outpost and brain.buildPriority~=100) or brain:GetCurrentUnits(categories.FACTORY)>1) then
         local jobs={spec.generator}
         local origin=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
         local at={origin[1],origin[3]+3,0}
         local job={id=jobs[Random(1,table.getn(jobs))],at=at}
         ForkThread(function()
             brain:BuildStructure(unit,job.id,at,false)
-            unit.projects={list={job},brain=brain,assigned=GetGameTick()}
+            unit.projects={list={job},brain=brain,assigned=GetGameTick(),power=spec}
             unit.advance(unit)
         end)
         return
     end
-    if not continuing and not urgent and not released and not recovery then coroutine.yield(50) end
+    if not followup and not continuing and not urgent and not released and not recovery then coroutine.yield(50) end
     if not possible() then return end
     -- A captured yard remains on the last perimeter survey until the
     -- next pass. A new one is available as soon as it finishes.
-    while not recovery and (factoryReady() or brain.hasYard) and not industry.HasSurplus(brain) do
+    local deferred=false
+    while not recovery and (factoryReady() or brain.hasYard) and
+          not (followup=='air' and industry.CanRetry(brain)) and not industry.HasSurplus(brain) do
         if not unit.freeAt then return end
+        deferred=true
         coroutine.yield(50)
         if not possible() then return end
     end
     local choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
     -- An air opening with a single surviving yard first restores
     -- ground production. Other rebuilds can pick either yard.
-    if recovery or (not continuing and brain.buildPriority==100 and factoryReady()) then choices={spec.land} end
+    if brain.buildPriority==100 and (recovery or (not continuing and factoryReady())) then choices={spec.land} end
+    if followup=='air' then choices={spec.air} end
     local choose
     local function place(id)
         local home=unit:GetPosition()
-        local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-5,4,0},{7,-2,0},{11,0,0},{13,0,0}}
+        local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-1,4,0},{-5,4,0},{7,-2,0},{11,0,0},{13,0,0}}
         if continuing then table.insert(slots,2,{-3,4,0}) end
         local pos=brain:FindPlaceToBuild('Factory',id,{slots},true,unit,nil,home[1],home[3])
         if not pos then return end
@@ -83,10 +89,21 @@ local function restart(brain,unit,spec,continuing)
         if unit.projects and table.getn(unit.projects.list)==0 and table.getn(unit:GetCommandQueue())==0 then
             local project=unit.projects
             coroutine.yield(2)
-            local funded=industry.HasSurplus(brain)
+            local function canRetry()
+                return (not continuing and brain.buildPriority~=100 and industry.CanRetry(brain))
+                    or industry.HasSurplus(brain)
+            end
+            local funded=canRetry()
             coroutine.yield(4)
-            if possible() and unit.projects==project and funded and (not continuing or industry.HasSurplus(brain)) then
+            if possible() and unit.projects==project and funded and canRetry() then
                 ForkThread(choose)
+            elseif possible() and unit.projects==project and not continuing then
+                unit.projects=nil
+                coroutine.yield(50)
+                if followup=='air' and table.getn(brain:GetListOfUnits(categories.FACTORY*categories.AIR,false))>0 then return end
+                if not unit.projects and possible() and industry.CanRetry(brain) then
+                    ForkThread(choose)
+                end
             end
             return
         end
@@ -105,7 +122,13 @@ local function restart(brain,unit,spec,continuing)
     choose=function()
         ForkThread(place,choices[Random(1,table.getn(choices))])
     end
-    choose()
+    -- A deferred air-base assignment shares its draw with the placement
+    -- pass. This orders it after builders already active on the same tick.
+    if deferred and brain.buildPriority==100 and not brain.sent then
+        ForkThread(function() place(choices[Random(1,table.getn(choices))]) end)
+    else
+        choose()
+    end
 end
 
 local function danger(brain,p)
@@ -212,13 +235,19 @@ local function nextProject(unit)
         end
     end
     unit.projects = nil
-    if pending.spec and not unit.underway then
+    if pending.power and not unit.underway then
+        ForkThread(restart,pending.brain,unit,pending.power,false,'power')
+    elseif pending.spec and not unit.underway then
         ForkThread(restart,pending.brain,unit,pending.spec)
     elseif pending.placing and not unit.underway then
         -- A replacement yard can lead directly into another placement.
         -- The existing job has already paid the initial survey delay.
         local brain=pending.brain
-        if import('/lua/sim/expansion.lua').HasSurplus(brain) then
+        local holding=unit.freeAt and unit.freeAt>GetGameTick()+3
+        if holding and brain.buildPriority~=100 and brain:GetCurrentUnits(categories.FACTORY)>0 and
+           table.getn(brain:GetListOfUnits(categories.FACTORY,false))>1 then
+            ForkThread(restart,brain,unit,Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction],false,'air')
+        elseif import('/lua/sim/expansion.lua').HasSurplus(brain) then
             ForkThread(restart,brain,unit,Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction],true)
         end
     end
@@ -266,7 +295,9 @@ end
 
 function DispatchScouts(brain)
     coroutine.yield(11)
-    if brain.buildPriority==100 then coroutine.yield(2) end
+    if ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy' then
+        coroutine.yield(29)
+    elseif brain.buildPriority==100 then coroutine.yield(2) end
     -- The initial search covers the first eight army slots on Delta.
     -- After the first dispatch, favor nearer unexplored enemy starts.
     local starts={}
@@ -395,6 +426,9 @@ local function surveyDefense(brain,leader)
     end
 end
 
+-- The cooldown belongs to the base plan. Other armies using the same
+-- plan, including enemies, also wait for the next response window.
+local alarms={}
 local function aid(brain,leader)
     local site=brain.incursion
     if not site then return end
@@ -403,17 +437,14 @@ local function aid(brain,leader)
         site=brain.localAlarm
     end
     local withoutYard=brain:GetCurrentUnits(categories.FACTORY)==0
-    if withoutYard and not brain.wasDisplaced then
-        brain.wasDisplaced=true
-        brain.homeAlarm=nil
-        brain.fieldAlarm=nil
-    end
+    if withoutYard then brain.wasDisplaced=true end
     local crew={}
     -- Include units on the production rail. A pool order also restarts
     -- the target search on weapons that have yet to roll out.
     if brain.garrison then
-        for _,scout in ipairs(brain:GetListOfUnits(categories.SCOUT+categories.ENGINEER,false)) do
-            if scout:GetFractionComplete()<1 or (EntityCategoryContains(categories.SCOUT,scout) and
+        local vehicles=categories.SCOUT+categories.DIRECTFIRE*categories.MOBILE
+        for _,scout in ipairs(brain:GetListOfUnits(vehicles+categories.ENGINEER,false)) do
+            if scout:GetFractionComplete()<1 or (EntityCategoryContains(vehicles,scout) and
                not scout.scouting and not scout.guarding) then table.insert(crew,scout) end
         end
     end
@@ -430,7 +461,8 @@ local function aid(brain,leader)
         end
         for _,u in ipairs(brain.garrison or {}) do
             if not u:BeenDestroyed() and u:GetHealth()>0 and not u.forwardSite and not u.underway and
-               (available or table.getn(u:GetCommandQueue())==0) then
+               (available or table.getn(u:GetCommandQueue())==0 or
+                ScenarioInfo.ArmySetup[brain.Name].AIPersonality~='rush') then
                 table.insert(crew,u)
             end
         end
@@ -438,34 +470,32 @@ local function aid(brain,leader)
     table.sort(crew,function(a,b) return a:GetEntityId()<b:GetEntityId() end)
     local function call(name,base)
         local now=GetGameTick()
-        if not base or (brain[name] and now-brain[name]<200) then return end
-        brain[name]=now
-        if crew[1] then
-            IssueClearCommands(crew)
-            IssueAggressiveMove(crew,site)
-            IssueMove(crew,base)
+        if not base or (alarms[name] and now-alarms[name]<150) then return end
+        if VDist2(base[1],base[3],site[1],site[3])>75 then return end
+        alarms[name]=now
+        local group={}
+        for _,member in ipairs(crew) do
+            if VDist3(member:GetPosition(),base)<100 then table.insert(group,member) end
+        end
+        if group[1] then
+            IssueClearCommands(group)
+            IssueAggressiveMove(group,site)
+            IssueMove(group,base)
             brain.sent=now
         end
     end
-    -- A simultaneous call sends both orders in this sequence. The home
-    -- order replaces the return leg even if the destination is identical.
-    local outpost=brain.outpost
-    if withoutYard and brain.claimed then
-        local best
-        for name in pairs(brain.claimed) do
-            local marker=Scenario.MasterChain._MASTERCHAIN_.Markers[name].position
-            local dist=VDist2(marker[1],marker[3],site[1],site[3])
-            if not best or dist<best then best,outpost=dist,marker end
-        end
+    local markers=Scenario.MasterChain._MASTERCHAIN_.Markers
+    for name,plan in pairs(brain.stations or {}) do
+        if name~='MAIN' then call(plan,markers[name].position) end
     end
-    call('fieldAlarm',outpost)
-    -- Distant outposts have their own alarms. The home base can also
-    -- answer commander-strength threats further out than a routine call.
-    local center=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
-    if VDist2(site[1],site[3],center[1],center[3])>40 then
+    local center=markers[brain.Name].position
+    if not withoutYard and VDist2(site[1],site[3],center[1],center[3])>40 then
         site=brain.localAlarm
     end
-    if site then call('homeAlarm',center) end
+    if site then
+        local plan=brain.stations and brain.stations.MAIN or (brain.buildPriority==100 and 'air' or 'land')
+        call(plan,center)
+    end
 end
 
 local function respond(brain,unit)

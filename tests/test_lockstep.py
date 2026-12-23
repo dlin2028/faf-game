@@ -1,6 +1,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from tools.lockstep import ROOT, check_verdict, digests, match, recording
 from tools.rig import fitter, hangar, lance, pump, scout, sentry, skeleton, yard
@@ -8,6 +9,18 @@ from tools.terrain import basin, delta, terrain
 
 
 class LockstepTests(unittest.TestCase):
+    def test_live_ai_seat_has_no_command_socket(self):
+        from tools.lockstep import start_peer
+        for index, mode in ((0, 'watch'), (1, 'watch'), (1, 'opponent')):
+            with tempfile.TemporaryDirectory() as directory, patch('tools.lockstep.subprocess.Popen') as launch:
+                start_peer(Path(directory), ROOT / '.runs/basin-peer', ROOT / 'bin/SupComDataPath.lua',
+                           index, 'ii', 127, 3406, 7, None if mode == 'watch' else object(), None,
+                           scenario='marchfront', bots=14, personality='rush', **{mode: 'rush'})
+                options = launch.call_args.kwargs
+                self.assertEqual(options['env']['BASIN_INPUT_FD'], '-1')
+                self.assertNotIn('pass_fds', options)
+                self.assertEqual((options['cwd'] / 'schedule').read_bytes(), b'')
+
     def test_native_ai_has_two_network_sources(self):
         game = match('quarry', 91, bots=14, personality='rush', watch='adaptive')
         self.assertEqual(game.count('Human=true'), 2)

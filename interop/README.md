@@ -66,7 +66,11 @@ seats. The local driver then accepts coordinates up to 255 on the
 checks the deposit centers and the engine adapter checks half-cell alignment.
 On the other maps the coordinate limit remains 127 and pump orders are
 disabled. The renderer reads the engine's per-army
-output. At a natural game end with local controls or catalog negotiation,
+output. Spectators and the AI seat opposite a single human use
+`BASIN_INPUT_FD=-1`. The negative descriptor leaves input disabled.
+It enables the driver's existing output flush and final-packet delay
+even for two peers using the same catalog. At a natural game end with
+live observations or catalog negotiation,
 the private driver keeps its game link alive for another 750 ms so that a
 slower peer can receive its final packet before teardown. This delay adds
 no gameplay beats. The web server listens only on loopback. Keep the seat URLs private.

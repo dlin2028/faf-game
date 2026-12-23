@@ -239,8 +239,9 @@ def audit_peer(p, i, last, seed, armies, interactive, closing=None, drain=0):
     # The simulation can lead the displayed stop by several ticks. The local
     # digest log ends at the displayed stop. Check every common extra beat too.
     if not reports:
-        require(all(sums[0][t] == sums[1][t] for t in sums[0].keys() & sums[1].keys()),
-                f'{p}: divergent source histories')
+        common = sums[0].keys() & sums[1].keys()
+        split = min((t for t in common if sums[0][t] != sums[1][t]), default=None)
+        require(split is None, f'{p}: divergent source histories at tick {split}')
     streams = histories(sums, last, closing)
     require(streams[i] == trace[:last+1], f'{p}: wrong local wire checksum')
     if drain:
@@ -385,6 +386,10 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
         if scenario == 'quarry':
             env['BASIN_QUARRY'] = '1'
         extra['pass_fds'] = extra.get('pass_fds', ()) + (input_fd,)
+    elif watch or (opponent and i == 1):
+        # Enable live observations and the existing final-packet grace for
+        # an AI seat. A negative descriptor disables reads in read_order.
+        env['BASIN_INPUT_FD'] = '-1'
     with (p / 'stdout').open('wb') as f:
         return subprocess.Popen(command, cwd=p, stdout=f, env=env,
                                 stderr=subprocess.STDOUT, **extra)

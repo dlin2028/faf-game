@@ -9,6 +9,7 @@ import tempfile
 from pathlib import Path
 
 if __package__:
+    from . import catalog
     from .lockstep import (
         ENGINE,
         ROOT,
@@ -20,6 +21,7 @@ if __package__:
     )
     from .reference_ai import replay
 else:
+    import catalog
     from lockstep import ENGINE, ROOT, check_sim, digests, headless_init, match, require
     from reference_ai import replay
 
@@ -163,6 +165,41 @@ def bot_game(server, reference, scenario, seed, factions, lead, others, opening=
     return run
 
 
+def compare_games(installed, independent, rules):
+    """Compare two separately simulated and replay-verified server runs."""
+    reports = []
+    traces = []
+    for run, role in ((installed, "r"), (independent, "i")):
+        report = json.loads((run / "verified.json").read_text())
+        require(report["reference"] == (role == "r"), "wrong data role")
+        trace = digests(run / "digests", report["tick_count"] - 1)
+        require(trace[0] == rules[role], f"{role} native rules changed")
+        reports.append(report)
+        traces.append(trace)
+    require((installed / "game.lua").read_bytes() == (independent / "game.lua").read_bytes(),
+            "different scenarios or army assignments")
+    reference, candidate = traces
+    common = min(len(reference), len(candidate))
+    first = next((i for i in range(1, common) if reference[i] != candidate[i]), None)
+    if first is None and len(reference) != len(candidate):
+        first = common
+    left, right = reports
+    comparison = {
+        "network": False,
+        "first_gameplay_divergence": first,
+        "ticks": [len(reference), len(candidate)],
+        "ended": [left["ended"], right["ended"]],
+        "results_agree": left["results"] == right["results"],
+    }
+    path = independent / "comparison.json"
+    path.write_text(json.dumps(comparison, indent=2) + "\n")
+    print(path, comparison, flush=True)
+    require(first is None, f"server gameplay divergence at tick {first}")
+    require(left["ended"] == right["ended"] and comparison["results_agree"],
+            "different outcome or army result timing")
+    print("PASS paired offline", "match" if left["ended"] else "opening", "through tick", common - 1)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--server", type=Path, default=ENGINE.with_name("server"))
@@ -185,16 +222,21 @@ if __name__ == "__main__":
         type=int,
         help="stop early at this beat, skip full-game requirement",
     )
-    parser.add_argument("--independent", action="store_true", help="run First Blood, Quarry, March Front or a timed Delta opening without the installation")
+    role = parser.add_mutually_exclusive_group()
+    role.add_argument("--independent", action="store_true", help="run without the installation")
+    role.add_argument("--compare", action="store_true",
+                      help="run and replay both catalogs offline, then compare every gameplay tick")
     args = parser.parse_args()
-    bot_game(
-        args.server,
-        args.reference,
-        args.map,
-        args.seed,
-        args.factions,
-        args.lead,
-        args.others,
-        args.opening,
-        independent=args.independent,
-    )
+    settings = (args.server, args.reference, args.map, args.seed, args.factions,
+                args.lead, args.others, args.opening)
+    if args.compare:
+        if args.map not in ("delta", "quarry", "firstblood", "marchfront") or max(args.factions) > 2:
+            parser.error("--compare requires an independent 8v8 map and UEF/Aeon")
+        if args.map == "delta" and not args.opening:
+            parser.error("Delta requires a timed --opening")
+        rules = {"r": catalog.verify("r", args.reference), "i": catalog.verify("i", ROOT)}
+        installed = bot_game(*settings)
+        independent = bot_game(*settings, independent=True)
+        compare_games(installed, independent, rules)
+    else:
+        bot_game(*settings, independent=args.independent)

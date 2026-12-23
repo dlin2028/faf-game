@@ -1,8 +1,11 @@
+from contextlib import redirect_stdout
+import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from tools.bot_game import verify_results
+from tools.bot_game import compare_games, verify_results
 from tools.lockstep import check_sim, match
 from tools.reference_ai import compare
 
@@ -58,6 +61,39 @@ class ReferenceAITests(unittest.TestCase):
         for wrong in (events[:1], events[:1] * 2, [(1, "victory", 619), events[-1]]):
             with self.assertRaises(ValueError):
                 verify_results(report, 2, wrong, None)
+
+    def test_compare_offline_games(self):
+        rules = {"r": "a" * 32, "i": "b" * 32}
+        with tempfile.TemporaryDirectory() as temp, redirect_stdout(io.StringIO()):
+            ref, own = Path(temp) / "installed", Path(temp) / "independent"
+
+            def fixture(run, role, ticks="12", end=2, scenario="same"):
+                run.mkdir(exist_ok=True)
+                (run / "game.lua").write_text(scenario)
+                (run / "verified.json").write_text(json.dumps({
+                    "reference": role == "r", "ended": True,
+                    "tick_count": len(ticks) + 1, "results": [[1, "victory", end]],
+                }))
+                rows = [rules[role]] + [token * 32 for token in ticks]
+                (run / "digests").write_text("".join(f"{n} {v}\n" for n, v in enumerate(rows)))
+
+            fixture(ref, "r")
+            fixture(own, "i")
+            compare_games(ref, own, rules)
+            with self.assertRaisesRegex(ValueError, "native rules"):
+                compare_games(ref, own, {**rules, "i": rules["r"]})
+            for ticks, first in [("32", 1), ("1", 2), ("123", 3)]:
+                fixture(own, "i", ticks=ticks)
+                with self.assertRaisesRegex(ValueError, f"divergence at tick {first}"):
+                    compare_games(ref, own, rules)
+                data = json.loads((own / "comparison.json").read_text())
+                self.assertEqual(data["first_gameplay_divergence"], first)
+            fixture(own, "i", end=1)
+            with self.assertRaisesRegex(ValueError, "outcome"):
+                compare_games(ref, own, rules)
+            fixture(own, "i", scenario="other")
+            with self.assertRaisesRegex(ValueError, "scenarios"):
+                compare_games(ref, own, rules)
 
     def test_broken_ai_script(self):
         with tempfile.TemporaryDirectory() as temp:
