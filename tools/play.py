@@ -126,8 +126,8 @@ class PlayerWindows:
             self.http.assets['' if name == 'index.html' else name] = ((directory / name).read_bytes(), kind)
         self.thread = threading.Thread(target=self.http.serve_forever, daemon=True)
 
-    def start(self, run):
-        self.http.seats = [Seat(run / name, self.writers[i], i) for i, name in enumerate(('offer', 'answer'))]
+    def start(self, run, seats=(0, 1)):
+        self.http.seats = [Seat(run / ('offer', 'answer')[i], self.writers[i], i) for i in seats]
         self.thread.start()
         for seat in self.http.seats:
             address = 'http://' + self.http.address + seat.route

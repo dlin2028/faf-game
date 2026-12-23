@@ -1,0 +1,88 @@
+"""Launch two single-seat processes without a shared signalling directory."""
+import argparse
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def drive(base):
+    deadline = time.monotonic()+10
+    while True:
+        with urlopen(base+'state', timeout=3) as response:
+            state = json.load(response)
+        if state['view'] and state['view']['own']:
+            break
+        if time.monotonic() >= deadline:
+            raise RuntimeError('no unit')
+        time.sleep(.05)
+    origin = 'http://'+urlsplit(base).netloc
+    order = dict(unit=state['view']['own'][0][0], x=33+62*state['seat'], z=68)
+    request = Request(base+'move', data=json.dumps(order).encode(),
+                      headers={'Content-Type':'application/json', 'Origin':origin})
+    with urlopen(request, timeout=3) as response:
+        if response.status != 200:
+            raise ValueError('order rejected')
+
+
+def run(pair, reference, interactive):
+    processes = []
+
+    def launch(index, *connection):
+        source = reference if pair[index] == 'r' else ROOT/'.runs/no-original-installation'
+        command = [sys.executable, 'tools/lan.py', '--pair', pair, '--no-open',
+                   '--reference', source, '--last', '200', '--pace', '25', *connection]
+        if not interactive:
+            command.append('--scripted')
+        proc = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, text=True)
+        processes.append(proc)
+        folder = Path(proc.stdout.readline().strip())
+        if not folder.name.startswith('seat-'):
+            raise ValueError('seat failed to start')
+        return folder
+
+    try:
+        host = launch(0, '--host', '127.0.0.1')
+        invitation = processes[0].stdout.readline().split()[1]
+        join = launch(1, '--join', invitation)
+        if interactive:
+            for p in processes:
+                line = p.stdout.readline()
+                if not line.startswith('Player '):
+                    raise RuntimeError(f"engine did not start, inspect {host} and {join}")
+                drive(line.split()[-1])
+        for p in processes:
+            out, _ = p.communicate(timeout=45)
+            if p.returncode or 'PASS' not in out:
+                raise RuntimeError(f'failed, inspect {host} and {join}')
+        results = []
+        for i, folder in enumerate((host, join)):
+            record = json.loads((folder/'receipt.json').read_bytes())
+            if record.pop('seat') != i or record['commands'] != (2 if interactive else 6):
+                raise ValueError('wrong seat or orders')
+            if (folder/('offer', 'answer')[1-i]).exists():
+                raise ValueError('unexpected second seat')
+            results.append(record)
+        if results[0] != results[1]:
+            raise ValueError('mismatched receipts')
+        print(f'PASS {pair} {host.name} {join.name} {results[0]["ticks"]} ticks, {results[0]["commands"]} orders')
+    finally:
+        for p in processes:
+            if p.poll() is None:
+                p.kill()
+            p.wait()
+            p.stdout.close()
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
+    parser.add_argument('--pair', choices=['ii','rr','ri','ir'])
+    args = parser.parse_args()
+    for pair in [args.pair] if args.pair else ['ii','rr','ri','ir']:
+        run(pair, args.reference, pair in ('ri','ir'))

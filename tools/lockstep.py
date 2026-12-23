@@ -128,45 +128,55 @@ def table(path):
         return list(csv.DictReader(f))
 
 
-def audit(run, last, seeds, armies, interactive=False):
-    peers = [run / 'offer', run / 'answer']
-    hashes = [digests(p / 'digests', last) for p in peers]
-    splits = [n for n, (a, b) in enumerate(zip(*hashes)) if a != b]
-    reports = []
+def audit_peer(p, i, last, seed, armies, interactive):
+    trace = digests(p / 'digests', last)
+    log = (p / 'stdout').read_text()
+    sim = (p / 'sim.log').read_text(errors='replace')
+    require(not re.search(r'Fault running lua|Fault in file /lua/RuleInit|Fault in lua|BeginSession\(\) choked|Error calling', sim),
+            f'{p}: runtime Lua failure')
+    reports = int(re.search(r'desync-reports=(\d+)', log)[1])
+    require('crash=False' in log and 'timeout=True' not in log, f'{p}: abnormal end')
+    require([int(r['beat']) for r in table(p / 'shown')] == list(range(last+1)), 'lost tick')
+    links = table(p / 'links')
+    require(any(r['state'] == 'connected' and int(r['peer']) == 1002-i
+                and min(int(r[k]) for k in ('sent', 'received', 'wire_bytes')) > 0
+                for r in links), f'{p}: no two-way network traffic')
+    issued = table(p / 'orders')
+    if not interactive:
+        require(len(issued) == 3, f'{p}: expected three orders')
     expected = []
-    for i, p in enumerate(peers):
-        log = (p / 'stdout').read_text()
-        sim = (p / 'sim.log').read_text(errors='replace')
-        require(not re.search(r'Fault running lua|Fault in file /lua/RuleInit|Fault in lua|BeginSession\(\) choked|Error calling', sim),
-                f'{p}: runtime Lua failure')
-        reports.append(int(re.search(r'desync-reports=(\d+)', log)[1]))
-        require('crash=False' in log and 'timeout=True' not in log, f'{p}: abnormal end')
-        require([int(r['beat']) for r in table(p / 'shown')] == list(range(last+1)), 'lost tick')
-        links = table(p / 'links')
-        require(any(r['state'] == 'connected' and int(r['peer']) == 1002-i
-                    and min(int(r[k]) for k in ('sent', 'received', 'wire_bytes')) > 0
-                    for r in links), f'{p}: no two-way network traffic')
-        issued = table(p / 'orders')
-        if not interactive:
-            require(len(issued) == 3, f'{p}: expected three orders')
-        for n, row in enumerate(issued):
-            tick = int(row['issue_beat'])
-            require(int(row['seq']) == n and 0 < tick == int(row['shown_beat']) <= last,
-                    f'{p}: missing order {n}')
-            expected.append((tick, i))
+    for n, row in enumerate(issued):
+        tick = int(row['issue_beat'])
+        require(int(row['seq']) == n and 0 < tick == int(row['shown_beat']) <= last,
+                f'{p}: missing order {n}')
+        expected.append((tick, i))
 
-    previous = None
-    for i, p in enumerate(peers):
-        seed, count, sums, orders = recording((p / 'match.scfareplay').read_bytes())
-        require((seed, count) == (seeds[i], armies), 'launch mismatch')
-        require(sorted((t, s) for t, s, _ in orders) == sorted(expected), 'commands missing or mistimed')
-        require(previous is None or orders == previous, 'recorded command payloads differ')
-        previous = orders
-        for source, trace in enumerate(hashes):
-            for beat, digest in enumerate(trace):
-                require(sums[source].get(beat) == digest,
-                        f'{p}: wrong or missing source {source} checksum at {beat}')
-    return dict(ticks=last+1, commands=len(expected), sources=2, desync_reports=reports,
+    initial, count, sums, orders = recording((p / 'match.scfareplay').read_bytes())
+    require((initial, count) == (seed, armies), 'launch mismatch')
+    require([(t, s) for t, s, _ in orders if s == i] == expected, 'commands missing or mistimed')
+    require(all(0 < t <= last for t, _, _ in orders), 'order outside the observed interval')
+    # The simulation can lead the displayed stop by several ticks. The local
+    # digest log ends at the displayed stop. Check every common extra beat too.
+    for source in sums:
+        require(len(source) > last and set(source) == set(range(len(source))),
+                f'{p}: incomplete source checksum history')
+    if not reports:
+        require(all(sums[0][t] == sums[1][t] for t in sums[0].keys() & sums[1].keys()),
+                f'{p}: divergent source histories')
+    histories = [[source[t] for t in range(last+1)] for source in sums]
+    require(histories[i] == trace, f'{p}: wrong local wire checksum')
+    return reports, histories, orders
+
+
+def audit(run, last, seeds, armies, interactive=False):
+    results = [audit_peer(run / name, i, last, seeds[i], armies, interactive)
+               for i, name in enumerate(('offer', 'answer'))]
+    reports, histories, inputs = zip(*results)
+    require(inputs[0] == inputs[1], 'recorded command payloads differ')
+    require(histories[0] == histories[1], 'recorded checksum streams differ')
+    a, b = histories[0]
+    splits = [t for t in range(last+1) if a[t] != b[t]]
+    return dict(ticks=last+1, commands=len(inputs[0]), sources=2, desync_reports=list(reports),
                 differences=len(splits), first_divergence=splits[0] if splits else None,
                 first_gameplay_divergence=next((t for t in splits if t > 0), None))
 
@@ -208,16 +218,49 @@ def sockets():
         return left, right
 
 
-def verify_opening(run, roles, raw):
+def verify_peer_opening(p, n, roles, raw):
     identity = sha256(catalog.PROFILE.read_bytes()).hexdigest()
     frame = 'faf-game/basin-1/' + ''.join(r + identity + digest for r, digest in zip(roles, raw))
     expected = md5(frame.encode() + bytes(1)).hexdigest()
-    for n, name in enumerate(('offer', 'answer')):
-        p = run / name
-        line = f'BASIN seat={n} native={raw[n]} peer={raw[1-n]} opening={expected}'
-        require(line in (p / 'stdout').read_text(), 'missing negotiation evidence')
-        with (p / 'digests').open() as f:
-            require(f.readline().strip() == f'0 {expected}', 'wrong opening checksum')
+    line = f'BASIN seat={n} native={raw[n]} peer={raw[1-n]} opening={expected}'
+    require(line in (p / 'stdout').read_text(), 'missing negotiation evidence')
+    with (p / 'digests').open() as f:
+        require(f.readline().strip() == f'0 {expected}', 'wrong opening checksum')
+
+
+def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
+               bind='127.0.0.1', scenario='basin', factions=(1, 2), bots=0, personality='adaptive'):
+    p = run / ('offer', 'answer')[i]
+    p.mkdir()
+    if scenario == 'basin' and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
+        init = reference_map(p / 'reference.lua', init)
+    (p / 'launch.lua').write_text(match(scenario, seed, factions, bots, personality))
+    if controls:
+        (p / 'schedule').touch()
+    else:
+        (p / 'schedule').write_text('0.15 1\n0.35 2\n' if i == 0 else '0.20 2\n0.40 1\n')
+    command = [engine.resolve(), '--live-match', p / 'launch.lua',
+               '--live-uid', str(1001+i), '--live-bind', bind,
+               '--live-signal-dir', run / 'ice', '--live-connect-seconds', '20',
+               '--orders', 'schedule', '--order-log', 'orders', '--link-log', 'links',
+               '--beat-log', 'shown', '--record', p / 'match.scfareplay',
+               '--checksum-period', '1', '--digests', 'digests',
+               '--stop-beat', str(last), '--pace', str(pace), '/notelemetry',
+               '/prefs', p / 'prefs', '/log', p / 'sim.log', '/init', init.resolve()]
+    env = {k: v for k, v in os.environ.items() if not k.startswith('BASIN_')}
+    extra = {}
+    if pipe is not None:
+        fd = pipe.fileno()
+        env.update(BASIN_CONNECTED_FD=str(fd), BASIN_ROLES=roles, BASIN_SEAT=str(i))
+        extra['pass_fds'] = (fd,)
+    if controls:
+        command += ['--focus', str(i), '--bot-obs', 'view.jsonl', '--bot-obs-every', '1']
+        input_fd = controls.inputs[i].fileno()
+        env['BASIN_INPUT_FD'] = str(input_fd)
+        extra['pass_fds'] = extra.get('pass_fds', ()) + (input_fd,)
+    with (p / 'stdout').open('wb') as f:
+        return subprocess.Popen(command, cwd=p, stdout=f, env=env,
+                                stderr=subprocess.STDOUT, **extra)
 
 
 def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bots=0,
@@ -241,38 +284,10 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
     processes = []
     deadline = time.monotonic() + timeout
     try:
-        for i, (name, init) in enumerate(zip(('offer', 'answer'), inits)):
-            p = run / name
-            p.mkdir()
-            if scenario == 'basin' and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
-                init = reference_map(p / 'reference.lua', init)
-            (p / 'launch.lua').write_text(match(scenario, seeds[i], factions, bots, personality))
-            if controls:
-                (p / 'schedule').touch()
-            else:
-                (p / 'schedule').write_text('0.15 1\n0.35 2\n' if i == 0 else '0.20 2\n0.40 1\n')
-            command = [engine.resolve(), '--live-match', p / 'launch.lua',
-                       '--live-uid', str(1001+i), '--live-bind', '127.0.0.1',
-                       '--live-signal-dir', run / 'ice', '--live-connect-seconds', '8',
-                       '--orders', 'schedule', '--order-log', 'orders', '--link-log', 'links',
-                       '--beat-log', 'shown', '--record', p / 'match.scfareplay',
-                       '--checksum-period', '1', '--digests', 'digests',
-                       '--stop-beat', str(last), '--pace', str(pace), '/notelemetry',
-                       '/prefs', p / 'prefs', '/log', p / 'sim.log', '/init', init.resolve()]
-            env = {k: v for k, v in os.environ.items() if not k.startswith('BASIN_')}
-            extra = {}
-            if negotiate:
-                fd = pipes[i].fileno()
-                env.update(BASIN_CONNECTED_FD=str(fd), BASIN_ROLES=roles, BASIN_SEAT=str(i))
-                extra['pass_fds'] = (fd,)
-            if controls:
-                command += ['--focus', str(i), '--bot-obs', 'view.jsonl', '--bot-obs-every', '1']
-                input_fd = controls.inputs[i].fileno()
-                env['BASIN_INPUT_FD'] = str(input_fd)
-                extra['pass_fds'] = extra.get('pass_fds', ()) + (input_fd,)
-            with (p / 'stdout').open('wb') as f:
-                processes.append(subprocess.Popen(command, cwd=p, stdout=f, env=env,
-                                                  stderr=subprocess.STDOUT, **extra))
+        for i, init in enumerate(inits):
+            processes.append(start_peer(run, engine, init, i, roles, seeds[i], last, pace, controls,
+                                        pipes[i] if negotiate else None, scenario=scenario,
+                                        factions=factions, bots=bots, personality=personality))
             if negotiate:
                 pipes[i].close()
         if controls:
@@ -291,7 +306,8 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
     report = audit(run, last, seeds, 2+bots, bool(controls))
     report.update(interactive=bool(controls), map=scenario, pair=roles, negotiated=negotiate, seeds=seeds, factions=factions)
     if negotiate:
-        verify_opening(run, roles, raw)
+        for n, name in enumerate(('offer', 'answer')):
+            verify_peer_opening(run/name, n, roles, raw)
         report.update(native_rules=raw)
     (run / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     print(report, flush=True)

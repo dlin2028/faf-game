@@ -44,6 +44,42 @@ node tests/play_browser.mjs ii
 python3 tools/review.py RUN_DIRECTORY
 ```
 
+## Separate players on a trusted LAN
+
+Each player needs the same revision and local build above. Only the player
+using the reference data needs that installation. The host supplies an
+explicit private IPv4 address assigned to their computer. The following
+example uses an independent host and a reference guest.
+
+```sh
+python3 tools/lan.py --host 192.168.1.5 --pair ir
+```
+
+Send the printed invitation privately to the guest. On the guest's computer
+replace INVITATION with the full value and keep the same pair order.
+
+```sh
+python3 tools/lan.py --join INVITATION --pair ir --reference /path/to/game
+```
+
+Use `ri` for a reference host, `ii` for two independent installations.
+Both players must choose the same options. The launcher starts only one
+seat, verifies only its local data and opens a local browser tab. It exchanges
+the native ICE addresses, pinned catalog reports and final test receipts over
+a direct TCP connection. The engines use their own UDP game channel for
+orders and checksums. This requires direct reachability. There is no relay,
+lobby or shared directory. Invitations expire after one connection attempt
+or three minutes. Signalling is plaintext. Use only with a trusted peer and
+network. Do not expose this experiment to the Internet.
+
+Run `python3 tests/lan_match.py` to exercise all four pairings with two
+separate launchers on loopback. The mixed tests send input through each
+player's local HTTP service. Both sides compare the full command payloads
+and source checksum histories using SHA-256 receipts. Every displayed tick
+must be present. Each recorder also compares simultaneous checksums from any
+extra ticks the simulation ran ahead of the display. This has been tested
+on one Mac. A physical two-computer test is still outstanding.
+
 ## Native lockstep test
 
 Use Python 3.9+ and a separately built scfa-re **headless** executable with
@@ -116,7 +152,7 @@ recordings belong in this repository.
 The [Basin experiment](interop/README.md) adds an opt-in catalog exchange
 to a separate local build. Both sides validate the original fingerprints
 and bind the two catalogs together at tick zero. The unmodified protocol
-remains the default. The additional handshake currently works on loopback.
+remains the default. The same handshake runs in the two-launcher test.
 
 ```sh
 python3 tools/build_peer.py

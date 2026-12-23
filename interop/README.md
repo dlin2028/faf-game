@@ -42,10 +42,12 @@ original protocol. With it, the opening beat changes as follows.
 2. Each engine computes its normal native rules digest in full. The new
    code checks it against the compiled pin for that seat. There is no attempt
    to make the two native catalog digests equal.
-3. Through a separate connected loopback TCP socket each peer sends its
+3. Through a separate connected socket each peer sends its
    role, SHA-256 of the profile file and actual native rules digest. Both
    verify the remote report before play. A wrong role, profile or rules digest
-   aborts the launch. This assumes trusted local processes. It provides no
+   aborts the launch. The paired test connects the engines directly on loopback.
+   The LAN launcher forwards each unchanged report through its signalling
+   connection. This assumes trusted players and processes. It provides no
    authentication for Internet play.
 4. The engine hashes the protocol prefix `faf-game/basin-1/`, both 97-byte
    reports in seat order and a trailing zero as the opening commitment.
