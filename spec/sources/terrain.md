@@ -22,3 +22,5 @@ The following engine files establish the binary and Lua interfaces.
 | `scfa-re/src/editor/doc/EdSaveFile.cpp` | Marker position coordinates |
 | `scfa-re/src/editor/doc/EdScenarioInfo.cpp` | Scenario metadata keys |
 | `scfa-re/src/editor/doc/EdNewMap.cpp` | Search hits for MasterChain and _MASTERCHAIN_ keys |
+
+The integration pass added an empty `Scenario.Props` table after the installed headless session required that field. Switchyard has no map props.

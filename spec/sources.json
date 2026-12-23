@@ -1,18 +1,78 @@
 {
+  "adapter/headless.lua": {
+    "sha256": "8b3d43d1baceafd5d03d4ff9ae8e1af515e96dc89abd7ec2e470381a4e41dbf9",
+    "source": "spec/sources/installed.md"
+  },
+  "bin/SupComDataPath.lua": {
+    "sha256": "fdbfe2a04711d1222d54b1ba7d9d9a79e4c7a31a19edb2c8e02865bb648d7c5b",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/RuleInit.lua": {
+    "sha256": "e43e0b1143b830de4590353acd4b96505d64e85591eed263224be5626c4e8992",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/SessionInit.lua": {
+    "sha256": "69235cf1dda7535f80365d7b390bdb2fd6b64856b7361f33648b5995983196d6",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/TerrainTypes.lua": {
+    "sha256": "311cbb37e7e33c71a75c4d4b203ae839d1ff55c029845c3b6b1105f3e642debb",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/aibrain.lua": {
+    "sha256": "517669b7c853309f6b548cb8af4a28eeb9689a16a8689cdefd795a182a280896",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/armordefinition.lua": {
+    "sha256": "7df47990cd45aa86e5e7645dba0e50ada17e25612b13bb08f0b773a5e2557c31",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/dataInit.lua": {
+    "sha256": "0efa4e042544b93996ad572eeed5e7f0e80780a37b7bd8febafddfb56fd0503b",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/gameColors.lua": {
+    "sha256": "22f85304f97828685296c9428b482954b1bf44c50a4833084f674856abe728d4",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/platoon.lua": {
+    "sha256": "5bd182b687ffc41a12b317d4e86dbd265065382c17b574e8681016c5fe76f61e",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/runner.lua": {
+    "sha256": "245a9a5c2303158465e9553a68f15fd354951f9f98e4f7ce13cb0f24cb181e29",
+    "source": "spec/sources/simulation.md"
+  },
   "lua/runner.scm": {
     "sha256": "0906b72a100d9e04d0c7dc3d3ea1ce9b651fd9d7cd749e58b9ae56bc6d01db39",
     "source": "spec/sources/mesh.md"
+  },
+  "lua/sim/Blip.lua": {
+    "sha256": "dfeba6c5c0d4696a4021443d23b0ef0d37df03a2f8f6ab153972ca43ee0a87a4",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/simInit.lua": {
+    "sha256": "3d90ea6abe1f8987fd12a0c40ed329c0e2ba129278bfc511f45a923af9b5ef76",
+    "source": "spec/sources/simulation.md"
+  },
+  "lua/system/saveload.lua": {
+    "sha256": "b15480c7d7c045824fc4ce047f5e934e8b2bee95f614eed8f4328233df50d48b",
+    "source": "spec/sources/simulation.md"
   },
   "maps/switchyard/switchyard.scmap": {
     "sha256": "0ed48f23078b3342f94f968e025f1f84932eebbc88ebe1c997a8b119f0dab314",
     "source": "spec/sources/terrain.md"
   },
   "maps/switchyard/switchyard_save.lua": {
-    "sha256": "3884b2225e868b6f23ba9883901cf1f68ed6622bff59d17cc0b5413d4bbe7ece",
+    "sha256": "dbd43944a128ffc51d3cdbd00da057bc7dbdcc80de67fd289370fcc00f444e83",
     "source": "spec/sources/terrain.md"
   },
   "maps/switchyard/switchyard_scenario.lua": {
     "sha256": "89d55b30a3fd68c203aaf425bc2f48f6cd43b8974766b59277d2469e74670dae",
     "source": "spec/sources/terrain.md"
+  },
+  "maps/switchyard/switchyard_script.lua": {
+    "sha256": "43317cf8be560bf1f5a648a27b326605f4a3ec3f73021636bbda04490a7c8d93",
+    "source": "spec/sources/simulation.md"
   }
 }

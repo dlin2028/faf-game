@@ -1,0 +1,1 @@
+-- The scenario file sets ScenarioInfo directly.

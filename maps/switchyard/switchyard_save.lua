@@ -8,4 +8,5 @@ Scenario = {
         },
     },
     Armies = {ARMY_1 = {}, ARMY_2 = {}},
+    Props = {},
 }
