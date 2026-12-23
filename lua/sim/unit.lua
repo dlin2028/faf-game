@@ -113,9 +113,9 @@ local foundry = import('/lua/sim/foundry.lua')
 function methods:OnStartBuild(site)
     self.forwardSite=nil
     local plan = site:GetBlueprint().Economy
-    local speed = self:GetBuildRate() / plan.BuildTime
-    self:SetConsumptionPerSecondMass(speed * plan.BuildCostMass)
-    self:SetConsumptionPerSecondEnergy(speed * plan.BuildCostEnergy * (1-(self.feeds or 0)/64))
+    local duration = plan.BuildTime / self:GetBuildRate()
+    self:SetConsumptionPerSecondMass(plan.BuildCostMass / duration)
+    self:SetConsumptionPerSecondEnergy(plan.BuildCostEnergy / duration * (1-(self.feeds or 0)/64))
     self:SetConsumptionActive(true)
     if site:GetBlueprint().Physics.FlattenSkirt and not site.pad then
         local surface = pavings[Random(1, table.getn(pavings))]

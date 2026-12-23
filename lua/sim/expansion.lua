@@ -59,16 +59,19 @@ end
 function Deploy(unit,station)
     local brain=station:GetAIBrain()
     local army=ScenarioInfo.ArmySetup[brain.Name]
-    if army.Human or station.staffed then return end
-    station.staffed=true
+    if army.Human then return end
+    station.delivered=(station.delivered or 0)+1
     local spec=Commanders[army.Faction]
     local easy=army.AIPersonality=='easy'
-    if not easy then
+    if station.delivered>2 then return end
+    -- Keep the second engineer local if the initial survey found no deposits.
+    local explore=station.delivered==1 or table.getn(brain.expansion or {})==0
+    if not easy and explore then
         local plans={task}
         ForkThread(plans[Random(1,table.getn(plans))],unit,spec,army.AIPersonality)
     end
     ForkThread(function()
-        coroutine.yield(easy and 39 or 20)
+        coroutine.yield((station.delivered==2 or easy) and 39 or 20)
         if station:BeenDestroyed() then return end
         local orders={spec.engineer}
         IssueBuildFactory({station},orders[Random(1,table.getn(orders))],1)
