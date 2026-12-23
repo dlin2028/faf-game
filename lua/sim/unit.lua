@@ -194,7 +194,7 @@ local plumes = {
 }
 function methods:OnHealthChanged(now, before)
     local bp = self:GetBlueprint()
-    if not bp.Economy.BuildRate then return end
+    if bp.Defense.ArmorType != 'Pilot' then return end
     self.scars = self.scars or {}
     if now > before then self.scars[now] = nil return end
     if not plumes[before] then return end
@@ -236,7 +236,7 @@ end
 function methods:OnKilled()
     self:DisableIntel('Omni')
     local bp = self:GetBlueprint()
-    if bp.Economy.BuildRate then
+    if bp.Defense.ArmorType == 'Pilot' then
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
         ForkThread(release, self, pulse)
     end

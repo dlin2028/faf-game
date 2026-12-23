@@ -27,7 +27,7 @@ for i, c in ipairs(Commanders) do
         BlueprintId=c.generator, Source='/lua/commanders.lua',
         Categories={'ALLUNITS','STRUCTURE','LAND','SELECTABLE','VISIBLETORECON',
                     'TECH1','ENERGYPRODUCTION', 'GENERATOR'..i},
-        Defense={MaxHealth=600, Health=600},
+        Defense={ArmorType='Building', MaxHealth=600, Health=600},
         Economy={BuildCostEnergy=750, BuildCostMass=75, BuildTime=125, ProductionPerSecondEnergy=20},
         General={UnitName='Dynamo', Category='Economy'},
         SizeX=size[1], SizeY=size[2], SizeZ=size[3],

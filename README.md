@@ -69,6 +69,42 @@ node tests/play_browser.mjs ii
 python3 tools/review.py RUN_DIRECTORY
 ```
 
+## Play against a computer pilot
+
+```sh
+python3 tools/play.py --pair ii --bot 2
+python3 tools/play.py --pair ii --bot 1 --style builder
+python3 tools/play.py --pair id --bot 2
+python3 tools/play.py --pair di --bot both --style builder
+```
+
+Choose the pilot's seat with `--bot 1` or `--bot 2`. The other seat opens
+in the browser. Use `--bot both` to watch through the first army's sensors.
+Spectator controls are read-only. A human can move, build, scout and
+fight as in a two-human Duel. The `charge` pilot advances immediately
+after deployment. The `builder` pilot first constructs a Dynamo if it
+has enough resources. Both close on an observed commander, hold their
+firing position, and search if the enemy slips away.
+
+These are independent network players. Each uses only the public starting
+positions and observations from its own seat. Their commands travel through
+the same engine and UDP link as player input. They do not reproduce any
+of the installed AI personalities. The four-army tests below use a separate
+planner inside the simulation.
+
+```sh
+python3 tests/pilot_matches.py
+node tests/duel_browser.mjs id bot
+```
+
+The first command tests both pilot styles on `ii`, `rr`, `di` and `id`.
+It checks a natural finish, all gameplay ticks, the winning side and
+damage to the two generators in the builder cases. The second drives one
+browser against a computer opponent and saves the recording locally.
+`tools/review.py` reconstructs the pilots' decisions from each peer's
+replay and compares the units, actions and destinations to the decoded
+network orders. Timing on the wire can vary across separate matches.
+
 ## Separate players on a trusted LAN
 
 Each player needs the same revision and local build above. Only the player

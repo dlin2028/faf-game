@@ -14,7 +14,7 @@ function registerIndustry(faction)
             BlueprintId=Commanders[faction][domain], Source='/lua/factories.lua',
             Categories={'ALLUNITS','STRUCTURE','FACTORY','TECH1','SELECTABLE',
                 'VISIBLETORECON',air and 'AIR' or 'LAND','INDUSTRY'..faction},
-            Defense={MaxHealth=hull.hp,Health=hull.hp},
+            Defense={ArmorType='Building', MaxHealth=hull.hp,Health=hull.hp},
             Economy={BuildCostEnergy=air and 2400 or 2100, BuildCostMass=air and 210 or 240,
                      BuildTime=300, BuildRate=20, BuildableCategory={air and 'AIR MOBILE TECH1' or 'LAND MOBILE TECH1'}},
             General={UnitName=air and 'Hangar' or 'Foundry',Category='Factory'},

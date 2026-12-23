@@ -1,0 +1,171 @@
+"""An observation-driven network player for Basin Duel."""
+
+import json
+import math
+import threading
+
+if __package__:
+    from .lockstep import require
+else:
+    from lockstep import require
+
+
+class Pilot:
+    """Decide from one army's observations and the public start markers."""
+
+    def __init__(self, index, style):
+        self.style = style
+        self.destination = None
+        self.last_contact = None
+        self.seen = -100
+        self.job = False
+        self.next_order = 0
+        self.index = index
+        self.route = [
+            (60.5 if not index else 68.5, 64.5),
+            (94.5 if not index else 33.5, 64.5),
+        ]
+        # Sweep the playable area if the rival has already left its base.
+        self.patrol = [
+            (x, z)
+            for i, z in enumerate((20.5, 63.5, 107.5))
+            for x in ((110.5, 18.5) if i % 2 == index else (18.5, 110.5))
+        ]
+
+    def decide(self, frame):
+        tick = frame["tick"]
+        if tick < 55 or tick % 10 or tick < self.next_order:
+            return None
+        unit = next(
+            (u for u in frame["own"] if u[1] in ("uel0001", "ual0001") and u[5] > 0),
+            None,
+        )
+        if not unit:
+            return None
+        here = unit[2], unit[4]
+
+        def send(point, reason, action="move"):
+            self.next_order = tick + 40
+            if action == "move":
+                self.destination = point
+            return {
+                "tick": tick,
+                "reason": reason,
+                "action": action,
+                "data": {"unit": unit[0], "x": point[0], "z": point[1]},
+            }
+
+        rival = next(
+            (
+                c
+                for c in frame["contacts"]
+                if c[1] in ("uel0001", "ual0001") and c[8] and c[8] > 0
+            ),
+            None,
+        )
+        if rival:
+            point = rival[4], rival[6]
+            self.last_contact = point
+            self.seen = tick
+            distance = math.dist(here, point)
+            if distance <= 19 or (
+                self.destination and math.dist(self.destination, point) <= 19
+            ):
+                return None
+            # Approach to firing distance while leaving room for the other commander.
+            target = tuple(
+                round(a + (b - a) * (1 - 12 / distance), 1) for a, b in zip(here, point)
+            )
+            return send(target, "pursue")
+
+        # Give the engine time to report a loss after a contact disappears.
+        if tick - self.seen <= 20:
+            return None
+        if self.style == "builder" and not self.job:
+            self.job = True
+            if frame["eco"]["stored"][0] >= 75 and frame["eco"]["stored"][1] >= 750:
+                decision = send((102, 68) if self.index else (24, 60), "power", "build")
+                self.next_order = tick + 170
+                return decision
+
+        if (
+            self.destination
+            and math.dist(here, self.destination) > 1.5
+            and tick < self.next_order + 450
+        ):
+            return None
+        if self.last_contact:
+            point = self.last_contact
+            self.last_contact = None
+            if math.dist(here, point) > 4:
+                return send(point, "investigate")
+        if self.route:
+            return send(self.route.pop(0), "advance")
+        point = self.patrol.pop(0)
+        self.patrol.append(point)
+        return send(point, "search")
+
+
+class Controller:
+    def __init__(self, seat, style):
+        self.seat = seat
+        self.style = style
+        self.stop = threading.Event()
+        self.thread = threading.Thread(target=self.run, daemon=True)
+        self.failure = None
+
+    def run(self):
+        try:
+            pilot = Pilot(self.seat.index, self.style)
+            with (self.seat.folder / "decisions.jsonl").open("w") as record:
+                while not self.stop.is_set():
+                    for frame in self.seat.frames():
+                        decision = pilot.decide(frame)
+                        if decision:
+                            self.seat.order(decision["data"], decision["action"], sample=frame)
+                            print(json.dumps(decision), file=record, flush=True)
+                    self.stop.wait(0.003)
+        except Exception as error:  # noqa: BLE001 - re-raised when joining the pilot thread
+            self.failure = error
+
+    def close(self):
+        self.stop.set()
+        self.thread.join()
+        if self.failure:
+            raise self.failure
+
+
+def verify(folder, index, style, ticks, *, observations=None):
+    pilot = Pilot(index, style)
+    decisions = []
+    orders = []
+    with (observations or folder / "view.jsonl").open() as stream:
+        require(json.loads(next(stream))["army"] == index, "wrong pilot view")
+        for beat in range(ticks):
+            frame = json.loads(next(stream))
+            require(frame["beat"] == beat, "missing pilot observation")
+            decision = pilot.decide(frame)
+            if decision:
+                decisions.append(decision)
+            orders.extend(frame["cmds"])
+    logged = [
+        json.loads(line)
+        for line in (folder / "decisions.jsonl").read_text().splitlines()
+    ]
+    require(decisions == logged, "pilot decisions did not reproduce")
+    require(len(orders) == len(decisions) > 0, "pilot order missing")
+    for decision, cmd in zip(decisions, orders):
+        data = decision["data"]
+        expected = "BuildMobile" if decision["action"] == "build" else "Move"
+        require(
+            cmd["type"] == expected
+            and cmd["units"] == [data["unit"]]
+            and cmd["b"] >= decision["tick"],
+            "pilot order changed",
+        )
+        target = cmd["target"]["ground"]
+        require(
+            math.dist([target[0], target[2]], [data["x"], data["z"]]) < 0.01,
+            "pilot target changed",
+        )
+    return decisions

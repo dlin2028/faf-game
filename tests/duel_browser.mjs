@@ -7,9 +7,10 @@ import {createInterface} from 'node:readline';
 import {chromium} from 'playwright-core';
 
 const pair=process.argv[2]??'ii';
+const solo=process.argv[3]==='bot';
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
-const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last','1850','--pace','26'],
+const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last','1850','--pace','26',...(solo?['--bot','2']:[])],
   {stdio:['ignore','pipe','inherit']});
 const done=once(child,'close');
 const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
@@ -17,7 +18,7 @@ try {
   const {value:run}=await lines.next();
   console.log(run);
   const urls=[],errors=[];
-  for(let i=0;i<2;i++) urls.push((await lines.next()).value.split(' ').at(-1));
+  for(let i=0;i<(solo?1:2);i++) urls.push((await lines.next()).value.split(' ').at(-1));
   const viewport={width:1280,height:800};
   const pages=await Promise.all(urls.map(async(url,i)=>{
     const page=await browser.newPage({viewport,...(i?{}:{recordVideo:{dir:run,size:viewport}})});
@@ -31,6 +32,7 @@ try {
     await page.mouse.click(r.x+x*r.width/128,r.y+64.5*r.height/128,{button});
   }
   const [one,two]=pages;
+  if(solo) assert.match(await one.locator('#call').textContent(),/VS CPU/);
   await Promise.all(pages.map((p,i)=>mapClick(p,i?68.5:60.5,'right')));
   await one.mouse.move(640,400);
   await one.mouse.wheel(0,680);
@@ -49,9 +51,9 @@ try {
   await one.screenshot({path:run+'/exchange.png'});
   await one.mouse.wheel(0,210);
   await Promise.all(pages.map(p=>p.locator('#result').waitFor({state:'visible',timeout:45000})));
-  assert.deepEqual(await Promise.all(pages.map(p=>p.locator('#result strong').textContent())),['Victory','Defeat']);
+  assert.deepEqual(await Promise.all(pages.map(p=>p.locator('#result strong').textContent())),solo?['Victory']:['Victory','Defeat']);
   await one.screenshot({path:run+'/victory.png'});
-  await two.screenshot({path:run+'/defeat.png'});
+  if(!solo) await two.screenshot({path:run+'/defeat.png'});
   await one.waitForTimeout(1800);
   const video=one.video();
   await Promise.all(pages.map(page=>page.context().close()));
@@ -62,6 +64,7 @@ try {
   const report=JSON.parse(await readFile(run+'/report.json','utf8'));
   assert.equal(report.commands,2);
   assert.equal(report.winner,1);
+  if(solo) assert.equal(report.pilots[2].decisions[0].reason,'advance');
   assert.equal(report.ticks,report.decided+2);
   assert.equal(report.ended,true);
   assert.equal(report.differences,0);

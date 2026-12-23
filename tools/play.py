@@ -12,8 +12,10 @@ import time
 import webbrowser
 
 if __package__:
+    from . import pilot
     from .lockstep import PAIRS, ROOT, play
 else:
+    import pilot
     from lockstep import PAIRS, ROOT, play
 
 
@@ -31,7 +33,12 @@ class Seat:
         self.confirmed = None
         self.lock = threading.Lock()
 
-    def read(self):
+    def frames(self):
+        frames = []
+        self.read(frames)
+        return frames
+
+    def read(self, frames=None):
         with self.lock:
             log = self.folder / 'sim.log'
             if self.desync is None and log.exists():
@@ -59,11 +66,14 @@ class Seat:
                         sample = json.loads(line)
                         if 'beat' in sample:
                             self.view = sample
+                            if frames is not None:
+                                frames.append(sample)
             return self.view
 
-    def order(self, data, action="move"):
+    def order(self, data, action="move", sample=None):
         unit, x, z = data['unit'], float(data['x']), float(data['z'])
-        sample = self.read()
+        if sample is None:
+            sample = self.read()
         if not (self.desync is None and self.outcome is None and sample and type(unit) is int and any(u[0] == unit for u in sample['own'])
                 and 1 <= x <= 127 and 1 <= z <= 127):
             raise ValueError('invalid order')
@@ -106,7 +116,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         seat, path = self.route()
         if path == 'state':
-            self.reply(json.dumps(dict(seat=seat.index, view=seat.read(), desync=seat.desync, outcome=seat.confirmed)).encode())
+            self.reply(json.dumps(dict(seat=seat.index, automated=seat.index in self.server.bots, rival=self.server.bots.get(1-seat.index), view=seat.read(), desync=seat.desync, outcome=seat.confirmed)).encode())
         elif path in self.server.assets:
             self.reply(*self.server.assets[path])
         else:
@@ -114,7 +124,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         seat, path = self.route()
-        if (path not in ('move', 'build') or self.headers.get('Origin') != 'http://' + self.server.address
+        if (not seat or seat.index in self.server.bots or path not in ('move', 'build') or self.headers.get('Origin') != 'http://' + self.server.address
                 or self.headers.get('Content-Type') != 'application/json'):
             return self.send_error(403)
         try:
@@ -128,12 +138,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class PlayerWindows:
-    def __init__(self, auto_open, port):
+    def __init__(self, auto_open, port, bots=None):
         self.auto_open = auto_open
         self.writers, self.inputs = zip(*(socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
                                           for _ in range(2)))
         self.http = ThreadingHTTPServer(('127.0.0.1', port), Handler)
         self.http.address = '127.0.0.1:' + str(self.http.server_port)
+        self.http.bots = bots or {}
+        self.controllers = []
         self.http.assets = {}
         for name in ['index.html', 'hud.css', 'game.js', 'world.js', 'combat.js', 'three.module.js', 'three.core.js']:
             directory = ROOT / ('node_modules/three/build' if name.startswith('three.') else 'web')
@@ -142,6 +154,13 @@ class PlayerWindows:
         self.thread = threading.Thread(target=self.http.serve_forever, daemon=True)
 
     def start(self, run, seats=(0, 1)):
+        for i, style in self.http.bots.items():
+            cpu = Seat(run / ('offer', 'answer')[i], self.writers[i], i)
+            controller = pilot.Controller(cpu, style)
+            self.controllers.append(controller)
+            controller.thread.start()
+        humans = [i for i in seats if i not in self.http.bots]
+        seats = humans or [seats[0]]
         self.http.seats = [Seat(run / ('offer', 'answer')[i], self.writers[i], i) for i in seats]
         self.thread.start()
         for seat in self.http.seats:
@@ -149,6 +168,18 @@ class PlayerWindows:
             print(f'Player {seat.index+1}  {address}', flush=True)
             if self.auto_open:
                 webbrowser.open_new_tab(address)
+
+    def verify_bots(self, run, report):
+        if not self.controllers:
+            return
+        checks = {}
+        for controller in self.controllers:
+            controller.close()
+            seat = controller.seat
+            decisions = pilot.verify(seat.folder, seat.index, controller.style, report['ticks'])
+            checks[seat.index+1] = dict(style=controller.style, decisions=decisions)
+        report['pilots'] = checks
+        (run/'report.json').write_text(json.dumps(report, indent=2)+'\n')
 
     def finish(self, report):
         if not report:
@@ -163,6 +194,9 @@ class PlayerWindows:
         time.sleep(2)
 
     def close(self):
+        for bot in self.controllers:
+            if bot.thread.is_alive():
+                bot.close()
         if self.thread.is_alive():
             self.http.shutdown()
         self.http.server_close()
@@ -173,6 +207,10 @@ class PlayerWindows:
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pair', choices=PAIRS, default='ii')
+    parser.add_argument('--bot', choices=['1','2','both'], help='automate a Duel seat or watch two pilots')
+    parser.add_argument('--style', choices=['charge','builder'], default='charge')
+    parser.add_argument('--seed', type=int, default=127)
+    parser.add_argument('--factions', nargs=2, choices=[1,2], type=int, default=(1,2))
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
     parser.add_argument('--no-open', action='store_true')
     parser.add_argument('--port', type=int, default=0)
@@ -183,13 +221,15 @@ if __name__ == '__main__':
         parser.error('Install Three.js with npm ci first')
     if args.pace < 1 or args.last < 1:
         parser.error('Use a positive tick limit and pace')
-    windows = PlayerWindows(not args.no_open, args.port)
+    bots = {i: args.style for i in range(2) if args.bot in ('both',str(i+1))}
+    windows = PlayerWindows(not args.no_open, args.port, bots)
     try:
         inits = [(ROOT if role == 'i' else args.reference) / 'bin/SupComDataPath.lua' for role in args.pair]
         run = play(ROOT/'.runs/basin-peer', inits, 'basin', last=args.last, pace=args.pace,
              timeout=60 + args.last*args.pace/500, negotiate=args.pair[0] != args.pair[1], controls=windows,
-             duel='d' in args.pair)
+             duel='d' in args.pair, seed=args.seed, factions=args.factions)
         report = json.loads((run/'report.json').read_bytes())
+        windows.verify_bots(run, report)
         if report['ended']:
             windows.finish(report)
     except KeyboardInterrupt:

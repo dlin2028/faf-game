@@ -30,6 +30,7 @@ const ray=new T.Raycaster(), ndc=new T.Vector2();
 const focus=new T.Vector3(24.5,12,64.5);
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 let distance=12, desired=12, me=null, frame, seat=0, selected=true, action=null;
+let watching=false;
 let lastUpdate=performance.now(), lastBeat=-1, click=null, destination=null;
 const route = new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({
   color:0xfff4be,dashSize:.26,gapSize:.14,transparent:true,opacity:.94,depthTest:false
@@ -84,10 +85,11 @@ function select(value) {
   mode(null);
 }
 function mode(next) {
+  if(watching) next=null;
   action=next;
   preview.visible=false;
   for(const button of ['move','build']) $(button).classList.toggle('active',action===button);
-  $('tip').textContent=action==='build'?'Place Dynamo  ·  75 mass  /  750 energy  ·  Esc to cancel':
+  $('tip').textContent=watching?'Watching computer pilots  ·  Space to focus  ·  Scroll to zoom  ·  Drag to pan':action==='build'?'Place Dynamo  ·  75 mass  /  750 energy  ·  Esc to cancel':
     action==='move'?'Click a destination  ·  Esc to cancel':
     selected?'Right-click to move  ·  Scroll to zoom  ·  Drag to pan':'Click a unit to select  ·  Space to focus';
 }
@@ -98,7 +100,7 @@ function notice(label) {
   $('notice').textContent=label;
 }
 async function issue(point) {
-  if(!frame || !me || !selected || !point || $('link').textContent!=='LIVE') return;
+  if(watching || !frame || !me || !selected || !point || $('link').textContent!=='LIVE') return;
   const command=action || 'move';
   mode(null);
   const site=grid(point);
@@ -237,7 +239,14 @@ function update(data) {
   $('link').textContent='LIVE';
   $('time').textContent=[Math.floor(frame.tick/600),Math.floor(frame.tick/10)%60]
       .map(v=>String(v).padStart(2,'0')).join(':');
-  $('call').textContent='PILOT 0'+(seat+1);
+  if(first) {
+    watching=data.automated;
+    $('call').textContent=watching?'SPECTATOR':'PILOT 0'+(seat+1)+(data.rival?'  /  VS CPU':'');
+    if(watching) {
+      $('move').hidden=$('build').hidden=true;
+      mode(null);
+    }
+  }
   if(first) document.documentElement.style.setProperty('--team',seat?'#ff9168':'#65ffe1');
   const eco=frame.eco;
   for (const [i,key] of ['m','e'].entries()) {

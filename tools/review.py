@@ -7,9 +7,10 @@ from pathlib import Path
 import subprocess
 
 if __package__:
-    from . import lockstep as net
+    from . import lockstep as net, pilot
 else:
     import lockstep as net
+    import pilot
 
 
 def review(run, reference, engine=None):
@@ -77,6 +78,11 @@ def review(run, reference, engine=None):
                 net.require(json.loads(next(stream))['army'] == focus, 'wrong view')
                 data = [json.loads(next(stream)) for _ in range(ticks)]
             net.require([r['beat'] for r in data] == list(range(ticks)), 'missing view')
+            cpu = report.get('pilots', {}).get(str(focus+1))
+            if cpu:
+                live = run / ('offer', 'answer')[focus]
+                decisions = pilot.verify(live, focus, cpu['style'], ticks, observations=out/'view.jsonl')
+                net.require(decisions == cpu['decisions'], 'replayed pilot changed its decisions')
             views.append(data)
         for t, (a, b) in enumerate(zip(*views)):
             net.require(a == b, f'different views for army {focus} at {t}')
