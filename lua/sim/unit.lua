@@ -101,8 +101,10 @@ local function base(site, builder)
     site.glow = glow
 end
 
-local function fade(glow, elapsed)
-    coroutine.yield(7 - math.mod(elapsed,4))
+-- The foundation checks progress at a shorter interval for the small
+-- resource pump. Keep the interval aligned to the first construction tick.
+local function fade(glow, elapsed, interval)
+    coroutine.yield(3 + interval - math.mod(elapsed,interval))
     glow:Destroy()
 end
 
@@ -256,7 +258,7 @@ function methods:OnStopBeingBuilt()
     local factory=bp.BlueprintId==spec.land or bp.BlueprintId==spec.air
     if self.glow then
         local phase=GetGameTick()-self.began
-        ForkThread(fade,self.glow,phase)
+        ForkThread(fade,self.glow,phase,bp.BlueprintId==spec.extractor and 4 or 8)
     end
     if bp.Physics.FlattenSkirt then
         self:SetIntelRadius('Vision',bp.Intel.VisionRadius or 0)
