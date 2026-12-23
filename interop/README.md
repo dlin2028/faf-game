@@ -5,7 +5,7 @@ build of scfa-re at `3b137b2cb3253e84542a7d537c760cb0808627fb`. Both peers
 run the same executable. The reference seat loads its own retail archives.
 Both reference profiles load the shared map and a headless Lua hook
 that omits unsupported texture prefetch requests. The explicit `d` profile
-also mounts seven independent commander and engineer rig files in `rigs/`
+also mounts four independent commander rig files in `rigs/`
 ahead of the retail archives. The engine checks the same full reference
 rules digest for either reference profile. The negotiated role byte binds
 the chosen geometry mode into the opening commitment.

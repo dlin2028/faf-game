@@ -21,7 +21,7 @@ The first letter is the ICE offerer and the second is the answerer.
 | --- | --- |
 | `i` | This project alone, including commander, engineer, scout and tank rigs |
 | `r` | Local reference archives, the shared map and the headless prefetch hook |
-| `d` | Same as `r` plus seven locally mounted replacement rig files |
+| `d` | Same as `r` plus four locally mounted commander files |
 
 Use **`ii`** to play without the original installation. For Quarry,
 **`ir`** and **`ri`** support complete economic matches with the
@@ -417,11 +417,29 @@ an interior gap. See the [terminal checks](interop/README.md#terminal-checks). E
 extra ticks the simulation ran ahead of the display. This has been tested
 on one Mac. A physical two-computer test is still outstanding.
 
+For a full invitation-based battle, use `--quarry --seed 91` with
+`--pair ir` or `--pair ri` on both launchers. The automated equivalent
+sends all eight orders through the local player services. It checks
+the tank damage, pump score, command bytes, live checksums and both
+recordings from all sixteen perspectives.
+
+```sh
+python3 tests/lan_match.py --armor --pair ir
+python3 tests/lan_match.py --armor --pair ri
+python3 tools/review.py HOST_DIRECTORY --guest GUEST_DIRECTORY
+```
+
+The last command repeats the audit when both local seat directories
+are available. Use the host's directory first regardless of faction.
+It checks the receipts against the recorded data before replaying.
+The launchers exchange no replay files during play.
+
 ## Clean install test
 
 ```sh
 python3 tests/clean_install.py
 python3 tests/clean_install.py --compare /path/to/game
+python3 tests/clean_install.py --compare /path/to/game --armor
 ```
 
 The first command exports the current Git commit, extracts it twice,
@@ -434,7 +452,9 @@ against that installation's own `rigs`, `lua` and `maps` directories.
 
 The optional second command repeats the clean install and adds both mixed
 directions on Quarry with stock geometry and on Basin with shared rigs.
-The test checks the reference mount list for the installed unit archive.
+The third command adds the tank engagement and all-army replay audit to
+each Quarry game. The test checks the reference mount list for the installed
+unit archive.
 Each launcher checks both command sources, the tick history and the
 outcome. The test retains the exported source, builds and receipts in
 the printed directory. See `installed.json` for the commit, archive hash,
@@ -572,11 +592,12 @@ both result screens. Its PNGs and WebM are under the printed run directory.
 The screenshot above was captured with `ii`.
 
 The `rr` game uses the original motion geometry on both seats. The `d`
-profile substitutes the UEF and Aeon commander skeletons and walk cycles,
-both engineer skeletons and the Aeon engineer's deployment
-motion through a temporary search path. The reference installation stays intact.
-Run `python3 tools/duelrig.py` to recreate all seven files. The engineer
-rigs supply target points that affect projectile trajectories in Front.
+profile substitutes only the UEF and Aeon commander skeletons and walk
+cycles through a temporary search path. The reference installation stays
+intact. Run `python3 tools/duelrig.py` to recreate the four files.
+The reference player keeps the installed engineer models and animation.
+The independent player uses the target points in `tools/rig.py`. These
+affect projectile trajectories in Front and Delta.
 The independent geometry has fixed weapon mounts and moving feet. The
 reference walk cycle also moves the muzzle and aim points. Using the
 original motion geometry on just one seat changed the first projectile's
@@ -715,10 +736,10 @@ seat and seven native bots. Each simulation controls every bot.
 On a mixed pair the reference seat runs its installed AI while the independent
 seat uses `lua/sim/opening.lua` and `lua/sim/expansion.lua`. Neither sends the other
 its bot decisions. The test checks both wire histories in each recording
-through tick 943 on Basin and tick 1,238 on Delta. The engine can still be sending the last checksums
+through tick 943 on Basin and tick 1,278 on Delta. The engine can still be sending the last checksums
 when a timed run stops, so the test runs eight more ticks. It compares
 both simulation logs, both replays and every army view through tick 951
-on Basin and tick 1,246 on Delta.
+on Basin and tick 1,286 on Delta.
 It also checks all extra ticks for which both wire sources have reported
 checksums, including those beyond the displayed stop.
 
@@ -730,14 +751,15 @@ at 778. Rush and Adaptive start theirs at 759. On Basin the second engineer
 adds another 10 mass capacity at 908 for Easy or 889 for Rush and
 Adaptive. The next one starts 39 ticks later on Basin. On Delta the
 Rush factories start a third engineer after 20 ticks, at tick 909. The factory receives an
-energy discount of 1/64 per connected generator. Its four-joint headless
+discount of 1/64 on energy per connected generator and 1/40 on mass per
+connected pump. Only finished structures connect. Its four-joint headless
 build platform is generated by `tools/rig.py`. On Delta the test checks
 each base for both completed and unfinished extractors. At tick 838 the
 14 Rush bots have 25 active pumps and another 14 in progress. On tick
 1,059, eight factories start a scout, one starts a fourth engineer and
 five have yet to start their next product. The first scouts head out at
 ticks 1,111 and 1,112. The test checks every subsequent scout and engineer
-start through tick 1,246. See `bases.json` in each run.
+start through tick 1,286. See `bases.json` in each run.
 
 | Map | Personality | Seed | Player factions | Tested pairings |
 | --- | --- | --- | --- | --- |
@@ -759,8 +781,12 @@ deposit and trains a scout once three engineers have been assigned to
 local extraction. Two advance parties can leave the local workforce.
 The next replacement engineer can search farther afield. Scouts receive
 orders in army order every five seconds. Their opening search covers the
-first eight army slots. A longer Delta replay first disagrees at tick 1,263
-on a subsequent scout's route. These tests stop before combat and team victory.
+first eight army slots. The network test stops before team victory.
+In a longer mixed run the first unequal wire checksum was tick 1,295.
+The original AI starts Aeon `ual0106` and `ual0103` units and the
+independent AI still requests scouts. The engine can send several ticks
+ahead of the display. A run with the display stopping at tick 1,294
+therefore failed the wire check as well.
 
 ## Quarry economic victory with sixteen native AI players
 
@@ -810,7 +836,7 @@ The first command needs only this project and the separately built native
 `server` and `headless` targets. Use `--server /path/to/server` to select a
 different server build. It starts two teams of eight bots on Delta, with one
 Adaptive and fifteen Rush bots, alternating UEF and Aeon, seed 91. It
-requires the server and replay to agree through tick 1,148. It verifies the
+requires the server and replay to agree through tick 1,298. It verifies the
 independent content fingerprint and native catalog at tick zero, then
 checks a SHA-256 digest over every numbered gameplay checksum against the
 measured reference baseline. The reference installation is optional.
@@ -819,8 +845,10 @@ The second command also runs the installed game on a separate server,
 checks its own content and catalog, then compares the two traces tick by
 tick. This is an offline, timed regression. No human command sources or
 network links are involved. It complements the networked 14-bot test and
-does not establish a full 16-bot elimination match. The next known
-difference in the all-AI recording is an engineer patrol at tick 1,149.
+does not establish a full 16-bot elimination match. The tested opening
+includes a spare engineer patrolling for resources, a scout firing on
+a moving engineer and a second land factory starting a scout. At tick
+1,299 two engineers choose patrols where the reference starts generators.
 
 ## Installed AI benchmarks
 

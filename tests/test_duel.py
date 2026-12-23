@@ -16,14 +16,6 @@ class DuelTests(unittest.TestCase):
             self.assertEqual(mesh.read_bytes(), duelrig.encode(duelrig.gantry(i)))
             self.assertEqual(animation.read_bytes(), duelrig.walk(i))
 
-    def test_engineer_rigs_are_generated(self):
-        for i, name in enumerate(("uel0105", "ual0105")):
-            folder = lockstep.ROOT / "rigs/units" / name
-            mesh = folder / (name + "_lod0.scm")
-            self.assertEqual(mesh.read_bytes(), duelrig.encode(duelrig.fitter(i)))
-            if i:
-                self.assertEqual((folder / "ual0105_aopen01.sca").read_bytes(), duelrig.unfold())
-
     def test_final_exchange_requires_matching_overlap(self):
         trace = [f"{n:032x}" for n in range(60)]
         closing = dict(terminal_checksums=trace[-16:])

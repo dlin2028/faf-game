@@ -27,7 +27,7 @@ for i, c in ipairs(Commanders) do
     end
     RegisterUnitBlueprint {
         BlueprintId=c.generator, Source='/lua/commanders.lua',
-        Categories={'ALLUNITS','STRUCTURE','LAND','SELECTABLE','VISIBLETORECON',
+        Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','LAND','SELECTABLE','VISIBLETORECON',
                     'TECH1','ENERGYPRODUCTION', 'GENERATOR'..i},
         Defense={ArmorType='Building', EconomyThreatLevel=1, MaxHealth=600, Health=600},
         Economy={BuildCostEnergy=750, BuildCostMass=75, BuildTime=125, ProductionPerSecondEnergy=20},
@@ -42,7 +42,7 @@ for i, c in ipairs(Commanders) do
         BlueprintId=c.id, Weapon=battery(i), Display={MeshBlueprint=mesh, UniformScale=scale},
         AI={TargetBones=i<3 and {'Head','Right_Arm_B01','Left_Arm_B01','Torso','Left_Leg_B01','Right_Leg_B01'} or {}},
         Source='/lua/commanders.lua',
-        Categories={'ALLUNITS','LAND','MOBILE','COMMAND','REPAIR','SELECTABLE','ENGINEER','CONSTRUCTION','VISIBLETORECON'},
+        Categories={'ALLUNITS','RECLAIM','PATROLHELPER','LAND','MOBILE','COMMAND','REPAIR','SELECTABLE','ENGINEER','CONSTRUCTION','VISIBLETORECON'},
         Defense={ArmorType="Pilot", SurfaceThreatLevel=75, EconomyThreatLevel=5, MaxHealth=c.hull, Health=c.hull, RegenRate=c.regen},
         Economy={StorageMass=650, StorageEnergy=4000, BuildRate=10, MaxBuildDistance=10, NaturalProducer=true,
                  BuildableCategory={'GENERATOR'..i, 'INDUSTRY'..i},
@@ -50,7 +50,7 @@ for i, c in ipairs(Commanders) do
         Intel={VisionRadius=26, OmniRadius=26, WaterVisionRadius=26},
         StrategicIconName='icon_commander_generic',
         General={UnitName='Marshal', Category='Command',
-            CommandCaps={RULEUCC_Repair=true, RULEUCC_Attack=true, RULEUCC_Move=true, RULEUCC_Stop=true}},
+            CommandCaps={RULEUCC_Reclaim=true,RULEUCC_Patrol=true,RULEUCC_Repair=true, RULEUCC_Attack=true, RULEUCC_Move=true, RULEUCC_Stop=true}},
         Footprint={SizeX=1, SizeZ=1},
         SizeX=1, SizeY=c.height, SizeZ=0.7,
         Physics={MotionType='RULEUMT_Amphibious', MaxSpeedReverse=0, MaxSpeed=1.7, MaxAcceleration=1.7,

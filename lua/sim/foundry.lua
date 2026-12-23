@@ -15,10 +15,10 @@ local function connector(factory,x,z,owner)
     return {point=point,node=node}
 end
 
-local function conduit(factory, generator)
+local function conduit(factory, supply)
     local p = factory:GetPosition()
-    local g = generator:GetPosition()
-    local bp, other = factory:GetBlueprint(),generator:GetBlueprint()
+    local g = supply:GetPosition()
+    local bp, other = factory:GetBlueprint(),supply:GetBlueprint()
     local x,z = g[1]-p[1],g[3]-p[3]
     local vertical=math.abs(z)==5 and math.abs(x)<5
     local a,b
@@ -33,7 +33,11 @@ local function conduit(factory, generator)
     else
         return
     end
-    factory.feeds=(factory.feeds or 0)+1
+    if EntityCategoryContains(categories.MASSEXTRACTION,supply) then
+        factory.mines=(factory.mines or 0)+1
+    else
+        factory.feeds=(factory.feeds or 0)+1
+    end
     local u,v=a.point,b.point
     local path={}
     local function place(px,pz)
@@ -79,8 +83,10 @@ end
 
 function Connect(site)
     site.grid={}
-    local generators=site:GetAIBrain():GetListOfUnits(categories.ENERGYPRODUCTION,false)
-    for _, gen in ipairs(generators) do conduit(site,gen) end
+    local supplies=site:GetAIBrain():GetListOfUnits(categories.ENERGYPRODUCTION+categories.MASSEXTRACTION,false)
+    for _, source in ipairs(supplies) do
+        if source:GetFractionComplete()==1 then conduit(site,source) end
+    end
 end
 
 -- Welding on a moving chassis uses local coordinates. Each fabrication
@@ -135,7 +141,8 @@ function Dock(site,station)
     site:AttachBoneTo(-1,station,rail(site))
     -- Install the tooling after the current round of build callbacks.
     -- Other jobs can create entities and sample the simulation RNG first.
-    local effect=station:GetBlueprint().BlueprintId==Commanders[1].land and startWeld or lightRail
+    local id=station:GetBlueprint().BlueprintId
+    local effect=(id==Commanders[1].land or id==Commanders[1].air) and startWeld or lightRail
     ForkThread(function() ForkThread(effect,site,station) end)
 end
 
@@ -153,7 +160,9 @@ local function staff(station, spec)
     expansion.Survey(station:GetAIBrain())
     coroutine.yield(1)
     if station:BeenDestroyed() then return end
-    local jobs={spec.engineer}
+    local brain=station:GetAIBrain()
+    local n=brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)
+    local jobs={station:GetBlueprint().BlueprintId==spec.land and n>=3 and spec.scout or spec.engineer}
     IssueBuildFactory({station},jobs[Random(1,table.getn(jobs))],1)
     coroutine.yield(9)
     if station:BeenDestroyed() then return end
@@ -165,7 +174,7 @@ function Commission(station)
     ForkThread(Connect,station)
     local army=ScenarioInfo.ArmySetup[station:GetAIBrain().Name]
     local spec=Commanders[army.Faction]
-    if not army.Human and station:GetBlueprint().BlueprintId==spec.land then
+    if not army.Human then
         ForkThread(staff,station,spec)
     end
 end

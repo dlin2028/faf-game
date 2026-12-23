@@ -28,6 +28,11 @@ RegisterMeshBlueprint {
     LODs={{MeshName='/lua/pump.scm',LODCutoff=200}},
 }
 
+RegisterMeshBlueprint {
+    BlueprintId='/lua/hangar_mesh',Source='/lua/hangar_mesh.bp',
+    LODs={{MeshName='/lua/hangar.scm',LODCutoff=200}},
+}
+
 function registerIndustry(faction)
     local hull = hulls[faction]
     if not hull then return end
@@ -35,7 +40,7 @@ function registerIndustry(faction)
         Display={MeshBlueprint='/lua/pump_mesh',UniformScale=1},
         AI={TargetBones=faction==2 and {'Intake','Piston','Outlet'} or {}},
         BlueprintId=Commanders[faction].extractor, Source='/lua/factories.lua',
-        Categories={'ALLUNITS','STRUCTURE','TECH1','SELECTABLE','VISIBLETORECON',
+        Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','TECH1','SELECTABLE','VISIBLETORECON',
                     'MASSEXTRACTION','MASSPRODUCTION','INDUSTRY'..faction},
         Defense={ArmorType='Building', EconomyThreatLevel=1000, MaxHealth=600, Health=600},
         Economy={BuildCostEnergy=360, BuildCostMass=36, BuildTime=60, BuildRate=10,
@@ -52,7 +57,7 @@ function registerIndustry(faction)
     local width=uef and .6 or .5
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].guard,Source='/lua/factories.lua',
-        Categories={'ALLUNITS','STRUCTURE','LAND','DEFENSE','TECH1','SELECTABLE',
+        Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','LAND','DEFENSE','TECH1','SELECTABLE',
                     'VISIBLETORECON','INDUSTRY'..faction},
         Defense={ArmorType='Building',MaxHealth=1300,Health=1300,SurfaceThreatLevel=6,EconomyThreatLevel=3},
         Economy={BuildCostEnergy=2000,BuildCostMass=250,BuildTime=250},
@@ -73,7 +78,7 @@ function registerIndustry(faction)
     local life=uef and 29 or 20
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].scout,Source='/lua/factories.lua',
-        Categories={'ALLUNITS','LAND','MOBILE','SCOUT','TECH1','SELECTABLE','VISIBLETORECON'},
+        Categories={'ALLUNITS','RECLAIMABLE','LAND','MOBILE','SCOUT','TECH1','SELECTABLE','VISIBLETORECON'},
         Display={MeshBlueprint=scout,UniformScale=.08,SpawnRandomRotation=true},
         Weapon=scoutBattery(faction),
         Defense={MaxHealth=life,Health=life,SurfaceThreatLevel=.1,ArmorType='Normal'},
@@ -99,7 +104,7 @@ function registerIndustry(faction)
     local drives=uef and 3.4 or 3.1
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].tank,Source='/lua/factories.lua',
-        Categories={'ALLUNITS','LAND','MOBILE','DIRECTFIRE','TECH1','SELECTABLE','VISIBLETORECON'},
+        Categories={'ALLUNITS','RECLAIMABLE','LAND','MOBILE','DIRECTFIRE','TECH1','SELECTABLE','VISIBLETORECON'},
         Weapon=tankBattery(faction),
         Display={MeshBlueprint=turret,UniformScale=uef and .07 or .1,SpawnRandomRotation=not uef},
         Defense={MaxHealth=armor,Health=armor,SurfaceThreatLevel=1,ArmorType='Normal'},
@@ -117,21 +122,20 @@ function registerIndustry(faction)
         StrategicIconName='icon_land1_directfire',
     }
     local hp = uef and 150 or 120
-    local id=Commanders[faction].engineer
     local frame='/lua/fitter'..faction..'_mesh'
     RegisterMeshBlueprint {
         BlueprintId=frame, Source=frame..'.bp',
-        LODs={{MeshName='/units/'..id..'/'..id..'_lod0.scm', LODCutoff=200}},
+        LODs={{MeshName='/lua/fitter'..faction..'.scm', LODCutoff=200}},
     }
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].engineer, Source='/lua/factories.lua',
         AI={TargetBones=uef and {"Turret"} or {"Panel_01","Panel_02","Panel_03","Panel_04"}},
         Display={MeshBlueprint=frame,UniformScale=uef and .075 or .08,SpawnRandomRotation=not uef},
-        Categories={'ALLUNITS','LAND','MOBILE','ENGINEER','REPAIR','CONSTRUCTION','TECH1','SELECTABLE','VISIBLETORECON'},
+        Categories={'ALLUNITS','RECLAIMABLE','LAND','MOBILE','ENGINEER','PATROLHELPER','RECLAIM','REPAIR','CONSTRUCTION','TECH1','SELECTABLE','VISIBLETORECON'},
         Defense={ArmorType='Normal',MaxHealth=hp,Health=hp},
         Economy={BuildRate=5,StorageMass=10,BuildTime=260,BuildCostEnergy=260,BuildCostMass=52,MaxBuildDistance=5,
                  BuildableCategory={'GENERATOR'..faction,'INDUSTRY'..faction}},
-        General={UnitName='Fitter',Category='Construction',CommandCaps={RULEUCC_Repair=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
+        General={UnitName='Fitter',Category='Construction',CommandCaps={RULEUCC_Reclaim=true,RULEUCC_Patrol=true,RULEUCC_Repair=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
         Physics={MotionType=uef and 'RULEUMT_AmphibiousFloating' or 'RULEUMT_Hover',
                  BackUpDistance=4,TurnRadius=0,MinSpeedPercent=0,
                  BankingSlope=uef and 0 or .5,RotateOnSpot=not uef,RotateBodyWhileMoving=not uef,
@@ -152,14 +156,14 @@ function registerIndustry(faction)
         local air = domain == 'air'
         local size = hull[domain]
         RegisterUnitBlueprint {
-            Display={MeshBlueprint=mesh,UniformScale=1},
+            Display={MeshBlueprint=air and '/lua/hangar_mesh' or mesh,UniformScale=1},
             BlueprintId=Commanders[faction][domain], Source='/lua/factories.lua',
-            Categories={'ALLUNITS','STRUCTURE','FACTORY','RALLYPOINT','TECH1','SELECTABLE',
+            Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','FACTORY','RALLYPOINT','TECH1','SELECTABLE',
                 'VISIBLETORECON',air and 'AIR' or 'LAND','INDUSTRY'..faction},
             Defense={ArmorType='Building', EconomyThreatLevel=3, MaxHealth=hull.hp,Health=hull.hp},
             Economy={BuildCostEnergy=air and 2400 or 2100, BuildCostMass=air and 210 or 240,
                      BuildTime=300, BuildRate=20, StorageMass=80,
-                     BuildableCategory={air and 'AIR MOBILE TECH1' or 'LAND MOBILE TECH1'}},
+                     BuildableCategory={air and 'ENGINEER TECH1' or 'LAND MOBILE TECH1'}},
             General={UnitName=air and 'Hangar' or 'Foundry',Category='Factory',CommandCaps={RULEUCC_Move=true,RULEUCC_Stop=true}},
             Intel={VisionRadius=20},
             SizeX=size[1], SizeY=size[2], SizeZ=size[3],

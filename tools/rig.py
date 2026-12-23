@@ -101,6 +101,31 @@ def lance(faction):
     return encode(joints, axes)
 
 
+def fitter(faction):
+    """The weapon solver targets the engineer's rotating bearing or panel hinges."""
+    joints = [('Frame', -1, (0, 0, 0))]
+    if faction == 1:
+        joints.extend([
+            ('Turret', 0, (0, 2.91551089, -1.02251422)),
+            ('Turret_Barrel', 1, (0, 1, 0)),
+            ('Turret_Muzzle', 2, (0, 0, 5)),
+            ('Exhaust_Left', 0, (-2, 1, -3)),
+            ('Exhaust_Right', 0, (2, 1, -3)),
+        ])
+    else:
+        hinges = [(0, .491769791, -3.72528963e-9), (1.42095757e-8, .491312981, -2.60770321e-8),
+                  (0, .31231308, -1.49011612e-8), (0, .31231308, -1.49011612e-8)]
+        joints.extend((f'Panel_{i:02d}', 0, pos) for i, pos in enumerate(hinges, 1))
+        joints.extend([('BoomA', 0, (-1, 0, 0)), ('BoomB', 0, (1, 0, 0))])
+    return encode(joints, {'Frame': (.99999994, 8.4293696e-8, 0, 0)})
+
+
+def hangar():
+    """Raise the attached engineer above the air factory deck."""
+    return encode([('Base', -1, (0, 0, 0)), ('Rail', 0, (0, 1.35002556, 0))],
+                  {'Rail': (1, 5.96046519e-8, 0, 0)})
+
+
 def yard(faction):
     """The scout rail holds the smaller chassis 0.2 units lower.
 
@@ -121,9 +146,11 @@ def yard(faction):
 
 if __name__ == '__main__':
     destination = Path(__file__).resolve().parents[1] / 'lua'
+    (destination / 'hangar.scm').write_bytes(hangar())
     (destination / 'pump.scm').write_bytes(pump())
     (destination / 'marshal.scm').write_bytes(skeleton())
     for faction in (1, 2):
+        (destination / f'fitter{faction}.scm').write_bytes(fitter(faction))
         (destination / f'kite{faction}.scm').write_bytes(scout(faction))
         (destination / f'lance{faction}.scm').write_bytes(lance(faction))
         (destination / f'yard{faction}.scm').write_bytes(yard(faction))

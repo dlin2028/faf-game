@@ -86,46 +86,9 @@ def walk(aeon):
     return data
 
 
-def fitter(aeon):
-    """Compact engineer with named hit points and two folding emitter booms."""
-    if aeon:
-        anchors = ((2, 2), (2, -2), (-2, 2), (-2, -2))
-        return [
-            ("UAL0105", -1, (0, 0, 0)),
-            *((f"Panel_{i:02d}", 0, (x, 0, z)) for i, (x, z) in enumerate(anchors, 1)),
-            ("BoomA", 0, (-1, 0, 0)),
-            ("BoomB", 0, (1, 0, 0)),
-        ]
-    return [
-        ("UEL0105", -1, (0, 0, 0)),
-        ("Turret", 0, (0, 4, 0)),
-        ("Turret_Barrel", 1, (0, 1, 0)),
-        ("Turret_Muzzle", 2, (0, 0, 5)),
-        ("Exhaust_Left", 0, (-2, 1, -3)),
-        ("Exhaust_Right", 0, (2, 1, -3)),
-    ]
-
-
-def unfold():
-    labels = b"BoomA\0BoomB\0"
-    data = pack("<4sIIf4I", b"ANIM", 5, 6, .5, 2, 32, 44, 52)
-    data += labels + pack("<ii7f", -1, -1, 0, 0, 0, 1, 0, 0, 0)
-    for frame in range(6):
-        data += pack("<fI", frame * .1, 0)
-        for side in (-1, 1):
-            data += pack("<7f", side * (1 + frame * .45), frame * .3, 0, 1, 0, 0, 0)
-    return data
-
-
 if __name__ == "__main__":
     for i, name in enumerate(("uel0001", "ual0001")):
         folder = Path(__file__).resolve().parents[1] / "rigs/units" / name
         folder.mkdir(parents=True, exist_ok=True)
         (folder / (name + "_lod0.scm")).write_bytes(encode(gantry(i)))
         (folder / (name + ("_awalk.sca" if i else "_a001.sca"))).write_bytes(walk(i))
-    for i, name in enumerate(("uel0105", "ual0105")):
-        folder = Path(__file__).resolve().parents[1] / "rigs/units" / name
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / (name + "_lod0.scm")).write_bytes(encode(fitter(i)))
-        if i:
-            (folder / "ual0105_aopen01.sca").write_bytes(unfold())

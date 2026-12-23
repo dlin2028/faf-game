@@ -91,10 +91,16 @@ local function dispatch(brain)
         local scout=brain.recon
         if scout and not scout:BeenDestroyed() and starts[1] then
             if not targets[1] then
+                targets={}
                 for i,p in ipairs(starts) do targets[i]=p end
             end
-            IssueMove({scout},table.remove(targets,1))
-            table.sort(targets,function(a,b) return distance(a)<distance(b) end)
+            -- Builder callbacks run before movement orders on a shared tick.
+            local point=table.remove(targets,1)
+            ForkThread(function() IssueMove({scout},point) end)
+            table.sort(targets,function(a,b)
+                local left,right=distance(a),distance(b)
+                return left<right or (left==right and a[3]>b[3])
+            end)
         end
         brain.recon=nil
     end

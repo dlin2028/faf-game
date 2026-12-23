@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from tools.lockstep import ROOT, check_verdict, digests, recording
-from tools.rig import lance, pump, scout, skeleton, yard
+from tools.rig import fitter, hangar, lance, pump, scout, skeleton, yard
 from tools.terrain import basin, delta, terrain
 
 
@@ -11,6 +11,11 @@ class LockstepTests(unittest.TestCase):
     def test_terrain_is_reproducible(self):
         self.assertEqual((ROOT / 'maps/basin/basin.scmap').read_bytes(), terrain(128, basin))
         self.assertEqual((ROOT / 'maps/delta/delta.scmap').read_bytes(), terrain(256, delta))
+
+    def test_engineer_and_hangar_joints(self):
+        self.assertEqual((ROOT / 'lua/hangar.scm').read_bytes(), hangar())
+        for faction in (1, 2):
+            self.assertEqual((ROOT / f'lua/fitter{faction}.scm').read_bytes(), fitter(faction))
 
     def test_rig_is_reproducible(self):
         self.assertEqual((ROOT / 'lua/pump.scm').read_bytes(), pump())

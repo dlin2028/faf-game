@@ -131,7 +131,7 @@ function methods:OnStartBuild(site)
     self.forwardSite=nil
     local plan = site:GetBlueprint().Economy
     local duration = plan.BuildTime / self:GetBuildRate()
-    self:SetConsumptionPerSecondMass(plan.BuildCostMass / duration)
+    self:SetConsumptionPerSecondMass(plan.BuildCostMass / duration * (1-(self.mines or 0)/40))
     self:SetConsumptionPerSecondEnergy(plan.BuildCostEnergy / duration * (1-(self.feeds or 0)/64))
     self:SetConsumptionActive(true)
     if site:GetBlueprint().Physics.FlattenSkirt and (not site.pad or self:GetBlueprint().BlueprintId==Commanders[1].id) then
@@ -277,7 +277,7 @@ function methods:OnStopBeingBuilt()
             foundry.Commission(self)
         else
             self.loop = anchor(self)
-            if bp.BlueprintId==spec.generator then ForkThread(foundry.Feed,self) end
+            if bp.BlueprintId==spec.generator or bp.BlueprintId==spec.extractor then ForkThread(foundry.Feed,self) end
         end
     elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout or bp.BlueprintId==spec.tank then
         self:SetProductionActive(true)

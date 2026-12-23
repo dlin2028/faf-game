@@ -94,10 +94,38 @@ local function nextBase(brain)
     return best
 end
 
+-- When the expansion teams are away, a spare engineer searches the
+-- area around home. Patrol between the nearest and most distant objects
+-- outside its immediate reach while either resource is in demand.
+local function gather(brain,unit)
+    local base=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    local x,z=base[1],base[3]
+    local objects=GetReclaimablesInRect(x-100,z-100,x+100,z+100)
+    if not objects then return end
+    IssueClearCommands({unit})
+    if brain:GetEconomyStoredRatio('MASS')>=.9 and brain:GetEconomyStoredRatio('ENERGY')>=.9 then return end
+    local here=unit:GetPosition()
+    local near,far,lo,hi=nil,nil,nil,0
+    for _,object in objects do
+        local p=object:GetPosition()
+        local dx,dz=p[1]-here[1],p[3]-here[3]
+        local r=dx*dx+dz*dz
+        if r>4 and (not lo or r<lo) then near,lo=p,r end
+        if r>4 and r>hi then far,hi=p,r end
+    end
+    if near then
+        local party=brain:MakePlatoon('','')
+        brain:AssignUnitsToPlatoon(party,{unit},'Support','None')
+        party:Stop()
+        party:Patrol(near)
+        party:Patrol(far)
+    end
+end
+
 local function probe(brain,unit,spec)
     local target=nextBase(brain)
     if not target then return end
-    if (brain.advanceParties or 0)>=2 then return end
+    if (brain.advanceParties or 0)>=2 then return gather(brain,unit) end
     brain.advanceParties=(brain.advanceParties or 0)+1
     brain.claimed[target.name]=true
     local x,z=target.position[1],target.position[3]
@@ -140,16 +168,33 @@ local function idleCheck(unit)
     end
 end
 
-local function continueBuild(brain,unit,id)
+local function continueBuild(brain,unit,id,retry)
     if not unit.forwardSite or unit:BeenDestroyed() then return end
     IssueClearCommands({unit})
     local goal=unit.forwardSite
-    if unit:CanPathTo({goal[1],0,goal[2]}) then
-        brain:BuildStructure(unit,id,goal,false)
-        if unit.advance and not unit.checking then
-            unit.checking=true
-            ForkThread(idleCheck,unit)
+    -- A contested deposit can have builders on it. Check both before and
+    -- after the path query so the engine sees the provisional orders.
+    local position={goal[1],GetSurfaceHeight(goal[1],goal[2]),goal[2]}
+    local near=brain:GetUnitsAroundPoint(categories.STRUCTURE+categories.LAND*categories.MOBILE,
+                                          position,10,'Enemy')
+    local blocked=false
+    for _,other in ipairs(near) do
+        if EntityCategoryContains(categories.ENGINEER,other) and other:GetHealth()>0 then
+            IssueReclaim({unit},other)
+            blocked=true
         end
+    end
+    if blocked then
+        if not retry and unit:CanPathTo(position) then
+            ForkThread(continueBuild,brain,unit,id,true)
+        end
+        return
+    end
+    if not unit:CanPathTo(position) then return end
+    brain:BuildStructure(unit,id,goal,false)
+    if unit.advance and not unit.checking then
+        unit.checking=true
+        ForkThread(idleCheck,unit)
     end
 end
 

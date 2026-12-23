@@ -11,7 +11,7 @@ from review import review
 
 # Simulation and outgoing checksums can lead the displayed stop. Leave
 # room to exchange the last required packets and audit the extra ticks.
-WIRE_END = {"basin": 943, "delta": 1238}
+WIRE_END = {"basin": 943, "delta": 1278}
 DRAIN = 8
 
 
@@ -127,12 +127,14 @@ def opening(pair, reference, seed, personality, factions, scenario='basin'):
                 if army <= 10:
                     expected = [(1059 + n * cycle, scout) for n in range(4)]
                 elif army == 16:
-                    expected = [(1059, engineer)]
+                    expected = [(1059, engineer), (1258, engineer)]
                 else:
                     expected = [(1108, scout)]
                     if army <= 12:
                         expected.append((1108 + cycle, scout))
                         expected.append((1108 + 2 * cycle, engineer if army == 11 else scout))
+                        if army == 12:
+                            expected.append((1108 + 3 * cycle, scout))
                     else:
                         expected.append((1108 + cycle, engineer))
                 require(row["followup"] == expected, f"wrong production sequence for army {army}")
