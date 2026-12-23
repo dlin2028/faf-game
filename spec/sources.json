@@ -74,5 +74,17 @@
   "maps/switchyard/switchyard_script.lua": {
     "sha256": "43317cf8be560bf1f5a648a27b326605f4a3ec3f73021636bbda04490a7c8d93",
     "source": "spec/sources/simulation.md"
+  },
+  "web/index.html": {
+    "sha256": "97e76e3ad2eb999569127c682681e1202ae724981bab470f9dd087988e95002c",
+    "source": "spec/sources/web.md"
+  },
+  "web/yard.css": {
+    "sha256": "8abd1c3948064547a61ea02de45e0fb218f4c7ac7a32dc1ed0d010c012686500",
+    "source": "spec/sources/web.md"
+  },
+  "web/yard.js": {
+    "sha256": "9f235713f3045b39134dcd66978c465ed385051967731c6ec9ef3015c806d257",
+    "source": "spec/sources/web.md"
   }
 }

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Switchyard</title>
+  <link rel="stylesheet" href="yard.css">
+  <script src="yard.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="bolt" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 1 3 14h8L9 23l12-14h-8z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="pointer" viewBox="0 0 24 24"><path d="m4 3 17 9-7 2-4 7z"/></symbol>
+    <symbol id="west" viewBox="0 0 28 28"><path stroke="none" fill="currentColor" d="M0 4h8l7 10-7 10H0l7-10zM12 4h8l7 10-7 10h-8l7-10z"/></symbol>
+    <symbol id="east" viewBox="0 0 28 28"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M1 14 12 3h15L16 14l11 11H12z"/></symbol>
+  </svg>
+  <main>
+    <header>
+      <h1>
+        <svg class="logo" viewBox="0 0 48 34" aria-hidden="true">
+          <path fill="currentColor" d="M12 1h36l-6 8H17l-5 7H1zM6 25h25l5-7h11L36 33H0z"/>
+          <path fill="#fff6dc" d="M20 12h15l-7 10H13z"/>
+        </svg>
+        Switchyard
+      </h1>
+      <div id="link" role="status">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 15v-3m5 3V9m5 6V5m5 10V2"/></svg>
+        <span id="connection">Connecting</span>
+      </div>
+      <button id="help" class="tool" aria-label="How to play" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 2c-1 .8-1.6 1-1.6 2.5M12 16.5h.01"/></svg>
+        <span>How to play</span>
+      </button>
+      <button id="fullscreen" class="tool" aria-label="Enter fullscreen" title="Enter fullscreen">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></svg>
+      </button>
+    </header>
+    <section class="scores" aria-label="Match score">
+      <div class="heading">
+        <h2><svg aria-hidden="true"><use href="#bolt"/></svg>Charge</h2>
+        <span>Goal <b>60</b></span>
+      </div>
+      <div class="team west">
+        <svg aria-hidden="true"><use href="#west"/></svg>
+        <strong>West</strong><small hidden>You</small>
+        <output>–</output>
+        <progress value="0" max="60" aria-label="West charge"></progress>
+      </div>
+      <div class="team east">
+        <svg aria-hidden="true"><use href="#east"/></svg>
+        <strong>East</strong><small hidden>You</small>
+        <output>–</output>
+        <progress value="0" max="60" aria-label="East charge"></progress>
+      </div>
+      <p class="ticks"><svg aria-hidden="true"><use href="#clock"/></svg>Tick <b id="tick">–</b><span>/ 1500</span></p>
+    </section>
+    <section class="field" aria-label="Rail yard">
+      <canvas id="board" width="1024" height="1024" tabindex="0" aria-label="Switchyard playing field" aria-describedby="hint">
+        Select a runner with 1, 2 or 3. Press A, B or C to move to a station.
+      </canvas>
+      <div id="banner" hidden>
+        <div>
+          <svg aria-hidden="true"><use href="#bolt"/></svg>
+          <h2></h2>
+          <p></p>
+          <button id="inspect" hidden>View field</button>
+        </div>
+      </div>
+    </section>
+    <section class="squad" aria-label="Runner controls">
+      <div class="stations">
+        <h2>Substations</h2>
+        <div>
+          <button disabled aria-keyshortcuts="A"><kbd>A</kbd><span>Open</span></button>
+          <button disabled aria-keyshortcuts="B"><kbd>B</kbd><span>Open</span></button>
+          <button disabled aria-keyshortcuts="C"><kbd>C</kbd><span>Open</span></button>
+        </div>
+      </div>
+      <h2>Your runners</h2>
+      <div class="runners">
+        <button disabled aria-pressed="false" aria-keyshortcuts="1"><kbd>1</kbd><canvas width="104" height="76" aria-hidden="true"></canvas><strong>Runner 1</strong><span>Waiting</span></button>
+        <button disabled aria-pressed="false" aria-keyshortcuts="2"><kbd>2</kbd><canvas width="104" height="76" aria-hidden="true"></canvas><strong>Runner 2</strong><span>Waiting</span></button>
+        <button disabled aria-pressed="false" aria-keyshortcuts="3"><kbd>3</kbd><canvas width="104" height="76" aria-hidden="true"></canvas><strong>Runner 3</strong><span>Waiting</span></button>
+      </div>
+      <div class="guide">
+        <svg aria-hidden="true"><use href="#pointer"/></svg>
+        <p id="hint" role="status">Select a runner, then click the yard to move.</p>
+      </div>
+      <button id="result" hidden>Show result</button>
+      <p id="alert" role="alert" hidden></p>
+    </section>
+    <dialog aria-labelledby="rules" id="instructions">
+      <form method="dialog">
+        <button class="tool" aria-label="Close help" autofocus>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+        <h2 id="rules">How to play</h2>
+        <h3>Hold the three substations</h3>
+        <p>Send runners into the rings at A, B and C. Every 10 ticks, each station gives one charge to the side with more runners inside. A tie gives neither side a charge.</p>
+        <h3>Move your runners</h3>
+        <p>Select a runner, then choose a station or a spot in the yard. Right-click to move onto another runner. A new order replaces the last one. You can cross any track and switch lanes at any time.</p>
+        <ul>
+          <li><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> Select a runner</li>
+          <li><kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> Move to a station</li>
+          <li><kbd>Esc</kbd> Clear selection</li>
+        </ul>
+        <h3>Reach 60 charge</h3>
+        <p>Scoring stops when either side reaches 60 or the match reaches tick 1500. The higher score wins. Equal scores mean a draw.</p>
+        <button class="back">Back to the yard</button>
+        <p class="note">The match continues while you read.</p>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
