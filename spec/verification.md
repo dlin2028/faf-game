@@ -55,6 +55,12 @@ An additional Chrome test had matching live digests and zero native desyncs but 
 
 A separate exploratory two-versus-two match used installed map scripts on both sides and two AI allies. The live peers agreed through beat 20,000, when the test stopped by design. An initial playback used the default checksum period and reported mismatches. Replaying at the recorded period of one beat produced zero native reports on both sides and matched the complete shared interval. Playback continued nine beats past the live stop. This is incomplete. No successful two-versus-two finish is claimed.
 
+## Independent launchers for installed matches
+
+Two local builds in separate directories joined by loopback. One launcher loaded the installed map script. The other used the project startup. A co-op game produced 3,367 equal digests per stream and a duel produced 4,295. Both sides checked their own replay and compared receipts. This exercise used the same physical installation on one Mac. Network tests on two separate computers remain open.
+
+Two initial cleanup assertions raced the removal of temporary signaling files. The launcher now closes the native session before playback and the tests inspect the directory after process exit. A separate disagreement case checks that mismatched teams stop before either process launches the simulation.
+
 ## Reading the evidence
 
 The driver uses checksum period 1. Headless assumes period 50 for its recorded-checksum summary and can print that it skipped this summary. The verifier requires full native digest sequences, zero desync reports, no checksum warnings and two fresh playbacks. Changing that period on playback invalidates the comparison. In Switchyard the UI end signal precedes the final packet by one beat. The skirmish instead checks the engine's terminal packet and exact final digest, with no Switchyard score assumptions.

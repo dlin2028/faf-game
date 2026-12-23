@@ -5,7 +5,7 @@ Two players can run separate [scfa-re](https://github.com/Draiget/scfa-re) simul
 | Game | West loads | East loads | What you can play |
 | --- | --- | --- | --- |
 | [Switchyard](spec/arena.md) | Installed simulation with Switchyard rules, or standalone | Standalone, or installed with Switchyard rules | Two browser seats, one player against a bot, two bots, or separate players on a trusted LAN |
-| [Commander skirmish](spec/skirmish.md) | Installed simulation, map and map script | Installed simulation and map with an independent map startup | Commander duels and co-op against the installed adaptive AI on SCMP_001 |
+| [Commander skirmish](spec/skirmish.md) | Installed simulation, map and map script | Installed simulation and map with an independent map startup | Commander duels and co-op against the installed adaptive AI on SCMP_001, locally or on a trusted LAN |
 
 **Standalone data cannot yet replace the installed game in a stock match.** The catalogs differ at beat zero. Both players must choose the same game. The skirmish requires licensed game data on both sides. Switchyard works without any installed game files.
 
@@ -64,7 +64,7 @@ Use `--bot` on either computer for an automated seat. Use the same pace on both.
 
 ## Play the installed skirmish
 
-Both seats run locally. Supply both installation paths explicitly. They can point at the same local files. East uses [the new startup](adapter/populate.lua) and West keeps its installed map script. The controller supports movement of your starting commander. Weapons and the AI run in the installed simulation. Construction, economy controls and the original game interface are outside this controller.
+For two local seats, supply both installation paths explicitly. They can point at the same local files. East uses [the new startup](adapter/populate.lua) and West keeps its installed map script. The controller supports movement of your starting commander. Weapons and the AI run in the installed simulation. Construction, economy controls and the original game interface are outside this controller.
 
 ```sh
 python3 tools/skirmish.py --west-install ../game --east-install ../game \
@@ -73,15 +73,33 @@ python3 tools/skirmish.py --west-install ../game --east-install ../game \
 
 Use `--mode solo` for an automated teammate or `--mode bots` to run the whole match automatically. Omit `--coop` for a duel. The automated pilots issue a rendezvous order. The co-op opponent is the installed adaptive AI. The experimental `--allies` option adds an adaptive AI to each team and can produce long matches and large captures. A stopped game fails verification.
 
+Click the plot to move, or use the X and Z fields. Use **4×** or **12×** to follow the commander in a crowd. For co-op the prefilled destinations take both commanders toward the opposing base. Click **Move commander** on each board to engage. The board reports verified completion once both replays agree. The installed rules do not supply a reliable winner to the controller.
+
+### Commander skirmish on two computers
+
+Use the same private network and invitation precautions as Switchyard. Each computer needs the new launcher and its own licensed local game data. The host uses the installed map script. The joining player uses the new map startup automatically. On West, replace the example address with the local private IPv4 address.
+
+```sh
+python3 tools/skirmish_lan.py --install ../game --host 192.168.1.20 --coop
+```
+
+On East, use the complete invite printed by West.
+
+```sh
+python3 tools/skirmish_lan.py --install ../game --join 'PASTE_INVITE_HERE' --coop
+```
+
+For a duel, omit `--coop` on both computers. To automate a seat, add `--bot` on that computer. Use the same `--pace` value on both computers.
+
 ## Check a build
 
 ```sh
 python3 -IB tools/check_data.py
-python3 -B -m unittest discover -s tests -v
+SWITCHYARD_INSTALL="$PWD/../game" python3 -B -m unittest discover -s tests -v
 python3 tools/matrix.py --install ../game --pace 10
 ```
 
-The matrix requires both executables. It checks the standalone game, both mixed assignments with bots, both assignments with scheduled orders through the unmodified engine, and a private one-sided speed change that must trigger a real desync. The scheduled cases still use Switchyard rules. The program exits unsuccessfully if a peer times out, evidence is missing or the mismatch goes undetected.
+The two installed LAN match tests require `SWITCHYARD_INSTALL`. Without it they are skipped. The matrix requires both executables. It checks the standalone game, both mixed assignments with bots, both assignments with scheduled orders through the unmodified engine, and a private one-sided speed change that must trigger a real desync. The scheduled cases still use Switchyard rules. The program exits unsuccessfully if a peer times out, evidence is missing or the mismatch goes undetected.
 
 A separate diagnostic tracks the **open catalog mismatch**. It uses the installed catalog on a private test copy of the yard with an available mobile unit. The other seat uses the standalone runner. It currently exits 1, with the first difference at beat 0. A stopped 81-beat comparison is only an opening test.
 
