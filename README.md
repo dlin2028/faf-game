@@ -91,7 +91,20 @@ cancels targeting or clears the selection.
 
 New movement and placement orders replace the current queue. Hold **Shift**
 to append an order. Production orders from a Foundry always append.
-The dashed line shows the movement points requested in this browser.
+When no order is being placed, **Shift-drag** a rectangle to select
+completed mobile units. **Shift-click** toggles one member. **H** selects
+all your finished Lances, including those outside the camera view.
+
+Press **Ctrl + 1** through **Ctrl + 9** to save a group. Press its number
+or click the group button on the right to recall it. Double-tap the
+number to center the camera. Saving an empty selection clears that
+group. New units do not inherit the group of a destroyed unit.
+
+A group can Move, Patrol or Stop. Engage requires a group of tanks and
+commanders only. Select a single builder to place structures. Each member
+receives a separate native order. Movement destinations are spaced two
+cells apart in rows of up to eight facing the direction of travel.
+The dashed line shows the first selected unit's requested waypoints.
 The engine controls the route around obstacles and the exact stopping point.
 
 The HUD shows the selected unit's health, resource totals, net production
@@ -982,14 +995,26 @@ python3 tests/siege.py --defender 2
 python3 tests/lan_match.py --siege --pair ir
 python3 tests/lan_match.py --siege --pair ri
 node tests/siege_browser.mjs ri
+node tests/squad.mjs
+node tests/siege_browser.mjs ir group
+node tests/siege_browser.mjs ri group
 ```
 
 The first command plays all four standard pairings. The LAN tests open
 two launchers over loopback with separate data roots and use the HTTP
 order endpoints. The browser test drives clicks and keys on both seats,
 records the attacker's screen and saves PNGs and a WebM in the run folder.
-All three tests replay both recordings and compare the native checksums
+Each network test replays both recordings and compares the native checksums
 and army observations at every tick.
+
+![Four Lances selected outside a Foundry in an independent match](docs/control-group.png)
+
+The group variant uses a scout and four tanks. It saves a control group,
+selects the tanks by dragging a rectangle and sends them to a staging
+point. It queues an attack-move, recalls the group and uses one direct
+move to close the distance. The test checks all twelve tank orders by
+unit, destination, order type and queue flag. An attack-move alone can
+stop just outside effective firing range here.
 
 To play the encounter, run `python3 tools/play.py --pair ir` or use the
 LAN launchers with `--pair ir`. Keep both commanders at their starts.

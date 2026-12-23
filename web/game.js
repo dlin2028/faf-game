@@ -1,3 +1,4 @@
+import {Squads,mobile,destinations} from './squad.js';
 import {combat} from './combat.js';
 import * as T from './three.module.js';
 import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, lance, sentry, beacon, watchtower, ring, strategicIcon} from './world.js';
@@ -30,6 +31,7 @@ for(const marker of markers) scene.add(marker);
 const colors=[0x21ddc3,0xff7143];
 const effects=combat(scene,colors);
 const actors=new Map(), keys=new Set();
+const squads=new Squads(), outlines=[];
 const ray=new T.Raycaster(), ndc=new T.Vector2();
 const focus=new T.Vector3(24.5,12,64.5);
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
@@ -95,12 +97,56 @@ const tankRange=bp=>bp==='uel0201'?18:26;
 const construction=['build','foundry','pump'];
 const actions=[...travel,'stop',...construction,...products];
 function select(actor) {
-  selected=actor;
-  $('selection').hidden=!actor;
+  squads.select(actor?[actor]:[]);
+  selectionChanged();
+}
+function selectionChanged() {
+  selected=squads.active.values().next().value??null;
+  $('selection').hidden=!selected;
+  if(selected) panel();
   mode(null);
-  if(actor) panel();
+  shortcuts();
+}
+function shortcuts() {
+  const bar=$('groups');
+  bar.replaceChildren();
+  for(const [slot,group] of [...squads.groups].sort()) {
+    const button=document.createElement('button');
+    button.textContent=slot+'  ·  '+group.size;
+    button.title='Recall group '+slot+' ('+group.size+' units)';
+    button.classList.toggle('active',group.size===squads.active.size && [...group].every(a=>squads.active.has(a)));
+    button.onclick=()=>recall(slot);
+    bar.append(button);
+  }
+  bar.hidden=!bar.childElementCount;
+}
+let previousGroup=null, recalledAt=0;
+function recall(slot) {
+  if(!squads.recall(slot)) return;
+  selectionChanged();
+  const now=performance.now();
+  if(previousGroup===slot && now-recalledAt<450) {
+    focus.set(0,0,0);
+    for(const a of squads.active) focus.add(a.goal);
+    focus.divideScalar(squads.active.size);
+  }
+  previousGroup=slot;
+  recalledAt=now;
+}
+function groupPanel() {
+  const group=[...squads.active];
+  const hp=group.reduce((total,a)=>total+a.hp,0), max=group.reduce((total,a)=>total+a.max,0);
+  const tanks=group.filter(a=>a.kind==='tank').length;
+  const armed=group.every(a=>a.kind==='tank' || a.kind==='commander');
+  $('unitId').textContent='MOBILE GROUP';
+  $('unitName').textContent=group.length+(tanks===group.length?' Lances':' units');
+  $('health').textContent=hp.toLocaleString('en-US')+' / '+max.toLocaleString('en-US')+' HP';
+  document.querySelector('.hp i').style.width=100*hp/max+'%';
+  $('coords').textContent=group.length+' selected';
+  for(const id of actions) $(id).hidden=watching || !(travel.includes(id) || id==='stop') || (id==='engage' && !armed);
 }
 function panel() {
+  if(squads.active.size>1) return groupPanel();
   const {kind,bp,hp,max,goal,fraction}=selected;
   const [name,role]=units[kind];
   $('unitId').textContent=role.toUpperCase()+'  /  '+bp.toUpperCase();
@@ -134,8 +180,9 @@ function mode(next) {
     action==='engage'?'Attack-move to a point  ·  Shift to queue  ·  Esc to cancel':
     action==='patrol'?'Choose a point  ·  Shift-click more points to patrol  ·  Esc to cancel':
     action==='move'?'Click a destination  ·  Shift to queue  ·  Esc to cancel':
+    squads.active.size>1?'Ctrl + 1–9 to save  ·  Number to recall  ·  Shift-click to toggle':
     selected?.kind==='factory'?'E engineer  ·  K scout  ·  T light tank  ·  Tab to cycle units':
-    selected?.kind==='tank'?'Gun range '+tankRange(selected.bp)+'  ·  Sight 20  ·  G to attack-move':
+    selected?.kind==='tank'?'Gun range '+tankRange(selected.bp)+'  ·  H selects all tanks  ·  Shift-drag to select':
     selected?.kind==='scout'?'Radar range '+(selected.bp==='uel0101'?45:50)+'  ·  Sight 24  ·  Right-click to move':
     selected?.structure?'Space to focus commander  ·  Tab to cycle units':
     selected && deposits?'Click a green deposit to build a pump  ·  Scroll to zoom':
@@ -161,30 +208,35 @@ let pendingOrder=Promise.resolve();
 async function issue(point, command=action || 'move') {
   if(watching || !frame || !me || !selected || !point || $('link').textContent!=='LIVE') return;
   if($(command).hidden) return;
-  const source=selected;
   const shift=keys.has('ShiftLeft') || keys.has('ShiftRight');
   const replace=command==='stop' || (!shift && !products.includes(command));
   if((!shift && command!=='patrol') || command==='stop') mode(null);
   const structure=command==='build' || command==='foundry' || command==='pump';
   const site=grid(point,command);
   if(!site) return notice('Choose a green deposit');
-  const x=structure?site.x:clamp(point.x,1,extent-1);
-  const z=structure?site.z:clamp(point.z,1,extent-1);
-  // Preserve click order when two waypoints arrive in the same frame.
-  pendingOrder=pendingOrder.then(()=>fetch('./'+command,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({unit:source.id,x,z,replace})})).catch(()=>null);
-  const response=await pendingOrder;
-  if(!response?.ok) return notice('Order rejected');
-  if(replace) source.path=[];
-  if(travel.includes(command)) {
-    source.path.push({point:new T.Vector3(x,height(x,z)+.085,z),command});
-  }
+  const orders=travel.includes(command)
+    ? destinations(squads.active,point,extent,shift)
+    : [...squads.active].map(actor=>({actor,x:structure?site.x:actor.goal.x,z:structure?site.z:actor.goal.z}));
+  // Freeze the membership and destinations on click. Keep the whole group
+  // ahead of the next waypoint, even when the selection changes immediately.
+  pendingOrder=pendingOrder.then(async()=>{
+    for(const {actor,x,z} of orders) {
+      if(actors.get(actor.id)!==actor) continue;
+      const response=await fetch('./'+command,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({unit:actor.id,x,z,replace})}).catch(()=>null);
+      if(!response?.ok) {notice('Order rejected');continue;}
+      if(replace) actor.path=[];
+      if(travel.includes(command)) actor.path.push({point:new T.Vector3(x,height(x,z)+.085,z),command});
+    }
+  });
+  return pendingOrder;
 }
 screen.oncontextmenu=e=>e.preventDefault();
 screen.onpointerdown=e=>{
   if(e.button===2) return issue(pick(e.clientX,e.clientY));
+  if(e.button!==0) return;
   screen.setPointerCapture(e.pointerId);
-  click={x:e.clientX,y:e.clientY,focus:focus.clone(),dragged:false};
+  click={x:e.clientX,y:e.clientY,focus:focus.clone(),dragged:false,box:!action && e.shiftKey};
 };
 function pan(x,y) {
   const angle=.35*(1-clamp((distance-9)/135,0,1));
@@ -222,16 +274,36 @@ screen.onpointermove=e=>{
   if(!click) return;
   const dx=click.x-e.clientX, dy=click.y-e.clientY;
   if(Math.hypot(dx,dy)>4) click.dragged=true;
-  if(click.dragged) {
+  if(click.dragged && click.box) {
+    const box=$('marquee');
+    box.hidden=false;
+    Object.assign(box.style,{left:Math.min(e.clientX,click.x)+'px',top:Math.min(e.clientY,click.y)+'px',
+      width:Math.abs(dx)+'px',height:Math.abs(dy)+'px'});
+  } else if(click.dragged) {
     focus.copy(click.focus);
     pan(dx*distance*.82/innerHeight,dy*distance*1.1/innerHeight);
   }
 };
 screen.onpointerup=e=>{
   if(!click) return;
-  const dragged=click.dragged;
+  const start=click;
   click=null;
-  if(dragged || !me) return;
+  $('marquee').hidden=true;
+  if(!me) return;
+  if(start.dragged) {
+    if(!start.box) return;
+    const inside=[...actors.values()].filter(a=>{
+      if(!mobile(a)) return false;
+      const p=a.mesh.position.clone();
+      p.y+=a.kind==='commander' ? .96 : .3;
+      p.project(camera);
+      const x=(p.x+1)*innerWidth/2,y=(1-p.y)*innerHeight/2;
+      return Math.abs(p.z)<=1 && (x-start.x)*(x-e.clientX)<=0 && (y-start.y)*(y-e.clientY)<=0;
+    });
+    squads.select(inside);
+    selectionChanged();
+    return;
+  }
   const point=pick(e.clientX,e.clientY);
   if(action) return issue(point);
   // Pick the nearest visible owned surface, including the strategic icons.
@@ -252,11 +324,16 @@ screen.onpointerup=e=>{
       if(delta<radius) { radius=delta; picked=a; }
     }
   }
+  if(start.box) {
+    squads.toggle(picked);
+    return selectionChanged();
+  }
   if(!picked && point && selected && !$('pump').hidden && deposits && grid(point,'pump'))
     return issue(point,'pump');
   select(picked);
 };
-screen.onpointercancel=()=>click=null;
+function cancelDrag() {click=null;$('marquee').hidden=true;}
+screen.onpointercancel=cancelDrag;
 screen.addEventListener('wheel',e=>{
   e.preventDefault();
   const hit=pick(e.clientX,e.clientY);
@@ -267,6 +344,20 @@ screen.addEventListener('wheel',e=>{
   desired=newDistance;
 },{passive:false});
 window.onkeydown=e=>{
+  if(/^Digit[1-9]$/.test(e.code) && !e.altKey && !e.metaKey) {
+    e.preventDefault();
+    if(e.repeat) return;
+    const slot=e.code.slice(-1);
+    if(e.ctrlKey) {
+      squads.save(slot);
+      shortcuts();
+    } else recall(slot);
+    return;
+  }
+  if(e.code==='KeyH' && !e.ctrlKey && !e.metaKey) {
+    const tanks=[...actors.values()].filter(a=>mobile(a) && a.kind==='tank');
+    if(tanks.length) {squads.select(tanks);selectionChanged();}
+  }
   if(e.code==='Space') {e.preventDefault();center();}
   if(e.code==='Tab') {e.preventDefault();cycle();}
   if(e.code==='KeyP' && selected && deposits) mode('pump');
@@ -283,7 +374,7 @@ window.onkeydown=e=>{
   keys.add(e.code);
 };
 window.onkeyup=e=>keys.delete(e.code);
-window.onblur=()=>keys.clear();
+window.onblur=()=>{keys.clear();cancelDrag();};
 radar.oncontextmenu=e=>e.preventDefault();
 radar.onpointerdown=e=>{
   const r=radar.getBoundingClientRect();
@@ -322,6 +413,13 @@ function minimap() {
     ctx.fillRect(actor.goal.x*scale-5,actor.goal.z*scale-5,10,10);
   }
 }
+function forget(a) {
+  scene.remove(a.mesh,a.icon);
+  actors.delete(a.id);
+  if(a===me) me=null;
+  if(squads.remove(a)) selectionChanged();
+  else if(squads.groups.size || !$('groups').hidden) shortcuts();
+}
 function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   const kind=!bp?'contact':bp==='uel0101' || bp==='ual0101'?'scout':
     bp==='uel0201' || bp==='ual0201'?'tank':
@@ -333,7 +431,7 @@ function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   const structure=kind==='beacon' || kind==='pump' || kind==='factory' || kind==='generator' || kind==='sentry' || kind==='watchtower';
   let a=actors.get(id);
   if(a && bp!==a.bp) {
-    scene.remove(a.mesh,a.icon);
+    forget(a);
     a=null;
   }
   if(!a) {
@@ -500,10 +598,7 @@ function update(data) {
   $('enemy').hidden=!rival;
   for(const [id,a] of actors) if(a.beat!==frame.beat) {
     if(a.own || data.outcome) effects.burst(a.mesh.position.clone(),a.kind==='commander');
-    scene.remove(a.mesh,a.icon);
-    actors.delete(id);
-    if(a===me) me=null;
-    if(a===selected) select(null);
+    forget(a);
   }
   if(first) center();
 }
@@ -554,6 +649,8 @@ function draw(now) {
   beam.visible=false;
   for(const a of actors.values()) {
     const {mesh,goal,icon}=a;
+    const next=a.path[0];
+    if(next && next.command!=='patrol' && next.point.distanceTo(mesh.position)<1.1) a.path.shift();
     if(a.structure) {
       mesh.scale.y=.12+.88*a.fraction;
       if(mesh.userData.dish && a.fraction>=1) mesh.userData.dish.rotation.y+=dt*1.9;
@@ -602,14 +699,20 @@ function draw(now) {
     const pixels=a.kind==='commander'?25:a.kind==='factory'?18:15;
     icon.scale.setScalar(distance*.83*pixels/innerHeight);
   }
-  outline.visible=!!selected;
-  if(selected) {
-    outline.position.copy(selected.mesh.position); outline.position.y+=.09;
-    outline.scale.setScalar(Math.max(selected.kind==='factory'?3.1:selected.kind==='commander' ? 1 : .6,distance*.016));
-    const next=selected.path[0];
-    if(next && next.command!=='patrol' && next.point.distanceTo(selected.mesh.position)<1.1)
-      selected.path.shift();
+  let index=0;
+  for(const actor of squads.active) {
+    if(index===outlines.length) {
+      const circle=index ? outline.clone() : outline;
+      if(index) scene.add(circle);
+      outlines.push(circle);
+    }
+    const circle=outlines[index++];
+    circle.visible=true;
+    circle.position.copy(actor.mesh.position);
+    circle.position.y+=.09;
+    circle.scale.setScalar(Math.max(actor.kind==='factory'?3.1:actor.kind==='commander' ? 1 : .6,distance*.016));
   }
+  for(;index<outlines.length;index++) outlines[index].visible=false;
   route.visible=reticle.visible=!!selected?.path.length;
   if(route.visible) {
     const points=selected.path.map(item=>item.point);

@@ -216,7 +216,7 @@ class PlayerWindows:
         self.quarry = quarry
         self.controllers = []
         self.http.assets = {}
-        for name in ['index.html', 'hud.css', 'game.js', 'world.js', 'combat.js', 'three.module.js', 'three.core.js']:
+        for name in ['index.html', 'hud.css', 'game.js', 'world.js', 'combat.js', 'squad.js', 'three.module.js', 'three.core.js']:
             directory = ROOT / ('node_modules/three/build' if name.startswith('three.') else 'web')
             kind = {'js': 'text/javascript', 'css': 'text/css', 'html': 'text/html'}[name.split('.')[-1]]
             self.http.assets['' if name == 'index.html' else name] = ((directory / name).read_bytes(), kind)
