@@ -384,6 +384,41 @@ export function sentry(team) {
 }
 
 
+export function beacon(team) {
+  const mast=new T.Group(), dish=new T.Group();
+  const steel=0x465a67, graphite=0x1e303a, ceramic=0xe5e8df;
+  axle(mast,graphite,0,.11,0,.54,.23,.54);
+  axle(mast,team,0,.25,0,.47,.095,.47);
+  axle(mast,steel,0,.51,0,.19,.48,.19);
+  axle(mast,ceramic,0,.78,0,.23,.12,.23);
+  axle(mast,graphite,0,.9,0,.11,.13,.11);
+  for(let i=0;i<4;i++) {
+    const brace=new T.Group();
+    brace.rotation.y=i*PI/2;
+    box(brace,steel,0,.46,.276,.135,.52,.125).rotation.x=-.52;
+    box(brace,team,0,.33,.392,.16,.11,.13);
+    mast.add(brace);
+  }
+  dish.position.y=1.1;
+  box(dish,graphite,0,-.08,-.075,.28,.26,.2);
+  for(let i=-2;i<=2;i++) {
+    const panel=new T.Group();
+    panel.position.set(.21*i,0,.028*i*i);
+    panel.rotation.y=-i*.25;
+    panel.rotation.x=-.37;
+    const h=.44-.042*i*i;
+    box(panel,ceramic,0,0,0,.206,h,.065);
+    box(panel,team,0,0,-.043,.18,h-.035,.033);
+    box(panel,0x83faff,0,0,.038,.195,.036,.015);
+    dish.add(panel);
+  }
+  axle(dish,graphite,0,.055,.18,.021,.42,.021).rotation.x=PI/2-.37;
+  axle(dish,0x83faff,0,.136,.378,.049,.078,.049).rotation.x=PI/2-.37;
+  mast.add(dish);
+  mast.userData={dish};
+  return mast;
+}
+
 export function watchtower(team) {
   const root=new T.Group(),steel=0x455562,base=0x192b36,ivory=0xdedbcc;
   axle(root,base,0,.12,0,.56,.25,.56);
@@ -461,6 +496,7 @@ export function strategicIcon(kind,tint) {
       scout:'M48 5 90 85 48 69 6 85Z',
       contact:'M48 6 90 48 48 90 6 48Z',
       engineer:'M8 48 48 8 88 48 48 88Z',
+      beacon:'M48 5A43 43 0 1 0 48 91A43 43 0 1 0 48 5Z',
       generator:'M15 12H81V84H15Z',
       watchtower:'M48 5 91 60 74 85H22L5 60Z',
       sentry:'M48 6 92 84H4Z',
@@ -473,6 +509,7 @@ export function strategicIcon(kind,tint) {
       scout:'M48 28 61 55 48 50 35 55Z',
       contact:'M30 39Q30 26 48 26Q66 26 66 39L53 55H43V49L54 38H42V39ZM42 60H54V71H42Z',
       engineer:'M40 26H56V40H70V56H56V70H40V56H26V40H40Z',
+      beacon:'M20 40H31A17 17 0 0 0 65 40H76A28 28 0 0 1 54 68V77H42V68A28 28 0 0 1 20 40ZM42 22H54V46H42Z',
       generator:'M50 20H69L52 42H68L35 77 42 54H29Z',
       watchtower:'M24 56 48 28 72 56V73L48 48 24 73Z',
       sentry:'M40 38H56V68H40Z',

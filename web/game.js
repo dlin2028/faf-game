@@ -1,6 +1,6 @@
 import {combat} from './combat.js';
 import * as T from './three.module.js';
-import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, lance, sentry, watchtower, ring, strategicIcon} from './world.js';
+import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, lance, sentry, beacon, watchtower, ring, strategicIcon} from './world.js';
 
 const $=id=>document.getElementById(id);
 const screen=$('field'), radar=$('radar');
@@ -86,7 +86,7 @@ function center() {
 const units={
   commander:['Marshal','Commander'], engineer:['Fitter','Engineer'],
   tank:['Lance','Light tank'], scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
-  watchtower:['Watchtower','Air defense'],
+  beacon:['Beacon','Radar'], watchtower:['Watchtower','Air defense'],
   factory:['Foundry','Land factory'], generator:['Dynamo','Generator']
 };
 const travel=['move','engage','patrol'];
@@ -325,11 +325,12 @@ function minimap() {
 function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   const kind=!bp?'contact':bp==='uel0101' || bp==='ual0101'?'scout':
     bp==='uel0201' || bp==='ual0201'?'tank':
+    bp?.endsWith('3101')?'beacon':
     bp?.endsWith('2104')?'watchtower':
     bp?.endsWith('1103')?'pump':bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':
     bp?.endsWith('0101') || bp?.endsWith('0102')?'factory':
     bp?.endsWith('0105')?'engineer':'commander';
-  const structure=kind==='pump' || kind==='factory' || kind==='generator' || kind==='sentry' || kind==='watchtower';
+  const structure=kind==='beacon' || kind==='pump' || kind==='factory' || kind==='generator' || kind==='sentry' || kind==='watchtower';
   let a=actors.get(id);
   if(a && bp!==a.bp) {
     scene.remove(a.mesh,a.icon);
@@ -338,7 +339,7 @@ function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   if(!a) {
     if(structure) ground.userData.clearSite(x,z,kind==='factory'?4:2.25);
     const tint=kind==='contact'?0xffd966:ally?0x57aaff:colors[own?seat:1-seat];
-    const model={pump,sentry,watchtower,tank:lance,scout:kite,contact:()=>new T.Group(),factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
+    const model={pump,sentry,beacon,watchtower,tank:lance,scout:kite,contact:()=>new T.Group(),factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
     const mesh=model(tint,bp?.startsWith('ual')), icon=strategicIcon(kind,tint);
     mesh.position.set(x,y,z);
     mesh.rotation.y=structure?0:own && seat===0 ? .86 : -.86;
@@ -555,6 +556,7 @@ function draw(now) {
     const {mesh,goal,icon}=a;
     if(a.structure) {
       mesh.scale.y=.12+.88*a.fraction;
+      if(mesh.userData.dish && a.fraction>=1) mesh.userData.dish.rotation.y+=dt*1.9;
       if(mesh.userData.piston && a.fraction>=1) mesh.userData.piston.position.y=.16*Math.sin(now*.005+a.goal.x);
       if(mesh.userData.fan && a.fraction>=1) mesh.userData.fan.rotation.y+=dt*3.5;
       if(a.kind==='factory') {

@@ -12,9 +12,9 @@ from tools.lockstep import ROOT, require
 
 # Measured with the original game on unmodified server 3b137b2cb. Beat
 # zero is checked separately because it includes the role's catalog.
-LAST = 1299
+LAST = 1608
 DRAIN = 8
-GAMEPLAY = "0eb72535edabb0fd0e0aa3d5a765a824d6634229474d699ae6b24b6be4e3f4ea"
+GAMEPLAY = "bc44aa5f853e9a1b7213a70381c226c3ac6af5bba080c21029a94743f0eb38ac"
 
 
 def verify_trace(peer, role, reference):
@@ -62,6 +62,16 @@ def check_captures(peer):
         ("uab1101", 81.5, 63.5): (2, 7, 1196),
         ("uab1101", 81.5, 65.5): (2, 5, 1264),
         ("ueb0101", 41.5, 64.5): (1, 12, 1290),
+        ("ueb1101", 48.5, 63.5): (1, 12, 1312),
+        ("uab0101", 76.5, 64.5): (2, 11, 1376),
+        ("uab1101", 83.5, 63.5): (2, 11, 1399),
+        ("uab1101", 83.5, 65.5): (2, 11, 1421),
+    }
+    removed = {("uab1101", 81.5, 63.5): 1436}
+    # The two factories are working on different hulls when taken.
+    bays = {
+        ("uel0105", 41.5, 64.8): (1, 1289),
+        ("ual0201", 76.5, 64.9): (2, 1375),
     }
     ownership = {}
     unfinished = []
@@ -71,10 +81,12 @@ def check_captures(peer):
             foreign = "uab" if army % 2 else "ueb"
             for tick in range(LAST + 1):
                 frame = json.loads(next(stream))
+                require(frame["beat"] == tick, "view jumped over a simulation tick")
                 for u in frame["own"]:
-                    if 1289 <= tick and u[1] == "uel0105" and u[2] == 41.5 and u[4] == 64.8 and 0 < u[7] < 1:
-                        unfinished.append((army, tick))
                     site = (u[1], u[2], u[4])
+                    if site in bays and tick >= bays[site][1]:
+                        require(0 < u[7] < 1, "expected a partially built unit")
+                        unfinished.append((site, army, tick))
                     if u[1].startswith(foreign):
                         require(site in expected, f"unexpected transfer at {site}")
                     if site in expected and tick >= expected[site][2] - 1:
@@ -83,8 +95,10 @@ def check_captures(peer):
     for site, (old, new, tick) in expected.items():
         require(ownership.get((site, tick - 1)) == [old], f"original owner missing at {site}")
         for t in range(tick, LAST + 1):
-            require(ownership.get((site, t)) == [new], f"incorrect owner at {site} on tick {t}")
-    require(unfinished == [(1, 1289)], "factory capture failed to cancel the unfinished engineer")
+            owners = [new] if t < removed.get(site, LAST + 1) else []
+            require(ownership.get((site, t), []) == owners, f"incorrect owner at {site} on tick {t}")
+    require(sorted(unfinished) == sorted((site, *state) for site, state in bays.items()),
+            "factory capture failed to cancel the unfinished engineer or tank")
 
 
 if __name__ == "__main__":

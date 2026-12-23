@@ -129,6 +129,7 @@ end
 local function lightRail(site,station)
     local p=station:GetPosition(rail(site))
     local light=site:CreateProjectile(Foundation,0,0,0)
+    site.railLight=light
     light:SetCollision(false)
     light:SetMaxHealth(1)
     light:SetHealth(site,1)
@@ -141,6 +142,7 @@ local function lightRail(site,station)
     end
     coroutine.yield(5)
     if not light:BeenDestroyed() then light:Destroy() end
+    site.railLight=nil
 end
 
 function Dock(site,station)

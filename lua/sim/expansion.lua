@@ -30,6 +30,7 @@ local function monitor(brain)
                              brain:GetEconomyIncome('ENERGY'),brain:GetEconomyRequested('ENERGY')}
         slot=math.mod(slot,50)+1
         if GetGameTick()==perimeter then
+            brain.hasYard=brain:GetCurrentUnits(categories.FACTORY)>0
             local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
             brain.hostile=brain:GetThreatAtPosition(home,10,true,'AntiSurface')>0
             perimeter=perimeter+period
@@ -325,18 +326,20 @@ end
 
 -- A worker on the assembly rail reserves the site before rollout.
 -- A worker already at home can start the path check on the same tick.
-local function radar(brain,unit,spec,rollout)
+-- A third engineer can reserve a radar or a home defense as it rolls
+-- off the line. Let the engine finish the initial approach to that site.
+local function tower(brain,unit,blueprint,rollout)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
-    local ids={spec.radar}
+    local ids={blueprint}
     local id=ids[Random(1,table.getn(ids))]
     ForkThread(function()
         local at={home[1],home[3]+3,0}
+        if rollout and not brain:CanBuildStructureAt(id,world(at)) then at[1]=at[1]+2 end
         IssueClearCommands({unit})
         unit.forwardSite=at
         clearSite(brain,unit,world(at))
         brain:BuildStructure(unit,id,at,false)
-        if rollout then coroutine.yield(60) end
-        continueBuild(brain,unit,id)
+        if not rollout then continueBuild(brain,unit,id) end
     end)
 end
 
@@ -356,17 +359,10 @@ local function defend(brain,unit,spec)
         if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
         mass,energy=efficiency(brain)
         if mass<1.5 or energy<1.5 then return end
-        radar(brain,unit,spec)
+        tower(brain,unit,spec.radar)
         return
     end
-    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
-    local sites={{home[1],home[3]+3,0}}
-    local pos=sites[Random(1,table.getn(sites))]
-    IssueClearCommands({unit})
-    unit.forwardSite=pos
-    clearSite(brain,unit,world(pos))
-    brain:BuildStructure(unit,spec.flak,pos,false)
-    continueBuild(brain,unit,spec.flak)
+    tower(brain,unit,spec.flak)
 end
 
 local function produce(station,brain,spec)
@@ -404,7 +400,6 @@ local function workshop(brain,unit,id)
     if not offset then return end
     local at={here[1]+offset[1],here[3]+offset[2],0}
     unit.forwardSite=at
-    unit.expedition=id
     unit.contest=contest
     IssueClearCommands({unit})
     clearSite(brain,unit,world(at))
@@ -450,12 +445,16 @@ function Deploy(unit,station)
     end
     if unit:GetBlueprint().BlueprintId==spec.engineer then
         local mass,energy=efficiency(brain)
-        if station.delivered==3 and brain.advanceParties==1 and mass>1.5 and energy>1.5 then
-            radar(brain,unit,spec,true)
+        local yards=brain:GetCurrentUnits(categories.FACTORY)
+        local radar=brain.advanceParties==1 and brain.basePriority==100 and
+                    brain.buildPriority==98 and mass>1.5 and energy>1.5
+        local flak=yards>1 and mass>.8 and energy>1.05
+        if station.delivered==3 and (radar or flak) then
+            tower(brain,unit,flak and spec.flak or spec.radar,true)
             explore=true
-        elseif station.delivered>3 and HasSurplus(brain) and brain:GetCurrentUnits(categories.FACTORY)<2 then
-            local choices={spec.land,spec.air}
-            local job=choices[Random(1,2)]
+        elseif station.delivered>=3 and HasSurplus(brain) and yards<2 then
+            local choices=brain.buildPriority==100 and {spec.land} or {spec.land,spec.air}
+            local job=choices[Random(1,table.getn(choices))]
             ForkThread(workshop,brain,unit,job)
             explore=true
         elseif explore then
@@ -489,5 +488,7 @@ end
 function HasSurplus(brain)
     if not brain.samples then return false end
     local m,e=efficiency(brain)
-    return m>1.5 and e>1.1
+    -- The fifty single-precision additions can put an exactly balanced
+    -- 3:2 ratio a few millionths above the threshold.
+    return m>1.5+1e-5 and e>1.1
 end

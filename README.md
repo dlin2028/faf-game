@@ -1351,18 +1351,31 @@ changes on transfer, and a later unit can reuse the old ID.
 | 1,196 | Aeon generator | 2 | 7 |
 | 1,264 | Aeon generator | 2 | 5 |
 | 1,290 | UEF land factory | 1 | 12 |
+| 1,312 | Damaged UEF generator | 1 | 12 |
+| 1,376 | Aeon land factory | 2 | 11 |
+| 1,399 | Aeon generator | 2 | 11 |
+| 1,421 | Aeon generator | 2 | 11 |
 
-The unfinished engineer inside the factory disappears when it changes
-hands. Both UDP streams must include every checksum through tick 1,291.
-The peers run eight more ticks for packet delivery. The test also checks
-the extra packets, both simulations and all sixteen replay views. Every
-gameplay checksum through tick 1,299 must match the unmodified reference
-server. The opening ends at a scheduled stop with no winner.
+Capturing a factory cancels its unfinished unit. The test checks an engineer
+in the UEF factory and a light tank in the Aeon one. Army 7 loses its
+captured generator at tick 1,436. Each other transfer must persist through
+the end of the run.
 
-A separate full reference run reached an Aeon win after 3,406 ticks.
-The independent replay diverges at tick 1,312 during defense orders.
-Later factory production after a capture and full commander elimination
-with sixteen in-engine bots remain open.
+Both UDP streams must include every checksum through tick 1,600. The peers
+run eight more ticks for packet delivery. The test also checks extra packets,
+both simulations and all sixteen replay views. Every gameplay checksum
+through tick 1,608 must match the unmodified reference server. The opening
+ends at a scheduled stop with no winner.
+
+To check radar selection in a recorded frame, pass the printed pair directory
+to `node tests/capture_browser.mjs RUN_DIRECTORY`. It loads army 8 at tick
+1,608 in Chrome and saves `beacon.png` in that directory. This rendering test
+uses a saved view and sends no live orders.
+
+A separate full reference run reached an Aeon win after 3,406 ticks. The
+independent replay first diverges at tick 1,618 when army 9 orders another
+land factory on the reference side. Sustained factory production and full
+commander elimination with sixteen in-engine bots remain open.
 
 ## Quarry economic victory with sixteen native AI players
 

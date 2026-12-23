@@ -67,7 +67,7 @@ function registerIndustry(faction)
         Economy={BuildCostEnergy=720,BuildCostMass=80,BuildTime=80,MaintenanceConsumptionPerSecondEnergy=20},
         General={UnitName='Beacon',Category='Intel'},
         Intel={VisionRadius=20,RadarRadius=115},
-        StrategicIconName='icon_structure1_radar',
+        StrategicIconName='icon_structure1_intel',
         SizeX=uef and .6 or .5,SizeY=uef and 1.25 or 1.35,SizeZ=uef and .3 or .5,CollisionOffsetY=-.25,
         Footprint={SizeX=1,SizeZ=1},
         Physics={MotionType='RULEUMT_None',BuildOnLayerCaps={LAYER_Land=true},FlattenSkirt=true,

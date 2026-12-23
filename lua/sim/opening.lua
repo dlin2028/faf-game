@@ -40,7 +40,7 @@ local function restart(brain,unit,spec)
     local released=brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
     if not released then coroutine.yield(10) end
     local recovery=not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
-    if recovery and brain.buildPriority~=100 then
+    if recovery and (brain.buildPriority~=100 or brain:GetCurrentUnits(categories.FACTORY)>1) then
         local jobs={spec.generator}
         local origin=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
         local at={origin[1],origin[3]+3,0}
@@ -54,7 +54,9 @@ local function restart(brain,unit,spec)
     end
     if not urgent and not released and not recovery then coroutine.yield(50) end
     if not possible() then return end
-    while not recovery and factoryReady() and not industry.HasSurplus(brain) do
+    -- A captured yard remains on the last perimeter survey until the
+    -- next pass. A new one is available as soon as it finishes.
+    while not recovery and (factoryReady() or brain.hasYard) and not industry.HasSurplus(brain) do
         if not unit.freeAt then return end
         coroutine.yield(50)
         if not possible() then return end
@@ -62,7 +64,7 @@ local function restart(brain,unit,spec)
     local choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
     -- An air opening with a single surviving yard first restores
     -- ground production. Other rebuilds can pick either yard.
-    if recovery then choices={spec.land} end
+    if recovery or (brain.buildPriority==100 and factoryReady()) then choices={spec.land} end
     local id=choices[Random(1,table.getn(choices))]
     ForkThread(function()
         local home=unit:GetPosition()
@@ -274,15 +276,18 @@ end
 -- the enemy structure survey to sectors with friendly construction, then
 -- rank those sectors again by current total threat. The survey is stale
 -- by the time a response is issued, especially after a builder is lost.
-local function distress(brain,unit,crew)
+local function sector(x)
+    return 32*math.floor(x/32+.5)-16
+end
+
+local function distress(brain,unit,crew,center)
     local p=unit:GetPosition()
     local nearby=false
     local reach=brain.advanceParties==1 and 40 or 35
-    local best,level=nil,1
+    local best,level=nil,center and 0 or 1
     for _,structure in ipairs(brain:GetListOfUnits(categories.STRUCTURE,false)) do
         local pos=structure:GetPosition()
-        local x=32*math.floor(pos[1]/32+.5)-16
-        local z=32*math.floor(pos[3]/32+.5)-16
+        local x,z=sector(pos[1]),sector(pos[3])
         local dx,dz=x-p[1],z-p[3]
         if dx*dx+dz*dz<reach*reach then
             for _,report in ipairs(brain.enemyBases or {}) do
@@ -290,7 +295,7 @@ local function distress(brain,unit,crew)
             end
         end
         local threat=brain:GetThreatAtPosition({x,0,z},0,true,'Overall')
-        if threat>level then
+        if threat>level and (not center or VDist2(x,z,center[1],center[3])<40) then
             level=threat
             best={x,GetSurfaceHeight(x,z),z}
         end
@@ -316,13 +321,13 @@ local function aid(brain,leader)
     local site=brain.incursion
     if not site then return end
     local crew={}
-    if brain.garrison then
+    if brain.garrison or brain:GetCurrentUnits(categories.FACTORY)>1 then
         -- During an active alarm, a worker still leaving the factory
         -- stays with its current job. An idle garrison can be recalled.
         local available=not leader.freeAt or leader.freeAt<GetGameTick()
         if available and not leader.projects and leader:IsIdleState() then table.insert(crew,leader) end
-        for _,u in ipairs(brain.garrison) do
-            if not u:BeenDestroyed() and u:GetHealth()>0 and
+        for _,u in ipairs(brain.garrison or {}) do
+            if not u:BeenDestroyed() and u:GetHealth()>0 and not u.forwardSite and not u.underway and
                (available or table.getn(u:GetCommandQueue())==0) then
                 table.insert(crew,u)
             end
@@ -342,7 +347,13 @@ local function aid(brain,leader)
     -- A simultaneous call sends both orders in this sequence. The home
     -- order replaces the return leg even if the destination is identical.
     call('fieldAlarm',brain.outpost)
-    call('homeAlarm',Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position)
+    -- A remote outpost has its own alarm. Restrict the second survey
+    -- to the home sector when the first call was more than two cells away.
+    local center=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    if VDist2(site[1],site[3],center[1],center[3])>64 then
+        site=distress(brain,leader,true,center)
+    end
+    if site then call('homeAlarm',center) end
 end
 
 local function respond(brain,unit)
@@ -350,7 +361,11 @@ local function respond(brain,unit)
         coroutine.yield(70)
         if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
         aid(brain,unit)
-        if not unit.responding and brain.outpost and unit.freeAt and GetGameTick()>=unit.freeAt and unit:IsIdleState() then
+        -- When a lone outpost is contested, an unescorted commander
+        -- answers on release from defense duty. Otherwise stay at home.
+        local ready=not brain.hostile or brain.advanceParties~=1 or unit.freeAt==GetGameTick()
+        if ready and not brain.garrison and not unit.responding and brain.outpost and
+           unit.freeAt and GetGameTick()>=unit.freeAt and unit:IsIdleState() then
             local site=distress(brain,unit)
             if site then
                 IssueClearCommands({unit})

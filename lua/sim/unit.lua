@@ -427,7 +427,10 @@ function methods:OnHealthChanged(now, before)
     local count = factory and factory.count or (vehicle and 1 or 2)
     -- The lowest band on an Aeon land yard emits three plumes per
     -- damaged socket. Each vent choice advances the simulation RNG.
-    if bp.BlueprintId=='uab0101' and before==.25 then variants=plumes[.50] end
+    if bp.BlueprintId=='uab0101' then
+        if before==.75 then variants=plumes[.75] end
+        if before==.25 then variants=plumes[.50] end
+    end
     local sockets = factory and factory.points or points or self:GetBoneCount()
     for n=1,count do
         local group = Random(1,2) == 1 and variants or {'sparks'}
@@ -473,6 +476,7 @@ function methods:OnDecayed()
 end
 
 function methods:OnDestroy()
+    if self.railLight and not self.railLight:BeenDestroyed() then self.railLight:Destroy() end
     if self.product and not self.product:BeenDestroyed() and self.product:GetFractionComplete()<1 then
         self.product:Destroy()
     end
@@ -569,8 +573,17 @@ function methods:OnStartCapture()
     self.captureSound=anchor(self)
 end
 
+-- Clearing the engineer queue after a capture can itself end a reclaim
+-- on the same tick. Resurvey just once for the two callbacks.
+local function rescan(unit)
+    if unit.contest and unit.cleared~=GetGameTick() then
+        unit.cleared=GetGameTick()
+        ForkThread(unit.contest,unit,true)
+    end
+end
+
 function methods:OnStopCapture()
-    if self.contest then ForkThread(self.contest,self,true) end
+    rescan(self)
     restoreWeapon(self)
     if self.captureSound then
         self.captureSound:Destroy()
@@ -597,11 +610,8 @@ function methods:OnStartReclaim(target)
     end)
 end
 
-function methods:OnStopReclaim(other)
-    if self.expedition and (not other or not self.reassigned) then
-        self.reassigned=true
-        ForkThread(self.contest,self,true)
-    end
+function methods:OnStopReclaim()
+    rescan(self)
     if self.arm and EntityCategoryContains(categories.COMMAND,self) then
         moho.manipulator_methods.Disable(self.arm)
     end
