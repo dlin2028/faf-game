@@ -245,18 +245,21 @@ pilot controls the other network seat using its own army observations.
 
 ```sh
 python3 tests/quarry_network.py
+python3 tests/quarry_network.py --allies easy
 python3 tests/lan_match.py --quarry --pair ir
 python3 tests/lan_match.py --quarry --pair ri
 node tests/quarry_browser.mjs ir
 python3 tests/ai_divergence.py
 ```
 
-The network regression uses two mining pilots and fourteen native Rush
-bots. At seed 91, all four pairings (`rr`, `ii`, `ir`, `ri`) finished 15–16
+The default network regression uses two mining pilots and fourteen native
+Rush bots. At seed 91, all four pairings (`rr`, `ii`, `ir`, `ri`) finished 15–16
 at tick 809. It verifies eight construction commands, both histories,
 all 811 ticks including the closing packet and all sixteen replay views.
 The test also recounts completed pumps in the army views and compares
-the results and score history with the map's verdict. The separate
+the results and score history with the map's verdict. With `--allies easy` the suite
+uses seed 841. All four pairings finished 11–16 at tick 898 and agreed
+for all 900 ticks. The separate
 [all-native test](#quarry-economic-victory-with-sixteen-native-ai-players)
 uses no pilots. These victories cover economic play. Moving into combat
 with original commander geometry can still cause a desync.
@@ -584,7 +587,7 @@ python3 tests/quarry.py
 python3 tests/quarry.py --compare ../game
 ```
 
-The suite plays and replays two complete 8v8 games. Each uses a single
+The suite plays and replays four complete 8v8 games. Each uses a single
 native simulation with sixteen in-engine AI armies and no human command
 sources. The optional comparison runs each game again with the installed
 AI on a separate server. It verifies the two native catalogs separately,
@@ -595,7 +598,14 @@ elimination benchmark below remains a separate test.
 | Seed | First army | Other armies | Sides | Final score | Decision tick |
 | --- | --- | --- | --- | --- | --- |
 | 91 | Adaptive | Rush | UEF vs Aeon | 15–18 | 898 |
+| 127 | Easy | Rush | UEF vs Aeon | 15–18 | 898 |
 | 311 | Rush | Adaptive | Aeon vs UEF | 17–14 | 898 |
+| 841 | Easy | Easy | UEF vs Aeon | 8–16 | 902 |
+
+The Easy commander places a third generator after its first factory
+and before its first extractor. On a map with available deposits, the
+first engineer also claims a pump site. The order matters even when a
+different construction plan would produce the same final score.
 
 ## Standalone 8v8 AI opening
 

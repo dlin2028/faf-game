@@ -40,8 +40,9 @@ def check_base(frames, personality, scenario):
         for u in frame["own"]:
             if u[1] == engineer:
                 production.setdefault(u[0], []).append((frame["tick"], u))
-    second_exit = 908 if personality == "easy" else 889
-    third_start = second_exit + (20 if scenario == "delta" and personality != "easy" else 39)
+    slow = personality == "easy" and scenario == "basin"
+    second_exit = 908 if slow else 889
+    third_start = second_exit + (20 if scenario == "delta" else 39)
     count = 3 if frames[-1]["tick"] >= third_start else 2
     require(len(production) == count, "wrong engineer count")
     first, second, *later = production.values()
@@ -50,7 +51,7 @@ def check_base(frames, personality, scenario):
     require(frames[739]["eco"]["max"] == [740, 4000], "missing engineer storage")
     require(first[-1][1][7] == 1, "unfinished first engineer")
     require(first[-1][1][2:5] != first[0][1][2:5], "engineer stayed in factory")
-    start = 778 if personality == "easy" else 759
+    start = 778 if slow else 759
     require(second[0][0] == start and second[0][1][7] == 0, "wrong second engineer start")
     require(second[-1][1][7] > 0.4, "second engineer production stalled")
     if later:

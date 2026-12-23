@@ -14,9 +14,13 @@ from tools.bot_game import ENGINE, ROOT, bot_game, digests, require
 # Native reference server traces, excluding each installation's catalog at beat 0.
 # Both teams start at zero. Some pumps can finish during the same simulation tick.
 CASES = {
-    91: ((1, 2), "adaptive", "rush", (15, 18),
+    91: ((1, 2), "adaptive", "rush", (15, 18), 898,
          "b076f0552a325d2b5310b9dd65bbe1f1468f041f28b7bbabcb0a5355f11b0fd7"),
-    311: ((2, 1), "rush", "adaptive", (17, 14),
+    127: ((1, 2), "easy", "rush", (15, 18), 898,
+          "ede33c270ef509c885324b303e4cc9676649bdf85e764143fa8b2abca4f8ac99"),
+    841: ((1, 2), "easy", "easy", (8, 16), 902,
+          "e6bb05cc826a599e03ea0882d68a683c6838ba8a2d202341e3e49916185a5a09"),
+    311: ((2, 1), "rush", "adaptive", (17, 14), 898,
           "6f08b57e536d7dbc9b7a2160c3b0900e2cae400c50c6c35a655476502a15e5d7"),
 }
 
@@ -32,22 +36,22 @@ def scores(log):
 
 
 def check(server, reference, seed, independent):
-    factions, lead, others, final, baseline = CASES[seed]
+    factions, lead, others, final, tick, baseline = CASES[seed]
     rules = catalog.verify("i" if independent else "r", ROOT if independent else reference)
     run = bot_game(server, reference, "quarry", seed, factions, lead, others, independent=independent)
     record = json.loads((run / "verified.json").read_bytes())
-    require(record["ended"] and record["tick_count"] == 899, "wrong ending")
+    require(record["ended"] and record["tick_count"] == tick + 1, "wrong ending")
     history = scores(run / "out/server.log")
     require(history == scores(run / "replay/sim.log"), "score changes did not reproduce")
-    require(history[-1] == (*final, 898), "wrong score or timing")
+    require(history[-1] == (*final, tick), "wrong score or timing")
     winner = final.index(max(final))
-    expected = [[i+1, "victory" if i % 2 == winner else "defeat", 898] for i in range(16)]
+    expected = [[i+1, "victory" if i % 2 == winner else "defeat", tick] for i in range(16)]
     require(record["results"] == expected, "wrong team results")
-    trace = digests(run / "digests", 898)
+    trace = digests(run / "digests", tick)
     require(trace[0] == rules, "wrong catalog")
-    rows = "".join(f"{n} {trace[n]}\n" for n in range(1, 899))
+    rows = "".join(f"{n} {trace[n]}\n" for n in range(1, tick + 1))
     require(sha256(rows.encode()).hexdigest() == baseline, "Quarry gameplay drift")
-    print(f"PASS 16 native bots at seed {seed}, team {winner+1} won {final}, 899 ticks")
+    print(f"PASS 16 native bots at seed {seed}, team {winner+1} won {final}, {tick + 1} ticks")
     return trace[1:], history, expected
 
 

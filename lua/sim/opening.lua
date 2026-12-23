@@ -48,6 +48,7 @@ local function survey(brain, unit, spec, easy)
     end
     power(2)
     reserve('Factory',spec.land)
+    if easy then power(1) end
     brain.expansion = {}
     for n=1,(easy and 1 or 2) do
         if not reserve('T1Resource',spec.extractor) then
@@ -57,7 +58,6 @@ local function survey(brain, unit, spec, easy)
             for i=8,1,-1 do table.insert(order,table.remove(headings,Random(1,i))) end
             table.insert(brain.expansion,order)
         end
-        if easy then power(1) end
     end
     power(easy and 4 or 2)
     reserve('Factory',brain.buildPriority == 100 and spec.air or spec.land)

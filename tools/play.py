@@ -247,7 +247,7 @@ if __name__ == '__main__':
     maps = parser.add_mutually_exclusive_group()
     maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
     maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
-    parser.add_argument('--allies', choices=['adaptive', 'rush'], help='add a native AI teammate to each side')
+    parser.add_argument('--allies', choices=['adaptive', 'rush', 'easy'], help='add a native AI teammate to each side')
     parser.add_argument('--style', choices=['charge','builder','mining'])
     parser.add_argument('--seed', type=int, default=127)
     parser.add_argument('--factions', nargs=2, choices=[1,2], type=int, default=(1,2))
@@ -257,6 +257,8 @@ if __name__ == '__main__':
     parser.add_argument('--last', type=int, default=6000)
     parser.add_argument('--pace', type=int, default=100)
     args = parser.parse_args()
+    if args.allies == 'easy' and not args.quarry:
+        parser.error('Easy allies are supported in Quarry')
     if args.quarry:
         if 'd' in args.pair or args.style not in (None, 'mining'):
             parser.error('Quarry uses the original geometry on reference seats and mining pilots')

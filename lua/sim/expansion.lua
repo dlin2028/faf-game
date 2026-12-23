@@ -110,18 +110,18 @@ function Deploy(unit,station)
     if army.Human then return end
     station.delivered=(station.delivered or 0)+1
     local spec=Commanders[army.Faction]
-    local easy=army.AIPersonality=='easy'
     if station.delivered>3 then return end
     -- Send up to two advance parties when the survey found no deposits.
-    local survey=table.getn(brain.expansion or {})==0
-    local explore=survey or station.delivered==1 or (station.delivered==2 and nextBase(brain))
-    if not easy and explore then
+    local deposits=table.getn(brain.expansion or {})==0
+    local explore=deposits or (army.AIPersonality~='easy' and
+        (station.delivered==1 or (station.delivered==2 and nextBase(brain))))
+    if explore then
         local plans={task}
         ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
     end
-    local advance=station.delivered==1 or station.delivered==2 and explore
+    local advance=explore and station.delivered<=2
     ForkThread(function()
-        coroutine.yield((not easy and advance) and 20 or 39)
+        coroutine.yield(advance and 20 or 39)
         if station:BeenDestroyed() then return end
         local orders={spec.engineer}
         IssueBuildFactory({station},orders[Random(1,table.getn(orders))],1)

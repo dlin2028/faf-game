@@ -106,11 +106,13 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
     parser.add_argument('--pair', choices=['ii','rr','ri','ir','di','id'])
-    parser.add_argument('--allies', choices=['adaptive', 'rush'])
+    parser.add_argument('--allies', choices=['adaptive', 'rush', 'easy'])
     maps = parser.add_mutually_exclusive_group()
     maps.add_argument('--quarry', action='store_true')
     maps.add_argument('--front', action='store_true')
     args = parser.parse_args()
+    if args.allies == 'easy' and not args.quarry:
+        parser.error('Easy allies are supported in Quarry')
     if args.front or args.quarry:
         args.allies = args.allies or 'rush'
     suite = ['ii', 'di', 'id'] if args.front else ['ii','rr','ri','ir','di','id']
