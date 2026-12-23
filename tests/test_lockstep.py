@@ -3,12 +3,16 @@ import unittest
 from pathlib import Path
 
 from tools.lockstep import ROOT, check_verdict, digests, recording
+from tools.rig import skeleton
 from tools.terrain import basin, terrain
 
 
 class LockstepTests(unittest.TestCase):
     def test_terrain_is_reproducible(self):
         self.assertEqual((ROOT / 'maps/basin/basin.scmap').read_bytes(), terrain(128, basin))
+
+    def test_rig_is_reproducible(self):
+        self.assertEqual((ROOT / 'lua/marshal.scm').read_bytes(), skeleton())
 
     def test_truncation(self):
         with self.assertRaises(ValueError):

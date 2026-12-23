@@ -11,8 +11,8 @@ const browser = await chromium.launch({
   channel:'chrome', headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']
 });
-const last = 250;
-const child = spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',String(last)],
+const last = 490;
+const child = spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',String(last),'--pace','65'],
                     {stdio:['ignore','pipe','inherit']});
 const done = once(child,'close');
 const lines = createInterface({input:child.stdout})[Symbol.asyncIterator]();
@@ -38,9 +38,23 @@ try {
   const coords = await Promise.all(pages.map(p=>p.locator('#coords').textContent()));
   await one.waitForTimeout(850);
   await one.screenshot({path:run+'/landing.png'});
-  await one.mouse.click(975,360,{button:'right'});
+  await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
+  await one.locator('#build').click();
+  await one.mouse.move(957,471);
+  await one.waitForTimeout(300);
+  await one.mouse.click(957,471);
+  await two.keyboard.press('b');
+  await two.mouse.click(431,358);
+  await Promise.all(pages.map(p=>p.locator('#work').waitFor({state:'visible',timeout:5000})));
+  await one.waitForTimeout(3900);
+  await one.screenshot({path:run+'/foundation.png'});
+  await Promise.all(pages.map(p=>p.waitForFunction(()=>document.querySelector('#de').textContent==='+40',
+    null,{timeout:12000})));
+  await one.waitForTimeout(800);
+  await one.screenshot({path:run+'/dynamo.png'});
+  await one.mouse.click(810,265,{button:'right'});
   await two.keyboard.press('m');
-  await two.mouse.click(285,410);
+  await two.mouse.click(405,545);
   await Promise.all(pages.map((p,i)=>p.waitForFunction(start=>
     document.querySelector('#coords').textContent!==start,coords[i],{timeout:7500})));
   await one.waitForTimeout(550);
@@ -66,7 +80,7 @@ try {
   assert.deepEqual(await done,[0,null]);
   const report = JSON.parse(await readFile(run+'/report.json','utf8'));
   assert.equal(report.ticks,last+1);
-  assert.equal(report.commands,3);
+  assert.equal(report.commands,5);
   assert.equal(report.differences,0);
   assert.deepEqual(report.desync_reports,[0,0]);
 } finally {

@@ -132,7 +132,7 @@ def audit_peer(p, i, last, seed, armies, interactive):
     trace = digests(p / 'digests', last)
     log = (p / 'stdout').read_text()
     sim = (p / 'sim.log').read_text(errors='replace')
-    require(not re.search(r'Fault running lua|Fault in file /lua/RuleInit|Fault in lua|BeginSession\(\) choked|Error calling', sim),
+    require(not re.search(r'SCR_LuaDoFileConcat:.*failed|Script module .* is not defined|Fault running lua|Fault in file /lua/RuleInit|Fault in lua|BeginSession\(\) choked|Error calling', sim),
             f'{p}: runtime Lua failure')
     reports = int(re.search(r'desync-reports=(\d+)', log)[1])
     require('crash=False' in log and 'timeout=True' not in log, f'{p}: abnormal end')

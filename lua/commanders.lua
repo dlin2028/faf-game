@@ -1,8 +1,12 @@
 -- Interoperable blueprint keys and measured commander properties by faction.
 Commanders = {
-    { id='uel0001', hull=12000, regen=10, height=2, reserveTick=5 },
-    { id='ual0001', hull=11000, regen=10, height=2, reserveTick=2 },
-    { id='url0001', hull=10000, regen=15, height=2.2, reserveTick=2 },
-    { id='xsl0001', hull=11500, regen=10, height=2.2, reserveTick=2 },
+    { id='uel0001', generator='ueb1101', hull=12000, regen=10, height=2, reserveTick=5 },
+    { id='ual0001', generator='uab1101', hull=11000, regen=10, height=2, reserveTick=2 },
+    { id='url0001', generator='urb1101', hull=10000, regen=15, height=2.2, reserveTick=2 },
+    { id='xsl0001', generator='xsb1101', hull=11500, regen=10, height=2.2, reserveTick=2 },
 }
 Arrival = '/effects/entities/unitteleport01/unitteleport01_proj.bp'
+Foundation = '/effects/entities/aeonbuildeffect/aeonbuildeffect01_proj.bp'
+Seam = '/effects/entities/uefbuild/uefbuild01_proj.bp'
+Plane = '/effects/entities/uefbuildeffect/uefbuildeffect02_proj.bp'
+Frame = '/effects/entities/uefbuildeffect/uefbuildeffect03_proj.bp'

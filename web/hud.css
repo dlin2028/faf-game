@@ -42,3 +42,8 @@ kbd{position:absolute;right:6px;top:4px}
 #tip{position:absolute;bottom:135px;left:50%;transform:translateX(-50%);background:#08151cb8;border-radius:15px;font-size:12px;white-space:nowrap;padding:7px 16px;pointer-events:none}
 [hidden]{display:none!important}
 @media(max-width:850px){header{left:8px;right:8px;top:8px}.ident,.clock,.stocks{padding:8px;gap:8px}label,.status span,.ident svg{display:none}.stocks>div{grid-template-columns:14px auto 33px}aside{left:8px;bottom:8px}#selection{left:auto;right:8px;bottom:8px;transform:none}.unit{min-width:110px;padding:2px}button{width:63px}#tip{display:none}}
+#work{display:flex;align-items:center;gap:12px;position:absolute;top:86px;left:20px;padding:10px 14px;font-size:13px}
+#work b{font:600 12px ui-monospace,monospace;color:var(--team)}
+#work meter{width:95px;height:5px}
+#work meter::-webkit-meter-optimum-value{background:var(--team)}
+@media(max-width:960px){#selection{left:auto;right:12px;transform:none}#work{top:72px}}

@@ -54,18 +54,16 @@ constexpr auto independent = "{pins['i']['rules']}";
 """)
         live = source.parents[1] / 'headless/LiveLockstep.cpp'
         driver = live.read_text()
-        # Route one move through the existing driver's order path. Leave the
+        # Route one command through the existing driver's order path. Leave the
         # normal benchmark schedule intact if there is no live input channel.
         before = driver.index('    while (live.nextScheduled')
         after = driver.index('        SOrder order', before)
         driver = (driver[:before] + """
-    faf_game::Move destination{};
-    const bool interactive = faf_game::read_move(live, now, destination);
+    faf_game::Order input{};
+    moho::RUnitBlueprint* building = nullptr;
+    const bool interactive = faf_game::read_order(live, now, driver, input, building);
 """ + driver[before:after] + """
-        if (interactive) {
-          data.mTarget.mPos.x = destination.x;
-          data.mTarget.mPos.z = destination.z;
-        }
+        if (interactive) faf_game::target(data, input, building);
 """ + driver[after:])
         (temp/live.name).write_text('#include "controls.hpp"\n' + driver)
         for module in (source/'Sim.cpp', live):

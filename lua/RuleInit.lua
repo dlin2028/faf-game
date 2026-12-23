@@ -2,12 +2,34 @@ doscript('/lua/commanders.lua')
 SpecFootprints {
     { Name='Shore', SizeX=1, SizeZ=1, Caps=3, MaxSlope=0.75, MaxWaterDepth=25, Flags=0 }
 }
-for _, c in Commanders do
+RegisterMeshBlueprint {
+    BlueprintId='/lua/marshal_mesh', Source='/lua/marshal_mesh.bp',
+    LODs={{MeshName='/lua/marshal.scm', LODCutoff=200}},
+}
+local generators = {
+    {0.6,0.85,0.6}, {0.75,0.5,0.75}, {0.6,1.25,0.4}, {0.75,0.5,0.75},
+}
+for i, c in ipairs(Commanders) do
+    local size = generators[i]
     RegisterUnitBlueprint {
-        BlueprintId=c.id, Source='/lua/commanders.lua',
-        Categories={'ALLUNITS','LAND','MOBILE','COMMAND','SELECTABLE','ENGINEER','VISIBLETORECON'},
+        BlueprintId=c.generator, Source='/lua/commanders.lua',
+        Categories={'ALLUNITS','STRUCTURE','LAND','SELECTABLE','VISIBLETORECON',
+                    'TECH1','ENERGYPRODUCTION', 'GENERATOR'..i},
+        Defense={MaxHealth=600, Health=600},
+        Economy={BuildCostEnergy=750, BuildCostMass=75, BuildTime=125, ProductionPerSecondEnergy=20},
+        General={UnitName='Dynamo', Category='Economy'},
+        SizeX=size[1], SizeY=size[2], SizeZ=size[3],
+        StrategicIconName='icon_structure1_energy',
+        Footprint={SizeX=1, SizeZ=1},
+        Physics={MotionType='RULEUMT_None', BuildOnLayerCaps={LAYER_Land=true}, FlattenSkirt=true,
+                 SkirtOffsetX=-0.5, SkirtOffsetZ=-0.5, SkirtSizeX=2, SkirtSizeZ=2},
+    }
+    RegisterUnitBlueprint {
+        BlueprintId=c.id, Display={MeshBlueprint='/lua/marshal_mesh', UniformScale=1}, Source='/lua/commanders.lua',
+        Categories={'ALLUNITS','LAND','MOBILE','COMMAND','SELECTABLE','ENGINEER','CONSTRUCTION','VISIBLETORECON'},
         Defense={MaxHealth=c.hull, Health=c.hull, RegenRate=c.regen},
-        Economy={StorageMass=650, StorageEnergy=4000, BuildRate=10,
+        Economy={StorageMass=650, StorageEnergy=4000, BuildRate=10, MaxBuildDistance=10, NaturalProducer=true,
+                 BuildableCategory={'GENERATOR'..i},
                  ProductionPerSecondMass=1, ProductionPerSecondEnergy=20},
         Intel={VisionRadius=26, OmniRadius=26, WaterVisionRadius=26},
         StrategicIconName='icon_commander_generic',
@@ -21,13 +43,20 @@ for _, c in Commanders do
     }
 end
 
--- The arrival beacon is a physical entity, including in a headless match.
-RegisterProjectileBlueprint {
-    BlueprintId=Arrival, Source=Arrival, Display={MeshBlueprint="/lua/arrival_mesh"},
-    Physics={RotationalVelocity=50, Lifetime=32, MaxSpeed=1, StayUpright=true,
-             VelocityAlign=false, CollideEntity=false, CollideSurface=false,
-             UseGravity=false, DestroyOnWater=false, InitialSpeed=0, PositionY=3,
-             DirectionX=0, DirectionY=0, DirectionZ=0,
-             DirectionXRange=0, DirectionYRange=0, DirectionZRange=0,
-             InitialSpeedRange=0, RotationalVelocityRange=0, Acceleration=0, AccelerationRange=0, TurnRate=0},
-}
+-- Construction and arrival markers have physical lifetimes in headless play.
+local function marker(id, lifetime, spin)
+    RegisterProjectileBlueprint {
+        BlueprintId=id, Source=id, Display={MeshBlueprint='/lua/marker_mesh'},
+        Physics={RotationalVelocity=spin, Lifetime=lifetime, MaxSpeed=spin > 0 and 1 or 0,
+                 StayUpright=spin > 0, VelocityAlign=false, CollideEntity=false, CollideSurface=false,
+                 UseGravity=false, DestroyOnWater=false, InitialSpeed=0, PositionY=spin > 0 and 3 or 0,
+                 DirectionX=0, DirectionY=0, DirectionZ=0,
+                 DirectionXRange=0, DirectionYRange=0, DirectionZRange=0,
+                 InitialSpeedRange=0, RotationalVelocityRange=0, Acceleration=0, AccelerationRange=0, TurnRate=0},
+    }
+end
+marker(Arrival, 32, 50)
+marker(Foundation, 100000, 0)
+marker(Seam, 60000, 0)
+marker(Plane, 6, 0)
+marker(Frame, 60000, 0)

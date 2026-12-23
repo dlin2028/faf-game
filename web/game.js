@@ -1,5 +1,5 @@
 import * as T from './three.module.js';
-import {height, terrain, marshal, ring} from './world.js';
+import {height, terrain, marshal, dynamo, ring} from './world.js';
 
 const $=id=>document.getElementById(id);
 const screen=$('field'), radar=$('radar');
@@ -27,7 +27,7 @@ const actors=new Map(), keys=new Set();
 const ray=new T.Raycaster(), ndc=new T.Vector2();
 const focus=new T.Vector3(24.5,12,64.5);
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
-let distance=12, desired=12, me=null, frame, seat=0, selected=true, moving=false;
+let distance=12, desired=12, me=null, frame, seat=0, selected=true, action=null;
 let lastUpdate=performance.now(), lastBeat=-1, click=null, destination=null;
 const route = new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({
   color:0xfff4be,dashSize:.26,gapSize:.14,transparent:true,opacity:.94,depthTest:false
@@ -35,7 +35,11 @@ const route = new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({
 route.renderOrder=5;
 const reticle=ring(.55,.075,0xffdf7a);
 const outline=ring(1.25,.049,0x9dfff1);
-scene.add(route,reticle,outline);
+const beam=new T.Line(new T.BufferGeometry(),new T.LineBasicMaterial({color:0x99ffff}));
+const preview=new T.Mesh(new T.BoxGeometry(1.9,.09,1.9),
+  new T.MeshBasicMaterial({color:0x98ffde,transparent:true,opacity:.54}));
+beam.visible=preview.visible=false;
+scene.add(route,reticle,outline,beam,preview);
 route.visible=reticle.visible=outline.visible=false;
 function resize() {
   renderer.setSize(innerWidth,innerHeight,false);
@@ -75,27 +79,36 @@ function center() {
 function select(value) {
   selected=value;
   $('selection').hidden=!value;
-  mode(false);
+  mode(null);
 }
-function mode(active) {
-  moving=active;
-  $('move').classList.toggle('active',moving);
-  $('tip').textContent=moving?'Click a destination  ·  Esc to cancel':
+function mode(next) {
+  action=next;
+  preview.visible=false;
+  for(const button of ['move','build']) $(button).classList.toggle('active',action===button);
+  $('tip').textContent=action==='build'?'Place Dynamo  ·  75 mass  /  750 energy  ·  Esc to cancel':
+    action==='move'?'Click a destination  ·  Esc to cancel':
     selected?'Right-click to move  ·  Scroll to zoom  ·  Drag to pan':'Click a unit to select  ·  Space to focus';
 }
 $('focus').onclick=center;
-$('move').onclick=()=>mode(!moving);
+for(const name of ['move','build']) $(name).onclick=()=>mode(action===name?null:name);
 function notice(label) {
   $('notice').hidden=!label;
   $('notice').textContent=label;
 }
 async function issue(point) {
   if(!frame || !me || !selected || !point || $('link').textContent!=='LIVE') return;
-  mode(false);
-  const x=clamp(point.x,1,127), z=clamp(point.z,1,127);
-  const response=await fetch('./move',{method:'POST',headers:{'Content-Type':'application/json'},
+  const command=action || 'move';
+  mode(null);
+  const site=grid(point);
+  const x=command==='build'?site.x:clamp(point.x,1,127);
+  const z=command==='build'?site.z:clamp(point.z,1,127);
+  const response=await fetch('./'+command,{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({unit:me.id,x,z})}).catch(()=>null);
   if(!response?.ok) return notice('Order rejected');
+  if(command==='build') {
+    destination=null;
+    return;
+  }
   destination=new T.Vector3(x,height(x,z)+.085,z);
   reticle.position.copy(destination);
 }
@@ -110,7 +123,21 @@ function pan(x,y) {
   focus.x+=Math.cos(angle)*x+Math.sin(angle)*y;
   focus.z+=Math.cos(angle)*y-Math.sin(angle)*x;
 }
+function grid(point) {
+  // A one-cell footprint is centered half a cell beyond its origin.
+  // Integer center orders round ties to an even origin in the live driver.
+  const cell=v=>clamp(2*Math.round((v-.5)/2),2,126);
+  return {x:cell(point.x),z:cell(point.z)};
+}
 screen.onpointermove=e=>{
+  if(action==='build') {
+    const hit=pick(e.clientX,e.clientY);
+    preview.visible=!!hit;
+    if(hit) {
+      const {x,z}=grid(hit);
+      preview.position.set(x+.5,height(x+.5,z+.5)+.09,z+.5);
+    }
+  }
   if(!click) return;
   const dx=click.x-e.clientX, dy=click.y-e.clientY;
   if(Math.hypot(dx,dy)>4) click.dragged=true;
@@ -125,7 +152,7 @@ screen.onpointerup=e=>{
   click=null;
   if(dragged || !me) return;
   const point=pick(e.clientX,e.clientY);
-  if(moving) return issue(point);
+  if(action) return issue(point);
   const projected=me.mesh.position.clone();
   projected.y+=.96;
   projected.project(camera);
@@ -144,8 +171,9 @@ screen.addEventListener('wheel',e=>{
 },{passive:false});
 window.onkeydown=e=>{
   if(e.code==='Space') {e.preventDefault();center();}
-  if(e.code==='KeyM' && selected) mode(true);
-  if(e.code==='Escape') moving?mode(false):select(false);
+  if(e.code==='KeyB' && selected) mode('build');
+  if(e.code==='KeyM' && selected) mode('move');
+  if(e.code==='Escape') action?mode(null):select(false);
   keys.add(e.code);
 };
 window.onkeyup=e=>keys.delete(e.code);
@@ -154,7 +182,7 @@ radar.oncontextmenu=e=>e.preventDefault();
 radar.onpointerdown=e=>{
   const r=radar.getBoundingClientRect();
   const x=(e.clientX-r.left)*128/r.width,z=(e.clientY-r.top)*128/r.height;
-  if(e.button===2 || moving) issue(new T.Vector3(x,0,z)); else focus.set(x,height(x,z),z);
+  if(e.button===2 || action) issue(new T.Vector3(x,0,z)); else focus.set(x,height(x,z),z);
 };
 function minimap() {
   const ctx=radar.getContext('2d');
@@ -171,22 +199,24 @@ function minimap() {
   ctx.strokeRect(focus.x*3-distance*camera.aspect*1.25,focus.z*3-distance*1.35,
                  distance*camera.aspect*2.5,distance*2.7);
   for(const actor of actors.values()) {
-    ctx.fillStyle=actor===me?'#68ffe5':'#ff7359';
+    ctx.fillStyle=actor.own?'#68ffe5':'#ff7359';
     ctx.fillRect(actor.goal.x*3-5,actor.goal.z*3-5,10,10);
   }
 }
-function actor(id,x,y,z,own) {
+function actor(id,bp,x,y,z,own,fraction=1) {
+  const structure=bp?.endsWith('1101');
   let a=actors.get(id);
   if(!a) {
     const tint=colors[own?seat:1-seat];
-    const mesh=marshal(tint), icon=ring(1,.42,tint);
+    const mesh=structure?dynamo(tint):marshal(tint), icon=ring(1,.42,tint);
     mesh.position.set(x,y,z);
-    mesh.rotation.y=own && seat===0 ? .86 : -.86;
+    mesh.rotation.y=structure?0:own && seat===0 ? .86 : -.86;
     scene.add(mesh,icon);
-    a={mesh,icon,goal:new T.Vector3(),id,angle:mesh.rotation.y};
+    a={mesh,icon,own,structure,goal:new T.Vector3(),id,angle:mesh.rotation.y};
     actors.set(id,a);
   }
   a.goal.set(x,y,z);
+  a.fraction=fraction;
   a.beat=frame.beat;
   return a;
 }
@@ -206,11 +236,21 @@ function update(data) {
   const eco=frame.eco;
   for (const [i,key] of ['m','e'].entries()) {
     $(key).textContent=Math.floor(eco.stored[i]).toLocaleString('en-US');
-    $('d'+key).textContent='+'+Math.round(eco.income[i]*10);
+    const net=Math.round((eco.income[i]-eco.spent[i])*10);
+    $('d'+key).textContent=(net>=0?'+':'')+net;
     $('m'+key).value=eco.stored[i];
   }
-  for(const [id,bp,x,y,z,hp,max] of frame.own) {
-    const a=actor(id,x,y,z,true);
+  $('work').hidden=true;
+  for(const [id,bp,x,y,z,hp,max,fraction] of frame.own) {
+    const a=actor(id,bp,x,y,z,true,fraction);
+    if(a.structure) {
+      if(fraction<1) {
+        $('work').hidden=false;
+        $('work').querySelector('meter').value=fraction;
+        $('work').querySelector('b').textContent=Math.round(fraction*100)+'%';
+      }
+      continue;
+    }
     if(!me || me.id===id) {
       me=a;
       $('unitId').textContent='COMMANDER  /  '+bp.toUpperCase();
@@ -219,7 +259,7 @@ function update(data) {
       $('coords').textContent='X '+x.toFixed(1)+'   Z '+z.toFixed(1);
     }
   }
-  for(const [id,,,,x,y,z] of frame.contacts) actor(id,x,y,z,false);
+  for(const [id,bp,,,x,y,z] of frame.contacts) actor(id,bp,x,y,z,false);
   for(const [id,a] of actors) if(a.beat!==frame.beat) {
     scene.remove(a.mesh,a.icon);
     actors.delete(id);
@@ -248,23 +288,35 @@ function draw(now) {
   distance=blend(distance,desired,1-Math.exp(-10*dt));
   look();
   if(frame && now-lastUpdate>1800 && $('link').textContent==='LIVE') $('link').textContent='STALLED';
+  beam.visible=false;
   for(const a of actors.values()) {
     const {mesh,goal,icon}=a;
-    const offset=goal.clone().sub(mesh.position);
-    const delta=Math.hypot(offset.x,offset.z);
-    if(delta>.055) a.angle=Math.atan2(offset.x,offset.z);
-    const rotation=a.angle-mesh.rotation.y;
-    mesh.rotation.y+=Math.atan2(Math.sin(rotation),Math.cos(rotation))*(1-Math.exp(-10*dt));
-    mesh.position.lerp(goal,1-Math.exp(-13*dt));
-    const {legs,body}=mesh.userData;
-    mesh.userData.walk+=dt*7;
-    const phase=Math.sin(mesh.userData.walk)*Math.min(1,delta*6);
-    legs.forEach((leg,i)=>{
-      const step=phase*(i?1:-1);
-      leg.position.z=.16*step;
-      leg.position.y=.105*Math.max(0,step);
-    });
-    body.position.y=Math.abs(phase)*.035;
+    if(a.structure) {
+      mesh.scale.y=.12+.88*a.fraction;
+      if(a.fraction>=1) mesh.userData.fan.rotation.y+=dt*3.5;
+      if(me && a.own && a.fraction<1) {
+        const source=me.mesh.localToWorld(new T.Vector3(-.5,1.05,.38));
+        const end=mesh.position.clone().add(new T.Vector3(.4*Math.sin(now*.005),mesh.scale.y,0));
+        beam.geometry.setFromPoints([source,end]);
+        beam.visible=true;
+      }
+    } else {
+      const offset=goal.clone().sub(mesh.position);
+      const delta=Math.hypot(offset.x,offset.z);
+      if(delta>.055) a.angle=Math.atan2(offset.x,offset.z);
+      const rotation=a.angle-mesh.rotation.y;
+      mesh.rotation.y+=Math.atan2(Math.sin(rotation),Math.cos(rotation))*(1-Math.exp(-10*dt));
+      mesh.position.lerp(goal,1-Math.exp(-13*dt));
+      const {legs,body}=mesh.userData;
+      mesh.userData.walk+=dt*7;
+      const phase=Math.sin(mesh.userData.walk)*Math.min(1,delta*6);
+      legs.forEach((leg,i)=>{
+        const step=phase*(i?1:-1);
+        leg.position.z=.16*step;
+        leg.position.y=.105*Math.max(0,step);
+      });
+      body.position.y=Math.abs(phase)*.035;
+    }
     mesh.visible=distance<49;
     icon.visible=!mesh.visible;
     icon.position.copy(mesh.position);

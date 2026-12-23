@@ -1,6 +1,6 @@
 # Basin catalog exchange
 
-This is a two-process, same-machine interoperability experiment for a personal
+This is a two-peer interoperability experiment for a personal
 build of scfa-re at `3b137b2cb3253e84542a7d537c760cb0808627fb`. Both peers
 run the same executable. The reference seat loads its own retail archives.
 Only the custom map is shared between data installations.
@@ -26,8 +26,12 @@ construction in `Sim.cpp` after hashing the native catalog. The second
 adds optional input to `LiveLockstep.cpp`. When the launcher supplies a local
 `BASIN_INPUT_FD` socket, the live driver flushes buffered output on new beats
 and accepts ground targets for units owned by its command source. Each
-accepted target goes through the existing move scheduler and native network
-order path. The renderer uses the engine's existing per-army observation
+accepted target goes through the existing scheduler and native network
+order path. A move supplies a unit ID and ground coordinates. A construction
+order adds a generator index. The driver looks up the local blueprint,
+computes its footprint cell and issues a native `BuildMobile` command.
+The browser service limits construction to UEF and Aeon commanders and
+selects their corresponding generator. The renderer uses the engine's existing per-army observation
 output. The web server listens only on loopback. Keep the seat URLs private.
 
 The negotiation is opt-in. Without the supplied socket the engine uses its

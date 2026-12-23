@@ -55,13 +55,22 @@ class Seat:
                             self.view = sample
             return self.view
 
-    def order(self, data):
+    def order(self, data, action="move"):
         unit, x, z = data['unit'], float(data['x']), float(data['z'])
         sample = self.read()
         if not (self.desync is None and sample and type(unit) is int and any(u[0] == unit for u in sample['own'])
                 and 1 <= x <= 127 and 1 <= z <= 127):
             raise ValueError('invalid order')
-        self.channel.send(struct.pack('=Iff', unit, x, z))
+        message = struct.pack('=Iff', unit, x, z)
+        if action == 'build':
+            builder = next(u for u in sample['own'] if u[0] == unit)
+            generators = {'uel0001': 1, 'ual0001': 2}
+            if builder[1] not in generators or not x.is_integer() or not z.is_integer():
+                raise ValueError('expected a supported engineer and grid coordinate')
+            message += struct.pack('=I', generators[builder[1]])
+        elif action != 'move':
+            raise ValueError('unknown action')
+        self.channel.send(message)
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -99,14 +108,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         seat, path = self.route()
-        if (path != 'move' or self.headers.get('Origin') != 'http://' + self.server.address
+        if (path not in ('move', 'build') or self.headers.get('Origin') != 'http://' + self.server.address
                 or self.headers.get('Content-Type') != 'application/json'):
             return self.send_error(403)
         try:
             length = int(self.headers.get('Content-Length', 0))
             if not 0 < length <= 256:
                 raise ValueError()
-            seat.order(json.loads(self.rfile.read(length)))
+            seat.order(json.loads(self.rfile.read(length)), path)
         except (TypeError, KeyError, ValueError, OSError, OverflowError):
             return self.send_error(400)
         self.reply(b'{}')

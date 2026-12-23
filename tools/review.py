@@ -82,7 +82,7 @@ def review(run, reference, engine=None):
             net.require(expected == 3, 'expected three decoded moves')
             net.require(any(f['own'][0][2:5] != start[2:5] for f in frames), 'unit never moved')
         net.require(any(f['eco']['stored'] == [650, 4000] for f in frames), 'missing initial resources')
-        print(f'Army {focus+1}: {start[1]} moved from {start[2:5]} to {frames[-1]["own"][0][2:5]}')
+        print(f'Army {focus+1}: {start[1]} start {start[2:5]}, end {frames[-1]["own"][0][2:5]}')
     print(f'PASS: both views match for {ticks} ticks, both recordings reproduce the live checksums')
 
 

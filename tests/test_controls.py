@@ -28,6 +28,14 @@ class ControlsTests(unittest.TestCase):
         self.seat.order(dict(unit=0, x=9, z=4))
         self.assertEqual(struct.unpack('=Iff', self.receive.recv(32)), (0, 9, 4))
 
+    def test_generator_chosen_by_builder_and_grid(self):
+        self.view.write_text(json.dumps(dict(beat=1, own=[[0, 'uel0001'], [1, 'ueb1101']])) + '\n')
+        for unit, x in ((0, 8.5), (1, 8)):
+            with self.assertRaises(ValueError):
+                self.seat.order(dict(unit=unit, x=x, z=4), 'build')
+        self.seat.order(dict(unit=0, x=8, z=4), 'build')
+        self.assertEqual(struct.unpack('=IffI', self.receive.recv(32)), (0, 8, 4, 1))
+
     def test_only_complete_samples(self):
         with self.view.open('a') as stream:
             stream.write('{"beat":2,')

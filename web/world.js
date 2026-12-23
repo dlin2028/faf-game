@@ -26,7 +26,7 @@ function groundTexture() {
     const brush=grove(x,z);
     const trail=smooth(min(1,max(0,1.4-path(x,z)*.33+2*(mottling-.5))));
     const stone=abs(noise(x*.09,z*.09)-.5)*1.7;
-    const light=.74+.36*mottling + (random()-.5)*.1 - brush*.28 + .07*cos((x+z)*11+noise(x,z));
+    const light=.74+.36*mottling + (random()-.5)*.1 - brush*.28 + .024*cos((x+z)*11+noise(x,z));
     const grass = min(1,max(0,(brush*.83 + mottling*.4 - .24)*1.25));
     data.data[k++]=light*blend(177-grass*94 + stone*13,192,trail);
     data.data[k++]=light*blend(145-grass*28 + stone*17,156,trail);
@@ -184,4 +184,30 @@ export function ring(radius,thickness,tint) {
     new T.MeshBasicMaterial({color:tint,side:T.DoubleSide,transparent:true,opacity:.93,depthWrite:false}));
   mesh.rotation.x=-PI/2;
   return mesh;
+}
+
+export function dynamo(team) {
+  const chassis=new T.Group();
+  const dark=0x273541, tile=0xcfdbce, steel=0x526373;
+  box(chassis,dark,0,.07,0,1.65,.16,1.65);
+  box(chassis,steel,0,.17,0,1.48,.09,1.48);
+  for(const x of [-.59,.59]) for(const z of [-.59,.59]) {
+    box(chassis,dark,x,.42,z,.31,.59,.31);
+    box(chassis,team,x,.68,z,.31,.09,.31);
+    box(chassis,tile,x,.76,z,.32,.07,.32);
+  }
+  axle(chassis,dark,0,.3,0,.62,.18,.62);
+  axle(chassis,0x83faff,0,.54,0,.47,.35,.47);
+  for(const y of [.43,.56,.69]) axle(chassis,steel,0,y,0,.52,.055,.52);
+  axle(chassis,team,0,.785,0,.58,.13,.58);
+  axle(chassis,dark,0,.88,0,.5,.1,.5);
+  const fan=new T.Group();
+  for(let i=0;i<8;i++) {
+    const a=i*PI/4;
+    box(fan,steel,.275*sin(a),.935,.275*cos(a),.095,.035,.28).rotation.y=a;
+  }
+  axle(fan,tile,0,.95,0,.135,.09,.135);
+  chassis.add(fan);
+  chassis.userData={fan};
+  return chassis;
 }

@@ -4,8 +4,8 @@ An independent game data project for [scfa-re](https://github.com/Draiget/scfa-r
 The current build lets two players move commanders on Basin in a 3D browser
 view. It has four commander definitions, a generated map, native movement,
 resource production, initial storage, enemy detection and a simulated arrival beacon.
-Construction, combat, victory and bots are still missing. This is an opening
-test with a time limit. It cannot play a complete match.
+UEF and Aeon commanders can build power generators. Combat, victory and bots
+are still missing. Sessions have a time limit and cannot play a complete match.
 
 ## Play locally
 
@@ -22,9 +22,10 @@ python3 tools/play.py --pair ii
 This starts two local processes without the original installation. Each tab
 has its own army's engine observations. Press Space to select and center the
 commander. Right-click the ground or minimap to move. You can also press M
-and left-click. Drag or use WASD to pan and scroll to zoom. Escape cancels
+and left-click. With a UEF or Aeon commander selected, press B and left-click
+an open site nearby to build a Dynamo. Drag or use WASD to pan and scroll to zoom. Escape cancels
 targeting or clears selection. The HUD shows the simulation's resource totals,
-income per second and unit health. Trees and stones are decorative. The two
+net production per second, health and construction progress. Trees and stones are decorative. The two
 commanders use the same original model with different team colors.
 
 Use `--pair ri` or `--pair ir` to run one seat with the reference installation
@@ -34,9 +35,9 @@ closes when the processes exit. The launcher audits both recordings after
 the last tick. A detected native desync disables input.
 
 For an automated browser run, install Chrome and the Playwright video
-encoder. The test captures four PNGs and a WebM under the printed run
-directory. It moves both commanders, checks for position changes and checks
-the native verdict. Replace `ii` with `ri` for a mixed test.
+encoder. The test captures six PNGs and a WebM under the printed run
+directory. It builds a generator with each commander, checks for increased
+production, moves both commanders and checks the native verdict. Replace `ii` with `ri` for a mixed test.
 
 ```sh
 npx playwright-core install ffmpeg
@@ -187,3 +188,29 @@ closer together triggered native weapon targeting on the reference side.
 The first differing gameplay tick in that recording was 231. The independent
 commanders currently lack the corresponding weapons. The patrol is a test of
 vision and movement only.
+
+## Power generation regression
+
+```sh
+python3 tools/rig.py
+python3 tools/power.py --pair rr
+python3 tools/power.py --pair ii
+python3 tools/power.py --pair ri
+python3 tools/power.py --pair ir
+python3 tools/power.py --pair ir --seed 991 --factions 2 1
+python3 tools/power.py --pair ri --seed 383 --factions 1 1 --vertical
+```
+
+The rig generator reproduces the four-joint construction arm in
+`lua/marshal.scm`. This is a headless skeleton with no render geometry.
+The renderer builds its own models. The live driver issues a native
+`BuildMobile` order on each seat. The test checks both recordings and both
+views through tick 420, including terrain leveling, progress from 1 to
+600 health, 75 mass and 750 energy spent net of refunds, and an additional
+20 energy per second per army.
+
+These cases cover single nearby sites on the cardinal axes. Arbitrary
+angles, movement to distant jobs, interruption, assistance and adjacency
+bonuses are unverified. The preview snaps to a grid. The engine decides
+whether the site is buildable. Other structures and builder types are
+unavailable.
