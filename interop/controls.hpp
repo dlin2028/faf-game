@@ -33,7 +33,7 @@ inline moho::RUnitBlueprint* lookup(moho::ISTIDriver& driver, unsigned which) {
     constexpr const char* ids[] = {
         "ueb1101", "uab1101", "urb1101", "xsb1101",
         "ueb0101", "uab0101", "uel0105", "ual0105",
-        "ueb1103", "uab1103", "uel0101", "ual0101"
+        "ueb1103", "uab1103", "uel0101", "ual0101", "uel0201", "ual0201"
     };
     if (which < 1 || which > sizeof(ids)/sizeof(ids[0])) return nullptr;
     const auto* sim = static_cast<moho::CSimDriver&>(driver).GetSimForReplayCheck();
@@ -47,7 +47,7 @@ inline void target(moho::SSTICommandIssueData& data, const Order& order,
                    moho::RUnitBlueprint* blueprint) {
     using Command = moho::EUnitCommandType;
     const auto action = order.action();
-    const bool production = action == 7 || action == 8 || action == 11 || action == 12;
+    const bool production = action == 7 || action == 8 || (action >= 11 && action <= 14);
     if (action == halt || production) {
         data.mTarget.mType = moho::EAiTargetType::AITARGET_None;
         data.mTarget.mPos = moho::math::Vector3f(0,0,0);

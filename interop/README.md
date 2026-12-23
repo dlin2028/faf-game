@@ -43,8 +43,8 @@ For structures it computes the footprint cell and issues a native
 `BuildMobile` command. To train a unit it sends `BuildFactory` with no
 ground target. The browser service chooses the matching faction's
 generator, pump or land factory for a UEF or Aeon builder and the matching
-engineer or scout for a land factory. Indices 11 and 12 select the two
-scouts in the private driver. Quarry sets `BASIN_QUARRY` for interactive
+engineer, scout or tank for a land factory. Indices 11 and 12 select the
+scouts, and 13 and 14 select the light tanks in the private driver. Quarry sets `BASIN_QUARRY` for interactive
 seats. The local driver then accepts coordinates up to 255 on the
 256-unit map and two more blueprint indices for pump orders. The launcher
 checks the deposit centers and the engine adapter checks half-cell alignment.

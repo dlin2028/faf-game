@@ -89,7 +89,8 @@ const units={
   factory:['Foundry','Land factory'], generator:['Dynamo','Generator']
 };
 const travel=['move','engage','patrol'];
-const products=['fitter','kite'];
+const products=['fitter','kite','lance'];
+const tankRange=bp=>bp==='uel0201'?18:26;
 const construction=['build','foundry','pump'];
 const actions=[...travel,'stop',...construction,...products];
 function select(actor) {
@@ -108,11 +109,13 @@ function panel() {
   $('coords').textContent='X '+goal.x.toFixed(1)+'   Z '+goal.z.toFixed(1);
   if(kind==='factory') {
     const cost=bp==='ueb0101'?'12 mass · 80 energy':'8 mass · 40 energy';
+    const armor=bp==='ueb0101'?'56 mass · 266 energy':'52 mass · 260 energy';
+    $('lance').title='Produce a light tank · '+armor+' (T)';
     $('kite').title='Produce a radar scout · '+cost+' (K)';
   }
   const active=!watching && fraction===1;
   for(const id of actions) {
-    $(id).hidden=!active || (id==='pump' && !deposits) || (id==='engage' && kind!=='commander') ||
+    $(id).hidden=!active || (id==='pump' && !deposits) || (id==='engage' && kind!=='commander' && kind!=='tank') ||
       ((kind==='scout' || kind==='tank') && construction.includes(id)) ||
       (products.includes(id)?kind!=='factory':selected.structure);
   }
@@ -129,7 +132,8 @@ function mode(next) {
     action==='engage'?'Attack-move to a point  ·  Shift to queue  ·  Esc to cancel':
     action==='patrol'?'Choose a point  ·  Shift-click more points to patrol  ·  Esc to cancel':
     action==='move'?'Click a destination  ·  Shift to queue  ·  Esc to cancel':
-    selected?.kind==='factory'?'E for an engineer  ·  K for a radar scout  ·  Tab to cycle units':
+    selected?.kind==='factory'?'E engineer  ·  K scout  ·  T light tank  ·  Tab to cycle units':
+    selected?.kind==='tank'?'Gun range '+tankRange(selected.bp)+'  ·  Sight 20  ·  G to attack-move':
     selected?.kind==='scout'?'Radar range '+(selected.bp==='uel0101'?45:50)+'  ·  Sight 24  ·  Right-click to move':
     selected?.structure?'Space to focus commander  ·  Tab to cycle units':
     selected && deposits?'Click a green deposit to build a pump  ·  Scroll to zoom':
@@ -267,6 +271,7 @@ window.onkeydown=e=>{
   if(e.code==='KeyF' && selected) mode('foundry');
   if(e.code==='KeyE' && selected && !e.repeat && !$('fitter').hidden) issue(selected.goal,'fitter');
   if(e.code==='KeyK' && selected && !e.repeat && !$('kite').hidden) issue(selected.goal,'kite');
+  if(e.code==='KeyT' && selected && !e.repeat && !$('lance').hidden) issue(selected.goal,'lance');
   if(e.code==='KeyB' && selected) mode('build');
   if(e.code==='KeyM' && selected) mode('move');
   if(e.code==='KeyG' && selected) mode('engage');
@@ -300,8 +305,10 @@ function minimap() {
   ctx.lineWidth=2;
   const w=distance*scale*camera.aspect*.83, h=distance*scale*.9;
   ctx.strokeRect(focus.x*scale-w/2,focus.z*scale-h/2,w,h);
-  if(selected?.kind==='scout' && selected.fraction===1) {
-    for(const [r,color] of [[24,'#d4fff6'],[selected.bp==='uel0101'?45:50,'#54cde3']]) {
+  if(selected?.fraction===1 && (selected.kind==='scout' || selected.kind==='tank')) {
+    const ranges=selected.kind==='tank' ? [[20,'#d4fff6'],[tankRange(selected.bp),'#ffad60']]
+      : [[24,'#d4fff6'],[selected.bp==='uel0101'?45:50,'#54cde3']];
+    for(const [r,color] of ranges) {
       ctx.strokeStyle=color;
       ctx.beginPath();
       ctx.arc(selected.goal.x*scale,selected.goal.z*scale,r*scale,0,2*Math.PI);
@@ -432,14 +439,15 @@ function update(data) {
         (data.front?allies+' allies  ·  ':'')+friend.toLocaleString('en-US')+' HP':'No contact';
     $('ally').querySelector('span').textContent='Factories '+plants+'  ·  Engineers '+engineers;
   }
-  // Radar alone cannot reveal a firing position. Draw a scout trail
+  // Radar alone cannot reveal a firing position. Draw a vehicle trail
   // only across an observed exchange with a single plausible attacker.
   for(const target of actors.values()) {
-    if(target.kind!=='scout' || target.beat!==frame.beat || !target.hit) continue;
+    if((target.kind!=='scout' && target.kind!=='tank') || target.beat!==frame.beat || !target.hit) continue;
     const sources=[...actors.values()].filter(u=>u.beat===frame.beat && u.hp>0 &&
       (u.own || u.ally)!==(target.own || target.ally) &&
-      (u.kind==='scout' || u.kind==='commander') && u.goal.distanceTo(target.goal)<=26);
-    if(sources.length===1 && sources[0].kind==='scout') {
+      (u.kind==='scout' || u.kind==='tank' || u.kind==='commander') &&
+      u.goal.distanceTo(target.goal)<=(u.kind==='tank'?tankRange(u.bp)+1:26));
+    if(sources.length===1 && sources[0].kind!=='commander') {
       const source=sources[0];
       effects.hit(source,target,source.own || source.ally ? seat : 1-seat);
     }
@@ -532,7 +540,8 @@ function draw(now) {
       const rotation=a.angle-mesh.rotation.y;
       mesh.rotation.y+=Math.atan2(Math.sin(rotation),Math.cos(rotation))*(1-Math.exp(-10*dt));
       mesh.position.lerp(goal,1-Math.exp(-13*dt));
-      const {legs,body}=mesh.userData;
+      const {legs,body,barrel}=mesh.userData;
+      if(barrel) barrel.position.z*=Math.exp(-8*dt);
       mesh.userData.walk+=dt*7;
       const phase=Math.sin(mesh.userData.walk)*Math.min(1,delta*6);
       legs.forEach((leg,i)=>{

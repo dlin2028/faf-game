@@ -19,13 +19,13 @@ The first letter is the ICE offerer and the second is the answerer.
 
 | Role | Data loaded |
 | --- | --- |
-| `i` | This project alone, including commander, engineer and scout rigs |
+| `i` | This project alone, including commander, engineer, scout and tank rigs |
 | `r` | Local reference archives, the shared map and the headless prefetch hook |
 | `d` | Same as `r` plus seven locally mounted replacement rig files |
 
 Use **`ii`** to play without the original installation. For Quarry,
 **`ir`** and **`ri`** support complete economic matches with the
-original geometry on the reference seat, including the scout fight
+original geometry on the reference seat, including the scout and tank fights
 described below. Use **`id`** or
 **`di`** for a duel with a friend using their own reference data. The
 reference player needs the same private engine build and the Duel geometry
@@ -74,7 +74,7 @@ cancels targeting or clears the selection.
 | Order | Control | Cost |
 | --- | --- | --- |
 | Move | Right-click the ground or minimap, or press M then left-click | Free |
-| Attack-move | Select the commander, press G or Engage and choose a point | Free |
+| Attack-move | Select the commander or a tank, press G or Engage and choose a point | Free |
 | Patrol | Press L, choose a point, then Shift-click additional points. Escape exits targeting | Free |
 | Stop and clear the queue | Select a mobile unit and press X | Free |
 | Build a pump in Quarry | Select a builder and click a deposit, or use P and the minimap | 36 mass, 360 energy |
@@ -82,6 +82,7 @@ cancels targeting or clears the selection.
 | Build a Foundry land factory | Select a commander or engineer, press F and click a site | 240 mass, 2,100 energy |
 | Produce a Fitter engineer | Select a completed Foundry and press E | 52 mass, 260 energy |
 | Produce a Kite scout | Select a completed Foundry and press K | UEF 12 mass, 80 energy. Aeon 8 mass, 40 energy |
+| Produce a Lance light tank | Select a completed Foundry and press T | UEF 56 mass, 266 energy. Aeon 52 mass, 260 energy |
 
 New movement and placement orders replace the current queue. Hold **Shift**
 to append an order. Production orders from a Foundry always append.
@@ -92,7 +93,7 @@ The HUD shows the selected unit's health, resource totals, net production
 per second and work progress. Trees and stones are decorative. The two
 commanders use the same original model with different team colors.
 
-Move within 22 map units of the opponent to fire automatically. On Basin
+Commanders fire automatically within 22 map units. On Basin
 and Front, the first team to lose a commander loses the game. Simultaneous team losses draw. A delayed reactor
 blast can kill the winning commander after the decision. This is a custom
 map rule. The colored trails show confirmed damage between visible combatants.
@@ -343,11 +344,36 @@ above also finished 15–17. Both recordings reproduced all sixteen views
 and all 900 checksums per side including setup and closure. The browser
 records the first player's view under the printed run directory.
 
+### Light tanks
+
+Select a Foundry and use **T** to train a Lance. Select it with Tab and
+right-click the minimap to deploy. The white circle shows sight range
+and the orange circle shows weapon range. The UEF tank has 300 HP, a
+range of 18 and a recoiling barrel. The Aeon hover tank has 140 HP,
+a range of 26 and a half-second charge before firing. Its gun turns
+with the hull. Fire and damage run in the native simulation. The browser
+estimates the shot direction from the visible units when a hit has a
+single plausible source.
+
+```sh
+python3 tests/quarry_network.py --armor
+node tests/quarry_browser.mjs ir armor
+node tests/quarry_browser.mjs ri armor
+python3 tools/review.py RUN_DIRECTORY
+```
+
+Each seat builds a Foundry, trains and moves a tank, then starts a
+pump. The regression checks both damage sequences. Four hits leave the
+UEF tank at 140 HP. Six hits destroy the Aeon tank. The Aeon team wins
+15–17 on tick 898. The four pairings and both browser runs at seed 91
+agreed on all 900 checksums and all sixteen army views in each recording.
+The reference seat keeps its own geometry throughout. Player timing
+changes the first shot tick between games.
+
 With an enemy scout sighted, the AI can choose a light tank instead of an
 engineer at the factory. Threat and resource demand are sampled independently.
-Command timing affects this draw even with the same seed. The independent
-tank implementation currently covers assembly and rollout. Tank combat
-and subsequent orders are unfinished. Other factory locations can change
+Command timing affects this draw even with the same seed. The AI can build
+tanks but does not yet direct their attacks. Other factory locations can change
 commander arm timing. For example, placing the Aeon factory at (174.5, 24.5)
 in a local comparison changed the build start by one tick. These tests
 cover specific openings and objectives. Unrestricted play remains unverified.

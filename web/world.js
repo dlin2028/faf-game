@@ -339,11 +339,15 @@ export function lance(team,hover) {
   box(body,armor,0,.21,-.03,.44,.22,.78);
   box(body,team,0,.285,.275,.4,.09,.25).rotation.x=.21;
   axle(body,charcoal,0,.318,-.065,.24,.07,.24);
-  axle(body,team,0,.397,-.065,.195,.122,.195);
-  box(body,light,0,.421,.119,.166,.033,.043);
-  axle(body,armor,0,.39,.373,.046,.59,.046).rotation.x=PI/2;
-  box(body,charcoal,0,.39,.657,.136,.111,.19);
-  root.userData={body,legs:[],walk:0};
+  const turret=new T.Group(), barrel=new T.Group();
+  turret.position.set(0,.39,-.065);
+  body.add(turret);
+  turret.add(barrel);
+  axle(turret,team,0,.007,0,.195,.122,.195);
+  box(turret,light,0,.031,.184,.166,.033,.043);
+  axle(barrel,armor,0,0,.438,.046,.59,.046).rotation.x=PI/2;
+  box(barrel,charcoal,0,0,.722,.136,.111,.19);
+  root.userData={body,turret,barrel,legs:[],walk:0};
   return root;
 }
 

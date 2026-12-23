@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from tools.lockstep import ROOT, check_verdict, digests, recording
-from tools.rig import pump, scout, skeleton, yard
+from tools.rig import lance, pump, scout, skeleton, yard
 from tools.terrain import basin, delta, terrain
 
 
@@ -17,6 +17,7 @@ class LockstepTests(unittest.TestCase):
         self.assertEqual((ROOT / 'lua/marshal.scm').read_bytes(), skeleton())
         for faction in (1, 2):
             self.assertEqual((ROOT / f'lua/kite{faction}.scm').read_bytes(), scout(faction))
+            self.assertEqual((ROOT / f'lua/lance{faction}.scm').read_bytes(), lance(faction))
             self.assertEqual((ROOT / f'lua/yard{faction}.scm').read_bytes(), yard(faction))
 
     def test_truncation(self):

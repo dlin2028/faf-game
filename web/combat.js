@@ -28,10 +28,18 @@ export function combat(scene, colors) {
     }
   }
   function hit(from,to,side) {
-    const port=from.kind==='scout'?new T.Vector3(0,.34,.24):new T.Vector3(.58,1.15,.93);
-    const muzzle=from.mesh.localToWorld(port);
     const point=to.mesh.position.clone();
-    point.y+=to.kind==='scout' ? .27 : to.structure ? .45 : 1.32;
+    point.y+=to.kind==='scout' ? .27 : to.kind==='tank' ? .36 : to.structure ? .45 : 1.32;
+    let muzzle;
+    if(from.kind==='tank') {
+      const {turret,barrel}=from.mesh.userData;
+      turret.lookAt(point);
+      muzzle=turret.localToWorld(new T.Vector3(0,0,.82));
+      if(from.bp==='uel0201') barrel.position.z=-.14;
+    } else {
+      const port=from.kind==='scout'?new T.Vector3(0,.34,.24):new T.Vector3(.58,1.15,.93);
+      muzzle=from.mesh.localToWorld(port);
+    }
     const delta=point.clone().sub(muzzle);
     const trail=instance(rod,colors[side],muzzle.lerp(point,.5),.2,0);
     trail.scale.y=delta.length();

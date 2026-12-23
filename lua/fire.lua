@@ -42,3 +42,28 @@ function scoutBattery(faction)
         ProjectileLifetimeUsesMultiplier=1.15,
     }}
 end
+
+function tankBattery(faction)
+    local land=faction==1
+    local round=land and '/projectiles/tdfgauss01/tdfgauss01_proj.bp'
+                     or '/projectiles/adfdisruptor01/adfdisruptor01_proj.bp'
+    RegisterProjectileBlueprint {
+        Display={MeshBlueprint='/lua/marker_mesh'}, Source=round, BlueprintId=round,
+        Physics={InitialSpeed=land and 12 or 22, DestroyOnWater=not land, UseGravity=true,
+                 VelocityAlign=true, TurnRate=land and 360 or 0, Lifetime=land and 15 or 1.5},
+    }
+    return {{
+        Label='Pulse', Damage=land and 24 or 40, DamageType='Normal',
+        MaxRadius=land and 18 or 26, TrackingRadius=1.15, MuzzleVelocity=land and 25 or 30,
+        RateOfFire=land and 1 or .66, TargetCheckInterval=land and .5 or .75,
+        TargetPriorities={'ALLUNITS'}, BallisticArc='RULEUBA_LowArc',
+        FiringTolerance=2, ProjectileId=round, AboveWaterTargetsOnly=true,
+        Turreted=true, TurretBoneYaw='Turret', TurretBonePitch='Turret_Barrel',
+        TurretBoneMuzzle=land and 'Turret_Muzzle' or 'Turret_Barrel', TurretYawRange=land and 180 or 10,
+        RackRecoilDistance=land and -2 or 0, MuzzleChargeDelay=land and 0 or .5,
+        SlavedToBody=not land, SlavedToBodyArcRange=5,
+        TurretYawSpeed=land and 100 or 60, TurretPitchRange=land and 45 or 20, TurretPitchSpeed=60,
+        FireTargetLayerCapsTable={Land='Land|Water|Seabed',Water='Land|Water|Seabed'},
+        ProjectileLifetimeUsesMultiplier=1.15,
+    }}
+end

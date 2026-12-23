@@ -249,8 +249,9 @@ function methods:OnStopBuild(target)
             self:SetBlockCommandQueue(true)
             foundry.Release(unit)
             self:DetachAll('Rail')
+            -- The yard checks the exit lane once every four ticks.
             while not IsCommandDone(move) do
-                coroutine.yield(2)
+                coroutine.yield(5)
                 if self:BeenDestroyed() then return end
             end
             self:SetBusy(false)
@@ -339,14 +340,14 @@ function methods:OnHealthChanged(now, before)
     -- An unfinished air factory can cross a health band when funding
     -- changes. Its 32 damage points are independent of the render mesh.
     local factory=bp.BlueprintId=='ueb0102'
-    local scout=EntityCategoryContains(categories.SCOUT,self)
-    if bp.Defense.ArmorType != 'Pilot' and not factory and not scout then return end
+    local vehicle=EntityCategoryContains(categories.SCOUT+categories.DIRECTFIRE,self)
+    if bp.Defense.ArmorType != 'Pilot' and not factory and not vehicle then return end
     self.scars = self.scars or {}
     if now > before then self.scars[now] = nil return end
     if not plumes[before] then return end
     local layer = {}
     self.scars[before] = layer
-    for n=1,(scout and 1 or 2) do
+    for n=1,(vehicle and 1 or 2) do
         local group = Random(1,2) == 1 and plumes[before] or {'sparks'}
         local joint = Random(1,factory and 32 or self:GetBoneCount()) - 1
         for _,effect in ipairs(group) do
@@ -396,7 +397,7 @@ function methods:OnKilled(instigator,kind,excess)
     if bp.Defense.ArmorType == 'Pilot' then
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
         ForkThread(release, self, pulse)
-    elseif bp.BlueprintId==Commanders[1].engineer or bp.BlueprintId==Commanders[2].engineer or EntityCategoryContains(categories.SCOUT,self) then
+    elseif bp.BlueprintId==Commanders[1].engineer or bp.BlueprintId==Commanders[2].engineer or EntityCategoryContains(categories.SCOUT+categories.DIRECTFIRE,self) then
         ForkThread(salvage.BreakUp,self,bp,excess or 0)
     end
 end

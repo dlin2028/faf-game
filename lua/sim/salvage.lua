@@ -1,4 +1,4 @@
--- A destroyed Fitter or Kite leaves a stationary hull. Its fragment launcher is
+-- A destroyed light vehicle leaves a stationary hull. Its fragment launcher is
 -- a separate entity so the pieces can hit the departing chassis.
 local entity={__index=moho.entity_methods}
 

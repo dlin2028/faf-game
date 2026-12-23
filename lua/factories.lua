@@ -90,18 +90,25 @@ function registerIndustry(faction)
         CollisionOffsetY=uef and 0 or -.1,CollisionOffsetZ=uef and 0 or .05,
         StrategicIconName='icon_land1_intel',
     }
+    local turret='/lua/lance'..faction..'_mesh'
+    RegisterMeshBlueprint {
+        BlueprintId=turret,Source=turret..'.bp',
+        LODs={{MeshName='/lua/lance'..faction..'.scm',LODCutoff=200}},
+    }
     local armor=uef and 300 or 140
     local drives=uef and 3.4 or 3.1
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].tank,Source='/lua/factories.lua',
         Categories={'ALLUNITS','LAND','MOBILE','DIRECTFIRE','TECH1','SELECTABLE','VISIBLETORECON'},
-        Display={MeshBlueprint=scout,UniformScale=uef and .07 or .1,SpawnRandomRotation=not uef},
+        Weapon=tankBattery(faction),
+        Display={MeshBlueprint=turret,UniformScale=uef and .07 or .1,SpawnRandomRotation=not uef},
         Defense={MaxHealth=armor,Health=armor,SurfaceThreatLevel=1,ArmorType='Normal'},
         Economy={BuildCostEnergy=uef and 266 or 260,BuildCostMass=uef and 56 or 52,BuildTime=uef and 280 or 260},
         General={UnitName='Lance',Category='Direct Fire',CommandCaps={RULEUCC_Attack=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
         Intel={VisionRadius=20},
         Physics={MotionType=uef and 'RULEUMT_Land' or 'RULEUMT_Hover',
                  BankingSlope=0,Elevation=uef and 0 or .25,DragCoefficient=.2,
+                 RotateOnSpot=uef,RotateOnSpotThreshold=.1,
                  MaxSteerForce=uef and 10 or 1000,MaxSpeed=drives,MaxAcceleration=drives,MaxBrake=drives,
                  MinSpeedPercent=0,MaxSpeedReverse=0,RotateBodyWhileMoving=not uef,
                  TurnFacingRate=uef and 0 or 120,TurnRadius=0,TurnRate=90},

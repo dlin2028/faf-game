@@ -1,4 +1,4 @@
-// Play against a mining pilot or direct both scout squadrons with 14 native bots.
+// Play against a mining pilot or direct both armies with 14 native bots.
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -7,7 +7,9 @@ import {createInterface} from 'node:readline';
 import {chromium} from 'playwright-core';
 
 const pair=process.argv[2]??'ii';
-const raid=process.argv.includes('raid');
+const armor=process.argv.includes('armor');
+const raid=armor || process.argv.includes('raid');
+const unit=armor?'Lance':'Kite';
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
 const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last','1400',
@@ -48,18 +50,19 @@ try {
     await page.mouse.move(640,400);
     await at('00:26');
     await page.screenshot({path:run+'/foundry.png'});
-    await at('00:41');
+    await at(armor?'00:40':'00:41');
     await both(async p=>{
       await p.keyboard.press('Tab');
-      await p.locator('#kite').click({timeout:3000});
+      if(armor && p===rival) await p.keyboard.press('t');
+      else await p.locator(armor?'#lance':'#kite').click({timeout:3000});
     });
-    await at('00:53');
+    await at(armor?'00:59':'00:53');
     await both(async(p,i)=>{
       await p.keyboard.press('Tab');
-      assert.equal(await p.locator('#unitName').textContent(),'Kite');
+      assert.equal(await p.locator('#unitName').textContent(),unit);
       await order(p,i?135:121,16,'right');
     });
-    await at('00:56');
+    await at(armor?'01:01':'00:56');
     await both(async(p,i)=>{
       await p.keyboard.press('Space');
       await p.keyboard.press('p');
@@ -67,15 +70,15 @@ try {
     });
     await page.keyboard.press('Tab');
     await page.keyboard.press('Tab');
-    assert.equal(await page.locator('#unitName').textContent(),'Kite');
+    assert.equal(await page.locator('#unitName').textContent(),unit);
     await page.mouse.move(640,400);
     await page.mouse.wheel(0,-200);
     await click(128,16);
-    await at('01:06');
+    await at(armor?'01:15':'01:06');
     await page.screenshot({path:run+'/exchange.png'});
-    await at('01:10');
+    await at(armor?'01:17':'01:10');
     await page.screenshot({path:run+'/skirmish.png'});
-    await at('01:16');
+    await at(armor?'01:23':'01:16');
     await page.keyboard.press('Space');
   } else {
     let built=0;

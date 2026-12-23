@@ -2,6 +2,7 @@
 
 import argparse
 from contextlib import ExitStack
+from itertools import groupby
 import json
 from pathlib import Path
 import subprocess
@@ -30,35 +31,54 @@ class QuarryRaid(Raid):
     ]
 
 
-def skirmish(pair, reference, seed):
+class QuarryArmor(Raid):
+    quarry = True
+    orders = [
+        (65, "foundry", ("uel0001", "ual0001"), (83, 173), 23),
+        (405, "lance", ("ueb0101", "uab0101"), (83, 173), 23),
+        (590, "move", ("uel0201", "ual0201"), (121, 135), 16),
+        (610, "pump", ("uel0001", "ual0001"), (68.5, 188.5), 16.5),
+    ]
+
+
+def skirmish(pair, reference, seed, armor):
+    scenario = QuarryArmor if armor else QuarryRaid
     inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
     with ExitStack() as stack:
         return play(ROOT / ".runs/basin-peer", inits, "quarry", seed=seed,
                     last=1160, pace=12, timeout=75, bots=14, personality="rush",
-                    negotiate=pair[0] != pair[1], controls=QuarryRaid(stack, False))
+                    negotiate=pair[0] != pair[1], controls=scenario(stack, False))
 
 
-def verify_scout(run, index, ticks):
+def verify_sortie(run, index, ticks, armor):
     with (run / "offer" / f"army{index}" / "view.jsonl").open() as f:
         next(f)
         frames = [json.loads(next(f)) for _ in range(ticks)]
-    commander, factory, scout = frames[520]["own"]
-    require(factory[7] == scout[7] == 1 and scout[1] in ("uel0101", "ual0101"),
-            "factory failed to launch a scout")
+    expected = ("uel0201", "ual0201") if armor else ("uel0101", "ual0101")
+    departure = 585 if armor else 520
+    commander, factory, vehicle = frames[departure]["own"]
+    require(factory[7] == vehicle[7] == 1 and vehicle[1] == expected[index],
+            "factory failed to launch a vehicle")
     actions = [(c["type"], c["units"], c.get("bp")) for f in frames for c in f["cmds"]]
     require(actions == [
         ("BuildMobile", [commander[0]], factory[1]),
-        ("BuildFactory", [factory[0]], scout[1]),
-        ("Move", [scout[0]], None),
+        ("BuildFactory", [factory[0]], vehicle[1]),
+        ("Move", [vehicle[0]], None),
         ("BuildMobile", [commander[0]], ("ueb1103", "uab1103")[index]),
     ], "wrong factory, deployment or pump orders")
-    health = [u[5] for f in frames[530:] for u in f["own"] if u[0] == scout[0]]
-    require(any(0 < hp < scout[6] for hp in health), "no scout damage")
-    alive = any(u[0] == scout[0] and u[5] > 0 for u in frames[-1]["own"])
-    require(alive == (index == 0), "unexpected scout loss")
+    health = [u[5] for f in frames[departure:] for u in f["own"] if u[0] == vehicle[0]]
+    require(any(0 < hp < vehicle[6] for hp in health), "no vehicle damage")
+    if armor:
+        # Human input can change the first shot tick. The number of hits
+        # and damage per shell must still agree with the reference battle.
+        expected_hp = ([300, 260, 220, 180, 140], [140, 116, 92, 68, 44, 20])[index]
+        require([hp for hp, _ in groupby(health) if hp > 0] == expected_hp,
+                "unexpected sequence of tank impacts")
+    alive = any(u[0] == vehicle[0] and u[5] > 0 for u in frames[-1]["own"])
+    require(alive == (index == 0), "unexpected vehicle loss")
 
 
-def check(run, reference, personality="rush", raid_seed=None):
+def check(run, reference, personality="rush", raid_seed=None, armor=False):
     seed, tick, score = CASES[personality]
     if raid_seed is not None:
         seed, tick, score = raid_seed, 898, (15, 17)
@@ -71,7 +91,7 @@ def check(run, reference, personality="rush", raid_seed=None):
     review(run, reference)
     if raid_seed is not None:
         for index in (0, 1):
-            verify_scout(run, index, report["ticks"])
+            verify_sortie(run, index, report["ticks"], armor)
     expected = [(i + 1, "defeat" if i % 2 == 0 else "victory", tick) for i in range(16)]
     points = scores(run / "offer/sim.log")
     require(points[-1] == (*score, tick), "wrong final score")
@@ -101,17 +121,21 @@ if __name__ == "__main__":
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument("--pair", choices=["rr", "ii", "ri", "ir"])
     parser.add_argument("--allies", choices=CASES, default="rush")
-    parser.add_argument("--raid", action="store_true", help="send scouts to fight before scoring")
-    parser.add_argument("--seed", type=int, help="simulation seed for --raid (default 91)")
+    combat = parser.add_mutually_exclusive_group()
+    combat.add_argument("--armor", action="store_true", help="send light tanks to fight before scoring")
+    combat.add_argument("--raid", action="store_true", help="send scouts to fight before scoring")
+    parser.add_argument("--seed", type=int, help="simulation seed for --raid or --armor (default 91)")
     args = parser.parse_args()
-    if args.raid and args.allies != "rush":
+    fight = args.raid or args.armor
+    if fight and args.allies != "rush":
         parser.error("the raid regression uses Rush allies")
-    if not args.raid and args.seed is not None:
-        parser.error("--seed requires --raid")
+    if not fight and args.seed is not None:
+        parser.error("--seed requires --raid or --armor")
     for pair in [args.pair] if args.pair else ["ii", "rr", "ri", "ir"]:
-        if args.raid:
+        if fight:
             seed = 91 if args.seed is None else args.seed
-            check(skirmish(pair, args.reference, seed), args.reference, raid_seed=seed)
+            check(skirmish(pair, args.reference, seed, args.armor), args.reference,
+                  raid_seed=seed, armor=args.armor)
             continue
         proc = subprocess.run(
             [sys.executable, ROOT / "tools/play.py", "--pair", pair, "--seed", str(CASES[args.allies][0]),

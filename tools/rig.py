@@ -1,4 +1,4 @@
-"""Generate the headless SCM joints for construction and repair."""
+"""Generate the headless SCM joints for construction, repair and aiming."""
 from pathlib import Path
 from struct import pack
 
@@ -69,6 +69,38 @@ def scout(faction):
     return encode(joints, axes)
 
 
+def lance(faction):
+    """Place the recoil axis and the firing point in each chassis frame.
+
+    The hover tank fires from the barrel bearing itself. Three additional
+    hull points locate damage effects and never enter the aiming chain.
+    """
+    joints = [('Hull', -1, (0, 0, 0))]
+    axes = {'Hull': (.99999994, 8.4293696e-8, 0, 0)}
+    if faction == 1:
+        joints.extend([
+            ('Turret', 0, (-1.12535643e-8, 4.0974803, -3.00513506)),
+            ('Turret_Barrel', 1, (-.109630249, -.326432556, 2.81804037)),
+            ('Turret_Muzzle', 2, (.0104221832, .00140583108, 5.83807087)),
+        ])
+        axes['Turret'] = (1, 2**-22, 0, 0)
+    else:
+        joints.extend([
+            ('Turret', 0, (0, 2.53915048, -1.23541474)),
+            ('Turret_Barrel', 1, (-2.70525149e-8, .394214183, 1.61092377)),
+            ('Turret_Muzzle', 2, (2.70525149e-8, -.000137997617, 1.6002233)),
+        ])
+        axes['Turret'] = (1, 7*2**-22, 0, 0)
+        axes['Turret_Barrel'] = (1, -2**-20, 0, 0)
+        axes['Turret_Muzzle'] = (1, -3*2**-22, 0, 0)
+        joints.extend([
+            ('SkirtL', 0, (-2, 1, 0)),
+            ('SkirtR', 0, (2, 1, 0)),
+            ('Engine', 0, (0, 1, -3)),
+        ])
+    return encode(joints, axes)
+
+
 def yard(faction):
     """The scout rail holds the smaller chassis 0.2 units lower.
 
@@ -93,4 +125,5 @@ if __name__ == '__main__':
     (destination / 'marshal.scm').write_bytes(skeleton())
     for faction in (1, 2):
         (destination / f'kite{faction}.scm').write_bytes(scout(faction))
+        (destination / f'lance{faction}.scm').write_bytes(lance(faction))
         (destination / f'yard{faction}.scm').write_bytes(yard(faction))
