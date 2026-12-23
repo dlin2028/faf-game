@@ -171,6 +171,18 @@
     "sha256": "769ec4f2792020cda3aad0d8ac12ae260d6827d7c410415dc3cdd898f9ccf625",
     "source": "spec/sources/mission.md"
   },
+  "web/highplain/field.css": {
+    "sha256": "25f675ab668bbe2bfe1601cc700aeb9f021803e095415b98f0f5ab4f30c96c1c",
+    "source": "spec/sources/screen.md"
+  },
+  "web/highplain/field.js": {
+    "sha256": "be733bfade7fece119873662ad24ee14f4d70d61c9effc12086b16970039b2db",
+    "source": "spec/sources/screen.md"
+  },
+  "web/highplain/index.html": {
+    "sha256": "746368eb7159bb7d29036047bd69d30e760f96c11157accc7cf736ad22f6e880",
+    "source": "spec/sources/screen.md"
+  },
   "web/index.html": {
     "sha256": "97e76e3ad2eb999569127c682681e1202ae724981bab470f9dd087988e95002c",
     "source": "spec/sources/web.md"
