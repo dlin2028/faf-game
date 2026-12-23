@@ -1,4 +1,4 @@
-"""Run a reference AI-only match on the native server and resimulate every tick."""
+"""Run an AI-only match on the native server and resimulate every tick."""
 
 import argparse
 import json
@@ -68,7 +68,7 @@ def verify_results(report, count, events, opening):
     )
 
 
-def verify(run, init, count, opening=None):
+def verify(run, init, count, opening=None, *, independent=False):
     output = run / "out"
     report = json.loads((output / "result.json").read_text())
     check_sim(output / "server.log")
@@ -80,7 +80,7 @@ def verify(run, init, count, opening=None):
         results(run / "replay/sim.log") == events, "replay result or timing changed"
     )
     record = {
-        "reference": True,
+        "reference": not independent,
         "network": False,
         "ended": report["ended"],
         "tick_count": len(trace),
@@ -91,7 +91,10 @@ def verify(run, init, count, opening=None):
     print("PASS", record)
 
 
-def bot_game(server, reference, scenario, seed, factions, lead, others, opening=None):
+def bot_game(server, reference, scenario, seed, factions, lead, others, opening=None, *, independent=False):
+    if independent:
+        require(scenario == "delta" and all(n in (1, 2) for n in factions), "expected Delta and UEF/Aeon")
+        require(opening is not None, "independent server only supports timed AI openings")
     require(1 <= seed < 2**24 - 1, "invalid seed")
     require(opening is None or opening > 0, "invalid opening length")
     require(server.is_file() and ENGINE.is_file(), "build both server and headless")
@@ -101,8 +104,9 @@ def bot_game(server, reference, scenario, seed, factions, lead, others, opening=
     print(run, flush=True)
     maps = None
     if scenario == "delta":
-        maps = run / "maps"
-        shutil.copytree(ROOT / "maps/delta", maps / "delta")
+        if not independent:
+            maps = run / "maps"
+            shutil.copytree(ROOT / "maps/delta", maps / "delta")
         count = 16
     else:
         require(
@@ -110,7 +114,10 @@ def bot_game(server, reference, scenario, seed, factions, lead, others, opening=
             "expected stock map ID or delta",
         )
         count = 2
-    init = headless_init(run / "init.lua", reference, maps, finish=True)
+    if independent:
+        init = ROOT / "bin/SupComDataPath.lua"
+    else:
+        init = headless_init(run / "init.lua", reference, maps, finish=True)
     (run / "game.lua").write_text(
         match(scenario, seed, factions, count - 2, others, ai_lead=lead)
     )
@@ -143,7 +150,7 @@ def bot_game(server, reference, scenario, seed, factions, lead, others, opening=
             stderr=subprocess.STDOUT,
             check=True,
         )
-    verify(run, init, count, opening)
+    verify(run, init, count, opening, independent=independent)
     return run
 
 
@@ -169,6 +176,7 @@ if __name__ == "__main__":
         type=int,
         help="stop early at this beat, skip full-game requirement",
     )
+    parser.add_argument("--independent", action="store_true", help="run the independent Delta opening")
     args = parser.parse_args()
     bot_game(
         args.server,
@@ -179,4 +187,5 @@ if __name__ == "__main__":
         args.lead,
         args.others,
         args.opening,
+        independent=args.independent,
     )

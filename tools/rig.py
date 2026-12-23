@@ -41,7 +41,7 @@ def yard(faction):
     Keep the small tilt so the build platform faces exactly the same way.
     """
     center, tilt = {
-        1: ((0, .89074173, .33470154), 1.7457797e-8),
+        1: ((0, .89074173, .3347001), 1.7457797e-8),
         2: ((.00756264, .49511108, .3543445), 5.9604638e-8),
     }[faction]
     joints = [('Mill', -1, (0, 0, 0)), ('Rail', 0, center)]

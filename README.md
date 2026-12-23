@@ -410,6 +410,28 @@ comparisons, the next known discrepancy on Delta is a further extractor
 order at tick 898. The tests do not exercise sustained production,
 military decisions or team victory.
 
+## Standalone 8v8 AI opening
+
+```sh
+python3 tests/ai_openings.py
+python3 tests/ai_openings.py --compare ../game
+```
+
+The first command needs only this project and the separately built native
+`server` and `headless` targets. Use `--server /path/to/server` to select a
+different server build. It starts two teams of eight bots on Delta, with one
+Adaptive and fifteen Rush bots, alternating UEF and Aeon, seed 91. It
+requires the server and replay to agree through tick 880. It verifies the
+independent content fingerprint and native catalog at tick zero, then
+checks a SHA-256 digest over every numbered gameplay checksum against the
+measured reference baseline. The reference installation is optional.
+
+The second command also runs the installed game on a separate server,
+checks its own content and catalog, then compares the two traces tick by
+tick. This is an offline, timed regression. No human command sources or
+network links are involved. It complements the networked 14-bot test and
+does not establish a full 16-bot independent match.
+
 ## Installed AI benchmarks
 
 Both benchmarks require a local reference installation. They run the installed
