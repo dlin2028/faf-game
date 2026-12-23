@@ -164,17 +164,28 @@ local spread={
 }
 local function deployPanels(self)
     if self.panels or self:GetBlueprint().BlueprintId~='ual0105' then return end
-    self.panels={}
-    for k,v in ipairs(spread) do
-        local slider=CreateSlider(self,'Panel_0'..k)
-        slider:SetGoal(unpack(v)):SetSpeed(-1)
-        self.panels[k]=slider
-    end
+    -- The four panels are live target sockets. Ease them outward over
+    -- nine ticks, stopping if the arm folds or a new job takes over.
+    local panels={}
+    self.panels=panels
+    for k in ipairs(spread) do panels[k]=CreateSlider(self,'Panel_0'..k) end
+    ForkThread(function()
+        for n=1,9 do
+            if self:BeenDestroyed() or self.panels~=panels then return end
+            local t=math.min(1,n*.12)
+            local amount=t*t*(3-2*t)
+            for k,v in ipairs(spread) do
+                panels[k]:SetGoal(v[1]*amount,v[2]*amount,v[3]*amount):SetSpeed(-1)
+            end
+            coroutine.yield(2)
+        end
+    end)
 end
 
 function methods:OnStartBuild(site)
     deployPanels(self)
     self.underway=site
+    self.activeSite=self.towerPlan==site:GetBlueprint().BlueprintId and self.forwardSite or nil
     self.forwardSite=nil
     self:PriceBuild(site)
     self:SetConsumptionActive(true)
@@ -235,7 +246,10 @@ function methods:OnStopBuild(target)
         for _,panel in ipairs(self.panels) do moho.manipulator_methods.Destroy(panel) end
         self.panels=nil
     end
-    if target then target.stopped=GetGameTick() end
+    if target then
+        target.stopped=GetGameTick()
+        if target:GetFractionComplete()>=1 then self.activeSite=nil end
+    end
     self.underway=nil
     if target and target:GetFractionComplete()<1 and EntityCategoryContains(categories.FACTORY,target) and not ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Human then
         ForkThread(function()
@@ -513,6 +527,14 @@ function methods:OnDestroy()
     if self.motor then self.motor:Destroy() end
     if self.loop then self.loop:Destroy() end
     if self.sound then self.sound:Destroy() end
+    -- Disconnect the physical nodes in branch order. A generator may
+    -- already have removed its end of a link.
+    if self.grid then
+        for _,node in ipairs(self.grid) do
+            if not node:BeenDestroyed() then node:Destroy() end
+        end
+        self.grid=nil
+    end
     if self.beam then self.beam:Destroy() end
     if self.reclaimSound then self.reclaimSound:Destroy() end
     if self.reclaimPoint then
@@ -520,7 +542,9 @@ function methods:OnDestroy()
         self.reclaimPoint=nil
     end
     if self.markers then
-        for _,m in ipairs(self.markers) do
+        -- The first pour plane expires independently of the building.
+        for k=2,table.getn(self.markers) do
+            local m=self.markers[k]
             if not m:BeenDestroyed() then m:Destroy() end
         end
         self.markers=nil
@@ -610,6 +634,10 @@ end
 -- The unspent part of the previous economy grant is returned by each callback.
 function methods:OnFailedToBuild()
     restoreWeapon(self)
+    if self.activeSite then
+        self.forwardSite=self.activeSite
+        self.activeSite=nil
+    end
     if self.forwardSite and self.contest then
         ForkThread(self.contest,self)
     elseif self.forwardSite and self.advance then
@@ -670,6 +698,7 @@ function methods:GetReclaimCosts(target)
 end
 
 function methods:OnStartReclaim(target)
+    self.scrapping=target
     deployPanels(self)
     self.reclaimSound=anchor(self)
     -- The ground marker stays at the contact point as the target moves.
@@ -683,6 +712,18 @@ function methods:OnStartReclaim(target)
 end
 
 function methods:OnStopReclaim()
+    local target=self.scrapping
+    self.scrapping=nil
+    local pending=self.projects
+    -- Reaching the end of a reclaim and receiving a defense order can
+    -- happen in the same beat. Only one of them owns the next build.
+    if pending and not self.interrupting and target and target:BeenDestroyed() and not self.resuming then
+        self.resuming=true
+        ForkThread(function()
+            self.resuming=nil
+            if not self:BeenDestroyed() and self.projects==pending then self.advance(self) end
+        end)
+    end
     rescan(self)
     if self.arm and EntityCategoryContains(categories.COMMAND,self) then
         moho.manipulator_methods.Disable(self.arm)

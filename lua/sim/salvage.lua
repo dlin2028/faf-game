@@ -65,6 +65,7 @@ local function collapse(unit,bp)
     local blasts={}
     unit.collapse=blasts
     for i=1,count do
+        if unit:BeenDestroyed() then return end
         blasts[i]={
             dx=1.2*bp.SizeX*(Random()-.5),
             dy=1.2*bp.SizeY*Random(),
@@ -83,9 +84,12 @@ function BreakUp(unit,bp,excess)
     -- A generator hit by ordinary fire can ignite its neighbors before
     -- the wreck materializes. A lethal commander blast leaves no hull.
     local structure=EntityCategoryContains(categories.STRUCTURE,unit)
-    if structure and excess<1 then
+    -- A factory begins collapsing even if its unfinished scaffold will
+    -- decay before the second explosion.
+    if structure and (excess<1 or EntityCategoryContains(categories.FACTORY,unit)) then
         if EntityCategoryContains(categories.FACTORY,unit) then
             collapse(unit,bp)
+            if unit:BeenDestroyed() then return end
         elseif EntityCategoryContains(categories.ENERGYPRODUCTION,unit) then
             DamageArea(unit,unit:GetPosition(),2,250,'Normal',true,false)
         elseif not EntityCategoryContains(categories.MASSEXTRACTION,unit) then

@@ -317,8 +317,8 @@ if __name__ == '__main__':
         args.seed = 91 if args.quarry and (args.opponent or args.watch) else 127
     if (args.rally or args.march) and (args.quarry or 'd' in args.pair):
         parser.error('Rally and March require Basin or Front and stock geometry on reference seats')
-    if args.allies == 'easy' and not (args.quarry or args.watch):
-        parser.error('Easy allies are supported in Quarry')
+    if args.allies == 'easy' and not (args.quarry or args.watch or (args.march and args.opponent == 'easy')):
+        parser.error('Easy allies require Quarry, spectator mode or an Easy opponent on March')
     if args.style == 'armor' and (args.front or args.allies):
         parser.error('Armor pilots use the two-player valley layout')
     if args.delta:

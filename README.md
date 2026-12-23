@@ -427,6 +427,7 @@ Use the same attack as above, then pan south to see your ally's factory.
 python3 tools/play.py --march --opponent rush --allies rush
 python3 tools/play.py --pair ir --march --opponent adaptive --allies adaptive --seed 91
 python3 tools/play.py --pair ri --march --opponent rush --allies adaptive
+python3 tools/play.py --pair ir --march --opponent easy --allies easy --seed 841
 ```
 
 Both supporting armies build factories and deploy engineers. An allied
@@ -437,18 +438,25 @@ run the following tests.
 
 ```sh
 python3 tests/native_duel.py --teams
+python3 tests/native_duel.py --teams --seed 841
 for pair in ir ri; do
     python3 tests/native_duel.py --teams --pair "$pair" --seed 91
     node tests/duel_browser.mjs "$pair" march native teams
+    node tests/duel_browser.mjs "$pair" march native teams easy
 done
 ```
 
-The first test uses Rush for all three computers on seed 127. The
-second uses Adaptive for all three. The browser test combines a Rush
-opponent with two Adaptive teammates on seed 127. These are early
-assaults with UEF on the left and Aeon on the right. Other routes, team
-compositions and longer games can reach production or defense decisions
-that still diverge.
+The command-line tests use Rush on seed 127, Easy on 841 and Adaptive
+on 91. In the Easy test all four pairings agreed through 1,623 ticks.
+The Aeon commander died at tick 1,621. Two enemy generators survived
+the blast with 99 and 83 health. The browser tests cover a Rush opponent
+with Adaptive teammates and a second game with three Easy computers.
+
+![An Easy teammate with a factory, three engineers and six generators](docs/easy-ally.png)
+
+These are early assaults with UEF on the left and Aeon on the right.
+Other routes, team compositions and longer games can reach production
+or defense decisions that still diverge.
 
 ### Assault an AI base on March Front
 
@@ -461,27 +469,43 @@ and no player orders. The default pairing needs no reference installation.
 python3 tools/play.py --march --front --opponent rush
 python3 tools/play.py --pair ir --march --front --opponent rush
 python3 tools/play.py --pair ri --march --front --opponent adaptive --allies adaptive --seed 91
+python3 tools/play.py --pair ir --march --front --opponent easy --allies easy --seed 841
 ```
 
-The tested assaults use UEF versus Aeon with Rush on seed 127 or
-Adaptive on seed 91. At 00:03, right-click just east of the minimap center
-(65.5, 64.5). Your commander moves into range and fires automatically.
-Watch for an enemy engineer building a Sentry near your starting point.
-Allied engineers salvage wrecks while factories start scouts and tanks.
+The tested assaults use UEF versus Aeon with Rush on seed 127,
+Adaptive on seed 91 or Easy on seed 841. At 00:03, right-click just
+east of the minimap center (65.5, 64.5). Your commander moves into
+range and fires automatically.
+Against Rush or Adaptive, watch for an enemy engineer building a Sentry
+near your starting point. Allied engineers salvage wrecks while factories
+start scouts and tanks. Easy sends scouts and starts air factories.
 The first commander loss ends the game.
 
 ```sh
 python3 tests/native_duel.py --front
 python3 tests/native_duel.py --front --seed 91
+python3 tests/native_duel.py --front --seed 841
 node tests/duel_browser.mjs ir march native front
 node tests/duel_browser.mjs ri march native front
+node tests/duel_browser.mjs ir march native front easy
+node tests/duel_browser.mjs ri march native front easy
 ```
 
 The network test checks the human order, all sixteen army views in
 both recordings, support production, mass recovery and the reactor
-blast. All four pairings reached the same UEF victory at tick 1373
-with Rush and tick 1363 with Adaptive. The Adaptive match includes a
-replacement engineer claiming a new site after a forward party dies.
+blast. All four pairings reached the same UEF victory in each case.
+
+| AI for all 15 computers | Seed | Decision tick | Ticks checked |
+| --- | --- | --- | --- |
+| Rush | 127 | 1,373 | 1,375 |
+| Adaptive | 91 | 1,363 | 1,365 |
+| Easy | 841 | 1,813 | 1,815 |
+
+The Adaptive match includes a replacement engineer claiming a new site
+after a forward party dies. In the Easy match a scout disrupts a
+commander's build queue, an engineer retries a destroyed air factory
+and the final reactor blast destroys a generator with 24 health left.
+
 These tests cover one early assault. The radar project and Sentry cover initial
 construction only. Moving farther into the enemy base, delaying the
 attack or changing AI profiles can still desync. One alternate route
@@ -1656,7 +1680,7 @@ All armies in a row used the same personality.
 | Seed | Personality | Sides | First different tick | Reference decision |
 | --- | --- | --- | --- | --- |
 | 311 | Rush | Aeon vs UEF | 1,073 | 2,877 |
-| 841 | Easy | UEF vs Aeon | 1,143 | 4,089 |
+| 841 | Easy | UEF vs Aeon | 1,430 | 4,089 |
 
 Standard annihilation games remain unverified.
 

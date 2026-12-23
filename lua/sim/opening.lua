@@ -26,6 +26,15 @@ local function obstructed(brain,unit,at)
     return blocked,retry
 end
 
+local function factoryJob(brain,unit,id,continuing)
+    local home=unit:GetPosition()
+    local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-1,4,0},{-5,4,0},{7,-2,0},{11,0,0},{13,0,0}}
+    if continuing then table.insert(slots,2,{-3,4,0}) end
+    local pos=brain:FindPlaceToBuild('Factory',id,{slots},true,unit,nil,home[1],home[3])
+    if not pos then return end
+    return {id=id,at={home[1]+pos[1],home[3]+pos[2],0}},pos
+end
+
 -- Reassign the commander when a defense alert exhausted its queue.
 -- A commander released from a five-second hold has already waited for
 -- the job survey. Others first check power and then reconsider factories.
@@ -74,19 +83,18 @@ local function restart(brain,unit,spec,continuing,followup)
         coroutine.yield(50)
         if not possible() then return end
     end
+    local easy=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy'
+    if easy and table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=2 then return end
     local choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
+    if easy then choices={spec.land} end
     -- An air opening with a single surviving yard first restores
     -- ground production. Other rebuilds can pick either yard.
     if brain.buildPriority==100 and (recovery or (not continuing and factoryReady())) then choices={spec.land} end
     if followup=='air' then choices={spec.air} end
     local choose
     local function place(id)
-        local home=unit:GetPosition()
-        local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-1,4,0},{-5,4,0},{7,-2,0},{11,0,0},{13,0,0}}
-        if continuing then table.insert(slots,2,{-3,4,0}) end
-        local pos=brain:FindPlaceToBuild('Factory',id,{slots},true,unit,nil,home[1],home[3])
-        if not pos then return end
-        local job={id=id,at={home[1]+pos[1],home[3]+pos[2],0}}
+        local job,pos=factoryJob(brain,unit,id,continuing)
+        if not job then return end
         IssueClearCommands({unit})
         obstructed(brain,unit,job.at)
         brain:BuildStructure(unit,id,job.at,false)
@@ -259,24 +267,76 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
     tryAgain()
 end
 
+-- Each assignment, including a single eligible factory, takes a
+-- random selection. Placement follows in a separate scheduler pass.
+local function replaceFactory(unit,brain,interval)
+    if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
+    local spec=Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction]
+    local jobs={brain:GetCurrentUnits(categories.FACTORY)==0 and spec.land or spec.air}
+    local id=jobs[Random(1,table.getn(jobs))]
+    ForkThread(function()
+        if unit:BeenDestroyed() then return end
+        local job=factoryJob(brain,unit,id)
+        if not job then return end
+        if not interval then IssueClearCommands({unit}) end
+        brain:BuildStructure(unit,id,job.at,false)
+        unit.projects={list={job},brain=brain,interval=interval}
+        unit.advance(unit)
+    end)
+end
+
+-- A scout denies the site without becoming a reclaim target. An
+-- interruption restarts the six-tick survey. Otherwise keep its phase.
+local function recheck(unit,pending)
+    local brain=pending.brain
+    local wait=6-math.mod(GetGameTick()+4,6)
+    if unit.freeAt and unit.freeAt>=GetGameTick() then wait=6 end
+    coroutine.yield(1+(pending.interval or wait))
+    if unit:BeenDestroyed() or unit.projects~=pending then return end
+    if table.getn(pending.list)>0 then
+        ForkThread(unit.advance,unit)
+        return
+    end
+    unit.projects=nil
+    if pending.interval then
+        -- At a displaced base the commander checks the site first,
+        -- then returns to the job queue nine ticks later.
+        IssueClearCommands({unit})
+        coroutine.yield(7)
+        ForkThread(function()
+            coroutine.yield(4)
+            replaceFactory(unit,brain,6)
+        end)
+    elseif brain.samples and import('/lua/sim/expansion.lua').CanRetry(brain) then
+        replaceFactory(unit,brain)
+    end
+end
+
 local function nextProject(unit)
     local pending = unit.projects
     if not pending or unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
+    local easy=ScenarioInfo.ArmySetup[pending.brain.Name].AIPersonality=='easy'
     IssueClearCommands({unit})
     while table.getn(pending.list)>0 do
         local job = table.remove(pending.list,1)
         local p={job.at[1],0,job.at[2]}
         if unit:CanPathTo(p) then
-            if not pending.spec and danger(pending.brain,p) then
+            if not pending.spec and not easy and danger(pending.brain,p) then
                 local spec=Commanders[ScenarioInfo.ArmySetup[pending.brain.Name].Faction]
                 unit.projects=nil
                 ForkThread(resurvey,pending.brain,unit,job.at,spec,pending.assigned,obstructed(pending.brain,unit,job.at))
                 return
             end
             local occupied=false
-            for _,v in ipairs(pending.brain:GetUnitsAroundPoint(categories.MOBILE*categories.LAND,p,10,'Enemy')) do
+            local targets=easy and categories.ENGINEER or categories.MOBILE*categories.LAND
+            for _,v in ipairs(pending.brain:GetUnitsAroundPoint(targets,p,10,'Enemy')) do
                 IssueReclaim({unit},v)
                 occupied=true
+            end
+            if easy and not occupied and danger(pending.brain,p) then
+                pending.denied=true
+                ForkThread(recheck,unit,pending)
+                return
             end
             if occupied then
                 if unit:IsIdleState() then
@@ -355,8 +415,9 @@ end
 
 function DispatchScouts(brain)
     coroutine.yield(11)
-    if ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy' then
-        coroutine.yield(29)
+    local easy=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy'
+    if easy then
+        coroutine.yield(2)
     elseif brain.buildPriority==100 then coroutine.yield(2) end
     -- The initial search covers the first eight army slots on Delta.
     -- After the first dispatch, favor nearer unexplored enemy starts.
@@ -399,11 +460,23 @@ function DispatchScouts(brain)
         end
         return table.remove(targets,1)
     end
+    local begun=false
     local function patrol(scout)
         if scout:BeenDestroyed() or scout:GetHealth()<=0 then return end
+        if begun and not scout.scouting and not targets[1] and not reserve[1] then
+            scout.scouting=true
+            ForkThread(function()
+                coroutine.yield(10)
+                patrol(scout)
+            end)
+            return
+        end
+        begun=true
+        local subsequent=scout.scouting
         scout.scouting=true
         local point=nextPoint()
-        ForkThread(function() IssueMove({scout},point) end)
+        if subsequent then IssueMove({scout},point)
+        else ForkThread(function() IssueMove({scout},point) end) end
         ForkThread(function()
             repeat
                 coroutine.yield(25)
@@ -422,7 +495,7 @@ function DispatchScouts(brain)
     end
     brain.dispatch=dispatch
     while true do
-        coroutine.yield(51)
+        coroutine.yield(easy and 50 or 51)
         dispatch()
     end
 end
@@ -660,17 +733,35 @@ local function interrupt(group,unit)
     if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
     local site=unit.underway
     local job=unit:GetCommandQueue()[1]
+    unit.interrupting=true
     group:Stop()
+    unit.interrupting=nil
     if site and not site.retried and not site:BeenDestroyed() and site:GetFractionComplete()<1 then
         if unit.projects and unit.projects.spec and
            unit:GetAIBrain():GetCurrentUnits(categories.ENERGYPRODUCTION)==0 then
             unit.projects.brain.urgent=true
         end
+        local pending=unit.projects
+        -- If enemy scouts blocked the opening and no other factory
+        -- remains, move the production site on the first interruption.
+        if pending and pending.denied and pending.spec and table.getn(pending.list)==0 and
+           site:GetBlueprint().BlueprintId==pending.spec.air and
+           table.getn(pending.brain:GetListOfUnits(categories.FACTORY,false))==1 then
+            unit.projects=nil
+            IssueClearCommands({unit})
+            if unit:CanPathTo(site:GetPosition()) then
+                ForkThread(function()
+                    coroutine.yield(2)
+                    ForkThread(replaceFactory,unit,pending.brain,5)
+                end)
+            end
+            return
+        end
         site.retried=true
         ForkThread(resume,unit,site)
     elseif site and site.retried and unit.projects then
         ForkThread(nextProject,unit)
-    elseif not site and job and job.commandType==RECLAIM and unit.projects then
+    elseif not site and job and job.commandType==RECLAIM and unit.projects and not unit.resuming then
         ForkThread(nextProject,unit)
     elseif not site and job and job.commandType==BUILD_MOBILE and unit.projects then
         table.insert(unit.projects.list,1,unit.projects.placing or {id=job.blueprintId,at={job.x,job.z,0}})
@@ -732,8 +823,8 @@ function Alert(brain,unit)
                         local gun=unit:GetWeapon(1)
                         if site or unit.projects or unit.underway or gun:WeaponHasTarget() then
                             interrupt(group,unit)
-                        -- Reset the idle commander's target scan on its first release.
-                        elseif not unit.released then
+                        -- Easy resets the idle scan on each release.
+                        elseif not unit.released or ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy' then
                             IssueClearCommands({unit})
                             unit.released=true
                         end

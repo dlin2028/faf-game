@@ -37,7 +37,7 @@ def check_support(ally, rival):
     raise AssertionError("no scout fire on a rival engineer")
 
 
-def check_front(armies):
+def check_front(armies, profile):
     # A Sentry on the player's doorstep, recovered mass, and mobile armor
     # distinguish this route from a duel with inactive support slots.
     ids = set()
@@ -48,7 +48,10 @@ def check_front(armies):
         for frame in army:
             ids.update(u[1] for u in frame["own"])
             recovered = max(recovered, frame["eco"]["reclaimed"][0])
-    require({"uab2101", "uel0201", "uel0101"} <= ids, "missing defense, tank or scout")
+    if profile == "easy":
+        require({"ual0101", "uel0101", "uab0102", "ueb0102"} <= ids, "missing scouts or air yards")
+    else:
+        require({"uab2101", "uel0201", "uel0101"} <= ids, "missing defense, tank or scout")
     require(recovered > 0, "no mass recovered by a support army")
 
 
@@ -89,11 +92,15 @@ def verify(run, reference, teams, front):
         return {u[0]: u[5] for u in frame["own"] if u[1].endswith("1101")}
     before = power(opponent[report["decided"] - 1])
     damage = 501 if factions[1] == 2 else 500
-    expected = {key: hp - damage for key, hp in before.items()}
-    require(len(before) == (0 if front else 2) and power(opponent[-1]) == expected, "wrong decay or blast damage")
+    expected = {key: hp - damage for key, hp in before.items() if hp > damage}
+    if front and profile == "easy":
+        require(len(before) == 1 and 0 < next(iter(before.values())) < damage, "expected a damaged generator")
+    else:
+        require(len(before) == (0 if front else 2), "wrong number of generators")
+    require(power(opponent[-1]) == expected, "wrong decay or blast damage")
     require(player[-1]["own"][0][5] < player[0]["own"][0][5], "missing reactor damage")
     if front:
-        check_front(armies)
+        check_front(armies, profile)
     elif teams:
         check_support(*armies[2:])
     print(f"PASS {report['pair']} {profile} seed {report['seeds'][0]}, native commander lost at {report['decided']}")
@@ -125,9 +132,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not 20 <= args.delay <= 100:
         parser.error("choose an opening beat from 20 through 100")
-    if args.front and (args.seed not in (127, 91) or not 26 <= args.delay <= 39):
-        parser.error("Front regression covers Rush 127 and Adaptive 91, opening beats 26–39")
-    if args.teams and args.seed not in (127, 91):
-        parser.error("team regression covers Rush 127 and Adaptive 91")
+    if args.front and (args.seed not in (127, 91, 841) or not 26 <= args.delay <= 39):
+        parser.error("Front regression covers Rush 127, Adaptive 91 and Easy 841, opening beats 26–39")
+    if args.teams and args.seed not in (127, 91, 841):
+        parser.error("team regression covers Rush 127, Adaptive 91 and Easy 841")
     for pair in [args.pair] if args.pair else ("ii", "rr", "ir", "ri"):
         exercise(pair, args.seed, args.reference, args.teams, args.front, args.delay)

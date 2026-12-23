@@ -7,12 +7,21 @@ local function tap(axis,span,offset)
     return axis-span*.5 + cell*((offset+3)*.5) + cell*.5
 end
 
-local function connector(factory,x,z,owner)
+local function connector(x,z,owner)
     local point = {x,GetSurfaceHeight(x,z)+.05,z}
     local node = _c_CreateEntity(setmetatable({},entity), {Owner=owner})
     Warp(node,point)
-    table.insert(factory.grid,node)
     return {point=point,node=node}
+end
+
+-- A change in adjacency also returns any unused grant to an idle
+-- factory. Radar maintenance is updated separately.
+local function reprice(station)
+    if station.underway then
+        station:PriceBuild(station.underway)
+    elseif not EntityCategoryContains(categories.RADAR,station) then
+        station:SetConsumptionActive(false)
+    end
 end
 
 local function conduit(factory, supply)
@@ -25,16 +34,16 @@ local function conduit(factory, supply)
     local radar=EntityCategoryContains(categories.RADAR,factory)
     if radar then
         if math.abs(x)+math.abs(z)~=2 or x*z~=0 or not EntityCategoryContains(categories.ENERGYPRODUCTION,supply) then return end
-        a=connector(factory,p[1]+x*bp.SizeX*.25,p[3]+z*bp.SizeZ*.25)
-        b=connector(factory,g[1]-x*other.SizeX*.25,g[3]-z*other.SizeZ*.25)
+        a=connector(p[1]+x*bp.SizeX*.25,p[3]+z*bp.SizeZ*.25)
+        b=connector(g[1]-x*other.SizeX*.25,g[3]-z*other.SizeZ*.25)
     elseif vertical then
         local side=z>0 and .5 or -.5
-        a=connector(factory,tap(p[1],bp.SizeX,x),p[3]+side*bp.SizeZ)
-        b=connector(factory,g[1],g[3]-side*other.SizeZ)
+        a=connector(tap(p[1],bp.SizeX,x),p[3]+side*bp.SizeZ)
+        b=connector(g[1],g[3]-side*other.SizeZ)
     elseif math.abs(x)==5 and math.abs(z)<5 then
         local side=x>0 and .5 or -.5
-        a=connector(factory,p[1]+side*bp.SizeX,tap(p[3],bp.SizeZ,z))
-        b=connector(factory,g[1]-side*other.SizeX,g[3])
+        a=connector(p[1]+side*bp.SizeX,tap(p[3],bp.SizeZ,z))
+        b=connector(g[1]-side*other.SizeX,g[3])
     else
         return
     end
@@ -44,11 +53,11 @@ local function conduit(factory, supply)
         factory.feeds=(factory.feeds or 0)+1
     end
     -- Apply the new adjacency rate to the chassis already on the rail.
-    if factory.underway then factory:PriceBuild(factory.underway) end
+    reprice(factory)
     local u,v=a.point,b.point
     local path={}
     local function place(px,pz)
-        table.insert(path,connector(factory,px,pz,factory))
+        table.insert(path,connector(px,pz,factory))
     end
     if bp.BlueprintId=='ueb0101' or bp.BlueprintId=='ueb0102' or bp.BlueprintId=='ueb3101' then
         if vertical then
@@ -75,6 +84,7 @@ local function conduit(factory, supply)
     for _,joint in ipairs(path) do table.insert(link,joint.node) end
     table.insert(link,b.node)
     table.insert(supply.branches,link)
+    for _,joint in ipairs(link) do table.insert(factory.grid,joint) end
     -- Face the preceding joint along each line segment.
     local prev=b.point
     for i=table.getn(path),1,-1 do
@@ -256,12 +266,14 @@ end
 
 function Disconnect(site)
     for _,branch in ipairs(site.branches) do
-        for _,node in ipairs(branch) do node:Destroy() end
+        for _,node in ipairs(branch) do
+            if not node:BeenDestroyed() then node:Destroy() end
+        end
         local station=branch.station
         local key=EntityCategoryContains(categories.MASSEXTRACTION,site) and 'mines' or 'feeds'
         if not station:BeenDestroyed() then
             station[key]=station[key]-1
-            if station.underway then station:PriceBuild(station.underway) end
+            reprice(station)
         end
     end
     site.branches=nil

@@ -69,7 +69,7 @@ local function clearSite(brain,unit,position)
     local blocked=false
     for _,other in ipairs(near) do
         if other:GetHealth()>0 then
-            if EntityCategoryContains(categories.STRUCTURE+categories.DIRECTFIRE,other) then
+            if EntityCategoryContains(categories.STRUCTURE+categories.DIRECTFIRE+categories.SCOUT,other) then
                 IssueCapture({unit},other)
             else
                 IssueReclaim({unit},other)
@@ -85,10 +85,16 @@ local function world(goal)
 end
 
 local function contest(unit,interrupted)
+    if unit.reserved==GetGameTick() then return end
     if not unit.forwardSite or unit:BeenDestroyed() or unit:GetHealth()<=0 or (not interrupted and not unit:IsIdleState()) then return end
     local pos=world(unit.forwardSite)
     IssueClearCommands({unit})
-    if unit:CanPathTo(pos) then clearSite(unit:GetAIBrain(),unit,pos) end
+    if unit:CanPathTo(pos) then
+        local brain=unit:GetAIBrain()
+        if not clearSite(brain,unit,pos) and unit.towerPlan then
+            brain:BuildStructure(unit,unit.towerPlan,unit.forwardSite,false)
+        end
+    end
 end
 
 -- Survey the nearest unused deposit from the exit of the production line.
@@ -153,7 +159,7 @@ local function gather(brain,unit,patrol)
         party:Patrol(near)
         party:Patrol(far)
         coroutine.yield(344)
-        if not unit:BeenDestroyed() and unit:GetHealth()>0 and brain:PlatoonExists(party) then
+        if brain:PlatoonExists(party) then
             gather(brain,unit,party)
         end
     end
@@ -365,12 +371,15 @@ function Survey(brain)
 end
 
 local function reserveYard(brain,unit,id,at,delay)
+    unit.reserved=GetGameTick()
+    unit.towerPlan=id
     unit.forwardSite=at
     unit.contest=contest
     IssueClearCommands({unit})
     clearSite(brain,unit,world(at))
     brain:BuildStructure(unit,id,at,false)
     if delay then coroutine.yield(60) end
+    if delay and (unit:BeenDestroyed() or unit:IsUnitState('Building')) then return end
     continueBuild(brain,unit,id)
 end
 
@@ -424,6 +433,7 @@ local function tower(brain,unit,blueprint,rollout,reserve)
             end
         end
     end
+    unit.contest=contest
     unit.towerPlan=blueprint
     local ids={blueprint}
     local id=ids[Random(1,table.getn(ids))]
@@ -448,7 +458,7 @@ local function workshop(brain,unit,id,reserve)
     local here=unit:GetPosition()
     if ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy' then
         local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
-        local slots={{'Workshop'},{home[1],home[3]-8,0},{home[1]+7,home[3]+1,0},{home[1]-5,home[3]+1,0}}
+        local slots={{'Workshop'},{home[1],home[3]-8,0},{home[1]+7,home[3]+1,0},{home[1]+7,home[3]-1,0},{home[1]-5,home[3]+1,0}}
         local at=brain:FindPlaceToBuild('Workshop',id,{slots},false,unit)
         if at then return reserveYard(brain,unit,id,at,not reserve) end
     end
@@ -461,54 +471,73 @@ local function workshop(brain,unit,id,reserve)
     end
 end
 
--- At a resource-poor base the first two engineers form advance parties.
+local function addHangar(brain)
+    local mass,energy,income=efficiency(brain)
+    return mass>1 and energy>1.1 and income>6 and brain:GetCurrentUnits(categories.FACTORY)==1
+       and table.getn(brain:GetListOfUnits(categories.FACTORY*categories.AIR,false))==0
+end
+
+local function chooseYard(brain,unit,jobs)
+    ForkThread(workshop,brain,unit,jobs[Random(1,table.getn(jobs))],true)
+end
+
 -- Give the home crew a full economy sample before committing to a tower.
 local function defend(brain,unit,spec)
     coroutine.yield(50)
     if unit:BeenDestroyed() then return end
     local easy=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy'
     local mass,energy=efficiency(brain)
+    if easy and addHangar(brain) then
+        return chooseYard(brain,unit,{spec.air})
+    end
     if mass>1.5 and energy>1.1 and not easy then
-        local jobs=brain.buildPriority==100 and {spec.land} or {spec.land,spec.air}
-        ForkThread(workshop,brain,unit,jobs[Random(1,table.getn(jobs))],true)
-        return
+        return chooseYard(brain,unit,brain.buildPriority==100 and {spec.land} or {spec.land,spec.air})
     end
     if needsPower(brain) then
         local plans={reinforce}
         ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec)
         return
     end
-    if mass<.8 or energy<1.05 or easy then
+    if not easy and mass>=.8 and energy>=1.05 then
+        return tower(brain,unit,spec.flak)
+    end
+    -- A new survey runs after builders already at work on the same
+    -- beat. Reusing the original thread changes the shared random draw.
+    local function rescan()
+        coroutine.yield(50)
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.underway or unit.forwardSite then return end
+        local m,e=efficiency(brain)
+        if m>.9 and e>1.2 then
+            tower(brain,unit,spec.flak)
+        else
+            ForkThread(rescan)
+        end
+    end
+    local function check()
         coroutine.yield(50)
         if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
-        mass,energy=efficiency(brain)
-        if brain:GetCurrentUnits(categories.FACTORY)==0 and HasSurplus(brain) then
-            local jobs={spec.land,spec.air}
-            ForkThread(workshop,brain,unit,jobs[Random(1,table.getn(jobs))],true)
-            return
+        local m,e=efficiency(brain)
+        if easy then
+            if addHangar(brain) then return chooseYard(brain,unit,{spec.air}) end
+            local radar=m>=1 and e>=2 and brain:GetEconomyIncome('ENERGY')>15
+                        and brain:GetCurrentUnits(categories.RADAR)==0
+            if not radar and (brain.hasYard or m>0) then
+                ForkThread(check)
+                return
+            end
+        end
+        if brain:GetCurrentUnits(categories.FACTORY)==0 and ((easy and not brain.hasYard) or HasSurplus(brain)) then
+            return chooseYard(brain,unit,easy and {spec.land} or {spec.land,spec.air})
         end
         if easy then
-            if mass<1 or energy<2 then return end
-        elseif mass<1.5 or energy<1.5 then
-            -- An idle engineer returns to the defense queue on each
-            -- survey. Rejoin after other work started on the prior pass.
-            local function rescan()
-                coroutine.yield(50)
-                if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.underway or unit.forwardSite then return end
-                local m,e=efficiency(brain)
-                if m>.9 and e>1.2 then
-                    tower(brain,unit,spec.flak)
-                else
-                    ForkThread(rescan)
-                end
-            end
+            if m<1 or e<2 then return end
+        elseif m<1.5 or e<1.5 then
             ForkThread(rescan)
             return
         end
         tower(brain,unit,spec.radar)
-        return
     end
-    tower(brain,unit,spec.flak)
+    ForkThread(check)
 end
 
 -- Share the staffing check across all production lines in the army.
@@ -675,6 +704,7 @@ function Deploy(unit,station)
     end
     local engineer=unit:GetBlueprint().BlueprintId==spec.engineer
     if engineer then
+        local easy=army.AIPersonality=='easy'
         local mass,energy=efficiency(brain)
         local yards=brain:GetCurrentUnits(categories.FACTORY)
         local radar=brain.advanceParties==1 and brain.basePriority==100 and
@@ -682,6 +712,7 @@ function Deploy(unit,station)
         local buildingYard=brain.advanceParties==1 and not HasSurplus(brain) and
                            table.getn(brain:GetListOfUnits(categories.FACTORY,false))>1
         local flak=(yards>1 or buildingYard) and mass>.8 and energy>1.05
+        local moreYards=yards<2 and ((not easy or yards==0) and HasSurplus(brain) or easy and addHangar(brain))
         if station.delivered==3 and (radar or flak) then
             tower(brain,unit,flak and spec.flak or spec.radar,true)
             explore=true
@@ -690,18 +721,18 @@ function Deploy(unit,station)
             local jobs={spec.air}
             ForkThread(workshop,brain,unit,jobs[Random(1,table.getn(jobs))])
             explore=true
-        elseif station.delivered>=3 and HasSurplus(brain) and yards<2 then
+        elseif station.delivered>=3 and moreYards then
             local choices=brain.buildPriority==100 and {spec.land} or {spec.land,spec.air}
-            if army.AIPersonality=='easy' then choices={yards==0 and spec.land or spec.air} end
+            if easy then choices={yards==0 and spec.land or spec.air} end
             local job=choices[Random(1,table.getn(choices))]
             ForkThread(workshop,brain,unit,job)
             explore=true
         elseif explore then
             local plans={task}
             ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
-        elseif army.AIPersonality=='easy' and station.delivered<=2 and not brain.mine then
-            -- On resource-poor terrain Easy assigns the engineer to
-            -- patrol and immediately schedules the next factory check.
+        elseif easy and station.delivered<=2 and not brain.mine and table.getn(ArmyBrains)>4 then
+            -- In large teams Easy patrols for salvage between bases.
+            -- Keep small-team engineers in the home defense queue.
             local plans={gather}
             ForkThread(plans[Random(1,table.getn(plans))],brain,unit)
             explore=true
@@ -715,7 +746,7 @@ function Deploy(unit,station)
             end
             brain.garrison=brain.garrison or {}
             table.insert(brain.garrison,unit)
-            if station.delivered==3 then
+            if station.delivered==3 or easy then
                 ForkThread(defend,brain,unit,spec)
             elseif station.delivered>3 then
                 ForkThread(standby,brain,unit,spec)
