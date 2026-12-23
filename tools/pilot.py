@@ -11,18 +11,43 @@ else:
 
 
 class ArmoredOpening:
-    """Build a Foundry, send out two Lances, then let the commander pursue."""
+    """Build a Foundry, dispatch Lances, then let the commander pursue."""
 
-    def __init__(self, index):
+    def __init__(self, index, delta=False):
         self.site = (96 if index else 30, 64)
         self.enemy = (24.5 if index else 103.5, 64.5)
+        self.limit = 6 if delta else 2
+        self.projects = []
+        if delta:
+            self.site = (174 if index else 82, 114)
+            self.enemy = (76.5 if index else 180.5, 113.5)
+            x = 188.5 if index else 68.5
+            self.projects = [
+                ((x, 106.5), "extract", "pump"),
+                ((x, 120.5), "extract", "pump"),
+                ((180 if index else 76, 116), "power", "build"),
+            ]
+        self.retry = 0
         self.ordered = 0
         self.deployed = set()
+        self.sent = 0
         self.started = False
         self.complete = False
 
     def decide(self, frame, commander):
         mass, energy = frame["eco"]["stored"]
+        while self.projects:
+            point, reason, action = self.projects[0]
+            suffix = "1103" if action == "pump" else "1101"
+            center = point if action == "pump" else (point[0]+.5, point[1]+.5)
+            if any(u[1].endswith(suffix) and (u[2], u[4]) == center and u[7] == 1 for u in frame["own"]):
+                self.projects.pop(0)
+                self.retry = 0
+                continue
+            if frame["tick"] < self.retry:
+                return None
+            self.retry = frame["tick"] + 300
+            return commander, point, reason, action
         if not self.started:
             if mass < 240 or energy < 2100:
                 return None
@@ -37,15 +62,19 @@ class ArmoredOpening:
         if yard[7] < 1:
             return None
 
+        # Entity IDs can be reused after a casualty, even while the
+        # replacement is still under construction.
+        self.deployed.intersection_update(u[0] for u in frame["own"] if u[1].endswith("0201") and u[7] == 1 and u[5] > 0)
         for tank in frame["own"]:
             if tank[1] not in ("uel0201", "ual0201") or tank[0] in self.deployed:
                 continue
             if tank[7] == 1 and tank[5] > 0:
                 self.deployed.add(tank[0])
-                self.complete = len(self.deployed) == 2
+                self.sent += 1
+                self.complete = self.sent == self.limit
                 return tank, self.enemy, "sortie", "engage"
         cost, power = (56, 266) if yard[1] == "ueb0101" else (52, 260)
-        if self.ordered < 2 and mass >= cost and energy >= power:
+        if self.ordered < self.limit and mass >= cost and energy >= power:
             self.ordered += 1
             return yard, (yard[2], yard[4]), "reinforce", "lance"
         return None
@@ -57,7 +86,7 @@ class Pilot:
     def __init__(self, index, style, front=False):
         self.front = front
         self.style = style
-        self.armor = ArmoredOpening(index) if style == "armor" else None
+        self.armor = ArmoredOpening(index, style == "delta") if style in ("armor", "delta") else None
         self.deposit = None
         self.destination = None
         self.last_contact = None
@@ -69,9 +98,12 @@ class Pilot:
             (60.5 if not index else 68.5, 64.5),
             (94.5 if not index else 33.5, 64.5),
         ]
+        if style == "delta":
+            self.route = [(132.5 if index else 124.5, 113.5), self.armor.enemy]
         # Sweep the playable area if the rival has already left its base.
+        scale = 2 if style == "delta" else 1
         self.patrol = [
-            (x, z)
+            (scale*x, scale*z)
             for i, z in enumerate((20.5, 63.5, 107.5))
             for x in ((110.5, 18.5) if i % 2 == index else (18.5, 110.5))
         ]

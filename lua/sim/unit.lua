@@ -410,7 +410,8 @@ local vents={uab1101=4,uel0001=3,uab2101=1,uab0101=8,uab0102=5}
 -- A funding change can take a factory under construction below a
 -- health threshold. Both the sockets and the number of plumes matter.
 local exhaust={'smoke','flame','embers','soot'}
-local factoryEffects={
+local structureEffects={
+    ueb1103={points=12,count=2},
     ueb0101={points=22,count=4},
     ueb0102={points=32,count=2},
     uab0101={points=22,count=4,plumes=exhaust},
@@ -421,26 +422,26 @@ local plumes = {
 }
 function methods:OnHealthChanged(now, before)
     local bp = self:GetBlueprint()
-    local factory=factoryEffects[bp.BlueprintId]
+    local structure=structureEffects[bp.BlueprintId]
     local points=damagePoints[bp.BlueprintId]
     local vehicle=points or EntityCategoryContains(categories.SCOUT+categories.DIRECTFIRE,self)
-    if bp.Defense.ArmorType != 'Pilot' and not factory and not vehicle then return end
+    if bp.Defense.ArmorType != 'Pilot' and not structure and not vehicle then return end
     self.scars = self.scars or {}
     if now > before then self.scars[now] = nil return end
     if not plumes[before] then return end
     local layer = {}
     self.scars[before] = layer
-    local variants = (factory and factory.plumes) or (bp.BlueprintId=='uab2101' and plumes[.50]) or plumes[before]
+    local variants = (structure and structure.plumes) or (bp.BlueprintId=='uab2101' and plumes[.50]) or plumes[before]
     if bp.BlueprintId=='uab1101' and before==.5 then variants=exhaust end
     if bp.BlueprintId=='uab1101' and before==.25 then variants=plumes[.50] end
-    local count = factory and factory.count or (vehicle and 1 or 2)
+    local count = structure and structure.count or (vehicle and 1 or 2)
     -- The lowest band on an Aeon land yard emits three plumes per
     -- damaged socket. Each vent choice advances the simulation RNG.
     if bp.BlueprintId=='uab0101' then
         if before==.75 then variants=plumes[.75] end
         if before==.25 then variants=plumes[.50] end
     end
-    local sockets = factory and factory.points or points or self:GetBoneCount()
+    local sockets = structure and structure.points or points or self:GetBoneCount()
     for n=1,count do
         local group = Random(1,2) == 1 and variants or {'sparks'}
         local joint = Random(1,sockets) - 1
@@ -547,7 +548,7 @@ function methods:OnKilled(instigator,kind,excess)
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
         ForkThread(release, self, pulse)
     end
-    if EntityCategoryContains(categories.ENERGYPRODUCTION,self) and (excess or 0)<1 then
+    if bp.BlueprintId=='uab1101' and (excess or 0)<1 then
         self.pad={pattern=pavings[Random(1,table.getn(pavings))],turn=Random(1,4)}
     end
     ForkThread(salvage.BreakUp,self,bp,excess or 0)

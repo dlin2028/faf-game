@@ -481,9 +481,11 @@ function update(data) {
       .map(v=>String(v).padStart(2,'0')).join(':');
   if(first) {
     if(deposits) {
-      document.querySelector('.ident b').textContent='QUARRY';
-      document.title='Quarry · faf-game';
-      screen.setAttribute('aria-label','Quarry battlefield');
+      const name=data.delta?'Delta Duel':'Quarry';
+      document.querySelector('.ident b').textContent=name.toUpperCase();
+      document.title=name+' · faf-game';
+      screen.setAttribute('aria-label',name+' battlefield');
+      if(data.delta) $('result').querySelector('small').textContent='DELTA DUEL  /  1 VS 1';
       document.querySelector('aside .row span:last-child').textContent='256 × 256';
     }
     if(data.rally || data.march) {
@@ -573,12 +575,13 @@ function update(data) {
       $('enemy').querySelector('i').style.width=100*hp/max+'%';
     }
   }
-  $('ally').hidden=!data.allies;
+  $('ally').hidden=!data.allies && !data.delta;
   if(deposits) {
     const active=[...actors.values()].filter(a=>a.kind==='pump' && a.beat===frame.beat);
     for(const m of markers) m.visible=!active.some(a=>a.goal.distanceTo(m.position)<1);
-    $('ally').querySelector('small').textContent='FIRST TO 16 PUMPS  /  8 VS 8';
-    $('ally').querySelector('b').textContent='Our team  '+data.score[seat]+'   ·   Rival  '+data.score[1-seat];
+    $('ally').querySelector('small').textContent=data.delta?'DELTA DUEL  /  1 VS 1':'FIRST TO 16 PUMPS  /  8 VS 8';
+    $('ally').querySelector('b').textContent=data.delta?'Defeat the rival commander':
+      'Our team  '+data.score[seat]+'   ·   Rival  '+data.score[1-seat];
     const count=active.filter(a=>a.own && a.fraction===1).length;
     $('ally').querySelector('span').textContent=count+' active '+(count===1?'pump':'pumps')+' in your base';
   } else if(data.allies) {
@@ -643,7 +646,7 @@ async function poll() {
       }
       const detail=exhibition?(deposits?data.score.join(' – ')+' pumps':
         (winner?'Team 0'+(3-winner)+(exhibition==='marchfront'?' lost a commander':' lost a mobile unit'):'Simultaneous losses')):
-        deposits?data.score[seat]+' – '+data.score[1-seat]+' pumps':data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
+        data.score?data.score[seat]+' – '+data.score[1-seat]+' pumps':data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
         (!winner?'Both commanders lost':
         'Pilot 0'+(3-winner)+' lost their commander');
       $('result').querySelector('span').textContent=detail+'  ·  Tick '+tick;

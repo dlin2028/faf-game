@@ -88,6 +88,32 @@ class PilotTests(unittest.TestCase):
         self.assertEqual(decide(700)["data"]["unit"], 3)
         self.assertEqual(decide(740)["reason"], "advance")
 
+    def test_delta_dispatches_replacements_with_recycled_ids(self):
+        pilot = Pilot(0, "delta")
+        for tick, action, building in [
+            (60,"pump",[1,"ueb1103",68.5,12,106.5,600,600,1]),
+            (140,"pump",[2,"ueb1103",68.5,12,120.5,600,600,1]),
+            (210,"build",[3,"ueb1101",76.5,12,116.5,600,600,1]),
+            (350,"foundry",[4,"ueb0101",82.5,12,114.5,4800,4800,1]),
+        ]:
+            self.frame["tick"] = tick
+            self.assertEqual(pilot.decide(self.frame)["action"], action)
+            self.frame["own"].append(building)
+        for n in range(6):
+            self.frame["tick"] = 660+40*n
+            self.assertEqual(pilot.decide(self.frame)["action"], "lance")
+        for n in range(6):
+            self.frame["tick"] = 920+160*n
+            tank = [5,"uel0201",82.5,12,114.5,150,300,.5]
+            self.frame["own"].append(tank)
+            self.assertIsNone(pilot.decide(self.frame))
+            self.frame["tick"] += 80
+            tank[7] = 1
+            self.assertEqual(pilot.decide(self.frame)["action"], "engage")
+            self.frame["own"].pop()
+        self.frame["tick"] += 40
+        self.assertEqual(pilot.decide(self.frame)["reason"], "advance")
+
     def test_armor_recovers_from_factory_loss(self):
         pilot = Pilot(0, "armor")
         self.assertEqual(pilot.decide(self.frame)["action"], "foundry")

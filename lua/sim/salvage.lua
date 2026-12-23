@@ -58,6 +58,23 @@ function Wreck(unit,bp,excess)
     return hull
 end
 
+-- A large structure crumples in stages. Each explosion draws a location
+-- and schedules the next burst while projectiles continue to fly.
+local function collapse(unit,bp)
+    local count=1+math.floor(bp.SizeX*.333*(2+math.floor(4*Random())))
+    local blasts={}
+    unit.collapse=blasts
+    for i=1,count do
+        blasts[i]={
+            dx=1.2*bp.SizeX*(Random()-.5),
+            dy=1.2*bp.SizeY*Random(),
+            dz=1.2*bp.SizeZ*(Random()-.5),
+        }
+        coroutine.yield(math.floor((.2+.5*Random())*10))
+    end
+    coroutine.yield(5)
+end
+
 function BreakUp(unit,bp,excess)
     -- The death thread and the scatter thread run in separate scheduler passes.
     local delay=.5*Random()
@@ -65,9 +82,16 @@ function BreakUp(unit,bp,excess)
     if unit:BeenDestroyed() then return end
     -- A generator hit by ordinary fire can ignite its neighbors before
     -- the wreck materializes. A lethal commander blast leaves no hull.
-    local generator=EntityCategoryContains(categories.ENERGYPRODUCTION,unit) and excess<1
-    if generator then
-        DamageArea(unit,unit:GetPosition(),2,250,'Normal',true,false)
+    local structure=EntityCategoryContains(categories.STRUCTURE,unit)
+    if structure and excess<1 then
+        if EntityCategoryContains(categories.FACTORY,unit) then
+            collapse(unit,bp)
+        elseif EntityCategoryContains(categories.ENERGYPRODUCTION,unit) then
+            DamageArea(unit,unit:GetPosition(),2,250,'Normal',true,false)
+        elseif not EntityCategoryContains(categories.MASSEXTRACTION,unit) then
+            unit:Destroy()
+            return
+        end
     elseif not EntityCategoryContains(categories.MOBILE-categories.COMMAND,unit) then
         unit:Destroy()
         return
@@ -75,9 +99,9 @@ function BreakUp(unit,bp,excess)
     if excess<1 then
         Wreck(unit,bp,excess)
     end
-    -- Keep the destruction in the original thread. When another hull
-    -- breaks on the next tick this preserves entity insertion order.
-    if generator then scatter(unit,bp) else ForkThread(scatter,unit,bp) end
+    -- Structures scatter immediately. Vehicle fragments run in a new
+    -- thread, which affects entity order when two hulls break together.
+    if structure then scatter(unit,bp) else ForkThread(scatter,unit,bp) end
     coroutine.yield(2)
     unit:Destroy()
 end

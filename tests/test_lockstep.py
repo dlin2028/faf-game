@@ -29,6 +29,15 @@ class LockstepTests(unittest.TestCase):
         self.assertNotIn('BasinWatch', match('quarry', 91, bots=14))
         self.assertNotIn('BasinWatch', match('quarry', 91, bots=14, ai_lead='adaptive'))
 
+    def test_delta_duel_keeps_the_original_ai_layout_separate(self):
+        duel = match('delta', 127)
+        self.assertIn('DeltaDuel=true', duel)
+        self.assertEqual(duel.count('Human=true'), 2)
+        self.assertNotIn('Human=false', duel)
+        opening = match('delta', 91, bots=14)
+        self.assertNotIn('DeltaDuel', opening)
+        self.assertEqual(opening.count('Human=false'), 14)
+
     def test_front_opening_controllers(self):
         game = match('marchfront', 127, bots=14, personality='rush', watch='rush')
         self.assertIn("BasinWatch='rush'", game)

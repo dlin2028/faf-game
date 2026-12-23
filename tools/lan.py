@@ -126,7 +126,7 @@ def receipt(histories, orders):
 def play(args):
     i = int(args.join is not None)
     role = args.pair[i]
-    scenario = net.battlefield(args.front, args.quarry, args.rally, args.march)
+    scenario = net.battlefield(args.front, args.quarry, args.rally, args.march, args.delta)
     bots = 14 if args.front or args.quarry else 2 if args.allies else 0
     root = net.ROOT if role == 'i' else args.reference.resolve()
     engine = net.ROOT / '.runs/basin-peer'
@@ -143,7 +143,7 @@ def play(args):
     with ExitStack() as stack:
         windows = None
         if not args.scripted:
-            windows = PlayerWindows(not args.no_open, 0, allies=args.allies, front=args.front, quarry=args.quarry, rally=args.rally, march=args.march)
+            windows = PlayerWindows(not args.no_open, 0, allies=args.allies, front=args.front, quarry=args.quarry, rally=args.rally, march=args.march, delta=args.delta)
             stack.callback(windows.close)
         channel = stack.enter_context(connect(args))
         send(channel, config)
@@ -198,6 +198,7 @@ if __name__ == '__main__':
     parser.add_argument('--no-open', action='store_true')
     parser.add_argument('--scripted', action='store_true', help='use the six test moves without a browser')
     maps = parser.add_mutually_exclusive_group()
+    maps.add_argument('--delta', action='store_true', help='fight a 1v1 commander battle on the resource-rich Delta')
     maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
     rules = parser.add_mutually_exclusive_group()
     rules.add_argument('--march', action='store_true', help='use the shared commander walk cycle on Basin or Front')
@@ -208,6 +209,8 @@ if __name__ == '__main__':
     parser.add_argument('--last', type=int, default=6000)
     parser.add_argument('--pace', type=int, default=100)
     options = parser.parse_args()
+    if options.delta and (options.march or options.rally or options.allies or options.scripted or 'd' in options.pair):
+        parser.error('Delta Duel requires two interactive seats. Use ii, ir, ri or rr.')
     if (options.rally or options.march) and (options.quarry or 'd' in options.pair):
         parser.error('Rally and March require Basin or Front and stock geometry on reference seats')
     if options.allies == 'easy' and not options.quarry:

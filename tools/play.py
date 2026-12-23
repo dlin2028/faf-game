@@ -33,7 +33,8 @@ ACTIONS = ('move', 'build', 'foundry', 'fitter', 'kite', 'lance', 'pump', *TACTI
 
 
 class Seat:
-    def __init__(self, folder, channel, index, quarry=False):
+    def __init__(self, folder, channel, index, quarry=False, *, delta=False):
+        self.delta = delta
         self.quarry = quarry
         self.score = [0, 0]
         self.folder = folder
@@ -93,7 +94,7 @@ class Seat:
         unit, x, z = data['unit'], float(data['x']), float(data['z'])
         if sample is None:
             sample = self.read()
-        edge = 255 if self.quarry else 127
+        edge = 255 if self.quarry or self.delta else 127
         if not (self.desync is None and self.outcome is None and sample and type(unit) is int and any(u[0] == unit for u in sample['own'])
                 and 1 <= x <= edge and 1 <= z <= edge):
             raise ValueError('invalid order')
@@ -123,7 +124,7 @@ class Seat:
             else:
                 product = builders.get(builder[1])
                 if action == 'pump':
-                    if not self.quarry or (x, z) not in DEPOSITS or not product:
+                    if not (self.quarry or self.delta) or (x, z) not in DEPOSITS or not product:
                         raise ValueError('expected a mass deposit')
                     product += 8
                 elif not x.is_integer() or not z.is_integer():
@@ -176,6 +177,8 @@ class Handler(BaseHTTPRequestHandler):
                 state.update(opponent=self.server.opponent)
             if seat.quarry:
                 state.update(score=seat.score, deposits=DEPOSITS)
+            elif seat.delta:
+                state.update(delta=True, deposits=DEPOSITS)
             self.reply(json.dumps(state).encode())
         elif path in self.server.assets:
             self.reply(*self.server.assets[path])
@@ -199,7 +202,7 @@ class Handler(BaseHTTPRequestHandler):
 
 class PlayerWindows:
     def __init__(self, auto_open, port, bots=None, allies=None, front=False, quarry=False, rally=False,
-                 march=False, *, watch=None, lead=None, opponent=None):
+                 march=False, *, delta=False, watch=None, lead=None, opponent=None):
         self.auto_open = auto_open
         self.writers, self.inputs = zip(*(socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
                                           for _ in range(2)))
@@ -213,6 +216,7 @@ class PlayerWindows:
         self.http.front = front
         self.http.rally = rally
         self.http.march = march
+        self.delta = delta
         self.quarry = quarry
         self.controllers = []
         self.http.assets = {}
@@ -224,13 +228,13 @@ class PlayerWindows:
 
     def start(self, run, seats=(0, 1)):
         for i, style in self.http.bots.items():
-            cpu = Seat(run / ('offer', 'answer')[i], self.writers[i], i, self.quarry)
+            cpu = Seat(run / ('offer', 'answer')[i], self.writers[i], i, self.quarry, delta=self.delta)
             controller = pilot.Controller(cpu, style, self.http.front)
             self.controllers.append(controller)
             controller.thread.start()
         humans = [i for i in seats if i not in self.http.bots and not (i == 1 and self.http.opponent)]
         seats = humans or [seats[0]]
-        self.http.seats = [Seat(run / ('offer', 'answer')[i], self.writers[i], i, self.quarry) for i in seats]
+        self.http.seats = [Seat(run / ('offer', 'answer')[i], self.writers[i], i, self.quarry, delta=self.delta) for i in seats]
         self.thread.start()
         for seat in self.http.seats:
             address = 'http://' + self.http.address + seat.route
@@ -282,6 +286,7 @@ if __name__ == '__main__':
     maps = parser.add_mutually_exclusive_group()
     maps.add_argument('--watch', choices=['firstblood','quarry','marchfront'], help='watch 16 native AI armies, with no player orders')
     parser.add_argument('--lead', choices=['rush','adaptive','easy'], help='personality for army one when watching')
+    maps.add_argument('--delta', action='store_true', help='fight a 1v1 commander battle on the resource-rich Delta')
     maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
     rules = parser.add_mutually_exclusive_group()
     rules.add_argument('--march', action='store_true', help='use the shared commander walk cycle on Basin or Front')
@@ -316,7 +321,11 @@ if __name__ == '__main__':
         parser.error('Easy allies are supported in Quarry')
     if args.style == 'armor' and (args.front or args.allies):
         parser.error('Armor pilots use the two-player valley layout')
-    if args.quarry:
+    if args.delta:
+        if args.style or args.allies or args.march or args.rally or 'd' in args.pair:
+            parser.error('Delta Duel has its own 1v1 rules and pilot strategy. Use ii, ir, ri or rr.')
+        args.style = 'delta'
+    elif args.quarry:
         if 'd' in args.pair or args.style not in (None, 'mining'):
             parser.error('Quarry uses the original geometry on reference seats and mining pilots')
         args.style = 'mining'
@@ -332,10 +341,10 @@ if __name__ == '__main__':
         parser.error('Use a positive tick limit and pace')
     bots = {i: args.style for i in range(2) if args.bot in ('both',str(i+1))}
     windows = PlayerWindows(not args.no_open, args.port, bots, args.allies, args.front, args.quarry,
-                            args.rally, args.march, watch=args.watch, lead=args.lead, opponent=args.opponent)
+                            args.rally, args.march, delta=args.delta, watch=args.watch, lead=args.lead, opponent=args.opponent)
     try:
         inits = [(ROOT if role == 'i' else args.reference) / 'bin/SupComDataPath.lua' for role in args.pair]
-        scenario = args.watch or battlefield(args.front, args.quarry, args.rally, args.march)
+        scenario = args.watch or battlefield(args.front, args.quarry, args.rally, args.march, args.delta)
         run = play(ROOT/'.runs/basin-peer', inits, scenario, last=args.last, pace=args.pace,
              timeout=60 + args.last*args.pace/500, negotiate=args.pair[0] != args.pair[1], controls=None if args.watch else windows,
              watch=args.lead, observer=windows if args.watch else None, opponent=args.opponent,

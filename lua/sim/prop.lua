@@ -1,5 +1,8 @@
 local methods = {}
 function methods:OnDamage(source, amount)
+    -- The physical marker for a deposit survives explosions. Only the
+    -- extractor above it can be destroyed.
+    if self:GetBlueprint().BlueprintId=='/lua/seam_prop.bp' then return end
     self:AdjustHealth(source, -amount)
     if self:GetHealth() <= 0 then self:Destroy() return end
     -- An explosion can damage a wreck before an engineer reaches it.

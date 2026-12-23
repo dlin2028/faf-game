@@ -30,11 +30,14 @@ def require(condition, what):
 # Each shared scenario declares the supported number of in-sim allies.
 LAYOUTS = {
     'basin': (0, 2), 'rally': (0, 2), 'march': (0, 2), 'marchfront': (14,),
-    'front': (14,), 'rallyfront': (14,), 'delta': (14,), 'quarry': (14,), 'firstblood': (14,),
+    'front': (14,), 'rallyfront': (14,), 'delta': (0, 14), 'quarry': (14,), 'firstblood': (14,),
 }
 
 
-def battlefield(front, quarry, rally, march=False):
+def battlefield(front, quarry, rally, march=False, delta=False):
+    if delta:
+        require(not any((front, quarry, rally, march)), 'Delta Duel uses its own deployment')
+        return 'delta'
     if march:
         require(not quarry and not rally, 'March requires Basin or Front without a deployment phase')
         return 'marchfront' if front else 'march'
@@ -52,7 +55,7 @@ def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai
     require(re.fullmatch(r'[a-z0-9_]+', scenario), 'invalid map identifier')
     require(personality in ('easy', 'adaptive', 'rush'), 'unknown personality')
     require(ai_lead in (None, 'easy', 'adaptive', 'rush'), 'unknown army 1 personality')
-    mode = ''
+    mode = 'DeltaDuel=true, ' if scenario == 'delta' and bots == 0 else ''
     if watch is not None:
         require(watch in ('easy', 'adaptive', 'rush') and not ai_lead, 'invalid observer setup')
         require(scenario in ('quarry', 'firstblood', 'marchfront') and bots == 14, 'unsupported exhibition')
@@ -383,7 +386,7 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
     if controls and not (opponent and i == 1):
         input_fd = controls.inputs[i].fileno()
         env['BASIN_INPUT_FD'] = str(input_fd)
-        if scenario == 'quarry':
+        if scenario in ('quarry', 'delta'):
             env['BASIN_QUARRY'] = '1'
         extra['pass_fds'] = extra.get('pass_fds', ()) + (input_fd,)
     elif watch or (opponent and i == 1):

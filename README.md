@@ -1,6 +1,8 @@
 # faf-game
 
 An independent game data project for [scfa-re](https://github.com/Draiget/scfa-re).
+[Delta Duel](#delta-duel) combines resource extraction, factory production
+and a fight to the first commander loss on a 256 × 256 map.
 Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
 one AI teammate on each side. Front adds an 8v8 formation with seven
 AI allies per side. [March](#duel-a-native-ai-commander) lets you assault
@@ -31,7 +33,7 @@ original geometry on the reference seat, including the scout and tank fights
 described below. They also support [a siege on Basin](#siege-on-basin)
 against a stationary UEF or Aeon commander with the reference files intact.
 For a moving commander duel with the installed models, choose
-[March](#march) on both peers. The custom map supplies a shared foot
+[March](#march) or [Delta Duel](#delta-duel) on both peers. Each map supplies a shared foot
 animation. [Rally](#rally-deployment) uses the original animations on the
 reference seat with a deployment phase. Finish moving before combat in
 Rally. The older `id` and `di` Duel profiles mount four shared rig files.
@@ -203,6 +205,85 @@ won from the east in 2,137 ticks in both mixed directions. The browser
 test gives the first seat a move order and checks that the computer rival
 produces tanks and hits the player before its commander becomes visible.
 The recorded browser run finished in 2,083 ticks.
+
+## Delta Duel
+
+Build a base and defeat the other commander. Each player has four nearby
+deposits. You can move engineers to the other clusters or attack the
+enemy economy directly. Both peers use the March foot cycle. The
+reference seat keeps its installed models and simulation scripts.
+Choose a local game, a network pilot in seat two or a pair of pilots.
+
+```sh
+python3 tools/play.py --delta
+python3 tools/play.py --delta --bot 2
+python3 tools/play.py --delta --pair ir --bot both
+```
+
+For two players on a trusted LAN, start the first command on the
+independent machine. On the other machine, replace `INVITATION` with
+the printed invitation and point `--reference` to the local installation.
+
+```sh
+python3 tools/lan.py --host 192.168.1.5 --pair ir --delta
+python3 tools/lan.py --join INVITATION --pair ir --delta --reference /path/to/game
+```
+
+Use `ri` on both machines for a reference host. In that case pass
+`--reference` on the host. Use `ii` to play without either machine
+loading the original files.
+
+1. Select your commander with **Space**. Press **P** and click a green
+   deposit. Wait for the active pump count to rise, then claim a second.
+2. Use **B** to place a Dynamo and **F** for a Foundry. Keep the exit
+   on the south side clear. Two pumps and a Dynamo raise income to
+   5 mass and 40 energy per second before upkeep.
+3. When the Foundry opens, press **Tab** to select it. Each press of
+   **T** adds one Lance to production. Use **E** for a Fitter or
+   **K** for a Kite.
+4. Use **H** to select all your Lances. Press **G** and click toward
+   the opposing base to engage along the route. **Space** returns to
+   the commander. A right click orders the selected units to move.
+
+![A Delta base under attack with working pumps and a tank reserve](docs/delta.png)
+
+[Watch the independent client build and counterattack](docs/delta.mp4)
+in a browser-driven match against a Delta pilot. The browser regression
+checks both the interface and the recorded orders, then replays the
+two captures. The independent match lasted 2,785 ticks. The mixed runs
+lasted 2,791 ticks for `ir` and 2,785 for `ri`.
+
+The first commander lost decides the game, even if the delayed blast
+destroys the winner too. There is no pump quota. The Delta pilot uses
+only its own observations and the public starting positions. It builds
+two pumps, a generator, a factory and six tanks before committing its
+commander. The pilot occupies a network seat. In-engine bot play on
+the 16-army Delta layout has a [separate opening test](#mixed-ai-openings-on-basin-and-delta).
+
+```sh
+python3 tests/delta_duel.py
+python3 tests/delta_duel.py --pair ir --seed 311 --swap
+python3 tests/delta_duel.py --pair ri --seed 311 --swap
+python3 tests/lan_match.py --delta
+python3 tests/demolition.py
+node tests/delta_browser.mjs ir
+node tests/delta_browser.mjs ri
+```
+
+The two pilots exchanged 39 commands at seed 127. Both recordings
+reproduced all 3,301 ticks for each of `rr`, `ii`, `ir` and `ri`. With
+factions reversed at seed 311 the mixed games ran for 3,283 ticks.
+The UEF side won in both configurations. The separate launcher test
+uses both HTTP control endpoints to send 34 commands, including a
+six-tank advance by each player. Input timing can vary between runs.
+Within each match the peers must agree on every command, tick and result.
+
+The demolition test sends the defending commander away and destroys the
+entire UEF base. The test checks that both pumps, the Dynamo and Foundry
+vanish and that income returns to the commander alone before it returns
+for the final fight. All four pairings passed 3,573 ticks. Destroying an
+Aeon base with `--swap --seed 311` still diverges at tick 1,743 in mixed
+play. Other build orders and fights on Delta remain experimental.
 
 ## March
 
@@ -844,6 +925,7 @@ python3 tests/clean_install.py --compare /path/to/game
 python3 tests/clean_install.py --compare /path/to/game --armor
 python3 tests/clean_install.py --compare /path/to/game --armor --combat
 python3 tests/clean_install.py --compare /path/to/game --march
+python3 tests/clean_install.py --compare /path/to/game --delta
 ```
 
 The first command exports the current Git commit, extracts it twice,
@@ -862,10 +944,11 @@ pair with original rigs also play Siege, 2v2 Rally with Adaptive allies and
 8v8 Rally Front with Rush allies. The test checks the reference mount
 list for the installed unit archive.
 
-The last command focuses on March. It exercises 2v2 with Adaptive allies
+The `--march` command focuses on March. It exercises 2v2 with Adaptive allies
 and 8v8 with Rush allies. Both independent seats and the two mixed
 directions completed all six games. Combine `--march` with `--combat`
-to add these cases to the longer suite.
+to add these cases to the longer suite. Use `--delta` to test Delta Duel
+with the same isolated installations.
 
 Each launcher checks both command sources, the tick history and the
 outcome. The test retains the exported source, builds and receipts in

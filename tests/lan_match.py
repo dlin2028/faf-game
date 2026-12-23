@@ -42,6 +42,32 @@ def armor_orders(players):
             send(base, action, dict(unit=actor[0], x=columns[i], z=z))
 
 
+def delta_orders(players):
+    # Separate windows issue orders through their own private HTTP endpoints.
+    for tick, action, columns, z in [
+        (60, 'pump', (68.5, 188.5), 106.5), (150, 'pump', (68.5, 188.5), 120.5),
+        (230, 'build', (76, 180), 116), (390, 'foundry', (82, 174), 114),
+    ]:
+        for i, base in enumerate(players):
+            state = wait_for_tick(base, tick)
+            if not state.get('delta') or state['seat'] != i or len(state['deposits']) != 64:
+                raise ValueError('wrong Delta interface')
+            send(base, action, dict(unit=i << 20, x=columns[i], z=z, replace=True))
+    for i, base in enumerate(players):
+        own = wait_for_tick(base, 730)['view']['own']
+        yard, = [u for u in own if u[1].endswith('b0101') and u[7] == 1]
+        for _ in range(6):
+            send(base, 'lance', dict(unit=yard[0], x=yard[2], z=yard[4]))
+    for i, base in enumerate(players):
+        own = wait_for_tick(base, 1780)['view']['own']
+        tanks = [u for u in own if u[1].endswith('0201') and u[7] == 1]
+        if len(tanks) != 6:
+            raise ValueError('incomplete column')
+        for rank, u in enumerate(tanks):
+            send(base, 'engage', dict(unit=u[0], x=(180.5,76.5)[i], z=108.5+2*rank, replace=True))
+        send(base, 'move', dict(unit=i << 20, x=(124.5,132.5)[i], z=113.5, replace=True))
+
+
 def siege_orders(players):
     from siege import orders, request
     for tick, i, bp, index, action, x, z in orders():
@@ -61,17 +87,19 @@ def drive(base, duel, front, quarry):
     send(base, 'pump' if quarry else 'move', order)
 
 
-def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT), armor=False, siege=False, rally=False, march=False):
+def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT), armor=False, siege=False, rally=False, march=False, delta=False):
     duel = rally or march or front or 'd' in pair
     processes = []
 
     def launch(index, *connection):
         install = installs[index]
         source = reference.resolve() if pair[index] != 'i' else install/'.runs/no-original-installation'
-        last = 3500 if siege else 1850 if duel or quarry else 200
-        pace = 9 if siege else 7 if duel else 12 if quarry else 25
+        last = 4800 if delta else 3500 if siege else 1850 if duel or quarry else 200
+        pace = 9 if siege or delta else 7 if duel else 12 if quarry else 25
         command = [sys.executable, 'tools/lan.py', '--pair', pair, '--no-open',
                    '--reference', source, '--last', str(last), '--pace', str(pace), *connection]
+        if delta:
+            command.append('--delta')
         if quarry:
             command.append('--quarry')
         if armor:
@@ -104,7 +132,9 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
                 if not line.startswith('Player '):
                     raise RuntimeError(f"engine did not start, inspect {host} and {join}")
                 players.append(line.split()[-1])
-            if siege:
+            if delta:
+                delta_orders(players)
+            elif siege:
                 siege_orders(players)
             elif armor:
                 armor_orders(players)
@@ -116,7 +146,7 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             if p.returncode or 'PASS' not in out:
                 raise RuntimeError(f'failed, inspect {host} and {join}')
         results = []
-        layout = 'quarry' if quarry else 'front' if front else 'basin'
+        layout = 'delta' if delta else 'quarry' if quarry else 'front' if front else 'basin'
         if march:
             layout = 'marchfront' if front else 'march'
         if rally:
@@ -125,7 +155,7 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             record = json.loads((folder/'receipt.json').read_bytes())
             if record.get('allies') != allies or record.get('map') != layout:
                 raise ValueError('wrong team layout')
-            if record.pop('seat') != i or record['commands'] != (12 if siege else 8 if armor else 2 if interactive else 6):
+            if record.pop('seat') != i or record['commands'] != (34 if delta else 12 if siege else 8 if armor else 2 if interactive else 6):
                 raise ValueError('wrong seat or orders')
             if (folder/('offer', 'answer')[1-i]).exists():
                 raise ValueError('unexpected second seat')
@@ -142,13 +172,19 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             results.append(record)
         if results[0] != results[1]:
             raise ValueError('mismatched receipts')
-        if armor or siege or rally or march:
+        if armor or siege or rally or march or delta:
             # Use the exported tool and private binary even when the caller
             # is the clean-install test in a separate working directory.
             audit = [sys.executable, 'tools/review.py', host, '--guest', join]
             if reference:
                 audit.extend(['--reference', reference.resolve()])
             subprocess.run(audit, cwd=installs[0], check=True)
+        if delta:
+            from delta_duel import verify
+            if not record['ending'] or record['ending']['winner'] != 1:
+                raise ValueError('no Delta commander victory')
+            for i, peer in enumerate((host/'offer', join/'answer')):
+                verify(peer, i, record['ticks'])
         if siege:
             from siege import verify
             if not record['ending'] or record['ending']['winner'] != 2:
@@ -176,6 +212,7 @@ if __name__ == '__main__':
     parser.add_argument('--pair', choices=['ii','rr','ri','ir','di','id'])
     parser.add_argument('--allies', choices=['adaptive', 'rush', 'easy'])
     maps = parser.add_mutually_exclusive_group()
+    maps.add_argument('--delta', action='store_true', help='build two bases and counterattack with six tanks per side')
     maps.add_argument('--quarry', action='store_true')
     maps.add_argument('--front', action='store_true')
     parser.add_argument('--armor', action='store_true', help='play a tank raid on Quarry and replay both seats')
@@ -184,6 +221,8 @@ if __name__ == '__main__':
     rules.add_argument('--rally', action='store_true', help='play a full commander duel with a deployment phase')
     maps.add_argument('--siege', action='store_true', help='defeat the UEF commander on Basin')
     args = parser.parse_args()
+    if args.delta and (args.armor or args.allies or args.rally or args.march or 'd' in (args.pair or '')):
+        parser.error('Delta Duel uses two standard seats and a dedicated scenario')
     if args.siege and (args.armor or args.allies or 'd' in (args.pair or '')):
         parser.error('the siege uses two standard seats on Basin')
     if (args.march or args.rally) and (args.quarry or args.siege or args.armor or 'd' in (args.pair or '')):
@@ -197,8 +236,8 @@ if __name__ == '__main__':
     if args.front or args.quarry:
         args.allies = args.allies or 'rush'
     suite = ['ii', 'di', 'id'] if args.front else ['ii','rr','ri','ir','di','id']
-    if args.quarry or args.siege or args.rally or args.march:
+    if args.delta or args.quarry or args.siege or args.rally or args.march:
         suite = ['ii', 'rr', 'ir', 'ri']
     for pair in [args.pair] if args.pair else suite:
-        run(pair, args.reference, args.march or args.rally or args.siege or args.quarry or args.front or pair in ('ri','ir','di','id'),
-            args.allies, args.front, args.quarry, armor=args.armor, siege=args.siege, rally=args.rally, march=args.march)
+        run(pair, args.reference, args.delta or args.march or args.rally or args.siege or args.quarry or args.front or pair in ('ri','ir','di','id'),
+            args.allies, args.front, args.quarry, armor=args.armor, siege=args.siege, rally=args.rally, march=args.march, delta=args.delta)

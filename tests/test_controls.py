@@ -80,6 +80,17 @@ class ControlsTests(unittest.TestCase):
         self.seat.order(dict(unit=0, x=254, z=255))
         self.assertEqual(struct.unpack('=Iff', self.receive.recv(32)), (0, 254, 255))
 
+    def test_delta_orders_on_the_eastern_bank(self):
+        self.view.write_text(json.dumps(dict(beat=1, own=[[0, 'ual0001']])) + '\n')
+        self.seat.delta = True
+        site = dict(unit=0, x=188.5, z=120.5)
+        self.seat.order(site, 'pump')
+        self.assertEqual(struct.unpack('=IffI', self.receive.recv(32)), (0, 188.5, 120.5, 10))
+        with self.assertRaises(ValueError):
+            self.seat.order(dict(site, z=121.5), 'pump')
+        with self.assertRaises(ValueError):
+            self.seat.order(dict(site, x=256), 'move')
+
     def test_only_complete_samples(self):
         with self.view.open('a') as stream:
             stream.write('{"beat":2,')
