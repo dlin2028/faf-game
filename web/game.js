@@ -133,7 +133,20 @@ function recall(slot) {
   previousGroup=slot;
   recalledAt=now;
 }
+// The native health cap already includes promotions. Derive rank on
+// every selection so reusing an entity ID cannot transfer its history.
+const hull={uel0101:29,ual0101:20,uel0201:300,ual0201:140};
+function showRank(bp,max) {
+  const badge=$('rank');
+  const rank=hull[bp]?Math.round(10*(max/hull[bp]-1)):0;
+  badge.hidden=rank<1;
+  if(!badge.hidden) {
+    badge.textContent='★ '+rank;
+    badge.title='Veteran rank '+rank+' · +'+(rank*10)+'% maximum HP · +'+rank+' HP/s';
+  }
+}
 function groupPanel() {
+  $('rank').hidden=true;
   const group=[...squads.active];
   const hp=group.reduce((total,a)=>total+a.hp,0), max=group.reduce((total,a)=>total+a.max,0);
   const tanks=group.filter(a=>a.kind==='tank').length;
@@ -151,6 +164,7 @@ function panel() {
   const [name,role]=units[kind];
   $('unitId').textContent=role.toUpperCase()+'  /  '+bp.toUpperCase();
   $('unitName').textContent=name;
+  showRank(bp,max);
   $('health').textContent=hp.toLocaleString('en-US')+' / '+max.toLocaleString('en-US')+' HP';
   document.querySelector('.hp i').style.width=100*hp/max+'%';
   $('coords').textContent='X '+goal.x.toFixed(1)+'   Z '+goal.z.toFixed(1);

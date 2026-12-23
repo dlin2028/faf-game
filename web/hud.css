@@ -30,6 +30,8 @@ aside{position:absolute;left:20px;bottom:20px;padding:7px}
 #selection{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);padding:10px;display:flex;gap:6px}
 .unit{padding:3px 23px 2px 9px;min-width:192px}
 .unit small{color:var(--team);margin:0 0 4px}
+#rank{float:right;margin:3px 0 0 5px;padding:2px 5px;border:1px solid #fac96366;border-radius:3px;
+  color:#ffda71;background:#503d1c66;font:700 11px ui-monospace,monospace;letter-spacing:.08em}
 .unit b{display:block;font-size:20px;letter-spacing:.015em}
 .hp{height:4px;background:#405460;margin:10px 0 4px}
 .hp i{display:block;height:100%;background:var(--team)}

@@ -116,6 +116,7 @@ and Front, the first team to lose a commander loses the game. Simultaneous team 
 blast can kill the winning commander after the decision. This is a custom
 map rule. The colored trails show confirmed damage between visible combatants.
 The engine calculates projectile flight, impacts, regeneration and deaths.
+Select a promoted Lance or Kite to see its [veteran rank](#vehicle-veterancy).
 The client shows the result after both sides agree.
 The default limit is 6,000 ticks at 100 ms per tick. The local web server
 closes when the processes exit. The launcher audits both recordings after
@@ -1136,6 +1137,53 @@ Run the review command with each printed directory to compare the two
 recordings and every observed tick. The mixed cases use the installed
 models on the reference peer. For a complete match that includes
 scout fire with those models, see the [Quarry raid](#quarry-raid).
+
+## Vehicle veterancy
+
+A surviving Lance earns a rank for every three enemy kills. A Kite needs
+two. Select the vehicle to see its gold star, rank and current health.
+Each rank adds 10% of the base hull to maximum health and one HP per
+second to regeneration. Promotions replace the previous bonus, so the
+health change can exceed the difference between the old and new caps.
+
+![An independent Aeon Lance at rank one under fire on March](docs/veterancy.png)
+
+[Watch the complete independent match](docs/veterancy.mp4). Both commanders
+build factories. The Aeon tank intercepts six UEF engineers, takes fire
+from the scout and earns a second rank. The two commanders then attack
+through the pass. The recorded game ends with a UEF victory. The test
+checks the rank display, both players' outcomes and both replay histories.
+
+```sh
+python3 tests/veterancy.py --pair ii
+node tests/veterancy_browser.mjs ii
+```
+
+With the reference installed, run each line below to exercise all four
+pairings. The faction flag selects the side receiving the promotion.
+Pass `--pair ir` or `--pair ri` to run one host direction.
+
+```sh
+python3 tests/veterancy.py --faction 1
+python3 tests/veterancy.py --faction 2
+python3 tests/veterancy.py --faction 1 --scout
+python3 tests/veterancy.py --faction 2 --scout
+```
+
+| Vehicle | Initial HP | Rank one | Rank two tested | Network commands |
+| --- | ---: | ---: | ---: | ---: |
+| UEF Lance | 300 | 330 | 360 | 20 |
+| Aeon Lance | 140 | 154 | 168 | 20 |
+| UEF Kite | 29 | 31.9 | — | 12 |
+| Aeon Kite | 20 | 22 | — | 12 |
+
+All 16 matches on March seed 127 finished with zero mismatches over
+64,744 ticks in total. Live input timing can vary across runs. Within
+each match both simulations and their replays must agree on every tick.
+The tests compare each promotion to the actual casualty tick and check
+regeneration after a hit. The Aeon tank also takes damage before its
+second promotion. Higher ranks, shared kill credit, commander upgrades
+and other target classes remain unverified.
 
 ## Scout battle and commander duel
 

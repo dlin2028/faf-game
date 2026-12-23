@@ -510,7 +510,31 @@ function methods:OnDestroy()
     if self.glow and not self.glow:BeenDestroyed() then self.glow:Destroy() end
 end
 
+-- Only the surviving attacker receives credit. A replacement unit can
+-- reuse the same entity ID but starts with its own count.
+local function credit(killer,loss)
+    if not killer or killer:BeenDestroyed() or killer:GetHealth()<=0 then return end
+    if not IsEnemy(killer:GetArmy(),loss:GetArmy()) then return end
+    local bp=killer:GetBlueprint()
+    local step
+    if EntityCategoryContains(categories.SCOUT,killer) then step=2
+    elseif EntityCategoryContains(categories.MOBILE*categories.DIRECTFIRE,killer) then step=3
+    else return end
+    killer.kills=(killer.kills or 0)+1
+    if killer.kills>5*step or math.mod(killer.kills,step)~=0 then return end
+    local rank=killer.kills/step
+    -- Removing the previous bonus clamps health to the original hull.
+    -- Read back the new cap before subtracting. Rounding the bonus on
+    -- its own changes the last bit of a 29 HP scout's first promotion.
+    local hull=bp.Defense.MaxHealth
+    if rank>1 then killer:SetMaxHealth(hull) end
+    killer:SetMaxHealth(hull*(1+rank*.1))
+    killer:AdjustHealth(killer,killer:GetMaxHealth()-hull)
+    killer:SetRegenRate(rank)
+end
+
 function methods:OnKilled(instigator,kind,excess)
+    credit(instigator,self)
     if self.sound then
         self.sound:Destroy()
         self.sound=nil
