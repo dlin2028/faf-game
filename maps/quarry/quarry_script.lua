@@ -1,4 +1,4 @@
-if ScenarioInfo.Options.BasinWatch then
+if ScenarioInfo.Options.BasinWatch or ScenarioInfo.Options.BasinOpponent then
     import('/maps/basin/watch.lua').AssignComputers()
 end
 

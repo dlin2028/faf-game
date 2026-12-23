@@ -4,8 +4,8 @@ An independent game data project for [scfa-re](https://github.com/Draiget/scfa-r
 Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
 one AI teammate on each side. Front adds an 8v8 formation with seven
 AI allies per side. Quarry supports an economic race between two teams
-of eight, including sixteen native AI players or two network seats and
-fourteen AI teammates. [Watch two teams of native bots](#watch-a-live-8v8-ai-game)
+of eight with zero, one or two human players. [Play against native AI](#play-quarry-against-native-ai)
+or [watch two teams of native bots](#watch-a-live-8v8-ai-game)
 compete on First Blood or Quarry. Movement, construction, economy, vision
 and combat run in the engine. The 3D browser client displays its per-army
 observations. The tested factions are UEF and Aeon. Full standard matches,
@@ -543,6 +543,50 @@ The final command deliberately changes only army 3 from Rush to Easy on
 one side of a four-army Basin opening. Both peers detected the first
 different checksum at tick 10 in both mixed directions, with identical
 seeds and the same six human orders.
+
+### Play Quarry against native AI
+
+Use `--opponent` for a single player in a team of eight. The other
+fifteen armies run in both simulations. You control army one, and the
+second network peer has an empty input schedule and no control socket.
+Only your browser window opens. In a mixed game the installed side uses
+its own AI and the independent side runs this project's Lua.
+
+```sh
+python3 tools/play.py --pair ii --quarry --opponent rush
+python3 tools/play.py --pair ir --quarry --opponent adaptive --allies adaptive --seed 311
+python3 tools/play.py --pair ri --quarry --opponent easy --allies easy --seed 841
+```
+
+`--opponent` sets army two. `--allies` sets the other fourteen computers
+and defaults to Rush. The default seed for this mode is 91. In the
+browser tests, build pumps at the northwest, southwest, southeast
+and northeast corners of the starting base, in that order.
+
+```sh
+python3 tests/quarry_network.py --native
+python3 tests/quarry_network.py --native --allies adaptive --pair ir
+python3 tests/quarry_network.py --native --allies easy --pair ri
+node tests/quarry_browser.mjs ir native
+node tests/quarry_browser.mjs ri native
+```
+
+The Python regression automates the player's four pump orders. The
+browser test clicks the field and strategic map. Both use the engine AI
+for the opposing commander. The replay audit compares every army's view,
+all sixteen outcomes, both command streams and the full scoring history.
+It also recounts the pumps and checks that all fifteen AI armies opened
+factories. These scores cover different seeds and timings.
+
+| All computers | Seed | Pairs | Final score | Decision tick |
+| --- | --- | --- | --- | --- |
+| Rush | 91 | `rr`, `ii`, `ir`, `ri` | 17–13 | 816 |
+| Adaptive | 311 | `ir`, `ri` | 17–13 | 816 |
+| Easy | 841 | `ir`, `ri` | 11–16 | 902 |
+
+This option is limited to Quarry. An experimental March game against a
+native AI commander diverged during target selection and interrupted
+construction. March still uses `--bot 2` for an automated opponent.
 
 ### Quarry raid
 

@@ -128,6 +128,8 @@ def replay(peers, report, reference, engine):
         start = frames[0]['own'][0]
         if report.get('watch'):
             net.require(not expected and not report['commands'], 'unexpected spectator input')
+        elif report.get('opponent') and focus == 1:
+            net.require(not expected, 'unexpected native opponent input')
         elif focus < 2 and not report.get('interactive'):
             net.require(expected == 3, 'expected three decoded moves')
             net.require(any(f['own'][0][2:5] != start[2:5] for f in frames), 'unit never moved')

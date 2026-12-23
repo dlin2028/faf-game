@@ -388,6 +388,7 @@ function update(data) {
     }
     watching=data.automated;
     $('call').textContent=watching?'SPECTATOR':'PILOT 0'+(seat+1)+(data.rival?'  /  VS CPU':'');
+    if(data.opponent) $('call').textContent='PILOT 01  /  VS '+data.opponent.toUpperCase()+' AI';
     if(exhibition) {
       $('call').textContent='ARMY 0'+(seat+1)+'  /  '+data.profile.toUpperCase();
       $('switch').hidden=false;

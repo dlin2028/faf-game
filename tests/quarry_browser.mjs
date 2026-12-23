@@ -9,11 +9,14 @@ import {chromium} from 'playwright-core';
 const pair=process.argv[2]??'ii';
 const armor=process.argv.includes('armor');
 const raid=armor || process.argv.includes('raid');
+const native=process.argv.includes('native');
+assert.ok(!raid || !native,'The two-player raid needs both windows');
 const unit=armor?'Lance':'Kite';
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
 const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last','1400',
-  '--pace','40','--seed','91','--quarry',...(raid?[]:['--bot','2'])],{stdio:['ignore','pipe','inherit']});
+  '--pace','40','--seed','91','--quarry',...(raid?[]:native?['--opponent','rush']:['--bot','2'])],
+  {stdio:['ignore','pipe','inherit']});
 const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
 const done=once(child,'close');
 try {
@@ -31,6 +34,7 @@ try {
   }
   await page.goto(url);
   await page.waitForFunction(()=>document.querySelector('#link').textContent==='LIVE');
+  if(native) assert.match(await page.locator('#call').textContent(),/VS RUSH AI/);
   await page.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
   await page.screenshot({path:run+'/deposits.png'});
   const r=await page.locator('#radar').boundingBox();
@@ -107,8 +111,8 @@ try {
   }
   await page.locator('#result').waitFor({state:'visible',timeout:35000});
   await page.screenshot({path:run+'/result.png'});
-  assert.equal(await page.locator('#result strong').textContent(),'Defeat');
-  assert.match(await page.locator('#result span').textContent(),raid?/15 – 17 pumps/:/15 – 16 pumps/);
+  assert.equal(await page.locator('#result strong').textContent(),native?'Victory':'Defeat');
+  assert.match(await page.locator('#result span').textContent(),raid?/15 – 17 pumps/:native?/17 – 13 pumps/:/15 – 16 pumps/);
   if(rival) {
     await rival.locator('#result').waitFor({state:'visible',timeout:4500});
     assert.equal(await rival.locator('#result strong').textContent(),'Victory');
@@ -124,10 +128,14 @@ try {
   const report=JSON.parse(await readFile(run+'/report.json','utf8'));
   assert.equal(report.map,'quarry');
   assert.equal(report.bots,14);
-  assert.equal(report.commands,8);
-  if(!raid) assert.equal(report.pilots[2].decisions.length,4);
-  assert.equal(report.winner,2);
-  assert.equal(report.ticks,raid?900:811);
+  assert.equal(report.commands,native?4:8);
+  if(native) {
+    assert.equal(report.opponent,'rush');
+    assert.equal(report.native_ai,15);
+    assert.equal(report.pilots,undefined);
+  } else if(!raid) assert.equal(report.pilots[2].decisions.length,4);
+  assert.equal(report.winner,native?1:2);
+  assert.equal(report.ticks,raid?900:native?818:811);
   assert.equal(report.ended,true);
   assert.equal(report.differences,0);
   assert.deepEqual(report.desync_reports,[0,0]);

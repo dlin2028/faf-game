@@ -22,6 +22,14 @@ class LockstepTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 match(seed=91, watch='rush', **options)
 
+    def test_one_native_opponent(self):
+        game = match('quarry', 91, bots=14, opponent='easy')
+        self.assertIn("BasinOpponent='easy'", game)
+        self.assertNotIn('BasinWatch', game)
+        for options in (dict(bots=14, watch='rush'), dict(bots=14, ai_lead='easy'), dict(bots=2)):
+            with self.assertRaises(ValueError):
+                match('quarry', 91, opponent='easy', **options)
+
     def test_terrain_is_reproducible(self):
         self.assertEqual((ROOT / 'maps/basin/basin.scmap').read_bytes(), terrain(128, basin))
         self.assertEqual((ROOT / 'maps/delta/delta.scmap').read_bytes(), terrain(256, delta))

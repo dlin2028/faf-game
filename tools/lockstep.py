@@ -46,7 +46,8 @@ def battlefield(front, quarry, rally, march=False):
     return 'rally' if rally else 'basin'
 
 
-def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai_lead=None, watch=None):
+def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai_lead=None,
+          watch=None, opponent=None):
     """Alternate teams. ai_lead gives the first army a profile in an all-AI game."""
     require(re.fullmatch(r'[a-z0-9_]+', scenario), 'invalid map identifier')
     require(personality in ('easy', 'adaptive', 'rush'), 'unknown personality')
@@ -56,6 +57,10 @@ def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai
         require(watch in ('easy', 'adaptive', 'rush') and not ai_lead, 'invalid observer setup')
         require(scenario in ('quarry', 'firstblood') and bots == 14, 'unsupported exhibition')
         mode = f"BasinWatch='{watch}', "
+    if opponent is not None:
+        require(opponent in ('easy', 'adaptive', 'rush') and not ai_lead and not watch, 'invalid opponent')
+        require(scenario == 'quarry' and bots == 14, 'unsupported native opponent layout')
+        mode = f"BasinOpponent='{opponent}', "
     slots = []
     for n in range(1, 3 + bots):
         color = (n-1) % 8 + 1
@@ -343,14 +348,16 @@ def independent_init(roles):
 
 
 def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
-               bind='127.0.0.1', scenario='basin', factions=(1, 2), bots=0, personality='adaptive', watch=None):
+               bind='127.0.0.1', scenario='basin', factions=(1, 2), bots=0, personality='adaptive',
+               watch=None, opponent=None):
     p = run / ('offer', 'answer')[i]
     p.mkdir()
     if scenario in LAYOUTS and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
         init = reference_map(p / 'reference.lua', init, roles[i] == 'd')
     elif roles[i] == 'i':
         init = independent_init(roles)
-    (p / 'launch.lua').write_text(match(scenario, seed, factions, bots, personality, watch=watch))
+    (p / 'launch.lua').write_text(match(scenario, seed, factions, bots, personality,
+                                        watch=watch, opponent=opponent))
     if controls or watch:
         (p / 'schedule').touch()
     else:
@@ -371,7 +378,7 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
         extra['pass_fds'] = (fd,)
     if controls or watch:
         command += ['--focus', str(i), '--bot-obs', 'view.jsonl', '--bot-obs-every', '1']
-    if controls:
+    if controls and not (opponent and i == 1):
         input_fd = controls.inputs[i].fileno()
         env['BASIN_INPUT_FD'] = str(input_fd)
         if scenario == 'quarry':
@@ -384,11 +391,13 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
 
 def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bots=0,
          factions=(1, 2), personality='adaptive', timeout=45, negotiate=False, controls=None, duel=False, drain=0,
-         watch=None, observer=None):
+         watch=None, observer=None, opponent=None):
     if observer:
         require(watch, 'observer requires a native AI match')
     if watch is not None:
         require(not controls and not duel, 'native AI seats accept no external controls')
+    if opponent is not None:
+        require(controls and not duel, 'native opponent requires one player')
     require(0 <= drain <= 16 and (not drain or not negative), 'invalid timed test extension')
     require(1 <= seed < 2**24-1 and 0 <= bots <= 14, 'unsupported seed or bot count')
     require(all(f.is_file() for f in (engine, *inits)), 'missing executable or init file')
@@ -416,7 +425,8 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
         for i, init in enumerate(inits):
             processes.append(start_peer(run, engine, init, i, roles, seeds[i], last+drain, pace, controls,
                                         pipes[i] if negotiate else None, scenario=scenario,
-                                        factions=factions, bots=bots, personality=personality, watch=watch))
+                                        factions=factions, bots=bots, personality=personality, watch=watch,
+                                        opponent=opponent))
             if negotiate:
                 pipes[i].close()
         if controls:
@@ -439,6 +449,12 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
     if watch:
         require(report['commands'] == 0, 'external commands in an AI-only game')
         report.update(watch=watch, native_ai=2+bots)
+    if opponent:
+        require(not table(run/'answer'/'orders'), 'external order on native AI opponent')
+        for name in ('offer', 'answer'):
+            assigned = re.findall(r'BASIN native AI (\d+) (\w+)', (run/name/'sim.log').read_text(errors='replace'))
+            require(assigned == [('2', opponent)], 'native opponent assignment failed')
+        report.update(opponent=opponent, native_ai=1+bots)
     if drain:
         report.update(required_wire_ticks=last+1, additional_ticks=drain)
     if bots:
