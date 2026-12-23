@@ -5,11 +5,12 @@ SpecFootprints {
 for _, c in Commanders do
     RegisterUnitBlueprint {
         BlueprintId=c.id, Source='/lua/commanders.lua',
-        Categories={'ALLUNITS','LAND','MOBILE','COMMAND','SELECTABLE','ENGINEER'},
+        Categories={'ALLUNITS','LAND','MOBILE','COMMAND','SELECTABLE','ENGINEER','VISIBLETORECON'},
         Defense={MaxHealth=c.hull, Health=c.hull, RegenRate=c.regen},
         Economy={StorageMass=650, StorageEnergy=4000, BuildRate=10,
                  ProductionPerSecondMass=1, ProductionPerSecondEnergy=20},
-        Intel={VisionRadius=26},
+        Intel={VisionRadius=26, OmniRadius=26, WaterVisionRadius=26},
+        StrategicIconName='icon_commander_generic',
         General={UnitName='Marshal', Category='Command',
             CommandCaps={RULEUCC_Move=true, RULEUCC_Stop=true}},
         Footprint={SizeX=1, SizeZ=1},

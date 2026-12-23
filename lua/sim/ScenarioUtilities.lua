@@ -1,9 +1,16 @@
 local function deploy(unit)
     coroutine.yield(30)
+    unit:SetBlockCommandQueue(true)
+    unit:SetBusy(true)
+    unit:SetUnSelectable(true)
     local signal = moho.entity_methods.CreateProjectile(unit, Arrival, 0, 1.35, 0)
     signal:SetCollision(false)
     moho.entity_methods.SetMaxHealth(signal, 1)
     moho.entity_methods.SetHealth(signal, unit, 1)
+    coroutine.yield(21)
+    unit:SetBlockCommandQueue(false)
+    unit:SetBusy(false)
+    unit:SetUnSelectable(false)
 end
 
 local function fund(brain, tick)
@@ -22,6 +29,10 @@ function InitializeArmies()
         u:SetProductionPerSecondMass(1)
         u:SetProductionPerSecondEnergy(20)
         u:SetProductionActive(true)
+        for _, sensor in ipairs({'Vision', 'Omni', 'WaterVision'}) do
+            moho.entity_methods.InitIntel(u, name, sensor, 26)
+            moho.entity_methods.EnableIntel(u, sensor)
+        end
         u:SetCustomName(brain.Nickname)
         ForkThread(fund, brain, c.reserveTick)
         if ScenarioInfo.Options.PrebuiltUnits == 'Off' then ForkThread(deploy, u) end

@@ -3,7 +3,7 @@
 An independent game data project for [scfa-re](https://github.com/Draiget/scfa-re).
 The current build lets two players move commanders on Basin in a 3D browser
 view. It has four commander definitions, a generated map, native movement,
-resource production, initial storage and a simulated arrival beacon.
+resource production, initial storage, enemy detection and a simulated arrival beacon.
 Construction, combat, victory and bots are still missing. This is an opening
 test with a time limit. It cannot play a complete match.
 
@@ -165,3 +165,25 @@ Pass the printed run directory to `python3 tools/review.py RUN_DIRECTORY`
 to replay both recordings with each army in focus. This checks the recorded
 inputs against the live digests and compares both armies' observed positions,
 health, economy, contacts and orders at each tick.
+
+## Scouting regression
+
+```sh
+python3 tools/scout.py --pair ii
+python3 tools/scout.py --pair rr
+python3 tools/scout.py --pair ri
+python3 tools/scout.py --pair ir
+```
+
+The patrol issues a move during deployment. Both commanders hold the order
+until their command queues unlock, approach to just outside firing range,
+detect each other and return to their own sides. The test verifies both
+recordings, both army views, acquisition and loss of contact and the absence of
+damage through tick 480. Under the negotiated protocol this works in both
+mixed directions. The contact may appear to one army a tick before the other.
+
+**Known combat divergence.** In a separate probe, moving both commanders
+closer together triggered native weapon targeting on the reference side.
+The first differing gameplay tick in that recording was 231. The independent
+commanders currently lack the corresponding weapons. The patrol is a test of
+vision and movement only.
