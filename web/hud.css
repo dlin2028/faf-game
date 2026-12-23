@@ -66,3 +66,7 @@ kbd{position:absolute;right:6px;top:4px}
 @media(max-width:1040px){button{width:62px;font-size:11px}.unit{min-width:144px;padding-right:5px}}
 @media(max-width:880px){#selection{gap:4px;padding:6px}.unit{min-width:110px}button{width:55px;font-size:10px}button svg{width:23px}}
 @media(max-width:810px){#selection{max-width:calc(100vw - 208px);flex-wrap:wrap;justify-content:flex-end}.unit{flex:1}button{min-height:58px}}
+
+#rally{position:absolute;top:92px;left:50%;transform:translateX(-50%);padding:9px 15px;pointer-events:none;text-align:center}
+#rally small{color:#ffda71;margin:0 0 4px}
+#rally b{font-size:13px;font-variant-numeric:tabular-nums}

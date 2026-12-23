@@ -162,8 +162,14 @@ local function staff(station, spec)
     if station:BeenDestroyed() then return end
     local brain=station:GetAIBrain()
     local n=brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)
-    local jobs={station:GetBlueprint().BlueprintId==spec.land and n>=3 and spec.scout or spec.engineer}
-    IssueBuildFactory({station},jobs[Random(1,table.getn(jobs))],1)
+    local land=station:GetBlueprint().BlueprintId==spec.land
+    -- The first land line always staffs the base. Once three engineers
+    -- are active, defer extra air-factory staff during mass starvation.
+    local funded=brain:GetEconomyIncome('MASS')>=brain:GetEconomyRequested('MASS')
+    if land or n<3 or funded then
+        local jobs={land and n>=3 and spec.scout or spec.engineer}
+        IssueBuildFactory({station},jobs[Random(1,table.getn(jobs))],1)
+    end
     coroutine.yield(9)
     if station:BeenDestroyed() then return end
     IssueClearFactoryCommands({station})

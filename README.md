@@ -28,6 +28,8 @@ Use **`ii`** to play without the original installation. For Quarry,
 original geometry on the reference seat, including the scout and tank fights
 described below. They also support [a siege on Basin](#siege-on-basin)
 against a stationary UEF or Aeon commander with the reference files intact.
+For a mixed commander duel with the installed models, use
+[the Rally option](#rally-deployment) and finish moving before combat.
 Use **`id`** or
 **`di`** for a duel with a friend using their own reference data. The
 reference player needs the same private engine build and the Duel geometry
@@ -161,6 +163,46 @@ browser against a computer opponent and saves the recording locally.
 replay and compares the units, actions and destinations to the decoded
 network orders. Timing on the wire can vary across separate matches.
 
+## Rally deployment
+
+Rally uses Basin terrain, start positions and sudden death. The shared
+map script sets the engine's native Hold Fire state on all commanders
+at the start. At tick 350 it restores Return Fire. The clock in the UI
+shows the remaining deployment time. Production, economy and sensors
+continue throughout. Reference players use the original commander files.
+
+```sh
+python3 tools/play.py --pair ir --rally
+python3 tools/play.py --pair ri --rally --bot 2 --allies adaptive
+python3 tools/play.py --pair ii --rally --bot both
+```
+
+Send the west commander to (60.5, 64.5) and the east commander to
+(68.5, 64.5) at the start. Give them time to stop before the countdown
+expires. Use `--rally` on both LAN launchers for the same rules. This
+option covers the deployed engagement. Engaging while still in motion,
+leaving a firing position, or extending the AI build past the tested
+opening can still cause desyncs.
+
+```sh
+for pair in rr ii ir ri; do python3 tools/duel.py --rally --pair "$pair"; done
+python3 tools/duel.py --rally --pair ir --allies adaptive
+python3 tools/duel.py --rally --pair ri --allies rush --seed 311 --factions 2 1
+python3 tools/duel.py --rally --pair ir --seed 91 --factions 2 2
+python3 tests/lan_match.py --rally --pair ri --allies adaptive
+python3 tests/pilot_matches.py --rally --pair ir --style charge --allies adaptive
+node tests/duel_browser.mjs ri rally
+node tests/duel_browser.mjs ir rally teams bot
+```
+
+The duel test checks travel, full health during deployment, weapons
+release, damage, regeneration and who fell first. A UEF win, a win from
+the opposite start and a same-faction draw each matched for 1,578 ticks.
+The Adaptive allies exercise a second factory while short of mass. The
+independent planner defers its extra engineer while income falls below
+demand and three engineers are already active. That condition was tested
+on these economies and remains provisional on other bases.
+
 ## Play 2v2 with native AI teammates
 
 ```sh
@@ -177,7 +219,7 @@ the other commander's health, factory count and engineers, including work
 in progress. You can only order your own army. Losing either commander
 loses the match. The same option works with the two LAN launchers below.
 
-The complete mixed tests use the shared Duel geometry. The two commanders
+The mixed tests below use the shared Duel geometry. The two commanders
 advance into range while the AI teammates develop their bases, send
 engineers to the opposing starts and begin defenses. The test verifies
 combat, winner, construction and all four replay views. It covers these

@@ -166,7 +166,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         seat, path = self.route()
         if path == 'state':
-            state = dict(seat=seat.index, allies=self.server.allies, front=self.server.front,
+            state = dict(seat=seat.index, allies=self.server.allies, front=self.server.front, rally=self.server.rally,
                          automated=seat.index in self.server.bots, rival=self.server.bots.get(1-seat.index),
                          view=seat.read(), desync=seat.desync, outcome=seat.confirmed)
             if seat.quarry:
@@ -193,7 +193,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class PlayerWindows:
-    def __init__(self, auto_open, port, bots=None, allies=None, front=False, quarry=False):
+    def __init__(self, auto_open, port, bots=None, allies=None, front=False, quarry=False, rally=False):
         self.auto_open = auto_open
         self.writers, self.inputs = zip(*(socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
                                           for _ in range(2)))
@@ -202,6 +202,7 @@ class PlayerWindows:
         self.http.bots = bots or {}
         self.http.allies = allies
         self.http.front = front
+        self.http.rally = rally
         self.quarry = quarry
         self.controllers = []
         self.http.assets = {}
@@ -268,6 +269,7 @@ if __name__ == '__main__':
     parser.add_argument('--bot', choices=['1','2','both'], help='automate a Duel seat or watch two pilots')
     maps = parser.add_mutually_exclusive_group()
     maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
+    maps.add_argument('--rally', action='store_true', help='commanders hold fire for the first 35 seconds')
     maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
     parser.add_argument('--allies', choices=['adaptive', 'rush', 'easy'], help='add a native AI teammate to each side')
     parser.add_argument('--style', choices=['charge','builder','mining'])
@@ -279,6 +281,8 @@ if __name__ == '__main__':
     parser.add_argument('--last', type=int, default=6000)
     parser.add_argument('--pace', type=int, default=100)
     args = parser.parse_args()
+    if args.rally and 'd' in args.pair:
+        parser.error('Rally uses stock geometry on reference seats')
     if args.allies == 'easy' and not args.quarry:
         parser.error('Easy allies are supported in Quarry')
     if args.quarry:
@@ -296,10 +300,10 @@ if __name__ == '__main__':
     if args.pace < 1 or args.last < 1:
         parser.error('Use a positive tick limit and pace')
     bots = {i: args.style for i in range(2) if args.bot in ('both',str(i+1))}
-    windows = PlayerWindows(not args.no_open, args.port, bots, args.allies, args.front, args.quarry)
+    windows = PlayerWindows(not args.no_open, args.port, bots, args.allies, args.front, args.quarry, args.rally)
     try:
         inits = [(ROOT if role == 'i' else args.reference) / 'bin/SupComDataPath.lua' for role in args.pair]
-        run = play(ROOT/'.runs/basin-peer', inits, 'quarry' if args.quarry else 'front' if args.front else 'basin', last=args.last, pace=args.pace,
+        run = play(ROOT/'.runs/basin-peer', inits, 'quarry' if args.quarry else 'front' if args.front else 'rally' if args.rally else 'basin', last=args.last, pace=args.pace,
              timeout=60 + args.last*args.pace/500, negotiate=args.pair[0] != args.pair[1], controls=windows,
              bots=14 if args.front or args.quarry else 2 if args.allies else 0, personality=args.allies or 'adaptive',
              duel='d' in args.pair, seed=args.seed, factions=args.factions)

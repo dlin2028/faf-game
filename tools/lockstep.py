@@ -322,7 +322,7 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
                bind='127.0.0.1', scenario='basin', factions=(1, 2), bots=0, personality='adaptive'):
     p = run / ('offer', 'answer')[i]
     p.mkdir()
-    if scenario in ('basin', 'front', 'delta', 'quarry') and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
+    if scenario in ('basin', 'rally', 'front', 'delta', 'quarry') and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
         init = reference_map(p / 'reference.lua', init, roles[i] == 'd')
     elif roles[i] == 'i':
         init = independent_init(roles)
@@ -374,7 +374,7 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
         roles = roles.replace('r', 'd')
     pipes = ()
     if negotiate:
-        require(len(roles) == 2 and bots in {'basin': (0, 2), 'delta': (14,), 'front': (14,), 'quarry': (14,)}.get(scenario, ()),
+        require(len(roles) == 2 and bots in {'basin': (0, 2), 'rally': (0, 2), 'delta': (14,), 'front': (14,), 'quarry': (14,)}.get(scenario, ()),
                 'expected two network seats with 0 or 2 bots on Basin or 14 on Delta, Quarry or Front')
         checked = {role: catalog.verify(role, init.resolve().parents[1])
                    for role, init in dict(zip(roles, inits)).items()}

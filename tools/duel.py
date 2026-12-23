@@ -14,7 +14,7 @@ class Advance(Patrol):
     route = [(32, (60.5, 68.5))]
 
 
-def duel(pair, reference, seed, factions, allies=None):
+def duel(pair, reference, seed, factions, allies=None, rally=False):
     inits = [
         (ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair
     ]
@@ -22,7 +22,7 @@ def duel(pair, reference, seed, factions, allies=None):
         run = play(
             ROOT / ".runs/basin-peer",
             inits,
-            "basin",
+            "rally" if rally else "basin",
             seed=seed,
             last=1850,
             pace=10 if allies else 6,
@@ -43,6 +43,10 @@ def duel(pair, reference, seed, factions, allies=None):
             next(stream)
             frames = [json.loads(next(stream)) for _ in range(report["ticks"])]
         health = [frame["own"][0][5] if frame["own"] else 0 for frame in frames]
+        if rally:
+            require(len(set(health[:351])) == 1, "commander took damage during deployment")
+            require("RALLY weapons free at 350" in (run / name / "sim.log").read_text(), "no release")
+            require(abs(frames[320]["own"][0][2] - frames[0]["own"][0][2]) > 30, "no deployment")
         hits = [a - b for a, b in zip(health, health[1:]) if a - b >= 99]
         require(len(hits) >= 100 and hits[0] == 100, "missing sustained weapons fire")
         require(
@@ -79,5 +83,8 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=127)
     parser.add_argument("--factions", type=int, choices=[1, 2], nargs=2, default=(1, 2))
     parser.add_argument("--allies", choices=["adaptive", "rush"], help="one native AI teammate per side")
+    parser.add_argument("--rally", action="store_true", help="commanders hold fire for the first 35 seconds")
     args = parser.parse_args()
-    duel(args.pair, args.reference, args.seed, args.factions, args.allies)
+    if args.rally and 'd' in args.pair:
+        parser.error("Rally uses stock geometry on reference seats")
+    duel(args.pair, args.reference, args.seed, args.factions, args.allies, args.rally)

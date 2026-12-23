@@ -75,7 +75,7 @@ def check(run, reference, style, allies, front=False, seed=127, swap=False):
         front_armies(run, report)
 
 
-def launch(pair, style, reference, allies, front=False, seed=127, swap=False):
+def launch(pair, style, reference, allies, front=False, seed=127, swap=False, rally=False):
     command = [
         sys.executable,
         ROOT / "tools/play.py",
@@ -95,6 +95,8 @@ def launch(pair, style, reference, allies, front=False, seed=127, swap=False):
         "--reference",
         reference,
     ]
+    if rally:
+        command += ["--rally"]
     if swap:
         command += ["--factions", "2", "1"]
     if front:
@@ -113,19 +115,25 @@ def launch(pair, style, reference, allies, front=False, seed=127, swap=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
-    parser.add_argument("--pair", choices=["rr", "ii", "dd", "di", "id"])
+    parser.add_argument("--pair", choices=["rr", "ii", "dd", "di", "id", "ri", "ir"])
     parser.add_argument("--allies", choices=["adaptive", "rush"])
     parser.add_argument("--style", choices=["charge", "builder"])
     parser.add_argument("--seed", type=int, default=127)
     parser.add_argument("--swap", action="store_true", help="put the UEF pilot in seat two")
     parser.add_argument("--front", action="store_true", help="8v8 with two charge pilots and 14 in-sim bots")
+    parser.add_argument("--rally", action="store_true", help="use the 35-second deployment phase")
     args = parser.parse_args()
+    if args.rally and (args.front or "d" in (args.pair or "")):
+        parser.error("Rally uses standard seats on the valley map")
+    if args.pair in ("ri", "ir") and not args.rally:
+        parser.error("Original commander geometry requires --rally in this regression")
     if args.front:
         args.allies = args.allies or "rush"
         args.style = args.style or "charge"
         if args.style != "charge":
             parser.error("the Front regression exercises charge pilots")
 
-    for pair in [args.pair] if args.pair else ["ii", "dd" if args.front else "rr", "di", "id"]:
+    pairs = ["ii", "rr", "ri", "ir"] if args.rally else ["ii", "dd" if args.front else "rr", "di", "id"]
+    for pair in [args.pair] if args.pair else pairs:
         for style in [args.style] if args.style else ("charge", "builder"):
-            launch(pair, style, args.reference, args.allies, args.front, args.seed, args.swap)
+            launch(pair, style, args.reference, args.allies, args.front, args.seed, args.swap, args.rally)

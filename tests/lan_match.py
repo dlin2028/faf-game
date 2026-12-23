@@ -61,8 +61,8 @@ def drive(base, duel, front, quarry):
     send(base, 'pump' if quarry else 'move', order)
 
 
-def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT), armor=False, siege=False):
-    duel = front or 'd' in pair
+def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT), armor=False, siege=False, rally=False):
+    duel = rally or front or 'd' in pair
     processes = []
 
     def launch(index, *connection):
@@ -78,6 +78,8 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             command.extend(['--seed', '91'])
         if front:
             command.append('--front')
+        if rally:
+            command.append('--rally')
         if allies:
             command.extend(['--allies', allies])
         if not interactive:
@@ -114,7 +116,7 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
         results = []
         for i, folder in enumerate((host, join)):
             record = json.loads((folder/'receipt.json').read_bytes())
-            if record.get('allies') != allies or record.get('map') != ('quarry' if quarry else 'front' if front else 'basin'):
+            if record.get('allies') != allies or record.get('map') != ('quarry' if quarry else 'front' if front else 'rally' if rally else 'basin'):
                 raise ValueError('wrong team layout')
             if record.pop('seat') != i or record['commands'] != (12 if siege else 8 if armor else 2 if interactive else 6):
                 raise ValueError('wrong seat or orders')
@@ -133,7 +135,7 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             results.append(record)
         if results[0] != results[1]:
             raise ValueError('mismatched receipts')
-        if armor or siege:
+        if armor or siege or rally:
             # Use the exported tool and private binary even when the caller
             # is the clean-install test in a separate working directory.
             audit = [sys.executable, 'tools/review.py', host, '--guest', join]
@@ -170,10 +172,13 @@ if __name__ == '__main__':
     maps.add_argument('--quarry', action='store_true')
     maps.add_argument('--front', action='store_true')
     parser.add_argument('--armor', action='store_true', help='play a tank raid on Quarry and replay both seats')
+    maps.add_argument('--rally', action='store_true', help='play a full commander duel with a deployment phase')
     maps.add_argument('--siege', action='store_true', help='defeat the UEF commander on Basin')
     args = parser.parse_args()
     if args.siege and (args.armor or args.allies or 'd' in (args.pair or '')):
         parser.error('the siege uses two standard seats on Basin')
+    if args.rally and (args.armor or 'd' in (args.pair or '')):
+        parser.error('Rally uses standard seats and no tank raid')
     if args.armor:
         if args.front or args.allies not in (None, 'rush'):
             parser.error('the tank raid uses Quarry with Rush allies')
@@ -183,8 +188,8 @@ if __name__ == '__main__':
     if args.front or args.quarry:
         args.allies = args.allies or 'rush'
     suite = ['ii', 'di', 'id'] if args.front else ['ii','rr','ri','ir','di','id']
-    if args.quarry or args.siege:
+    if args.quarry or args.siege or args.rally:
         suite = ['ii', 'rr', 'ir', 'ri']
     for pair in [args.pair] if args.pair else suite:
-        run(pair, args.reference, args.siege or args.quarry or args.front or pair in ('ri','ir','di','id'),
-            args.allies, args.front, args.quarry, armor=args.armor, siege=args.siege)
+        run(pair, args.reference, args.rally or args.siege or args.quarry or args.front or pair in ('ri','ir','di','id'),
+            args.allies, args.front, args.quarry, armor=args.armor, siege=args.siege, rally=args.rally)

@@ -64,7 +64,7 @@ def replay(peers, report, reference, engine):
         init = net.independent_init(roles) if role == 'i' else root / 'bin/SupComDataPath.lua'
         if protocol:
             net.require(net.catalog.verify(role, root) == report['native_rules'][i], 'profile changed')
-        if role != 'i' and report.get('map', 'basin') in ('basin', 'front', 'delta', 'quarry'):
+        if role != 'i' and report.get('map', 'basin') in ('basin', 'rally', 'front', 'delta', 'quarry'):
             init = net.reference_map(peers[i].parent / 'review.lua', init, role == 'd')
         elif role == 'r' and report.get('bootstrap') == 'reference-ai.lua':
             init = net.headless_init(peers[i].parent / 'review.lua', root)

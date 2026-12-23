@@ -369,6 +369,12 @@ function update(data) {
       screen.setAttribute('aria-label','Quarry battlefield');
       document.querySelector('aside .row span:last-child').textContent='256 × 256';
     }
+    if(data.rally) {
+      document.querySelector('.ident b').textContent='RALLY';
+      document.title='Rally · faf-game';
+      screen.setAttribute('aria-label','Rally battlefield');
+      $('result').querySelector('small').textContent=data.allies?'RALLY  /  2 VS 2':'RALLY DUEL';
+    }
     if(data.front) {
       document.querySelector('.ident b').textContent='FRONT';
       document.title='Front · faf-game';
@@ -382,6 +388,11 @@ function update(data) {
     }
   }
   if(first) document.documentElement.style.setProperty('--team',seat?'#ff9168':'#65ffe1');
+  if(data.rally) {
+    const remaining=Math.ceil((350-frame.tick)/10);
+    $('rally').hidden=remaining<=0;
+    if(remaining>0) $('rally').querySelector('b').textContent='Deploy your forces  ·  '+remaining+'s';
+  }
   const eco=frame.eco;
   for (const [i,key] of ['m','e'].entries()) {
     $(key).textContent=Math.floor(eco.stored[i]).toLocaleString('en-US');
@@ -488,7 +499,7 @@ async function poll() {
       $('link').textContent='FINAL';
       $('result').hidden=false;
       $('result').querySelector('strong').textContent=!winner?'Draw':winner===seat+1?'Victory':'Defeat';
-      if(data.allies) $('result').querySelector('small').textContent=deposits?'QUARRY  /  8 VS 8':data.front?'FRONT  /  8 VS 8':'BASIN  /  2 VS 2';
+      if(data.allies && !data.rally) $('result').querySelector('small').textContent=deposits?'QUARRY  /  8 VS 8':data.front?'FRONT  /  8 VS 8':'BASIN  /  2 VS 2';
       const detail=deposits?data.score[seat]+' – '+data.score[1-seat]+' pumps':data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
         (!winner?'Both commanders lost':
         'Pilot 0'+(3-winner)+' lost their commander');
