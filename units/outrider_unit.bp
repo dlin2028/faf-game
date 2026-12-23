@@ -1,0 +1,12 @@
+RegisterUnitBlueprint {
+    StrategicIconName='kiln_ranger',
+    BlueprintId='outrider', Source='/units/outrider_unit.bp',
+    Categories={'LAND','MOBILE','DIRECTFIRE','TECH1'},
+    Display={UniformScale=1,IconFadeInZoom=60,MeshBlueprint='/units/ranger_mesh'},
+    Defense={MaxHealth=800, Health=800},
+    Economy={BuildTime=120,BuildCostMass=90,BuildCostEnergy=600},
+    SizeX=1, SizeY=1, SizeZ=1,
+    Footprint={SizeX=1,SizeZ=1},
+    General={CommandCaps={RULEUCC_Move=true,RULEUCC_Stop=true}},
+    Physics={MotionType='RULEUMT_Land',MaxSpeed=3,MaxAcceleration=2,MaxBrake=3,TurnRate=120},
+}

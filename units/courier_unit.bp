@@ -1,0 +1,13 @@
+-- The command stream addresses the light construction role by this ID.
+RegisterUnitBlueprint {
+    StrategicIconName='kiln_courier',
+    BlueprintId='uel0105', Source='/units/courier_unit.bp',
+    Description='Courier', Categories={'LAND','MOBILE','ENGINEER','TECH1','CONSTRUCTION','RECLAIM','RECLAIMABLE'},
+    Display={IconFadeInZoom=60,UniformScale=1, MeshBlueprint='/units/courier_mesh'},
+    AI={TargetBones={'Receiver'}},
+    Defense={MaxHealth=150}, Economy={StorageMass=10,BuildCostMass=52,BuildCostEnergy=260,BuildTime=260,BuildableCategory={'DEFENSE TECH1','ENERGYPRODUCTION TECH1','MASSEXTRACTION TECH1'},BuildRate=5},
+    SizeX=0.7, SizeY=0.8, SizeZ=0.6, CollisionOffsetY=-0.25, CollisionOffsetZ=-0.1,
+    Footprint={SizeX=1,SizeZ=1},
+    General={CommandCaps={RULEUCC_Reclaim=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
+    Physics={MotionType='RULEUMT_AmphibiousFloating',MaxSpeed=1.9,MaxAcceleration=1.9,MaxBrake=1.9,TurnRate=120,MaxSteerForce=5,MaxSpeedReverse=1.5,BackUpDistance=4,TurnRadius=0},
+}

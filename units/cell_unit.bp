@@ -1,0 +1,10 @@
+RegisterUnitBlueprint {
+    StrategicIconName='kiln_cell',
+    BlueprintId='ueb1105', Source='/units/cell_unit.bp',
+    Description='Cell', Categories={'LAND','STRUCTURE','ENERGYSTORAGE','TECH1'},
+    Display={UniformScale=1,IconFadeInZoom=60,MeshBlueprint='/units/cell_mesh'},
+    Defense={MaxHealth=500}, Economy={StorageEnergy=5000},
+    SizeX=1, SizeY=1.25, SizeZ=1,
+    Footprint={SizeX=2,SizeZ=2},
+    Physics={MotionType='RULEUMT_None',SkirtSizeX=2,SkirtSizeZ=2},
+}

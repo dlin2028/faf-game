@@ -1,0 +1,16 @@
+ForkThread(function()
+    local i = GetFocusArmy()
+    local function wait(t)
+        while GetGameTimeSeconds() < t do WaitSeconds(0.25) end
+    end
+    wait(2)
+    local unit = assert(GetUnitById(i-1))
+    local x = 48+160*(i-1)
+    __engine_build_click({unit}, 'ueb1101', {x+4,0,128}, true)
+    wait(42)
+    __engine_build_click({unit}, 'ueb1101', {x,0,124}, true)
+    wait(76)
+    IssueUnitCommand({unit}, 'UNITCOMMAND_Move', {x,0,152}, true)
+    wait(98)
+    IssueUnitCommand({unit}, 'UNITCOMMAND_Move', {x,0,132}, true)
+end)

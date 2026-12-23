@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Firing lanes · Copper Basin</title>
+<style>
+:root{color-scheme:dark;--ink:#edf2ed;--dim:#adbebc;--line:#36494b;--accent:#71dfc1}
+body{margin:0 auto;max-width:1560px;padding:3vw;background:#0c1417;color:var(--ink);font:16px/1.55 system-ui}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.25em}
+header,footer,nav,figcaption{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+header,footer{border-block:1px solid var(--line);padding:.9rem 0}
+h1{font-size:clamp(2rem,4vw,3.75rem);font-weight:580;letter-spacing:-.04em;margin:.35em 0 0}
+p{color:var(--dim);margin:.35rem 0 1.8rem;max-width:80ch}
+nav{margin-bottom:1.5rem} nav div{display:flex;gap:.45rem;flex-wrap:wrap}
+input{accent-color:var(--accent)}
+button{border:1px solid var(--line);background:#142225;color:inherit;font:inherit;padding:.42rem 1rem;border-radius:.36rem;cursor:pointer}
+button:hover{border-color:var(--accent)} button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#09181b}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5vw} section[hidden]{display:none}
+figure{margin:0}figure a{display:block;overflow:hidden;border-radius:.45rem}img{display:block;width:100%;height:auto}
+body:has(#crop:checked) img{transform:scale(2.4);transform-origin:50% 45%}
+figcaption{margin:.6rem 0 1.35rem}
+small{font:13px ui-monospace,monospace;color:var(--dim);letter-spacing:.03em}
+@media(max-width:750px){section{grid-template-columns:1fr}body{padding:1.1rem}}
+</style>
+<header><b>RTS Core &nbsp; / &nbsp; Copper Basin</b><a href="report.json">Camera measurements</a></header>
+<h1>Firing lanes</h1>
+<p>Compare four pairs of in-engine captures. Both games use the same scenario, seed and camera settings. Open either image to see the entire frame at its original resolution.</p>
+<nav><div id="controls"></div><label><input type="checkbox" checked id="crop"> Enlarge both units</label></nav>
+<main></main>
+<footer><span id="stamp"></span><small>Zoom 5 &nbsp; Heading 2.25 rad &nbsp; Pitch 0.56 rad</small></footer>
+<p>These images show the standalone models. The separate movement tests use additional reference tracks in one local variant. The UI, terrain materials and unit art still differ substantially.</p>
+<script>
+const views=__VIEWS__;
+const main=document.querySelector("main"), controls=document.querySelector("#controls");
+function show(index){
+  Array.from(main.children).forEach((s,i)=>s.hidden=i!==index);
+  Array.from(controls.children).forEach((b,i)=>b.setAttribute("aria-pressed",index===i));
+  const v=views[index];
+  document.querySelector("#stamp").textContent=v.id+" · Tick "+v.tick+" · Focus "+v.focus.join(", ");
+}
+views.forEach((v,i)=>{
+  const button=document.createElement("button"), pair=document.createElement("section");
+  button.textContent=v.name;
+  button.onclick=()=>show(i);
+  controls.append(button);
+  main.append(pair);
+  v.images.forEach(({src,label,code})=>{
+    const fig=document.createElement("figure"),link=document.createElement("a"),img=new Image(),caption=document.createElement("figcaption"),tag=document.createElement("small");
+    img.alt=label+" · "+v.id+" · Tick "+v.tick;
+    img.src=link.href=src;
+    link.append(img);
+    caption.textContent=label;
+    tag.textContent=code;
+    caption.append(tag);
+    fig.append(link,caption);
+    pair.append(fig);
+  });
+});
+show(2);
+</script></html>

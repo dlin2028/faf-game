@@ -1,0 +1,10 @@
+RegisterUnitBlueprint {
+    StrategicIconName='kiln_cell',
+    BlueprintId='ueb1106', Source='/units/silo_unit.bp',
+    Description='Silo', Categories={'LAND','STRUCTURE','MASSSTORAGE','TECH1'},
+    Display={UniformScale=1,IconFadeInZoom=60,MeshBlueprint='/units/silo_mesh'},
+    Defense={MaxHealth=1600}, Economy={StorageMass=500},
+    SizeX=0.7, SizeY=0.95, SizeZ=0.7,
+    Footprint={SizeX=2,SizeZ=2},
+    Physics={MotionType='RULEUMT_None',SkirtSizeX=2,SkirtSizeZ=2},
+}

@@ -1,0 +1,23 @@
+# Baked art, runtime archives and local comparison data
+/art/
+/gamedata/
+/maps/*/terrain/
+*.scmap
+*.scd
+*.scm
+*.sca
+*.dds
+*.zip
+*.rtsreplay
+*.log
+*.mp4
+*.png
+/.build/
+/game/
+/nomads/
+/rts-core-engine/
+/.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+.DS_Store

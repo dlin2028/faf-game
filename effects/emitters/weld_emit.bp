@@ -1,0 +1,15 @@
+EmitterBlueprint {
+    Lifetime=-1, Repeattime=5, Blendmode=3, Gravity=false,
+    Texture='/textures/particles/arc_flare.dds',
+    RampTexture='/textures/particles/arc_weld.dds',
+    XDirectionCurve={XRange=1,Keys={{x=0,y=0,z=.9}}},
+    YDirectionCurve={XRange=1,Keys={{x=0,y=.6,z=.4}}},
+    ZDirectionCurve={XRange=1,Keys={{x=0,y=0,z=.9}}},
+    EmitRateCurve={XRange=5,Keys={{x=0,y=2,z=.6},{x=2,y=.4,z=.25},{x=5,y=1,z=.2}}},
+    LifetimeCurve={XRange=1,Keys={{x=0,y=4,z=1}}},
+    VelocityCurve={XRange=1,Keys={{x=0,y=.13,z=.05}}},
+    StartSizeCurve={XRange=1,Keys={{x=0,y=1.1,z=.3}}},
+    EndSizeCurve={XRange=1,Keys={{x=0,y=.14,z=.06}}},
+    SizeCurve={XRange=1,Keys={{x=0,y=1,z=.1}}},
+    LODCutoff=90,
+}
