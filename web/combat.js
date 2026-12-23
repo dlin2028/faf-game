@@ -29,7 +29,7 @@ export function combat(scene, colors) {
   }
   function impact(to) {
     const point=to.mesh.position.clone();
-    point.y+=to.kind==='scout' ? .27 : to.kind==='tank' ? .36 : to.structure ? .45 : 1.32;
+    point.y+=to.kind==='scout' ? .27 : to.kind==='tank' || to.kind==='skipper' ? .36 : to.structure ? .45 : 1.32;
     burst(point,false);
     return point;
   }
@@ -39,7 +39,9 @@ export function combat(scene, colors) {
     if(from.kind==='tank' || from.kind==='skipper') {
       const {turret,barrel}=from.mesh.userData;
       turret.lookAt(point);
-      muzzle=turret.localToWorld(new T.Vector3(0,0,from.kind==='skipper' ? .3 : .82));
+      const port=from.bp==='uel0106' ? new T.Vector3(.264,-.135,.39) :
+        new T.Vector3(0,0,from.kind==='skipper' ? .3 : .82);
+      muzzle=turret.localToWorld(port);
       if(from.bp==='uel0201') barrel.position.z=-.14;
     } else {
       const port=from.kind==='scout'?new T.Vector3(0,.34,.24):new T.Vector3(.58,1.15,.93);

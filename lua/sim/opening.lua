@@ -276,16 +276,17 @@ end
 
 -- Each assignment, including a single eligible factory, takes a
 -- random selection. Placement follows in a separate scheduler pass.
-local function replaceFactory(unit,brain,interval)
+local function replaceFactory(unit,brain,interval,funded)
     if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
     local spec=Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction]
     local jobs={brain:GetCurrentUnits(categories.FACTORY)==0 and spec.land or spec.air}
+    if funded then jobs={spec.land,spec.air} end
     local id=jobs[Random(1,table.getn(jobs))]
     ForkThread(function()
         if unit:BeenDestroyed() then return end
         local job=factoryJob(brain,unit,id)
         if not job then return end
-        if not interval then IssueClearCommands({unit}) end
+        if interval then obstructed(brain,unit,job.at) else IssueClearCommands({unit}) end
         brain:BuildStructure(unit,id,job.at,false)
         unit.projects={list={job},brain=brain,interval=interval}
         unit.advance(unit)
@@ -298,24 +299,29 @@ local function recheck(unit,pending)
     local brain=pending.brain
     local wait=6-math.mod(GetGameTick()+4,6)
     if unit.freeAt and unit.freeAt>=GetGameTick() then wait=6 end
-    coroutine.yield(1+(pending.interval or wait))
+    local funded=brain.samples and brain:GetEconomyStored('MASS')>=100 and brain:GetCurrentUnits(categories.FACTORY)==0
+    coroutine.yield(1+(funded and wait or pending.interval or wait))
     if unit:BeenDestroyed() or unit.projects~=pending then return end
     if table.getn(pending.list)>0 then
         ForkThread(unit.advance,unit)
         return
     end
     unit.projects=nil
-    if pending.interval then
+    if funded then
+        ForkThread(replaceFactory,unit,brain,nil,true)
+    elseif pending.interval or pending.assigned then
+        IssueClearCommands({unit})
         -- At a displaced base the commander checks the site first,
         -- then returns to the job queue nine ticks later.
-        IssueClearCommands({unit})
         coroutine.yield(7)
         ForkThread(function()
             coroutine.yield(4)
             replaceFactory(unit,brain,6)
         end)
     elseif brain.samples and import('/lua/sim/expansion.lua').CanRetry(brain) then
-        replaceFactory(unit,brain)
+        ForkThread(replaceFactory,unit,brain)
+    else
+        IssueClearCommands({unit})
     end
 end
 
@@ -495,10 +501,19 @@ function DispatchScouts(brain)
         end)
     end
     local function dispatch()
-        for _,scout in ipairs(brain.recon or {}) do
-            if not scout.guarding and starts[1] then patrol(scout) end
+        if not brain.recon then return end
+        local count=0
+        for _,scout in ipairs(brain:GetListOfUnits(categories.SCOUT,false)) do
+            if scout.scouting and scout:GetHealth()>0 then count=count+1 end
         end
-        brain.recon=nil
+        local standby={}
+        for _,scout in ipairs(brain.recon) do
+            if not scout:BeenDestroyed() and scout:GetHealth()>0 and not scout.guarding and starts[1] then
+                if easy and count>=3 then table.insert(standby,scout)
+                else patrol(scout) count=count+1 end
+            end
+        end
+        brain.recon=standby[1] and standby or nil
     end
     brain.dispatch=dispatch
     while true do
@@ -552,10 +567,37 @@ local function distress(brain,unit,crew,center)
 end
 
 -- Base alarms run on a slower clock than the response platoon.
+-- An alarm outlives the structure that first exposed its sector.
+-- Check a hot sector every 99 ticks while routine sweeps continue.
+local function monitorSector(brain,point)
+    while true do
+        local level=brain:GetThreatAtPosition(point,0,true,'Overall')
+        if level<=1 then break end
+        brain.emergency=point
+        coroutine.yield(100)
+    end
+    if brain.emergency==point then brain.emergency=nil end
+end
+
 local function surveyDefense(brain,leader)
+    local easy=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy'
+    local sectors={}
     while not leader:BeenDestroyed() and leader:GetHealth()>0 do
         coroutine.yield(110)
         if leader:BeenDestroyed() or leader:GetHealth()<=0 then return end
+        if easy then
+            for _,structure in ipairs(brain:GetListOfUnits(categories.STRUCTURE,false)) do
+                local p=structure:GetPosition()
+                local x,z=sector(p[1]),sector(p[3])
+                local key=x..','..z
+                if not sectors[key] then sectors[key]={x,GetSurfaceHeight(x,z),z} end
+            end
+            for _,point in pairs(sectors) do
+                if not brain.emergency and brain:GetThreatAtPosition(point,0,true,'Overall')>1 then
+                    ForkThread(monitorSector,brain,point)
+                end
+            end
+        end
         local previous=brain.incursion
         brain.incursion=distress(brain,leader,true)
         if not brain.incursion and previous and brain:GetThreatAtPosition(previous,0,true,'AntiSurface')>1 then
@@ -571,6 +613,8 @@ end
 local alarms={}
 local function aid(brain,leader)
     local site=brain.incursion
+    local emergency=brain.emergency and brain:GetCurrentUnits(categories.FACTORY)>0
+    if emergency then site=brain.emergency end
     if not site then return end
     if brain.localAlarm and brain.outpost and VDist3(brain.outpost,brain.localAlarm)<25 and
        brain:GetThreatAtPosition(brain.localAlarm,0,true,'AntiSurface')>=75 then
@@ -597,7 +641,7 @@ local function aid(brain,leader)
         -- a surface threat and can be redirected during a previous call.
         if leader.responding and not leader.projects and leader:IsIdleState() then leader.responding=nil end
         if available and not leader.responding and not leader.recalled and not leader.projects and (leader:IsIdleState() or brain.sent) and
-           brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1 then
+           (emergency or brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1) then
             table.insert(crew,leader)
         end
         for _,u in ipairs(brain.garrison or {}) do

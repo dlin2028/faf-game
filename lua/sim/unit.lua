@@ -206,6 +206,7 @@ function methods:OnStartBuild(site)
 end
 
 function methods:OnPrepareArmToBuild()
+    deployPanels(self)
     if self:GetBlueprint().Defense.ArmorType=='Pilot' and self:GetWeaponCount()>0 then
         local gun=self:GetWeapon(1)
         -- Switching to the arm interrupts the firing cycle, even when the
@@ -377,7 +378,7 @@ function methods:OnStopBeingBuilt()
     elseif bp.BlueprintId==spec.flak then
         self:InitIntel(self:GetArmy(),'Vision',bp.Intel.VisionRadius)
         self:EnableIntel('Vision')
-    elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout or bp.BlueprintId==spec.tank then
+    elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout or bp.BlueprintId==spec.tank or EntityCategoryContains(categories.BOT,self) then
         self:SetProductionActive(true)
         if bp.BlueprintId==Commanders[1].engineer then
             self.arm=CreateBuilderArmController(self,'Turret','Turret_Barrel',0)
@@ -578,6 +579,13 @@ end
 
 function methods:OnKilled(instigator,kind,excess)
     credit(instigator,self)
+    -- A loss leaves a decaying warning at the victim, scaled to the
+    -- current surface threat in the attacker's sector.
+    local brain=self:GetAIBrain()
+    if instigator and not instigator:BeenDestroyed() and not ScenarioInfo.ArmySetup[brain.Name].Human then
+        local level=brain:GetThreatAtPosition(instigator:GetPosition(),0,true,'AntiSurface')
+        brain:AssignThreatAtPosition(self:GetPosition(),level*.5,level>0 and .1 or .01,'AntiSurface')
+    end
     -- Remove adjacency on the killing blow, before delayed wreckage.
     if self.branches then foundry.Disconnect(self) end
     if self.sound then
@@ -634,6 +642,13 @@ end
 -- The unspent part of the previous economy grant is returned by each callback.
 function methods:OnFailedToBuild()
     restoreWeapon(self)
+    -- A blocked hangar can fail before the builder reaches its site.
+    local plan=self.projects
+    if plan and plan.spec and plan.placing and not self.underway and not self.interrupting and
+       not self.activeSite and plan.placing.id==plan.spec.air then
+        table.insert(plan.list,1,plan.placing)
+        ForkThread(self.advance,self)
+    end
     if self.activeSite then
         self.forwardSite=self.activeSite
         self.activeSite=nil

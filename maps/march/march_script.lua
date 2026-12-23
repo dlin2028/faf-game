@@ -9,6 +9,11 @@ local valley=import('/maps/basin/basin_script.lua')
 OnPopulate=valley.OnPopulate
 
 function SetStride()
+    -- A moving Skipper fires from its arm. Give both sides the same
+    -- leg-only stride, leaving that arm under the aiming controller.
+    local path='/maps/march/uel0106.sca'
+    assert(DiskGetFileInfo(path))
+    GetUnitBlueprintByName('uel0106').Display.AnimationWalk=path
     local loaded={}
     for _,army in ipairs(ArmyBrains) do
         for _,unit in ipairs(army:GetListOfUnits(categories.COMMAND,false)) do

@@ -341,7 +341,7 @@ export function kite(team,hover) {
   return root;
 }
 
-export function skipper(team) {
+export function skipper(team,aeon) {
   const root=new T.Group(), body=new T.Group(), turret=new T.Group();
   const legs=[], shell=0x465b72, joint=0x142330;
   root.add(body);
@@ -360,6 +360,15 @@ export function skipper(team) {
   axle(turret,team,0,0,0,.22,.175,.22);
   box(turret,joint,0,.025,.205,.24,.125,.18);
   box(turret,0xaefaff,0,.025,.3,.166,.045,.02);
+  if(!aeon) {
+    for(const x of [-.264,.264]) {
+      box(turret,joint,x,-.084,0,.116,.157,.14);
+      box(turret,team,x,-.04,-.02,.135,.106,.21);
+      box(turret,shell,x,-.135,.13,.116,.115,.35);
+      box(turret,joint,x,-.135,.322,.082,.08,.12);
+      box(turret,0xaefaff,x,-.135,.383,.047,.036,.014);
+    }
+  }
   root.userData={body,turret,legs,walk:0};
   return root;
 }

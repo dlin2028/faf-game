@@ -76,8 +76,36 @@ local function collapse(unit,bp)
     coroutine.yield(5)
 end
 
+-- A Skipper sheds debris on impact and again when its fall completes.
+-- Completions run in reverse order when several land on the same tick.
+local falling={}
+local function fall(unit,bp,excess)
+    unit:SetCollisionShape('None')
+    unit.fall={side=Random(1,20),rate=Random(7,12)*.1}
+    local frames=math.floor(8.4/unit.fall.rate+.5)
+    local tick=GetGameTick()+frames
+    local queue=falling[tick]
+    if not queue then
+        queue={}
+        falling[tick]=queue
+        ForkThread(function()
+            coroutine.yield(frames+1)
+            falling[tick]=nil
+            if not queue[2] then return queue[1]() end
+            for i=table.getn(queue),1,-1 do ForkThread(queue[i]) end
+        end)
+    end
+    table.insert(queue,function()
+        if unit:BeenDestroyed() then return end
+        if excess<1 then Wreck(unit,bp,excess) end
+        ForkThread(scatter,unit,bp)
+        coroutine.yield(2)
+        unit:Destroy()
+    end)
+end
+
 function BreakUp(unit,bp,excess)
-    -- The death thread and the scatter thread run in separate scheduler passes.
+    if bp.BlueprintId=='uel0106' then fall(unit,bp,excess) end
     local delay=.5*Random()
     coroutine.yield(math.max(2,math.floor(delay*10)))
     if unit:BeenDestroyed() then return end
@@ -100,12 +128,15 @@ function BreakUp(unit,bp,excess)
         unit:Destroy()
         return
     end
+    if unit.fall then
+        ForkThread(scatter,unit,bp)
+        return
+    end
     if excess<1 then
         Wreck(unit,bp,excess)
     end
-    -- Structures scatter immediately. Vehicle fragments run in a new
-    -- thread, which affects entity order when two hulls break together.
-    if structure then scatter(unit,bp) else ForkThread(scatter,unit,bp) end
+    -- Schedule the fragment burst after deaths caused by the blast.
+    ForkThread(scatter,unit,bp)
     coroutine.yield(2)
     unit:Destroy()
 end

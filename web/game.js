@@ -436,7 +436,7 @@ function forget(a) {
 }
 function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   const kind=!bp?'contact':bp==='uel0101' || bp==='ual0101'?'scout':
-    bp==='ual0106'?'skipper':bp==='uel0201' || bp==='ual0201'?'tank':
+    bp==='uel0106' || bp==='ual0106'?'skipper':bp==='uel0201' || bp==='ual0201'?'tank':
     bp?.endsWith('3101')?'beacon':
     bp?.endsWith('2104')?'watchtower':
     bp?.endsWith('1103')?'pump':bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':

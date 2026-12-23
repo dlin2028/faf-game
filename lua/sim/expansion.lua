@@ -569,6 +569,8 @@ local function produce(station,brain,spec)
     if station:GetBlueprint().BlueprintId==spec.air then
         if hands>3 or training then return end
         orders={spec.engineer}
+    elseif ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy' and orders[1]==spec.scout and brain:GetCurrentUnits(categories.SCOUT)>=4 then
+        orders={spec==Commanders[1] and 'uel0106' or 'ual0106'}
     elseif ScenarioInfo.ArmySetup[brain.Name].AIPersonality~='easy' and brain.hostile and mass>=.7 and energy>=1.05 then
         if hands>=3 then orders={} end
         table.insert(orders,spec.tank)
@@ -730,7 +732,7 @@ function Deploy(unit,station)
         elseif explore then
             local plans={task}
             ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
-        elseif easy and station.delivered<=2 and not brain.mine and table.getn(ArmyBrains)>4 then
+        elseif land and easy and station.delivered<=2 and not brain.mine and table.getn(ArmyBrains)>4 then
             -- In large teams Easy patrols for salvage between bases.
             -- Keep small-team engineers in the home defense queue.
             local plans={gather}
@@ -753,7 +755,7 @@ function Deploy(unit,station)
             end
         end
     end
-    ForkThread(restock,station,brain,spec,(explore and engineer) or recon)
+    ForkThread(restock,station,brain,spec,(explore and engineer) or recon or EntityCategoryContains(categories.BOT,unit))
 end
 
 function NeedsPower(brain)

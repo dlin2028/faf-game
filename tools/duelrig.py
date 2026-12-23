@@ -86,6 +86,21 @@ def walk(aeon):
     return data
 
 
+def quick_step():
+    """A short alternating stride with no keys on the upper body."""
+    labels = b"Leg_Right_B03\0Leg_Left_B03\0"
+    labels += bytes(-len(labels) % 4)
+    data = pack("<4sIIf4I", b"ANIM", 5, 9, .8, 2, 32, 32+len(labels), 40+len(labels))
+    data += labels + pack("<ii7f", -1, -1, 0, 0, 0, 1, 0, 0, 0)
+    for i in range(9):
+        phase = i*pi/4
+        data += pack("<fI", i/10, 0)
+        for side in (1, -1):
+            lift = .65 * max(0, side*sin(phase))
+            data += pack("<7f", 0, lift-1, side*cos(phase), 1, 0, 0, 0)
+    return data
+
+
 def standard(aeon=False):
     """Functional target and firing locations for a stationary commander.
 
@@ -262,6 +277,7 @@ def aeon_sockets():
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1] / "rigs"
+    (root.parent / "maps/march/uel0106.sca").write_bytes(quick_step())
     for i, name in enumerate(("uel0001", "ual0001")):
         model = root / "standard/units" / name / (name + "_lod0.scm")
         model.parent.mkdir(parents=True, exist_ok=True)

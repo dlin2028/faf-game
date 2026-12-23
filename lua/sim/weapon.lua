@@ -1,13 +1,29 @@
 local gun = {}
 function gun:OnCreate()
     local spec = self:GetBlueprint()
-    self.aim = CreateAimController(self, 'Pulse', spec.TurretBoneYaw, spec.TurretBonePitch, spec.TurretBoneMuzzle)
+    local dual=spec.TurretDualManipulators
+    if dual then
+        -- The cabin controls firing. Each arm follows the target within
+        -- a narrower arc relative to the rotating cabin.
+        self.aim=CreateAimController(self,'Torso','Torso')
+        self.right=CreateAimController(self,'Right','Pitch','Pitch','Nozzle')
+        self.left=CreateAimController(self,'Left','LeftPitch','LeftPitch','LeftNozzle')
+    else
+        self.aim=CreateAimController(self,'Pulse',spec.TurretBoneYaw,spec.TurretBonePitch,spec.TurretBoneMuzzle)
+    end
     local pitch=spec.TurretPitch or 0
     local span=spec.TurretPitchRange
     local yaw=spec.TurretYawRange
     self.aim:SetFiringArc(-yaw,yaw,spec.TurretYawSpeed,pitch-span,pitch+span,spec.TurretPitchSpeed)
     self.aim:SetEnabled(true)
-    self:SetFireControl('Pulse')
+    if dual then
+        for _,arm in ipairs({self.right,self.left}) do
+            arm:SetFiringArc(-15,15,spec.TurretYawSpeed,pitch-span,pitch+span,spec.TurretPitchSpeed)
+            arm:SetEnabled(true)
+        end
+        self:SetFireControl('Torso')
+        for _,ctl in ipairs({self.aim,self.right,self.left}) do moho.manipulator_methods.SetPrecedence(ctl,10) end
+    else self:SetFireControl('Pulse') end
     self:SetEnabled(true)
     self:SetFireTargetLayerCaps(1)
     local priority={}

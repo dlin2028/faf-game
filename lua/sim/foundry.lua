@@ -156,7 +156,7 @@ local function startWeld(site)
 end
 
 local function rail(site)
-    if site:GetBlueprint().BlueprintId=='ual0106' then return 'Cradle' end
+    if EntityCategoryContains(categories.BOT,site) then return 'Cradle' end
     if EntityCategoryContains(categories.DIRECTFIRE,site) then return 'Track' end
     return EntityCategoryContains(categories.SCOUT,site) and 'Scout' or 'Rail'
 end
@@ -255,10 +255,10 @@ Assist=expansion.Assist
 
 function Launch(unit,factory)
     local id=factory:GetBlueprint().BlueprintId
-    local uef=id==Commanders[1].land
+    local offset=id==Commanders[2].land
     local p=factory:GetPosition()
-    local z=p[3]+(uef and 0 or .35)
-    local reach=uef and 3 or 2.75
+    local z=p[3]+(offset and .35 or 0)
+    local reach=offset and 2.75 or 3
     expansion.Deploy(unit,factory)
     if id==Commanders[1].air then return IssueMove({unit},{p[1],p[2],p[3]+3}) end
     return IssueMove({unit},{p[1]+reach,p[2],z})

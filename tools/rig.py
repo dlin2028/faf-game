@@ -14,7 +14,7 @@ def skeleton():
     return encode(joints)
 
 
-def encode(joints, rotations=None):
+def encode(joints, rotations=None, vertical=()):
     names = bytearray()
     records = bytearray()
     positions = []
@@ -25,7 +25,11 @@ def encode(joints, rotations=None):
         origin = positions[parent] if parent >= 0 else (0, 0, 0)
         xyz = tuple(a+b for a, b in zip(local, origin))
         positions.append(xyz)
-        records.extend(pack('<23fIiII', 1,0,0,0, 0,1,0,0, 0,0,1,0,
+        # A vertical rest basis makes the native shared-axis controller
+        # pitch before it turns. The local pose still comes from rotations.
+        basis = ((1,0,0,0, 0,0,1,0, 0,-1,0,0) if name in vertical
+                 else (1,0,0,0, 0,1,0,0, 0,0,1,0))
+        records.extend(pack('<23fIiII', *basis,
                             *(-v for v in xyz),1, *local, *rotations.get(name, (1,0,0,0)), name_index, parent, 0,0))
     names.extend(bytes(-len(names) % 16))
     table = 64 + len(names)
@@ -154,6 +158,48 @@ def hangar():
                   {'Rail': (1, 5.96046519e-8, 0, 0)})
 
 
+def sky():
+    """The Aeon hangar releases its engineer heading east."""
+    return encode([('Base', -1, (0, 0, 0)), ('Rail', 0, (0, 1.05, 0))],
+                  {'Rail': (.7071067, 1.7457797e-8, .7071067, 1.7457797e-8)})
+
+
+def skipper():
+    """Functional bearings for the two arms, in sixteenths of a map unit.
+
+    A shot uses the right emitter position and the last aim solution
+    from the opposite arm. Both pivots need the vertical rest basis.
+    """
+    joints = [
+        ('Frame', -1, (0, 4.11715269, 0)),
+        ('Torso', 0, (-2.45014711e-8, .573556423, .164671361)),
+        ('Shoulder', 1, (1.56252539, 1.31359589, .278885096)),
+        ('Pitch', 2, (.0580853149, -.0502100475, 1.64866793)),
+        ('Nozzle', 3, (.0552958325, .0482708029, 3.15650582)),
+    ]
+    for sign, side in ((1, 'Right'), (-1, 'Left')):
+        prefix = f'Leg_{side}_B0'
+        joints.append((prefix+'1', 0, (sign, 0, 0)))
+        joints.append((prefix+'2', len(joints)-1, (0, -2, 0)))
+        joints.append((prefix+'3', len(joints)-1, (0, -1, 0)))
+    joints.extend([
+        ('Port', 1, (-1.56298792, 1.31359589, .278885096)),
+        ('LeftPitch', 11, (-.0580863431, -.0502100773, 1.64866555)),
+        ('LeftNozzle', 12, (-.0530512333, .0481575541, 3.15513849)),
+    ])
+    rotations = {
+        'Frame': (.99999994, 8.42936956e-8, 0, 0),
+        'Torso': (.99969548, .0246764403, 0, 0),
+        'Shoulder': (.667571962, .738387704, .0498161688, .0815456733),
+        'Pitch': (.895682037, -.442799628, -.0146077089, -.0383244343),
+        'Nozzle': (1, -2.64608843e-7, -3.56940588e-10, -2.87384561e-9),
+        'Port': (.642742157, .756446719, -.0918191448, -.0789948627),
+        'LeftPitch': (.878834248, -.461708903, .117446229, .0261078123),
+        'LeftNozzle': (1, -2.44858313e-7, -5.29808223e-17, -2.16373391e-10),
+    }
+    return encode(joints, rotations, ('Pitch', 'LeftPitch'))
+
+
 def yard(faction):
     """The scout rail holds the smaller chassis 0.2 units lower.
 
@@ -168,8 +214,7 @@ def yard(faction):
     x, y, z = center
     joints.append(('Scout', 0, (x, y-.2, z)))
     joints.append(('Track', 0, (x, y-(.15 if faction == 1 else .1), z)))
-    if faction == 2:
-        joints.append(('Cradle', 0, (x, y-.05, z)))
+    joints.append(('Cradle', 0, (x, y-(.1 if faction == 1 else .05), z)))
     # Repair orders and patrols choose one of these target points.
     if faction == 1:
         joints.extend([
@@ -184,6 +229,8 @@ def yard(faction):
 
 if __name__ == '__main__':
     destination = Path(__file__).resolve().parents[1] / 'lua'
+    (destination / 'sky.scm').write_bytes(sky())
+    (destination / 'skipper.scm').write_bytes(skipper())
     (destination / 'lift.sca').write_bytes(lift())
     (destination / 'hangar.scm').write_bytes(hangar())
     (destination / 'sentry.scm').write_bytes(sentry())

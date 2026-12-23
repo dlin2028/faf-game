@@ -1,3 +1,7 @@
+RegisterMeshBlueprint {
+    BlueprintId='/lua/sky_mesh',Source='/lua/sky_mesh.bp',
+    LODs={{MeshName='/lua/sky.scm',LODCutoff=200}},
+}
 -- Represent the collision deck as horizontal strips between height samples.
 local function deck(uef,air)
     local faces={}
@@ -7,7 +11,12 @@ local function deck(uef,air)
         end
     end
     if air then
-        if not uef then return end
+        if not uef then
+            strip(-1.4,1.4,-1.2,1.5,.65,.65)
+            strip(-2,-1.4,-1.2,1.5,0,.65)
+            strip(1.4,2,-1.2,1.5,.65,0)
+            return faces
+        end
         strip(-1.6,2,-2,1.6,.18,.18)
         strip(-1.75,-1.6,-2,1.6,0,.18)
         for _,edge in ipairs({{1.6,.18},{1.75,0}}) do
@@ -206,7 +215,7 @@ function registerIndustry(faction)
         RegisterUnitBlueprint {
             AI={TargetBones=uef and (air and {'East','West','Aft','Core'} or
                 {'Mill','EastDrive','WestDrive','EastFoot','WestFoot'}) or {}},
-            Display={MeshBlueprint=air and '/lua/hangar_mesh' or mesh,UniformScale=1},
+            Display={MeshBlueprint=air and (uef and '/lua/hangar_mesh' or '/lua/sky_mesh') or mesh,UniformScale=1},
             BlueprintId=Commanders[faction][domain], Source='/lua/factories.lua',
             Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','FACTORY','RALLYPOINT','TECH1','SELECTABLE',
                 'VISIBLETORECON',air and 'AIR' or 'LAND','INDUSTRY'..faction},
@@ -226,31 +235,42 @@ function registerIndustry(faction)
     end
 end
 
--- Lightweight land assault unit deployed by established Aeon bases.
+-- Skippers use the same production line and different firing mounts.
 local pulse='/projectiles/adfsonicpulsar01/adfsonicpulsar01_proj.bp'
 RegisterProjectileBlueprint {
     Display={MeshBlueprint='/lua/marker_mesh'},Source=pulse,BlueprintId=pulse,
     Physics={InitialSpeed=14,DestroyOnWater=true,UseGravity=true},
 }
-RegisterUnitBlueprint {
-    BlueprintId='ual0106',Source='/lua/factories.lua',
-    Categories={'ALLUNITS','RECLAIMABLE','LAND','MOBILE','DIRECTFIRE','BOT','TECH1','SELECTABLE','VISIBLETORECON'},
-    Defense={MaxHealth=70,Health=70,ArmorType='Normal',SurfaceThreatLevel=.33},
-    Display={MeshBlueprint='/lua/scout2_mesh',UniformScale=.08,SpawnRandomRotation=true},
-    General={UnitName='Skipper',Category='Direct Fire',CommandCaps={RULEUCC_Attack=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
-    Economy={BuildCostEnergy=140,BuildCostMass=35,BuildTime=140},
-    Intel={VisionRadius=18},Footprint={SizeX=1,SizeZ=1},SizeX=.6,SizeY=.6,SizeZ=.6,
-    Physics={MotionType='RULEUMT_Land',MaxAcceleration=4,MaxSpeed=4,MaxBrake=4,MaxSteerForce=7,
-             MaxSpeedReverse=0,MinSpeedPercent=0,TurnFacingRate=180,TurnRadius=1,TurnRate=45,
-             RotateBodyWhileMoving=true,DragCoefficient=.2,BankingSlope=0,Elevation=2},
-    Weapon={{
-        Label='Pulse',Damage=7,DamageType='Normal',MaxRadius=14,TrackingRadius=1.15,MuzzleVelocity=25,
-        ProjectileId=pulse,ProjectileLifetimeUsesMultiplier=1.15,RateOfFire=1,FiringTolerance=2,
-        BallisticArc='RULEUBA_LowArc',TargetCheckInterval=.5,AboveWaterTargetsOnly=true,
-        TargetPriorities={'MOBILE','STRUCTURE DEFENSE','ALLUNITS'},
-        Turreted=true,TurretBoneYaw='Turret',TurretBonePitch='Turret',TurretBoneMuzzle='Turret',
-        TurretYawRange=180,TurretPitchRange=60,TurretPitchSpeed=180,TurretYawSpeed=180,
-        FireTargetLayerCapsTable={Land='Land|Water|Seabed'},
-    }},
-    StrategicIconName='icon_bot1_directfire',
+RegisterMeshBlueprint {
+    BlueprintId='/lua/skipper_mesh', Source='/lua/skipper_mesh.bp',
+    LODs={{MeshName='/lua/skipper.scm', LODCutoff=200}},
 }
+local function assault(uef)
+    local hp=uef and 75 or 70
+    local round=uef and '/projectiles/tdfmachinegun01/tdfmachinegun01_proj.bp' or pulse
+    RegisterUnitBlueprint {
+        BlueprintId=uef and 'uel0106' or 'ual0106',Source='/lua/factories.lua',
+        Categories={'ALLUNITS','RECLAIMABLE','LAND','MOBILE','DIRECTFIRE','BOT','TECH1','SELECTABLE','VISIBLETORECON'},
+        Defense={MaxHealth=hp,Health=hp,ArmorType='Normal',SurfaceThreatLevel=.33},
+        Display={MeshBlueprint=uef and '/lua/skipper_mesh' or '/lua/scout2_mesh',UniformScale=uef and .0625 or .08,SpawnRandomRotation=not uef},
+        General={UnitName='Skipper',Category='Direct Fire',CommandCaps={RULEUCC_Attack=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
+        Economy={BuildCostEnergy=140,BuildCostMass=35,BuildTime=140},
+        Intel={VisionRadius=18},Footprint={SizeX=1,SizeZ=1},SizeX=.6,SizeY=.6,SizeZ=.6,
+        Physics={MotionType='RULEUMT_Land',MaxAcceleration=4,MaxSpeed=4,MaxBrake=4,MaxSteerForce=7,StandUpright=true,
+                 MaxSpeedReverse=0,MinSpeedPercent=0,TurnFacingRate=uef and 0 or 180,TurnRadius=1,TurnRate=45,
+                 RotateBodyWhileMoving=not uef,DragCoefficient=.2,BankingSlope=0,Elevation=uef and 0 or 2},
+        Weapon={{
+            Label='Pulse',Damage=7,DamageType='Normal',MaxRadius=14,TrackingRadius=1.15,MuzzleVelocity=25,
+            ProjectileId=round,ProjectileLifetimeUsesMultiplier=1.15,RateOfFire=uef and 3 or 1,FiringTolerance=2,
+            UseFiringSolutionInsteadOfAimBone=true,TurretDualManipulators=uef,
+            BallisticArc='RULEUBA_LowArc',TargetCheckInterval=uef and .66 or .5,AboveWaterTargetsOnly=true,
+            TargetPriorities={'MOBILE','STRUCTURE DEFENSE','ALLUNITS'},
+            Turreted=true,TurretBoneYaw=uef and 'Torso' or 'Turret',TurretBonePitch=uef and 'Pitch' or 'Turret',TurretBoneMuzzle=uef and 'Nozzle' or 'Turret',
+            TurretYawRange=180,TurretPitchRange=uef and 120 or 60,TurretPitchSpeed=180,TurretYawSpeed=180,
+            FireTargetLayerCapsTable={Land='Land|Water|Seabed'},
+        }},
+        StrategicIconName='icon_bot1_directfire',
+    }
+end
+assault(false)
+assault(true)
