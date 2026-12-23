@@ -15,12 +15,12 @@ const engage=process.argv.includes('engage');
 const native=process.argv.includes('native');
 const easy=process.argv.includes('easy');
 const opponent=easy?'easy':'rush';
-if(easy) assert.ok(native);
 const solo=native || process.argv.includes('bot');
 const front=process.argv.includes('front');
 const watch=process.argv.includes('watch');
 if(watch) assert.ok(front && march && !solo && !engage);
 const teams=front || process.argv.includes('teams');
+if(easy) assert.ok(march && (native || (teams && !solo)));
 if(native) assert.ok(march && !armor && !engage && !raid);
 if(armor) assert.ok(march && solo && !teams && !engage);
 if(march) assert.ok(!rally && !pair.includes('d'));
@@ -210,6 +210,10 @@ try {
     }
   }
   assert.equal(report.bots??0,front?14:teams?2:0);
+  if(easy && teams) {
+    assert.equal(report.personality,'easy');
+    assert.deepEqual(report.seeds,[841,841]);
+  }
   assert.equal(report.winner,1);
   if(watch) {
     const views=(await readFile(run+'/offer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
@@ -228,7 +232,6 @@ try {
   } else if(native) {
     assert.equal(report.native_ai,front?15:teams?3:1);
     assert.equal(report.opponent,opponent);
-    if(easy && teams) assert.equal(report.personality,opponent);
     assert.equal(report.pilots,undefined);
     const frames=(await readFile(run+'/answer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
     assert.ok(frames.some(v=>v.own.some(u=>u[1]==='uab0101' && u[7]>0)));

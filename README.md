@@ -327,6 +327,27 @@ python3 tools/play.py --pair ri --march --bot 2 --front
 python3 tools/play.py --pair ir --march --bot both
 ```
 
+For two human players with Easy allies, add `--allies easy --seed 841`
+to both March commands. Add `--front` on both sides for seven allies
+per player. In the tested opening both players send their commanders
+toward the center at (60.5, 64.5) and (68.5, 64.5). On Front, wait
+until the clock reads 00:03 before sending the orders.
+
+```sh
+python3 tests/lan_match.py --march --allies easy
+python3 tests/lan_match.py --march --front --allies easy
+node tests/duel_browser.mjs ir march teams easy
+node tests/duel_browser.mjs ri march front easy
+```
+
+The launcher tests ran on loopback in all four pairings. Each recording
+includes a real movement order from each player. In the 2v2 games,
+each computer finished three engineers and its scouts took damage.
+In the 8v8 games all fourteen computers finished three engineers, both
+sides started air factories and support crews reclaimed mass. All 16
+views agreed for 1,328 ticks. The 2v2 runs lasted 1,398 to 1,403 ticks
+depending on the opening orders. Other routes and delays remain unverified.
+
 The direct duel regression requires both commanders to take damage
 during movement. UEF won in all four pairings at seed 127. Both recordings
 reproduced all 1,458 ticks. The mixed raid exercises a Foundry, scout
@@ -953,6 +974,7 @@ python3 tests/clean_install.py --compare /path/to/game
 python3 tests/clean_install.py --compare /path/to/game --armor
 python3 tests/clean_install.py --compare /path/to/game --armor --combat
 python3 tests/clean_install.py --compare /path/to/game --march
+python3 tests/clean_install.py --compare /path/to/game --march-allies easy
 python3 tests/clean_install.py --compare /path/to/game --delta
 ```
 
@@ -974,7 +996,8 @@ list for the installed unit archive.
 
 The `--march` command focuses on March. It exercises 2v2 with Adaptive allies
 and 8v8 with Rush allies. Both independent seats and the two mixed
-directions completed all six games. Combine `--march` with `--combat`
+directions completed all six games. Use `--march-allies easy` for the
+same team sizes with Easy on seed 841. Combine `--march` with `--combat`
 to add these cases to the longer suite. Use `--delta` to test Delta Duel
 with the same isolated installations.
 

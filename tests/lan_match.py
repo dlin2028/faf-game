@@ -87,6 +87,42 @@ def drive(base, duel, front, quarry):
     send(base, 'pump' if quarry else 'move', order)
 
 
+def check_easy_allies(peer, front, ticks):
+    # review.py already compared the army views across both recordings.
+    # Check what the computers did, independently of the player's verdict.
+    scouts, hangars = set(), set()
+    recovered = 0
+    for army in range(2, 16 if front else 4):
+        engineers, factories, damaged = set(), set(), set()
+        with (peer / f'army{army}' / 'view.jsonl').open() as stream:
+            next(stream)
+            for _ in range(ticks):
+                frame = json.loads(next(stream))
+                recovered = max(recovered, frame['eco']['reclaimed'][0])
+                for unit in frame['own']:
+                    uid, blueprint = unit[:2]
+                    if blueprint.endswith('b0102'):
+                        hangars.add(blueprint)
+                    if unit[7] != 1:
+                        continue
+                    if blueprint.endswith('l0105'):
+                        engineers.add(uid)
+                    elif blueprint.endswith('b0101'):
+                        factories.add(uid)
+                    elif blueprint.endswith('l0101'):
+                        scouts.add(blueprint)
+                        if unit[5] < unit[6] - 1:
+                            damaged.add(uid)
+        if not factories or len(engineers) < 3:
+            raise ValueError(f'army {army+1} did not staff its base')
+        if not front and not damaged:
+            raise ValueError(f'army {army+1} missed the scout engagement')
+    if scouts != {'uel0101', 'ual0101'}:
+        raise ValueError('both teams need completed scouts')
+    if front and (hangars != {'ueb0102', 'uab0102'} or recovered <= 0):
+        raise ValueError('missing hangar construction or mass recovery')
+
+
 def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT), armor=False, siege=False, rally=False, march=False, delta=False):
     duel = rally or march or front or 'd' in pair
     processes = []
@@ -104,6 +140,8 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             command.append('--quarry')
         if armor:
             command.extend(['--seed', '91'])
+        if march and allies == 'easy':
+            command.extend(['--seed', '841'])
         if front:
             command.append('--front')
         if march:
@@ -179,6 +217,10 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             if reference:
                 audit.extend(['--reference', reference.resolve()])
             subprocess.run(audit, cwd=installs[0], check=True)
+        if march and allies == 'easy':
+            if record['seed'] != 841:
+                raise ValueError('wrong Easy opening')
+            check_easy_allies(host / 'offer', front, record['ticks'])
         if delta:
             from delta_duel import verify_battle
             verify_battle((host/'offer', join/'answer'), record['ticks'], record['ending'])
@@ -228,8 +270,8 @@ if __name__ == '__main__':
         if args.front or args.allies not in (None, 'rush'):
             parser.error('the tank raid uses Quarry with Rush allies')
         args.quarry = True
-    if args.allies == 'easy' and not args.quarry:
-        parser.error('Easy allies are supported in Quarry')
+    if args.allies == 'easy' and not (args.quarry or args.march):
+        parser.error('Easy allies require March or Quarry')
     if args.front or args.quarry:
         args.allies = args.allies or 'rush'
     suite = ['ii', 'di', 'id'] if args.front else ['ii','rr','ri','ir','di','id']

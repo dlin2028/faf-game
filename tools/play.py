@@ -291,7 +291,7 @@ if __name__ == '__main__':
     rules = parser.add_mutually_exclusive_group()
     rules.add_argument('--march', action='store_true', help='use the shared commander walk cycle on Basin or Front')
     rules.add_argument('--rally', action='store_true', help='commanders hold fire for 35 seconds on Basin or 20 on Front')
-    maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
+    maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven native AI allies per side')
     parser.add_argument('--allies', choices=['adaptive', 'rush', 'easy'], help='add a native AI teammate to each side')
     parser.add_argument('--style', choices=['charge','builder','armor','mining'])
     parser.add_argument('--seed', type=int)
@@ -317,8 +317,8 @@ if __name__ == '__main__':
         args.seed = 91 if args.quarry and (args.opponent or args.watch) else 127
     if (args.rally or args.march) and (args.quarry or 'd' in args.pair):
         parser.error('Rally and March require Basin or Front and stock geometry on reference seats')
-    if args.allies == 'easy' and not (args.quarry or args.watch or (args.march and args.opponent == 'easy')):
-        parser.error('Easy allies require Quarry, spectator mode or an Easy opponent on March')
+    if args.allies == 'easy' and not (args.quarry or args.watch or args.march):
+        parser.error('Easy allies require March, Quarry or spectator mode')
     if args.style == 'armor' and (args.front or args.allies):
         parser.error('Armor pilots use the two-player valley layout')
     if args.delta:

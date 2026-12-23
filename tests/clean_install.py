@@ -33,10 +33,12 @@ def mounts(path):
     return [(str(Path(src.replace('\\', '/')).resolve()), dest) for src, dest in rows]
 
 
-def exercise(installs, pair, game, mode):
+def exercise(installs, pair, game, mode, march_allies=None):
     quarry = mode in ("quarry", "armor")
     front = mode in ("rallyfront", "marchfront")
     allies = "rush" if quarry or front else "adaptive" if mode in ("rally", "march") else None
+    if mode.startswith("march") and march_allies:
+        allies = march_allies
     folders = run(pair, game, True, allies, quarry=quarry, installs=installs,
                   armor=mode == "armor", siege=mode == "siege", rally=mode.startswith("rally"),
                   march=mode.startswith("march"), front=front, delta=mode == "delta")
@@ -54,7 +56,8 @@ def exercise(installs, pair, game, mode):
                 raise ValueError(f"unexpected independent search paths in {folder}: {loaded}")
         elif not any(src.endswith("/gamedata/units.scd") for src, _ in loaded):
             raise ValueError(f"reference archives absent in {folder}")
-    return dict(pair=pair, mode=mode, map=receipt["map"], folders=[str(p) for p in folders],
+    return dict(pair=pair, mode=mode, map=receipt["map"], allies=allies, seed=receipt["seed"],
+                folders=[str(p) for p in folders],
                 ticks=receipt["ticks"], winner=receipt["ending"]["winner"],
                 commands=receipt["commands"], checksums=receipt["checksums"], inputs=receipt["inputs"])
 
@@ -66,8 +69,12 @@ def main():
     parser.add_argument("--armor", action="store_true", help="include tank combat and all sixteen replay views on Quarry")
     parser.add_argument("--combat", action="store_true", help="also test Siege, Rally 2v2 and Rally Front 8v8")
     parser.add_argument("--march", action="store_true", help="exercise the March 2v2 and 8v8 variants")
+    parser.add_argument("--march-allies", choices=("easy", "adaptive", "rush"),
+                        help="run both March team sizes with the chosen AI profile")
     parser.add_argument("--delta", action="store_true", help="play resource and tank duels on Delta")
     args = parser.parse_args()
+    if args.march_allies:
+        args.march = True
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     (ROOT / ".runs").mkdir(exist_ok=True)
     temp = Path(tempfile.mkdtemp(dir=ROOT / ".runs", prefix="install-"))
@@ -94,7 +101,7 @@ def main():
             modes.append("delta")
         for mode in modes:
             print(f"Testing {mode} on {pair}", flush=True)
-            report["results"].append(exercise(installs, pair, args.compare, mode))
+            report["results"].append(exercise(installs, pair, args.compare, mode, args.march_allies))
             (temp / "installed.json").write_text(json.dumps(report, indent=2) + "\n")
     print("PASS two fresh installs, native search paths, results and matching receipts")
 

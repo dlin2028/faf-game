@@ -42,6 +42,7 @@ end
 -- immediately on release. The latter opens an air production line.
 local function restart(brain,unit,spec,continuing,followup)
     local urgent=brain.urgent
+    local easy=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy'
     local industry=import('/lua/sim/expansion.lua')
     local function possible()
         return not unit:BeenDestroyed() and unit:GetHealth()>0 and unit:IsIdleState()
@@ -53,7 +54,7 @@ local function restart(brain,unit,spec,continuing,followup)
         local jobs={spec.generator}
         local origin=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
         local at={origin[1],origin[3]+3,0}
-        if followup=='air' then
+        if followup=='air' or easy then
             at=industry.PowerSite(brain,unit,spec)
             if not at then return end
         end
@@ -65,6 +66,10 @@ local function restart(brain,unit,spec,continuing,followup)
         end)
     end
     local released=brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
+    if easy and released and possible() and factoryReady() and industry.NeedsPower(brain) then
+        buildPower()
+        return
+    end
     if not continuing and not released then coroutine.yield(10) end
     local recovery=not followup and not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
     if recovery and ((not brain.outpost and brain.buildPriority~=100) or brain:GetCurrentUnits(categories.FACTORY)>1) then
@@ -83,8 +88,10 @@ local function restart(brain,unit,spec,continuing,followup)
         coroutine.yield(50)
         if not possible() then return end
     end
-    local easy=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy'
-    if easy and table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=2 then return end
+    -- Easy replaces a missing production line even on a thin income.
+    -- With an operating yard the next line must pass the income test.
+    if easy and (table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=2 or
+       (factoryReady() and not industry.CanRetry(brain))) then return end
     local choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
     if easy then choices={spec.land} end
     -- An air opening with a single surviving yard first restores

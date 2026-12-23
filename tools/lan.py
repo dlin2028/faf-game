@@ -203,7 +203,7 @@ if __name__ == '__main__':
     rules = parser.add_mutually_exclusive_group()
     rules.add_argument('--march', action='store_true', help='use the shared commander walk cycle on Basin or Front')
     rules.add_argument('--rally', action='store_true', help='commanders hold fire for 35 seconds on Basin or 20 on Front')
-    maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
+    maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven native AI allies per side')
     parser.add_argument('--allies', choices=['adaptive','rush','easy'], help='add a native AI teammate to each side')
     parser.add_argument('--seed', type=int, default=127)
     parser.add_argument('--last', type=int, default=6000)
@@ -213,8 +213,8 @@ if __name__ == '__main__':
         parser.error('Delta Duel requires two interactive seats. Use ii, ir, ri or rr.')
     if (options.rally or options.march) and (options.quarry or 'd' in options.pair):
         parser.error('Rally and March require Basin or Front and stock geometry on reference seats')
-    if options.allies == 'easy' and not options.quarry:
-        parser.error('Easy allies are supported in Quarry')
+    if options.allies == 'easy' and not (options.quarry or options.march):
+        parser.error('Easy allies require March or Quarry')
     net.require(1 <= options.seed < 2**24-1 and options.last > 0 and options.pace > 0,
                 'invalid seed, length or pace')
     if options.quarry and 'd' in options.pair:
