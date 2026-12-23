@@ -1,0 +1,35 @@
+local function deploy(unit)
+    coroutine.yield(30)
+    local signal = moho.entity_methods.CreateProjectile(unit, Arrival, 0, 1.35, 0)
+    signal:SetCollision(false)
+    moho.entity_methods.SetMaxHealth(signal, 1)
+    moho.entity_methods.SetHealth(signal, unit, 1)
+end
+
+local function fund(brain, tick)
+    coroutine.yield(tick)
+    brain:GiveResource('Mass', 650)
+    brain:GiveResource('Energy', 4000)
+end
+
+function InitializeArmies()
+    for i, brain in ipairs(ArmyBrains) do
+        local name = brain.Name
+        local army = ScenarioInfo.ArmySetup[name]
+        local c = Commanders[army.Faction]
+        SetArmyEconomy(name, 0, 0)
+        local u = CreateInitialArmyUnit(name, c.id)
+        u:SetProductionPerSecondMass(1)
+        u:SetProductionPerSecondEnergy(20)
+        u:SetProductionActive(true)
+        u:SetCustomName(brain.Nickname)
+        ForkThread(fund, brain, c.reserveTick)
+        if ScenarioInfo.Options.PrebuiltUnits == 'Off' then ForkThread(deploy, u) end
+        for j, peer in ipairs(ArmyBrains) do
+            if j > i then
+                local ally = army.Team > 1 and army.Team == ScenarioInfo.ArmySetup[peer.Name].Team
+                SetAlliance(i, j, ally and 'Ally' or 'Enemy')
+            end
+        end
+    end
+end

@@ -123,16 +123,16 @@ def table(path):
 def audit(run, last, seeds, armies, negative):
     peers = [run / 'offer', run / 'answer']
     hashes = [digests(p / 'digests', last) for p in peers]
-    split = next((n for n, (a, b) in enumerate(zip(*hashes)) if a != b), None)
-    require(negative == (split is not None), f'unexpected first divergent tick: {split}')
+    splits = [n for n, (a, b) in enumerate(zip(*hashes)) if a != b]
+    reports = []
     expected = []
     for i, p in enumerate(peers):
         log = (p / 'stdout').read_text()
         sim = (p / 'sim.log').read_text(errors='replace')
-        require(not re.search(r'Fault running lua script|BeginSession\(\) choked|Error calling', sim),
+        require(not re.search(r'Fault running lua|Fault in file /lua/RuleInit|Fault in lua|BeginSession\(\) choked|Error calling', sim),
                 f'{p}: runtime Lua failure')
-        reports = int(re.search(r'desync-reports=(\d+)', log)[1])
-        require('crash=False' in log and bool(reports) == negative, f'{p}: {reports} desync reports')
+        reports.append(int(re.search(r'desync-reports=(\d+)', log)[1]))
+        require('crash=False' in log and 'timeout=True' not in log, f'{p}: abnormal end')
         require([int(r['beat']) for r in table(p / 'shown')] == list(range(last+1)), 'lost tick')
         links = table(p / 'links')
         require(any(r['state'] == 'connected' and int(r['peer']) == 1002-i
@@ -157,7 +157,35 @@ def audit(run, last, seeds, armies, negative):
             for beat, digest in enumerate(trace):
                 require(sums[source].get(beat) == digest,
                         f'{p}: wrong or missing source {source} checksum at {beat}')
-    return dict(ticks=last+1, commands=len(expected), sources=2, first_divergence=split)
+    return dict(ticks=last+1, commands=len(expected), sources=2, desync_reports=reports,
+                differences=len(splits), first_divergence=splits[0] if splits else None,
+                first_gameplay_divergence=next((t for t in splits if t > 0), None))
+
+
+def check_verdict(report, negative):
+    if negative:
+        require(report['first_divergence'] is not None and report['first_divergence'] > 0
+                and all(report['desync_reports']), 'seed change was not detected on both peers')
+    else:
+        require(not report['differences'] and not any(report['desync_reports']),
+                f"desync at tick {report['first_divergence']}")
+
+
+def reference_map(path, original):
+    # Mount only the custom map alongside the reference archives. No gameplay overrides.
+    game = original.resolve().parents[1].as_posix()
+    maps = (ROOT / 'maps').as_posix()
+    require((original.parents[1] / 'gamedata/lua.scd').is_file(), 'missing stock archive')
+    require(']]' not in game+maps, 'invalid mount path')
+    path.write_text(f"""path = {{
+    {{dir=[[{maps}]], mountpoint='/maps'}},
+    {{dir=[[{game}/gamedata/*.scd]], mountpoint='/'}},
+    {{dir=[[{game}]], mountpoint='/'}},
+}}
+hook = {{'/schook'}}
+protocols = {{}}
+""")
+    return path
 
 
 def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bots=0,
@@ -175,6 +203,8 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
         for i, (name, init) in enumerate(zip(('offer', 'answer'), inits)):
             p = run / name
             p.mkdir()
+            if scenario == 'basin' and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
+                init = reference_map(p / 'reference.lua', init)
             (p / 'launch.lua').write_text(match(scenario, seeds[i], factions, bots, personality))
             (p / 'schedule').write_text('0.15 1\n0.35 2\n' if i == 0 else '0.20 2\n0.40 1\n')
             command = [engine.resolve(), '--live-match', p / 'launch.lua',
@@ -198,7 +228,9 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
             child.wait()
     report = audit(run, last, seeds, 2+bots, negative)
     (run / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
-    print('PASS', report)
+    print(report, flush=True)
+    check_verdict(report, negative)
+    print('PASS')
     return run
 
 
@@ -209,7 +241,8 @@ if __name__ == '__main__':
     parser.add_argument('--pair', choices=['rr', 'ii', 'ri', 'ir'], required=True,
                         help='offerer then answerer (r=reference, i=independent)')
     parser.add_argument('--negative', action='store_true', help='change only the answerer seed')
-    parser.add_argument('--map', default='scmp_001')
+    parser.add_argument('--map', default='basin')
+    parser.add_argument('--factions', type=int, nargs=2, choices=range(1, 5), default=(1, 2))
     parser.add_argument('--seed', type=int, default=127)
     parser.add_argument('--bots', type=int, default=0)
     parser.add_argument('--last', type=int, default=60)
@@ -218,4 +251,4 @@ if __name__ == '__main__':
     args = parser.parse_args()
     inits = [(args.reference if c == 'r' else ROOT) / 'bin/SupComDataPath.lua' for c in args.pair]
     play(args.engine, inits, args.map, args.seed, args.last, args.pace,
-         args.negative, args.bots, timeout=args.timeout)
+         args.negative, args.bots, factions=args.factions, timeout=args.timeout)

@@ -1,22 +1,34 @@
 # faf-game
 
 An independent game data project for [scfa-re](https://github.com/Draiget/scfa-re).
-Work in progress. Stock compatibility and complete matches are unverified.
+The current build runs a **headless opening**. It has four commander definitions,
+a generated two-seat map, native movement, resource production, initial storage
+and a simulated arrival beacon. The engine provides movement, pathfinding,
+the economy, projectiles and networking. The graphical client, general
+construction, combat, victory and bots are still missing.
 
 ## Native lockstep test
 
 Use Python 3.9+ and a separately built scfa-re **headless** executable with
 `--live-match` support. Tested on macOS arm64 with engine commit
 `3b137b2cb`. The default path is `../scfa-re/build/macos-clang-arm64-release/headless`.
-Override with `--engine PATH`. The reference test needs a local Forged Alliance
-installation in `../game` or `--reference PATH`. It uses the stock
-`bin/SupComDataPath.lua` directly, with no FAF update layer.
+Override with `--engine PATH`. Only the reference tests need a local Forged Alliance
+installation in `../game` or `--reference PATH`. Basin uses a temporary mount file to expose the same map to stock game data.
+The reference peer loads the original game archives and its own Lua scripts.
+The independent peer mounts only this repository's `lua/` and `maps/`.
+Neither loads a FAF update. For a stock map, `--pair rr --map scmp_001` uses
+the original `bin/SupComDataPath.lua` directly.
 
 ```sh
+python3 -m unittest discover -s tests
+python3 tools/terrain.py
+python3 tools/lockstep.py --pair ii
+python3 tools/lockstep.py --pair ii --negative
 python3 tools/lockstep.py --pair rr
 python3 tools/lockstep.py --pair rr --negative
 ```
 
+Use `i` for independent and `r` for reference.
 The two letters identify the native ICE offerer and answerer in that order.
 The game uses peer-to-peer lockstep. No lobby or authoritative host is involved.
 Each run creates a private directory under `.runs/` with two separate
@@ -36,6 +48,24 @@ requires divergent simulation digests and live desync reports at both peers.
 The stock headless run logs a missing user preference binding and an unavailable
 texture prefetch type at startup. The stock bot probe also encountered a
 Lua plan execution error. Such runtime errors fail the test even if hashes agree.
+
+## Mixed compatibility
+
+```sh
+python3 tools/lockstep.py --pair ri --last 410
+python3 tools/lockstep.py --pair ir --last 410
+```
+
+**These commands currently fail on the stock engine.** Beat zero checksums
+the rules, including the full blueprint and mesh catalog. The two catalogs
+differ. Both peers report that discrepancy. The JSON report separates the
+first differing tick from the first difference after initialization. The
+test still fails for any difference. With factions 1 and 2 on Basin, the
+opening movement and economy have matched after tick zero through the
+beacon's expiry. Faction 3 has an additional entity on the reference side
+from the first gameplay tick. No support for arbitrary orders or longer
+matches is implied. The timing of scheduled moves depends on the host
+clock. Preserve a pair of recordings to reproduce an exact input stream.
 
 ## Distribution
 
