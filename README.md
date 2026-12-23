@@ -5,7 +5,8 @@ Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
 one AI teammate on each side. Front adds an 8v8 formation with seven
 AI allies per side. Quarry supports an economic race between two teams
 of eight, including sixteen native AI players or two network seats and
-fourteen AI teammates. Movement, construction, economy, vision
+fourteen AI teammates. [First Blood](#first-blood-with-sixteen-native-ai-players)
+tests a battle between sixteen native bots. Movement, construction, economy, vision
 and combat run in the engine. The 3D browser client displays its per-army
 observations. The tested factions are UEF and Aeon. Full standard matches,
 combat with the original walking animations, sustained military AI and
@@ -1078,6 +1079,45 @@ The original AI starts Aeon `ual0106` and `ual0103` units and the
 independent AI still requests scouts. The engine can send several ticks
 ahead of the display. A run with the display stopping at tick 1,294
 therefore failed the wire check as well.
+
+## First Blood with sixteen native AI players
+
+First Blood uses the March Front starting positions and shared commander
+walk cycle. The first team to lose a completed mobile unit loses the
+battle. Simultaneous losses draw. A replacement rolling off the production
+line on the same tick cannot hide a casualty. Unfinished units and buildings
+do not count.
+
+Run an independent game on the unmodified server, then test all four games.
+Use the third command for a separate comparison with the installed game.
+
+```sh
+python3 tools/bot_game.py --independent --map firstblood --seed 127 --lead rush --others rush
+python3 tests/first_blood.py
+python3 tests/first_blood.py --compare ../game
+```
+
+The server and replay client run each army's AI locally. There are no network
+seats or scripted orders in these tests. Each game must finish naturally.
+The test checks the native catalogs separately, checks every gameplay
+checksum against the reference trace and verifies the identity of the
+casualty and all sixteen results. Each server and replay reported a win
+for team one after the second army lost its first engineer.
+
+| Seed | All armies | Sides | Decision tick |
+| --- | --- | --- | --- |
+| 127 | Rush | UEF vs Aeon | 1,115 |
+| 91 | Adaptive | UEF vs Aeon | 1,115 |
+| 311 | Rush | Aeon vs UEF | 888 |
+| 841 | Easy | UEF vs Aeon | 1,012 |
+
+The Easy match exercises resource patrols, an energy discount changing
+during production, interrupted construction and reclaiming a mobile
+enemy. The Rush and Adaptive openings include forward crews trying to
+capture structures at occupied sites. In a separate run continuing the
+Rush opening past the first casualty, the Aeon commander chose a different
+target at tick 1,145. Repeated distress calls, extended capture and reclaim,
+and normal elimination with sixteen independent bots remain unverified.
 
 ## Quarry economic victory with sixteen native AI players
 

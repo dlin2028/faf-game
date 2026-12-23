@@ -135,13 +135,17 @@ local extents = {
     ueb0101={5,4.5,5.45}, ueb0102={5.5,4.5,5.5},
 }
 
+function methods:PriceBuild(site)
+    local plan=site:GetBlueprint().Economy
+    local duration=plan.BuildTime/self:GetBuildRate()
+    self:SetConsumptionPerSecondMass(plan.BuildCostMass/duration*(1-(self.mines or 0)/40))
+    self:SetConsumptionPerSecondEnergy(plan.BuildCostEnergy/duration*(1-(self.feeds or 0)/64))
+end
+
 function methods:OnStartBuild(site)
     self.underway=site
     self.forwardSite=nil
-    local plan = site:GetBlueprint().Economy
-    local duration = plan.BuildTime / self:GetBuildRate()
-    self:SetConsumptionPerSecondMass(plan.BuildCostMass / duration * (1-(self.mines or 0)/40))
-    self:SetConsumptionPerSecondEnergy(plan.BuildCostEnergy / duration * (1-(self.feeds or 0)/64))
+    self:PriceBuild(site)
     self:SetConsumptionActive(true)
     if site:GetBlueprint().Physics.FlattenSkirt and not site.pad then
         local surface = pavings[Random(1, table.getn(pavings))]
@@ -183,20 +187,21 @@ function methods:OnPrepareArmToBuild()
     end
 end
 
+local function restoreWeapon(self)
+    if self:GetBlueprint().Defense.ArmorType=='Pilot' and self:GetWeaponCount()>0 then
+        local gun=self:GetWeapon(1)
+        moho.manipulator_methods.SetPrecedence(self.arm,0)
+        gun:SetEnabled(true)
+        gun.aim:SetEnabled(true)
+        gun.aim:SetHeadingPitch(self.arm:GetHeadingPitch())
+    end
+end
+
 -- An interrupted factory resets its rally point after nine ticks, including
 -- when the commander resumes the same structure as a repair in the meantime.
 function methods:OnStopBuild(target)
     self.underway=nil
     if target and target:GetFractionComplete()<1 and EntityCategoryContains(categories.FACTORY,target) and not ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Human then
-        -- The first interruption of a UEF scaffold selects a second
-        -- surface treatment in the deferred stop pass. The resume tick
-        -- can have other deaths or construction jobs ahead of it.
-        if self:GetBlueprint().BlueprintId==Commanders[1].id and not target.interrupted then
-            target.interrupted=true
-            ForkThread(function()
-                target.pad={pattern=pavings[Random(1,table.getn(pavings))], turn=Random(1,4)}
-            end)
-        end
         ForkThread(function()
             coroutine.yield(10)
             if not target:BeenDestroyed() then
@@ -205,13 +210,7 @@ function methods:OnStopBuild(target)
             end
         end)
     end
-    if self:GetBlueprint().Defense.ArmorType=='Pilot' and self:GetWeaponCount()>0 then
-        local gun=self:GetWeapon(1)
-        moho.manipulator_methods.SetPrecedence(self.arm,0)
-        gun:SetEnabled(true)
-        gun.aim:SetEnabled(true)
-        gun.aim:SetHeadingPitch(self.arm:GetHeadingPitch())
-    end
+    restoreWeapon(self)
     -- Give the arm a pose update to clear its on-target flag. Otherwise
     -- the next build starts before the turret turns toward the new site.
     if self:GetBlueprint().BlueprintId==Commanders[1].engineer then
@@ -278,10 +277,18 @@ function methods:OnStopBuild(target)
             self:SetBlockCommandQueue(false)
         end)
     end
-    if self.advance then ForkThread(self.advance, self) end
+    -- A defense order can interrupt a commander. Its platoon owns the
+    -- retry until this site completes or the next plan is selected.
+    if self.advance and (not self.projects or (target and target:GetFractionComplete()>=1)) then
+        ForkThread(self.advance,self)
+    end
 end
 
 function methods:OnStopBeingBuilt()
+    if EntityCategoryContains(categories.COMMAND,self) then
+        self:SetCapturable(false)
+        self:SetReclaimable(false)
+    end
     local bp=self:GetBlueprint()
     local economy=bp.Economy
     local spec=Commanders[ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Faction]
@@ -471,10 +478,74 @@ end
 -- The engine calls both stop and failure on an interrupted mobile build.
 -- The unspent part of the previous economy grant is returned by each callback.
 function methods:OnFailedToBuild()
-    if self.forwardSite and self.advance then
+    restoreWeapon(self)
+    if self.forwardSite and self.contest then
+        ForkThread(self.contest,self)
+    elseif self.forwardSite and self.advance then
         ForkThread(foundry.Assist,self,self.forwardSite)
     end
     self:SetConsumptionPerSecondEnergy(0)
     self:SetConsumptionPerSecondMass(0)
     self:SetConsumptionActive(false)
+end
+
+-- Capture spends the energy cost, with no mass payment. Reclaim
+-- yields both resources and is limited by the slower of the two rates.
+function methods:GetCaptureCosts(target)
+    local costs=target:GetBlueprint().Economy
+    return costs.BuildTime/(2*self:GetBuildRate()),costs.BuildCostEnergy,0
+end
+
+function methods:OnStartCapture()
+    if self.captureSound then self.captureSound:Destroy() end
+    self.captureSound=anchor(self)
+end
+
+function methods:OnStopCapture()
+    restoreWeapon(self)
+    if self.captureSound then
+        self.captureSound:Destroy()
+        self.captureSound=nil
+    end
+end
+
+function methods:GetReclaimCosts(target)
+    local costs=target.costs or target:GetBlueprint().Economy
+    local energy,mass=costs.BuildCostEnergy or 0,costs.BuildCostMass or 0
+    return math.max(energy/10,mass/2)/self:GetBuildRate(),energy,mass
+end
+
+function methods:OnStartReclaim(target)
+    self.reclaimSound=anchor(self)
+    -- The ground marker stays at the contact point as the target moves.
+    local p=target:GetPosition()
+    ForkThread(function()
+        if self:BeenDestroyed() or not self.reclaimSound then return end
+        local mark=anchor()
+        Warp(mark,{p[1],GetTerrainHeight(p[1],p[3]),p[3]})
+        self.reclaimPoint=mark
+    end)
+end
+
+function methods:OnStopReclaim()
+    if self.arm and EntityCategoryContains(categories.COMMAND,self) then
+        moho.manipulator_methods.Disable(self.arm)
+    end
+    restoreWeapon(self)
+    if self.reclaimPoint then
+        self.reclaimPoint:Destroy()
+        self.reclaimPoint=nil
+    end
+    if self.reclaimSound then
+        self.reclaimSound:Destroy()
+        self.reclaimSound=nil
+    end
+end
+
+function methods:OnReclaimed()
+    self:Destroy()
+end
+
+function methods:CreateWreckageProp(fraction)
+    return salvage.Wreck(self,self:GetBlueprint(),fraction)
 end

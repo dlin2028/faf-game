@@ -31,6 +31,23 @@ local function scatter(unit,bp)
     emitter:Destroy()
 end
 
+function Wreck(unit,bp,fraction)
+    local p=unit:GetPosition()
+    local hull=CreateProp({p[1],GetTerrainHeight(p[1],p[3]),p[3]},Hulk)
+    hull:SetScale(bp.Display.UniformScale or 1)
+    hull:SetOrientation(unit:GetOrientation(),true)
+    hull:SetCollisionShape('Box',0,bp.CollisionOffsetY or 0,bp.CollisionOffsetZ or 0,
+                           bp.SizeX/2,bp.SizeY/2,bp.SizeZ/2)
+    local hp=bp.Defense.MaxHealth
+    hull:SetMaxHealth(hp)
+    hull:SetHealth(unit,hp*.9)
+    hull.source=bp.BlueprintId
+    hull.salvage=bp.Economy.BuildCostMass*.9*fraction
+    hull.costs=bp.Economy
+    hull.plume={phase=Random(),duration=100+900*Random(),scale=.25+.75*Random()}
+    return hull
+end
+
 function BreakUp(unit,bp,excess)
     -- The death thread and the scatter thread run in separate scheduler passes.
     local delay=.5*Random()
@@ -43,18 +60,7 @@ function BreakUp(unit,bp,excess)
         return
     end
     if excess<1 then
-        local p=unit:GetPosition()
-        local hull=CreateProp({p[1],GetTerrainHeight(p[1],p[3]),p[3]},Hulk)
-        hull:SetScale(bp.Display.UniformScale)
-        hull:SetOrientation(unit:GetOrientation(),true)
-        hull:SetCollisionShape('Box',0,bp.CollisionOffsetY,bp.CollisionOffsetZ,
-                               bp.SizeX/2,bp.SizeY/2,bp.SizeZ/2)
-        local hp=bp.Defense.MaxHealth
-        hull:SetMaxHealth(hp)
-        hull:SetHealth(unit,hp*.9)
-        hull.source=bp.BlueprintId
-        hull.salvage=bp.Economy.BuildCostMass*.9*(1-excess)
-        hull.plume={phase=Random(),duration=100+900*Random(),scale=.25+.75*Random()}
+        Wreck(unit,bp,1-excess)
     end
     -- Keep the destruction in the original thread. When another hull
     -- breaks on the next tick this preserves entity insertion order.

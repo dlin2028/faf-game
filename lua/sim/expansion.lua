@@ -59,6 +59,37 @@ local function needsPower(brain)
     return rm>.8 and re>.5 and rm<2 and re<1.4
 end
 
+-- Scan a contested site before placing a structure, then repeat after
+-- pathfinding. Even an order rejected by the engine (e.g. trying to
+-- reclaim a commander) participates in target point selection.
+local function clearSite(brain,unit,position)
+    local near=brain:GetUnitsAroundPoint(categories.STRUCTURE+categories.LAND*categories.MOBILE,
+                                          position,10,'Enemy')
+    local blocked=false
+    for _,other in ipairs(near) do
+        if other:GetHealth()>0 then
+            if EntityCategoryContains(categories.STRUCTURE,other) then
+                IssueCapture({unit},other)
+            else
+                IssueReclaim({unit},other)
+            end
+            blocked=true
+        end
+    end
+    return blocked
+end
+
+local function world(goal)
+    return {goal[1],GetSurfaceHeight(goal[1],goal[2]),goal[2]}
+end
+
+local function contest(unit)
+    if not unit.forwardSite or unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
+    local pos=world(unit.forwardSite)
+    IssueClearCommands({unit})
+    if unit:CanPathTo(pos) then clearSite(unit:GetAIBrain(),unit,pos) end
+end
+
 -- Survey the nearest unused deposit from the exit of the production line.
 local function prospect(brain,unit,spec)
     local p=unit:GetPosition()
@@ -68,6 +99,7 @@ local function prospect(brain,unit,spec)
     local at={site[1]+p[1],site[2]+p[3],0}
     IssueClearCommands({unit})
     unit.forwardSite=at
+    clearSite(brain,unit,world(at))
     brain:BuildStructure(unit,id,at,false)
     return true
 end
@@ -125,7 +157,10 @@ end
 local function probe(brain,unit,spec)
     local target=nextBase(brain)
     if not target then return end
-    if (brain.advanceParties or 0)>=2 then return gather(brain,unit) end
+    if (brain.advanceParties or 0)>=2 or (table.getn(brain.expansion or {})>0 and
+        brain:GetThreatAtPosition(target.position,2,true,'StructuresNotMex')>0) then
+        return gather(brain,unit)
+    end
     brain.advanceParties=(brain.advanceParties or 0)+1
     brain.claimed[target.name]=true
     brain.outpost=brain.outpost or target.position
@@ -149,8 +184,12 @@ local function probe(brain,unit,spec)
     for _,job in ipairs({{'Battery',spec.guard},{'Workshop',spec.land}}) do
         local at=brain:FindPlaceToBuild(job[1],job[2],layout,false,unit,nil,x,z)
         if at then
+            clearSite(brain,unit,world(at))
             brain:BuildStructure(unit,job[2],at,false)
-            if job[2]==spec.guard then unit.forwardSite=at end
+            if job[2]==spec.guard then
+                unit.forwardSite=at
+                unit.contest=contest
+            end
         end
     end
 end
@@ -169,29 +208,12 @@ local function idleCheck(unit)
     end
 end
 
-local function continueBuild(brain,unit,id,retry)
-    if not unit.forwardSite or unit:BeenDestroyed() then return end
+local function continueBuild(brain,unit,id)
+    if not unit.forwardSite or unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
     IssueClearCommands({unit})
     local goal=unit.forwardSite
-    -- A contested deposit can have builders on it. Check both before and
-    -- after the path query so the engine sees the provisional orders.
-    local position={goal[1],GetSurfaceHeight(goal[1],goal[2]),goal[2]}
-    local near=brain:GetUnitsAroundPoint(categories.STRUCTURE+categories.LAND*categories.MOBILE,
-                                          position,10,'Enemy')
-    local blocked=false
-    for _,other in ipairs(near) do
-        if EntityCategoryContains(categories.ENGINEER,other) and other:GetHealth()>0 then
-            IssueReclaim({unit},other)
-            blocked=true
-        end
-    end
-    if blocked then
-        if not retry and unit:CanPathTo(position) then
-            ForkThread(continueBuild,brain,unit,id,true)
-        end
-        return
-    end
-    if not unit:CanPathTo(position) then return end
+    local position=world(goal)
+    if not unit:CanPathTo(position) or clearSite(brain,unit,position) then return end
     brain:BuildStructure(unit,id,goal,false)
     if unit.advance and not unit.checking then
         unit.checking=true
@@ -225,6 +247,7 @@ local function reinforce(brain,unit,spec)
     if not pos then return end
     IssueClearCommands({unit})
     unit.forwardSite=pos
+    clearSite(brain,unit,world(pos))
     brain:BuildStructure(unit,spec.generator,pos,false)
     continueBuild(brain,unit,spec.generator)
 end
@@ -307,6 +330,7 @@ local function defend(brain,unit,spec)
     local pos=sites[Random(1,table.getn(sites))]
     IssueClearCommands({unit})
     unit.forwardSite=pos
+    clearSite(brain,unit,world(pos))
     brain:BuildStructure(unit,spec.flak,pos,false)
     continueBuild(brain,unit,spec.flak)
 end
@@ -353,6 +377,12 @@ function Deploy(unit,station)
         if explore then
             local plans={task}
             ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
+        elseif army.AIPersonality=='easy' and not brain.mine then
+            -- On resource-poor terrain Easy assigns the engineer to
+            -- patrol and immediately schedules the next factory check.
+            local plans={gather}
+            ForkThread(plans[Random(1,table.getn(plans))],brain,unit)
+            explore=true
         elseif station.delivered==3 then
             ForkThread(defend,brain,unit,spec)
         end

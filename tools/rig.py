@@ -124,7 +124,11 @@ def fitter(faction):
 
 def hangar():
     """Raise the attached engineer above the air factory deck."""
-    return encode([('Base', -1, (0, 0, 0)), ('Rail', 0, (0, 1.35002556, 0))],
+    return encode([('Base', -1, (0, 0, 0)), ('Rail', 0, (0, 1.35002556, 0)),
+                   ('East', 0, (1.49950409,.1369381,1.3884983)),
+                   ('West', 0, (-1.52698898,.13618183,1.47803593)),
+                   ('Aft', 0, (-1.52461433,.17966366,-1.31000233)),
+                   ('Core', 0, (0,.08920002,0))],
                   {'Rail': (1, 5.96046519e-8, 0, 0)})
 
 
@@ -136,12 +140,20 @@ def yard(faction):
     """
     center, tilt = {
         1: ((0, .89074173, .3347001), 1.7457797e-8),
-        2: ((.00756264, .49511108, .3543445), 5.9604638e-8),
+        2: ((.00756263, .49511108, .3543445), 5.9604638e-8),
     }[faction]
     joints = [('Mill', -1, (0, 0, 0)), ('Rail', 0, center)]
     x, y, z = center
     joints.append(('Scout', 0, (x, y-.2, z)))
     joints.append(('Track', 0, (x, y-(.15 if faction == 1 else .1), z)))
+    # Repair orders and patrols choose one of these target points.
+    if faction == 1:
+        joints.extend([
+            ('EastDrive', 0, (-1.54159164,.2251997,-1.89754868)),
+            ('WestDrive', 0, (1.54156494,.2251997,-1.89754868)),
+            ('EastFoot', 0, (-1.9,.14953804,1.82197571)),
+            ('WestFoot', 0, (1.9,.14953804,1.82197571)),
+        ])
     orientation = (.7071067, tilt, .7071067, tilt)
     return encode(joints, {'Rail': orientation, 'Scout': orientation, 'Track': orientation})
 

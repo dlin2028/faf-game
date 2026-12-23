@@ -4,7 +4,7 @@
 local valley=import('/maps/basin/basin_script.lua')
 OnPopulate=valley.OnPopulate
 
-function OnStart()
+function SetStride()
     local loaded={}
     for _,army in ipairs(ArmyBrains) do
         for _,unit in ipairs(army:GetListOfUnits(categories.COMMAND,false)) do
@@ -19,5 +19,9 @@ function OnStart()
             end
         end
     end
+end
+
+function OnStart()
+    SetStride()
     valley.OnStart()
 end

@@ -147,11 +147,11 @@ function registerIndustry(faction)
         BlueprintId=Commanders[faction].engineer, Source='/lua/factories.lua',
         AI={TargetBones=uef and {"Turret"} or {"Panel_01","Panel_02","Panel_03","Panel_04"}},
         Display={MeshBlueprint=frame,UniformScale=uef and .075 or .08,SpawnRandomRotation=not uef},
-        Categories={'ALLUNITS','RECLAIMABLE','LAND','MOBILE','ENGINEER','PATROLHELPER','RECLAIM','REPAIR','CONSTRUCTION','TECH1','SELECTABLE','VISIBLETORECON'},
+        Categories={'ALLUNITS','RECLAIMABLE','LAND','MOBILE','ENGINEER','PATROLHELPER','CAPTURE','RECLAIM','REPAIR','CONSTRUCTION','TECH1','SELECTABLE','VISIBLETORECON'},
         Defense={ArmorType='Normal',MaxHealth=hp,Health=hp},
         Economy={BuildRate=5,StorageMass=10,BuildTime=260,BuildCostEnergy=260,BuildCostMass=52,MaxBuildDistance=5,
                  BuildableCategory={'GENERATOR'..faction,'INDUSTRY'..faction}},
-        General={UnitName='Fitter',Category='Construction',CommandCaps={RULEUCC_Reclaim=true,RULEUCC_Patrol=true,RULEUCC_Repair=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
+        General={UnitName='Fitter',Category='Construction',CommandCaps={RULEUCC_Capture=true,RULEUCC_Reclaim=true,RULEUCC_Patrol=true,RULEUCC_Repair=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
         Physics={MotionType=uef and 'RULEUMT_AmphibiousFloating' or 'RULEUMT_Hover',
                  BackUpDistance=4,TurnRadius=0,MinSpeedPercent=0,
                  BankingSlope=uef and 0 or .5,RotateOnSpot=not uef,RotateBodyWhileMoving=not uef,
@@ -172,6 +172,8 @@ function registerIndustry(faction)
         local air = domain == 'air'
         local size = hull[domain]
         RegisterUnitBlueprint {
+            AI={TargetBones=uef and (air and {'East','West','Aft','Core'} or
+                {'Mill','EastDrive','WestDrive','EastFoot','WestFoot'}) or {}},
             Display={MeshBlueprint=air and '/lua/hangar_mesh' or mesh,UniformScale=1},
             BlueprintId=Commanders[faction][domain], Source='/lua/factories.lua',
             Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','FACTORY','RALLYPOINT','TECH1','SELECTABLE',

@@ -16,11 +16,21 @@ end
 
 local function nextProject(unit)
     local pending = unit.projects
-    if not pending then return end
+    if not pending or unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
     while table.getn(pending.list)>0 do
         local job = table.remove(pending.list,1)
-        if unit:CanPathTo({job.at[1],0,job.at[2]}) then
-            pending.brain:BuildStructure(unit,job.id,job.at,false)
+        local p={job.at[1],0,job.at[2]}
+        if unit:CanPathTo(p) then
+            local occupied=false
+            for _,v in ipairs(pending.brain:GetUnitsAroundPoint(categories.MOBILE*categories.LAND,p,10,'Enemy')) do
+                IssueReclaim({unit},v)
+                occupied=true
+            end
+            if occupied then
+                table.insert(pending.list,1,job)
+            else
+                pending.brain:BuildStructure(unit,job.id,job.at,false)
+            end
             return
         end
     end
@@ -125,13 +135,14 @@ end
 local function distress(brain,unit)
     local p=unit:GetPosition()
     local nearby=false
+    local reach=brain.advanceParties==1 and 40 or 35
     local best,level=nil,1
     for _,structure in ipairs(brain:GetListOfUnits(categories.STRUCTURE,false)) do
         local pos=structure:GetPosition()
         local x=32*math.floor(pos[1]/32+.5)-16
         local z=32*math.floor(pos[3]/32+.5)-16
         local dx,dz=x-p[1],z-p[3]
-        if dx*dx+dz*dz<35*35 then
+        if dx*dx+dz*dz<reach*reach then
             for _,report in ipairs(brain.enemyBases or {}) do
                 if report[1]==x and report[2]==z and report[3]>1 then nearby=true end
             end
@@ -149,12 +160,21 @@ local function respond(brain,unit)
     while true do
         coroutine.yield(70)
         if unit:BeenDestroyed() then return end
-        if brain.outpost and unit.freeAt and GetGameTick()>=unit.freeAt and unit:IsIdleState() then
+        if not unit.responding and brain.outpost and unit.freeAt and GetGameTick()>=unit.freeAt and unit:IsIdleState() then
             local site=distress(brain,unit)
             if site then
                 IssueClearCommands({unit})
                 IssueAggressiveMove({unit},site)
                 IssueMove({unit},brain.outpost)
+                -- A lone forward team also calls the home garrison.
+                -- Both rally orders contribute to the native queue.
+                if brain.advanceParties==1 then
+                    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+                    IssueClearCommands({unit})
+                    IssueAggressiveMove({unit},site)
+                    IssueMove({unit},home)
+                end
+                unit.responding=true
             end
         end
     end
@@ -181,30 +201,63 @@ local function resume(unit, site)
     if unit:CanPathTo({pos[1],0,pos[3]}) then IssueRepair({unit},site) end
 end
 
+-- Stop before resubmitting the project. A first interruption becomes
+-- a repair, a second one releases the next site. Preserve unstarted orders.
+local BUILD_MOBILE,RECLAIM=8,19
+local function interrupt(group,unit)
+    local site=unit.underway
+    local job=unit:GetCommandQueue()[1]
+    group:Stop()
+    if site and not site.retried and not site:BeenDestroyed() and site:GetFractionComplete()<1 then
+        site.retried=true
+        ForkThread(resume,unit,site)
+    elseif site and site.retried and unit.projects then
+        ForkThread(nextProject,unit)
+    elseif not site and job and job.commandType==RECLAIM and unit.projects then
+        ForkThread(nextProject,unit)
+    elseif not site and job and job.commandType==BUILD_MOBILE and unit.projects then
+        table.insert(unit.projects.list,1,{id=job.blueprintId,at={job.x,job.z,0}})
+        ForkThread(nextProject,unit)
+    end
+end
+
 function Alert(brain,unit)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     local range=unit:GetBlueprint().Weapon[1].MaxRadius
+    local function close(foe,radius)
+        if not foe or foe:BeenDestroyed() then return false end
+        local p=foe:GetPosition()
+        return VDist2(home[1],home[3],p[1],p[3])<=radius
+    end
     local limit=unit:GetBlueprint().Defense.SurfaceThreatLevel*.5
     coroutine.yield(2)
     while not unit:BeenDestroyed() do
-        if brain:GetNumUnitsAroundPoint(categories.LAND,home,range,'Enemy')>0 then
+        if close(unit,26) and brain:GetNumUnitsAroundPoint(categories.LAND,home,range,'Enemy')>0 then
             local site=unit.underway
             local group=brain:MakePlatoon('','')
             brain:AssignUnitsToPlatoon(group,{unit},'Support','None')
-            group:Stop()
+            interrupt(group,unit)
             local foe=group:FindClosestUnit('Support','Enemy',true,categories.MOBILE)
-            if foe then
-                if site and not site.retried and not site:BeenDestroyed() and site:GetFractionComplete()<1 then
-                    site.retried=true
-                    ForkThread(resume,unit,site)
-                end
-                unit.freeAt=GetGameTick()+3
+            if close(foe,30) then
+                unit.freeAt=GetGameTick()+2
                 if brain:GetThreatAtPosition(foe:GetPosition(),1,true,'AntiSurface')<limit then
-                    -- End the engagement after the five-second defense interval.
+                    -- Reevaluate every five seconds while the commander
+                    -- holds the site. Keep a fixed copy of the coordinates.
+                    local x,_,z=unpack(unit:GetPosition())
+                    local function holding()
+                        local p=unit:GetPosition()
+                        return unit.underway and close(foe,11) and VDist2(p[1],p[3],x,z)<1
+                    end
                     unit.freeAt=GetGameTick()+52
                     coroutine.yield(50)
                     if unit:BeenDestroyed() then return end
-                    group:Stop()
+                    while site and holding() and
+                          brain:GetThreatAtPosition(foe:GetPosition(),1,true,'AntiSurface')<limit do
+                        unit.freeAt=GetGameTick()+52
+                        coroutine.yield(50)
+                        if unit:BeenDestroyed() then return end
+                    end
+                    if not site or not holding() then interrupt(group,unit) end
                 end
             end
         end

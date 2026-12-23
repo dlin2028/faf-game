@@ -38,6 +38,8 @@ local function conduit(factory, supply)
     else
         factory.feeds=(factory.feeds or 0)+1
     end
+    -- Apply the new adjacency rate to the chassis already on the rail.
+    if factory.underway then factory:PriceBuild(factory.underway) end
     local u,v=a.point,b.point
     local path={}
     local function place(px,pz)
