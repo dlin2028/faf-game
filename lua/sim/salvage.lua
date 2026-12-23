@@ -122,11 +122,11 @@ function BreakUp(unit,bp,excess)
     local structure=EntityCategoryContains(categories.STRUCTURE,unit)
     -- A factory begins collapsing even if its unfinished scaffold will
     -- decay before the second explosion.
-    if structure and (excess<1 or EntityCategoryContains(categories.FACTORY,unit)) then
+    if structure and (excess<1 or EntityCategoryContains(categories.FACTORY+categories.DEFENSE,unit)) then
         if EntityCategoryContains(categories.FACTORY,unit) then
             collapse(unit,bp)
             if unit:BeenDestroyed() then return end
-        elseif not EntityCategoryContains(categories.MASSEXTRACTION+categories.ENERGYPRODUCTION,unit) then
+        elseif not EntityCategoryContains(categories.MASSEXTRACTION+categories.ENERGYPRODUCTION+categories.DEFENSE,unit) then
             unit:Destroy()
             return
         end
@@ -138,7 +138,7 @@ function BreakUp(unit,bp,excess)
         ForkThread(scatter,unit,bp)
         return
     end
-    if excess<1 then
+    if excess<1 or (excess==1 and EntityCategoryContains(categories.DEFENSE,unit)) then
         Wreck(unit,bp,excess)
     end
     -- Schedule the fragment burst after deaths caused by the blast.

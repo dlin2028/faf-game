@@ -235,6 +235,9 @@ local function probe(brain,unit,spec,scan)
             if job[2]==spec.guard then
                 unit.forwardSite=at
                 unit.contest=contest
+                unit.towerPlan=spec.guard
+            elseif unit.forwardSite then
+                unit.afterTower=at
             end
         end
     end
@@ -448,6 +451,14 @@ local function reserveNearby(brain,worker,id,inner)
     return true
 end
 
+local function reservingFlak(brain,worker,spec)
+    for _,other in ipairs(brain.garrison or {}) do
+        if other~=worker and not other:BeenDestroyed() and other.towerPlan==spec.flak
+           and (other.forwardSite or other.underway) then return true end
+    end
+    return false
+end
+
 local standby
 -- A worker on the assembly rail reserves the site before rollout.
 -- A worker already at home can start the path check on the same tick.
@@ -516,7 +527,10 @@ local function workshop(brain,unit,id,reserve)
         if at then return reserveYard(brain,unit,id,at,not reserve) end
     end
     local slots={{'Workshop'},{-1,-8,0},{-3,-8,0},{-1,8,0},{7,0,0},{-9,0,0},{-3,-12,0},{13,2,0},{3,6,0}}
-    if reserve and brain:GetCurrentUnits(categories.FACTORY)>0 then table.insert(slots,2,{-3,4,0}) end
+    if reserve and brain:GetCurrentUnits(categories.FACTORY)>0 then
+        table.insert(slots,2,{-3,4,0})
+        if (brain.advanceParties or 0)>1 then table.insert(slots,2,{-5,0,0}) end
+    end
     local offset=brain:FindPlaceToBuild('Workshop',id,{slots},true,unit,nil,here[1],here[3])
     if offset then
         local at={here[1]+offset[1],here[3]+offset[2],0}
@@ -579,6 +593,14 @@ local function defend(brain,unit,spec)
         if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.underway or unit.forwardSite then return end
         local m,e=efficiency(brain)
         if m>.9 and e>1.2 then
+            if m>1.5 and CanRetry(brain) then
+                local yards={spec.land,spec.air}
+                return ForkThread(workshop,brain,unit,yards[Random(1,2)],true)
+            end
+            if reservingFlak(brain,unit,spec) then
+                ForkThread(rescan)
+                return
+            end
             tower(brain,unit,spec.flak)
         else
             ForkThread(rescan)
@@ -744,12 +766,9 @@ standby=function(brain,unit,spec,retry)
             return
         elseif m>=1 and e>1.05 then
             -- A reservation counts even before its builder reaches the site.
-            for _,member in ipairs(brain.garrison or {}) do
-                if member~=unit and not member:BeenDestroyed() and member.towerPlan==spec.flak
-                   and (member.underway or member.forwardSite) then
-                    ForkThread(standby,brain,unit,spec,retry)
-                    return
-                end
+            if reservingFlak(brain,unit,spec) then
+                ForkThread(standby,brain,unit,spec,retry)
+                return
             end
             tower(brain,unit,spec.flak,false,true)
             return
@@ -910,5 +929,15 @@ function CanRetry(brain)
     -- Check both the request ratios and the mass per second available
     -- to each existing production line before reserving another one.
     local m,e,income=efficiency(brain)
-    return m>.9 and e>1.1 and income>6*brain:GetCurrentUnits(categories.FACTORY)
+    -- A worker traveling with a reservation contributes nothing
+    -- until its arm engages a live factory under construction.
+    local n=brain:GetCurrentUnits(categories.FACTORY)
+    for _,worker in ipairs(brain:GetListOfUnits(categories.ENGINEER,false)) do
+        local site=worker.underway
+        if site and not site:BeenDestroyed() and site:GetHealth()>0 and
+            worker:IsUnitState('Building') and EntityCategoryContains(categories.FACTORY,site) then
+            n=n+1
+        end
+    end
+    return m>=.9 and e>=1.1 and income>6*n
 end

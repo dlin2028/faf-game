@@ -17,7 +17,8 @@ const easy=process.argv.includes('easy');
 const opponent=easy?'easy':'rush';
 const solo=native || process.argv.includes('bot');
 const front=process.argv.includes('front');
-const watch=process.argv.includes('watch');
+const outposts=process.argv.includes('outposts');
+const watch=outposts || process.argv.includes('watch');
 const breach=process.argv.includes('breach');
 const stagger=process.argv.includes('stagger');
 const late=stagger || process.argv.includes('late');
@@ -82,11 +83,12 @@ try {
     await one.mouse.move(640,400);
     await one.mouse.wheel(0,900);
     await mapClick(one,40,'left',54);
-    await at('01:38');
+    await at(outposts?'01:21':'01:38');
     await one.screenshot({path:run+'/columns.png'});
     await one.mouse.wheel(0,-900);
     await mapClick(one,46.5,'left');
-    await at('01:59');
+    await at(outposts?'01:30':'01:59');
+    if(outposts) await one.waitForTimeout(5*26);
   }
   const battleZ=raid?77.5:64.5;
   if(raid) {
@@ -176,7 +178,17 @@ try {
     await one.mouse.wheel(0,310);
     await one.waitForTimeout(2000);
     await one.screenshot({path:run+'/ally.png'});
-    if(watch) {
+    if(outposts) {
+      await mapClick(one,75.5,'left');
+      await one.mouse.move(640,400);
+      await one.mouse.wheel(0,-65);
+      await one.waitForFunction(()=>document.querySelector('#time').textContent>='02:57');
+      await one.screenshot({path:run+'/outpost.png'});
+      await mapClick(one,54,'left');
+      await one.waitForFunction(()=>document.querySelector('#time').textContent>='03:08');
+      await one.screenshot({path:run+'/sentry.png'});
+      await one.mouse.wheel(0,65);
+    } else if(watch) {
       await mapClick(one,14,'left',20);
       await one.mouse.move(640,400);
       await one.mouse.wheel(0,-820);
@@ -184,7 +196,7 @@ try {
       await one.screenshot({path:run+'/watchtower.png'});
       await one.mouse.wheel(0,820);
     }
-    if(front) {
+    if(front && !outposts) {
       await one.mouse.move(640,400);
       for(let i=0;i<6;i++) await one.mouse.wheel(0,300);
       await one.waitForTimeout(1600);
@@ -196,9 +208,9 @@ try {
   }
   await one.mouse.wheel(0,210);
   await Promise.all(pages.map(p=>p.locator('#result').waitFor({state:'visible',timeout:60000})));
-  assert.deepEqual(await Promise.all(pages.map(p=>p.locator('#result strong').textContent())),solo?['Victory']:['Victory','Defeat']);
-  await one.screenshot({path:run+'/victory.png'});
-  if(!solo) await two.screenshot({path:run+'/defeat.png'});
+  assert.deepEqual(await Promise.all(pages.map(p=>p.locator('#result strong').textContent())),solo?['Victory']:outposts?['Defeat','Victory']:['Victory','Defeat']);
+  await one.screenshot({path:run+(outposts?'/defeat.png':'/victory.png')});
+  if(!solo) await two.screenshot({path:run+(outposts?'/victory.png':'/defeat.png')});
   await one.waitForTimeout(1800);
   const video=one.video();
   await Promise.all(pages.map(page=>page.context().close()));
@@ -223,8 +235,16 @@ try {
     assert.equal(report.personality,'easy');
     assert.deepEqual(report.seeds,[841,841]);
   }
-  assert.equal(report.winner,1);
-  if(watch) {
+  assert.equal(report.winner,outposts?2:1);
+  if(outposts) {
+    const views=(await readFile(run+'/offer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
+    assert.ok(report.ticks>2000);
+    for(const bp of ['ueb2101','uab2101']) {
+      assert.ok(views.some(v=>v.contacts.some(u=>u[1]===bp && u[8]>0)));
+    }
+    const health=views.filter(v=>!v.end).map(v=>v.own[0]?.[5]);
+    assert.ok(health.filter((hp,i)=>health[i-1]-hp===49).length>=20);
+  } else if(watch) {
     const views=(await readFile(run+'/offer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
     assert.ok(report.ticks>2350);
     assert.ok(views.some(v=>v.contacts.some(u=>u[1]==='ueb2104')));

@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from tools.lockstep import ROOT, check_verdict, digests, match, recording
-from tools.rig import fitter, hangar, lance, pump, scout, sentry, skeleton, yard
+from tools.rig import bastion, fitter, hangar, lance, pump, scout, sentry, skeleton, yard
 from tools.terrain import basin, delta, terrain
 
 
@@ -74,6 +74,7 @@ class LockstepTests(unittest.TestCase):
 
     def test_rig_is_reproducible(self):
         self.assertEqual((ROOT / 'lua/pump.scm').read_bytes(), pump())
+        self.assertEqual((ROOT / 'lua/bastion.scm').read_bytes(), bastion())
         self.assertEqual((ROOT / 'lua/sentry.scm').read_bytes(), sentry())
         self.assertEqual((ROOT / 'lua/marshal.scm').read_bytes(), skeleton())
         for faction in (1, 2):

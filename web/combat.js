@@ -44,7 +44,7 @@ export function combat(scene, colors) {
       return;
     }
     let muzzle;
-    if(from.kind==='tank' || from.kind==='skipper') {
+    if(from.kind==='tank' || from.kind==='skipper' || from.kind==='sentry') {
       const {turret,barrel}=from.mesh.userData;
       turret.lookAt(point);
       const port=from.bp==='uel0106' ? new T.Vector3(.264,-.135,.39) :

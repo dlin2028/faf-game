@@ -29,6 +29,7 @@ end
 local function factoryJob(brain,unit,id,continuing)
     local home=unit:GetPosition()
     local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-1,4,0},{-5,4,0},{7,-2,0},{11,0,0},{13,0,0}}
+    if brain.sent and (brain.advanceParties or 0)>1 then table.insert(slots,2,{-1,-4,0}) end
     if continuing then
         table.insert(slots,2,{-3,4,0})
         table.insert(slots,8,{5,-2,0})
@@ -191,9 +192,11 @@ local function restart(brain,unit,spec,continuing,followup)
     end
     -- Each idle survey starts a fresh thread before waiting. This keeps
     -- simultaneous assignments in order with other builders and wrecks.
+    -- The manager still owns the timer while the commander answers
+    -- a defense call. A funded project can supersede that move.
     local function assign(wait)
         if wait then coroutine.yield(50) end
-        if not possible() then return end
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
         if followup=='air' and table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=4 then return end
         if not recovery and not rebuild and (factoryReady() or brain.hasYard) and
            not (followup=='air' and industry.CanRetry(brain)) and not industry.HasSurplus(brain) then
@@ -203,7 +206,10 @@ local function restart(brain,unit,spec,continuing,followup)
         -- Easy replaces a missing production line even on a thin income.
         -- With an operating yard the next line must pass the income test.
         if not easy and not followup and factoryReady() and unit.freeAt and not continuing and
-           not industry.CanRetry(brain) and not released then return end
+           not industry.CanRetry(brain) and (wait or not released) then
+            if wait then ForkThread(assign,true) end
+            return
+        end
         if easy and (table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=2 or
            (factoryReady() and not industry.CanRetry(brain))) then return end
         choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
@@ -742,7 +748,10 @@ local function surveyDefense(brain,leader)
             brain.incursion=previous
         end
         local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
-        brain.localAlarm=distress(brain,leader,true,home)
+        local alarm=distress(brain,leader,true,home)
+        local previousAlarm=brain.alarm
+        brain.alarm=alarm
+        brain.localAlarm=alarm or (brain.incursion and (brain.advanceParties or 0)>1 and previousAlarm or nil)
     end
 end
 
@@ -768,14 +777,15 @@ local function aid(brain,leader)
     local holdPosition=false
     -- Include units on the production rail. A pool order also restarts
     -- the target search on weapons that have yet to roll out.
-    if brain.garrison then
+    local outposts=(brain.advanceParties or 0)>1
+    if brain.garrison or outposts then
         local vehicles=categories.SCOUT+categories.DIRECTFIRE*categories.MOBILE
         for _,scout in ipairs(brain:GetListOfUnits(vehicles+categories.ENGINEER,false)) do
             if scout:GetFractionComplete()<1 or (EntityCategoryContains(vehicles,scout) and
                not scout.scouting and not scout.guarding) then table.insert(crew,scout) end
         end
     end
-    if brain.garrison or brain:GetCurrentUnits(categories.FACTORY)>1 then
+    if brain.garrison or (outposts and leader.freeAt) or brain:GetCurrentUnits(categories.FACTORY)>1 then
         -- During an active alarm, a worker still leaving the factory
         -- stays with its current job. An idle garrison can be recalled.
         local delay=leader.lastSurvey and GetGameTick()-leader.lastSurvey
@@ -789,7 +799,7 @@ local function aid(brain,leader)
         -- a surface threat and can be redirected during a previous call.
         if leader.responding and not leader.projects and leader:IsIdleState() then leader.responding=nil end
         if available and not leader.responding and not leader.recalled and not leader.projects and (leader:IsIdleState() or brain.sent) and
-           (emergency or brain:GetThreatAtPosition(site,0,true,'AntiSurface')>0) then
+           (emergency or brain.sent or brain:GetThreatAtPosition(site,0,true,'AntiSurface')>0) then
             table.insert(crew,leader)
             if defending then holdPosition=true end
         end
@@ -820,7 +830,7 @@ local function aid(brain,leader)
                 brain:AssignUnitsToPlatoon(perimeter,{leader},'Support','None')
                 perimeter:Stop()
             end
-            brain.sent=now
+            if brain.garrison or group[1]==leader then brain.sent=now end
         end
     end
     local markers=Scenario.MasterChain._MASTERCHAIN_.Markers
@@ -828,7 +838,7 @@ local function aid(brain,leader)
         if name~='MAIN' then call(plan,markers[name].position) end
     end
     local center=markers[brain.Name].position
-    if not withoutYard and VDist2(site[1],site[3],center[1],center[3])>40 then
+    if not withoutYard and VDist2(site[1],site[3],center[1],center[3])>(outposts and 50 or 40) then
         site=brain.localAlarm
     end
     if site then
@@ -845,7 +855,7 @@ local function respond(brain,unit)
         -- When a lone outpost is contested, an unescorted commander
         -- answers on release from defense duty. Otherwise stay at home.
         local ready=not brain.hostile or brain.advanceParties~=1 or unit.freeAt==GetGameTick()
-        if ready and not brain.garrison and not unit.responding and brain.outpost and
+        if brain.advanceParties==1 and ready and not brain.garrison and not unit.responding and brain.outpost and
            unit.freeAt and GetGameTick()>=unit.freeAt and unit:IsIdleState() then
             local site=distress(brain,unit)
             if site then
@@ -908,6 +918,17 @@ local function muster(brain)
 end
 
 function WatchBase(brain, unit)
+    -- Fixed-position scouting seeds the first eight enemy start slots.
+    -- Only the owning brain gets this decaying, unidentified threat.
+    if ScenarioInfo.Options.TeamSpawn=='fixed' then
+        local army=ScenarioInfo.ArmySetup[brain.Name]
+        for i=1,math.min(8,table.getn(ArmyBrains)) do
+            local other=ScenarioInfo.ArmySetup[ArmyBrains[i].Name]
+            if ArmyBrains[i]~=brain and (other.Team==1 or other.Team~=army.Team) then
+                brain:AssignThreatAtPosition(Scenario.MasterChain._MASTERCHAIN_.Markers[ArmyBrains[i].Name].position,200,.005,'Overall')
+            end
+        end
+    end
     ForkThread(muster,brain)
     local p = unit:GetPosition()
     local origin = {p[1],0,p[3]}
@@ -1019,7 +1040,8 @@ local function interrupt(group,unit)
 end
 
 function Alert(brain,unit)
-    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    local origin=unit:GetPosition()
+    local home={origin[1],origin[2],origin[3]}
     local range=unit:GetBlueprint().Weapon[1].MaxRadius
     local function close(foe,radius)
         if not foe or foe:BeenDestroyed() then return false end
@@ -1029,20 +1051,6 @@ function Alert(brain,unit)
     local limit=unit:GetBlueprint().Defense.SurfaceThreatLevel*.5
     coroutine.yield(2)
     while not unit:BeenDestroyed() and unit:GetHealth()>0 do
-        -- The recall follows the perimeter check by one tick. Append a
-        -- stop and the trip home without clearing the pursuit in progress.
-        if not close(unit,40) then
-            coroutine.yield(2)
-            if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
-        end
-        while not close(unit,40) do
-            unit.recalled=true
-            IssueStop({unit})
-            IssueMove({unit},home)
-            coroutine.yield(70)
-            if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
-        end
-        unit.recalled=nil
         if close(unit,26) and brain:GetNumUnitsAroundPoint(categories.LAND*categories.MOBILE-categories.SCOUT,home,range,'Enemy')>0 then
             local site=unit.underway
             local group=brain:MakePlatoon('','')
@@ -1088,6 +1096,24 @@ function Alert(brain,unit)
                 end
             end
         end
-        coroutine.yield(4)
+        coroutine.yield(2)
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
+        -- The return check follows the perimeter check by one tick.
+        -- The support party appends both orders after pool assignments.
+        local position=unit:GetPosition()
+        while VDist2(home[1],home[3],position[1],position[3])>40 do
+            unit.recalled=true
+            ForkThread(function()
+                IssueStop({unit})
+                IssueMove({unit},home)
+            end)
+            coroutine.yield(70)
+            if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
+        end
+        if unit.recalled then
+            unit.recalled=nil
+            IssueClearCommands({unit})
+        end
+        coroutine.yield(3)
     end
 end

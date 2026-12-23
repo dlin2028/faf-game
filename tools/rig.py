@@ -38,9 +38,23 @@ def encode(joints, rotations=None, vertical=()):
     return header+bytes(16)+names+records
 
 
+def bastion():
+    """UEF emplacement interfaces, in local aiming coordinates."""
+    return encode([('Base', -1, (0, 0, 0)),
+                   ('Swivel', 0, (-8.940694e-7, 1.98501492, -1.192093e-7)),
+                   ('Gun', 1, (-2.286759e-7, 2.53400421, -.103544712)),
+                   ('Port', 2, (8.293903e-7, .424743712, 3.25905371))],
+                  {'Base': (.99999994, 8.42937e-8, 0, 0),
+                   'Swivel': (1, -4.371139e-8, 2.384186e-7, -4.371139e-8)})
+
+
 def sentry():
-    """The Aeon guard exposes a rising mount and a fixed repair target."""
-    return encode([('base', -1, (0, 0, 0)), ('mount', 0, (0, .10217762, 0))])
+    """The lift and the firing axes share a pivot on the Aeon emplacement."""
+    return encode([('base', -1, (0, 0, 0)),
+                   ('mount', 0, (0, 1.7029649, -1.192093e-7)),
+                   ('Gun', 1, (-3.985723e-8, 7.07127571, -1.53815937)),
+                   ('Port', 2, (3.985723e-8, 2.24692655, 6.75345707))],
+                  {'base': (.99999994, 8.42937e-8, 0, 0)})
 
 
 def pump():
@@ -246,6 +260,7 @@ if __name__ == '__main__':
     (destination / 'skipper.scm').write_bytes(skipper())
     (destination / 'lift.sca').write_bytes(lift())
     (destination / 'hangar.scm').write_bytes(hangar())
+    (destination / 'bastion.scm').write_bytes(bastion())
     (destination / 'sentry.scm').write_bytes(sentry())
     (destination / 'pump.scm').write_bytes(pump())
     (destination / 'marshal.scm').write_bytes(skeleton())

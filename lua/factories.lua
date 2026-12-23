@@ -58,6 +58,11 @@ RegisterMeshBlueprint {
     LODs={{MeshName='/lua/sentry.scm',LODCutoff=200}},
 }
 
+RegisterMeshBlueprint {
+    BlueprintId='/lua/bastion_mesh',Source='/lua/bastion_mesh.bp',
+    LODs={{MeshName='/lua/bastion.scm',LODCutoff=200}},
+}
+
 function registerIndustry(faction)
     local hull = hulls[faction]
     if not hull then return end
@@ -96,8 +101,9 @@ function registerIndustry(faction)
     local width=uef and .6 or .5
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].guard,Source='/lua/factories.lua',
-        AI={TargetBones=uef and {} or {'mount','base'}},
-        Display=uef and {} or {MeshBlueprint='/lua/sentry_mesh',UniformScale=1},
+        AI={TargetBones=uef and {} or {'mount','center'}},
+        Display={MeshBlueprint=uef and '/lua/bastion_mesh' or '/lua/sentry_mesh',UniformScale=uef and .155 or .06},
+        Weapon=towerBattery(uef),
         Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','LAND','DEFENSE','TECH1','SELECTABLE',
                     'VISIBLETORECON','INDUSTRY'..faction},
         Defense={ArmorType='Building',MaxHealth=1300,Health=1300,SurfaceThreatLevel=6,EconomyThreatLevel=3},

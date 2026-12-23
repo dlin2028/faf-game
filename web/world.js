@@ -431,15 +431,21 @@ export function lance(team,hover) {
 }
 
 export function sentry(team) {
-  const root=new T.Group();
+  const root=new T.Group(), turret=new T.Group();
+  const steel=0x596b74, joint=0x233644, ceramic=0xd1d5cb;
   axle(root,0x242e37,0,.12,0,.57,.26,.57);
   axle(root,team,0,.295,0,.5,.1,.5);
-  axle(root,0x596b74,0,.48,0,.37,.27,.37);
-  box(root,0xd1d5cb,0,.715,0,.57,.29,.66);
-  box(root,team,0,.89,0,.39,.09,.53);
+  axle(root,steel,0,.48,0,.37,.27,.37);
+  turret.position.y=.715;
+  root.add(turret);
+  box(turret,ceramic,0,0,0,.57,.29,.66);
+  box(turret,team,0,.175,0,.39,.09,.53);
   for(const x of [-.15,.15]) {
-    axle(root,0x233644,x,.71,.49,.086,.66,.086).rotation.x=PI/2;
+    axle(turret,joint,x,0,.49,.086,.66,.086).rotation.x=PI/2;
+    axle(turret,team,x,0,.68,.096,.12,.096).rotation.x=PI/2;
+    axle(turret,0xaefaff,x,0,.82,.05,.02,.05).rotation.x=PI/2;
   }
+  root.userData={turret};
   return root;
 }
 

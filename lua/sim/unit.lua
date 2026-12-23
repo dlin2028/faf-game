@@ -14,7 +14,17 @@ local function marker(site, kind, x, y, z, origin)
     m:SetCollision(false)
     m:SetMaxHealth(1)
     m:SetHealth(site, 1)
-    if kind~=Seam then table.insert(site.markers, m) end
+    if kind~=Seam then
+        site.drawn=(site.drawn or 0)+1
+        site.markers[site.drawn]=m
+        if origin then
+            local slots=site.layers
+            local index=1
+            while slots[index] do index=index+1 end
+            slots[index]=m
+            site.high=math.max(site.high or 0,index)
+        end
+    end
     return m
 end
 
@@ -55,7 +65,11 @@ local function assemble(site, builder, width, height, depth)
         dx, dz = 0, dz > 0 and 1 or -1
     end
     if not assist then
-        site.markers = {}
+        -- Completion follows placement order. Destruction drains the
+        -- live layer slots instead. When the engine collects a timed-out
+        -- layer its slot becomes available to the next pour.
+        site.layers=setmetatable({}, {__mode='v'})
+        site.markers=setmetatable({}, {__mode='v'})
         site.poured=GetGameTick()
         marker(site, Plane, 0,0,0)
     end
@@ -227,6 +241,12 @@ function methods:OnPrepareArmToBuild()
         ForkThread(function()
             local delay=4
             if self.stowed then delay=math.max(0,math.min(delay,GetGameTick()-self.stowed)) end
+            -- A new target can interrupt centering. Keep the arm
+            -- engaged and resume slewing from its current heading.
+            if self.stowed and GetGameTick()<self.stowed then
+                self.stowed=nil
+                return
+            end
             coroutine.yield(delay+1)
             if not self:BeenDestroyed() then moho.manipulator_methods.Enable(self.arm) end
         end)
@@ -275,8 +295,10 @@ function methods:OnStopBuild(target)
         local heading,pitch=self.arm:GetHeadingPitch()
         self.stowed=GetGameTick()+1+math.ceil(math.max(math.abs(heading),math.abs(pitch))/(math.pi/20))
         ForkThread(function()
-            coroutine.yield(2)
-            if not self:BeenDestroyed() then
+            local finish=self.stowed
+            if not finish then return end
+            coroutine.yield(finish-GetGameTick()+1)
+            if not self:BeenDestroyed() and self.stowed==finish then
                 moho.manipulator_methods.Disable(self.arm)
                 self.arm:SetHeadingPitch(0,0)
             end
@@ -305,9 +327,9 @@ function methods:OnStopBuild(target)
         ForkThread(function()
             -- The pour plane expires on its own after six seconds.
             local first=GetGameTick()-site.poured>=60 and 2 or 1
-            for i=first,table.getn(active) do
+            for i=first,site.drawn do
                 local m=active[i]
-                if not m:BeenDestroyed() then m:Destroy() end
+                if m and not m:BeenDestroyed() then m:Destroy() end
             end
         end)
     end
@@ -341,6 +363,15 @@ function methods:OnStopBuild(target)
             self:SetBusy(false)
             self:SetBlockCommandQueue(false)
         end)
+    end
+    -- The workshop site is reserved when both orders are issued.
+    -- A failed tower build retries the same site without advancing.
+    if self.afterTower and target and target:GetFractionComplete()>=1 and
+       self.towerPlan==target:GetBlueprint().BlueprintId then
+        self.forwardSite=self.afterTower
+        self.afterTower=nil
+        self.towerPlan=Commanders[ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Faction].land
+        ForkThread(self.contest,self,true)
     end
     -- A defense order can interrupt a commander. Its platoon owns the
     -- retry until this site completes or the next plan is selected.
@@ -380,7 +411,7 @@ function methods:OnStopBeingBuilt()
             self.loop = anchor(self)
             if bp.BlueprintId==spec.generator or bp.BlueprintId==spec.extractor then ForkThread(foundry.Feed,self) end
         end
-    elseif bp.BlueprintId==spec.flak then
+    elseif bp.BlueprintId==spec.flak or bp.BlueprintId==spec.guard then
         self:InitIntel(self:GetArmy(),'Vision',bp.Intel.VisionRadius)
         self:EnableIntel('Vision')
     elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout or bp.BlueprintId==spec.tank or EntityCategoryContains(categories.BOT+categories.INDIRECTFIRE,self) then
@@ -562,10 +593,11 @@ function methods:OnDestroy()
         self.reclaimPoint=nil
     end
     if self.markers then
-        -- The first pour plane expires independently of the building.
-        for k=2,table.getn(self.markers) do
-            local m=self.markers[k]
-            if not m:BeenDestroyed() then m:Destroy() end
+        local shell=self.markers[2]
+        if shell and not shell:BeenDestroyed() then shell:Destroy() end
+        for k=1,self.high or 0 do
+            local m=self.layers[k]
+            if m and not m:BeenDestroyed() then m:Destroy() end
         end
         self.markers=nil
     end

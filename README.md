@@ -623,8 +623,9 @@ does not establish a new network connection.
 The checker passed on reference orders issued on every beat from 119
 through 126, and on beats 151 and 153. Other timings still diverge.
 Orders on beats 62, 71 and 145 first differed at ticks 1,351, 228 and 354
-respectively. The radar project and Sentry cover initial construction
-only. One alternate route triggered a Lua error in a reference-only match.
+respectively. The radar project covers initial construction. [Sentry
+combat](#contested-outposts-on-march-front) has separate coverage.
+One alternate route triggered a Lua error in a reference-only match.
 
 ## Rally deployment
 
@@ -797,14 +798,61 @@ builders survive longer and keep spending the available mass. No army
 starts a Watchtower. After local combat the eighth commander moves west
 in response to an alert. Both mixed directions reproduced all 1,653 ticks.
 
-These tests cover construction of the towers. They finish before the
-towers are complete. The client receives progress for the player's own
-buildings. Allied sites appear at full height from the start. Air combat and operational defense guns are missing.
-The response handles one idle commander and one forward rally point.
-Repeated calls involving multiple bases or an engineer already on the
-move can still diverge. Two reference recordings with advances at beats
-905 and 985 exposed differences in those orders. Avoid relying on this
-opening for unrestricted 8v8 play.
+These tests end before the Watchtowers finish. Air combat remains open.
+The client receives construction progress for the player's own buildings.
+Allied sites appear at full height from the start.
+
+### Contested outposts on March Front
+
+Start two human seats with fourteen Rush allies at seed 127. Around
+1:30 on the match clock, order the western commander to (60.5, 64.5)
+and the eastern commander to (68.5, 64.5). The AI engineers meet in
+the center and share the cost of building two opposing Sentries.
+
+```sh
+python3 tools/play.py --pair ir --march --front --allies rush --seed 127
+python3 tests/outposts.py
+python3 tests/outposts.py --interrupted
+node tests/duel_browser.mjs ir march front outposts
+python3 tests/outpost_replays.py
+```
+
+![The Aeon Sentry and engineers defending a new factory against the western commander](docs/sentry.png)
+
+[Watch the independent client play both seats](docs/outposts.mp4)
+
+* The first test submits moves at beat 905. With both moves delivered
+  at 911, both Sentries finished. The UEF commander took 50 tower hits
+  and the Aeon commander took five. The western engineers retried the
+  factory at (72.5, 60.5) and (80.5, 68.5). Aeon won at tick 2,015.
+* The second submits at 985. Three tower sites are interrupted. The
+  twelfth commander joins the defense, then receives a factory assignment
+  on its way to the alert. Both moves arriving at beat 991 led to a land
+  factory at (96.5, 78.5). With the eastern move arriving two ticks
+  later the same site became an air factory. Aeon won at tick 2,134.
+* The browser test uses the minimap and records the first seat, including
+  its defeat. Delivery beats can vary. A pair must agree on the exact
+  orders, each tick, winner and all sixteen army perspectives in both
+  recordings. The web client turns visible turrets toward impacts.
+  In crossfire it leaves out the trail when the shooter is ambiguous.
+* The replay test launches five additional reference pairs on loopback.
+  It changes destinations and attack time, includes seeds 503 and 777,
+  and swaps the factions. The unmodified replay engine runs each
+  recording with independent files, checking every gameplay tick
+  against the reference and each opening catalog separately.
+
+The towers use independent firing rigs. The engine handles acquisition,
+turning, gravity, collisions and targeting after a miss. The AI reserves
+the next factory site before starting the tower. The engineer keeps
+the current job on failure and advances on completion. The commander's
+construction budget includes factories that workers are actively
+building. A pending assignment check survives a defense order.
+
+Arbitrary routes and base management remain incomplete. For example,
+a reference-only launch at seed 503 with UEF in the west and moves
+submitted at 905 toward (58.5, 64.5) and (66.5, 64.5) reported a
+discarded game object in the original unit script. The harness rejects
+runtime script faults even if the two peers return identical digests.
 
 ### Rally Front with original commander geometry
 

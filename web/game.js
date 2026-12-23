@@ -87,7 +87,7 @@ function center() {
 }
 const units={
   commander:['Marshal','Commander'], engineer:['Fitter','Engineer'],
-  mortar:['Volley','Mobile artillery'], skipper:['Skipper','Light assault bot'], tank:['Lance','Light tank'], scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
+  mortar:['Volley','Mobile artillery'], skipper:['Skipper','Light assault bot'], tank:['Lance','Light tank'], scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Point defense'],
   beacon:['Beacon','Radar'], watchtower:['Watchtower','Air defense'],
   factory:['Foundry','Land factory'], generator:['Dynamo','Generator']
 };
@@ -601,7 +601,7 @@ function update(data) {
     const sources=visible.filter(u=>{
       if(u.hp<=0 || u.fraction<1 || (u.own || u.ally)===(target.own || target.ally)) return false;
       if(u.kind==='mortar') return !target.structure && u.goal.distanceTo(target.goal)>=5 && u.goal.distanceTo(target.goal)<=31;
-      const range=u.kind==='tank'?tankRange(u.bp):u.kind==='commander'?22:u.kind==='scout'?25:u.kind==='skipper'?14:0;
+      const range=u.kind==='sentry'?26:u.kind==='tank'?tankRange(u.bp):u.kind==='commander'?22:u.kind==='scout'?25:u.kind==='skipper'?14:0;
       return range && u.goal.distanceTo(target.goal)<=range+1;
     });
     if(sources.length===1) {

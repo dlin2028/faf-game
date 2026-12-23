@@ -67,3 +67,24 @@ function tankBattery(faction)
         ProjectileLifetimeUsesMultiplier=1.15,
     }}
 end
+
+function towerBattery(uef)
+    local round=uef and '/projectiles/tdfplasma01/tdfplasma01_proj.bp'
+                    or '/projectiles/adfgraviton01/adfgraviton01_proj.bp'
+    RegisterProjectileBlueprint {
+        Display={MeshBlueprint='/lua/marker_mesh'}, Source=round, BlueprintId=round,
+        Physics={InitialSpeed=22, DestroyOnWater=true, UseGravity=true,
+                 VelocityAlign=not uef, Lifetime=uef and 0 or 1.5},
+    }
+    return {{
+        Label='Pulse', Damage=50, DamageType='Normal',
+        MaxRadius=26, ReTargetOnMiss=true, TrackingRadius=1.15, MuzzleVelocity=35, RateOfFire=3,
+        TargetCheckInterval=uef and .25 or .3, TargetPriorities={'MOBILE','STRUCTURE DEFENSE','ALLUNITS'},
+        BallisticArc='RULEUBA_LowArc', FiringTolerance=2, ProjectileId=round,
+        AboveWaterTargetsOnly=true, Turreted=true, TurretBoneYaw=uef and 'Swivel' or 'mount',
+        TurretBonePitch='Gun', TurretBoneMuzzle='Port', TurretYawRange=180,
+        TurretYawSpeed=90, TurretPitchRange=60, TurretPitchSpeed=uef and 60 or 90,
+        FireTargetLayerCapsTable={Land='Land|Water|Seabed',Water='Land|Water|Seabed'},
+        ProjectileLifetimeUsesMultiplier=1.15,
+    }}
+end
