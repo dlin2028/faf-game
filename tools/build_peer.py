@@ -26,7 +26,6 @@ def build_peer(build):
     if not (build / 'headless').is_file() or setting('SCFA_HEADLESS_LIVE') != 'ON':
         raise RuntimeError('Build the unmodified headless target with live networking first')
     commands = subprocess.check_output([ninja, '-t', 'commands', 'headless'], cwd=build, text=True)
-    compiler, = [shlex.split(line) for line in commands.splitlines() if line.endswith('/sim/Sim.cpp')]
     link = shlex.split(commands.splitlines()[-1])
     if link[:2] != [':', '&&'] or link[-2:] != ['&&', ':']:
         raise RuntimeError('Unexpected Ninja linker command')
@@ -35,7 +34,7 @@ def build_peer(build):
     runs.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory(dir=runs) as tmp:
         temp = Path(tmp)
-        # The only local source insertion is at the end of the sim constructor.
+        # Insert negotiation after native rule hashing.
         unit = (source / 'Sim.cpp').read_text()
         body = (source / 'SimSyncData.inl').read_text()
         marker = body.index('\n}', body.index('\nSim::Sim('))
@@ -53,13 +52,33 @@ constexpr auto reference = "{pins['r']['rules']}";
 constexpr auto independent = "{pins['i']['rules']}";
 }}
 """)
-        original = compiler[compiler.index('-o')+1]
-        obj = str(temp / 'negotiated.o')
-        for flag, value in [('-MT', obj), ('-MF', obj+'.d'), ('-o', obj), ('-c', str(temp / 'Sim.cpp'))]:
-            compiler[compiler.index(flag)+1] = value
-        compiler += ['-I', str(temp), '-I', str(ROOT/'interop'), '-I', str(source)]
-        subprocess.run(compiler, cwd=build, check=True)
-        link[link.index(original)] = obj
+        live = source.parents[1] / 'headless/LiveLockstep.cpp'
+        driver = live.read_text()
+        # Route one move through the existing driver's order path. Leave the
+        # normal benchmark schedule intact if there is no live input channel.
+        before = driver.index('    while (live.nextScheduled')
+        after = driver.index('        SOrder order', before)
+        driver = (driver[:before] + """
+    faf_game::Move destination{};
+    const bool interactive = faf_game::read_move(live, now, destination);
+""" + driver[before:after] + """
+        if (interactive) {
+          data.mTarget.mPos.x = destination.x;
+          data.mTarget.mPos.z = destination.z;
+        }
+""" + driver[after:])
+        (temp/live.name).write_text('#include "controls.hpp"\n' + driver)
+        for module in (source/'Sim.cpp', live):
+            compiler, = [shlex.split(line) for line in commands.splitlines()
+                         if line.endswith('/'+module.name)]
+            original = compiler[compiler.index('-o')+1]
+            obj = str(temp / (module.name+'.o'))
+            for flag, value in [('-MT', obj), ('-MF', obj+'.d'), ('-o', obj),
+                                ('-c', str(temp/module.name))]:
+                compiler[compiler.index(flag)+1] = value
+            compiler += ['-I', str(temp), '-I', str(ROOT/'interop'), '-I', str(module.parent)]
+            subprocess.run(compiler, cwd=build, check=True)
+            link[link.index(original)] = obj
         output = temp / 'basin-peer'
         link[link.index('-o')+1] = str(output)
         subprocess.run(link, cwd=build, check=True)

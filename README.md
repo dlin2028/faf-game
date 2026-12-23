@@ -1,11 +1,48 @@
 # faf-game
 
 An independent game data project for [scfa-re](https://github.com/Draiget/scfa-re).
-The current build runs a **headless opening**. It has four commander definitions,
-a generated two-seat map, native movement, resource production, initial storage
-and a simulated arrival beacon. The engine provides movement, pathfinding,
-the economy, projectiles and networking. The graphical client, general
-construction, combat, victory and bots are still missing.
+The current build lets two players move commanders on Basin in a 3D browser
+view. It has four commander definitions, a generated map, native movement,
+resource production, initial storage and a simulated arrival beacon.
+Construction, combat, victory and bots are still missing. This is an opening
+test with a time limit. It cannot play a complete match.
+
+## Play locally
+
+Use Python 3.9+, Node with npm, a WebGL 2 browser and a separately built
+macOS arm64 Ninja release of scfa-re with live networking. See the
+[engine changes](interop/README.md) before building the private peer.
+
+```sh
+npm ci
+python3 tools/build_peer.py
+python3 tools/play.py --pair ii
+```
+
+This starts two local processes without the original installation. Each tab
+has its own army's engine observations. Press Space to select and center the
+commander. Right-click the ground or minimap to move. You can also press M
+and left-click. Drag or use WASD to pan and scroll to zoom. Escape cancels
+targeting or clears selection. The HUD shows the simulation's resource totals,
+income per second and unit health. Trees and stones are decorative. The two
+commanders use the same original model with different team colors.
+
+Use `--pair ri` or `--pair ir` to run one seat with the reference installation
+and the other with this repository. This enables the negotiated opening.
+The default limit is 6,000 ticks at 100 ms per tick. The local web server
+closes when the processes exit. The launcher audits both recordings after
+the last tick. A detected native desync disables input.
+
+For an automated browser run, install Chrome and the Playwright video
+encoder. The test captures four PNGs and a WebM under the printed run
+directory. It moves both commanders, checks for position changes and checks
+the native verdict. Replace `ii` with `ri` for a mixed test.
+
+```sh
+npx playwright-core install ffmpeg
+node tests/play_browser.mjs ii
+python3 tools/review.py RUN_DIRECTORY
+```
 
 ## Native lockstep test
 

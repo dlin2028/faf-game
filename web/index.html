@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basin · faf-game</title>
+<link href="./hud.css" rel="stylesheet">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<canvas id="field" aria-label="Basin battlefield"></canvas>
+<header>
+  <section class="ident panel">
+    <svg viewBox="0 0 40 40" fill="currentColor"><path d="M0 6h12l8 16L28 6h12L24 35h-8Z"/><path d="M16 6h8l-4 9Z"/></svg>
+    <div><b>BASIN</b><small id="call">CONNECTING</small></div>
+  </section>
+  <section class="stocks panel">
+    <div><i class="mass"></i><label>MASS</label> <b id="m">0</b> <em id="dm"></em><meter id="mm" min="0" max="650"></meter></div>
+    <div><i class="power"></i><label>ENERGY</label> <b id="e">0</b> <em id="de"></em><meter id="me" min="0" max="4000"></meter></div>
+  </section>
+  <section class="clock panel"><div class="status"><i></i><span id="link">WAITING</span></div><b id="time">00:00</b></section>
+</header>
+<aside class="panel"><canvas id="radar" width="384" height="384" aria-label="Strategic map"></canvas>
+  <div class="row"><span id="coords">X — &nbsp; Z —</span><span>128 × 128</span></div></aside>
+<div id="selection" class="panel">
+  <div class="unit"><small id="unitId">COMMANDER</small><b>Marshal</b>
+    <div class="hp"><i></i></div><span id="health"></span></div>
+  <button id="move" title="Order a move (M)"><svg viewBox="0 0 32 32"><path d="M6 22 25 6m-1 14 1-14-14-1M5 26h21"/></svg>Move<kbd>M</kbd></button>
+  <button id="focus" title="Center on commander (Space)"><svg viewBox="0 0 32 32"><path d="M4 12V4h8m8 0h8v8m0 8v8h-8m-8 0H4v-8"/><circle cx="16" cy="16" r="5"/></svg>Focus<kbd>␣</kbd></button>
+</div>
+<div id="tip">Right-click to move &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Drag to pan</div>
+<div id="notice" class="panel">Waiting for simulation</div>
+<script type="module" src="./game.js"></script>
+</body></html>

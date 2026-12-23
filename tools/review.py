@@ -75,9 +75,12 @@ def review(run, reference, engine=None):
         for t, (a, b) in enumerate(zip(*views)):
             net.require(a == b, f'different views for army {focus} at {t}')
         frames = views[0]
-        net.require(sum(len(f['cmds']) for f in frames) == 3, 'expected three decoded moves')
+        expected = len(net.table(run / ('offer', 'answer')[focus] / 'orders'))
+        net.require(sum(len(f['cmds']) for f in frames) == expected, 'wrong number of moves')
         start = frames[0]['own'][0]
-        net.require(any(f['own'][0][2:5] != start[2:5] for f in frames), 'unit never moved')
+        if not report.get('interactive'):
+            net.require(expected == 3, 'expected three decoded moves')
+            net.require(any(f['own'][0][2:5] != start[2:5] for f in frames), 'unit never moved')
         net.require(any(f['eco']['stored'] == [650, 4000] for f in frames), 'missing initial resources')
         print(f'Army {focus+1}: {start[1]} moved from {start[2:5]} to {frames[-1]["own"][0][2:5]}')
     print(f'PASS: both views match for {ticks} ticks, both recordings reproduce the live checksums')

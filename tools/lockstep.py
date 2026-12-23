@@ -128,7 +128,7 @@ def table(path):
         return list(csv.DictReader(f))
 
 
-def audit(run, last, seeds, armies, negative):
+def audit(run, last, seeds, armies, interactive=False):
     peers = [run / 'offer', run / 'answer']
     hashes = [digests(p / 'digests', last) for p in peers]
     splits = [n for n, (a, b) in enumerate(zip(*hashes)) if a != b]
@@ -147,7 +147,8 @@ def audit(run, last, seeds, armies, negative):
                     and min(int(r[k]) for k in ('sent', 'received', 'wire_bytes')) > 0
                     for r in links), f'{p}: no two-way network traffic')
         issued = table(p / 'orders')
-        require(len(issued) == 3, f'{p}: expected three orders')
+        if not interactive:
+            require(len(issued) == 3, f'{p}: expected three orders')
         for n, row in enumerate(issued):
             tick = int(row['issue_beat'])
             require(int(row['seq']) == n and 0 < tick == int(row['shown_beat']) <= last,
@@ -220,7 +221,7 @@ def verify_opening(run, roles, raw):
 
 
 def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bots=0,
-         factions=(1, 2), personality='adaptive', timeout=45, negotiate=False):
+         factions=(1, 2), personality='adaptive', timeout=45, negotiate=False, controls=None):
     require(1 <= seed < 2**24-1 and 0 <= bots <= 14, 'unsupported seed or bot count')
     require(all(f.is_file() for f in (engine, *inits)), 'missing executable or init file')
     runs = ROOT / '.runs'
@@ -246,7 +247,10 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
             if scenario == 'basin' and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
                 init = reference_map(p / 'reference.lua', init)
             (p / 'launch.lua').write_text(match(scenario, seeds[i], factions, bots, personality))
-            (p / 'schedule').write_text('0.15 1\n0.35 2\n' if i == 0 else '0.20 2\n0.40 1\n')
+            if controls:
+                (p / 'schedule').touch()
+            else:
+                (p / 'schedule').write_text('0.15 1\n0.35 2\n' if i == 0 else '0.20 2\n0.40 1\n')
             command = [engine.resolve(), '--live-match', p / 'launch.lua',
                        '--live-uid', str(1001+i), '--live-bind', '127.0.0.1',
                        '--live-signal-dir', run / 'ice', '--live-connect-seconds', '8',
@@ -261,11 +265,18 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
                 fd = pipes[i].fileno()
                 env.update(BASIN_CONNECTED_FD=str(fd), BASIN_ROLES=roles, BASIN_SEAT=str(i))
                 extra['pass_fds'] = (fd,)
+            if controls:
+                command += ['--focus', str(i), '--bot-obs', 'view.jsonl', '--bot-obs-every', '1']
+                input_fd = controls.inputs[i].fileno()
+                env['BASIN_INPUT_FD'] = str(input_fd)
+                extra['pass_fds'] = extra.get('pass_fds', ()) + (input_fd,)
             with (p / 'stdout').open('wb') as f:
                 processes.append(subprocess.Popen(command, cwd=p, stdout=f, env=env,
                                                   stderr=subprocess.STDOUT, **extra))
             if negotiate:
                 pipes[i].close()
+        if controls:
+            controls.start(run)
         for child in processes:
             child.wait(timeout=max(0, deadline - time.monotonic()))
             # --stop-beat exits with code 2 (incomplete). The audit requires the exact interval.
@@ -277,8 +288,8 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
             if child.poll() is None:
                 child.kill()
             child.wait()
-    report = audit(run, last, seeds, 2+bots, negative)
-    report.update(map=scenario, pair=roles, negotiated=negotiate, seeds=seeds, factions=factions)
+    report = audit(run, last, seeds, 2+bots, bool(controls))
+    report.update(interactive=bool(controls), map=scenario, pair=roles, negotiated=negotiate, seeds=seeds, factions=factions)
     if negotiate:
         verify_opening(run, roles, raw)
         report.update(native_rules=raw)

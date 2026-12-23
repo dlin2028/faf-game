@@ -17,10 +17,18 @@ original catalog on that seat.
 ## Changes to the engine
 
 `tools/build_peer.py` uses compile and link commands from a completed Ninja
-build. It inserts a single negotiation call at the end of simulation construction
-in a private temporary compilation unit and links a separate
+build. It builds temporary copies of two translation units and links a separate
 `.runs/basin-peer`. It leaves the source checkout, existing objects and
 headless executable untouched. The executable is for local use only.
+
+The first change calls the negotiation code at the end of simulation
+construction in `Sim.cpp` after hashing the native catalog. The second
+adds optional input to `LiveLockstep.cpp`. When the launcher supplies a local
+`BASIN_INPUT_FD` socket, the live driver flushes buffered output on new beats
+and accepts ground targets for units owned by its command source. Each
+accepted target goes through the existing move scheduler and native network
+order path. The renderer uses the engine's existing per-army observation
+output. The web server listens only on loopback. Keep the seat URLs private.
 
 The negotiation is opt-in. Without the supplied socket the engine uses its
 original protocol. With it, the opening beat changes as follows.

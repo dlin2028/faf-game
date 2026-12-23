@@ -5,3 +5,4 @@ __pycache__/
 *.scfareplay
 *.scd
 *.nx2
+node_modules/
