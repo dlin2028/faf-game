@@ -1,6 +1,6 @@
 import {combat} from './combat.js';
 import * as T from './three.module.js';
-import {height, terrain, marshal, dynamo, foundry, fitter, ring} from './world.js';
+import {height, terrain, marshal, dynamo, foundry, fitter, sentry, ring} from './world.js';
 
 const $=id=>document.getElementById(id);
 const screen=$('field'), radar=$('radar');
@@ -258,23 +258,24 @@ function minimap() {
   ctx.strokeRect(focus.x*3-distance*camera.aspect*1.25,focus.z*3-distance*1.35,
                  distance*camera.aspect*2.5,distance*2.7);
   for(const actor of actors.values()) {
-    ctx.fillStyle=actor.own?'#68ffe5':'#ff7359';
+    ctx.fillStyle=actor.own?'#68ffe5':actor.ally?'#69baff':'#ff7359';
     ctx.fillRect(actor.goal.x*3-5,actor.goal.z*3-5,10,10);
   }
 }
-function actor(id,bp,x,y,z,own,fraction=1) {
-  const kind=bp?.endsWith('1101')?'generator':bp?.endsWith('0101')?'factory':
+function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
+  const kind=bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':
+    bp?.endsWith('0101') || bp?.endsWith('0102')?'factory':
     bp?.endsWith('0105')?'engineer':'commander';
-  const structure=kind==='factory' || kind==='generator';
+  const structure=kind==='factory' || kind==='generator' || kind==='sentry';
   let a=actors.get(id);
   if(!a) {
-    const tint=colors[own?seat:1-seat];
-    const model={factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
+    const tint=ally?0x57aaff:colors[own?seat:1-seat];
+    const model={sentry,factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
     const mesh=model(tint,bp==='ual0105'), icon=ring(1,structure ? .72 : .42,tint);
     mesh.position.set(x,y,z);
     mesh.rotation.y=structure?0:own && seat===0 ? .86 : -.86;
     scene.add(mesh,icon);
-    a={mesh,icon,kind,bp,own,structure,goal:new T.Vector3(),id,angle:mesh.rotation.y};
+    a={mesh,icon,kind,bp,own,ally,structure,goal:new T.Vector3(),id,angle:mesh.rotation.y};
     actors.set(id,a);
   }
   a.goal.set(x,y,z);
@@ -328,15 +329,28 @@ function update(data) {
     }
   }
   if(selected) panel();
-  let rival=null;
-  for(const [id,bp,,,x,y,z,,hp,max] of frame.contacts) {
-    const a=actor(id,bp,x,y,z,false);
+  let rival=null, friend=null, engineers=0, plants=0;
+  for(const [id,bp,,,x,y,z,,hp,max,army] of frame.contacts) {
+    const ally=army%2===seat;
+    const a=actor(id,bp,x,y,z,false,1,ally);
+    if(ally) {
+      if(a.kind==='commander') friend=hp;
+      if(a.kind==='engineer') engineers++;
+      if(a.kind==='factory') plants++;
+      continue;
+    }
     track(a,hp);
     if(a.kind==='commander' && max>0) {
       rival=a;
       $('enemy').querySelector('b').textContent=hp.toLocaleString('en-US')+' HP';
       $('enemy').querySelector('i').style.width=100*hp/max+'%';
     }
+  }
+  $('ally').hidden=!data.allies;
+  if(data.allies) {
+    $('ally').querySelector('small').textContent='ALLY 0'+(seat+3)+'  /  '+data.allies.toUpperCase();
+    $('ally').querySelector('b').textContent=friend?friend.toLocaleString('en-US')+' HP':'No contact';
+    $('ally').querySelector('span').textContent='Factories '+plants+'  ·  Engineers '+engineers;
   }
   $('enemy').hidden=!rival;
   if(me && rival) {
@@ -371,8 +385,11 @@ async function poll() {
       $('link').textContent='FINAL';
       $('result').hidden=false;
       $('result').querySelector('strong').textContent=!winner?'Draw':winner===seat+1?'Victory':'Defeat';
-      $('result').querySelector('span').textContent=(!winner?'Both commanders lost':
-        'Pilot 0'+(3-winner)+' lost their commander')+'  ·  Tick '+tick;
+      if(data.allies) $('result').querySelector('small').textContent='BASIN  /  2 VS 2';
+      const detail=data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
+        (!winner?'Both commanders lost':
+        'Pilot 0'+(3-winner)+' lost their commander');
+      $('result').querySelector('span').textContent=detail+'  ·  Tick '+tick;
       $('tip').hidden=true;
       $('enemy').hidden=true;
       select(null);

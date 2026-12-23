@@ -14,7 +14,7 @@ class Advance(Patrol):
     route = [(32, (60.5, 68.5))]
 
 
-def duel(pair, reference, seed, factions):
+def duel(pair, reference, seed, factions, allies=None):
     inits = [
         (ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair
     ]
@@ -25,7 +25,9 @@ def duel(pair, reference, seed, factions):
             "basin",
             seed=seed,
             last=1850,
-            pace=6,
+            pace=10 if allies else 6,
+            bots=2 if allies else 0,
+            personality=allies or "adaptive",
             timeout=75,
             controls=Advance(stack),
             negotiate=pair[0] != pair[1],
@@ -53,6 +55,18 @@ def duel(pair, reference, seed, factions):
         min(lethal) + 1 == report["decided"] and expected == report["winner"],
         "incorrect outcome",
     )
+    if allies:
+        for army in (2, 3):
+            with (run / f"offer/army{army}/view.jsonl").open() as stream:
+                next(stream)
+                frames = [json.loads(next(stream)) for _ in range(report["ticks"])]
+            require(not any(f["cmds"] for f in frames), "unexpected external command on AI army")
+            # Audit the state before the commanders' reactor blasts.
+            base = frames[min(lethal)-1]["own"]
+            require(any(u[1].endswith("0101") and u[7] == 1 for u in base), "factory never opened")
+            require(sum(u[1].endswith("0105") and u[7] == 1 for u in base) >= 3, "missing engineers")
+            require(any(u[1].endswith("2101") and u[7] > 0 for u in base), "missing forward construction")
+            print(f"PASS army {army+1} produced engineers and started a defense at the enemy base")
     print(f"PASS complete Duel, winner {expected}, first loss at tick {min(lethal)}")
 
 
@@ -64,5 +78,6 @@ if __name__ == "__main__":
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument("--seed", type=int, default=127)
     parser.add_argument("--factions", type=int, choices=[1, 2], nargs=2, default=(1, 2))
+    parser.add_argument("--allies", choices=["adaptive", "rush"], help="one native AI teammate per side")
     args = parser.parse_args()
-    duel(args.pair, args.reference, args.seed, args.factions)
+    duel(args.pair, args.reference, args.seed, args.factions, args.allies)

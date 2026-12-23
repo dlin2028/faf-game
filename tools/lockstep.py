@@ -355,7 +355,7 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
     seeds = [seed, seed+int(negative)]
     roles = ''.join('i' if p.resolve() == ROOT / 'bin/SupComDataPath.lua' else 'r' for p in inits)
     if duel:
-        require(scenario == 'basin' and not bots, 'duel requires two Basin armies')
+        require(scenario == 'basin' and bots in (0, 2), 'expected two or four Basin armies')
         roles = roles.replace('r', 'd')
     pipes = ()
     if negotiate:

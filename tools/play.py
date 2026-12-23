@@ -126,7 +126,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         seat, path = self.route()
         if path == 'state':
-            self.reply(json.dumps(dict(seat=seat.index, automated=seat.index in self.server.bots, rival=self.server.bots.get(1-seat.index), view=seat.read(), desync=seat.desync, outcome=seat.confirmed)).encode())
+            self.reply(json.dumps(dict(seat=seat.index, allies=self.server.allies, automated=seat.index in self.server.bots, rival=self.server.bots.get(1-seat.index), view=seat.read(), desync=seat.desync, outcome=seat.confirmed)).encode())
         elif path in self.server.assets:
             self.reply(*self.server.assets[path])
         else:
@@ -148,13 +148,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class PlayerWindows:
-    def __init__(self, auto_open, port, bots=None):
+    def __init__(self, auto_open, port, bots=None, allies=None):
         self.auto_open = auto_open
         self.writers, self.inputs = zip(*(socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
                                           for _ in range(2)))
         self.http = ThreadingHTTPServer(('127.0.0.1', port), Handler)
         self.http.address = '127.0.0.1:' + str(self.http.server_port)
         self.http.bots = bots or {}
+        self.http.allies = allies
         self.controllers = []
         self.http.assets = {}
         for name in ['index.html', 'hud.css', 'game.js', 'world.js', 'combat.js', 'three.module.js', 'three.core.js']:
@@ -218,6 +219,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pair', choices=PAIRS, default='ii')
     parser.add_argument('--bot', choices=['1','2','both'], help='automate a Duel seat or watch two pilots')
+    parser.add_argument('--allies', choices=['adaptive', 'rush'], help='add a native AI teammate to each side')
     parser.add_argument('--style', choices=['charge','builder'], default='charge')
     parser.add_argument('--seed', type=int, default=127)
     parser.add_argument('--factions', nargs=2, choices=[1,2], type=int, default=(1,2))
@@ -232,11 +234,12 @@ if __name__ == '__main__':
     if args.pace < 1 or args.last < 1:
         parser.error('Use a positive tick limit and pace')
     bots = {i: args.style for i in range(2) if args.bot in ('both',str(i+1))}
-    windows = PlayerWindows(not args.no_open, args.port, bots)
+    windows = PlayerWindows(not args.no_open, args.port, bots, args.allies)
     try:
         inits = [(ROOT if role == 'i' else args.reference) / 'bin/SupComDataPath.lua' for role in args.pair]
         run = play(ROOT/'.runs/basin-peer', inits, 'basin', last=args.last, pace=args.pace,
              timeout=60 + args.last*args.pace/500, negotiate=args.pair[0] != args.pair[1], controls=windows,
+             bots=2 if args.allies else 0, personality=args.allies or 'adaptive',
              duel='d' in args.pair, seed=args.seed, factions=args.factions)
         report = json.loads((run/'report.json').read_bytes())
         windows.verify_bots(run, report)

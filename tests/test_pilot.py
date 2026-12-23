@@ -26,6 +26,15 @@ class PilotTests(unittest.TestCase):
         self.frame["eco"]["stored"] = [70, 800]
         self.assertEqual(Pilot(0, "builder").decide(self.frame)["action"], "move")
 
+    def test_ignores_allied_commanders(self):
+        for seat in (0, 1):
+            solo = Pilot(seat, "charge").decide(self.frame)
+            self.frame["contacts"] = [
+                [15, "uel0001", "", "land", 24.5, 12, 40.5, 287, 12000, 12000, seat+2]
+            ]
+            self.assertEqual(Pilot(seat, "charge").decide(self.frame), solo)
+            self.frame["contacts"] = []
+
     def test_react_to_contact_and_hold_fire_position(self):
         contact = [15, "ual0001", "", "land", 24.5, 12, 40.5, 28, 11000, 11000, 1]
         self.frame["contacts"] = [contact]

@@ -126,6 +126,7 @@ def receipt(histories, orders):
 def play(args):
     i = int(args.join is not None)
     role = args.pair[i]
+    bots = 2 if args.allies else 0
     root = net.ROOT if role == 'i' else args.reference.resolve()
     engine = net.ROOT / '.runs/basin-peer'
     net.require(engine.is_file(), 'run python3 tools/build_peer.py first')
@@ -136,12 +137,12 @@ def play(args):
     folder = run/('offer', 'answer')[i]
     (run/'ice').mkdir()
     config = dict(protocol='basin-lan-2', pair=args.pair, seed=args.seed, last=args.last,
-                  pace=args.pace, scripted=args.scripted,
+                  pace=args.pace, scripted=args.scripted, allies=args.allies,
                   profile=sha256(net.catalog.PROFILE.read_bytes()).hexdigest())
     with ExitStack() as stack:
         windows = None
         if not args.scripted:
-            windows = PlayerWindows(not args.no_open, 0)
+            windows = PlayerWindows(not args.no_open, 0, allies=args.allies)
             stack.callback(windows.close)
         channel = stack.enter_context(connect(args))
         send(channel, config)
@@ -150,7 +151,8 @@ def play(args):
         bridge.settimeout(30)
         child = net.start_peer(run, engine, root/'bin/SupComDataPath.lua', i, args.pair,
                                args.seed, args.last, args.pace, windows, pipe,
-                               bind=channel.getsockname()[0])
+                               bind=channel.getsockname()[0], bots=bots,
+                               personality=args.allies or 'adaptive')
         pipe.close()
         try:
             exchange_signals(channel, run/'ice', i, child)
@@ -172,7 +174,7 @@ def play(args):
         remote = receive(channel)
         net.require(remote == closing, 'outcomes or final checksums disagree')
         last = closing['last'] if closing else args.last
-        reports, sums, orders = net.audit_peer(folder, i, last, args.seed, 2, bool(windows), remote)
+        reports, sums, orders = net.audit_peer(folder, i, last, args.seed, 2+bots, bool(windows), remote)
         net.require(reports == 0, 'native desync report')
         result = receipt(sums, orders)
         send(channel, result)
@@ -194,6 +196,7 @@ if __name__ == '__main__':
     parser.add_argument('--reference', type=Path, default=net.ROOT.parent/'game')
     parser.add_argument('--no-open', action='store_true')
     parser.add_argument('--scripted', action='store_true', help='use the six test moves without a browser')
+    parser.add_argument('--allies', choices=['adaptive','rush'], help='add a native AI teammate to each side')
     parser.add_argument('--seed', type=int, default=127)
     parser.add_argument('--last', type=int, default=6000)
     parser.add_argument('--pace', type=int, default=100)

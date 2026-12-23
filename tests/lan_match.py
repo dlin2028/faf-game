@@ -32,7 +32,7 @@ def drive(base, duel):
             raise ValueError('order rejected')
 
 
-def run(pair, reference, interactive):
+def run(pair, reference, interactive, allies=None):
     duel = 'd' in pair
     processes = []
 
@@ -40,6 +40,8 @@ def run(pair, reference, interactive):
         source = reference if pair[index] != 'i' else ROOT/'.runs/no-original-installation'
         command = [sys.executable, 'tools/lan.py', '--pair', pair, '--no-open',
                    '--reference', source, '--last', '1850' if duel else '200', '--pace', '7' if duel else '25', *connection]
+        if allies:
+            command.extend(['--allies', allies])
         if not interactive:
             command.append('--scripted')
         proc = subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE, text=True)
@@ -66,6 +68,8 @@ def run(pair, reference, interactive):
         results = []
         for i, folder in enumerate((host, join)):
             record = json.loads((folder/'receipt.json').read_bytes())
+            if record.get('allies') != allies:
+                raise ValueError('wrong team layout')
             if record.pop('seat') != i or record['commands'] != (2 if interactive else 6):
                 raise ValueError('wrong seat or orders')
             if (folder/('offer', 'answer')[1-i]).exists():
@@ -88,6 +92,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
     parser.add_argument('--pair', choices=['ii','rr','ri','ir','di','id'])
+    parser.add_argument('--allies', choices=['adaptive', 'rush'])
     args = parser.parse_args()
     for pair in [args.pair] if args.pair else ['ii','rr','ri','ir','di','id']:
-        run(pair, args.reference, pair in ('ri','ir','di','id'))
+        run(pair, args.reference, pair in ('ri','ir','di','id'), args.allies)

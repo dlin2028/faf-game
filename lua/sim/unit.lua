@@ -125,11 +125,11 @@ function methods:OnStartBuild(site)
     local id = site:GetBlueprint().BlueprintId
     if id == 'uel0105' or id=='ual0105' then
         foundry.Dock(site,self)
-    elseif id == 'uab1103' or id == 'uab1101' or id == 'uab0101' or id == 'uab0102' then
+    elseif id == 'uab2101' or id == 'uab1103' or id == 'uab1101' or id == 'uab0101' or id == 'uab0102' then
         ForkThread(base, site, self)
-    elseif id == 'ueb1103' or id == 'ueb1101' or id == 'ueb0101' or id == 'ueb0102' then
+    elseif id == 'ueb2101' or id == 'ueb1103' or id == 'ueb1101' or id == 'ueb0101' or id == 'ueb0102' then
         self.project = site
-        local extents = {ueb1103={1.25,1.25,1.25}, ueb1101={1,.75,1}, ueb0101={5,4.5,5.45}, ueb0102={5.5,4.5,5.5}}
+        local extents = {ueb2101={1.1,1.15,1.1}, ueb1103={1.25,1.25,1.25}, ueb1101={1,.75,1}, ueb0101={5,4.5,5.45}, ueb0102={5.5,4.5,5.5}}
         ForkThread(assemble, site, self, unpack(extents[id]))
     end
 end
@@ -215,6 +215,7 @@ function methods:OnStopBeingBuilt()
             foundry.Commission(self)
         else
             self.loop = anchor(self)
+            if bp.BlueprintId==spec.generator then ForkThread(foundry.Feed,self) end
         end
     elseif bp.BlueprintId==spec.engineer then
         self:SetProductionActive(true)
@@ -223,7 +224,8 @@ function methods:OnStopBeingBuilt()
             self.arm:SetAimingArc(-180,180,360,-90,90,360)
             moho.manipulator_methods.Disable(self.arm)
         end
-        self:SetIntelRadius('Vision',bp.Intel.VisionRadius)
+        self:InitIntel(self:GetArmy(),'Vision',bp.Intel.VisionRadius)
+        self:EnableIntel('Vision')
         if self.welder then
             self.welder:Destroy()
             self.welder=nil
@@ -306,6 +308,10 @@ local function release(self, pulse)
 end
 
 function methods:OnKilled()
+    if self.sound then
+        self.sound:Destroy()
+        self.sound=nil
+    end
     self:DisableIntel('Omni')
     local bp = self:GetBlueprint()
     if bp.Defense.ArmorType == 'Pilot' then

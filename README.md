@@ -1,12 +1,12 @@
 # faf-game
 
 An independent game data project for [scfa-re](https://github.com/Draiget/scfa-re).
-Basin Duel is a playable two-commander game with native movement, construction,
-resource flow, vision, automatic fire and a win condition. The browser displays
-the engine's per-army observations. Only the UEF and Aeon duel is supported.
-This is an early compatibility experiment. Standard multiplayer, complete
-mixed AI matches and unmodified mixed combat remain open. The team tests run
-independent AI against installed AI on four- and sixteen-army openings.
+Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
+one AI teammate on each side. Movement, construction, economy, vision
+and combat run in the engine. The 3D browser client displays its per-army
+observations. The tested factions are UEF and Aeon. Full standard matches,
+combat against the original commander geometry, sustained military AI and
+other factions remain open.
 
 ![Independent commanders exchanging fire in the 3D client](docs/basin-duel.png)
 
@@ -57,7 +57,7 @@ per second and work progress. Trees and stones are decorative. The two
 commanders use the same original model with different team colors.
 
 Move within 22 map units of the opponent to fire automatically. The first
-commander loss decides the game. Simultaneous losses draw. A delayed reactor
+team to lose a commander loses the game. Simultaneous team losses draw. A delayed reactor
 blast can kill the winning commander after the decision. This is a custom
 map rule. The colored trails show confirmed damage between visible combatants.
 The engine calculates projectile flight, impacts, regeneration and deaths.
@@ -112,6 +112,47 @@ browser against a computer opponent and saves the recording locally.
 `tools/review.py` reconstructs the pilots' decisions from each peer's
 replay and compares the units, actions and destinations to the decoded
 network orders. Timing on the wire can vary across separate matches.
+
+## Play 2v2 with native AI teammates
+
+```sh
+python3 tools/play.py --pair ii --allies adaptive
+python3 tools/play.py --pair id --allies adaptive --bot 2
+python3 tools/play.py --pair di --allies rush --bot both
+```
+
+`--allies` gives each network player a teammate. Armies 1 and 3 face
+armies 2 and 4. Both peers simulate both teammates locally. The installed
+peer runs its own AI and the independent peer runs this project's planner.
+The teammates do not send orders over the wire. A blue ally panel shows
+the other commander's health, factory count and engineers, including work
+in progress. You can only order your own army. Losing either commander
+loses the match. The same option works with the two LAN launchers below.
+
+The complete mixed tests use the shared Duel geometry. The two commanders
+advance into range while the AI teammates develop their bases, send
+engineers to the opposing starts and begin defenses. The test verifies
+combat, winner, construction and all four replay views. It covers these
+particular command sequences through the first commander loss. Taking a
+different route, fighting the teammate or prolonging the game can desync.
+The independent defense site supports construction and has no working gun.
+Full production queues and combat tactics are unfinished.
+
+```sh
+python3 tools/duel.py --pair di --allies adaptive
+python3 tools/duel.py --pair id --allies adaptive
+python3 tools/duel.py --pair di --allies rush --seed 311 --factions 2 1
+python3 tools/duel.py --pair id --allies rush --seed 311 --factions 2 1
+python3 tests/lan_match.py --pair di --allies adaptive
+python3 tests/lan_match.py --pair id --allies rush
+python3 tests/pilot_matches.py --pair id --allies adaptive --style charge
+node tests/duel_browser.mjs id bot teams
+```
+
+The Adaptive and Rush runs above completed in 1,458 ticks with the UEF
+player winning on opposite sides. The LAN tests use two separate player
+processes and the browser test uses one player and one computer pilot in
+addition to the two native teammates.
 
 ## Separate players on a trusted LAN
 
@@ -297,7 +338,7 @@ full reference compatibility.
 
 The tests cover a head-on encounter. They do not establish parity for free
 maneuvering, firing while building, other structures, destruction of bases,
-teams, upgrades, orders against specific targets or other maps. A successful
+upgrades, orders against specific targets or other maps. A successful
 Duel ends on the first loss. A longer simulation of the aftermath, wreckage
 and stock victory processing is outside this mode.
 
@@ -404,8 +445,7 @@ initial build layout, resource reservations, path checks and periodic
 threat queries. Delta has 64 mass deposits. The planner calls the engine
 to choose between legal extractor sites. The reference uses its original
 geometry in these mixed runs. The first engineer can reserve a deposit
-or head for an opposing base. The defense site is a placement target only.
-The planner stops after ordering a third engineer. In local replay
+or head for an opposing base. The planner can order up to four engineers. In local replay
 comparisons, the next known discrepancy on Delta is a further extractor
 order at tick 898. The tests do not exercise sustained production,
 military decisions or team victory.

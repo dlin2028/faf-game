@@ -8,25 +8,27 @@ function OnPopulate()
     import('/lua/sim/ScenarioUtilities.lua').InitializeArmies()
 end
 
--- Basin Duel is decided by the first loss of a commander. Elimination
--- on the same simulation step is a draw. Delayed reactor damage can
--- still destroy the victor after the decisive exchange.
-local function adjudicate()
+-- A team's first commander loss decides the match. If both teams lose
+-- a commander on the same tick the match is drawn. Check all armies
+-- before deciding, including AI teammates on the four-player layout.
+local function suddenDeath()
     while true do
         coroutine.yield(1)
-        local survivors, winner = 0, 0
+        local losses={}
         for index, brain in ipairs(ArmyBrains) do
-            for _, unit in ipairs(brain:GetListOfUnits(categories.COMMAND, false)) do
-                if unit:GetHealth() > 0 then
-                    winner = index
-                    survivors = survivors + 1
-                    break
-                end
+            local alive=false
+            for _,u in ipairs(brain:GetListOfUnits(categories.COMMAND,false)) do
+                if u:GetHealth()>0 then alive=true break end
+            end
+            if not alive then
+                local team=ScenarioInfo.ArmySetup[brain.Name].Team-1
+                losses[team]=true
             end
         end
-        if survivors < 2 then
+        if losses[1] or losses[2] then
+            local winner=losses[1] and (losses[2] and 0 or 2) or 1
             LOG('BASIN victory '..winner..' at '..GetGameTick())
-            Sync.GameEnded = true
+            Sync.GameEnded=true
             EndGame()
             return
         end
@@ -34,5 +36,5 @@ local function adjudicate()
 end
 
 function OnStart()
-    if table.getn(ArmyBrains) == 2 then ForkThread(adjudicate) end
+    ForkThread(suddenDeath)
 end

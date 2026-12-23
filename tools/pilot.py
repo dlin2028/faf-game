@@ -60,6 +60,7 @@ class Pilot:
                 c
                 for c in frame["contacts"]
                 if c[1] in ("uel0001", "ual0001") and c[8] and c[8] > 0
+                and c[10] % 2 != self.index
             ),
             None,
         )

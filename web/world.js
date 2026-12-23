@@ -290,3 +290,16 @@ export function fitter(team,hover) {
   root.userData={body,legs:[],walk:0};
   return root;
 }
+
+export function sentry(team) {
+  const root=new T.Group();
+  axle(root,0x242e37,0,.12,0,.57,.26,.57);
+  axle(root,team,0,.295,0,.5,.1,.5);
+  axle(root,0x596b74,0,.48,0,.37,.27,.37);
+  box(root,0xd1d5cb,0,.715,0,.57,.29,.66);
+  box(root,team,0,.89,0,.39,.09,.53);
+  for(const x of [-.15,.15]) {
+    axle(root,0x233644,x,.71,.49,.086,.66,.086).rotation.x=PI/2;
+  }
+  return root;
+}

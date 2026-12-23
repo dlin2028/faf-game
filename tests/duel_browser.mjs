@@ -7,10 +7,11 @@ import {createInterface} from 'node:readline';
 import {chromium} from 'playwright-core';
 
 const pair=process.argv[2]??'ii';
-const solo=process.argv[3]==='bot';
+const solo=process.argv.includes('bot');
+const teams=process.argv.includes('teams');
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
-const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last','1850','--pace','26',...(solo?['--bot','2']:[])],
+const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last','1850','--pace','26',...(solo?['--bot','2']:[]),...(teams?['--allies','adaptive']:[])],
   {stdio:['ignore','pipe','inherit']});
 const done=once(child,'close');
 const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
@@ -49,6 +50,17 @@ try {
   await one.mouse.wheel(0,-160);
   await one.waitForTimeout(2200);
   await one.screenshot({path:run+'/exchange.png'});
+  if(teams) {
+    await one.locator('#ally').waitFor({state:'visible'});
+    await one.waitForFunction(()=>document.querySelector('#ally span').textContent.includes('Engineers 1'));
+    const r=await one.locator('#radar').boundingBox();
+    await one.mouse.click(r.x+23*r.width/128,r.y+100*r.height/128);
+    await one.mouse.wheel(0,310);
+    await one.waitForTimeout(2000);
+    await one.screenshot({path:run+'/ally.png'});
+    await mapClick(one,64,'left');
+    await one.mouse.wheel(0,-290);
+  }
   await one.mouse.wheel(0,210);
   await Promise.all(pages.map(p=>p.locator('#result').waitFor({state:'visible',timeout:45000})));
   assert.deepEqual(await Promise.all(pages.map(p=>p.locator('#result strong').textContent())),solo?['Victory']:['Victory','Defeat']);
@@ -63,6 +75,7 @@ try {
   assert.deepEqual(errors,[]);
   const report=JSON.parse(await readFile(run+'/report.json','utf8'));
   assert.equal(report.commands,2);
+  assert.equal(report.bots??0,teams?2:0);
   assert.equal(report.winner,1);
   if(solo) assert.equal(report.pilots[2].decisions[0].reason,'advance');
   assert.equal(report.ticks,report.decided+2);

@@ -49,12 +49,13 @@ function registerIndustry(faction)
                     'VISIBLETORECON','INDUSTRY'..faction},
         Defense={ArmorType='Building',MaxHealth=1300,Health=1300},
         Economy={BuildCostEnergy=2000,BuildCostMass=250,BuildTime=250},
+        StrategicIconName='icon_structure1_directfire',
         General={UnitName='Sentry',Category='Defense'},
         Intel={VisionRadius=24},
         SizeX=width,SizeY=uef and .8 or .75,SizeZ=width,
         Footprint={SizeX=1,SizeZ=1},
         Physics={MotionType='RULEUMT_None',BuildOnLayerCaps={LAYER_Land=true},
-                 FlattenSkirt=true,SkirtOffsetX=0,SkirtOffsetZ=0,SkirtSizeX=1,SkirtSizeZ=1},
+                 FlattenSkirt=false,SkirtOffsetX=0,SkirtOffsetZ=0,SkirtSizeX=1,SkirtSizeZ=1},
     }
     local hp = uef and 150 or 120
     RegisterUnitBlueprint {

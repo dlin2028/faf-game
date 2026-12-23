@@ -11,12 +11,14 @@ from tools.lockstep import ROOT, require
 from tools.review import review
 
 
-def check(run, reference, style):
+def check(run, reference, style, allies):
     report = json.loads((run / "report.json").read_bytes())
     require(
         report["ended"] and report["winner"] == 1, "expected a complete UEF victory"
     )
     require(report["differences"] == 0 and report["desync_reports"] == [0, 0], "desync")
+    if allies:
+        require(report["bots"] == 2 and report["personality"] == allies, "missing native teammate")
     require(set(report["pilots"]) == {"1", "2"}, "missing pilot")
     for seat, log in report["pilots"].items():
         require(log["style"] == style, "wrong strategy")
@@ -40,7 +42,7 @@ def check(run, reference, style):
     review(run, reference)
 
 
-def launch(pair, style, reference):
+def launch(pair, style, reference, allies):
     command = [
         sys.executable,
         ROOT / "tools/play.py",
@@ -58,12 +60,14 @@ def launch(pair, style, reference):
         "--reference",
         reference,
     ]
+    if allies:
+        command += ["--allies", allies]
     child = subprocess.run(
         command, check=True, stdout=subprocess.PIPE, text=True, timeout=100
     )
     run = Path(child.stdout.splitlines()[0])
     print(run, flush=True)
-    check(run, reference, style)
+    check(run, reference, style, allies)
     print(f"PASS {pair} {style}", flush=True)
 
 
@@ -71,7 +75,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument("--pair", choices=["rr", "ii", "di", "id"])
+    parser.add_argument("--allies", choices=["adaptive", "rush"])
+    parser.add_argument("--style", choices=["charge", "builder"])
     args = parser.parse_args()
     for pair in [args.pair] if args.pair else ["ii", "rr", "di", "id"]:
-        for style in ("charge", "builder"):
-            launch(pair, style, args.reference)
+        for style in [args.style] if args.style else ("charge", "builder"):
+            launch(pair, style, args.reference, args.allies)
