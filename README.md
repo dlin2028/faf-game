@@ -3,7 +3,8 @@
 An independent game data project for [scfa-re](https://github.com/Draiget/scfa-re).
 Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
 one AI teammate on each side. Front adds an 8v8 formation with seven
-AI allies per side. Quarry supports an economic race between two teams
+AI allies per side. [March](#duel-a-native-ai-commander) lets you assault
+a native AI base in 1v1. Quarry supports an economic race between two teams
 of eight with zero, one or two human players. [Play against native AI](#play-quarry-against-native-ai)
 or [watch two teams of native bots](#watch-a-live-8v8-ai-game)
 compete on First Blood or Quarry. Movement, construction, economy, vision
@@ -269,6 +270,59 @@ game at seed 311. Both mixed directions completed the charge and builder
 strategies in 1v1, lasting 1,473 and 1,643 ticks respectively.
 These checks cover the specified openings. Later AI decisions and other
 player choices can still diverge.
+
+### Duel a native AI commander
+
+In a March 1v1, `--opponent` gives the second army to the engine AI.
+The browser controls army one. Only that seat can send commands.
+The second network peer participates in the checksum exchange and both
+peers simulate the opponent locally. The default `ii` pairing runs
+without an original installation.
+
+```sh
+python3 tools/play.py --march --opponent rush
+python3 tools/play.py --pair ir --march --opponent adaptive --seed 91
+python3 tools/play.py --pair ri --march --opponent easy --seed 841
+python3 tools/play.py --pair ir --march --opponent rush --factions 2 1 --seed 311
+```
+
+To try the tested opening, select the commander. Around three seconds in,
+right-click the strategic map just west of the opposing start, near
+(92.5, 64.5). The opposing commander builds two generators and starts a
+factory. Closing the distance interrupts its opening. The attacking
+commander automatically switches fire from the factory to the enemy
+commander. Watch the incoming fire, abandoned build sites and the final
+blast. In this opening the AI repeatedly tries to resume work while
+under fire and loses the duel.
+
+![Independent commander attacking a Rush base](docs/native-duel.png)
+
+[Watch the independent 1v1 from deployment to victory](docs/native-duel.mp4).
+The opposing factory is unfinished. Enemy observations lack construction
+progress, so the 3D client shows its full exterior.
+
+```sh
+python3 tests/native_duel.py
+for pair in ir ri; do
+    for seed in 91 311 841; do
+        python3 tests/native_duel.py --pair "$pair" --seed "$seed"
+    done
+    node tests/duel_browser.mjs "$pair" march native
+done
+```
+
+The first command checks Rush on seed 127 in `ii`, `rr`, `ir` and `ri`.
+The other three seeds use the setups above. Both captures must reproduce
+every live tick and both players' views, including the timing of the
+single move, the first commander loss and the surviving structures.
+The defenders' generators end on 99 HP for Aeon and 100 HP for UEF.
+The exact decision tick depends on when the move arrives.
+
+These tests cover an early assault. A longer game can reach production
+and AI decisions that the independent simulation does not implement.
+The native opponent option on March currently requires 1v1. Adding AI
+teammates to this opening in development exposed a different engineer
+patrol at tick 739. Use the network pilot for a 2v2 game against a CPU.
 
 ## Rally deployment
 
@@ -584,9 +638,7 @@ factories. These scores cover different seeds and timings.
 | Adaptive | 311 | `ir`, `ri` | 17–13 | 816 |
 | Easy | 841 | `ir`, `ri` | 11–16 | 902 |
 
-This option is limited to Quarry. An experimental March game against a
-native AI commander diverged during target selection and interrupted
-construction. March still uses `--bot 2` for an automated opponent.
+For a commander battle, see the [March 1v1 opening](#duel-a-native-ai-commander).
 
 ### Quarry raid
 

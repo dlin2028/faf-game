@@ -26,6 +26,9 @@ class LockstepTests(unittest.TestCase):
         game = match('quarry', 91, bots=14, opponent='easy')
         self.assertIn("BasinOpponent='easy'", game)
         self.assertNotIn('BasinWatch', game)
+        self.assertIn("BasinOpponent='rush'", match('march', 127, opponent='rush'))
+        with self.assertRaises(ValueError):
+            match('march', 127, bots=2, opponent='rush')
         for options in (dict(bots=14, watch='rush'), dict(bots=14, ai_lead='easy'), dict(bots=2)):
             with self.assertRaises(ValueError):
                 match('quarry', 91, opponent='easy', **options)

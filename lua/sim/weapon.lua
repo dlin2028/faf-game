@@ -10,7 +10,11 @@ function gun:OnCreate()
     self:SetFireControl('Pulse')
     self:SetEnabled(true)
     self:SetFireTargetLayerCaps(1)
-    self:SetTargetingPriorities({categories.ALLUNITS})
+    local priority={}
+    for _,expression in ipairs(spec.TargetPriorities) do
+        table.insert(priority,ParseEntityCategory(expression))
+    end
+    self:SetTargetingPriorities(priority)
 end
 
 local function launch(self)

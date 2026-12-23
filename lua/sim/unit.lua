@@ -41,6 +41,8 @@ local function scan(site,builder, one, two, dx, dz, width, height, depth)
 end
 
 local function assemble(site, builder, width, height, depth)
+    -- A defense alert can stop this job before the deferred effects run.
+    if builder.underway~=site then return end
     -- A single scaffold carries a pair of welding tips per commander or a
     -- single tip per engineer. A builder can leave before the site finishes.
     local assist=site.markers~=nil
@@ -77,7 +79,7 @@ local function assemble(site, builder, width, height, depth)
     local last
     while site.markers and not site:BeenDestroyed() do
         local progress=site:GetFractionComplete()
-        if not last or progress>last then
+        if progress>(last or 0) and (last or builder.underway==site) then
             local offset = height * (1 - progress)
             marker(site, Plane, 0,offset,0, shell)
             last=progress
@@ -87,6 +89,7 @@ local function assemble(site, builder, width, height, depth)
 end
 
 local function base(site, builder)
+    if builder.underway~=site then return end
     local joined=site.began
     site.began = joined or GetGameTick()
     builder.beam = anchor()
@@ -362,12 +365,13 @@ end
 -- Damage overlays are picked on downward crossings of the three hull bands.
 -- Small chassis expose one damage group. The number of possible
 -- attachment points includes emitters omitted by the headless rigs.
-local damagePoints={uel0105=13,ual0105=11,ueb2101=4,uab2101=4}
+local damagePoints={ueb1101=8,uel0105=13,ual0105=11,ueb2101=4,uab2101=4}
 local vents={uel0001=3,uab2101=1,uab0101=8,uab0102=5}
 -- A funding change can take a factory under construction below a
 -- health threshold. Both the sockets and the number of plumes matter.
 local exhaust={'smoke','flame','embers','soot'}
 local factoryEffects={
+    ueb0101={points=22,count=4},
     ueb0102={points=32,count=2},
     uab0101={points=22,count=4,plumes=exhaust},
     uab0102={points=24,count=2,plumes=exhaust},
@@ -388,6 +392,9 @@ function methods:OnHealthChanged(now, before)
     self.scars[before] = layer
     local variants = (factory and factory.plumes) or (bp.BlueprintId=='uab2101' and plumes[.50]) or plumes[before]
     local count = factory and factory.count or (vehicle and 1 or 2)
+    -- The lowest band on an Aeon land yard emits three plumes per
+    -- damaged socket. Each vent choice advances the simulation RNG.
+    if bp.BlueprintId=='uab0101' and before==.25 then variants=plumes[.50] end
     local sockets = factory and factory.points or points or self:GetBoneCount()
     for n=1,count do
         local group = Random(1,2) == 1 and variants or {'sparks'}
@@ -421,11 +428,25 @@ local function release(self, pulse)
     end
     DamageArea(self, self:GetPosition(), 30, 45000, 'Deathnuke', true, true)
     DamageArea(self, self:GetPosition(), 40, 5000, 'Deathnuke', true, true)
+    if self:GetBlueprint().BlueprintId=='ual0001' then
+        DamageArea(self,self:GetPosition(),5,1,'Force',true)
+    end
 end
 
 local salvage=import('/lua/sim/salvage.lua')
 
+function methods:OnDecayed()
+    self:Destroy()
+end
+
 function methods:OnDestroy()
+    if self.markers then
+        for _,m in ipairs(self.markers) do
+            if not m:BeenDestroyed() then m:Destroy() end
+        end
+        self.markers=nil
+    end
+    if self.glow and not self.glow:BeenDestroyed() then self.glow:Destroy() end
     if self.motor then self.motor:Destroy() end
 end
 

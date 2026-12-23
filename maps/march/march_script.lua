@@ -1,3 +1,7 @@
+if ScenarioInfo.Options.BasinOpponent then
+    import('/maps/basin/watch.lua').AssignComputers()
+end
+
 -- Both peers use the map's foot animation for the two mobile commanders.
 -- The installed skeleton, weapon, target selection and firing state stay
 -- with each player. The upper body is free for the arm and gun controllers.

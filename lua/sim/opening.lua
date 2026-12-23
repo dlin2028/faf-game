@@ -14,6 +14,24 @@ local function layout(easy)
     return {power,industry}
 end
 
+-- A base that never completed a factory can try a new yard on the
+-- opposite side of its generators when the opening queue is exhausted.
+local function restart(brain,unit,spec)
+    coroutine.yield(59)
+    if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
+    if brain:GetCurrentUnits(categories.FACTORY)>0 then return end
+    local count=brain.buildPriority==100 and 2 or 3
+    local id=Random(1,count)==2 and spec.air or spec.land
+    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    local pos=brain:FindPlaceToBuild('Factory',id,{{{'Factory'},{3,6,0}}},true,unit,nil,home[1],home[3])
+    if not pos then return end
+    local job={id=id,at={home[1]+pos[1],home[3]+pos[2],0}}
+    brain:BuildStructure(unit,id,job.at,false)
+    IssueClearCommands({unit})
+    unit.projects={list={job},brain=brain}
+    unit.advance(unit)
+end
+
 local function nextProject(unit)
     local pending = unit.projects
     if not pending or unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
@@ -35,6 +53,7 @@ local function nextProject(unit)
         end
     end
     unit.projects = nil
+    if pending.spec and unit.underway==nil then ForkThread(restart,pending.brain,unit,pending.spec) end
 end
 
 local function survey(brain, unit, spec, easy)
@@ -72,7 +91,7 @@ local function survey(brain, unit, spec, easy)
     power(easy and 4 or 2)
     reserve('Factory',brain.buildPriority == 100 and spec.air or spec.land)
     IssueClearCommands({unit})
-    unit.projects={list=plan,brain=brain}
+    unit.projects={list=plan,brain=brain,spec=spec}
     unit.advance=nextProject
     nextProject(unit)
 end
@@ -205,6 +224,8 @@ end
 -- a repair, a second one releases the next site. Preserve unstarted orders.
 local BUILD_MOBILE,RECLAIM=8,19
 local function interrupt(group,unit)
+    -- The engine releases the order queue before the death animation ends.
+    if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
     local site=unit.underway
     local job=unit:GetCommandQueue()[1]
     group:Stop()
@@ -231,7 +252,7 @@ function Alert(brain,unit)
     end
     local limit=unit:GetBlueprint().Defense.SurfaceThreatLevel*.5
     coroutine.yield(2)
-    while not unit:BeenDestroyed() do
+    while not unit:BeenDestroyed() and unit:GetHealth()>0 do
         if close(unit,26) and brain:GetNumUnitsAroundPoint(categories.LAND,home,range,'Enemy')>0 then
             local site=unit.underway
             local group=brain:MakePlatoon('','')

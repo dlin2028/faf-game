@@ -12,18 +12,20 @@ const march=process.argv.includes('march');
 const raid=process.argv.includes('raid');
 const armor=process.argv.includes('armor');
 const engage=process.argv.includes('engage');
-const solo=process.argv.includes('bot');
+const native=process.argv.includes('native');
+const solo=native || process.argv.includes('bot');
 const front=process.argv.includes('front');
 const watch=process.argv.includes('watch');
 if(watch) assert.ok(front && march && !solo && !engage);
 const teams=front || process.argv.includes('teams');
+if(native) assert.ok(march && !teams && !armor && !engage && !raid);
 if(armor) assert.ok(march && solo && !teams && !engage);
 if(march) assert.ok(!rally && !pair.includes('d'));
 if(raid) assert.ok(!solo && !teams && !engage);
 if(rally) assert.ok(!raid && !engage && !pair.includes('d'));
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
-const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',watch?'2750':raid || armor?'2550':'1850','--pace',raid?'32':'26',...(rally?['--rally']:march?['--march']:[]),...(solo?['--bot','2']:[]),...(armor?['--style','armor']:[]),...(front?['--front']:teams?['--allies','adaptive']:[])],
+const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',watch?'2750':raid || armor?'2550':'1850','--pace',raid?'32':'26',...(rally?['--rally']:march?['--march']:[]),...(native?['--opponent','rush']:solo?['--bot','2']:[]),...(armor?['--style','armor']:[]),...(front?['--front']:teams?['--allies','adaptive']:[])],
   {stdio:['ignore','pipe','inherit']});
 const done=once(child,'close');
 const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
@@ -45,7 +47,7 @@ try {
     await page.mouse.click(r.x+x*r.width/128,r.y+z*r.height/128,{button});
   }
   const [one,two]=pages;
-  if(solo) assert.match(await one.locator('#call').textContent(),/VS CPU/);
+  if(solo) assert.match(await one.locator('#call').textContent(),native?/VS RUSH AI/:/VS CPU/);
   if(march) assert.equal(await one.locator('.ident b').textContent(),front?'MARCH FRONT':'MARCH');
   if(rally) {
     await one.locator('#rally').waitFor({state:'visible'});
@@ -104,6 +106,9 @@ try {
       await p.keyboard.press('g');
       await mapClick(p,64.5,'left',battleZ);
     });
+  } else if(native) {
+    await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:03');
+    await mapClick(one,92.5,'right');
   } else if(engage) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
     await Promise.all(pages.map(async(p,i)=>{
@@ -132,12 +137,12 @@ try {
     assert.ok((await one.locator('#time').textContent())>=(front?'00:20':'00:35'));
   }
   // Attack-move stops at weapon range. Frame both firing positions.
-  if(!raid && !engage) await one.mouse.wheel(0,-560);
-  await mapClick(one,64,'left',raid?74.5:battleZ);
+  if(!raid && !engage) await one.mouse.wheel(0,native?-65:-560);
+  await mapClick(one,native?98:64,'left',raid?74.5:native?66:battleZ);
   await one.waitForTimeout(3300);
   await one.screenshot({path:run+'/duel.png'});
   await one.waitForTimeout(6300);
-  await one.mouse.wheel(0,raid || engage?-35:-160);
+  await one.mouse.wheel(0,raid || engage || native?-35:-160);
   await one.waitForTimeout(2200);
   await one.screenshot({path:run+'/exchange.png'});
   if(teams) {
@@ -182,7 +187,7 @@ try {
   const report=JSON.parse(await readFile(run+'/report.json','utf8'));
   if(march) assert.equal(report.map,front?'marchfront':'march');
   if(rally) assert.equal(report.map,front?'rallyfront':'rally');
-  assert.equal(report.commands,raid?8:armor?7:2);
+  assert.equal(report.commands,raid?8:armor?7:native?1:2);
   if(engage || raid) {
     for(const side of ['offer','answer'].slice(0,pages.length)) {
       const commands=(await readFile(run+'/'+side+'/view.jsonl','utf8')).trim().split('\n')
@@ -207,6 +212,13 @@ try {
     const enemy=frames.findIndex(view=>view.contacts.some(c=>c[1]==='ual0001'));
     const hit=frames.findIndex(view=>view.own.some(u=>u[5]<u[6]));
     assert.ok(hit>0 && hit<enemy);
+  } else if(native) {
+    assert.equal(report.native_ai,1);
+    assert.equal(report.opponent,'rush');
+    assert.equal(report.pilots,undefined);
+    const frames=(await readFile(run+'/answer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
+    assert.ok(frames.some(v=>v.own.some(u=>u[1]==='uab0101' && u[7]>0)));
+    assert.ok(frames.every(v=>!v.cmds.length));
   } else if(solo) assert.equal(report.pilots[2].decisions[0].reason,'advance');
   assert.equal(report.ticks,report.decided+2);
   assert.equal(report.ended,true);

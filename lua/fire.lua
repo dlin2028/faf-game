@@ -10,7 +10,7 @@ function battery(i)
     }
     return {{
         Label='Pulse', Damage=100, DamageType='Normal', MaxRadius=22, MuzzleVelocity=35,
-        TargetCheckInterval=.5, TargetPriorities={'ALLUNITS'}, BallisticArc='RULEUBA_LowArc',
+        TargetCheckInterval=.5, TargetPriorities={'MOBILE','STRUCTURE DEFENSE','ALLUNITS'}, BallisticArc='RULEUBA_LowArc',
         RateOfFire=1, FiringTolerance=2, ProjectileId=beam[i], AboveWaterTargetsOnly=true,
         UseFiringSolutionInsteadOfAimBone=true, Turreted=true, TurretBoneYaw='Torso', TurretBonePitch=i==1 and 'Right_Arm_Barrel' or 'Right_Turret',
         TurretBoneMuzzle=i==1 and 'Right_Arm_Muzzle' or 'Right_Turret_Muzzle',
@@ -33,7 +33,7 @@ function scoutBattery(faction)
     return {{
         Label='Pulse', Damage=land and 4 or 2, DamageType='Normal',
         MaxRadius=25, TrackingRadius=1.15, MuzzleVelocity=25, RateOfFire=.5,
-        TargetCheckInterval=1, TargetPriorities={'ALLUNITS'}, BallisticArc='RULEUBA_LowArc',
+        TargetCheckInterval=1, TargetPriorities={'MOBILE','STRUCTURE DEFENSE','ALLUNITS'}, BallisticArc='RULEUBA_LowArc',
         FiringTolerance=2, ProjectileId=round, AboveWaterTargetsOnly=true,
         Turreted=true, TurretBoneYaw='Turret', TurretBonePitch=land and 'Turret_Barrel' or 'Turret',
         TurretBoneMuzzle='Turret_Muzzle', TurretPitch=land and 10 or 0, TurretYawRange=180,
@@ -56,7 +56,7 @@ function tankBattery(faction)
         Label='Pulse', Damage=land and 24 or 40, DamageType='Normal',
         MaxRadius=land and 18 or 26, TrackingRadius=1.15, MuzzleVelocity=land and 25 or 30,
         RateOfFire=land and 1 or .66, TargetCheckInterval=land and .5 or .75,
-        TargetPriorities={'ALLUNITS'}, BallisticArc='RULEUBA_LowArc',
+        TargetPriorities={'TECH1 MOBILE','STRUCTURE DEFENSE','ALLUNITS'}, BallisticArc='RULEUBA_LowArc',
         FiringTolerance=2, ProjectileId=round, AboveWaterTargetsOnly=true,
         Turreted=true, TurretBoneYaw='Turret', TurretBonePitch='Turret_Barrel',
         TurretBoneMuzzle=land and 'Turret_Muzzle' or 'Turret_Barrel', TurretYawRange=land and 180 or 10,
