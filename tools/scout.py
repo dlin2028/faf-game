@@ -33,20 +33,27 @@ class Patrol:
                 seat.order(dict(unit=view['own'][0][0], x=x, z=64.5))
 
 
-def scout(pair, reference):
+def scout(pair, reference, turn=False):
     inits = [(reference if role == 'r' else ROOT) / 'bin/SupComDataPath.lua' for role in pair]
     with ExitStack() as stack:
+        patrol = Patrol(stack)
+        if turn:
+            patrol.route = [(18, (52.5, 75.5)), patrol.route[1]]
         run = play(ROOT/'.runs/basin-peer', inits, 'basin', last=480, pace=15,
-                   controls=Patrol(stack), negotiate=pair in ('ri', 'ir'))
+                   controls=patrol, negotiate=pair in ('ri', 'ir'))
     review(run, reference)
     for i, name in enumerate(('offer', 'answer')):
         with (run/name/'view.jsonl').open() as stream:
             next(stream)
             frames = [json.loads(next(stream)) for _ in range(481)]
         orders = [r['beat'] for r in frames if r['cmds']]
-        require(len(orders) == 2 and 30 <= orders[0] < 51, 'missed arrival window')
+        require(len(orders) == 2, 'wrong move count')
         start = frames[0]['own'][0][2:5]
-        require(all(r['own'][0][2:5] == start for r in frames[:51]), 'moved during arrival')
+        if turn:
+            require(orders[0] < 30 and frames[30]['own'][0][2:5] != start, 'missed turn during arrival')
+        else:
+            require(30 <= orders[0] < 51, 'missed arrival window')
+            require(all(r['own'][0][2:5] == start for r in frames[:51]), 'moved during arrival')
         seen = [r['beat'] for r in frames if r['contacts']]
         require(seen and min(seen) > 150 and 290 < max(seen) < 480, 'contact did not appear and clear')
         require(all(r['own'][0][5] == r['own'][0][6] for r in frames), 'unexpected damage')
@@ -57,5 +64,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--pair', choices=['rr', 'ii', 'ri', 'ir'], default='ii')
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
+    parser.add_argument('--turn', action='store_true', help='move before the arrival beacon appears')
     args = parser.parse_args()
-    scout(args.pair, args.reference)
+    scout(args.pair, args.reference, args.turn)

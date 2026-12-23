@@ -38,3 +38,21 @@ class LockstepTests(unittest.TestCase):
             check_verdict(split, True)
         split['desync_reports'][1] = 1
         check_verdict(split, True)
+
+    def test_timed_extension_keeps_the_wire_requirement(self):
+        from tools.lockstep import check_extra, histories
+        first = {i: str(i) for i in range(10)}
+        second = {i: str(i) for i in range(9)}
+        trace = [str(i) for i in range(11)]
+        sums = [first, second]
+        self.assertEqual(histories(sums, 8), [trace[:9], trace[:9]])
+        check_extra(sums, trace, 8)
+        first[9] = 'changed'
+        with self.assertRaisesRegex(ValueError, 'divergent extra beat 9'):
+            check_extra(sums, trace, 8)
+        first[9] = '9'
+        second.pop(8)
+        with self.assertRaisesRegex(ValueError, 'missing requested'):
+            check_extra(sums, trace, 8)
+        with self.assertRaisesRegex(ValueError, 'incomplete'):
+            histories(sums, 8)

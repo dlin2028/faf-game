@@ -239,6 +239,8 @@ python3 tools/scout.py --pair ii
 python3 tools/scout.py --pair rr
 python3 tools/scout.py --pair ri
 python3 tools/scout.py --pair ir
+python3 tools/scout.py --pair ri --turn
+python3 tools/scout.py --pair ir --turn
 ```
 
 The patrol issues a move during deployment. Both commanders hold the order
@@ -247,6 +249,9 @@ detect each other and return to their own sides. The test verifies both
 recordings, both army views, acquisition and loss of contact and the absence of
 damage through tick 480. Under the negotiated protocol this works in both
 mixed directions. The contact may appear to one army a tick before the other.
+The `--turn` cases issue the first move before the deployment hold. They
+check that the arrival beacon starts upright even while its owner turns.
+Previously, inheriting a rounding error from that turn changed tick 30.
 
 ## Complete duels
 
@@ -332,7 +337,12 @@ seat runs the Lua planner in `lua/sim/opening.lua`. Neither sends the other
 its bot decisions. The test checks every live checksum through tick 560,
 replays both recordings from all four perspectives and compares all
 observations. Both bots must complete generators at ticks 159 and 303
-and start their first land factory at tick 305.
+and start their first land factory at tick 305. At fast test speeds the
+recorders can close with remote checksums still in flight. The team test
+runs eight additional ticks. It requires both wire streams through tick
+560 in both recordings and compares the two simulation logs, both
+replays and every army view through tick 568. Any extra remote checksums
+received for those ticks must agree too.
 
 | Personality | Seed | Player factions | Tested pairings |
 | --- | --- | --- | --- |
@@ -345,10 +355,8 @@ initial build layout on this terrain, path checks and periodic threat
 queries. It has no general expansion or combat policy. The AI benchmark
 uses the original reference geometry even in mixed runs. A longer Adaptive
 comparison diverged at tick 606 as the factory completed. Factory orders,
-adjacency bonuses and engineer production still need work. One test with
-a player already turning during arrival also differed at tick 30 on an
-effect rotation. The verification checks all ticks and rejects either
-difference. Four-army play has no team victory rule yet.
+adjacency bonuses and engineer production still need work. Four-army
+play has no team victory rule yet.
 
 ## Installed AI benchmarks
 

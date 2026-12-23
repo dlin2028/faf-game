@@ -171,13 +171,23 @@ def check_sim(path):
             f'{path}: runtime Lua failure')
 
 
-def audit_peer(p, i, last, seed, armies, interactive, closing=None):
-    trace = digests(p / 'digests', last)
+def check_extra(sums, trace, last):
+    # Both source histories must include the entire requested interval.
+    # Compare every additional recorded beat for which we have a local
+    # observation, even when only one source reached that beat on tape.
+    for source in sums:
+        require(last in source, 'missing requested terminal wire checksum')
+        for tick in range(last+1, min(len(source), len(trace))):
+            require(source[tick] == trace[tick], f'divergent extra beat {tick}')
+
+
+def audit_peer(p, i, last, seed, armies, interactive, closing=None, drain=0):
+    trace = digests(p / 'digests', last+drain)
     log = (p / 'stdout').read_text()
     check_sim(p / 'sim.log')
     reports = int(re.search(r'desync-reports=(\d+)', log)[1])
     require('crash=False' in log and 'timeout=True' not in log, f'{p}: abnormal end')
-    require([int(r['beat']) for r in table(p / 'shown')] == list(range(last+1)), 'lost tick')
+    require([int(r['beat']) for r in table(p / 'shown')] == list(range(last+drain+1)), 'lost tick')
     links = table(p / 'links')
     require(any(r['state'] == 'connected' and int(r['peer']) == 1002-i
                 and min(int(r[k]) for k in ('sent', 'received', 'wire_bytes')) > 0
@@ -202,27 +212,33 @@ def audit_peer(p, i, last, seed, armies, interactive, closing=None):
         require(all(sums[0][t] == sums[1][t] for t in sums[0].keys() & sums[1].keys()),
                 f'{p}: divergent source histories')
     streams = histories(sums, last, closing)
-    require(streams[i] == trace, f'{p}: wrong local wire checksum')
+    require(streams[i] == trace[:last+1], f'{p}: wrong local wire checksum')
+    if drain:
+        check_extra(sums, trace, last)
     if closing:
         require(finish(p, last) == closing, 'peer closing record differs')
         (p/'terminal.json').write_text(json.dumps(dict(closing, native_counts=list(map(len, sums))), indent=2)+'\n')
     return reports, streams, orders
 
 
-def audit(run, last, seeds, armies, interactive=False):
+def audit(run, last, seeds, armies, interactive=False, drain=0):
     endings = [finish(run/name, last) for name in ('offer', 'answer')]
     require(endings[0] == endings[1], 'outcomes or final checksums disagree')
     closing = endings[0]
     if closing:
+        require(not drain, 'unexpected early finish in timed test')
         last = closing['last']
-    results = [audit_peer(run / name, i, last, seeds[i], armies, interactive, endings[1-i])
+    results = [audit_peer(run / name, i, last, seeds[i], armies, interactive, endings[1-i], drain)
                for i, name in enumerate(('offer', 'answer'))]
     reports, histories, inputs = zip(*results)
     require(inputs[0] == inputs[1], 'recorded command payloads differ')
     require(histories[0] == histories[1], 'recorded checksum streams differ')
     a, b = histories[0]
     splits = [t for t in range(last+1) if a[t] != b[t]]
-    return dict(ticks=last+1, ended=bool(closing), winner=closing and closing['winner'],
+    if drain:
+        left, right = [digests(run/name/'digests',last+drain) for name in ('offer','answer')]
+        require(left == right, 'post-interval digest mismatch')
+    return dict(ticks=last+drain+1, ended=bool(closing), winner=closing and closing['winner'],
                 decided=closing and closing['decided'], commands=len(inputs[0]), sources=2, desync_reports=list(reports),
                 differences=len(splits), first_divergence=splits[0] if splits else None,
                 first_gameplay_divergence=next((t for t in splits if t > 0), None))
@@ -328,7 +344,8 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
 
 
 def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bots=0,
-         factions=(1, 2), personality='adaptive', timeout=45, negotiate=False, controls=None, duel=False):
+         factions=(1, 2), personality='adaptive', timeout=45, negotiate=False, controls=None, duel=False, drain=0):
+    require(0 <= drain <= 16 and (not drain or (not controls and not negative)), 'invalid timed test extension')
     require(1 <= seed < 2**24-1 and 0 <= bots <= 14, 'unsupported seed or bot count')
     require(all(f.is_file() for f in (engine, *inits)), 'missing executable or init file')
     runs = ROOT / '.runs'
@@ -352,7 +369,7 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
     deadline = time.monotonic() + timeout
     try:
         for i, init in enumerate(inits):
-            processes.append(start_peer(run, engine, init, i, roles, seeds[i], last, pace, controls,
+            processes.append(start_peer(run, engine, init, i, roles, seeds[i], last+drain, pace, controls,
                                         pipes[i] if negotiate else None, scenario=scenario,
                                         factions=factions, bots=bots, personality=personality))
             if negotiate:
@@ -370,8 +387,10 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
             if child.poll() is None:
                 child.kill()
             child.wait()
-    report = audit(run, last, seeds, 2+bots, bool(controls))
+    report = audit(run, last, seeds, 2+bots, bool(controls), drain)
     report.update(interactive=bool(controls), map=scenario, pair=roles, negotiated=negotiate, seeds=seeds, factions=factions)
+    if drain:
+        report.update(required_wire_ticks=last+1, additional_ticks=drain)
     if bots:
         report.update(bots=bots, personality=personality)
     if negotiate:

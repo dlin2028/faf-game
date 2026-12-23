@@ -6,6 +6,8 @@ local function deploy(unit)
     unit:SetUnSelectable(true)
     local signal = moho.entity_methods.CreateProjectile(unit, Arrival, 0, 1.35, 0)
     signal:SetCollision(false)
+    -- Keep the beacon upright in world space while the commander turns.
+    signal:SetOrientation({0,0,0,1}, true)
     moho.entity_methods.SetMaxHealth(signal, 1)
     moho.entity_methods.SetHealth(signal, unit, 1)
     coroutine.yield(20)
