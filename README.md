@@ -1566,13 +1566,14 @@ This result covers the specified lineup, map rule and seed. The outpost
 schedules, factory choices, guard formation, commander alerts and reserve
 jobs are partial implementations. Skipper production is exercised only
 through 78 percent completion. Its rollout and gun are unverified.
+
 ## Adaptive 8v8 capture and remaining gaps
 
 March Front with 16 Adaptive bots and seed 91 has a **timed opening**
 regression. All four pairings use native AI on both peers. Each recording
-must contain both network sources through tick 1,890. The test also checks
+must contain both network sources through tick 3,100. The test also checks
 every extra checksum shared by the sources, includes eight more ticks in
-the peer logs and checks all 16 replay perspectives through tick 1,898.
+the peer logs and checks all 16 replay perspectives through tick 3,108.
 Both peers must reproduce the same sequence as the original files on the
 unmodified server after the opening catalog check.
 
@@ -1605,6 +1606,16 @@ Factories ask the engine when a vehicle has cleared the exit before
 choosing the next job. Construction retries, economy thresholds and
 defense decisions outside the measured battles remain incomplete.
 
+The same test follows four other armies through the next construction
+and combat orders. The coordinates below use the map's X and Z axes.
+
+| Army | Ticks | Observation |
+| --- | --- | --- |
+| 14 | 1,951–2,359 | A replacement generator at (102.5, 100.5) reaches 600 HP. |
+| 12 | 1,960–2,171 | An engineer adds radar at (116.5, 80.5) after building air defense. |
+| 7 | 2,420–2,421 | A UEF commander bolt strikes its own unfinished hangar. Damage and construction decay reduce health from 1,565.4 to 1,463.2. |
+| 16 | 2,760–2,800 | A scout moves from (111.5, 114.4) to (112.5, 115.7) on the outpost dispatch schedule. |
+
 ### Compare another lineup offline
 
 `--compare` runs two separate server sessions and replays both. It checks
@@ -1614,7 +1625,7 @@ checks each army's outcome and timing. The second run's directory contains
 command even if both individual games replay successfully.
 
 ```sh
-python3 tools/bot_game.py --compare --server /path/to/server --map marchfront --lead adaptive --others adaptive --seed 91 --opening 1898
+python3 tools/bot_game.py --compare --server /path/to/server --map marchfront --lead adaptive --others adaptive --seed 91 --opening 3108
 python3 tools/bot_game.py --compare --server /path/to/server --map marchfront --lead adaptive --others adaptive --seed 91
 ```
 
@@ -1624,9 +1635,16 @@ full reference games currently diverge on independent replay. All armies in a ro
 
 | Seed | Personality | Sides | First different tick | Reference decision |
 | --- | --- | --- | --- | --- |
-| 91 | Adaptive | UEF vs Aeon | 1,949 | 4,152 |
+| 91 | Adaptive | UEF vs Aeon | 3,139 | 4,152 |
 | 311 | Rush | Aeon vs UEF | 1,073 | 2,877 |
-| 841 | Easy | UEF vs Aeon | 1,140 | 4,089 |
+| 841 | Easy | UEF vs Aeon | 1,143 | 4,089 |
+
+The Adaptive game agrees through tick 3,138 on the offline server. On
+tick 3,139 a reference engineer in army 5 orders air defense. The
+independent engineer stays idle. A live run requested through tick
+3,138 also failed when the recording contained a checksum for that next
+tick. The test above leaves room for extra network traffic. The verifier
+checks all common checksums, including those after the requested stop.
 
 Standard annihilation games remain unverified.
 

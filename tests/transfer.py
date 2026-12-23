@@ -12,8 +12,8 @@ from tools.lockstep import ROOT, require
 
 # Original files on the unmodified server, revision 3b137b2cb. Tick zero
 # authenticates each catalog separately and is excluded from this digest.
-LAST = 1898
-GAMEPLAY = "a9fcde0dec78752862f5ca12f705b051b7553d9df9bddc2feebdfb4fb002703a"
+LAST = 3108
+GAMEPLAY = "36c8efc6b6ca55f8c50409a11090916512a8d2347426514daf93878ce564da81"
 
 
 def trace(peer, rules=None):
@@ -64,6 +64,45 @@ def check_transfer(peer):
     require(ids[2] != ids[3], "missing entity handover")
 
 
+def check_bases(peer):
+    # Compare construction, damage and scout positions. The live checksum
+    # alone does not identify the unit or the cause of a divergence.
+    samples = {
+        (14, "uab1101"): {
+            1951: (102.5, 100.5, 1, 0),
+            1999: (102.5, 100.5, 227.3, .38),
+            2359: (102.5, 100.5, 600, 1),
+        },
+        (12, "uab3101"): {
+            1960: (116.5, 80.5, 1, 0),
+            2171: (116.5, 80.5, 10, 1),
+        },
+        (7, "ueb0102"): {
+            2420: (18.5, 43.5, 1565.4, .35),
+            2421: (18.5, 43.5, 1463.2, .35),
+        },
+        (16, "ual0101"): {
+            2760: (111.5, 114.4, 20, 1),
+            2800: (112.5, 115.7, 20, 1),
+        },
+    }
+    for (army, blueprint), steps in samples.items():
+        with (peer / f"army{army - 1}" / "view.jsonl").open() as stream:
+            next(stream)
+            entity = None
+            for tick in range(max(steps) + 1):
+                row = next(stream)
+                if tick not in steps:
+                    continue
+                frame = json.loads(row)
+                matches = [u[0] for u in frame["own"] if u[1] == blueprint
+                           and (u[2], u[4], u[5], u[7]) == steps[tick]]
+                require(frame["beat"] == tick and len(matches) == 1,
+                        f"army {army} expected {blueprint} at tick {tick}")
+                require(entity is None or entity == matches[0], f"replacement {blueprint}")
+                entity = matches[0]
+
+
 def network(pair, reference):
     inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
     run = lockstep.play(
@@ -85,6 +124,7 @@ def network(pair, reference):
     review.review(run, reference)
     for name in ("offer", "answer"):
         check_transfer(run / name)
+        check_bases(run / name)
     print(f"PASS {pair} Adaptive opening through tick {LAST}, captured tank promotes at tick 1710")
 
 

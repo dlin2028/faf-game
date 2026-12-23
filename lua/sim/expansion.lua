@@ -51,8 +51,8 @@ local function efficiency(brain)
     for _,v in ipairs(brain.samples) do
         m,mc,e,ec=m+v[1],mc+v[2],e+v[3],ec+v[4]
     end
-    if mc==0 or ec==0 then return 0,0 end
-    return m/mc,e/ec
+    if mc==0 or ec==0 then return 0,0,0 end
+    return m/mc,e/ec,m*10/table.getn(brain.samples)
 end
 
 local function needsPower(brain)
@@ -172,14 +172,19 @@ local function probe(brain,unit,spec)
     -- Distance here is squared and measured between base centers.
     -- The air opening draws between two expansion schedules. Both
     -- start with a sentry, but the scouting rounds have different phases.
-    local varied=brain.buildPriority==100 or ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='adaptive'
+    local adaptive=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='adaptive'
+    local varied=brain.buildPriority==100 or adaptive
     local draw=Random(1,varied and 2 or 1)
     brain.stations=brain.stations or {MAIN=brain.buildPriority==100 and 'air' or 'land'}
     brain.stations[target.name]=varied and draw or 'rush'
     if brain.dispatch and target.dist<100*100 then
         ForkThread(function()
             local delay=12
-            if brain.buildPriority==100 then delay=draw==1 and 14 or 11 end
+            if adaptive then
+                delay=draw==1 and 12 or 14
+            elseif brain.buildPriority==100 then
+                delay=draw==1 and 14 or 11
+            end
             coroutine.yield(delay)
             while true do
                 brain.dispatch()
@@ -255,7 +260,7 @@ function Assist(unit,goal)
     end
 end
 
-local function reinforce(brain,unit,spec,rollout,afterPower)
+function PowerSite(brain,unit,spec,rollout)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     local slots={{'Dynamo'}}
     for dx=-6,-2,2 do
@@ -264,10 +269,14 @@ local function reinforce(brain,unit,spec,rollout,afterPower)
     end
     table.insert(slots,{home[1],home[3]-3,0})
     table.insert(slots,{home[1],home[3]+3,0})
-    if not rollout and not unit.advance then
+    if not rollout and (not unit.advance or EntityCategoryContains(categories.COMMAND,unit)) then
         table.insert(slots,{home[1]-10,home[3]+3,0})
     end
-    local pos=brain:FindPlaceToBuild('Dynamo',spec.generator,{slots},false,unit)
+    return brain:FindPlaceToBuild('Dynamo',spec.generator,{slots},false,unit)
+end
+
+local function reinforce(brain,unit,spec,rollout,afterPower)
+    local pos=PowerSite(brain,unit,spec,rollout)
     if not pos then return end
     IssueClearCommands({unit})
     unit.forwardSite=pos
@@ -344,12 +353,66 @@ function Survey(brain)
     if not brain.samples then ForkThread(monitor,brain) end
 end
 
+local function reserveYard(brain,unit,id,at,delay)
+    unit.forwardSite=at
+    unit.contest=contest
+    IssueClearCommands({unit})
+    clearSite(brain,unit,world(at))
+    brain:BuildStructure(unit,id,at,false)
+    if delay then coroutine.yield(60) end
+    continueBuild(brain,unit,id)
+end
+
+-- Idle builders recheck the footprint from their current position.
+-- A hangar reservation uses only the inner ring of candidate sites.
+local function reserveNearby(brain,worker,id,inner)
+    local here=worker:GetPosition()
+    local slots={{'Workshop'},{-1,4,0},{-3,4,0},{-1,-8,0},{7,0,0}}
+    if not inner then table.insert(slots,{9,2,0}) end
+    local pos=brain:FindPlaceToBuild('Workshop',id,{slots},true,worker,nil,here[1],here[3])
+    if not pos then return false end
+    reserveYard(brain,worker,id,{here[1]+pos[1],here[3]+pos[2],0},false)
+    return true
+end
+
+local standby
 -- A worker on the assembly rail reserves the site before rollout.
 -- A worker already at home can start the path check on the same tick.
 -- A third engineer can reserve a radar or a home defense as it rolls
 -- off the line. Let the engine finish the initial approach to that site.
 local function tower(brain,unit,blueprint,rollout,reserve)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    local spec=Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction]
+    if reserve and blueprint==spec.radar then
+        unit.advance=function(worker)
+            worker.advance=nil
+            worker.forwardSite=nil
+            standby(brain,worker,spec,'radar')
+        end
+    elseif blueprint==spec.flak then
+        unit.advance=function(worker)
+            worker.advance=nil
+            worker.forwardSite=nil
+            local m,e=efficiency(brain)
+            if m>1.5 and e>1.1 and brain:GetCurrentUnits(categories.FACTORY)<2 then
+                brain.reservingAir=worker
+                local jobs={spec.air}
+                local id=jobs[Random(1,table.getn(jobs))]
+                ForkThread(function()
+                    -- While a hangar is reserved the other worker can
+                    -- only choose a land factory. Release failed sites too.
+                    local reserved=reserveNearby(brain,worker,id,true)
+                    if reserved then coroutine.yield(11) end
+                    if brain.reservingAir==worker then brain.reservingAir=nil end
+                    if reserved and not worker:BeenDestroyed() and worker:GetHealth()>0 and worker:IsIdleState() then
+                        tower(brain,worker,spec.flak,false,true)
+                    end
+                end)
+            elseif m>=1 and e>1.05 and brain:GetCurrentUnits(categories.RADAR)==0 then
+                tower(brain,worker,spec.radar,false,true)
+            end
+        end
+    end
     local ids={blueprint}
     local id=ids[Random(1,table.getn(ids))]
     ForkThread(function()
@@ -367,16 +430,6 @@ local function tower(brain,unit,blueprint,rollout,reserve)
         brain:BuildStructure(unit,id,at,false)
         if not rollout then continueBuild(brain,unit,id) end
     end)
-end
-
-local function reserveYard(brain,unit,id,at,delay)
-    unit.forwardSite=at
-    unit.contest=contest
-    IssueClearCommands({unit})
-    clearSite(brain,unit,world(at))
-    brain:BuildStructure(unit,id,at,false)
-    if delay then coroutine.yield(60) end
-    continueBuild(brain,unit,id)
 end
 
 local function workshop(brain,unit,id,reserve)
@@ -486,12 +539,15 @@ end
 
 -- Check reserve engineers every 49 ticks. A new power job can preempt
 -- the return trip from a defense order.
-local function standby(brain,unit,spec,retry)
+standby=function(brain,unit,spec,retry)
     while not unit:BeenDestroyed() and unit:GetHealth()>0 do
         coroutine.yield(50)
         if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.underway or unit.forwardSite then return end
         local m,e=efficiency(brain)
-        if m>.8 and e>.5 and e<1.25 then
+        if retry=='radar' and not CanRetry(brain) then
+            ForkThread(standby,brain,unit,spec,retry)
+            return
+        elseif m>.8 and e>.5 and e<1.25 then
             local plans={reinforce}
             local function resume()
                 unit.advance=nil
@@ -500,29 +556,36 @@ local function standby(brain,unit,spec,retry)
             end
             ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec,false,resume)
             return
-        elseif m>(retry and 1.1 or 1.5) and e>1.1 and brain:GetCurrentUnits(categories.FACTORY)<2 then
-            local jobs={spec.land,spec.air}
+        elseif m>(retry and 1.1 or 1.5) and e>1.1 and (retry=='radar' or brain:GetCurrentUnits(categories.FACTORY)<2) then
             local function evaluate()
-                local here=unit:GetPosition()
+                local landOnly=brain.reservingAir or retry=='radar'
+                local jobs=landOnly and {spec.land} or {spec.land,spec.air}
                 local id=jobs[Random(1,table.getn(jobs))]
-                local slots={{'Workshop'},{-1,4,0},{-3,4,0},{-1,-8,0},{7,0,0}}
-                local pos=brain:FindPlaceToBuild('Workshop',id,{slots},true,unit,nil,here[1],here[3])
-                if not pos then return end
-                local at={here[1]+pos[1],here[3]+pos[2],0}
-                reserveYard(brain,unit,id,at,false)
-                -- Recheck after the path query and the idle check. The
-                -- next assignment takes a fresh position as the worker exits.
-                coroutine.yield(2)
-                coroutine.yield(4)
-                if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
-                unit.forwardSite=nil
-                m,e=efficiency(brain)
-                if m>1.1 and e>1.1 then ForkThread(evaluate) else standby(brain,unit,spec,true) end
+                -- Run the path query after the other builders' assignments.
+                -- The path and idle checks wake on separate ticks.
+                ForkThread(function()
+                    if not reserveNearby(brain,unit,id) then return end
+                    coroutine.yield(2)
+                    coroutine.yield(4)
+                    if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
+                    unit.forwardSite=nil
+                    local mass,energy=efficiency(brain)
+                    if retry=='radar' and not CanRetry(brain) then
+                        standby(brain,unit,spec,retry)
+                    elseif mass>1 and energy>1.1 then
+                        ForkThread(evaluate)
+                    else
+                        standby(brain,unit,spec,'yard')
+                    end
+                end)
             end
             evaluate()
             return
         elseif m>=1 and e>1.05 then
             tower(brain,unit,spec.flak,false,true)
+            return
+        elseif retry then
+            ForkThread(standby,brain,unit,spec,'yard')
             return
         end
     end
@@ -641,6 +704,8 @@ end
 
 function CanRetry(brain)
     if not brain.samples then return false end
-    local m,e=efficiency(brain)
-    return m>.9 and e>1.1
+    -- Check both the request ratios and the mass per second available
+    -- to each existing production line before reserving another one.
+    local m,e,income=efficiency(brain)
+    return m>.9 and e>1.1 and income>6*brain:GetCurrentUnits(categories.FACTORY)
 end

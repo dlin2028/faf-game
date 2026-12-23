@@ -156,10 +156,11 @@ function methods:PriceBuild(site)
     self:SetConsumptionPerSecondEnergy(plan.BuildCostEnergy/duration*(1-(self.feeds or 0)/64))
 end
 
--- The four target panels spread from their travel bearings during work.
+-- Four target points in local rig units. Rounding the deployed panel
+-- offsets can change a tank shot by one single-precision step.
 local spread={
-    {0,-.424672,.424675}, {0,-.431078,-.436540},
-    {-.434182,-.250714,0},{.439570,-.253830,0},
+    {0,-.424675,.4246763}, {0,-.431078,-.43655555},
+    {-.43418638,-.250709,0},{.4395971,-.253830,0},
 }
 local function deployPanels(self)
     if self.panels or self:GetBlueprint().BlueprintId~='ual0105' then return end
@@ -391,7 +392,11 @@ function methods:GetWeaponClass(label)
 end
 
 function methods:OnCollisionCheck(other)
-    return self:GetArmy() ~= other:GetArmy() or other:GetBlueprint().BlueprintId==Shard
+    if self:GetArmy()~=other:GetArmy() then return true end
+    -- Debris and the UEF commander bolt can hit their own army.
+    -- This includes unfinished factories between the gun and its target.
+    local id=other:GetBlueprint().BlueprintId
+    return id==Shard or id=='/projectiles/laserbotterran01/laserbotterran01_proj.bp'
 end
 
 function methods:OnDamage(instigator, amount, direction, kind)

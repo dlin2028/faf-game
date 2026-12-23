@@ -17,12 +17,13 @@ end
 -- A reservation tests for enemy builders before the site is in range.
 -- The engine can reject a reclaim order and still run target selection.
 local function obstructed(brain,unit,at)
-    local blocked=false
+    local blocked,retry=false,false
     for _,v in ipairs(brain:GetUnitsAroundPoint(categories.ENGINEER,{at[1],0,at[2]},10,'Enemy')) do
         IssueReclaim({unit},v)
         blocked=true
+        if not EntityCategoryContains(categories.COMMAND,v) then retry=true end
     end
-    return blocked
+    return blocked,retry
 end
 
 -- Reassign the commander when a defense alert exhausted its queue.
@@ -39,19 +40,26 @@ local function restart(brain,unit,spec,continuing,followup)
     local function factoryReady()
         return brain:GetCurrentUnits(categories.FACTORY)>0
     end
-    local released=brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
-    if not continuing and not released then coroutine.yield(10) end
-    local recovery=not followup and not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
-    if recovery and ((not brain.outpost and brain.buildPriority~=100) or brain:GetCurrentUnits(categories.FACTORY)>1) then
+    local function buildPower()
         local jobs={spec.generator}
         local origin=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
         local at={origin[1],origin[3]+3,0}
+        if followup=='air' then
+            at=industry.PowerSite(brain,unit,spec)
+            if not at then return end
+        end
         local job={id=jobs[Random(1,table.getn(jobs))],at=at}
         ForkThread(function()
             brain:BuildStructure(unit,job.id,at,false)
             unit.projects={list={job},brain=brain,assigned=GetGameTick(),power=spec}
             unit.advance(unit)
         end)
+    end
+    local released=brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
+    if not continuing and not released then coroutine.yield(10) end
+    local recovery=not followup and not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
+    if recovery and ((not brain.outpost and brain.buildPriority~=100) or brain:GetCurrentUnits(categories.FACTORY)>1) then
+        buildPower()
         return
     end
     if not followup and not continuing and not urgent and not released and not recovery then coroutine.yield(50) end
@@ -90,6 +98,7 @@ local function restart(brain,unit,spec,continuing,followup)
             local project=unit.projects
             coroutine.yield(2)
             local function canRetry()
+                if followup=='power' then return industry.CanRetry(brain) end
                 return (not continuing and brain.buildPriority~=100 and industry.CanRetry(brain))
                     or industry.HasSurplus(brain)
             end
@@ -100,10 +109,28 @@ local function restart(brain,unit,spec,continuing,followup)
             elseif possible() and unit.projects==project and not continuing then
                 unit.projects=nil
                 coroutine.yield(50)
-                if followup=='air' and table.getn(brain:GetListOfUnits(categories.FACTORY*categories.AIR,false))>0 then return end
-                if not unit.projects and possible() and industry.CanRetry(brain) then
-                    ForkThread(choose)
+                -- An existing hangar ends the air-yard retry. The commander
+                -- still checks for a power shortfall on each idle survey.
+                if followup=='air' and table.getn(brain:GetListOfUnits(categories.FACTORY*categories.AIR,false))>0 then
+                    while possible() and not unit.projects and factoryReady() do
+                        if industry.NeedsPower(brain) then
+                            buildPower()
+                            return
+                        end
+                        coroutine.yield(50)
+                    end
+                    return
                 end
+                local function survey()
+                    if unit.projects or not possible() then return end
+                    if industry.CanRetry(brain) then
+                        ForkThread(choose)
+                    else
+                        coroutine.yield(50)
+                        ForkThread(survey)
+                    end
+                end
+                survey()
             end
             return
         end
@@ -153,7 +180,7 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
             -- Recompute the footprint before testing hostile builders.
             if brain.wasDisplaced and brain.sent then
                 local origin=unit:GetPosition()
-                local slots={{'Factory'},{-1,0,0},{-1,2,0},{-1,-2,0},{3,0,0},{3,2,0},{-1,4,0},{3,4,0},{5,0,0},{7,0,0}}
+                local slots={{'Factory'},{-1,0,0},{-1,2,0},{-1,-2,0},{3,0,0},{3,2,0},{-1,4,0},{3,4,0},{1,-4,0},{5,0,0},{7,0,0}}
                 local offset=brain:FindPlaceToBuild('Factory',job,{slots},true,unit,nil,origin[1],origin[3])
                 if offset then
                     site={origin[1]+offset[1],origin[3]+offset[2],0}
@@ -163,11 +190,37 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
             obstructed(brain,unit,site)
             brain:BuildStructure(unit,job,site,false)
             IssueClearCommands({unit})
-            if unit:CanPathTo(p) and not obstructed(brain,unit,site) and
-               not (brain.wasDisplaced and brain.sent and brain.incursion) and not danger(brain,p) then
-                unit.projects={list={{id=job,at=site}},brain=brain,assigned=GetGameTick()}
-                unit.advance(unit)
+            -- Only an ordinary engineer can actually be reclaimed. A
+            -- commander still receives the initial target check. Retry
+            -- reclamation every three ticks without restarting the survey.
+            local function check()
+                if not unit:CanPathTo(p) then
+                    unit.clearing=nil
+                    return
+                end
+                local blocked,retry=obstructed(brain,unit,site)
+                if blocked then
+                    if not retry then
+                        unit.clearing=nil
+                        return
+                    end
+                    unit.clearing=true
+                    coroutine.yield(4)
+                    ForkThread(function()
+                        if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
+                        IssueClearCommands({unit})
+                        check()
+                    end)
+                    return
+                end
+                if unit.clearing then
+                    unit.clearing=nil
+                elseif not (brain.wasDisplaced and brain.sent and brain.incursion) and not danger(brain,p) then
+                    unit.projects={list={{id=job,at=site}},brain=brain,assigned=GetGameTick()}
+                    unit.advance(unit)
+                end
             end
+            check()
         end)
     end
     local function checkSite()
@@ -186,8 +239,11 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
         coroutine.yield((brain.urgent or not occupied) and 16 or 15)
     end
     local function tryAgain()
-        if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects or not unit:IsIdleState() then return end
-        checkSite()
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
+        if not unit.clearing then
+            if not unit:IsIdleState() then return end
+            checkSite()
+        end
         -- The next assignment gets its own thread after the queue check.
         -- This orders its draw after welders already on duty.
         coroutine.yield(7)
