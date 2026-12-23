@@ -528,10 +528,32 @@ after a forward party dies. In the Easy match a scout disrupts a
 commander's build queue, an engineer retries a destroyed air factory
 and the final reactor blast destroys a generator with 24 health left.
 
-These tests cover one early assault. The radar project and Sentry cover initial
-construction only. Moving farther into the enemy base, delaying the
-attack or changing AI profiles can still desync. One alternate route
-also triggered a Lua error in a reference-only match.
+### Inside the Rush base
+
+For a second approach on seed 127, right-click (78.5, 64.5) at 00:03.
+The commander walks between the base entrance and the generators.
+Both teams start air factories. Engineers clear contested sites and
+the commanders reassess factory locations as structures fall. The
+opposing commander dies at tick 1,369. Its reactor destroys the last
+216 HP generator and leaves the attacking commander with 9,500 HP.
+The game declares UEF the winner at tick 1,370.
+
+[Watch the independent 8v8 match](docs/breach.mp4) or run the tests below.
+All four pairings agreed across 1,372 ticks and sixteen perspectives.
+
+![UEF commander firing past two generators inside the Aeon base](docs/breach.png)
+
+```sh
+python3 tests/native_duel.py --front --breach
+node tests/duel_browser.mjs ir march native front breach
+node tests/duel_browser.mjs ri march native front breach
+```
+
+These two moves cover specific early attacks. A later move to the
+same point on beat 65 still diverges at tick 266. Other routes and
+AI profiles can also desync. The radar project and Sentry cover initial
+construction only. One alternate route triggered a Lua error in a
+reference-only match.
 
 ## Rally deployment
 

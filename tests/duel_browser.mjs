@@ -18,6 +18,8 @@ const opponent=easy?'easy':'rush';
 const solo=native || process.argv.includes('bot');
 const front=process.argv.includes('front');
 const watch=process.argv.includes('watch');
+const breach=process.argv.includes('breach');
+if(breach) assert.ok(front && march && native && !easy);
 if(watch) assert.ok(front && march && !solo && !engage);
 const teams=front || process.argv.includes('teams');
 if(easy) assert.ok(march && (native || (teams && !solo)));
@@ -121,7 +123,7 @@ try {
     });
   } else if(native) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:03');
-    await mapClick(one,front?65.5:92.5,'right');
+    await mapClick(one,breach?78.5:front?65.5:92.5,'right');
   } else if(engage) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
     await Promise.all(pages.map(async(p,i)=>{
@@ -232,6 +234,12 @@ try {
   } else if(native) {
     assert.equal(report.native_ai,front?15:teams?3:1);
     assert.equal(report.opponent,opponent);
+    if(breach) {
+      const orders=(await readFile(run+'/offer/view.jsonl','utf8')).trim().split('\n')
+        .flatMap(line=>JSON.parse(line).cmds??[]);
+      assert.deepEqual(orders.map(c=>c.target.ground),[[78.5,0,64.5]]);
+      assert.equal(report.decided,1370);
+    }
     assert.equal(report.pilots,undefined);
     const frames=(await readFile(run+'/answer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
     assert.ok(frames.some(v=>v.own.some(u=>u[1]==='uab0101' && u[7]>0)));

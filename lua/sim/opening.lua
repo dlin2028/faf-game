@@ -65,7 +65,7 @@ local function restart(brain,unit,spec,continuing,followup)
             unit.advance(unit)
         end)
     end
-    local released=brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
+    local released=followup~='interrupted' and brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
     if easy and released and possible() and factoryReady() and industry.NeedsPower(brain) then
         buildPower()
         return
@@ -76,12 +76,15 @@ local function restart(brain,unit,spec,continuing,followup)
         buildPower()
         return
     end
-    if not followup and not continuing and not urgent and not released and not recovery then coroutine.yield(50) end
+    -- Defense can interrupt a second factory while the first keeps
+    -- producing. Recheck the income available per production line.
+    local rebuild=unit.freeAt and not easy and factoryReady() and industry.CanRetry(brain)
+    if not followup and not continuing and not urgent and not released and not recovery and not rebuild then coroutine.yield(50) end
     if not possible() then return end
     -- A captured yard remains on the last perimeter survey until the
     -- next pass. A new one is available as soon as it finishes.
     local deferred=false
-    while not recovery and (factoryReady() or brain.hasYard) and
+    while not recovery and not rebuild and (factoryReady() or brain.hasYard) and
           not (followup=='air' and industry.CanRetry(brain)) and not industry.HasSurplus(brain) do
         if not unit.freeAt then return end
         deferred=true
@@ -105,7 +108,7 @@ local function restart(brain,unit,spec,continuing,followup)
         IssueClearCommands({unit})
         obstructed(brain,unit,job.at)
         brain:BuildStructure(unit,id,job.at,false)
-        unit.projects={list={job},brain=brain,assigned=GetGameTick()}
+        unit.projects={list={job},brain=brain,assigned=GetGameTick(),rebuild=rebuild and not followup}
         unit.advance(unit)
         -- A rejected site leaves a reservation and no native build order.
         -- Sample the next economy grant before the four-tick retry.
@@ -166,7 +169,14 @@ local function restart(brain,unit,spec,continuing,followup)
         end
     end
     choose=function()
-        ForkThread(place,choices[Random(1,table.getn(choices))])
+        local job=choices[Random(1,table.getn(choices))]
+        -- A released commander chooses on the current pass, then
+        -- places after the other builders have received their jobs.
+        if released then
+            ForkThread(function() ForkThread(place,job) end)
+        else
+            ForkThread(place,job)
+        end
     end
     -- A deferred air-base assignment shares its draw with the placement
     -- pass. This orders it after builders already active on the same tick.
@@ -191,20 +201,19 @@ end
 local function resurvey(brain,unit,site,spec,assigned,occupied)
     local jobs=brain.buildPriority==100 and {spec.air} or {spec.land,spec.air,spec.land}
     local p={site[1],0,site[2]}
+    local retryAt
     local function survey()
         if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
         local job=jobs[Random(1,table.getn(jobs))]
         ForkThread(function()
-            -- A displaced commander can be moving during the next survey.
-            -- Recompute the footprint before testing hostile builders.
-            if brain.wasDisplaced and brain.sent then
-                local origin=unit:GetPosition()
-                local slots={{'Factory'},{-1,0,0},{-1,2,0},{-1,-2,0},{3,0,0},{3,2,0},{-1,4,0},{3,4,0},{1,-4,0},{5,0,0},{7,0,0}}
-                local offset=brain:FindPlaceToBuild('Factory',job,{slots},true,unit,nil,origin[1],origin[3])
-                if offset then
-                    site={origin[1]+offset[1],origin[3]+offset[2],0}
-                    p={site[1],0,site[2]}
-                end
+            -- A destroyed structure can free a closer footprint even
+            -- when the commander has not moved since the last check.
+            local origin=unit:GetPosition()
+            local slots={{'Factory'},{-1,0,0},{-1,2,0},{-1,-2,0},{3,0,0},{3,2,0},{-1,4,0},{3,4,0},{1,-4,0},{5,0,0},{7,0,0}}
+            local offset=brain:FindPlaceToBuild('Factory',job,{slots},true,unit,nil,origin[1],origin[3])
+            if offset then
+                site={origin[1]+offset[1],origin[3]+offset[2],0}
+                p={site[1],0,site[2]}
             end
             obstructed(brain,unit,site)
             brain:BuildStructure(unit,job,site,false)
@@ -220,6 +229,7 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
                 local blocked,retry=obstructed(brain,unit,site)
                 if blocked then
                     if not retry then
+                        retryAt=GetGameTick()+15
                         unit.clearing=nil
                         return
                     end
@@ -259,15 +269,20 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
     end
     local function tryAgain()
         if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
+        -- The last abandoned reclaim starts a new survey interval.
+        if retryAt and retryAt>GetGameTick() and not unit.clearing then
+            coroutine.yield(retryAt-GetGameTick()+1)
+            if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
+        end
         if not unit.clearing then
             if not unit:IsIdleState() then return end
             checkSite()
         end
-        -- The next assignment gets its own thread after the queue check.
-        -- This orders its draw after welders already on duty.
-        coroutine.yield(10)
+        -- Wait seven ticks for the queue check, then eight for the
+        -- assignment. The split determines draw order with welders.
+        coroutine.yield(8)
         ForkThread(function()
-            coroutine.yield(7)
+            coroutine.yield(9)
             tryAgain()
         end)
     end
@@ -371,16 +386,22 @@ local function nextProject(unit)
     if pending.power and not unit.underway then
         ForkThread(restart,pending.brain,unit,pending.power,false,'power')
     elseif pending.spec and not unit.underway then
-        ForkThread(restart,pending.brain,unit,pending.spec)
+        if unit.freeAt and unit.freeAt==GetGameTick()+3 then
+            restart(pending.brain,unit,pending.spec)
+        else
+            ForkThread(restart,pending.brain,unit,pending.spec)
+        end
     elseif pending.placing and not unit.underway then
         -- A replacement yard can lead directly into another placement.
         -- The existing job has already paid the initial survey delay.
         local brain=pending.brain
         local holding=unit.freeAt and unit.freeAt>GetGameTick()+3
-        if holding and brain.buildPriority~=100 and brain:GetCurrentUnits(categories.FACTORY)>0 and
-           table.getn(brain:GetListOfUnits(categories.FACTORY,false))>1 then
+        local industry=import('/lua/sim/expansion.lua')
+        local addingAir=holding and brain.buildPriority~=100 and brain:GetCurrentUnits(categories.FACTORY)>0 and
+                        table.getn(brain:GetListOfUnits(categories.FACTORY,false))>1
+        if addingAir or (not holding and pending.rebuild and industry.CanRetry(brain)) then
             ForkThread(restart,brain,unit,Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction],false,'air')
-        elseif import('/lua/sim/expansion.lua').HasSurplus(brain) then
+        elseif industry.HasSurplus(brain) then
             ForkThread(restart,brain,unit,Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction],true)
         end
     end
@@ -796,6 +817,7 @@ local function interrupt(group,unit)
     if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
     local site=unit.underway
     local job=unit:GetCommandQueue()[1]
+    local scrapping=unit.scrapping
     unit.interrupting=true
     group:Stop()
     unit.interrupting=nil
@@ -825,7 +847,16 @@ local function interrupt(group,unit)
     elseif site and site.retried and unit.projects then
         ForkThread(nextProject,unit)
     elseif not site and job and job.commandType==RECLAIM and unit.projects and not unit.resuming then
-        ForkThread(nextProject,unit)
+        -- Stop clears the active reclaim target. A crew interrupted on
+        -- the way there instead returns to the idle assignment queue.
+        if unit.projects.assigned and not scrapping then
+            local plan=unit.projects
+            IssueClearCommands({unit})
+            unit.projects=nil
+            ForkThread(restart,plan.brain,unit,Commanders[ScenarioInfo.ArmySetup[plan.brain.Name].Faction],false,'interrupted')
+        else
+            ForkThread(nextProject,unit)
+        end
     elseif not site and job and job.commandType==BUILD_MOBILE and unit.projects then
         table.insert(unit.projects.list,1,unit.projects.placing or {id=job.blueprintId,at={job.x,job.z,0}})
         ForkThread(nextProject,unit)

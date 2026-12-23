@@ -37,7 +37,7 @@ def check_support(ally, rival):
     raise AssertionError("no scout fire on a rival engineer")
 
 
-def check_front(armies, profile):
+def check_front(armies, profile, breach):
     # A Sentry on the player's doorstep, recovered mass, and mobile armor
     # distinguish this route from a duel with inactive support slots.
     ids = set()
@@ -48,14 +48,18 @@ def check_front(armies, profile):
         for frame in army:
             ids.update(u[1] for u in frame["own"])
             recovered = max(recovered, frame["eco"]["reclaimed"][0])
-    if profile == "easy":
+    if breach:
+        require({"uab2101", "uel0201", "ueb0102", "uab0102"} <= ids, "missing Sentry, armor or air yards")
+        require("uel0101" not in ids and "ual0101" not in ids, "unexpected scout production")
+        require(recovered > 150, "missing reclamation at the allied factory")
+    elif profile == "easy":
         require({"ual0101", "uel0101", "uab0102", "ueb0102"} <= ids, "missing scouts or air yards")
     else:
         require({"uab2101", "uel0201", "uel0101"} <= ids, "missing defense, tank or scout")
     require(recovered > 0, "no mass recovered by a support army")
 
 
-def verify(run, reference, teams, front):
+def verify(run, reference, teams, front, breach=False):
     report = json.loads((run / "report.json").read_bytes())
     profile, factions = CASES[report["seeds"][0]]
     battlefield = "marchfront" if front else "march"
@@ -93,31 +97,36 @@ def verify(run, reference, teams, front):
     before = power(opponent[report["decided"] - 1])
     damage = 501 if factions[1] == 2 else 500
     expected = {key: hp - damage for key, hp in before.items() if hp > damage}
-    if front and profile == "easy":
+    if breach:
+        require(commands[0]["target"]["ground"] == [78.5, 0, 64.5], "wrong assault destination")
+        require(report["decided"] == 1370 and list(before.values()) == [216], "wrong final defense")
+        require(player[-1]["own"][0][5] == 9500, "wrong damage at the blast site")
+    elif front and profile == "easy":
         require(len(before) == 1 and 0 < next(iter(before.values())) < damage, "expected a damaged generator")
     else:
         require(len(before) == (0 if front else 2), "wrong number of generators")
     require(power(opponent[-1]) == expected, "wrong decay or blast damage")
     require(player[-1]["own"][0][5] < player[0]["own"][0][5], "missing reactor damage")
     if front:
-        check_front(armies, profile)
+        check_front(armies, profile, breach)
     elif teams:
         check_support(*armies[2:])
     print(f"PASS {report['pair']} {profile} seed {report['seeds'][0]}, native commander lost at {report['decided']}")
 
 
-def exercise(pair, seed, reference, teams, front, delay):
+def exercise(pair, seed, reference, teams, front, delay, breach=False):
     profile, factions = CASES[seed]
     inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
     with ExitStack() as stack:
         player = Patrol(stack)
-        player.route = [(delay, (65.5 if front else 92.5,))]
+        destination = 78.5 if breach else 65.5 if front else 92.5
+        player.route = [(delay, (destination,))]
         run = play(ROOT / ".runs/basin-peer", inits, "marchfront" if front else "march",
                    seed=seed, factions=factions,
                    last=2000, pace=14, timeout=80, controls=player, opponent=profile,
                    bots=14 if front else 2 if teams else 0, personality=profile,
                    negotiate=pair[0] != pair[1])
-    verify(run, reference, teams, front)
+    verify(run, reference, teams, front, breach)
 
 
 if __name__ == "__main__":
@@ -128,13 +137,16 @@ if __name__ == "__main__":
     layout = parser.add_mutually_exclusive_group()
     layout.add_argument("--front", action="store_true", help="add fourteen native support armies")
     layout.add_argument("--teams", action="store_true", help="add two native teammates")
+    parser.add_argument("--breach", action="store_true", help="advance into the Rush base on March Front")
     parser.add_argument("--delay", type=int, default=32, help="earliest observed beat to send the assault")
     args = parser.parse_args()
     if not 20 <= args.delay <= 100:
         parser.error("choose an opening beat from 20 through 100")
     if args.front and (args.seed not in (127, 91, 841) or not 26 <= args.delay <= 39):
         parser.error("Front regression covers Rush 127, Adaptive 91 and Easy 841, opening beats 26–39")
+    if args.breach and (not args.front or args.seed != 127):
+        parser.error("--breach requires --front and Rush seed 127")
     if args.teams and args.seed not in (127, 91, 841):
         parser.error("team regression covers Rush 127, Adaptive 91 and Easy 841")
     for pair in [args.pair] if args.pair else ("ii", "rr", "ir", "ri"):
-        exercise(pair, args.seed, args.reference, args.teams, args.front, args.delay)
+        exercise(pair, args.seed, args.reference, args.teams, args.front, args.delay, args.breach)

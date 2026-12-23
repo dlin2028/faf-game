@@ -465,7 +465,7 @@ local function workshop(brain,unit,id,reserve)
         local at=brain:FindPlaceToBuild('Workshop',id,{slots},false,unit)
         if at then return reserveYard(brain,unit,id,at,not reserve) end
     end
-    local slots={{'Workshop'},{-1,-8,0},{-3,-8,0},{-1,8,0},{7,0,0},{-9,0,0}}
+    local slots={{'Workshop'},{-1,-8,0},{-3,-8,0},{-1,8,0},{7,0,0},{-9,0,0},{-3,-12,0}}
     if reserve and brain:GetCurrentUnits(categories.FACTORY)>0 then table.insert(slots,2,{-3,4,0}) end
     local offset=brain:FindPlaceToBuild('Workshop',id,{slots},true,unit,nil,here[1],here[3])
     if offset then
@@ -481,6 +481,14 @@ local function addHangar(brain)
 end
 
 local function chooseYard(brain,unit,jobs)
+    if table.getn(jobs)>1 and table.getn(brain:GetListOfUnits(categories.FACTORY*categories.LAND,false))>1 then
+        -- With another ground factory under construction the only
+        -- remaining assignment is air. Run it after active reclaimers.
+        local air={jobs[2]}
+        local id=air[Random(1,table.getn(air))]
+        ForkThread(function() ForkThread(workshop,brain,unit,id,true) end)
+        return
+    end
     ForkThread(workshop,brain,unit,jobs[Random(1,table.getn(jobs))],true)
 end
 
