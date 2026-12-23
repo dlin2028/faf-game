@@ -22,17 +22,41 @@ function registerIndustry(faction)
                  BuildRestriction='RULEUBR_OnMassDeposit', FlattenSkirt=true,
                  SkirtOffsetX=-.5, SkirtOffsetZ=-.5, SkirtSizeX=2, SkirtSizeZ=2},
     }
+    local uef = faction==1
+    local hp = uef and 150 or 120
+    RegisterUnitBlueprint {
+        BlueprintId=Commanders[faction].engineer, Source='/lua/factories.lua',
+        Display={MeshBlueprint='/lua/marshal_mesh',UniformScale=1,SpawnRandomRotation=not uef},
+        Categories={'ALLUNITS','LAND','MOBILE','ENGINEER','CONSTRUCTION','TECH1','SELECTABLE','VISIBLETORECON'},
+        Defense={ArmorType='Normal',MaxHealth=hp,Health=hp},
+        Economy={BuildRate=5,StorageMass=10,BuildTime=260,BuildCostEnergy=260,BuildCostMass=52,MaxBuildDistance=5,
+                 BuildableCategory={'GENERATOR'..faction,'INDUSTRY'..faction}},
+        General={UnitName='Fitter',Category='Construction',CommandCaps={RULEUCC_Move=true,RULEUCC_Stop=true}},
+        Physics={MotionType=uef and 'RULEUMT_AmphibiousFloating' or 'RULEUMT_Hover',
+                 MaxSteerForce=uef and 15 or 1000,Elevation=uef and 0 or .5,DragCoefficient=.2,MaxBrake=1.9,
+                 MaxSpeed=1.9,MaxAcceleration=1.9,MaxSpeedReverse=uef and 1.5 or 0,TurnRate=120},
+        Footprint={SizeX=1,SizeZ=1},
+        SizeX=uef and .7 or .8,SizeY=uef and .8 or .7,SizeZ=uef and .6 or .8, Intel={VisionRadius=18},
+        StrategicIconName='icon_land1_engineer',
+    }
+    local mesh='/lua/yard'..faction..'_mesh'
+    RegisterMeshBlueprint {
+        BlueprintId=mesh, Source=mesh..'.bp',
+        LODs={{MeshName='/lua/yard'..faction..'.scm', LODCutoff=200}},
+    }
     for _, domain in ipairs({'land','air'}) do
         local air = domain == 'air'
         local size = hull[domain]
         RegisterUnitBlueprint {
+            Display={MeshBlueprint=mesh,UniformScale=1},
             BlueprintId=Commanders[faction][domain], Source='/lua/factories.lua',
-            Categories={'ALLUNITS','STRUCTURE','FACTORY','TECH1','SELECTABLE',
+            Categories={'ALLUNITS','STRUCTURE','FACTORY','RALLYPOINT','TECH1','SELECTABLE',
                 'VISIBLETORECON',air and 'AIR' or 'LAND','INDUSTRY'..faction},
             Defense={ArmorType='Building', MaxHealth=hull.hp,Health=hull.hp},
             Economy={BuildCostEnergy=air and 2400 or 2100, BuildCostMass=air and 210 or 240,
-                     BuildTime=300, BuildRate=20, BuildableCategory={air and 'AIR MOBILE TECH1' or 'LAND MOBILE TECH1'}},
-            General={UnitName=air and 'Hangar' or 'Foundry',Category='Factory'},
+                     BuildTime=300, BuildRate=20, StorageMass=80,
+                     BuildableCategory={air and 'AIR MOBILE TECH1' or 'LAND MOBILE TECH1'}},
+            General={UnitName=air and 'Hangar' or 'Foundry',Category='Factory',CommandCaps={RULEUCC_Move=true,RULEUCC_Stop=true}},
             Intel={VisionRadius=20},
             SizeX=size[1], SizeY=size[2], SizeZ=size[3],
             StrategicIconName=air and 'icon_factory1_air' or 'icon_factory1_land',

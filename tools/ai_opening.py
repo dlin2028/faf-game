@@ -9,6 +9,12 @@ from reference_ai import buildings
 from review import review
 
 
+# Simulation and outgoing checksums can lead the displayed stop. Leave
+# room for both peers to stop before the unfinished engineer rollout.
+WIRE_END = 720
+DRAIN = 8
+
+
 def check_base(frames):
     first = frames[0]["own"][0]
     unit = first[1]
@@ -22,13 +28,31 @@ def check_base(frames):
         (f["tick"], u) for f in frames for u in f["own"] if u[1] == stem + "0101"
     ]
     require(factories and factories[0][0] == 305, "wrong factory start")
-    require(factories[-1][1][7] > 0.8, "no sustained factory work")
+    require(factories[-1][1][7] == 1, "unfinished factory")
+    # The replay rounds construction progress to two decimal places. Use the
+    # actual storage increase to test the transition to an active factory.
+    require(frames[605]["eco"]["max"] == [650, 4000], "early storage change")
+    require(frames[606]["eco"]["max"] == [730, 4000], "factory did not open")
+    engineer = unit[:3] + "0105"
+    production = [
+        (f["tick"], u[7]) for f in frames for u in f["own"] if u[1] == engineer
+    ]
+    require(production and production[0] == (608, 0), "wrong engineer start")
+    require(production[-1][1] > 0.9, "engineer production stalled")
+    pumps = [
+        {"position": u[2:5], "progress": u[7]}
+        for u in frames[-1]["own"] if u[1] == stem + "1103"
+    ]
     require(not any(f["cmds"] for f in frames), "unexpected network order on bot army")
     return {
         "generators": checks[:2],
         "factory": factories[0][1][1],
         "factory_start": 305,
-        "progress": factories[-1][1][7],
+        "factory_active": 606,
+        "engineer": engineer,
+        "engineer_start": production[0][0],
+        "engineer_progress": production[-1][1],
+        "extractors": pumps,
     }
 
 
@@ -42,9 +66,9 @@ def opening(pair, reference, seed, personality, factions, scenario='basin'):
         inits,
         scenario,
         seed=seed,
-        last=560,
+        last=WIRE_END,
         pace=15 if bots == 14 else 10,
-        drain=8,
+        drain=DRAIN,
         bots=bots,
         personality=personality,
         factions=factions,
@@ -55,10 +79,18 @@ def opening(pair, reference, seed, personality, factions, scenario='basin'):
     for army in range(2, 2 + bots):
         with (run / "offer" / f"army{army}/view.jsonl").open() as f:
             next(f)
-            results.append(check_base([json.loads(next(f)) for _ in range(561)]))
+            results.append(check_base([json.loads(next(f)) for _ in range(WIRE_END + DRAIN + 1)]))
+    if scenario == "delta":
+        require(all(row["extractors"] for row in results), "base without extractor site")
+        if seed == 91 and personality == "rush" and tuple(factions) == (1, 2):
+            # Four commanders still have their first extractor under construction.
+            completed = [
+                sum(site["progress"] == 1 for site in row["extractors"]) for row in results
+            ]
+            require(completed == [1, 1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 0, 0, 1], "wrong extractor counts")
     (run / "bases.json").write_text(json.dumps(results, indent=2) + "\n")
     print(
-        f"PASS {pair} {personality} seed {seed} {factions}, {bots} bases on {scenario} through tick 560",
+        f"PASS {pair} {personality} seed {seed} {factions}, {bots} bases on {scenario} through tick {WIRE_END}",
         flush=True,
     )
 

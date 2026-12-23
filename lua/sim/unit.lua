@@ -20,10 +20,11 @@ end
 
 -- The two tips sweep the outer edge closest to the builder. Use the same
 -- world-space top edge on each pass to avoid accumulating rounding errors.
-local function scan(site, one, two, dx, dz, width, height, depth)
+local function scan(site,builder, one, two, dx, dz, width, height, depth)
     local p = site:GetPosition()
     local ceiling = p[2] + height
-    local sign = 1
+    local axis=dx==0 and 1 or 3
+    local sign = builder:GetPosition()[axis]<p[axis] and -1 or 1
     local x, z = p[1]+.5*width*dx, p[3]+.5*depth*dz
     local tx, tz = width*math.abs(dz), depth*math.abs(dx)
     coroutine.yield(8)
@@ -48,11 +49,14 @@ local function assemble(site, builder, width, height, depth)
         dx, dz = 0, dz > 0 and 1 or -1
     end
     site.markers = {}
+    site.poured=GetGameTick()
     marker(site, Plane, 0,0,0)
     local tx, tz = width*math.abs(dz), depth*math.abs(dx)
+    if b[1]<p[1] then tx=-tx end
+    if b[3]<p[3] then tz=-tz end
     local left = marker(site, Seam, .5*(width*dx+tx),0,.5*(depth*dz+tz))
     local right = marker(site, Seam, .5*(width*dx-tx),0,.5*(depth*dz-tz))
-    ForkThread(scan, site, left, right, dx, dz, width, height, depth)
+    ForkThread(scan, site, builder, left, right, dx, dz, width, height, depth)
     coroutine.yield(1)
     if not site.markers then return end
     local shell = marker(site, Frame, 0,-height,0)
@@ -102,19 +106,23 @@ function methods:OnStartBeingBuilt()
     end
 end
 
+local foundry = import('/lua/sim/foundry.lua')
+
 function methods:OnStartBuild(site)
     local plan = site:GetBlueprint().Economy
     local speed = self:GetBuildRate() / plan.BuildTime
     self:SetConsumptionPerSecondMass(speed * plan.BuildCostMass)
-    self:SetConsumptionPerSecondEnergy(speed * plan.BuildCostEnergy)
+    self:SetConsumptionPerSecondEnergy(speed * plan.BuildCostEnergy * (1-(self.feeds or 0)/64))
     self:SetConsumptionActive(true)
-    if not site.pad then
+    if site:GetBlueprint().Physics.FlattenSkirt and not site.pad then
         local surface = pavings[Random(1, table.getn(pavings))]
         site.pad = {pattern=surface, turn=Random(1,4)}
     end
     self.sound = anchor(self)
     local id = site:GetBlueprint().BlueprintId
-    if id == 'uab1103' or id == 'uab1101' or id == 'uab0101' or id == 'uab0102' then
+    if id == 'uel0105' or id=='ual0105' then
+        foundry.Dock(site,self)
+    elseif id == 'uab1103' or id == 'uab1101' or id == 'uab0101' or id == 'uab0102' then
         ForkThread(base, site, self)
     elseif id == 'ueb1103' or id == 'ueb1101' or id == 'ueb0101' or id == 'ueb0102' then
         self.project = site
@@ -148,7 +156,10 @@ function methods:OnStopBuild()
         site.markers = nil
         -- Retire the remaining scaffold after the builders finish this tick.
         ForkThread(function()
-            for _, m in ipairs(active) do
+            -- The pour plane expires on its own after six seconds.
+            local first=GetGameTick()-site.poured>=60 and 2 or 1
+            for i=first,table.getn(active) do
+                local m=active[i]
                 if not m:BeenDestroyed() then m:Destroy() end
             end
         end)
@@ -160,9 +171,26 @@ function methods:OnStopBuild()
 end
 
 function methods:OnStopBeingBuilt()
-    if self.glow then ForkThread(fade, self.glow, GetGameTick()-self.began) end
-    local economy = self:GetBlueprint().Economy
-    if self:GetBlueprint().Physics.FlattenSkirt then self.loop = anchor(self) end
+    local bp=self:GetBlueprint()
+    local economy=bp.Economy
+    local spec=Commanders[ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Faction]
+    local factory=bp.BlueprintId==spec.land or bp.BlueprintId==spec.air
+    if self.glow then
+        local phase=bp.BlueprintId==spec.generator and GetGameTick()-self.began or 0
+        ForkThread(fade,self.glow,phase)
+    end
+    if bp.Physics.FlattenSkirt then
+        self:SetIntelRadius('Vision',bp.Intel.VisionRadius or 0)
+        if factory then
+            self:GetAIBrain():GiveStorage('Mass',economy.StorageMass)
+            foundry.Commission(self)
+        else
+            self.loop = anchor(self)
+        end
+    elseif bp.BlueprintId==spec.engineer then
+        self:GetAIBrain():GiveStorage('Mass',economy.StorageMass)
+        foundry.Release(self)
+    end
     if economy.ProductionPerSecondMass and economy.MaintenanceConsumptionPerSecondEnergy then
         self:SetProductionPerSecondMass(economy.ProductionPerSecondMass)
         self:SetConsumptionPerSecondEnergy(economy.MaintenanceConsumptionPerSecondEnergy)

@@ -1,0 +1,149 @@
+-- Factory connections and the moving assembly fixtures are simulation entities.
+local entity = {__index=moho.entity_methods}
+
+-- Four connector locations divide each eight-cell edge of a factory.
+local function tap(axis,span,offset)
+    local cell=span*.25
+    return axis-span*.5 + cell*((offset+3)*.5) + cell*.5
+end
+
+local function connector(factory,x,z,owner)
+    local point = {x,GetSurfaceHeight(x,z)+.05,z}
+    local node = _c_CreateEntity(setmetatable({},entity), {Owner=owner})
+    Warp(node,point)
+    table.insert(factory.grid,node)
+    return {point=point,node=node}
+end
+
+local function conduit(factory, generator)
+    local p = factory:GetPosition()
+    local g = generator:GetPosition()
+    local bp, other = factory:GetBlueprint(),generator:GetBlueprint()
+    local x,z = g[1]-p[1],g[3]-p[3]
+    local vertical=math.abs(z)==5 and math.abs(x)<5
+    local a,b
+    if vertical then
+        local side=z>0 and .5 or -.5
+        a=connector(factory,tap(p[1],bp.SizeX,x),p[3]+side*bp.SizeZ)
+        b=connector(factory,g[1],g[3]-side*other.SizeZ)
+    elseif math.abs(x)==5 and math.abs(z)<5 then
+        local side=x>0 and .5 or -.5
+        a=connector(factory,p[1]+side*bp.SizeX,tap(p[3],bp.SizeZ,z))
+        b=connector(factory,g[1]-side*other.SizeX,g[3])
+    else
+        return
+    end
+    factory.feeds=(factory.feeds or 0)+1
+    local u,v=a.point,b.point
+    local path={}
+    local function place(px,pz)
+        table.insert(path,connector(factory,px,pz,factory))
+    end
+    if bp.BlueprintId=='ueb0101' or bp.BlueprintId=='ueb0102' then
+        if vertical then
+            local mid=.5*(u[3]+v[3])
+            place(u[1],mid)
+            place(v[1],mid)
+        else
+            local mid=.5*(u[1]+v[1])
+            place(mid,u[3])
+            place(mid,v[3])
+        end
+    else
+        a.node.style=math.floor(3*Random())+1
+        local sign=Random()<.5 and 1 or -1
+        local dx,dz=v[1]-u[1],v[3]-u[3]
+        for i=1,3 do
+            local offset=(i==2 and .39 or .27)*sign
+            place(u[1]+dx*(i*.25) - (dz*.35)*offset,
+                  u[3]+dz*(i*.25) + (dx*.35+(p[2]-g[2]))*offset)
+        end
+    end
+    -- Face the preceding joint along each line segment.
+    local prev=b.point
+    for i=table.getn(path),1,-1 do
+        local point=path[i].point
+        local x,y,z=point[1]-prev[1],point[2]-prev[2],point[3]-prev[3]
+        local inv=1/math.max(.00001,math.sqrt(x*x+y*y+z*z))
+        local facing=OrientFromDir({x*inv,y*inv,z*inv})
+        path[i].node:SetOrientation(facing,true)
+        prev=point
+    end
+end
+
+function Connect(site)
+    site.grid={}
+    local generators=site:GetAIBrain():GetListOfUnits(categories.ENERGYPRODUCTION,false)
+    for _, gen in ipairs(generators) do conduit(site,gen) end
+end
+
+-- Welding on a moving chassis uses local coordinates. Each fabrication
+-- cycle picks its own cadence, then chooses a new point on each pass.
+local function weld(site)
+    coroutine.yield(1)
+    local bp=site:GetBlueprint()
+    local point=_c_CreateEntity(setmetatable({},entity), {})
+    site.welder=point
+    local cadence=math.floor(3+12*Random())
+    while site.welder and not site:BeenDestroyed() do
+        local p=site:GetPosition()
+        local yaw=site:GetHeading()
+        local dx=Random()*bp.SizeX-bp.SizeX/2
+        local y=Random()*bp.SizeY-.25
+        local dz=Random()*bp.SizeZ-bp.SizeZ/2
+        local c,s=math.cos(yaw),math.sin(yaw)
+        Warp(point,{p[1]+(c*dx-s*dz),p[2]+y,p[3]+(s*dx-c*dz)})
+        coroutine.yield(cadence)
+    end
+end
+
+local function lightRail(site,station)
+    local p=station:GetPosition('Rail')
+    local light=site:CreateProjectile(Foundation,0,0,0)
+    light:SetCollision(false)
+    light:SetMaxHealth(1)
+    light:SetHealth(site,1)
+    Warp(light,{p[1],p[2]-site:GetBlueprint().SizeY*.5-.05,p[3]})
+    while not site:BeenDestroyed() and site:GetFractionComplete()<.8 do
+        coroutine.yield(5)
+    end
+    coroutine.yield(1)
+    if not light:BeenDestroyed() then light:Destroy() end
+end
+
+function Dock(site,station)
+    site:AttachBoneTo(-1,station,'Rail')
+    if site:GetBlueprint().BlueprintId==Commanders[1].engineer then
+        ForkThread(weld,site)
+    else
+        ForkThread(lightRail,site,station)
+    end
+end
+
+function Release(site)
+    if site.welder then
+        site.welder:Destroy()
+        site.welder=nil
+    end
+    site:DetachFrom(true)
+end
+
+local function staff(station, spec)
+    coroutine.yield(1)
+    if station:BeenDestroyed() then return end
+    local jobs={spec.engineer}
+    IssueBuildFactory({station},jobs[Random(1,table.getn(jobs))],1)
+    coroutine.yield(9)
+    if station:BeenDestroyed() then return end
+    IssueClearFactoryCommands({station})
+    IssueFactoryRallyPoint({station},station:GetPosition())
+end
+
+function Commission(station)
+    ForkThread(Connect,station)
+    local army=ScenarioInfo.ArmySetup[station:GetAIBrain().Name]
+    local spec=Commanders[army.Faction]
+    if not army.Human and station:GetBlueprint().BlueprintId==spec.land then
+        ForkThread(staff,station,spec)
+    end
+end

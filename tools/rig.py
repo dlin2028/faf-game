@@ -14,10 +14,11 @@ def skeleton():
     return encode(joints)
 
 
-def encode(joints):
+def encode(joints, rotations=None):
     names = bytearray()
     records = bytearray()
     positions = []
+    rotations = rotations or {}
     for name, parent, local in joints:
         name_index = 64 + len(names)
         names.extend(name.encode('ascii')+b'\0')
@@ -25,7 +26,7 @@ def encode(joints):
         xyz = tuple(a+b for a, b in zip(local, origin))
         positions.append(xyz)
         records.extend(pack('<23fIiII', 1,0,0,0, 0,1,0,0, 0,0,1,0,
-                            *(-v for v in xyz),1, *local, 1,0,0,0, name_index, parent, 0,0))
+                            *(-v for v in xyz),1, *local, *rotations.get(name, (1,0,0,0)), name_index, parent, 0,0))
     names.extend(bytes(-len(names) % 16))
     table = 64 + len(names)
     end = table + len(records)
@@ -33,5 +34,22 @@ def encode(joints):
     return header+bytes(16)+names+records
 
 
+def yard(faction):
+    """Two joints. Rail sits at the measured center of a docked engineer.
+
+    Headless normalizes these single-precision rotations on attachment.
+    Keep the small tilt so the build platform faces exactly the same way.
+    """
+    center, tilt = {
+        1: ((0, .89074173, .33470154), 1.7457797e-8),
+        2: ((.00756264, .49511108, .3543445), 5.9604638e-8),
+    }[faction]
+    joints = [('Mill', -1, (0, 0, 0)), ('Rail', 0, center)]
+    return encode(joints, {'Rail': (.7071067, tilt, .7071067, tilt)})
+
+
 if __name__ == '__main__':
-    (Path(__file__).resolve().parents[1]/'lua/marshal.scm').write_bytes(skeleton())
+    destination = Path(__file__).resolve().parents[1] / 'lua'
+    (destination / 'marshal.scm').write_bytes(skeleton())
+    for faction in (1, 2):
+        (destination / f'yard{faction}.scm').write_bytes(yard(faction))
