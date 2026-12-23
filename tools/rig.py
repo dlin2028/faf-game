@@ -40,13 +40,14 @@ def sentry():
 
 
 def pump():
-    """An intake, piston and outlet provide three repair targets."""
-    return encode([
-        ('Foot', -1, (0, 0, 0)),
-        ('Intake', 0, (-.25, .7, .14)),
-        ('Piston', 0, (0, .9, -.28)),
-        ('Outlet', 0, (.25, .7, .14)),
-    ])
+    """Preserve three target choices, all at the center of the hull.
+
+    The Aeon pump has three target slots. Each resolves to the default
+    half-height aim point. Collapsing the list changes the RNG stream.
+    """
+    joints = [('Foot', -1, (0, 0, 0))]
+    joints.extend((port, 0, (0, .7, 0)) for port in ('Intake', 'Piston', 'Outlet'))
+    return encode(joints)
 
 
 def scout(faction):

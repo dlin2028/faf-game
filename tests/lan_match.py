@@ -180,11 +180,8 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
                 audit.extend(['--reference', reference.resolve()])
             subprocess.run(audit, cwd=installs[0], check=True)
         if delta:
-            from delta_duel import verify
-            if not record['ending'] or record['ending']['winner'] != 1:
-                raise ValueError('no Delta commander victory')
-            for i, peer in enumerate((host/'offer', join/'answer')):
-                verify(peer, i, record['ticks'])
+            from delta_duel import verify_battle
+            verify_battle((host/'offer', join/'answer'), record['ticks'], record['ending'])
         if siege:
             from siege import verify
             if not record['ending'] or record['ending']['winner'] != 2:

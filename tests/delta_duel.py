@@ -36,6 +36,18 @@ def verify(folder, seat, ticks):
                 for f in frames for u in f['own']), 'commander never hit')
     require(sum(u[1].endswith('1103') and u[7] == 1 for u in frames[-1]['own']) == 2, 'pump loss')
     print(f'PASS army {seat+1} completed two pumps and six tanks, exceeded its initial mass and fought')
+    return next((f['beat'] for f in frames if not any(
+        u[1].endswith('0001') and u[5] > 0 for u in f['own'])), ticks)
+
+
+def verify_battle(peers, ticks, ending):
+    # HTTP input may land on different ticks between runs. The commander
+    # that dies in the delayed blast can be the winner of the match.
+    require(ending and ticks == ending['decided']+2, 'missing game-over tick')
+    left, right = [verify(peer, i, ticks) for i, peer in enumerate(peers)]
+    require(min(left, right) == ending['decided']-1, 'wrong first commander loss tick')
+    winner = 0 if left == right else 1 if left > right else 2
+    require(ending['winner'] == winner, 'winner contradicts commander deaths')
 
 
 def play(pair, reference, seed, swap):
@@ -50,8 +62,7 @@ def play(pair, reference, seed, swap):
     require(report['ended'] and report['winner'] == (2 if swap else 1), 'expected UEF victory')
     require(report['sources'] == 2 and report['seeds'] == [seed, seed], 'wrong network configuration')
     require([report['pilots'][n]['style'] for n in ('1','2')] == ['delta','delta'], 'wrong pilots')
-    for i, name in enumerate(('offer','answer')):
-        verify(run / name, i, report['ticks'])
+    verify_battle((run / 'offer', run / 'answer'), report['ticks'], report)
     review(run, reference)
     print(f"PASS {pair} Delta Duel, {report['ticks']} ticks, {report['commands']} orders")
 

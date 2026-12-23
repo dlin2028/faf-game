@@ -411,7 +411,7 @@ local vents={uab1101=4,uel0001=3,uab2101=1,uab0101=8,uab0102=5}
 -- health threshold. Both the sockets and the number of plumes matter.
 local exhaust={'smoke','flame','embers','soot'}
 local structureEffects={
-    ueb1103={points=12,count=2},
+    ueb1103={points=12,count=2}, uab1103={points=11,count=2},
     ueb0101={points=22,count=4},
     ueb0102={points=32,count=2},
     uab0101={points=22,count=4,plumes=exhaust},
@@ -548,7 +548,9 @@ function methods:OnKilled(instigator,kind,excess)
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
         ForkThread(release, self, pulse)
     end
-    if bp.BlueprintId=='uab1101' and (excess or 0)<1 then
+    -- A captured structure is a fresh unit without the foundation that
+    -- its builder selected. Only then is a new surface chosen on death.
+    if bp.Physics.FlattenSkirt and not self.pad and (excess or 0)<1 then
         self.pad={pattern=pavings[Random(1,table.getn(pavings))],turn=Random(1,4)}
     end
     ForkThread(salvage.BreakUp,self,bp,excess or 0)

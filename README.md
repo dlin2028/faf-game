@@ -266,6 +266,7 @@ python3 tests/delta_duel.py --pair ir --seed 311 --swap
 python3 tests/delta_duel.py --pair ri --seed 311 --swap
 python3 tests/lan_match.py --delta
 python3 tests/demolition.py
+python3 tests/demolition.py --swap --seed 311
 node tests/delta_browser.mjs ir
 node tests/delta_browser.mjs ri
 ```
@@ -281,9 +282,12 @@ Within each match the peers must agree on every command, tick and result.
 The demolition test sends the defending commander away and destroys the
 entire UEF base. The test checks that both pumps, the Dynamo and Foundry
 vanish and that income returns to the commander alone before it returns
-for the final fight. All four pairings passed 3,573 ticks. Destroying an
-Aeon base with `--swap --seed 311` still diverges at tick 1,743 in mixed
-play. Other build orders and fights on Delta remain experimental.
+for the final fight. All four pairings passed 3,573 ticks. Reversing
+the factions at seed 311 exercises the Aeon pump's aim points and
+damage effects. All four pairings passed 3,576 ticks with an Aeon base
+loss. The separate launcher test derives the winner from the earliest
+commander death in each run and checks the exact result against both
+receipts. Other build orders and fights on Delta remain experimental.
 
 ## March
 
