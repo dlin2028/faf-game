@@ -1,5 +1,9 @@
 # faf-game
 
-It is my understanding that full engine rewrites such as @slightlygrilled are legally independent from GPG IP, but still depend on game assets which are still GPG IP.
+This tree starts a new game data implementation for [scfa-re](https://github.com/Draiget/scfa-re).
+The first playable target is [Switchyard](spec/arena.md), a two-player contest for three substations.
+The [launch fixture](spec/launch.lua) specifies two network players.
 
-If we make our own assets then could we be completely free of GPG IP? Like what FreeDoom has done?
+Read the [source boundaries](spec/independence.md) before contributing.
+The compatibility target is one peer with an installed game and another with independent data.
+A successful custom match alone cannot establish general compatibility with the installed game.

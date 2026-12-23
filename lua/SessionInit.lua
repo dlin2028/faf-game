@@ -1,1 +1,0 @@
--- No extra state in the session VM.

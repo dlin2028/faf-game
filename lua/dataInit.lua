@@ -1,1 +1,0 @@
--- Scenarios use literal values only.

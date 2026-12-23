@@ -1,8 +1,10 @@
-.runs/
-__pycache__/
+.local/
 *.log
+__pycache__/
 .DS_Store
-*.scfareplay
 *.scd
+*.scfareplay
 *.nx2
-node_modules/
+*.exe
+*.dll
+*.dylib
