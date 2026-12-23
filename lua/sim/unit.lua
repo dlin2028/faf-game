@@ -63,7 +63,7 @@ local function assemble(site, builder, width, height, depth)
     local start=single and 0 or 1
     local left = marker(site, Seam, .5*(width*dx+start*tx),0,.5*(depth*dz+start*tz))
     local right = not single and marker(site, Seam, .5*(width*dx-tx),0,.5*(depth*dz-tz))
-    builder.tips={left,right}
+    builder.tips=single and {left} or {left,right}
     ForkThread(scan, site, builder, left, right, dx, dz, width, height, depth)
     if assist then return end
     coroutine.yield(1)

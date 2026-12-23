@@ -40,10 +40,12 @@ def front_armies(run, report):
     print("PASS all 14 allies advanced engineers and both teams built forward defenses")
 
 
-def check(run, reference, style, allies, front=False):
+def check(run, reference, style, allies, front=False, seed=127, swap=False):
     report = json.loads((run / "report.json").read_bytes())
+    factions = [2, 1] if swap else [1, 2]
+    require(report["factions"] == factions and report["seeds"] == [seed, seed], "wrong setup")
     require(
-        report["ended"] and report["winner"] == 1, "expected a complete UEF victory"
+        report["ended"] and report["winner"] == factions.index(1) + 1, "expected a complete UEF victory"
     )
     require(report["differences"] == 0 and report["desync_reports"] == [0, 0], "desync")
     if allies:
@@ -73,7 +75,7 @@ def check(run, reference, style, allies, front=False):
         front_armies(run, report)
 
 
-def launch(pair, style, reference, allies, front=False):
+def launch(pair, style, reference, allies, front=False, seed=127, swap=False):
     command = [
         sys.executable,
         ROOT / "tools/play.py",
@@ -81,6 +83,8 @@ def launch(pair, style, reference, allies, front=False):
         pair,
         "--bot",
         "both",
+        "--seed",
+        str(seed),
         "--style",
         style,
         "--pace",
@@ -91,6 +95,8 @@ def launch(pair, style, reference, allies, front=False):
         "--reference",
         reference,
     ]
+    if swap:
+        command += ["--factions", "2", "1"]
     if front:
         command += ["--front"]
     if allies:
@@ -100,8 +106,8 @@ def launch(pair, style, reference, allies, front=False):
     )
     run = Path(child.stdout.splitlines()[0])
     print(run, flush=True)
-    check(run, reference, style, allies, front)
-    print(f"PASS {pair} {style}", flush=True)
+    check(run, reference, style, allies, front, seed, swap)
+    print(f"PASS {pair} {style} seed {seed} UEF seat {2 if swap else 1}", flush=True)
 
 
 if __name__ == "__main__":
@@ -110,6 +116,8 @@ if __name__ == "__main__":
     parser.add_argument("--pair", choices=["rr", "ii", "dd", "di", "id"])
     parser.add_argument("--allies", choices=["adaptive", "rush"])
     parser.add_argument("--style", choices=["charge", "builder"])
+    parser.add_argument("--seed", type=int, default=127)
+    parser.add_argument("--swap", action="store_true", help="put the UEF pilot in seat two")
     parser.add_argument("--front", action="store_true", help="8v8 with two charge pilots and 14 in-sim bots")
     args = parser.parse_args()
     if args.front:
@@ -120,4 +128,4 @@ if __name__ == "__main__":
 
     for pair in [args.pair] if args.pair else ["ii", "dd" if args.front else "rr", "di", "id"]:
         for style in [args.style] if args.style else ("charge", "builder"):
-            launch(pair, style, args.reference, args.allies, args.front)
+            launch(pair, style, args.reference, args.allies, args.front, args.seed, args.swap)

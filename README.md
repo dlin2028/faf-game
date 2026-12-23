@@ -177,17 +177,24 @@ health and the factory and engineer counts visible to the player.
 
 ```sh
 python3 tests/pilot_matches.py --front
+for pair in id di; do
+    python3 tests/pilot_matches.py --front --pair "$pair" --allies adaptive --seed 91
+    python3 tests/pilot_matches.py --front --pair "$pair" --seed 311 --swap
+done
 python3 tests/lan_match.py --pair id --front
 node tests/duel_browser.mjs di bot front
 ```
 
-The automated match suite uses seed 127, UEF against Aeon, and two
+The default match suite uses seed 127, UEF against Aeon, and two
 charge pilots. It runs `ii`, `dd`, `di` and `id`. Each recorded game
 must finish naturally, report the expected winner, reproduce both pilots'
 decisions and agree on every tick from all 16 perspectives. Every native
 bot must finish a factory, train at least two engineers and advance across
 the map. Each side must start a defense near the opposing commander's base.
 On the tested build UEF won at tick 1,325 and 1,327 ticks were verified.
+Both host directions also passed with Adaptive allies at seed 91 and
+with Rush allies at seed 311 and reversed seats. UEF won from seat two
+in the reversed match. Each run verified 1,327 ticks.
 The browser test captures the battle, an allied base, the strategic view
 and the result along with a WebM recording in its run directory.
 
@@ -196,8 +203,7 @@ Other timings can expose differences in target selection, engineer deaths,
 wreckage and subsequent AI decisions. In development, moving the two
 central starts five units farther back on each side extended the battle
 past the first engineer deaths. Checksums then diverged at tick 1,340.
-A mixed Front run with Adaptive allies and seed 91 first disagreed at
-tick 891. The stock-geometry combat gap also applies to Front. For a separate test
+The stock-geometry combat gap also applies to Front. For a separate test
 with sixteen native bots and no network pilots, see the Delta opening below.
 
 ## Separate players on a trusted LAN
