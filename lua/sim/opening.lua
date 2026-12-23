@@ -39,7 +39,8 @@ local function restart(brain,unit,spec)
     end
     local released=brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
     if not released then coroutine.yield(10) end
-    if not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain) then
+    local recovery=not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
+    if recovery and brain.buildPriority~=100 then
         local jobs={spec.generator}
         local origin=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
         local at={origin[1],origin[3]+3,0}
@@ -51,11 +52,14 @@ local function restart(brain,unit,spec)
         end)
         return
     end
-    if not urgent and not released then coroutine.yield(50) end
+    if not urgent and not released and not recovery then coroutine.yield(50) end
     if not possible() then return end
-    if factoryReady() and not industry.HasSurplus(brain) then return end
-    local count=brain.buildPriority==100 and 2 or 3
-    local id=Random(1,count)==2 and spec.air or spec.land
+    if not recovery and factoryReady() and not industry.HasSurplus(brain) then return end
+    local choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
+    -- An air opening with a single surviving yard first restores
+    -- ground production. Other rebuilds can pick either yard.
+    if recovery then choices={spec.land} end
+    local id=choices[Random(1,table.getn(choices))]
     ForkThread(function()
         local home=unit:GetPosition()
         local slots={{'Factory'},{-1,2,0},{3,2,0},{-5,4,0},{7,-2,0}}

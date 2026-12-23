@@ -125,8 +125,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if not 20 <= args.delay <= 100:
         parser.error("choose an opening beat from 20 through 100")
-    if args.front and (args.seed != 127 or not 26 <= args.delay <= 39):
-        parser.error("Front regression covers Rush 127, opening beats 26–39")
+    if args.front and (args.seed not in (127, 91) or not 26 <= args.delay <= 39):
+        parser.error("Front regression covers Rush 127 and Adaptive 91, opening beats 26–39")
     if args.teams and args.seed not in (127, 91):
         parser.error("team regression covers Rush 127 and Adaptive 91")
     for pair in [args.pair] if args.pair else ("ii", "rr", "ir", "ri"):

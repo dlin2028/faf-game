@@ -361,10 +361,11 @@ and no player orders. The default pairing needs no reference installation.
 ```sh
 python3 tools/play.py --march --front --opponent rush
 python3 tools/play.py --pair ir --march --front --opponent rush
+python3 tools/play.py --pair ri --march --front --opponent adaptive --allies adaptive --seed 91
 ```
 
-For the tested assault, leave the defaults at Rush, seed 127 and UEF
-versus Aeon. At 00:03, right-click just east of the minimap center
+The tested assaults use UEF versus Aeon with Rush on seed 127 or
+Adaptive on seed 91. At 00:03, right-click just east of the minimap center
 (65.5, 64.5). Your commander moves into range and fires automatically.
 Watch for an enemy engineer building a Sentry near your starting point.
 Allied engineers salvage wrecks while factories start scouts and tanks.
@@ -372,14 +373,17 @@ The first commander loss ends the game.
 
 ```sh
 python3 tests/native_duel.py --front
+python3 tests/native_duel.py --front --seed 91
 node tests/duel_browser.mjs ir march native front
 node tests/duel_browser.mjs ri march native front
 ```
 
 The network test checks the human order, all sixteen army views in
 both recordings, support production, mass recovery and the reactor
-blast. All four pairings reached the same UEF victory at tick 1373.
-This is one early assault. The radar project and Sentry cover initial
+blast. All four pairings reached the same UEF victory at tick 1373
+with Rush and tick 1363 with Adaptive. The Adaptive match includes a
+replacement engineer claiming a new site after a forward party dies.
+These tests cover one early assault. The radar project and Sentry cover initial
 construction only. Moving farther into the enemy base, delaying the
 attack or changing AI profiles can still desync. One alternate route
 also triggered a Lua error in a reference-only match.

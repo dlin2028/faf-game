@@ -166,7 +166,7 @@ local function probe(brain,unit,spec)
         return gather(brain,unit)
     end
     brain.advanceParties=(brain.advanceParties or 0)+1
-    brain.claimed[target.name]=true
+    brain.claimed[target.name]=unit
     brain.outpost=brain.outpost or target.position
     local x,z=target.position[1],target.position[3]
     local gun,plant={{'Battery'}},{{'Workshop'}}
@@ -367,10 +367,11 @@ local function produce(station,brain,spec)
     if station:BeenDestroyed() then return end
     local hands=brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)-(brain.advanceParties or 0)
     local orders={hands>=3 and spec.scout or spec.engineer}
-    -- Contact adds armor to the production draw when both budgets allow it.
+    -- Contact promotes armor above scouting, but it still competes
+    -- with engineers when the crew is below its target strength.
     local mass,energy=efficiency(brain)
     if brain.hostile and mass>=.7 and energy>=1.05 then
-        if hands>=3 and mass>=.9 and energy>=1.1 then orders={} end
+        if hands>=3 then orders={} end
         table.insert(orders,spec.tank)
     end
     IssueBuildFactory({station},orders[Random(1,table.getn(orders))],1)
@@ -405,6 +406,19 @@ function Deploy(unit,station)
         (station.delivered==1 or (station.delivered==2 and nextBase(brain))))
     if table.getn(brain.expansion or {})>0 then
         local base=nextBase(brain)
+        -- A lost advance party frees its worker slot. Keep its marker
+        -- reserved and send the replacement to the next unclaimed site.
+        if base and brain.advanceParties and station.delivered>2 and
+           brain:GetThreatAtPosition(base.position,2,true,'StructuresNotMex')<=0 then
+            local active=0
+            for _,worker in pairs(brain.claimed) do
+                if not worker:BeenDestroyed() and worker:GetHealth()>0 then active=active+1 end
+            end
+            if active<brain.advanceParties then
+                brain.advanceParties=active
+                explore=true
+            end
+        end
         -- When the only forward site is contested, keep the first
         -- engineer in reserve. A second site permits a patrol instead.
         if base and not brain.outpost and not nextBase(brain,base.name) and

@@ -423,6 +423,7 @@ function methods:OnHealthChanged(now, before)
     local layer = {}
     self.scars[before] = layer
     local variants = (factory and factory.plumes) or (bp.BlueprintId=='uab2101' and plumes[.50]) or plumes[before]
+    if bp.BlueprintId=='uab1101' and before==.5 then variants=exhaust end
     local count = factory and factory.count or (vehicle and 1 or 2)
     -- The lowest band on an Aeon land yard emits three plumes per
     -- damaged socket. Each vent choice advances the simulation RNG.
