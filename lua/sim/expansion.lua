@@ -128,6 +128,7 @@ local function probe(brain,unit,spec)
     if (brain.advanceParties or 0)>=2 then return gather(brain,unit) end
     brain.advanceParties=(brain.advanceParties or 0)+1
     brain.claimed[target.name]=true
+    brain.outpost=brain.outpost or target.position
     local x,z=target.position[1],target.position[3]
     local gun,plant={{'Battery'}},{{'Workshop'}}
     for d=1,5,2 do
@@ -294,35 +295,67 @@ function Survey(brain)
     if not brain.samples then ForkThread(monitor,brain) end
 end
 
+-- At a resource-poor base the first two engineers form advance parties.
+-- Give the home crew a full economy sample before committing to a tower.
+local function defend(brain,unit,spec)
+    coroutine.yield(50)
+    if unit:BeenDestroyed() then return end
+    local mass,energy=efficiency(brain)
+    if mass<.8 or energy<1.05 then return end
+    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    local sites={{home[1],home[3]+3,0}}
+    local pos=sites[Random(1,table.getn(sites))]
+    IssueClearCommands({unit})
+    unit.forwardSite=pos
+    brain:BuildStructure(unit,spec.flak,pos,false)
+    continueBuild(brain,unit,spec.flak)
+end
+
+local function produce(station,brain,spec)
+    if station:BeenDestroyed() then return end
+    local orders={(brain.tenders or 0)>=3 and spec.scout or spec.engineer}
+    -- Contact adds armor to the production draw when both budgets allow it.
+    local mass,energy=efficiency(brain)
+    if brain.hostile and mass>=.7 and energy>=1.05 then
+        table.insert(orders,spec.tank)
+    end
+    IssueBuildFactory({station},orders[Random(1,table.getn(orders))],1)
+end
+
+local function restock(station,brain,spec,explore)
+    coroutine.yield(20)
+    if explore then
+        produce(station,brain,spec)
+    else
+        -- Schedule a second factory check after rollout. A single longer
+        -- sleep changes the draw order relative to other working factories.
+        ForkThread(function()
+            coroutine.yield(20)
+            produce(station,brain,spec)
+        end)
+    end
+end
+
 function Deploy(unit,station)
     local brain=station:GetAIBrain()
     local army=ScenarioInfo.ArmySetup[brain.Name]
     if army.Human then return end
     station.delivered=(station.delivered or 0)+1
     local spec=Commanders[army.Faction]
-    if unit:GetBlueprint().BlueprintId==spec.tank then return end
     local recon=unit:GetBlueprint().BlueprintId==spec.scout
     if recon then
         brain.recon=unit
-    elseif station.delivered>3 and table.getn(brain.expansion or {})>0 then return end
+    end
     -- Send up to two advance parties when the survey found no deposits.
     local explore=table.getn(brain.expansion or {})==0 or (army.AIPersonality~='easy' and
         (station.delivered==1 or (station.delivered==2 and nextBase(brain))))
-    if explore and not recon then
-        local plans={task}
-        ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
-    end
-    ForkThread(function()
-        coroutine.yield(explore and 20 or 39)
-        if station:BeenDestroyed() then return end
-        -- A forward party is no longer part of the local construction crew.
-        local orders={(brain.tenders or 0)>=3 and spec.scout or spec.engineer}
-        -- A detected surface threat adds armor to the same draw as the
-        -- usual production order if both budgets can support it.
-        local mass,energy=efficiency(brain)
-        if brain.hostile and mass>=.7 and energy>=1.05 then
-            table.insert(orders,spec.tank)
+    if unit:GetBlueprint().BlueprintId==spec.engineer then
+        if explore then
+            local plans={task}
+            ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
+        elseif station.delivered==3 then
+            ForkThread(defend,brain,unit,spec)
         end
-        IssueBuildFactory({station},orders[Random(1,table.getn(orders))],1)
-    end)
+    end
+    ForkThread(restock,station,brain,spec,explore)
 end

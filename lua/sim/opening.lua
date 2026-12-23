@@ -118,9 +118,52 @@ function OpenBase(brain, unit, spec)
     ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec,easy)
 end
 
+-- An idle commander can answer a call from the advance party. Match
+-- the enemy structure survey to sectors with friendly construction, then
+-- rank those sectors again by current total threat. The survey is stale
+-- by the time a response is issued, especially after a builder is lost.
+local function distress(brain,unit)
+    local p=unit:GetPosition()
+    local nearby=false
+    local best,level=nil,1
+    for _,structure in ipairs(brain:GetListOfUnits(categories.STRUCTURE,false)) do
+        local pos=structure:GetPosition()
+        local x=32*math.floor(pos[1]/32+.5)-16
+        local z=32*math.floor(pos[3]/32+.5)-16
+        local dx,dz=x-p[1],z-p[3]
+        if dx*dx+dz*dz<35*35 then
+            for _,report in ipairs(brain.enemyBases or {}) do
+                if report[1]==x and report[2]==z and report[3]>1 then nearby=true end
+            end
+        end
+        local threat=brain:GetThreatAtPosition({x,0,z},0,true,'Overall')
+        if threat>level then
+            level=threat
+            best={x,GetSurfaceHeight(x,z),z}
+        end
+    end
+    if nearby then return best end
+end
+
+local function respond(brain,unit)
+    while true do
+        coroutine.yield(70)
+        if unit:BeenDestroyed() then return end
+        if brain.outpost and unit.freeAt and GetGameTick()>=unit.freeAt and unit:IsIdleState() then
+            local site=distress(brain,unit)
+            if site then
+                IssueClearCommands({unit})
+                IssueAggressiveMove({unit},site)
+                IssueMove({unit},brain.outpost)
+            end
+        end
+    end
+end
+
 function WatchBase(brain, unit)
     local p = unit:GetPosition()
     local origin = {p[1],0,p[3]}
+    ForkThread(respond,brain,unit)
     coroutine.yield(10)
     while not unit:BeenDestroyed() do
         brain.enemyBases = brain:GetThreatsAroundPosition(origin,16,true,'StructuresNotMex')
@@ -155,8 +198,10 @@ function Alert(brain,unit)
                     site.retried=true
                     ForkThread(resume,unit,site)
                 end
+                unit.freeAt=GetGameTick()+3
                 if brain:GetThreatAtPosition(foe:GetPosition(),1,true,'AntiSurface')<limit then
                     -- End the engagement after the five-second defense interval.
+                    unit.freeAt=GetGameTick()+52
                     coroutine.yield(50)
                     if unit:BeenDestroyed() then return end
                     group:Stop()

@@ -126,6 +126,15 @@ end
 
 local foundry = import('/lua/sim/foundry.lua')
 
+local foundations = {
+    uab2101=true, uab2104=true, uab1101=true, uab1103=true, uab0101=true, uab0102=true,
+}
+local extents = {
+    ueb2101={1.1,1.15,1.1}, ueb2104={1.1,1.15,1.1},
+    ueb1101={1,.75,1}, ueb1103={1.25,1.25,1.25},
+    ueb0101={5,4.5,5.45}, ueb0102={5.5,4.5,5.5},
+}
+
 function methods:OnStartBuild(site)
     self.underway=site
     self.forwardSite=nil
@@ -142,11 +151,10 @@ function methods:OnStartBuild(site)
     local id = site:GetBlueprint().BlueprintId
     if EntityCategoryContains(categories.FACTORY,self) then
         foundry.Dock(site,self)
-    elseif id == 'uab2101' or id == 'uab1103' or id == 'uab1101' or id == 'uab0101' or id == 'uab0102' then
+    elseif foundations[id] then
         ForkThread(base, site, self)
-    elseif id == 'ueb2101' or id == 'ueb1103' or id == 'ueb1101' or id == 'ueb0101' or id == 'ueb0102' then
+    elseif extents[id] then
         self.project = site
-        local extents = {ueb2101={1.1,1.15,1.1}, ueb1103={1.25,1.25,1.25}, ueb1101={1,.75,1}, ueb0101={5,4.5,5.45}, ueb0102={5.5,4.5,5.5}}
         ForkThread(assemble, site, self, unpack(extents[id]))
     end
 end
@@ -348,15 +356,21 @@ end
 -- Small chassis expose one damage group. The number of possible
 -- attachment points includes emitters omitted by the headless rigs.
 local damagePoints={uel0105=13,ual0105=11,ueb2101=4,uab2101=4}
-local vents={uel0001=3,uab2101=1}
+local vents={uel0001=3,uab2101=1,uab0101=8,uab0102=5}
+-- A funding change can take a factory under construction below a
+-- health threshold. Both the sockets and the number of plumes matter.
+local exhaust={'smoke','flame','embers','soot'}
+local factoryEffects={
+    ueb0102={points=32,count=2},
+    uab0101={points=22,count=4,plumes=exhaust},
+    uab0102={points=24,count=2,plumes=exhaust},
+}
 local plumes = {
     [0.75] = {'smoke'}, [0.50] = {'smoke','flame','embers'}, [0.25] = {'flame','embers'},
 }
 function methods:OnHealthChanged(now, before)
     local bp = self:GetBlueprint()
-    -- An unfinished air factory can cross a health band when funding
-    -- changes. Its 32 damage points are independent of the render mesh.
-    local factory=bp.BlueprintId=='ueb0102'
+    local factory=factoryEffects[bp.BlueprintId]
     local points=damagePoints[bp.BlueprintId]
     local vehicle=points or EntityCategoryContains(categories.SCOUT+categories.DIRECTFIRE,self)
     if bp.Defense.ArmorType != 'Pilot' and not factory and not vehicle then return end
@@ -365,10 +379,12 @@ function methods:OnHealthChanged(now, before)
     if not plumes[before] then return end
     local layer = {}
     self.scars[before] = layer
-    for n=1,(vehicle and 1 or 2) do
-        local variants=bp.BlueprintId=='uab2101' and plumes[.50] or plumes[before]
+    local variants = (factory and factory.plumes) or (bp.BlueprintId=='uab2101' and plumes[.50]) or plumes[before]
+    local count = factory and factory.count or (vehicle and 1 or 2)
+    local sockets = factory and factory.points or points or self:GetBoneCount()
+    for n=1,count do
         local group = Random(1,2) == 1 and variants or {'sparks'}
-        local joint = Random(1,factory and 32 or points or self:GetBoneCount()) - 1
+        local joint = Random(1,sockets) - 1
         for _,effect in ipairs(group) do
             local options=vents[bp.BlueprintId]
             local vent=options and Random(1,options) or nil

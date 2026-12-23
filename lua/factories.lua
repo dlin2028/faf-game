@@ -69,6 +69,22 @@ function registerIndustry(faction)
         Physics={MotionType='RULEUMT_None',BuildOnLayerCaps={LAYER_Land=true},
                  FlattenSkirt=false,SkirtOffsetX=0,SkirtOffsetZ=0,SkirtSizeX=1,SkirtSizeZ=1},
     }
+
+    RegisterUnitBlueprint {
+        BlueprintId=Commanders[faction].flak,Source='/lua/factories.lua',
+        Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','LAND','DEFENSE','ANTIAIR',
+                    'TECH1','SELECTABLE','VISIBLETORECON','INDUSTRY'..faction},
+        Defense={ArmorType='Building',MaxHealth=1200,Health=1200,AirThreatLevel=3,EconomyThreatLevel=3},
+        Economy={BuildCostEnergy=2000,BuildCostMass=200,BuildTime=250},
+        StrategicIconName='icon_structure1_antiair',
+        General={UnitName='Watchtower',Category='Defense'},
+        Intel={VisionRadius=24},
+        CollisionOffsetY=uef and -.6 or -.45,
+        SizeX=width,SizeY=uef and 1.35 or 1.2,SizeZ=width,
+        Footprint={SizeX=1,SizeZ=1},
+        Physics={MotionType='RULEUMT_None',BuildOnLayerCaps={LAYER_Land=true},
+                 FlattenSkirt=false,SkirtOffsetX=0,SkirtOffsetZ=0,SkirtSizeX=1,SkirtSizeZ=1},
+    }
     local scout='/lua/scout'..faction..'_mesh'
     RegisterMeshBlueprint {
         BlueprintId=scout,Source=scout..'.bp',

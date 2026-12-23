@@ -55,6 +55,7 @@ function scatter(scene,geometry,instances,shadows) {
   mesh.castShadow=shadows;
   mesh.receiveShadow=true;
   scene.add(mesh);
+  return mesh;
 }
 export function terrain(scene,extent=128) {
   flat=extent===256;
@@ -107,11 +108,29 @@ export function terrain(scene,extent=128) {
       stones.push([xx,height(xx,zz),zz,s*1.4,s*.84,s,random()*3,tint([0x7c776e,0x72645c,0x8a8076])]);
     }
   }
-  scatter(scene,new T.CylinderGeometry(.8,1,1,5),trunks,true);
-  scatter(scene,new T.ConeGeometry(1,1,7),forest,true);
-  scatter(scene,new T.DodecahedronGeometry(1),stones,true);
-  scatter(scene,new T.IcosahedronGeometry(1),bushes,true);
+  const scenery=[
+    scatter(scene,new T.CylinderGeometry(.8,1,1,5),trunks,true),
+    scatter(scene,new T.ConeGeometry(1,1,7),forest,true),
+    scatter(scene,new T.DodecahedronGeometry(1),stones,true),
+    scatter(scene,new T.IcosahedronGeometry(1),bushes,true),
+  ];
   scatter(scene,new T.ConeGeometry(1,1,3),grass,false);
+  // The forest is decorative. Clear it only after observing a new site,
+  // so the ground never reveals hidden construction to the other player.
+  const removed=new T.Matrix4().makeScale(0,0,0);
+  ground.userData.clearSite=(x,z,radius)=>{
+    for(const mesh of scenery) {
+      const matrix=mesh.instanceMatrix;
+      let changed=false;
+      for(let i=0;i<mesh.count;i++) {
+        const offset=i*16;
+        if(abs(matrix.array[offset+12]-x)>radius || abs(matrix.array[offset+14]-z)>radius) continue;
+        mesh.setMatrixAt(i,removed);
+        changed=true;
+      }
+      if(changed) matrix.needsUpdate=true;
+    }
+  };
   return ground;
 }
 
@@ -365,6 +384,29 @@ export function sentry(team) {
 }
 
 
+export function watchtower(team) {
+  const root=new T.Group(),steel=0x455562,base=0x192b36,ivory=0xdedbcc;
+  axle(root,base,0,.12,0,.56,.25,.56);
+  axle(root,team,0,.29,0,.49,.1,.49);
+  axle(root,steel,0,.56,0,.33,.46,.33);
+  axle(root,ivory,0,.76,0,.38,.095,.38);
+  axle(root,base,0,.88,0,.3,.18,.3);
+  for(const side of [-1,1]) {
+    const pod=new T.Group();
+    pod.position.set(side*.24,.98,.05);
+    pod.rotation.x=-PI*.29;
+    box(pod,team,0,0,0,.28,.29,.6);
+    box(pod,steel,0,0,.29,.24,.245,.11);
+    for(const x of [-.059,.059]) {
+      axle(pod,ivory,x,0,.477,.046,.37,.046).rotation.x=PI/2;
+      axle(pod,base,x,0,.653,.057,.063,.057).rotation.x=PI/2;
+    }
+    root.add(pod);
+  }
+  box(root,0x8afffa,0,1.135,-.12,.16,.058,.21);
+  return root;
+}
+
 export function pump(team) {
   const root=new T.Group(),steel=0x40515a,dark=0x1c2b33,silver=0xe4e1cb;
   axle(root,dark,0,.09,0,.74,.18,.74);
@@ -420,6 +462,7 @@ export function strategicIcon(kind,tint) {
       contact:'M48 6 90 48 48 90 6 48Z',
       engineer:'M8 48 48 8 88 48 48 88Z',
       generator:'M15 12H81V84H15Z',
+      watchtower:'M48 5 91 60 74 85H22L5 60Z',
       sentry:'M48 6 92 84H4Z',
       pump:'M48 4 86 26V70L48 92 10 70V26Z'
     };
@@ -431,6 +474,7 @@ export function strategicIcon(kind,tint) {
       contact:'M30 39Q30 26 48 26Q66 26 66 39L53 55H43V49L54 38H42V39ZM42 60H54V71H42Z',
       engineer:'M40 26H56V40H70V56H56V70H40V56H26V40H40Z',
       generator:'M50 20H69L52 42H68L35 77 42 54H29Z',
+      watchtower:'M24 56 48 28 72 56V73L48 48 24 73Z',
       sentry:'M40 38H56V68H40Z',
       pump:'M34 36H62V61H34Z'
     };

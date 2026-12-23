@@ -14,6 +14,8 @@ const armor=process.argv.includes('armor');
 const engage=process.argv.includes('engage');
 const solo=process.argv.includes('bot');
 const front=process.argv.includes('front');
+const watch=process.argv.includes('watch');
+if(watch) assert.ok(front && march && !solo && !engage);
 const teams=front || process.argv.includes('teams');
 if(armor) assert.ok(march && solo && !teams && !engage);
 if(march) assert.ok(!rally && !pair.includes('d'));
@@ -21,7 +23,7 @@ if(raid) assert.ok(!solo && !teams && !engage);
 if(rally) assert.ok(!raid && !engage && !pair.includes('d'));
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
-const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',raid || armor?'2550':'1850','--pace',raid?'32':'26',...(rally?['--rally']:march?['--march']:[]),...(solo?['--bot','2']:[]),...(armor?['--style','armor']:[]),...(front?['--front']:teams?['--allies','adaptive']:[])],
+const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',watch?'2750':raid || armor?'2550':'1850','--pace',raid?'32':'26',...(rally?['--rally']:march?['--march']:[]),...(solo?['--bot','2']:[]),...(armor?['--style','armor']:[]),...(front?['--front']:teams?['--allies','adaptive']:[])],
   {stdio:['ignore','pipe','inherit']});
 const done=once(child,'close');
 const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
@@ -50,6 +52,22 @@ try {
     assert.equal(await one.locator('.ident b').textContent(),front?'RALLY FRONT':'RALLY');
   }
   if(front) await one.waitForFunction(()=>document.querySelector('#time').textContent==='00:03');
+  if(watch) {
+    // Follow construction and the first engineering party on the west flank.
+    const at=stamp=>one.waitForFunction(time=>document.querySelector('#time').textContent>=time,stamp);
+    await mapClick(one,13,'left',49);
+    await at('00:42');
+    await one.screenshot({path:run+'/works.png'});
+    await at('01:11');
+    await one.mouse.move(640,400);
+    await one.mouse.wheel(0,900);
+    await mapClick(one,40,'left',54);
+    await at('01:38');
+    await one.screenshot({path:run+'/columns.png'});
+    await one.mouse.wheel(0,-900);
+    await mapClick(one,46.5,'left');
+    await at('01:59');
+  }
   const battleZ=raid?77.5:64.5;
   if(raid) {
     const both=fn=>Promise.all(pages.map(fn));
@@ -131,6 +149,14 @@ try {
     await one.mouse.wheel(0,310);
     await one.waitForTimeout(2000);
     await one.screenshot({path:run+'/ally.png'});
+    if(watch) {
+      await mapClick(one,14,'left',20);
+      await one.mouse.move(640,400);
+      await one.mouse.wheel(0,-820);
+      await one.waitForTimeout(2000);
+      await one.screenshot({path:run+'/watchtower.png'});
+      await one.mouse.wheel(0,820);
+    }
     if(front) {
       await one.mouse.move(640,400);
       for(let i=0;i<6;i++) await one.mouse.wheel(0,300);
@@ -167,6 +193,12 @@ try {
   }
   assert.equal(report.bots??0,front?14:teams?2:0);
   assert.equal(report.winner,1);
+  if(watch) {
+    const views=(await readFile(run+'/offer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
+    assert.ok(report.ticks>2350);
+    assert.ok(views.some(v=>v.contacts.some(u=>u[1]==='ueb2104')));
+    assert.ok(views.some(v=>v.contacts.some(u=>u[1]==='uel0201')));
+  }
   if(armor) {
     assert.deepEqual(report.pilots[2].decisions.map(d=>d.reason),
       ['base','reinforce','reinforce','sortie','sortie','advance']);

@@ -410,6 +410,45 @@ unit observations and does not draw the individual simulation fragments.
 The original walking animation also affects Front. Use March Front for moving combat. For a separate test
 with sixteen native bots and no network pilots, see the Delta opening below.
 
+### Longer March Front games
+
+![An allied Watchtower site beside four generators and a Foundry](docs/watchtower.png)
+
+The central players wait while their fourteen native Rush allies expand.
+Both sides use the March walk cycle. Only the two central armies get an
+external order. The test issues one move per seat and checks the outcome,
+all army views and every tick of both recordings.
+
+```sh
+python3 tests/watch.py
+python3 tests/watch.py --response --pair ir
+python3 tests/watch.py --response --pair ri
+node tests/duel_browser.mjs ir march front watch
+```
+
+At seed 127, waiting until beat 1,190 let eleven armies start a Watchtower.
+Armies 9, 10 and 12 had insufficient resources. The funded bases deployed
+engineers or tanks and started another round of engineer production.
+UEF won on tick 2,471. All four pairings reproduced all 2,473 ticks.
+The number of tanks can change between games as the network moves
+land on different ticks. Within a game both peers must make identical
+choices. The browser test uses strategic map clicks and captures the
+allied construction sites and the final result.
+
+With `--response`, the central players advance at beat 370. The nearby
+builders survive longer and keep spending the available mass. No army
+starts a Watchtower. After local combat the eighth commander moves west
+in response to an alert. Both mixed directions reproduced all 1,653 ticks.
+
+These tests cover construction of the towers. They finish before the
+towers are complete. The client receives progress for the player's own
+buildings. Allied sites appear at full height from the start. Air combat and operational defense guns are missing.
+The response handles one idle commander and one forward rally point.
+Repeated calls involving multiple bases or an engineer already on the
+move can still diverge. Two reference recordings with advances at beats
+905 and 985 exposed differences in those orders. Avoid relying on this
+opening for unrestricted 8v8 play.
+
 ### Rally Front with original commander geometry
 
 Combine `--rally` and `--front` on both launchers. The central pair
