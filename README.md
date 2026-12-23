@@ -549,10 +549,41 @@ node tests/duel_browser.mjs ir march native front breach
 node tests/duel_browser.mjs ri march native front breach
 ```
 
-These two moves cover specific early attacks. A later move to the
-same point on beat 65 still diverges at tick 266. Other routes and
-AI profiles can also desync. The radar project and Sentry cover initial
-construction only. One alternate route triggered a Lua error in a
+#### Varying the attack time
+
+Waiting changes which generation sites survive, where the support
+engineers work and when the first commander falls. The table follows
+the same move to (78.5, 64.5) on March Front, Rush seed 127. The test
+waits for the specified beat on both peers before sending the order.
+The next column comes from the native order log. A busy machine may
+deliver the order on a later beat.
+
+| Test delay | Order issued | UEF victory | Ticks checked | Enemy generator HP before the blast |
+| --- | --- | --- | --- | --- |
+| 59 | 65 | 1,374 | 1,376 | None left |
+| 93 | 99 | 1,418 | 1,420 | 140 |
+| 110 | 116 | 1,435 | 1,437 | None left |
+| 141 | 147 | 1,459 | 1,461 | 65.2 |
+
+```sh
+python3 tests/native_duel.py --front --breach --delay 59
+python3 tests/native_duel.py --front --breach --delay 93
+python3 tests/native_duel.py --front --breach --delay 110
+python3 tests/native_duel.py --front --breach --delay 141
+node tests/duel_browser.mjs ir march native front breach late
+node tests/duel_browser.mjs ri march native front breach late
+```
+
+With the attack issued on beat 65 the opponent tries to build a factory
+before completing its first generator. The attack on beat 116 opens an
+outpost site near the opposing start. Support armies survey it and
+issue construction orders before the match ends.
+
+These checks cover particular timings. In a replay of a reference
+match with the move issued on beat 119, the independent simulation
+diverged on tick 1,326. An order issued on beat 123 diverged on tick
+1,399. The radar project and Sentry cover initial construction only.
+One alternate route triggered a Lua error in a
 reference-only match.
 
 ## Rally deployment

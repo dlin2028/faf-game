@@ -165,7 +165,7 @@ local function gather(brain,unit,patrol)
     end
 end
 
-local function probe(brain,unit,spec)
+local function probe(brain,unit,spec,scan)
     local target=nextBase(brain)
     if not target then return end
     if (brain.advanceParties or 0)>=2 or (table.getn(brain.expansion or {})>0 and
@@ -178,6 +178,9 @@ local function probe(brain,unit,spec)
     -- Distance here is squared and measured between base centers.
     -- The air opening draws between two expansion schedules. Both
     -- start with a sentry, but the scouting rounds have different phases.
+    if scan then
+        brain.enemyBases=brain:GetThreatsAroundPosition(target.position,16,true,'StructuresNotMex')
+    end
     local adaptive=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='adaptive'
     local varied=brain.buildPriority==100 or adaptive
     local draw=Random(1,varied and 2 or 1)
@@ -346,7 +349,7 @@ local function expand(unit,spec)
     end)
 end
 
-local function task(unit,spec)
+local function task(unit,spec,scan)
     local brain=unit:GetAIBrain()
     local survey=brain.mine~=false or ((brain.advanceParties or 0)>=2 and brain.distant)
     local pumping=survey and prospect(brain,unit,spec)
@@ -356,7 +359,7 @@ local function task(unit,spec)
             expand(unit,spec)
         end
     else
-        probe(brain,unit,spec)
+        probe(brain,unit,spec,scan)
     end
     local job=pumping and spec.extractor or spec.guard
     if unit.forwardSite then
@@ -373,6 +376,23 @@ function Survey(brain)
     if not brain.samples then ForkThread(monitor,brain) end
 end
 
+-- A blocked enemy start can become a viable outpost while a worker
+-- is rolling out or waiting for another assignment.
+local function vacant(brain)
+    if brain.advanceParties or brain.outpost or brain.mine or table.getn(brain.expansion or {})==0 then return false end
+    local target=nextBase(brain)
+    return target and brain:GetThreatAtPosition(target.position,2,true,'StructuresNotMex')<=0
+end
+
+local function dispatch(brain,unit,spec)
+    local jobs={probe}
+    local first=jobs[Random(1,table.getn(jobs))]
+    ForkThread(function()
+        first(brain,unit,spec,true)
+        continueBuild(brain,unit,spec.guard)
+    end)
+end
+
 local function reserveYard(brain,unit,id,at,delay)
     unit.reserved=GetGameTick()
     unit.towerPlan=id
@@ -384,6 +404,18 @@ local function reserveYard(brain,unit,id,at,delay)
     if delay then coroutine.yield(60) end
     if delay and (unit:BeenDestroyed() or unit:IsUnitState('Building')) then return end
     continueBuild(brain,unit,id)
+    if delay then
+        -- Finishing a reclaim already schedules its own path check.
+        if not unit.cleared and table.getn(unit:GetCommandQueue())>0 then
+            ForkThread(continueBuild,brain,unit,id)
+        end
+        coroutine.yield(5)
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
+        if vacant(brain) then
+            unit.forwardSite=nil
+            ForkThread(dispatch,brain,unit,Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction])
+        end
+    end
 end
 
 -- Idle builders recheck the footprint from their current position.
@@ -465,7 +497,7 @@ local function workshop(brain,unit,id,reserve)
         local at=brain:FindPlaceToBuild('Workshop',id,{slots},false,unit)
         if at then return reserveYard(brain,unit,id,at,not reserve) end
     end
-    local slots={{'Workshop'},{-1,-8,0},{-3,-8,0},{-1,8,0},{7,0,0},{-9,0,0},{-3,-12,0}}
+    local slots={{'Workshop'},{-1,-8,0},{-3,-8,0},{-1,8,0},{7,0,0},{-9,0,0},{-3,-12,0},{13,2,0}}
     if reserve and brain:GetCurrentUnits(categories.FACTORY)>0 then table.insert(slots,2,{-3,4,0}) end
     local offset=brain:FindPlaceToBuild('Workshop',id,{slots},true,unit,nil,here[1],here[3])
     if offset then
@@ -482,10 +514,11 @@ end
 
 local function chooseYard(brain,unit,jobs)
     if table.getn(jobs)>1 and table.getn(brain:GetListOfUnits(categories.FACTORY*categories.LAND,false))>1 then
-        -- With another ground factory under construction the only
-        -- remaining assignment is air. Run it after active reclaimers.
-        local air={jobs[2]}
-        local id=air[Random(1,table.getn(air))]
+        -- Reserve the hangar only once. Run the remaining assignment
+        -- after the active reclaimers have checked their targets.
+        local hangar=table.getn(brain:GetListOfUnits(categories.FACTORY*categories.AIR,false))>0
+        jobs={hangar and jobs[1] or jobs[2]}
+        local id=jobs[Random(1,table.getn(jobs))]
         ForkThread(function() ForkThread(workshop,brain,unit,id,true) end)
         return
     end
@@ -498,15 +531,21 @@ local function defend(brain,unit,spec)
     if unit:BeenDestroyed() then return end
     local easy=ScenarioInfo.ArmySetup[brain.Name].AIPersonality=='easy'
     local mass,energy=efficiency(brain)
+    if not easy and vacant(brain) then return dispatch(brain,unit,spec) end
     if easy and addHangar(brain) then
         return chooseYard(brain,unit,{spec.air})
     end
-    if mass>1.5 and energy>1.1 and not easy then
+    if mass>1.5 and energy>1.1 and not easy and (CanRetry(brain) or brain.advanceParties) then
         return chooseYard(brain,unit,brain.buildPriority==100 and {spec.land} or {spec.land,spec.air})
     end
     if needsPower(brain) then
         local plans={reinforce}
-        ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec)
+        local power=plans[Random(1,table.getn(plans))]
+        if brain:GetCurrentUnits(categories.FACTORY)==1 and brain.hostile then
+            ForkThread(function() ForkThread(power,brain,unit,spec) end)
+        else
+            ForkThread(power,brain,unit,spec)
+        end
         return
     end
     if not easy and mass>=.8 and energy>=1.05 then
@@ -739,13 +778,21 @@ function Deploy(unit,station)
         local easy=army.AIPersonality=='easy'
         local mass,energy=efficiency(brain)
         local yards=brain:GetCurrentUnits(categories.FACTORY)
-        local radar=brain.advanceParties==1 and brain.basePriority==100 and
+        local homeRadar=not easy and not brain.advanceParties and mass>.9 and energy>1.2 and
+                        not CanRetry(brain) and brain:GetEconomyIncome('ENERGY')>15
+        local radar=homeRadar or brain.advanceParties==1 and brain.basePriority==100 and
                     brain.buildPriority==98 and mass>1.5 and energy>1.5 and energy<2
+        local expanding=not easy and table.getn(brain:GetListOfUnits(categories.FACTORY,false))>2
         local buildingYard=brain.advanceParties==1 and not HasSurplus(brain) and
                            table.getn(brain:GetListOfUnits(categories.FACTORY,false))>1
-        local flak=(yards>1 or buildingYard) and mass>.8 and energy>1.05
-        local moreYards=yards<2 and ((not easy or yards==0) and HasSurplus(brain) or easy and addHangar(brain))
-        if station.delivered==3 and (radar or flak) then
+        local flak=(yards>1 or buildingYard or expanding) and mass>.8 and energy>1.05
+        local moreYards=yards<2 and ((not easy or yards==0) and HasSurplus(brain) or easy and addHangar(brain)
+            or (not easy and not brain.advanceParties and yards==1 and mass>1.1 and energy>1.2 and CanRetry(brain)))
+        if not easy and station.delivered>=3 and vacant(brain) then
+            local plans={task}
+            ForkThread(plans[Random(1,table.getn(plans))],unit,spec,true)
+            explore=true
+        elseif station.delivered==3 and (radar or flak) then
             tower(brain,unit,flak and spec.flak or spec.radar,true)
             explore=true
         elseif station.delivered>3 and mass>1.1 and energy>1.1 and yards==1 and

@@ -37,7 +37,20 @@ def check_support(ally, rival):
     raise AssertionError("no scout fire on a rival engineer")
 
 
-def check_front(armies, profile, breach):
+# Delivery is scheduled by the live session. Adjacent issue beats can
+# produce different engagements, even for the same destination.
+# Each entry gives the victory tick and surviving generator health
+# immediately before the blast, observed on the reference pair.
+BREACH_RESULTS = {
+    65: (1374, []), 66: (1374, []),
+    99: (1418, [140]),
+    115: (1424, [35]), 116: (1435, []),
+    117: (1429, [21.2]), 118: (1429, [21.2]),
+    147: (1459, [65.2]), 148: (1459, [65.2]),
+}
+
+
+def check_front(armies, profile, breach, issued):
     # A Sentry on the player's doorstep, recovered mass, and mobile armor
     # distinguish this route from a duel with inactive support slots.
     ids = set()
@@ -50,8 +63,12 @@ def check_front(armies, profile, breach):
             recovered = max(recovered, frame["eco"]["reclaimed"][0])
     if breach:
         require({"uab2101", "uel0201", "ueb0102", "uab0102"} <= ids, "missing Sentry, armor or air yards")
-        require("uel0101" not in ids and "ual0101" not in ids, "unexpected scout production")
-        require(recovered > 150, "missing reclamation at the allied factory")
+        if issued not in BREACH_RESULTS:
+            require("uel0101" not in ids and "ual0101" not in ids, "unexpected scout production")
+            require(recovered > 150, "missing reclamation at the allied factory")
+        else:
+            require(recovered > 140, "insufficient reclamation on delayed assault")
+        print(f"Rush issue beat {issued}, peak reclaimed {recovered}")
     elif profile == "easy":
         require({"ual0101", "uel0101", "uab0102", "ueb0102"} <= ids, "missing scouts or air yards")
     else:
@@ -83,11 +100,16 @@ def verify(run, reference, teams, front, breach=False):
     require(len(commands) == 1 and commands[0]["type"] == "Move" and commands[0]["units"] == [0],
             "wrong human input")
     require(not any(frame["cmds"] for army in armies[1:] for frame in army), "unexpected input on computer army")
-    require(any(frame["own"][0][2] > (64 if front else 88) for frame in player), "player did not reach base")
+    destination = 78 if breach else 64 if front else 88
+    require(any(frame["own"][0][2] > destination for frame in player), "player did not reach base")
     sites = {unit[0] for frame in opponent for unit in frame["own"] if unit[1].endswith("1101")}
-    require(len(sites) >= 4, "missing interrupted construction")
+    issued = commands[0]["b"]
+    blocked = breach and issued in (65, 66)
+    require(len(sites) == 1 if blocked else len(sites) >= 4, "missing interrupted construction")
     factory = [unit for frame in opponent for unit in frame["own"] if unit[1].endswith("0101")]
-    require(factory and 0 < max(u[7] for u in factory) < 1, "expected interrupted factory")
+    require(factory, "missing factory site")
+    progress = max(u[7] for u in factory)
+    require(progress == 0 if blocked else 0 < progress < 1, "expected interrupted factory")
     health = [next((u[5] for u in frame["own"] if u[1].endswith("0001")), 0) for frame in opponent]
     require(sum(a - b >= 99 for a, b in zip(health, health[1:])) > 100, "missing sustained fire")
     require(health.index(0) + 1 == report["decided"], "incorrect death tick")
@@ -99,7 +121,10 @@ def verify(run, reference, teams, front, breach=False):
     expected = {key: hp - damage for key, hp in before.items() if hp > damage}
     if breach:
         require(commands[0]["target"]["ground"] == [78.5, 0, 64.5], "wrong assault destination")
-        require(report["decided"] == 1370 and list(before.values()) == [216], "wrong final defense")
+        require(32 <= issued <= 47 or issued in BREACH_RESULTS, f"unverified issue beat {issued}")
+        expected_result = BREACH_RESULTS.get(issued, (1370, [216]))
+        require((report["decided"], list(before.values())) == expected_result,
+                f"unexpected final defense for issue beat {issued}")
         require(player[-1]["own"][0][5] == 9500, "wrong damage at the blast site")
     elif front and profile == "easy":
         require(len(before) == 1 and 0 < next(iter(before.values())) < damage, "expected a damaged generator")
@@ -108,7 +133,7 @@ def verify(run, reference, teams, front, breach=False):
     require(power(opponent[-1]) == expected, "wrong decay or blast damage")
     require(player[-1]["own"][0][5] < player[0]["own"][0][5], "missing reactor damage")
     if front:
-        check_front(armies, profile, breach)
+        check_front(armies, profile, breach, issued)
     elif teams:
         check_support(*armies[2:])
     print(f"PASS {report['pair']} {profile} seed {report['seeds'][0]}, native commander lost at {report['decided']}")
@@ -140,9 +165,11 @@ if __name__ == "__main__":
     parser.add_argument("--breach", action="store_true", help="advance into the Rush base on March Front")
     parser.add_argument("--delay", type=int, default=32, help="earliest observed beat to send the assault")
     args = parser.parse_args()
-    if not 20 <= args.delay <= 100:
+    if args.breach and not (26 <= args.delay <= 39 or args.delay in (59, 93, 110, 141)):
+        parser.error("tested --breach delays are 26–39, 59, 93, 110 and 141")
+    if not args.breach and not 20 <= args.delay <= 100:
         parser.error("choose an opening beat from 20 through 100")
-    if args.front and (args.seed not in (127, 91, 841) or not 26 <= args.delay <= 39):
+    if args.front and not args.breach and (args.seed not in (127, 91, 841) or not 26 <= args.delay <= 39):
         parser.error("Front regression covers Rush 127, Adaptive 91 and Easy 841, opening beats 26–39")
     if args.breach and (not args.front or args.seed != 127):
         parser.error("--breach requires --front and Rush seed 127")

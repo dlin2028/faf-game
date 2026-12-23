@@ -29,7 +29,10 @@ end
 local function factoryJob(brain,unit,id,continuing)
     local home=unit:GetPosition()
     local slots={{'Factory'},{-1,0,0},{-1,2,0},{3,2,0},{-1,4,0},{-5,4,0},{7,-2,0},{11,0,0},{13,0,0}}
-    if continuing then table.insert(slots,2,{-3,4,0}) end
+    if continuing then
+        table.insert(slots,2,{-3,4,0})
+        table.insert(slots,8,{5,-2,0})
+    end
     local pos=brain:FindPlaceToBuild('Factory',id,{slots},true,unit,nil,home[1],home[3])
     if not pos then return end
     return {id=id,at={home[1]+pos[1],home[3]+pos[2],0}},pos
@@ -70,7 +73,7 @@ local function restart(brain,unit,spec,continuing,followup)
         buildPower()
         return
     end
-    if not continuing and not released then coroutine.yield(10) end
+    if not continuing and not released then coroutine.yield(followup=='interrupted' and 11 or 10) end
     local recovery=not followup and not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
     if recovery and ((not brain.outpost and brain.buildPriority~=100) or brain:GetCurrentUnits(categories.FACTORY)>1) then
         buildPower()
@@ -78,11 +81,16 @@ local function restart(brain,unit,spec,continuing,followup)
     end
     -- Defense can interrupt a second factory while the first keeps
     -- producing. Recheck the income available per production line.
-    local rebuild=unit.freeAt and not easy and factoryReady() and industry.CanRetry(brain)
+    -- Without any operating factory there is no income history yet.
+    -- A nearly full energy store can fund the first replacement.
+    local reserves=not brain.samples and brain:GetEconomyStoredRatio('ENERGY')>.9
+    local rebuild=unit.freeAt and not easy and (reserves or (factoryReady() and industry.CanRetry(brain)))
+    if rebuild and reserves then brain.urgent=true end
     if not followup and not continuing and not urgent and not released and not recovery and not rebuild then coroutine.yield(50) end
     if not possible() then return end
     -- A captured yard remains on the last perimeter survey until the
     -- next pass. A new one is available as soon as it finishes.
+    if followup=='air' and table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=4 then return end
     local deferred=false
     while not recovery and not rebuild and (factoryReady() or brain.hasYard) and
           not (followup=='air' and industry.CanRetry(brain)) and not industry.HasSurplus(brain) do
@@ -93,6 +101,8 @@ local function restart(brain,unit,spec,continuing,followup)
     end
     -- Easy replaces a missing production line even on a thin income.
     -- With an operating yard the next line must pass the income test.
+    if not easy and not followup and factoryReady() and unit.freeAt and not continuing and
+       not industry.CanRetry(brain) and not released then return end
     if easy and (table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=2 or
        (factoryReady() and not industry.CanRetry(brain))) then return end
     local choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
@@ -101,6 +111,9 @@ local function restart(brain,unit,spec,continuing,followup)
     -- ground production. Other rebuilds can pick either yard.
     if brain.buildPriority==100 and (recovery or (not continuing and factoryReady())) then choices={spec.land} end
     if followup=='air' then choices={spec.air} end
+    -- Both ground-production assignments remain eligible while
+    -- someone else is already building the hangar.
+    if followup=='land' then choices={spec.land,spec.land} end
     local choose
     local function place(id)
         local job,pos=factoryJob(brain,unit,id,continuing)
@@ -234,12 +247,17 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
                         return
                     end
                     unit.clearing=true
-                    coroutine.yield(4)
-                    ForkThread(function()
+                    local function resumeCheck()
                         if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
                         IssueClearCommands({unit})
                         check()
-                    end)
+                    end
+                    unit.retryCheck=resumeCheck
+                    coroutine.yield(4)
+                    if unit.retryCheck==resumeCheck then
+                        unit.retryCheck=nil
+                        ForkThread(resumeCheck)
+                    end
                     return
                 end
                 if unit.clearing then
@@ -400,7 +418,8 @@ local function nextProject(unit)
         local addingAir=holding and brain.buildPriority~=100 and brain:GetCurrentUnits(categories.FACTORY)>0 and
                         table.getn(brain:GetListOfUnits(categories.FACTORY,false))>1
         if addingAir or (not holding and pending.rebuild and industry.CanRetry(brain)) then
-            ForkThread(restart,brain,unit,Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction],false,'air')
+            local spec=Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction]
+            ForkThread(restart,brain,unit,spec,false,not holding and pending.placing.id==spec.air and 'land' or 'air')
         elseif industry.HasSurplus(brain) then
             ForkThread(restart,brain,unit,Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction],true)
         end
@@ -811,7 +830,7 @@ end
 
 -- Stop before resubmitting the project. A first interruption becomes
 -- a repair, a second one releases the next site. Preserve unstarted orders.
-local BUILD_MOBILE,RECLAIM=8,19
+local BUILD_MOBILE,RECLAIM,REPAIR=8,19,20
 local function interrupt(group,unit)
     -- The engine releases the order queue before the death animation ends.
     if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
@@ -821,6 +840,12 @@ local function interrupt(group,unit)
     unit.interrupting=true
     group:Stop()
     unit.interrupting=nil
+    -- A stop can wake the retry before its timer. Only one of them
+    -- may claim the next check, in the order the alert was processed.
+    if job and job.commandType==RECLAIM and unit.retryCheck then
+        ForkThread(unit.retryCheck)
+        unit.retryCheck=nil
+    end
     if site and not site.retried and not site:BeenDestroyed() and site:GetFractionComplete()<1 then
         if unit.projects and unit.projects.spec and
            unit:GetAIBrain():GetCurrentUnits(categories.ENERGYPRODUCTION)==0 then
@@ -844,6 +869,14 @@ local function interrupt(group,unit)
         end
         site.retried=true
         ForkThread(resume,unit,site)
+    elseif not site and job and job.commandType==REPAIR and unit.projects and unit.projects.spec then
+        -- A repair can lose its target before the arm engages. Leave
+        -- the next build for the following six-tick queue check.
+        local pending=unit.projects
+        ForkThread(function()
+            coroutine.yield(7)
+            if unit.projects==pending then nextProject(unit) end
+        end)
     elseif site and site.retried and unit.projects then
         ForkThread(nextProject,unit)
     elseif not site and job and job.commandType==RECLAIM and unit.projects and not unit.resuming then
@@ -853,7 +886,16 @@ local function interrupt(group,unit)
             local plan=unit.projects
             IssueClearCommands({unit})
             unit.projects=nil
-            ForkThread(restart,plan.brain,unit,Commanders[ScenarioInfo.ArmySetup[plan.brain.Name].Faction],false,'interrupted')
+            local function reassign()
+                local spec=Commanders[ScenarioInfo.ArmySetup[plan.brain.Name].Faction]
+                if unit.freeAt and unit.freeAt==GetGameTick()+3 then
+                    coroutine.yield(7)
+                    restart(plan.brain,unit,spec,true,'interrupted')
+                else
+                    restart(plan.brain,unit,spec,false,'interrupted')
+                end
+            end
+            ForkThread(reassign)
         else
             ForkThread(nextProject,unit)
         end

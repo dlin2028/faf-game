@@ -19,6 +19,8 @@ const solo=native || process.argv.includes('bot');
 const front=process.argv.includes('front');
 const watch=process.argv.includes('watch');
 const breach=process.argv.includes('breach');
+const late=process.argv.includes('late');
+if(late) assert.ok(breach);
 if(breach) assert.ok(front && march && native && !easy);
 if(watch) assert.ok(front && march && !solo && !engage);
 const teams=front || process.argv.includes('teams');
@@ -123,6 +125,7 @@ try {
     });
   } else if(native) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:03');
+    if(late) await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:11');
     await mapClick(one,breach?78.5:front?65.5:92.5,'right');
   } else if(engage) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
@@ -238,7 +241,10 @@ try {
       const orders=(await readFile(run+'/offer/view.jsonl','utf8')).trim().split('\n')
         .flatMap(line=>JSON.parse(line).cmds??[]);
       assert.deepEqual(orders.map(c=>c.target.ground),[[78.5,0,64.5]]);
-      assert.equal(report.decided,1370);
+      if(late) {
+        const victories=new Map([[115,1424],[116,1435],[117,1429],[118,1429]]);
+        assert.equal(report.decided,victories.get(orders[0].b));
+      } else assert.equal(report.decided,1370);
     }
     assert.equal(report.pilots,undefined);
     const frames=(await readFile(run+'/answer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
