@@ -49,14 +49,17 @@ def dependencies(trace, profile, init, install):
         required = [init, root / "lua/SimInit.lua", root / "lua/RuleInit.lua"]
     else:
         data = install / "gamedata"
-        required = [init, init.parent / "overlay/lua/RuleInit.lua",
+        root = init.parent / "overlay"
+        required = [init, root / "lua/RuleInit.lua",
                     data / "mohodata.scd/lua/SimInit.lua",
                     data / "schook.scd/schook/lua/SimInit.lua"]
     missing = set(map(canonical, required)) - mapped
     if missing:
         raise ValueError(f"{trace} missing maps {sorted(missing)}")
+    assets = {canonical(root / "lua/runner.scm"), canonical(root / "maps/switchyard/switchyard.scmap")}
+    if assets - accessed:
+        raise ValueError(f"{trace} missing asset reads {sorted(assets - accessed)}")
     archives = {part for path in mapped | accessed for part in path.split("/") if part.endswith(".scd")}
-    assets = [path for path in accessed if path.endswith((".scmap", ".scm"))]
     return dict(archives=sorted(archives), maps=sorted(map(canonical, required)), assets=sorted(assets))
 
 
@@ -117,13 +120,13 @@ def check_run(run, row, code, profiles, install):
 
 
 def launch(row, args, profiles):
-    # The local driver keeps the link open for late desync reports in the control.
     engine = args.stock_engine if row["mode"] == "stock" else args.engine
+    scheduled_orders = row["mode"] in ("stock", "control")
     row["engine"] = str(engine)
     command = [sys.executable, ROOT / "tools/play.py", "--mode", "bots",
                "--west", profiles[row["west"]], "--east", profiles[row["east"]],
                "--pace", str(args.pace), "--engine", engine]
-    if row["mode"] != "bots":
+    if scheduled_orders:
         command.append("--stock")
     proc = subprocess.run(command, cwd=ROOT, stdout=subprocess.PIPE, text=True)
     first, _, payload = proc.stdout.partition("\n")

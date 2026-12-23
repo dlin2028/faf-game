@@ -1,5 +1,3 @@
-"""Exercise the package checker in isolated Git indexes, without any commits."""
-
 import hashlib
 import json
 import os

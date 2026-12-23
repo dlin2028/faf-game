@@ -1,5 +1,3 @@
-"""Validate two Switchyard peers and independently play back each recording."""
-
 import csv
 import json
 import re

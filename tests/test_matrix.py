@@ -1,5 +1,3 @@
-"""Regression checks for live profile evidence and the deliberate mismatch."""
-
 from pathlib import Path
 import tempfile
 import unittest
@@ -28,6 +26,11 @@ open \game\bin\..\maps\switchyard\switchyard.scmap
         evidence = matrix.dependencies(self.trace, "standalone", self.standalone, self.install)
         self.assertEqual(evidence["archives"], [])
         self.assertIn("/game/lua/runner.scm", evidence["assets"])
+        for action in ("read", "open"):
+            with self.subTest(missing=action):
+                self.trace.write_text(standalone.replace(action, "stat"))
+                with self.assertRaises(ValueError):
+                    matrix.dependencies(self.trace, "standalone", self.standalone, self.install)
         for action in ("map", "open", "read", "stat"):
             with self.subTest(action=action):
                 self.trace.write_text(standalone + action + " /other/Archive.SCD/file")
@@ -42,12 +45,19 @@ open \game\bin\..\maps\switchyard\switchyard.scmap
             "/engine data/gamedata/schook.scd/schook/lua/siminit.lua",
         ]
         text = "".join(f"map {path}\n" for path in paths)
+        text += "read /private/overlay/lua/runner.scm\n"
+        text += "open /private/overlay/maps/switchyard/switchyard.scmap\n"
         self.trace.write_text(text)
         evidence = matrix.dependencies(self.trace, "installed", self.installed, self.install)
         self.assertEqual(evidence["archives"], ["mohodata.scd", "schook.scd"])
         for path in paths:
             with self.subTest(path=path):
                 self.trace.write_text(text.replace(f"map {path}", f"stat {path}\nmap /other{path}"))
+                with self.assertRaises(ValueError):
+                    matrix.dependencies(self.trace, "installed", self.installed, self.install)
+        for action in ("read", "open"):
+            with self.subTest(missing=action):
+                self.trace.write_text(text.replace(f"{action} /private", f"{action} /other"))
                 with self.assertRaises(ValueError):
                     matrix.dependencies(self.trace, "installed", self.installed, self.install)
 

@@ -1,5 +1,3 @@
-"""Check the staged Switchyard tree and the directories exposed at runtime."""
-
 import hashlib
 import json
 import os

@@ -1,4 +1,6 @@
+import contextlib
 import http.client
+import io
 import json
 from pathlib import Path
 import socket
@@ -95,6 +97,14 @@ class PortalTests(unittest.TestCase):
             response = self.request("move", json.dumps(dict(id=1, x=x, z=z)))
             self.assertEqual(response, (200, {"ok": True}))
             self.assertEqual(self.engine.recv(64), struct.pack("=Iff", 1, x, z))
+
+    def test_request_logs_never_include_the_private_seat_token(self):
+        logs = io.StringIO()
+        with contextlib.redirect_stderr(logs), contextlib.redirect_stdout(logs):
+            self.assertEqual(self.request()[0], 200)
+            self.assertEqual(self.request("move", "{}", Origin="http://example.test")[0], 403)
+        self.assertFalse(self.server.prefix.strip("/") in logs.getvalue(),
+                         "A request log exposed the private seat token")
 
     def test_forbidden_and_malformed_orders_send_nothing(self):
         valid = '{"id":1,"x":38,"z":20}'

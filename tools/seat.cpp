@@ -1,4 +1,3 @@
-// Build this translation unit in place of the live headless driver.
 #include <charconv>
 #include <cstring>
 #include <sys/socket.h>

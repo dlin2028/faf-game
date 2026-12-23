@@ -1,5 +1,3 @@
-"""Exercise verify through two synthetic recordings and a fake replay executable."""
-
 import json
 import tempfile
 import unittest

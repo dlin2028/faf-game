@@ -56,7 +56,6 @@ function polygon(sides, radius) {
   });
 }
 
-// All fixed geometry shares the board's 1024-unit drawing space.
 function landscape() {
   const image = document.createElement("canvas");
   image.width = image.height = SIZE * 1.5;

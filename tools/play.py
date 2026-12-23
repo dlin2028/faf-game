@@ -23,6 +23,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 ROOT = Path(__file__).resolve().parents[1]
 SIDES = ("west", "east")
 LANES = (32, 64, 96)
+RUNNER_SPACING = 3
+VERDICT_DELIVERY_TIMEOUT_SECONDS = 10
 ASSETS = {"index.html": "text/html", "yard.js": "application/javascript", "yard.css": "text/css"}
 SCORE = re.compile(rb"\bYARD (?:score|end) (\d+) (\d+) (\d+)\b")
 
@@ -94,24 +96,26 @@ def observations(run):
 
 
 def choose_moves(field, seat):
-    """Compare all runner assignments by stations won, stations lost and travel."""
     squad = sorted((u for u in field.units if u.side == seat), key=lambda u: u.id)
     rivals = [u for u in field.units if u.side != seat and abs(u.x - 64) <= 24]
     threats = [sum(abs(u.z - lane) < 16 for u in rivals) for lane in LANES]
-    # A lead favors defense. East takes more risks to break even positions.
     lead = field.score[seat] - field.score[1 - seat]
-    defense = 10 if lead > 0 else (6 if lead < 0 or seat == 1 else 9)
+    if lead > 0:
+        defense_weight = 10
+    elif lead < 0 or seat == 1:
+        defense_weight = 6
+    else:
+        defense_weight = 9
     x = 68 if seat else 60
 
     def value(plan):
         margins = [plan.count(lane) - count for lane, count in zip(LANES, threats)]
-        reward = 10 * sum(m > 0 for m in margins) - defense * sum(m < 0 for m in margins)
+        reward = 10 * sum(m > 0 for m in margins) - defense_weight * sum(m < 0 for m in margins)
         distance = sum(math.hypot(u.x - x, u.z - lane) for u, lane in zip(squad, plan))
         return reward - distance / 16
 
     best = max(itertools.product(LANES, repeat=len(squad)), key=value)
-    # Leave enough room for adjacent runners to settle inside the same circle.
-    return {u.id: (x, lane + (i - 1) * 3) for i, (u, lane) in enumerate(zip(squad, best))}
+    return {u.id: (x, lane + (i - 1) * RUNNER_SPACING) for i, (u, lane) in enumerate(zip(squad, best))}
 
 
 def send_move(channel, unit, x, z):
@@ -154,7 +158,7 @@ class Handler(BaseHTTPRequestHandler):
     timeout = 3
 
     def log_message(self, *args):
-        pass  # Keep the private URL out of request logs.
+        pass
 
     def respond(self, status, content, mime="application/json"):
         body = json.dumps(content, allow_nan=False).encode() if mime == "application/json" else content
@@ -380,8 +384,7 @@ def finish(portals, result):
             field = Field(result["tick"], tuple(result["score"]), field.units)
         server.snapshot = (field, False, result.get("winner"), result.get("error"))
     print(json.dumps(result), flush=True)
-    # Keep the final verdict accessible to a background tab or an irregular poller.
-    until = time.monotonic() + 10
+    until = time.monotonic() + VERDICT_DELIVERY_TIMEOUT_SECONDS
     for server in portals:
         server.delivered.wait(max(0, until - time.monotonic()))
     return 0 if result["ok"] else 1

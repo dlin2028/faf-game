@@ -84,7 +84,7 @@
     "source": "spec/sources/web.md"
   },
   "web/yard.js": {
-    "sha256": "9f235713f3045b39134dcd66978c465ed385051967731c6ec9ef3015c806d257",
+    "sha256": "010cbbce475503c8f40ff2751fd78c814941189c0c4e38af1716f2f11a21f591",
     "source": "spec/sources/web.md"
   }
 }
