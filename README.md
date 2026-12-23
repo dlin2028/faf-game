@@ -8,7 +8,7 @@ of eight, including sixteen native AI players or two network seats and
 fourteen AI teammates. Movement, construction, economy, vision
 and combat run in the engine. The 3D browser client displays its per-army
 observations. The tested factions are UEF and Aeon. Full standard matches,
-combat against the original commander geometry, sustained military AI and
+combat while moving with original commander geometry, sustained military AI and
 other factions remain open.
 
 ![Independent commanders exchanging fire in the 3D client](docs/basin-duel.png)
@@ -26,12 +26,14 @@ The first letter is the ICE offerer and the second is the answerer.
 Use **`ii`** to play without the original installation. For Quarry,
 **`ir`** and **`ri`** support complete economic matches with the
 original geometry on the reference seat, including the scout and tank fights
-described below. Use **`id`** or
+described below. They also support [a siege on Basin](#siege-on-basin)
+against a stationary UEF commander with the reference files intact.
+Use **`id`** or
 **`di`** for a duel with a friend using their own reference data. The
 reference player needs the same private engine build and the Duel geometry
 pack in this repository. Both use the same map script. Each installation
 runs its own unit, weapon and projectile scripts. **`ir` and `ri` still
-desynchronize in commander combat** with the original geometry.
+desynchronize in moving commander duels** with the original geometry.
 
 ## Play locally
 
@@ -569,6 +571,55 @@ The `--turn` cases issue the first move before the deployment hold. They
 check that the arrival beacon starts upright even while its owner turns.
 Previously, inheriting a rounding error from that turn changed tick 30.
 
+## Siege on Basin
+
+![Independent tank formation attacking the UEF commander](docs/basin-siege.png)
+
+An Aeon army can defeat a stationary UEF commander in a complete
+mixed match. Both `ir` and `ri` keep the installed reference commander
+files. Both players use the same custom Basin map and its first-loss rule.
+
+```sh
+python3 tests/siege.py
+python3 tests/siege.py --pair ir --seed 311
+python3 tests/lan_match.py --siege --pair ir
+python3 tests/lan_match.py --siege --pair ri
+node tests/siege_browser.mjs ri
+```
+
+The first command plays all four standard pairings. The LAN tests open
+two launchers over loopback with separate data roots and use the HTTP
+order endpoints. The browser test drives clicks and keys on both seats,
+records the attacker's screen and saves PNGs and a WebM in the run folder.
+All three tests replay both recordings and compare the native checksums
+and army observations at every tick.
+
+To play the encounter, run `python3 tools/play.py --pair ir` or use the
+LAN launchers with `--pair ir`. Keep both commanders at their starts.
+
+1. On the west side, build a Dynamo to the west at (18, 64).
+2. On the east side, build a Foundry at (96, 64). Once built, select it
+   with Tab, press K to order a Kite and press T four times to queue Lances.
+3. Send the Kite to (47.5, 69.5). Its vision lets tanks fire from beyond
+   the commander's range. Send each Lance west as it comes out. The test
+   sends three to x = 47.5 and one closer to x = 44.5 to draw counterfire.
+
+The standard regression checks that the commander hits the exposed
+140 HP tank for 100 damage and destroys it, then takes over 300 hits.
+The reactor blast destroys the other vehicles and leaves the Dynamo
+at 100 HP. Arrival times can affect the result. A tank pushing the Kite
+out of sight can leave only a radar track. The UI shows an impact for
+observed damage and draws a trail only when a single visible gun is in
+range. The engine supplies health changes and visibility, without naming
+the shooter in the observation.
+
+The independent standard model in `rigs/standard` adds the UEF firing
+chain and targeting positions in the resting pose. The generator uses
+single-precision functional coordinates and axes. It has no render
+triangles. The independent foot cycle does not reproduce moving weapon
+mounts. This case establishes neither parity for an attacking commander
+on the move nor counterfire from an Aeon commander.
+
 ## Complete duels
 
 ```sh
@@ -594,7 +645,10 @@ The screenshot above was captured with `ii`.
 The `rr` game uses the original motion geometry on both seats. The `d`
 profile substitutes only the UEF and Aeon commander skeletons and walk
 cycles through a temporary search path. The reference installation stays
-intact. Run `python3 tools/duelrig.py` to recreate the four files.
+intact. When `d` is present the independent player uses `bin/Duel.lua`
+to select the shared rig as well. Otherwise `bin/SupComDataPath.lua`
+loads the standard UEF model first. Run `python3 tools/duelrig.py` to
+recreate all five files.
 The reference player keeps the installed engineer models and animation.
 The independent player uses the target points in `tools/rig.py`. These
 affect projectile trajectories in Front and Delta.

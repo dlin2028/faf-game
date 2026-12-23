@@ -44,6 +44,8 @@ def exercise(installs, pair, game, quarry, armor):
         if pair[i] == "i":
             expected = [(str((installs[i] / rel).resolve()).lower(), dest)
                         for rel, dest in [("rigs", "/"), ("lua", "/lua/"), ("maps", "/maps/")]]
+            if "d" not in pair:
+                expected.insert(0, (str((installs[i] / "rigs/standard").resolve()).lower(), "/"))
             if loaded != expected:
                 raise ValueError(f"unexpected independent search paths in {folder}: {loaded}")
         elif not any(src.endswith("/gamedata/units.scd") for src, _ in loaded):

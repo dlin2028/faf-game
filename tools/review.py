@@ -61,7 +61,7 @@ def replay(peers, report, reference, engine):
     inits = []
     for i, role in enumerate(roles):
         root = net.ROOT if role == 'i' else reference.resolve()
-        init = root / 'bin/SupComDataPath.lua'
+        init = net.independent_init(roles) if role == 'i' else root / 'bin/SupComDataPath.lua'
         if protocol:
             net.require(net.catalog.verify(role, root) == report['native_rules'][i], 'profile changed')
         if role != 'i' and report.get('map', 'basin') in ('basin', 'front', 'delta', 'quarry'):

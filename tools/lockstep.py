@@ -312,12 +312,20 @@ def verify_peer_opening(p, n, roles, raw):
         require(f.readline().strip() == f'0 {expected}', 'wrong opening checksum')
 
 
+def independent_init(roles):
+    # The reference Duel profile mounts the same standing and walking
+    # models on both sides. All other independent seats use the default.
+    return ROOT / "bin" / ("Duel.lua" if "d" in roles else "SupComDataPath.lua")
+
+
 def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
                bind='127.0.0.1', scenario='basin', factions=(1, 2), bots=0, personality='adaptive'):
     p = run / ('offer', 'answer')[i]
     p.mkdir()
     if scenario in ('basin', 'front', 'delta', 'quarry') and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
         init = reference_map(p / 'reference.lua', init, roles[i] == 'd')
+    elif roles[i] == 'i':
+        init = independent_init(roles)
     (p / 'launch.lua').write_text(match(scenario, seed, factions, bots, personality))
     if controls:
         (p / 'schedule').touch()

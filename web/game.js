@@ -348,7 +348,7 @@ function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   return a;
 }
 function track(a,hp) {
-  a.hit=hp!=null && hp<a.hp;
+  a.damage=hp!=null && hp<a.hp ? a.hp-hp : 0;
   a.hp=hp;
 }
 function update(data) {
@@ -408,6 +408,7 @@ function update(data) {
   for(const [id,bp,,,x,y,z,,hp,max,army] of frame.contacts) {
     const ally=army!=null && army%2===seat;
     const a=actor(id,bp,x,y,z,false,1,ally);
+    track(a,hp);
     if(ally) {
       if(a.kind==='commander' && hp>0) {
         allies++;
@@ -417,7 +418,6 @@ function update(data) {
       if(a.kind==='factory') plants++;
       continue;
     }
-    track(a,hp);
     if(a.kind==='commander' && max>0 && (army===1-seat || !rival)) {
       rival=a;
       $('enemy').querySelector('b').textContent=hp.toLocaleString('en-US')+' HP';
@@ -439,31 +439,32 @@ function update(data) {
         (data.front?allies+' allies  ·  ':'')+friend.toLocaleString('en-US')+' HP':'No contact';
     $('ally').querySelector('span').textContent='Factories '+plants+'  ·  Engineers '+engineers;
   }
-  // Radar alone cannot reveal a firing position. Draw a vehicle trail
-  // only across an observed exchange with a single plausible attacker.
-  for(const target of actors.values()) {
-    if((target.kind!=='scout' && target.kind!=='tank') || target.beat!==frame.beat || !target.hit) continue;
-    const sources=[...actors.values()].filter(u=>u.beat===frame.beat && u.hp>0 &&
-      (u.own || u.ally)!==(target.own || target.ally) &&
-      (u.kind==='scout' || u.kind==='tank' || u.kind==='commander') &&
-      u.goal.distanceTo(target.goal)<=(u.kind==='tank'?tankRange(u.bp)+1:26));
-    if(sources.length===1 && sources[0].kind!=='commander') {
-      const source=sources[0];
+  // The native view contains health changes but no projectile IDs.
+  // Limit inferred trails to a single visible gun in range. For crossfire
+  // show the impact without guessing which vehicle fired.
+  const visible=[...actors.values()].filter(a=>a.beat===frame.beat && a.hp!=null);
+  for(const target of visible) {
+    if(!target.damage || !['scout','tank','commander'].includes(target.kind)) continue;
+    const sources=visible.filter(u=>{
+      if(u.hp<=0 || u.fraction<1 || (u.own || u.ally)===(target.own || target.ally)) return false;
+      const range=u.kind==='tank'?tankRange(u.bp):u.kind==='commander'?22:u.kind==='scout'?25:0;
+      return range && u.goal.distanceTo(target.goal)<=range+1;
+    });
+    if(sources.length===1) {
+      const [source]=sources;
       effects.hit(source,target,source.own || source.ally ? seat : 1-seat);
+      if(source.kind==='commander') {
+        const offset=target.goal.clone().sub(source.goal);
+        source.angle=Math.atan2(offset.x,offset.z);
+      }
+    } else {
+      effects.impact(target);
+      for(const u of sources) {
+        if(u.kind==='tank') u.mesh.userData.turret.lookAt(target.mesh.position);
+      }
     }
   }
   $('enemy').hidden=!rival;
-  if(me && rival) {
-    for(const a of actors.values()) {
-      // Contacts do not report the shooter. Only infer a beam between
-      // the two commanders in the visible duel.
-      if(!a.hit || a.beat!==frame.beat || (a!==me && a!==rival)) continue;
-      const source=a.own?rival:me;
-      effects.hit(source,a,a.own?1-seat:seat);
-      const offset=a.goal.clone().sub(source.goal);
-      source.angle=Math.atan2(offset.x,offset.z);
-    }
-  }
   for(const [id,a] of actors) if(a.beat!==frame.beat) {
     if(a.own || data.outcome) effects.burst(a.mesh.position.clone(),a.kind==='commander');
     scene.remove(a.mesh,a.icon);

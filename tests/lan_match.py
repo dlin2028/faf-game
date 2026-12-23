@@ -42,6 +42,15 @@ def armor_orders(players):
             send(base, action, dict(unit=actor[0], x=columns[i], z=z))
 
 
+def siege_orders(players):
+    from siege import orders, request
+    for tick, i, bp, index, action, x, z in orders():
+        state = wait_for_tick(players[i], tick)
+        if state['seat'] != i:
+            raise ValueError('wrong siege seat')
+        send(players[i], action, request(state['view'], bp, index, action, x, z))
+
+
 def drive(base, duel, front, quarry):
     state = wait_for_tick(base, 60 if quarry else 30 if front else 0)
     order = dict(unit=state['view']['own'][0][0], x=33+62*state['seat'], z=68)
@@ -52,15 +61,17 @@ def drive(base, duel, front, quarry):
     send(base, 'pump' if quarry else 'move', order)
 
 
-def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT), armor=False):
+def run(pair, reference, interactive, allies=None, front=False, quarry=False, installs=(ROOT, ROOT), armor=False, siege=False):
     duel = front or 'd' in pair
     processes = []
 
     def launch(index, *connection):
         install = installs[index]
         source = reference.resolve() if pair[index] != 'i' else install/'.runs/no-original-installation'
+        last = 3500 if siege else 1850 if duel or quarry else 200
+        pace = 9 if siege else 7 if duel else 12 if quarry else 25
         command = [sys.executable, 'tools/lan.py', '--pair', pair, '--no-open',
-                   '--reference', source, '--last', '1850' if duel or quarry else '200', '--pace', '7' if duel else '12' if quarry else '25', *connection]
+                   '--reference', source, '--last', str(last), '--pace', str(pace), *connection]
         if quarry:
             command.append('--quarry')
         if armor:
@@ -89,7 +100,9 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
                 if not line.startswith('Player '):
                     raise RuntimeError(f"engine did not start, inspect {host} and {join}")
                 players.append(line.split()[-1])
-            if armor:
+            if siege:
+                siege_orders(players)
+            elif armor:
                 armor_orders(players)
             else:
                 for base in players:
@@ -103,7 +116,7 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             record = json.loads((folder/'receipt.json').read_bytes())
             if record.get('allies') != allies or record.get('map') != ('quarry' if quarry else 'front' if front else 'basin'):
                 raise ValueError('wrong team layout')
-            if record.pop('seat') != i or record['commands'] != (8 if armor else 2 if interactive else 6):
+            if record.pop('seat') != i or record['commands'] != (12 if siege else 8 if armor else 2 if interactive else 6):
                 raise ValueError('wrong seat or orders')
             if (folder/('offer', 'answer')[1-i]).exists():
                 raise ValueError('unexpected second seat')
@@ -120,14 +133,20 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             results.append(record)
         if results[0] != results[1]:
             raise ValueError('mismatched receipts')
-        if armor:
-            from quarry_network import scores, verify_sortie
+        if armor or siege:
             # Use the exported tool and private binary even when the caller
             # is the clean-install test in a separate working directory.
             audit = [sys.executable, 'tools/review.py', host, '--guest', join]
             if reference:
                 audit.extend(['--reference', reference.resolve()])
             subprocess.run(audit, cwd=installs[0], check=True)
+        if siege:
+            from siege import verify
+            if not record['ending'] or record['ending']['winner'] != 2:
+                raise ValueError('no commander kill')
+            verify(host/'offer', join/'answer', record['ticks'])
+        if armor:
+            from quarry_network import scores, verify_sortie
             for i, peer in enumerate((host/'offer', join/'answer')):
                 if scores(peer/'sim.log')[-1] != (15, 17, 898):
                     raise ValueError('wrong Quarry score or end tick')
@@ -151,7 +170,10 @@ if __name__ == '__main__':
     maps.add_argument('--quarry', action='store_true')
     maps.add_argument('--front', action='store_true')
     parser.add_argument('--armor', action='store_true', help='play a tank raid on Quarry and replay both seats')
+    maps.add_argument('--siege', action='store_true', help='defeat the UEF commander on Basin')
     args = parser.parse_args()
+    if args.siege and (args.armor or args.allies or 'd' in (args.pair or '')):
+        parser.error('the siege uses two standard seats on Basin')
     if args.armor:
         if args.front or args.allies not in (None, 'rush'):
             parser.error('the tank raid uses Quarry with Rush allies')
@@ -161,7 +183,8 @@ if __name__ == '__main__':
     if args.front or args.quarry:
         args.allies = args.allies or 'rush'
     suite = ['ii', 'di', 'id'] if args.front else ['ii','rr','ri','ir','di','id']
-    if args.quarry:
+    if args.quarry or args.siege:
         suite = ['ii', 'rr', 'ir', 'ri']
     for pair in [args.pair] if args.pair else suite:
-        run(pair, args.reference, args.quarry or args.front or pair in ('ri','ir','di','id'), args.allies, args.front, args.quarry, armor=args.armor)
+        run(pair, args.reference, args.siege or args.quarry or args.front or pair in ('ri','ir','di','id'),
+            args.allies, args.front, args.quarry, armor=args.armor, siege=args.siege)

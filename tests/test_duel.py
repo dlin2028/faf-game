@@ -16,6 +16,14 @@ class DuelTests(unittest.TestCase):
             self.assertEqual(mesh.read_bytes(), duelrig.encode(duelrig.gantry(i)))
             self.assertEqual(animation.read_bytes(), duelrig.walk(i))
 
+    def test_standard_model(self):
+        mesh = lockstep.ROOT / "rigs/standard/units/uel0001/uel0001_lod0.scm"
+        self.assertEqual(mesh.read_bytes(), duelrig.standard())
+        self.assertNotEqual(duelrig.standard(), duelrig.encode(duelrig.gantry(False)))
+        for pair in ("ii", "ir", "ri", "di", "id"):
+            init = lockstep.independent_init(pair)
+            self.assertEqual("rigs/standard" in init.read_text(), "d" not in pair)
+
     def test_final_exchange_requires_matching_overlap(self):
         trace = [f"{n:032x}" for n in range(60)]
         closing = dict(terminal_checksums=trace[-16:])

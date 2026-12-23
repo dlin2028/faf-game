@@ -27,9 +27,14 @@ export function combat(scene, colors) {
       if(large) spark.scale.setScalar(2.7);
     }
   }
-  function hit(from,to,side) {
+  function impact(to) {
     const point=to.mesh.position.clone();
     point.y+=to.kind==='scout' ? .27 : to.kind==='tank' ? .36 : to.structure ? .45 : 1.32;
+    burst(point,false);
+    return point;
+  }
+  function hit(from,to,side) {
+    const point=impact(to);
     let muzzle;
     if(from.kind==='tank') {
       const {turret,barrel}=from.mesh.userData;
@@ -44,7 +49,6 @@ export function combat(scene, colors) {
     const trail=instance(rod,colors[side],muzzle.lerp(point,.5),.2,0);
     trail.scale.y=delta.length();
     trail.quaternion.setFromUnitVectors(up,delta.normalize());
-    burst(point,false);
   }
   function step(dt) {
     for(let i=pool.length-1;i>=0;i--) {
@@ -65,5 +69,5 @@ export function combat(scene, colors) {
       }
     }
   }
-  return {hit,burst,step};
+  return {hit,burst,impact,step};
 }

@@ -86,7 +86,81 @@ def walk(aeon):
     return data
 
 
+def standard():
+    """Functional target and firing locations for a stationary UEF commander.
+
+    Tiny offsets and rotations in the firing chain affect the native gun
+    controller's single-precision shot vectors. Keep the same independent
+    foot cycle, auxiliary joints and joint indices as the Duel model.
+    """
+    joints = gantry(False)
+    index = {name: i for i, (name, _, _) in enumerate(joints)}
+    rotations = {}
+    sockets = [
+        (
+            "Frame",
+            -1,
+            (0.0117891133, 11.117918, -0.0429433286),
+            (0.99999994, 5.9604645e-8, 0, 0),
+        ),
+        (
+            "Torso",
+            "Frame",
+            (0.00298372563, 1.36067104, 0.125432193),
+            (1, 4.7683716e-7, 0, 0),
+        ),
+        (
+            "Right_Arm_B01",
+            "Torso",
+            (-2.88228631, 4.90425777, 0.177684754),
+            (0.99999994, 1.4305115e-6, -0.0002229214, -3.1889161e-10),
+        ),
+        (
+            "Right_Arm_B02",
+            "Right_Arm_B01",
+            (-1.98703241, -1.66032505, -0.135374159),
+            (1, -1.9947715e-6, -4.0531013e-6, -8.7430863e-8),
+        ),
+        (
+            "Right_Arm_Barrel",
+            "Right_Arm_B02",
+            (-1.44429493, -3.54967403, -0.101863727),
+            (1, 0, 0, 0),
+        ),
+        (
+            "Right_Arm_Muzzle",
+            "Right_Arm_Barrel",
+            (0.00571107864, -0.00312137604, 8.68866062),
+            (0.99999994, -2.3841861e-7, 0.0002269745, -5.4114945e-11),
+        ),
+        (
+            "Right_Leg_B01",
+            "Frame",
+            (-2.1878593, 0.0305557251, 0.749077797),
+            (1, 0, 0, 0),
+        ),
+        (
+            "Left_Leg_B01",
+            "Frame",
+            (2.18799996, 0.0305557251, 0.749077797),
+            (1, 0, 0, 0),
+        ),
+        ("Head", "Torso", (0, 5.5788393, 1.20547092), (1, 0, 0, 0)),
+        ("Left_Arm_B01", "Torso", (2.88819051, 4.90425777, 0.177684844), (1, 0, 0, 0)),
+    ]
+    for name, parent, offset, rotation in sockets:
+        joints[index[name]] = name, index[parent] if parent != -1 else -1, offset
+        rotations[name] = rotation
+    return encode(joints, rotations)
+
+
 if __name__ == "__main__":
+    model = (
+        Path(__file__).resolve().parents[1]
+        / "rigs/standard/units/uel0001/uel0001_lod0.scm"
+    )
+    model.parent.mkdir(parents=True, exist_ok=True)
+    model.write_bytes(standard())
     for i, name in enumerate(("uel0001", "ual0001")):
         folder = Path(__file__).resolve().parents[1] / "rigs/units" / name
         folder.mkdir(parents=True, exist_ok=True)
