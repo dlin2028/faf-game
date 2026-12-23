@@ -87,6 +87,18 @@
     "sha256": "97e76e3ad2eb999569127c682681e1202ae724981bab470f9dd087988e95002c",
     "source": "spec/sources/web.md"
   },
+  "web/skirmish.css": {
+    "sha256": "cc9aa3e944a5d22d306c4e6025a9b84748be627a926a76fa4377681e4c34cd26",
+    "source": "spec/sources/skirmish.md"
+  },
+  "web/skirmish.html": {
+    "sha256": "8b0bbbaa8166b389cf3e5096f42d1ad21d3e2f7e6c90b8f408bc330852987090",
+    "source": "spec/sources/skirmish.md"
+  },
+  "web/skirmish.js": {
+    "sha256": "83062e062ea931cc602366364de6bd17eed48c932edb0b585bc2590da3c4b729",
+    "source": "spec/sources/skirmish.md"
+  },
   "web/yard.css": {
     "sha256": "8abd1c3948064547a61ea02de45e0fb218f4c7ac7a32dc1ed0d010c012686500",
     "source": "spec/sources/web.md"

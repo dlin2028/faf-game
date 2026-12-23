@@ -63,6 +63,9 @@ void LIVE_OnFrame(moho::ISTIDriver& driver) {
     if (fd < 0 || !sLive || !sLive->playing) return;
 
     auto& seat = *sLive;
+    static const char* skirmish = std::getenv("SWITCHYARD_SKIRMISH");
+    const bool wide = skirmish && seat.options.matchPath == skirmish &&
+                      seat.options.matchPath.ends_with("/scmp_001.lua");
     for (int remaining = 64; remaining > 0; --remaining) {
         Move move;
         char bytes[sizeof(move) + 1];
@@ -70,7 +73,9 @@ void LIVE_OnFrame(moho::ISTIDriver& driver) {
         if (received < 0) return;
         if (received != sizeof(move)) continue;
         std::memcpy(&move, bytes, sizeof(move));
-        if (!(move.x >= 1 && move.x <= 127 && move.z >= 1 && move.z <= 127)) continue;
+        if (wide) {
+            if (!(move.x > 0 && move.x < 1024 && move.z > 0 && move.z < 1024)) continue;
+        } else if (!(move.x >= 1 && move.x <= 127 && move.z >= 1 && move.z <= 127)) continue;
         if (!seat.units.contains(move.id)) continue;
 
         moho::BVSet<moho::EntId, moho::EntIdUniverse> selection;

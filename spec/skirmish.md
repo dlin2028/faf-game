@@ -33,3 +33,9 @@ Test a replacement map startup on East. Let the installed simulation supply its 
 Initialize the participating armies exactly once from their assigned start locations at population time.
 There are no extra units, cinematic events, orders or effects to add at start. Keep West on the installed
 map script. Check both disk traces and replays, including the physical path of the map script.
+
+For two-player co-op use team 2 against one installed adaptive AI on team 3, faction 1,
+start spot 3. Keep the same allied game settings. In the automated test, both players send
+a commander to the bot's fixed starting area, X 716 and 719 respectively, Z 860.
+Confirm the AI produces units from its own replay perspective. Require game-over and
+both replays under the same rules as the two-player test.

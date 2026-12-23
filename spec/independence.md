@@ -26,3 +26,22 @@ Federal and California trade secret statutes distinguish independent derivation 
 Keep the engine separate. Check its [license at the test revision](https://github.com/Draiget/scfa-re/blob/3b137b2cb3253e84542a7d537c760cb0808627fb/LICENSE) before building. Keep personal builds on the builder's computer. Never include the engine or installed content in a project release.
 
 This is an engineering record. It gives no legal clearance. Before distribution, US and California counsel should review the actual installation terms, prior exposure, engine integration, provenance, trademark use, similarity and the proposed package. No affiliation with the game or engine publishers is implied.
+
+## What was separated
+
+The specification at `ecede0c` defines the original Switchyard exercise. The installed skirmish work uses a second specification in [skirmish.md](skirmish.md). The map startup and AI cases developed alongside native tests. Their specification changes were written before the corresponding implementation requests, and some landed in the same commit as the implementation. Git alone does not establish that sequence.
+
+The implementation sessions were separate Codex contexts on the same host. Each source note uses the first person for its assigned context. Paths starting with `.audit/` identify private working material, including temporary tests. Only the files in this repository are required to rerun the published tests against a personal engine build and, where indicated, a licensed installation.
+
+| Work | Implementation record |
+| --- | --- |
+| Original terrain and mesh | [Terrain](sources/terrain.md) and [mesh](sources/mesh.md) |
+| Game scripts and private mounts | [Simulation](sources/simulation.md) and [profiles](sources/installed.md) |
+| Local command input and browser | [Driver](sources/input.md), [controller](sources/play.md) and [board](sources/web.md) |
+| Installed commander controls and tests | [Skirmish](sources/skirmish.md) |
+| Separate peers | [LAN](sources/lan.md) |
+| Verification | [Proof](sources/proof.md), [matrix](sources/matrix.md) and [package](sources/packaging.md) |
+
+The coordinator selected the original scope, wrote the specifications and documentation, tested and integrated changes, reviewed the manifest and wrote the reference comparison in `tests/compare_opening.py`. That comparison is test equipment. It uses a stock unit identifier only in a private test copy of the new map. No production implementation uses the prior repository as input. This is a process statement based on the session record. It is not a forensic determination.
+
+The package checker covers all staged files for type and byte consistency, all mounted directories for extra files, and the two binary assets for reproduction. A manual review of the generators, scripts, tools and provenance is still required. The checker does not license any file, attest to the origin of a script or check a local installation.
