@@ -1,4 +1,4 @@
-"""Generate a headless SCM joint hierarchy for the Marshal construction arm."""
+"""Generate the headless SCM joints for construction and repair."""
 from pathlib import Path
 from struct import pack
 
@@ -34,6 +34,16 @@ def encode(joints, rotations=None):
     return header+bytes(16)+names+records
 
 
+def pump():
+    """An intake, piston and outlet provide three repair targets."""
+    return encode([
+        ('Foot', -1, (0, 0, 0)),
+        ('Intake', 0, (-.25, .7, .14)),
+        ('Piston', 0, (0, .9, -.28)),
+        ('Outlet', 0, (.25, .7, .14)),
+    ])
+
+
 def yard(faction):
     """The scout rail holds the smaller chassis 0.2 units lower.
 
@@ -53,6 +63,7 @@ def yard(faction):
 
 if __name__ == '__main__':
     destination = Path(__file__).resolve().parents[1] / 'lua'
+    (destination / 'pump.scm').write_bytes(pump())
     (destination / 'marshal.scm').write_bytes(skeleton())
     for faction in (1, 2):
         (destination / f'yard{faction}.scm').write_bytes(yard(faction))

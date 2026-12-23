@@ -12,8 +12,8 @@ from tools.bot_game import ENGINE, ROOT, bot_game, digests, require
 
 # Measured on the unmodified reference server at engine revision 3b137b2cb.
 # Beat zero is the native rules catalog, independently pinned for each role.
-LAST = 1075
-GAMEPLAY = "33f629f022219af90a28d2b1b3fe76831c312efb0cdf2e1d94d0b54f970efb83"
+LAST = 1148
+GAMEPLAY = "0c63134b56ef9016b76ef046cc57897b97934b67263b1dbe459726e1ccde1a9a"
 
 
 def validate(trace, rules):

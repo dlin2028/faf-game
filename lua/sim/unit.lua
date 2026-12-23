@@ -44,7 +44,6 @@ local function assemble(site, builder, width, height, depth)
     -- A single scaffold carries a pair of welding tips per commander or a
     -- single tip per engineer. A builder can leave before the site finishes.
     local assist=site.markers~=nil
-    if assist then site.shared=true end
     local p, b = site:GetPosition(), builder:GetPosition()
     local dx, dz = b[1]-p[1], b[3]-p[3]
     if math.abs(dx) > math.abs(dz) then
@@ -163,7 +162,9 @@ function methods:OnPrepareArmToBuild()
     if not self.arm then return end
     if self:GetBlueprint().BlueprintId==Commanders[1].engineer then
         ForkThread(function()
-            coroutine.yield(5)
+            local delay=4
+            if self.stowed then delay=math.max(0,math.min(delay,GetGameTick()-self.stowed)) end
+            coroutine.yield(delay+1)
             if not self:BeenDestroyed() then moho.manipulator_methods.Enable(self.arm) end
         end)
     else
@@ -194,9 +195,16 @@ function methods:OnStopBuild(target)
     -- Give the arm a pose update to clear its on-target flag. Otherwise
     -- the next build starts before the turret turns toward the new site.
     if self:GetBlueprint().BlueprintId==Commanders[1].engineer then
+        -- Center at nine degrees per tick. If the next job arrives
+        -- before the four-tick fold finishes, only unfold partway.
+        local heading,pitch=self.arm:GetHeadingPitch()
+        self.stowed=GetGameTick()+1+math.ceil(math.max(math.abs(heading),math.abs(pitch))/(math.pi/20))
         ForkThread(function()
             coroutine.yield(2)
-            if not self:BeenDestroyed() then moho.manipulator_methods.Disable(self.arm) end
+            if not self:BeenDestroyed() then
+                moho.manipulator_methods.Disable(self.arm)
+                self.arm:SetHeadingPitch(0,0)
+            end
         end)
     elseif self.arm then
         moho.manipulator_methods.Disable(self.arm)
@@ -249,13 +257,7 @@ function methods:OnStopBuild(target)
             self:SetBlockCommandQueue(false)
         end)
     end
-    if self.advance then
-        if target and target.shared and self:GetArmy()==target:GetArmy() and not target.markers then
-            local dx,_,dz=self:GetVelocity()
-            self.assisted=dx==0 and dz==0
-        end
-        ForkThread(self.advance, self)
-    end
+    if self.advance then ForkThread(self.advance, self) end
 end
 
 function methods:OnStopBeingBuilt()

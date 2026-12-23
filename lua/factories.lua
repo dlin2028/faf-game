@@ -23,10 +23,17 @@ local hulls = {
     {hp=4400, land={3.6,1,3.6}, air={3,.7,3}},
 }
 
+RegisterMeshBlueprint {
+    BlueprintId='/lua/pump_mesh', Source='/lua/pump_mesh.bp',
+    LODs={{MeshName='/lua/pump.scm',LODCutoff=200}},
+}
+
 function registerIndustry(faction)
     local hull = hulls[faction]
     if not hull then return end
     RegisterUnitBlueprint {
+        Display={MeshBlueprint='/lua/pump_mesh',UniformScale=1},
+        AI={TargetBones=faction==2 and {'Intake','Piston','Outlet'} or {}},
         BlueprintId=Commanders[faction].extractor, Source='/lua/factories.lua',
         Categories={'ALLUNITS','STRUCTURE','TECH1','SELECTABLE','VISIBLETORECON',
                     'MASSEXTRACTION','MASSPRODUCTION','INDUSTRY'..faction},

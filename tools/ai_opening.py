@@ -11,7 +11,7 @@ from review import review
 
 # Simulation and outgoing checksums can lead the displayed stop. Leave
 # room to exchange the last required packets and audit the extra ticks.
-WIRE_END = {"basin": 943, "delta": 1059}
+WIRE_END = {"basin": 943, "delta": 1238}
 DRAIN = 8
 
 
@@ -44,17 +44,16 @@ def check_base(frames, personality, scenario):
     second_exit = 908 if slow else 889
     third_start = second_exit + (20 if scenario == "delta" else 39)
     count = 3 if frames[-1]["tick"] >= third_start else 2
-    fourth = []
+    followup = []
     if scenario == "delta" and frames[-1]["tick"] >= 1059:
-        # The next product can be a scout or a replacement engineer.
+        # After three engineers, track scouts and replacement engineers in issue order.
         seen = set(list(production)[:3])
         for frame in frames[1059:]:
             for u in frame["own"]:
                 if u[0] not in seen and u[1] in (engineer, unit[:3] + "0101"):
-                    fourth.append((frame["tick"], u[1]))
+                    followup.append((frame["tick"], u[1]))
                     seen.add(u[0])
-        if fourth and fourth[0][1] == engineer:
-            count += 1
+        count += sum(kind == engineer for tick, kind in followup)
     require(len(production) == count, "wrong engineer count")
     first, second, *later = production.values()
     require(first[0][0] == 608 and first[0][1][7] == 0, "wrong engineer start")
@@ -86,7 +85,7 @@ def check_base(frames, personality, scenario):
         "second_start": second[0][0],
         "second_progress": second[-1][1][7],
         "third_start": later[0][0][0] if later else None,
-        "fourth": fourth,
+        "followup": followup,
         "extractor_tick": 838,
         "extractors": pumps,
     }
@@ -122,13 +121,21 @@ def opening(pair, reference, seed, personality, factions, scenario='basin'):
         require(all(row["extractors"] for row in results), "base without extractor site")
         if seed == 91 and personality == "rush" and tuple(factions) == (1, 2):
             for army, row in enumerate(results, start=3):
-                # Factories still clearing their exit ramps have no fourth hull yet.
-                expected = []
+                engineer = row["engineer"]
+                scout = engineer[:3] + "0101"
+                cycle = 60 if army % 2 else 59
                 if army <= 10:
-                    expected = [(1059, row["engineer"][:3] + "0101")]
+                    expected = [(1059 + n * cycle, scout) for n in range(4)]
                 elif army == 16:
-                    expected = [(1059, row["engineer"])]
-                require(row["fourth"] == expected, f"wrong next product for army {army}")
+                    expected = [(1059, engineer)]
+                else:
+                    expected = [(1108, scout)]
+                    if army <= 12:
+                        expected.append((1108 + cycle, scout))
+                        expected.append((1108 + 2 * cycle, engineer if army == 11 else scout))
+                    else:
+                        expected.append((1108 + cycle, engineer))
+                require(row["followup"] == expected, f"wrong production sequence for army {army}")
             sites = [len(row["extractors"]) for row in results]
             require(sites == [3, 3, 2, 3, 3, 3, 3, 3, 3, 3, 2, 2, 3, 3], "wrong extractor sites")
             completed = [

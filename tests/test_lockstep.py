@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from tools.lockstep import ROOT, check_verdict, digests, recording
-from tools.rig import skeleton, yard
+from tools.rig import pump, skeleton, yard
 from tools.terrain import basin, delta, terrain
 
 
@@ -13,6 +13,7 @@ class LockstepTests(unittest.TestCase):
         self.assertEqual((ROOT / 'maps/delta/delta.scmap').read_bytes(), terrain(256, delta))
 
     def test_rig_is_reproducible(self):
+        self.assertEqual((ROOT / 'lua/pump.scm').read_bytes(), pump())
         self.assertEqual((ROOT / 'lua/marshal.scm').read_bytes(), skeleton())
         for faction in (1, 2):
             self.assertEqual((ROOT / f'lua/yard{faction}.scm').read_bytes(), yard(faction))

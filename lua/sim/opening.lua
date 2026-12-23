@@ -67,6 +67,39 @@ local function survey(brain, unit, spec, easy)
     nextProject(unit)
 end
 
+-- Dispatch scouts by army in each five-second cycle. Their factory
+-- waypoints must remain ahead of the first move to an enemy start.
+local function dispatch(brain)
+    coroutine.yield(brain.buildPriority==100 and 3 or 2)
+    -- The initial search covers the first eight army slots on Delta.
+    -- After the first dispatch, favor nearer unexplored enemy starts.
+    local starts={}
+    for index,army in ipairs(ArmyBrains) do
+        if index<=8 and IsEnemy(brain:GetArmyIndex(),index) then
+            table.insert(starts,Scenario.MasterChain._MASTERCHAIN_.Markers[army.Name].position)
+        end
+    end
+    local markers=Scenario.MasterChain._MASTERCHAIN_.Markers
+    local home=markers[brain.Name].position
+    local function distance(p)
+        local dx,dz=p[1]-home[1],p[3]-home[3]
+        return dx*dx+dz*dz
+    end
+    local targets={}
+    while true do
+        coroutine.yield(51)
+        local scout=brain.recon
+        if scout and not scout:BeenDestroyed() and starts[1] then
+            if not targets[1] then
+                for i,p in ipairs(starts) do targets[i]=p end
+            end
+            IssueMove({scout},table.remove(targets,1))
+            table.sort(targets,function(a,b) return distance(a)<distance(b) end)
+        end
+        brain.recon=nil
+    end
+end
+
 function OpenBase(brain, unit, spec)
     local easy = ScenarioInfo.ArmySetup[brain.Name].AIPersonality == 'easy'
     coroutine.yield(1)
@@ -74,6 +107,7 @@ function OpenBase(brain, unit, spec)
     brain.basePriority = easy and 100 or Random(98,100)
     coroutine.yield(9)
     brain.buildPriority = easy and 100 or Random(98,100)
+    ForkThread(dispatch,brain)
     local plans = {survey}
     ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec,easy)
 end

@@ -1,6 +1,6 @@
 -- The economy samples and periodic site survey have independent clocks.
 -- A deposit can be taken between a survey and the next construction order.
-local function deposits(brain)
+local function deposits(brain,radius)
     local spec=Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction]
     local markers=Scenario.MasterChain._MASTERCHAIN_.Markers
     local home=markers[brain.Name].position
@@ -8,7 +8,7 @@ local function deposits(brain)
         if m.resource and m.type=='Mass' then
             local p=m.position
             local dx,dz=p[1]-home[1],p[3]-home[3]
-            if dx*dx+dz*dz<22500 and brain:CanBuildStructureAt(spec.extractor,p) then return true end
+            if dx*dx+dz*dz<radius*radius and brain:CanBuildStructureAt(spec.extractor,p) then return true end
         end
     end
     return false
@@ -27,7 +27,8 @@ local function monitor(brain)
                              brain:GetEconomyIncome('ENERGY'),brain:GetEconomyRequested('ENERGY')}
         slot=math.mod(slot,50)+1
         if GetGameTick()==survey then
-            brain.mine=deposits(brain)
+            brain.mine=deposits(brain,150)
+            brain.distant=brain.mine or deposits(brain,250)
             survey=survey+period
         end
         coroutine.yield(2)
@@ -84,6 +85,8 @@ end
 local function probe(brain,unit,spec)
     local target=nextBase(brain)
     if not target then return end
+    if (brain.advanceParties or 0)>=2 then return end
+    brain.advanceParties=(brain.advanceParties or 0)+1
     brain.claimed[target.name]=true
     local x,z=target.position[1],target.position[3]
     local gun,plant={{'Battery'}},{{'Workshop'}}
@@ -111,11 +114,31 @@ local function probe(brain,unit,spec)
     end
 end
 
+-- One outstanding inactivity check per worker. Jobs can change while
+-- the engineer is busy. Keep the original timer across that transition.
+local function idleCheck(unit)
+    coroutine.yield(5)
+    while not unit:BeenDestroyed() and
+          (unit:IsUnitState('Building') or unit:IsUnitState('Repairing')) do
+        coroutine.yield(30)
+    end
+    unit.checking=nil
+    if not unit:BeenDestroyed() and unit.advance and unit.forwardSite and unit:IsIdleState() then
+        ForkThread(unit.advance,unit)
+    end
+end
+
 local function continueBuild(brain,unit,id)
     if not unit.forwardSite or unit:BeenDestroyed() then return end
     IssueClearCommands({unit})
     local goal=unit.forwardSite
-    if unit:CanPathTo({goal[1],0,goal[2]}) then brain:BuildStructure(unit,id,goal,false) end
+    if unit:CanPathTo({goal[1],0,goal[2]}) then
+        brain:BuildStructure(unit,id,goal,false)
+        if unit.advance and not unit.checking then
+            unit.checking=true
+            ForkThread(idleCheck,unit)
+        end
+    end
 end
 
 -- If another army won the race to a deposit, offer the allied site a
@@ -134,10 +157,11 @@ end
 local function reinforce(brain,unit,spec)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     local slots={{'Dynamo'}}
-    for dx=-4,0,2 do
+    for dx=-4,-2,2 do
         table.insert(slots,{home[1]+dx,home[3]-5,0})
         table.insert(slots,{home[1]+dx,home[3]+5,0})
     end
+    table.insert(slots,{home[1],home[3]-3,0})
     table.insert(slots,{home[1],home[3]+3,0})
     local pos=brain:FindPlaceToBuild('Dynamo',spec.generator,{slots},false,unit)
     if not pos then return end
@@ -153,36 +177,43 @@ end
 local function expand(unit,spec)
     local brain=unit:GetAIBrain()
     local plans={}
-    if needsPower(brain) then table.insert(plans,reinforce) end
+    local workers=brain.powerCrew or {}
+    brain.powerCrew=workers
+    local count=0
+    for worker in pairs(workers) do
+        if worker==unit or worker:BeenDestroyed() then
+            workers[worker]=nil
+        else
+            count=count+1
+        end
+    end
+    if needsPower(brain) and count<2 then table.insert(plans,reinforce) end
     if brain.mine then table.insert(plans,prospect) end
     if table.getn(plans)==0 then plans={probe} end
     local job=plans[Random(1,table.getn(plans))]
     ForkThread(function()
         if job==probe then
+            brain.tenders=brain.tenders-1
             unit.advance=nil
+            unit.forwardSite=nil
             probe(brain,unit,spec)
             continueBuild(brain,unit,spec.guard)
             return
         end
         if job==reinforce then
+            workers[unit]=true
             reinforce(brain,unit,spec)
             return
         end
         if not prospect(brain,unit,spec) then return end
         continueBuild(brain,unit,spec.extractor)
-        -- Allow a stationary owner extra time to release a shared site.
-        local delay=unit.assisted and 20 or 5
-        unit.assisted=nil
-        coroutine.yield(delay)
-        if not unit:BeenDestroyed() and unit:IsIdleState() then
-            ForkThread(expand,unit,spec)
-        end
     end)
 end
 
 local function task(unit,spec)
     local brain=unit:GetAIBrain()
-    local pumping=(brain.mine~=false) and prospect(brain,unit,spec)
+    local survey=brain.mine~=false or ((brain.advanceParties or 0)>=2 and brain.distant)
+    local pumping=survey and prospect(brain,unit,spec)
     if pumping then
         brain.tenders=(brain.tenders or 0)+1
         unit.advance=function(unit)
@@ -196,7 +227,9 @@ local function task(unit,spec)
         coroutine.yield(60)
         if not unit.forwardSite or unit:BeenDestroyed() then return end
         continueBuild(brain,unit,job)
-        ForkThread(continueBuild,brain,unit,job)
+        if table.getn(unit:GetCommandQueue())>0 then
+            ForkThread(continueBuild,brain,unit,job)
+        end
     end
 end
 
@@ -207,11 +240,14 @@ function Deploy(unit,station)
     if not brain.samples then ForkThread(monitor,brain) end
     station.delivered=(station.delivered or 0)+1
     local spec=Commanders[army.Faction]
-    if station.delivered>3 then return end
+    local recon=unit:GetBlueprint().BlueprintId==spec.scout
+    if recon then
+        brain.recon=unit
+    elseif station.delivered>3 and table.getn(brain.expansion or {})>0 then return end
     -- Send up to two advance parties when the survey found no deposits.
     local explore=table.getn(brain.expansion or {})==0 or (army.AIPersonality~='easy' and
         (station.delivered==1 or (station.delivered==2 and nextBase(brain))))
-    if explore then
+    if explore and not recon then
         local plans={task}
         ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
     end
