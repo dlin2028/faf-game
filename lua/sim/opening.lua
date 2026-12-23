@@ -28,8 +28,44 @@ local function restart(brain,unit,spec)
     local job={id=id,at={home[1]+pos[1],home[3]+pos[2],0}}
     brain:BuildStructure(unit,id,job.at,false)
     IssueClearCommands({unit})
-    unit.projects={list={job},brain=brain}
+    unit.projects={list={job},brain=brain,assigned=GetGameTick()}
     unit.advance(unit)
+end
+
+local function danger(brain,p)
+    for _,v in ipairs(brain:GetUnitsAroundPoint(categories.MOBILE*categories.LAND,p,10,'Enemy')) do
+        if EntityCategoryContains(categories.SCOUT,v) then return true end
+    end
+    return false
+end
+
+-- A scout in the yard interrupts the replacement order. Check for idle
+-- work three ticks into each six-tick cycle. A blocked site is surveyed
+-- again every fifteen ticks, independent of the first idle check.
+local function resurvey(brain,unit,site,spec,assigned)
+    local jobs=brain.buildPriority==100 and {spec.air} or {spec.land,spec.air,spec.land}
+    local p={site[1],0,site[2]}
+    local function survey()
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
+        local job=jobs[Random(1,table.getn(jobs))]
+        brain:BuildStructure(unit,job,site,false)
+        IssueClearCommands({unit})
+        if unit:CanPathTo(p) and not danger(brain,p) then
+            unit.projects={list={{id=job,at=site}},brain=brain,assigned=GetGameTick()}
+            unit.advance(unit)
+        end
+    end
+    if math.mod(GetGameTick()+1-assigned,6)==3 then
+        coroutine.yield(2)
+        ForkThread(survey)
+        coroutine.yield(15)
+    else
+        coroutine.yield(16)
+    end
+    while not unit:BeenDestroyed() and unit:GetHealth()>0 and not unit.projects and unit:IsIdleState() do
+        ForkThread(survey)
+        coroutine.yield(16)
+    end
 end
 
 local function nextProject(unit)
@@ -39,6 +75,12 @@ local function nextProject(unit)
         local job = table.remove(pending.list,1)
         local p={job.at[1],0,job.at[2]}
         if unit:CanPathTo(p) then
+            if not pending.spec and danger(pending.brain,p) then
+                local spec=Commanders[ScenarioInfo.ArmySetup[pending.brain.Name].Faction]
+                unit.projects=nil
+                ForkThread(resurvey,pending.brain,unit,job.at,spec,pending.assigned)
+                return
+            end
             local occupied=false
             for _,v in ipairs(pending.brain:GetUnitsAroundPoint(categories.MOBILE*categories.LAND,p,10,'Enemy')) do
                 IssueReclaim({unit},v)
@@ -96,10 +138,22 @@ local function survey(brain, unit, spec, easy)
     nextProject(unit)
 end
 
--- Dispatch scouts by army in each five-second cycle. Their factory
--- waypoints must remain ahead of the first move to an enemy start.
-local function dispatch(brain)
-    coroutine.yield(brain.buildPriority==100 and 3 or 2)
+-- Check for arrival every three seconds. Confirm the destination once
+-- the initial trip and the factory waypoints have cleared.
+local function scoutWatch(scout,point)
+    while not scout:BeenDestroyed() do
+        coroutine.yield(31)
+        if scout:BeenDestroyed() or scout:GetHealth()<=0 then return end
+        if scout:IsIdleState() then
+            IssueMove({scout},point)
+            return
+        end
+    end
+end
+
+function DispatchScouts(brain)
+    coroutine.yield(11)
+    if brain.buildPriority==100 then coroutine.yield(2) end
     -- The initial search covers the first eight army slots on Delta.
     -- After the first dispatch, favor nearer unexplored enemy starts.
     local starts={}
@@ -123,9 +177,10 @@ local function dispatch(brain)
                 targets={}
                 for i,p in ipairs(starts) do targets[i]=p end
             end
-            -- Builder callbacks run before movement orders on a shared tick.
+            -- Send scouts after the station callbacks and before interrupted projects.
             local point=table.remove(targets,1)
             ForkThread(function() IssueMove({scout},point) end)
+            ForkThread(scoutWatch,scout,point)
             table.sort(targets,function(a,b)
                 local left,right=distance(a),distance(b)
                 return left<right or (left==right and a[3]>b[3])
@@ -142,7 +197,6 @@ function OpenBase(brain, unit, spec)
     brain.basePriority = easy and 100 or Random(98,100)
     coroutine.yield(9)
     brain.buildPriority = easy and 100 or Random(98,100)
-    ForkThread(dispatch,brain)
     local plans = {survey}
     ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec,easy)
 end
@@ -151,7 +205,7 @@ end
 -- the enemy structure survey to sectors with friendly construction, then
 -- rank those sectors again by current total threat. The survey is stale
 -- by the time a response is issued, especially after a builder is lost.
-local function distress(brain,unit)
+local function distress(brain,unit,crew)
     local p=unit:GetPosition()
     local nearby=false
     local reach=brain.advanceParties==1 and 40 or 35
@@ -172,13 +226,55 @@ local function distress(brain,unit)
             best={x,GetSurfaceHeight(x,z),z}
         end
     end
-    if nearby then return best end
+    if nearby or crew then return best end
+end
+
+-- Base alarms run on a slower clock than the response platoon.
+local function surveyDefense(brain,leader)
+    while not leader:BeenDestroyed() and leader:GetHealth()>0 do
+        coroutine.yield(110)
+        if leader:BeenDestroyed() or leader:GetHealth()<=0 then return end
+        local site=distress(brain,leader,true)
+        if site and brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1 then
+            brain.incursion=site
+        else
+            brain.incursion=nil
+        end
+    end
+end
+
+local function aid(brain,leader)
+    local site=brain.incursion
+    if not site then return end
+    local crew={}
+    if brain.garrison then
+        if not leader.projects and leader:IsIdleState() then table.insert(crew,leader) end
+        for _,u in ipairs(brain.garrison) do
+            if not u:BeenDestroyed() and u:GetHealth()>0 then table.insert(crew,u) end
+        end
+    end
+    local function call(name,base)
+        local now=GetGameTick()
+        if not base or (brain[name] and now-brain[name]<200) then return end
+        brain[name]=now
+        if crew[1] then
+            IssueClearCommands(crew)
+            IssueAggressiveMove(crew,site)
+            IssueMove(crew,base)
+            brain.sent=now
+        end
+    end
+    -- A simultaneous call sends both orders in this sequence. The home
+    -- order replaces the return leg even if the destination is identical.
+    call('fieldAlarm',brain.outpost)
+    call('homeAlarm',Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position)
 end
 
 local function respond(brain,unit)
     while true do
         coroutine.yield(70)
-        if unit:BeenDestroyed() then return end
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
+        aid(brain,unit)
         if not unit.responding and brain.outpost and unit.freeAt and GetGameTick()>=unit.freeAt and unit:IsIdleState() then
             local site=distress(brain,unit)
             if site then
@@ -202,6 +298,7 @@ end
 function WatchBase(brain, unit)
     local p = unit:GetPosition()
     local origin = {p[1],0,p[3]}
+    ForkThread(surveyDefense,brain,unit)
     ForkThread(respond,brain,unit)
     coroutine.yield(10)
     while not unit:BeenDestroyed() do

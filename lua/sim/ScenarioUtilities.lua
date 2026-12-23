@@ -34,6 +34,12 @@ function InitializeArmies()
             CreatePropHPR('/lua/seam_prop.bp',p[1],p[2],p[3],Random(0,360),0,0)
         end
     end
+    -- Create the scout threads first so their moves precede orders from
+    -- interrupted commanders when both decisions land on the same tick.
+    for _,brain in ipairs(ArmyBrains) do
+        local army=ScenarioInfo.ArmySetup[brain.Name]
+        if not army.Human and Commanders[army.Faction].land then ForkThread(DispatchScouts,brain) end
+    end
     local byName = {}
     for i, brain in ipairs(ArmyBrains) do
         local name = brain.Name

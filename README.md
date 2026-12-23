@@ -4,7 +4,7 @@ An independent game data project for [scfa-re](https://github.com/Draiget/scfa-r
 Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
 one AI teammate on each side. Front adds an 8v8 formation with seven
 AI allies per side. [March](#duel-a-native-ai-commander) lets you assault
-a native AI base in 1v1. Quarry supports an economic race between two teams
+a native AI base in 1v1 or 2v2. Quarry supports an economic race between two teams
 of eight with zero, one or two human players. [Play against native AI](#play-quarry-against-native-ai)
 or [watch two teams of native bots](#watch-a-live-8v8-ai-game)
 compete on First Blood or Quarry. Movement, construction, economy, vision
@@ -273,7 +273,7 @@ player choices can still diverge.
 
 ### Duel a native AI commander
 
-In a March 1v1, `--opponent` gives the second army to the engine AI.
+On March, `--opponent` gives the second army to the engine AI.
 The browser controls army one. Only that seat can send commands.
 The second network peer participates in the checksum exchange and both
 peers simulate the opponent locally. The default `ii` pairing runs
@@ -318,11 +318,38 @@ single move, the first commander loss and the surviving structures.
 The defenders' generators end on 99 HP for Aeon and 100 HP for UEF.
 The exact decision tick depends on when the move arrives.
 
-These tests cover an early assault. A longer game can reach production
-and AI decisions that the independent simulation does not implement.
-The native opponent option on March currently requires 1v1. Adding AI
-teammates to this opening in development exposed a different engineer
-patrol at tick 739. Use the network pilot for a 2v2 game against a CPU.
+### Fight alongside a native teammate
+
+Add `--allies` on March for a 2v2. You still control the first army.
+The opponent and both supporting armies run their own AI on each peer.
+Use the same attack as above, then pan south to see your ally's factory.
+
+```sh
+python3 tools/play.py --march --opponent rush --allies rush
+python3 tools/play.py --pair ir --march --opponent adaptive --allies adaptive --seed 91
+python3 tools/play.py --pair ri --march --opponent rush --allies adaptive
+```
+
+Both supporting armies build factories and deploy engineers. An allied
+scout fires on an enemy engineer while the opponent tries to rebuild.
+The match ends when one team loses a commander. To check the four army
+views, single external order, AI production, scout fire and final blast,
+run the following tests.
+
+```sh
+python3 tests/native_duel.py --teams
+for pair in ir ri; do
+    python3 tests/native_duel.py --teams --pair "$pair" --seed 91
+    node tests/duel_browser.mjs "$pair" march native teams
+done
+```
+
+The first test uses Rush for all three computers on seed 127. The
+second uses Adaptive for all three. The browser test combines a Rush
+opponent with two Adaptive teammates on seed 127. These are early
+assaults with UEF on the left and Aeon on the right. Other routes, team
+compositions and longer games can reach production or defense decisions
+that still diverge.
 
 ## Rally deployment
 

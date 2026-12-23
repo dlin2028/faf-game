@@ -59,7 +59,7 @@ def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai
         mode = f"BasinWatch='{watch}', "
     if opponent is not None:
         require(opponent in ('easy', 'adaptive', 'rush') and not ai_lead and not watch, 'invalid opponent')
-        require((scenario, bots) in (('quarry', 14), ('march', 0)), 'unsupported native opponent layout')
+        require((scenario, bots) in (('quarry', 14), ('march', 0), ('march', 2)), 'unsupported native opponent layout')
         mode = f"BasinOpponent='{opponent}', "
     slots = []
     for n in range(1, 3 + bots):

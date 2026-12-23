@@ -19,31 +19,46 @@ CASES = {
 }
 
 
-class Assault(Patrol):
-    # Only the first seat has an input channel. The opponent runs in both sims.
-    route = [(32, (92.5,))]
+def check_support(ally, rival):
+    def built(army, suffix):
+        return {u[0] for frame in army for u in frame["own"] if u[1].endswith(suffix) and u[7] == 1}
+
+    for team in (ally, rival):
+        require(built(team, "b0101") and len(built(team, "l0105")) >= 3, "missing engineer production")
+    require(built(ally, "l0101"), "missing allied scout")
+    # Check an actual hit on a completed engineer before the reactor blast.
+    health = {}
+    for frame in rival:
+        for unit in frame["own"]:
+            if unit[1].endswith("l0105") and unit[7] == 1:
+                if health.get(unit[0], 0) - unit[5] == 4:
+                    return
+                health[unit[0]] = unit[5]
+    raise AssertionError("no scout fire on a rival engineer")
 
 
-def verify(run, reference):
+def verify(run, reference, teams):
     report = json.loads((run / "report.json").read_bytes())
     profile, factions = CASES[report["seeds"][0]]
     require(report["map"] == "march" and report["factions"] == list(factions), "wrong battlefield")
-    require(report["native_ai"] == 1 and report["opponent"] == profile and not report.get("pilots"),
+    if teams:
+        require(report["bots"] == 2 and report["personality"] == profile, "wrong allies")
+    require(report["native_ai"] == (3 if teams else 1) and report["opponent"] == profile and not report.get("pilots"),
             "wrong opponent")
     require(report["sources"] == 2 and report["commands"] == 1, "expected one live order")
     require(report["ended"] and report["winner"] == 1 and report["ticks"] == report["decided"] + 2,
             "wrong result")
     review(run, reference)
     armies = []
-    for index in (0, 1):
+    for index in range(4 if teams else 2):
         with (run / "offer" / f"army{index}" / "view.jsonl").open() as stream:
             next(stream)
             armies.append([json.loads(next(stream)) for _ in range(report["ticks"])])
-    player, opponent = armies
+    player, opponent = armies[:2]
     commands = [cmd for frame in player for cmd in frame["cmds"]]
     require(len(commands) == 1 and commands[0]["type"] == "Move" and commands[0]["units"] == [0],
             "wrong human input")
-    require(not any(frame["cmds"] for frame in opponent), "unexpected input on computer army")
+    require(not any(frame["cmds"] for army in armies[1:] for frame in army), "unexpected input on computer army")
     require(any(frame["own"][0][2] > 88 for frame in player), "player did not reach base")
     sites = {unit[0] for frame in opponent for unit in frame["own"] if unit[1].endswith("1101")}
     require(len(sites) >= 4, "missing interrupted construction")
@@ -52,21 +67,29 @@ def verify(run, reference):
     health = [next((u[5] for u in frame["own"] if u[1].endswith("0001")), 0) for frame in opponent]
     require(sum(a - b >= 99 for a, b in zip(health, health[1:])) > 100, "missing sustained fire")
     require(health.index(0) + 1 == report["decided"], "incorrect death tick")
-    generators = [u[5] for u in opponent[-1]["own"] if u[1].endswith("1101")]
-    remaining = 99 if factions[1] == 2 else 100
-    require(generators == [remaining] * 2, "wrong decay or blast damage")
+    # A late assault gives the scout time to damage a generator before the blast.
+    def power(frame):
+        return {u[0]: u[5] for u in frame["own"] if u[1].endswith("1101")}
+    before = power(opponent[report["decided"] - 1])
+    damage = 501 if factions[1] == 2 else 500
+    expected = {key: hp - damage for key, hp in before.items()}
+    require(len(before) == 2 and power(opponent[-1]) == expected, "wrong decay or blast damage")
     require(player[-1]["own"][0][5] < player[0]["own"][0][5], "missing reactor damage")
+    if teams:
+        check_support(*armies[2:])
     print(f"PASS {report['pair']} {profile} seed {report['seeds'][0]}, native commander lost at {report['decided']}")
 
 
-def exercise(pair, seed, reference):
+def exercise(pair, seed, reference, teams, delay):
     profile, factions = CASES[seed]
     inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
     with ExitStack() as stack:
+        player = Patrol(stack)
+        player.route = [(delay, (92.5,))]
         run = play(ROOT / ".runs/basin-peer", inits, "march", seed=seed, factions=factions,
-                   last=2000, pace=14, timeout=80, controls=Assault(stack), opponent=profile,
-                   negotiate=pair[0] != pair[1])
-    verify(run, reference)
+                   last=2000, pace=14, timeout=80, controls=player, opponent=profile,
+                   bots=2 if teams else 0, personality=profile, negotiate=pair[0] != pair[1])
+    verify(run, reference, teams)
 
 
 if __name__ == "__main__":
@@ -74,6 +97,12 @@ if __name__ == "__main__":
     parser.add_argument("--pair", choices=("ii", "rr", "ir", "ri"))
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument("--seed", type=int, choices=CASES, default=127)
+    parser.add_argument("--teams", action="store_true", help="add two native teammates")
+    parser.add_argument("--delay", type=int, default=32, help="earliest observed beat to send the assault")
     args = parser.parse_args()
+    if not 20 <= args.delay <= 100:
+        parser.error("choose an opening beat from 20 through 100")
+    if args.teams and args.seed not in (127, 91):
+        parser.error("team regression covers Rush 127 and Adaptive 91")
     for pair in [args.pair] if args.pair else ("ii", "rr", "ir", "ri"):
-        exercise(pair, args.seed, args.reference)
+        exercise(pair, args.seed, args.reference, args.teams, args.delay)

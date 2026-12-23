@@ -337,7 +337,7 @@ end
 
 local function produce(station,brain,spec)
     if station:BeenDestroyed() then return end
-    local orders={(brain.tenders or 0)>=3 and spec.scout or spec.engineer}
+    local orders={(brain.tenders or 0)+table.getn(brain.garrison or {})>=3 and spec.scout or spec.engineer}
     -- Contact adds armor to the production draw when both budgets allow it.
     local mass,energy=efficiency(brain)
     if brain.hostile and mass>=.7 and energy>=1.05 then
@@ -348,7 +348,7 @@ end
 
 local function restock(station,brain,spec,explore)
     coroutine.yield(20)
-    if explore then
+    if explore or (brain.sent and GetGameTick()-brain.sent<20) then
         produce(station,brain,spec)
     else
         -- Schedule a second factory check after rollout. A single longer
@@ -373,6 +373,12 @@ function Deploy(unit,station)
     -- Send up to two advance parties when the survey found no deposits.
     local explore=table.getn(brain.expansion or {})==0 or (army.AIPersonality~='easy' and
         (station.delivered==1 or (station.delivered==2 and nextBase(brain))))
+    if table.getn(brain.expansion or {})>0 then
+        local base=nextBase(brain)
+        if base and not brain.outpost and brain:GetThreatAtPosition(base.position,2,true,'StructuresNotMex')>0 then
+            explore=false
+        end
+    end
     if unit:GetBlueprint().BlueprintId==spec.engineer then
         if explore then
             local plans={task}
@@ -383,9 +389,11 @@ function Deploy(unit,station)
             local plans={gather}
             ForkThread(plans[Random(1,table.getn(plans))],brain,unit)
             explore=true
-        elseif station.delivered==3 then
-            ForkThread(defend,brain,unit,spec)
+        else
+            brain.garrison=brain.garrison or {}
+            table.insert(brain.garrison,unit)
+            if station.delivered==3 then ForkThread(defend,brain,unit,spec) end
         end
     end
-    ForkThread(restock,station,brain,spec,explore)
+    ForkThread(restock,station,brain,spec,explore or recon)
 end

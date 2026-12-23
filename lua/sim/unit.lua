@@ -145,7 +145,23 @@ function methods:PriceBuild(site)
     self:SetConsumptionPerSecondEnergy(plan.BuildCostEnergy/duration*(1-(self.feeds or 0)/64))
 end
 
+-- The four target panels spread from their travel bearings during work.
+local spread={
+    {0,-.424672,.424675}, {0,-.431078,-.436540},
+    {-.434182,-.250714,0},{.439570,-.253830,0},
+}
+local function deployPanels(self)
+    if self.panels or self:GetBlueprint().BlueprintId~='ual0105' then return end
+    self.panels={}
+    for k,v in ipairs(spread) do
+        local slider=CreateSlider(self,'Panel_0'..k)
+        slider:SetGoal(unpack(v)):SetSpeed(-1)
+        self.panels[k]=slider
+    end
+end
+
 function methods:OnStartBuild(site)
+    deployPanels(self)
     self.underway=site
     self.forwardSite=nil
     self:PriceBuild(site)
@@ -203,6 +219,10 @@ end
 -- An interrupted factory resets its rally point after nine ticks, including
 -- when the commander resumes the same structure as a repair in the meantime.
 function methods:OnStopBuild(target)
+    if self.panels then
+        for _,panel in ipairs(self.panels) do moho.manipulator_methods.Destroy(panel) end
+        self.panels=nil
+    end
     self.underway=nil
     if target and target:GetFractionComplete()<1 and EntityCategoryContains(categories.FACTORY,target) and not ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Human then
         ForkThread(function()

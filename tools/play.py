@@ -299,8 +299,8 @@ if __name__ == '__main__':
     args = parser.parse_args()
     if args.lead and not args.watch:
         parser.error('--lead requires --watch')
-    if args.opponent and (args.style or not (args.quarry or (args.march and not args.front and not args.allies))):
-        parser.error('--opponent requires --quarry or a 1v1 --march game without pilot options')
+    if args.opponent and (args.style or not (args.quarry or (args.march and not args.front))):
+        parser.error('--opponent requires --quarry or --march without --front or pilot options')
     if args.watch:
         if args.bot or args.style or args.rally or args.march or 'd' in args.pair:
             parser.error('Native AI matches use ii, rr, ir or ri and no player controls or other rules')

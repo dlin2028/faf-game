@@ -18,7 +18,7 @@ const front=process.argv.includes('front');
 const watch=process.argv.includes('watch');
 if(watch) assert.ok(front && march && !solo && !engage);
 const teams=front || process.argv.includes('teams');
-if(native) assert.ok(march && !teams && !armor && !engage && !raid);
+if(native) assert.ok(march && !front && !armor && !engage && !raid);
 if(armor) assert.ok(march && solo && !teams && !engage);
 if(march) assert.ok(!rally && !pair.includes('d'));
 if(raid) assert.ok(!solo && !teams && !engage);
@@ -169,7 +169,7 @@ try {
       await one.screenshot({path:run+'/front.png'});
       for(let i=0;i<6;i++) await one.mouse.wheel(0,-300);
     }
-    await mapClick(one,64,'left',battleZ);
+    await mapClick(one,native?98:64,'left',native?66:battleZ);
     await one.mouse.wheel(0,-290);
   }
   await one.mouse.wheel(0,210);
@@ -213,7 +213,7 @@ try {
     const hit=frames.findIndex(view=>view.own.some(u=>u[5]<u[6]));
     assert.ok(hit>0 && hit<enemy);
   } else if(native) {
-    assert.equal(report.native_ai,1);
+    assert.equal(report.native_ai,teams?3:1);
     assert.equal(report.opponent,'rush');
     assert.equal(report.pilots,undefined);
     const frames=(await readFile(run+'/answer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
