@@ -3,7 +3,8 @@
 An independent game data project for [scfa-re](https://github.com/Draiget/scfa-re).
 Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
 one AI teammate on each side. Front adds an 8v8 formation with seven
-AI allies per side. Movement, construction, economy, vision
+AI allies per side. Quarry supports an economic race between two teams
+of eight native AI players. Movement, construction, economy, vision
 and combat run in the engine. The 3D browser client displays its per-army
 observations. The tested factions are UEF and Aeon. Full standard matches,
 combat against the original commander geometry, sustained military AI and
@@ -507,6 +508,36 @@ at tick 1,039 when a third engineer chooses a pump instead of a forward
 defense. The tests do not exercise sustained production,
 military decisions or team victory.
 
+## Quarry economic victory with sixteen native AI players
+
+Quarry uses Delta's 64 deposits. The first team to control at least
+sixteen completed, living extractors wins. The map counts both teams
+before making the decision. If both cross the line together, the higher
+score wins and equal scores draw. There is no victory timer.
+
+A separately built, unmodified engine server and headless replay client
+are sufficient for this mode. The first two commands need no reference
+installation. Supply `--server /path/to/server` for a non-default build.
+
+```sh
+python3 tools/bot_game.py --independent --map quarry
+python3 tests/quarry.py
+python3 tests/quarry.py --compare ../game
+```
+
+The suite plays and replays two complete 8v8 games. Each uses a single
+native simulation with sixteen in-engine AI armies and no human command
+sources. The optional comparison runs each game again with the installed
+AI on a separate server. It verifies the two native catalogs separately,
+then checks every gameplay checksum, score change and individual army
+result. These are offline tests of economic victory. Delta's standard
+elimination benchmark below remains a separate test.
+
+| Seed | First army | Other armies | Sides | Final score | Decision tick |
+| --- | --- | --- | --- | --- | --- |
+| 91 | Adaptive | Rush | UEF vs Aeon | 15–18 | 898 |
+| 311 | Rush | Adaptive | Aeon vs UEF | 17–14 | 898 |
+
 ## Standalone 8v8 AI opening
 
 ```sh
@@ -527,7 +558,7 @@ The second command also runs the installed game on a separate server,
 checks its own content and catalog, then compares the two traces tick by
 tick. This is an offline, timed regression. No human command sources or
 network links are involved. It complements the networked 14-bot test and
-does not establish a full 16-bot independent match. The next known
+does not establish a full 16-bot elimination match. The next known
 difference in the all-AI recording is a construction effect at tick 1,049.
 
 ## Installed AI benchmarks
