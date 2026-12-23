@@ -140,7 +140,7 @@ function methods:OnStartBuild(site)
     end
     self.sound = anchor(self)
     local id = site:GetBlueprint().BlueprintId
-    if id == 'uel0105' or id=='ual0105' then
+    if EntityCategoryContains(categories.FACTORY,self) then
         foundry.Dock(site,self)
     elseif id == 'uab2101' or id == 'uab1103' or id == 'uab1101' or id == 'uab0101' or id == 'uab0102' then
         ForkThread(base, site, self)
@@ -269,7 +269,7 @@ function methods:OnStopBeingBuilt()
             self.loop = anchor(self)
             if bp.BlueprintId==spec.generator then ForkThread(foundry.Feed,self) end
         end
-    elseif bp.BlueprintId==spec.engineer then
+    elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout then
         self:SetProductionActive(true)
         if bp.BlueprintId==Commanders[1].engineer then
             self.arm=CreateBuilderArmController(self,'Turret','Turret_Barrel',0)
@@ -278,6 +278,10 @@ function methods:OnStopBeingBuilt()
         end
         self:InitIntel(self:GetArmy(),'Vision',bp.Intel.VisionRadius)
         self:EnableIntel('Vision')
+        if bp.BlueprintId==spec.scout then
+            self:InitIntel(self:GetArmy(),'Radar',bp.Intel.RadarRadius)
+            self:EnableIntel('Radar')
+        end
         if self.welder then
             self.welder:Destroy()
             self.welder=nil
@@ -389,7 +393,7 @@ end
 function methods:OnMotionHorzEventChange(now,old)
     if self:GetHealth()<=0 then return end
     local id=self:GetBlueprint().BlueprintId
-    if id~=Commanders[1].engineer and id~=Commanders[2].engineer then return end
+    if id~=Commanders[1].engineer and id~=Commanders[2].engineer and not EntityCategoryContains(categories.SCOUT,self) then return end
     local moving=now=='TopSpeed' or now=='Cruise'
     if moving and not self.motor then
         self.motor=anchor(self)

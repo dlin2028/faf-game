@@ -17,6 +17,11 @@ local function deck(uef)
     return faces
 end
 
+RegisterMeshBlueprint {
+    BlueprintId='/lua/kite_mesh',Source='/lua/kite_mesh.bp',
+    LODs={{MeshName='/lua/kite.scm',LODCutoff=200}},
+}
+
 -- Tier one construction specifications for the two supported factions.
 local hulls = {
     {hp=4800, land={4.2,.6,4.4}, air={3.5,.75,3.5}},
@@ -56,6 +61,27 @@ function registerIndustry(faction)
         Footprint={SizeX=1,SizeZ=1},
         Physics={MotionType='RULEUMT_None',BuildOnLayerCaps={LAYER_Land=true},
                  FlattenSkirt=false,SkirtOffsetX=0,SkirtOffsetZ=0,SkirtSizeX=1,SkirtSizeZ=1},
+    }
+    local speed=uef and 4.5 or 5
+    local life=uef and 29 or 20
+    RegisterUnitBlueprint {
+        BlueprintId=Commanders[faction].scout,Source='/lua/factories.lua',
+        Categories={'ALLUNITS','LAND','MOBILE','SCOUT','TECH1','SELECTABLE','VISIBLETORECON'},
+        Display={MeshBlueprint='/lua/kite_mesh',UniformScale=1,SpawnRandomRotation=true},
+        Weapon=scoutBattery(faction),
+        Defense={MaxHealth=life,Health=life,SurfaceThreatLevel=.1,ArmorType='Normal'},
+        Economy={BuildCostEnergy=uef and 80 or 40,BuildCostMass=uef and 12 or 8,BuildTime=80},
+        General={UnitName='Kite',Category='Recon',CommandCaps={RULEUCC_Attack=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
+        Intel={VisionRadius=24,RadarRadius=uef and 45 or 50},
+        Physics={MotionType=uef and 'RULEUMT_Land' or 'RULEUMT_Hover',BackUpDistance=2,
+                 BankingSlope=uef and 0 or .5,Elevation=uef and 0 or .25,DragCoefficient=.2,
+                 MaxSteerForce=1000,MaxSpeed=speed,MaxAcceleration=speed,MaxBrake=speed,
+                 MinSpeedPercent=0,MaxSpeedReverse=uef and speed or 3,RotateBodyWhileMoving=not uef,
+                 TurnFacingRate=uef and 0 or 90,TurnRadius=5,TurnRate=90},
+        Footprint={SizeX=1,SizeZ=1},
+        SizeX=uef and .35 or .5,SizeY=uef and .4 or .3,SizeZ=uef and .65 or .6,
+        CollisionOffsetY=uef and 0 or -.1,CollisionOffsetZ=uef and 0 or .05,
+        StrategicIconName='icon_land1_scout',
     }
     local hp = uef and 150 or 120
     local id=Commanders[faction].engineer

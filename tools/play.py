@@ -29,7 +29,7 @@ DEPOSITS = [(base + dx, 23.5 + 30 * row + dz)
 # The optional fourth datagram word encodes queue replacement in the high bit.
 REPLACE_QUEUE = 1 << 31
 TACTICS = {'stop': 0x100, 'engage': 0x101, 'patrol': 0x102}
-ACTIONS = ('move', 'build', 'foundry', 'fitter', 'pump', *TACTICS)
+ACTIONS = ('move', 'build', 'foundry', 'fitter', 'kite', 'pump', *TACTICS)
 
 
 class Seat:
@@ -106,15 +106,17 @@ class Seat:
             raise ValueError('unfinished unit')
         product = 0
         if action in TACTICS:
-            if builder[1] not in ('uel0001', 'ual0001', 'uel0105', 'ual0105'):
+            if builder[1] not in ('uel0001', 'ual0001', 'uel0105', 'ual0105', 'uel0101', 'ual0101'):
                 raise ValueError('expected a mobile unit')
             if action == 'engage' and not builder[1].endswith('0001'):
                 raise ValueError('expected a combat unit')
             product = TACTICS[action]
             replace = replace or action == 'stop'
-        elif action in ('build', 'foundry', 'fitter', 'pump'):
+        elif action in ('build', 'foundry', 'fitter', 'kite', 'pump'):
             builders = {'uel0001': 1, 'ual0001': 2, 'uel0105': 1, 'ual0105': 2}
-            if action == 'fitter':
+            if action == 'kite':
+                product = {'ueb0101': 11, 'uab0101': 12}.get(builder[1])
+            elif action == 'fitter':
                 product = {'ueb0101': 7, 'uab0101': 8}.get(builder[1])
             else:
                 product = builders.get(builder[1])

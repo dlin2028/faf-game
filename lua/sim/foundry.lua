@@ -86,7 +86,6 @@ end
 -- Welding on a moving chassis uses local coordinates. Each fabrication
 -- cycle picks its own cadence, then chooses a new point on each pass.
 local function weld(site)
-    coroutine.yield(1)
     local bp=site:GetBlueprint()
     local point=_c_CreateEntity(setmetatable({},entity), {})
     site.welder=point
@@ -95,7 +94,7 @@ local function weld(site)
         local p=site:GetPosition()
         local yaw=site:GetHeading()
         local dx=Random()*bp.SizeX-bp.SizeX/2
-        local y=Random()*bp.SizeY-.25
+        local y=Random()*bp.SizeY+(bp.CollisionOffsetY or 0)
         local dz=Random()*bp.SizeZ-bp.SizeZ/2
         local c,s=math.cos(yaw),math.sin(yaw)
         Warp(point,{p[1]+(c*dx-s*dz),p[2]+y,p[3]+(s*dx-c*dz)})
@@ -103,8 +102,18 @@ local function weld(site)
     end
 end
 
+-- Start welding after the first production tick's other jobs.
+local function startWeld(site)
+    coroutine.yield(1)
+    if not site:BeenDestroyed() then ForkThread(weld,site) end
+end
+
+local function rail(site)
+    return EntityCategoryContains(categories.SCOUT,site) and 'Scout' or 'Rail'
+end
+
 local function lightRail(site,station)
-    local p=station:GetPosition('Rail')
+    local p=station:GetPosition(rail(site))
     local light=site:CreateProjectile(Foundation,0,0,0)
     light:SetCollision(false)
     light:SetMaxHealth(1)
@@ -122,10 +131,10 @@ end
 
 function Dock(site,station)
     station.product=site
-    site:AttachBoneTo(-1,station,'Rail')
+    site:AttachBoneTo(-1,station,rail(site))
     -- Install the tooling after the current round of build callbacks.
     -- Other jobs can create entities and sample the simulation RNG first.
-    local effect=site:GetBlueprint().BlueprintId==Commanders[1].engineer and weld or lightRail
+    local effect=station:GetBlueprint().BlueprintId==Commanders[1].land and startWeld or lightRail
     ForkThread(function() ForkThread(effect,site,station) end)
 end
 
@@ -160,7 +169,7 @@ end
 local expansion=import('/lua/sim/expansion.lua')
 
 function Launch(unit,factory)
-    local uef=unit:GetBlueprint().BlueprintId==Commanders[1].engineer
+    local uef=factory:GetBlueprint().BlueprintId==Commanders[1].land
     local p=factory:GetPosition()
     local z=p[3]+(uef and 0 or .35)
     local reach=uef and 3 or 2.75

@@ -2,7 +2,9 @@ local gun = {}
 function gun:OnCreate()
     local spec = self:GetBlueprint()
     self.aim = CreateAimController(self, 'Pulse', spec.TurretBoneYaw, spec.TurretBonePitch, spec.TurretBoneMuzzle)
-    self.aim:SetFiringArc(-180,180,90,-90,90,90)
+    local pitch=spec.TurretPitch or 0
+    local span=spec.TurretPitchRange
+    self.aim:SetFiringArc(-180,180,spec.TurretYawSpeed,pitch-span,pitch+span,spec.TurretPitchSpeed)
     self.aim:SetEnabled(true)
     self:SetFireControl('Pulse')
     self:SetEnabled(true)

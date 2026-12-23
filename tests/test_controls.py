@@ -56,11 +56,11 @@ class ControlsTests(unittest.TestCase):
         own.append([5, 'ueb0101', 10, 12, 10, 50, 100, .5])
         self.view.write_text(json.dumps(dict(beat=1, own=own)) + '\n')
         for unit, action, code in [(0, 'foundry', 5), (1, 'foundry', 6), (1, 'build', 2),
-                                   (2, 'fitter', 7), (3, 'fitter', 8)]:
+                                   (2, 'fitter', 7), (3, 'fitter', 8), (2, 'kite', 11), (3, 'kite', 12)]:
             self.seat.order(dict(unit=unit, x=10, z=10), action)
             self.assertEqual(struct.unpack('=IffI', self.receive.recv(32)), (unit, 10, 10, code))
         for unit, action in [(1, 'fitter'), (2, 'build'), (4, 'foundry'), (4, 'fitter'),
-                             (5, 'fitter'), (6, 'fitter'), (0, 'unknown')]:
+                             (5, 'fitter'), (5, 'kite'), (1, 'kite'), (6, 'fitter'), (0, 'unknown')]:
             with self.assertRaises(ValueError):
                 self.seat.order(dict(unit=unit, x=10, z=10), action)
 

@@ -18,3 +18,27 @@ function battery(i)
         FireTargetLayerCapsTable={Land='Land|Water|Seabed'}, ProjectileLifetimeUsesMultiplier=2,
     }}
 end
+
+-- Fast recon hulls have a light gun and a wider search envelope than
+-- the commander. The hover chassis can point the emitter directly.
+function scoutBattery(faction)
+    local land=faction==1
+    local round=land and '/projectiles/tdfmachinegun01/tdfmachinegun01_proj.bp'
+                     or '/projectiles/adflaserlight02/adflaserlight02_proj.bp'
+    RegisterProjectileBlueprint {
+        Display={MeshBlueprint='/lua/marker_mesh'}, Source=round, BlueprintId=round,
+        Physics={InitialSpeed=land and 22 or 14, DestroyOnWater=true, UseGravity=not land,
+                 VelocityAlign=land, Lifetime=land and 0 or 1.5},
+    }
+    return {{
+        Label='Pulse', Damage=land and 4 or 2, DamageType='Normal',
+        MaxRadius=25, TrackingRadius=1.15, MuzzleVelocity=25, RateOfFire=.5,
+        TargetCheckInterval=1, TargetPriorities={'ALLUNITS'}, BallisticArc='RULEUBA_LowArc',
+        FiringTolerance=2, ProjectileId=round, AboveWaterTargetsOnly=true,
+        Turreted=true, TurretBoneYaw='Mast', TurretBonePitch=land and 'Cradle' or 'Mast',
+        TurretBoneMuzzle='Port', TurretPitch=land and 10 or 0, TurretYawRange=180,
+        TurretYawSpeed=360, TurretPitchRange=land and 20 or 180, TurretPitchSpeed=85,
+        FireTargetLayerCapsTable={Land='Land|Water|Seabed',Water='Land|Water|Seabed'},
+        ProjectileLifetimeUsesMultiplier=1.15,
+    }}
+end

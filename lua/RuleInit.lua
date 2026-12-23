@@ -2,6 +2,7 @@ doscript('/lua/fire.lua')
 doscript('/lua/commanders.lua')
 doscript('/lua/factories.lua')
 SpecFootprints {
+    { Name='Tread', SizeX=1, SizeZ=1, Caps=1, MaxSlope=0.75, Flags=0 },
     { Name='Shore', SizeX=1, SizeZ=1, Caps=3, MaxSlope=0.75, MaxWaterDepth=25, Flags=0 },
     { Name='Skim', SizeX=1, SizeZ=1, Caps=9, MaxSlope=0.75, Flags=0 },
 }

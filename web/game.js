@@ -1,6 +1,6 @@
 import {combat} from './combat.js';
 import * as T from './three.module.js';
-import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, sentry, ring, strategicIcon} from './world.js';
+import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, sentry, ring, strategicIcon} from './world.js';
 
 const $=id=>document.getElementById(id);
 const screen=$('field'), radar=$('radar');
@@ -85,11 +85,13 @@ function center() {
 }
 const units={
   commander:['Marshal','Commander'], engineer:['Fitter','Engineer'],
-  pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
+  scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
   factory:['Foundry','Land factory'], generator:['Dynamo','Generator']
 };
 const travel=['move','engage','patrol'];
-const actions=[...travel,'stop','build','foundry','fitter','pump'];
+const products=['fitter','kite'];
+const construction=['build','foundry','pump'];
+const actions=[...travel,'stop',...construction,...products];
 function select(actor) {
   selected=actor;
   $('selection').hidden=!actor;
@@ -104,10 +106,15 @@ function panel() {
   $('health').textContent=hp.toLocaleString('en-US')+' / '+max.toLocaleString('en-US')+' HP';
   document.querySelector('.hp i').style.width=100*hp/max+'%';
   $('coords').textContent='X '+goal.x.toFixed(1)+'   Z '+goal.z.toFixed(1);
+  if(kind==='factory') {
+    const cost=bp==='ueb0101'?'12 mass · 80 energy':'8 mass · 40 energy';
+    $('kite').title='Produce a radar scout · '+cost+' (K)';
+  }
   const active=!watching && fraction===1;
   for(const id of actions) {
     $(id).hidden=!active || (id==='pump' && !deposits) || (id==='engage' && kind!=='commander') ||
-      (id==='fitter'?kind!=='factory':selected.structure);
+      (kind==='scout' && construction.includes(id)) ||
+      (products.includes(id)?kind!=='factory':selected.structure);
   }
 }
 function mode(next) {
@@ -122,14 +129,15 @@ function mode(next) {
     action==='engage'?'Attack-move to a point  ·  Shift to queue  ·  Esc to cancel':
     action==='patrol'?'Choose a point  ·  Shift-click more points to patrol  ·  Esc to cancel':
     action==='move'?'Click a destination  ·  Shift to queue  ·  Esc to cancel':
-    selected?.kind==='factory'?'Fitter  ·  52 mass  /  260 energy  ·  Tab to cycle units':
+    selected?.kind==='factory'?'E for an engineer  ·  K for a radar scout  ·  Tab to cycle units':
+    selected?.kind==='scout'?'Radar range '+(selected.bp==='uel0101'?45:50)+'  ·  Sight 24  ·  Right-click to move':
     selected?.structure?'Space to focus commander  ·  Tab to cycle units':
     selected && deposits?'Click a green deposit to build a pump  ·  Scroll to zoom':
     selected?'Right-click to move  ·  Shift to queue  ·  Tab to cycle units':'Click a unit to select  ·  Space to focus';
 }
 $('focus').onclick=center;
 for(const name of actions) $(name).onclick=()=>{
-  if(name==='fitter' || name==='stop') issue(selected.goal,name);
+  if(products.includes(name) || name==='stop') issue(selected.goal,name);
   else mode(action===name?null:name);
 };
 function cycle() {
@@ -149,7 +157,7 @@ async function issue(point, command=action || 'move') {
   if($(command).hidden) return;
   const source=selected;
   const shift=keys.has('ShiftLeft') || keys.has('ShiftRight');
-  const replace=command==='stop' || (!shift && command!=='fitter');
+  const replace=command==='stop' || (!shift && !products.includes(command));
   if((!shift && command!=='patrol') || command==='stop') mode(null);
   const structure=command==='build' || command==='foundry' || command==='pump';
   const site=grid(point,command);
@@ -232,13 +240,13 @@ screen.onpointerup=e=>{
     let radius=18;
     for(const a of local) {
       const p=a.mesh.position.clone();
-      p.y+=a.structure ? .5 : a.kind==='engineer' ? .3 : .96;
+      p.y+=a.structure ? .5 : a.kind==='commander' ? .96 : .3;
       p.project(camera);
       const delta=Math.hypot((p.x+1)*innerWidth/2-e.clientX,(1-p.y)*innerHeight/2-e.clientY);
       if(delta<radius) { radius=delta; picked=a; }
     }
   }
-  if(!picked && point && selected && !selected.structure && deposits && grid(point,'pump'))
+  if(!picked && point && selected && !$('pump').hidden && deposits && grid(point,'pump'))
     return issue(point,'pump');
   select(picked);
 };
@@ -258,6 +266,7 @@ window.onkeydown=e=>{
   if(e.code==='KeyP' && selected && deposits) mode('pump');
   if(e.code==='KeyF' && selected) mode('foundry');
   if(e.code==='KeyE' && selected && !e.repeat && !$('fitter').hidden) issue(selected.goal,'fitter');
+  if(e.code==='KeyK' && selected && !e.repeat && !$('kite').hidden) issue(selected.goal,'kite');
   if(e.code==='KeyB' && selected) mode('build');
   if(e.code==='KeyM' && selected) mode('move');
   if(e.code==='KeyG' && selected) mode('engage');
@@ -291,21 +300,34 @@ function minimap() {
   ctx.lineWidth=2;
   const w=distance*scale*camera.aspect*.83, h=distance*scale*.9;
   ctx.strokeRect(focus.x*scale-w/2,focus.z*scale-h/2,w,h);
+  if(selected?.kind==='scout' && selected.fraction===1) {
+    for(const [r,color] of [[24,'#d4fff6'],[selected.bp==='uel0101'?45:50,'#54cde3']]) {
+      ctx.strokeStyle=color;
+      ctx.beginPath();
+      ctx.arc(selected.goal.x*scale,selected.goal.z*scale,r*scale,0,2*Math.PI);
+      ctx.stroke();
+    }
+  }
   for(const actor of actors.values()) {
-    ctx.fillStyle=actor.own?'#68ffe5':actor.ally?'#69baff':'#ff7359';
+    ctx.fillStyle=actor.kind==='contact'?'#ffd966':actor.own?'#68ffe5':actor.ally?'#69baff':'#ff7359';
     ctx.fillRect(actor.goal.x*scale-5,actor.goal.z*scale-5,10,10);
   }
 }
 function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
-  const kind=bp?.endsWith('1103')?'pump':bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':
+  const kind=!bp?'contact':bp==='uel0101' || bp==='ual0101'?'scout':
+    bp?.endsWith('1103')?'pump':bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':
     bp?.endsWith('0101') || bp?.endsWith('0102')?'factory':
     bp?.endsWith('0105')?'engineer':'commander';
   const structure=kind==='pump' || kind==='factory' || kind==='generator' || kind==='sentry';
   let a=actors.get(id);
+  if(a && bp!==a.bp) {
+    scene.remove(a.mesh,a.icon);
+    a=null;
+  }
   if(!a) {
-    const tint=ally?0x57aaff:colors[own?seat:1-seat];
-    const model={pump,sentry,factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
-    const mesh=model(tint,bp==='ual0105'), icon=strategicIcon(kind,tint);
+    const tint=kind==='contact'?0xffd966:ally?0x57aaff:colors[own?seat:1-seat];
+    const model={pump,sentry,scout:kite,contact:()=>new T.Group(),factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
+    const mesh=model(tint,bp?.startsWith('ual')), icon=strategicIcon(kind,tint);
     mesh.position.set(x,y,z);
     mesh.rotation.y=structure?0:own && seat===0 ? .86 : -.86;
     scene.add(mesh,icon);
@@ -376,7 +398,7 @@ function update(data) {
   if(selected) panel();
   let rival=null, friend=0, engineers=0, plants=0, allies=0;
   for(const [id,bp,,,x,y,z,,hp,max,army] of frame.contacts) {
-    const ally=army%2===seat;
+    const ally=army!=null && army%2===seat;
     const a=actor(id,bp,x,y,z,false,1,ally);
     if(ally) {
       if(a.kind==='commander' && hp>0) {
@@ -475,21 +497,22 @@ function draw(now) {
       if(mesh.userData.fan && a.fraction>=1) mesh.userData.fan.rotation.y+=dt*3.5;
       if(a.kind==='factory') {
         const {gantry,head}=mesh.userData;
-        const working=[...actors.values()].some(u=>u.kind==='engineer' && u.fraction<1 && u.goal.distanceTo(a.goal)<3);
+        const working=[...actors.values()].some(u=>!u.structure && u.fraction<1 && u.goal.distanceTo(a.goal)<3);
         const x=working ? .34*Math.sin(now*.005):-1.5;
         gantry.position.x=blend(gantry.position.x,x,1-Math.exp(-6*dt));
         head.position.z=working ? .48*Math.cos(now*.003):0;
       }
       if(me && a.own && a.fraction<1) {
-        const builder=[...actors.values()].filter(u=>u.own && !u.structure && u.fraction===1)
+        const builder=[...actors.values()].filter(u=>u.own && !u.structure && u.kind!=='scout' && u.fraction===1)
           .sort((b,c)=>b.goal.distanceTo(a.goal)-c.goal.distanceTo(a.goal))[0] || me;
         const source=builder.mesh.localToWorld(builder.kind==='engineer'?new T.Vector3(0,.68,.5):new T.Vector3(-.5,1.05,.38));
         const end=mesh.position.clone().add(new T.Vector3(.4*Math.sin(now*.005),mesh.scale.y,0));
         beam.geometry.setFromPoints([source,end]);
         beam.visible=true;
       }
-    } else {
-      if(a.kind==='engineer') mesh.scale.setScalar(.15+.85*a.fraction);
+    } else if(a.kind!=='contact') {
+      if(mesh.userData.dish) mesh.userData.dish.rotation.y+=dt*3;
+      if(a.kind!=='commander') mesh.scale.setScalar(.15+.85*a.fraction);
       const offset=goal.clone().sub(mesh.position);
       const delta=Math.hypot(offset.x,offset.z);
       if(delta>.055) a.angle=Math.atan2(offset.x,offset.z);
@@ -506,7 +529,8 @@ function draw(now) {
       });
       body.position.y=Math.abs(phase)*.035;
     }
-    mesh.visible=distance<49;
+    if(a.kind==='contact') mesh.position.copy(goal);
+    mesh.visible=a.kind!=='contact' && distance<49;
     icon.visible=!mesh.visible;
     icon.position.copy(mesh.position);
     icon.position.y+=.3;
@@ -516,7 +540,7 @@ function draw(now) {
   outline.visible=!!selected;
   if(selected) {
     outline.position.copy(selected.mesh.position); outline.position.y+=.09;
-    outline.scale.setScalar(Math.max(selected.kind==='factory'?3.1:selected.kind==='engineer' ? .6 : 1,distance*.016));
+    outline.scale.setScalar(Math.max(selected.kind==='factory'?3.1:selected.kind==='commander' ? 1 : .6,distance*.016));
     const next=selected.path[0];
     if(next && next.command!=='patrol' && next.point.distanceTo(selected.mesh.position)<1.1)
       selected.path.shift();

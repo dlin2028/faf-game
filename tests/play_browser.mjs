@@ -11,9 +11,10 @@ const browser = await chromium.launch({
   channel:'chrome', headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']
 });
-const industry = process.argv[3] === 'industry';
+const recon = process.argv[3] === 'recon';
+const industry = recon || process.argv[3] === 'industry';
 const tactics = process.argv[3] === 'tactics';
-const last = tactics ? 605 : industry ? 1120 : 490;
+const last = recon ? 820 : tactics ? 605 : industry ? 1120 : 490;
 const child = spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',String(last),'--pace',tactics?'36':industry?'40':'65'],
                     {stdio:['ignore','pipe','inherit']});
 const done = once(child,'close');
@@ -93,44 +94,75 @@ try {
       await at('00:22');
       await one.screenshot({path:run+'/construction.png'});
       await at('00:41');
-      await both(async p=>{
-        await p.keyboard.press('Tab');
-        assert.equal(await p.locator('#unitName').textContent(),'Foundry');
-        await p.locator('#fitter').click();
-      });
-      await work('Fitter');
-      await at('00:50');
-      await one.screenshot({path:run+'/foundry.png'});
-      await at('01:00');
-      await both(async (p,i)=>{
-        await p.keyboard.press('Tab');
-        assert.equal(await p.locator('#unitName').textContent(),'Fitter');
-        await target(p,i?102:36,65,'right');
-      });
-      await at('01:09');
-      await both(async (p,i)=>{
-        await p.keyboard.press('b');
-        await target(p,i?102.5:36.5,68.5);
-      });
-      await work('Dynamo');
-      await at('01:20');
-      await one.screenshot({path:run+'/fitter.png'});
-      await both(p=>p.waitForFunction(()=>document.querySelector('#de').textContent==='+40',
-        null,{timeout:14000}));
-      await one.keyboard.press('Space');
-      await one.mouse.move(640,400);
-      await one.mouse.wheel(0,280);
-      await one.mouse.wheel(0,165);
-      await one.waitForTimeout(850);
-      await one.screenshot({path:run+'/base.png'});
-      await one.mouse.click(20,180);
-      await one.mouse.click(747,419);
-      assert.equal(await one.locator('#unitName').textContent(),'Foundry');
-      await one.mouse.click(961,475);
-      assert.equal(await one.locator('#unitName').textContent(),'Fitter');
-      await one.mouse.click(549,350);
-      assert.equal(await one.locator('#unitName').textContent(),'Marshal');
-      assert.equal(await one.locator('#selection').isVisible(),true);
+      if(recon) {
+        await both(async(p,i)=>{
+          await p.keyboard.press('Tab');
+          assert.equal(await p.locator('#unitName').textContent(),'Foundry');
+          if(i) await p.keyboard.press('k');
+          else await p.locator('#kite').click();
+        });
+        await work('Kite');
+        await at('00:53');
+        await both(async(p,i)=>{
+          await p.keyboard.press('Tab');
+          assert.equal(await p.locator('#unitName').textContent(),'Kite');
+          assert.ok(await p.locator('#build').isHidden());
+          await target(p,i?78:50,45,'right');
+        });
+        await at('01:04');
+        await one.keyboard.press('Tab');
+        await one.keyboard.press('Tab');
+        await one.keyboard.press('Tab');
+        await one.mouse.move(640,400);
+        await one.mouse.wheel(0,-400);
+        await one.waitForTimeout(900);
+        await one.screenshot({path:run+'/kite.png'});
+        for(let i=0;i<5;i++) {
+          await one.mouse.wheel(0,350);
+          await one.waitForTimeout(120);
+        }
+        await one.waitForTimeout(900);
+        await one.screenshot({path:run+'/radar.png'});
+      } else {
+        await both(async p=>{
+          await p.keyboard.press('Tab');
+          assert.equal(await p.locator('#unitName').textContent(),'Foundry');
+          await p.locator('#fitter').click();
+        });
+        await work('Fitter');
+        await at('00:50');
+        await one.screenshot({path:run+'/foundry.png'});
+        await at('01:00');
+        await both(async (p,i)=>{
+          await p.keyboard.press('Tab');
+          assert.equal(await p.locator('#unitName').textContent(),'Fitter');
+          await target(p,i?102:36,65,'right');
+        });
+        await at('01:09');
+        await both(async (p,i)=>{
+          await p.keyboard.press('b');
+          await target(p,i?102.5:36.5,68.5);
+        });
+        await work('Dynamo');
+        await at('01:20');
+        await one.screenshot({path:run+'/fitter.png'});
+        await both(p=>p.waitForFunction(()=>document.querySelector('#de').textContent==='+40',
+          null,{timeout:14000}));
+        await one.keyboard.press('Space');
+        await one.mouse.move(640,400);
+        await one.mouse.wheel(0,280);
+        await one.mouse.wheel(0,165);
+        await one.waitForTimeout(850);
+        await one.screenshot({path:run+'/base.png'});
+        await one.mouse.click(20,180);
+        await one.mouse.click(747,419);
+        assert.equal(await one.locator('#unitName').textContent(),'Foundry');
+        await one.mouse.click(961,475);
+        assert.equal(await one.locator('#unitName').textContent(),'Fitter');
+        await one.mouse.click(549,350);
+        assert.equal(await one.locator('#unitName').textContent(),'Marshal');
+        assert.equal(await one.locator('#selection').isVisible(),true);
+      }
     }
   } else {
     await one.locator('#build').click();
@@ -175,7 +207,7 @@ try {
   assert.deepEqual(await done,[0,null]);
   const report = JSON.parse(await readFile(run+'/report.json','utf8'));
   assert.equal(report.ticks,last+1);
-  assert.equal(report.commands,tactics?12:industry?8:5);
+  assert.equal(report.commands,tactics?12:recon?6:industry?8:5);
   if(tactics) {
     for(const side of ['offer','answer']) {
       const rows=(await readFile(run+'/'+side+'/view.jsonl','utf8')).trim().split('\n')
@@ -191,6 +223,20 @@ try {
       }
       assert.ok(Math.min(...rows.slice(260,320).map(r=>excursion(r.beat)))<4,'never turned back');
       assert.ok(point(600)[1]<69,'attack-move did not replace patrol');
+    }
+  }
+  if(recon) {
+    for(const side of ['offer','answer']) {
+      const rows=(await readFile(run+'/'+side+'/view.jsonl','utf8')).trim().split('\n')
+        .map(line=>JSON.parse(line)).filter(row=>row.beat!==undefined);
+      const last=rows.at(-1);
+      const [commander,plant,scout]=last.own;
+      assert.deepEqual(rows.flatMap(r=>r.cmds.map(c=>[c.type,c.units,c.bp])),
+        [['BuildMobile',[commander[0]],plant[1]],['BuildFactory',[plant[0]],scout[1]],['Move',[scout[0]],undefined]]);
+      assert.equal(scout[1],commander[1].slice(0,3)+'0101');
+      assert.equal(scout[7],1);
+      assert.ok(Math.abs(scout[4]-45)<1.5);
+      assert.ok(last.contacts.some(c=>c[1]===null && c[7]===1 && c[8]===null),'no unidentified radar return');
     }
   }
   assert.equal(report.differences,0);

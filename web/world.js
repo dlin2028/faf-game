@@ -295,6 +295,33 @@ export function fitter(team,hover) {
   return root;
 }
 
+export function kite(team,hover) {
+  const root=new T.Group(), body=new T.Group(), dish=new T.Group();
+  const steel=0x52616e, black=0x142330, lens=0x83faff;
+  root.add(body);
+  for(const side of [-1,1]) {
+    const nacelle=new T.Group();
+    body.add(nacelle);
+    nacelle.position.set(side*.175,.105,-.05);
+    nacelle.rotation.y=-side*.137;
+    box(nacelle,black,0,0,0,.123,.14,.53);
+    box(nacelle,team,0,.079,0,.134,.04,.5);
+    if(hover) box(nacelle,lens,0,-.079,0,.106,.027,.38);
+    else for(const z of [-.178,.178])
+      axle(nacelle,steel,0,-.02,z,.091,.14,.091).rotation.z=PI/2;
+  }
+  box(body,team,0,.175,0,.25,.135,.61);
+  box(body,steel,0,.25,-.04,.213,.093,.29);
+  box(body,lens,0,.19,.311,.14,.053,.027);
+  axle(body,black,0,.31,-.095,.043,.124,.043);
+  dish.position.set(0,.375,-.095);
+  box(dish,0xe9e3d8,0,0,0,.331,.086,.04);
+  box(dish,lens,0,0,.021,.272,.04,.013);
+  body.add(dish);
+  root.userData={body,legs:[],walk:0,dish};
+  return root;
+}
+
 export function sentry(team) {
   const root=new T.Group();
   axle(root,0x242e37,0,.12,0,.57,.26,.57);
@@ -359,6 +386,8 @@ export function strategicIcon(kind,tint) {
     const paths={
       commander:'M48 5 89 29 80 72 48 91 16 72 7 29Z',
       factory:'M8 16H88V80H8Z',
+      scout:'M48 5 90 85 48 69 6 85Z',
+      contact:'M48 6 90 48 48 90 6 48Z',
       engineer:'M8 48 48 8 88 48 48 88Z',
       generator:'M15 12H81V84H15Z',
       sentry:'M48 6 92 84H4Z',
@@ -367,6 +396,8 @@ export function strategicIcon(kind,tint) {
     const marks={
       commander:'M22 32 48 47 74 32V51L48 66 22 51Z',
       factory:'M22 31H74V64H61V45H35V64H22Z',
+      scout:'M48 28 61 55 48 50 35 55Z',
+      contact:'M30 39Q30 26 48 26Q66 26 66 39L53 55H43V49L54 38H42V39ZM42 60H54V71H42Z',
       engineer:'M40 26H56V40H70V56H56V70H40V56H26V40H40Z',
       generator:'M50 20H69L52 42H68L35 77 42 54H29Z',
       sentry:'M40 38H56V68H40Z',

@@ -33,7 +33,7 @@ inline moho::RUnitBlueprint* lookup(moho::ISTIDriver& driver, unsigned which) {
     constexpr const char* ids[] = {
         "ueb1101", "uab1101", "urb1101", "xsb1101",
         "ueb0101", "uab0101", "uel0105", "ual0105",
-        "ueb1103", "uab1103"
+        "ueb1103", "uab1103", "uel0101", "ual0101"
     };
     if (which < 1 || which > sizeof(ids)/sizeof(ids[0])) return nullptr;
     const auto* sim = static_cast<moho::CSimDriver&>(driver).GetSimForReplayCheck();
@@ -46,7 +46,9 @@ inline moho::RUnitBlueprint* lookup(moho::ISTIDriver& driver, unsigned which) {
 inline void target(moho::SSTICommandIssueData& data, const Order& order,
                    moho::RUnitBlueprint* blueprint) {
     using Command = moho::EUnitCommandType;
-    if (order.action() == halt || order.action() == 7 || order.action() == 8) {
+    const auto action = order.action();
+    const bool production = action == 7 || action == 8 || action == 11 || action == 12;
+    if (action == halt || production) {
         data.mTarget.mType = moho::EAiTargetType::AITARGET_None;
         data.mTarget.mPos = moho::math::Vector3f(0,0,0);
         data.mCommandType = order.action() == halt ? Command::UNITCOMMAND_Stop : Command::UNITCOMMAND_BuildFactory;
@@ -92,7 +94,7 @@ bool read_order(Live& game, double now, moho::ISTIDriver& driver, Order& order,
     } else if (action != 0 && action != engage && action != patrol) {
         blueprint = lookup(driver, action);
         if (!blueprint) return false;
-        if (action >= 9 && (!quarry || order.x - std::floor(order.x) != .5f ||
+        if ((action == 9 || action == 10) && (!quarry || order.x - std::floor(order.x) != .5f ||
                                    order.z - std::floor(order.z) != .5f)) return false;
         if (action <= 6 && (order.x != std::round(order.x) || order.z != std::round(order.z)))
             return false;

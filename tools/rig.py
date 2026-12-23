@@ -35,7 +35,7 @@ def encode(joints, rotations=None):
 
 
 def yard(faction):
-    """Two joints. Rail sits at the measured center of a docked engineer.
+    """The scout rail holds the smaller chassis 0.2 units lower.
 
     Headless normalizes these single-precision rotations on attachment.
     Keep the small tilt so the build platform faces exactly the same way.
@@ -45,11 +45,20 @@ def yard(faction):
         2: ((.00756264, .49511108, .3543445), 5.9604638e-8),
     }[faction]
     joints = [('Mill', -1, (0, 0, 0)), ('Rail', 0, center)]
-    return encode(joints, {'Rail': (.7071067, tilt, .7071067, tilt)})
+    x, y, z = center
+    joints.append(('Scout', 0, (x, y-.2, z)))
+    orientation = (.7071067, tilt, .7071067, tilt)
+    return encode(joints, {'Rail': orientation, 'Scout': orientation})
+
+
+def kite():
+    return encode([('Hull', -1, (0,0,0)), ('Mast', 0, (0,.31,0)),
+                   ('Cradle', 1, (0,.045,.02)), ('Port', 2, (0,0,.24))])
 
 
 if __name__ == '__main__':
     destination = Path(__file__).resolve().parents[1] / 'lua'
+    (destination / 'kite.scm').write_bytes(kite())
     (destination / 'marshal.scm').write_bytes(skeleton())
     for faction in (1, 2):
         (destination / f'yard{faction}.scm').write_bytes(yard(faction))
