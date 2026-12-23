@@ -1,0 +1,7 @@
+.runs/
+__pycache__/
+*.log
+.DS_Store
+*.scfareplay
+*.scd
+*.nx2
