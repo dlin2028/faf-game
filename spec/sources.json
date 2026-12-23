@@ -136,16 +136,40 @@
     "source": "spec/sources/field.md"
   },
   "warfare/lua/sim/unit.lua": {
-    "sha256": "c858aec91b88b2cdce1ac41a633bb0713e7a3e86be17bcc93baee9a47a2ccb83",
+    "sha256": "83bc5ad32c254e070c24396f5983f2f68a2a20ce8fa10a87e23154e58646ca38",
     "source": "spec/sources/field.md"
   },
   "warfare/lua/simInit.lua": {
-    "sha256": "7628a260a1328f4c0b14975532e5b5e0f0292cf3cc6c722fe36ecb6deba42009",
+    "sha256": "8267ce73b8f06da67dd77dd5387df62d45a4b197dfdfc638eb0563f84ca0cb42",
     "source": "spec/sources/field.md"
   },
   "warfare/lua/system/saveload.lua": {
     "sha256": "25b7f4be896ce56dbc43a45bf716e180cdaca1cacd319dbc0cf4cb5eacbf0c3b",
     "source": "spec/sources/field.md"
+  },
+  "warfare/mission/highplain_combat.lua": {
+    "sha256": "b228f153cf8fb6069bee93a5e4732690d307d25bc6221d052f26e97b5cee4d6d",
+    "source": "spec/sources/arsenal.md"
+  },
+  "warfare/mission/highplain_general.lua": {
+    "sha256": "dcaac69a4bfdbe5bffb3642c62e77c9cd287edfeda660d94a55429d6b0b57bbc",
+    "source": "spec/sources/mission.md"
+  },
+  "warfare/mission/highplain_industry.lua": {
+    "sha256": "f9e37502743d669506167a533e0f9c6a1008ce748c0e81369c019f666b063a4b",
+    "source": "spec/sources/mission.md"
+  },
+  "warfare/mission/highplain_orders.lua": {
+    "sha256": "7e56dfba8f627845bb299109b20d570ab5d38b5fa2019c38fec77b1d7224bb30",
+    "source": "spec/sources/mission.md"
+  },
+  "warfare/mission/highplain_report.lua": {
+    "sha256": "becf5297fd4e307d1d5e6dfcd98520739c241ecdb913cbf36eef0079bb3a9240",
+    "source": "spec/sources/field-report.md"
+  },
+  "warfare/mission/highplain_script.lua": {
+    "sha256": "769ec4f2792020cda3aad0d8ac12ae260d6827d7c410415dc3cdd898f9ccf625",
+    "source": "spec/sources/mission.md"
   },
   "web/index.html": {
     "sha256": "97e76e3ad2eb999569127c682681e1202ae724981bab470f9dd087988e95002c",

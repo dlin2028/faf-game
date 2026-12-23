@@ -36,9 +36,13 @@ end
 function BeginSession()
     local data = {}
     doscript("/maps/highplain/highplain_data.lua", data)
+    local markers = Scenario.MasterChain._MASTERCHAIN_.Markers
     for i, site in ipairs(data.HighPlain.resources) do
-        local size = site.type == "Mass" and 1 or 3
-        CreateResourceDeposit(site.type, site.x, site.y, site.z, size)
+        -- The map numbers resource markers from zero in deposit order.
+        local marker = markers[string.format("%s %03d", site.type, i - 1)]
+        marker.orientation[2] = math.rad(Random(0, 360))
+        local position = marker.position
+        CreateResourceDeposit(marker.type, position[1], position[2], position[3], marker.size)
     end
     OnPopulate()
     OnStart()
