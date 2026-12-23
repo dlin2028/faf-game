@@ -36,7 +36,9 @@ def prepare_installed(root: Path, install: Path, work: Path) -> Path:
         shutil.copyfile(root / name, target)
     hook = overlay / "switchyard-headless/lua/globalInit.lua"
     hook.parent.mkdir(parents=True)
-    shutil.copyfile(root / "adapter/headless.lua", hook)
+    textures = (root / "adapter/headless.lua").read_bytes()
+    categories = (root / "adapter/categories.lua").read_bytes()
+    hook.write_bytes(textures + b"\n" + categories)
 
     mounts = (overlay, install / "gamedata/*.scd", install)
     lines = ["path = {"]

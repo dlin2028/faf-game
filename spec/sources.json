@@ -1,6 +1,14 @@
 {
+  "adapter/categories.lua": {
+    "sha256": "6ac960501823f866cac4c14e404514ef1020947fd5ac6f547623a0c7d9fbb55e",
+    "source": "spec/sources/installed.md"
+  },
   "adapter/headless.lua": {
-    "sha256": "8b3d43d1baceafd5d03d4ff9ae8e1af515e96dc89abd7ec2e470381a4e41dbf9",
+    "sha256": "ceda6fa54963abdd16a2b6ca91566ea6926c2e1f749804ece9c3ae8af59e5c95",
+    "source": "spec/sources/installed.md"
+  },
+  "adapter/populate.lua": {
+    "sha256": "c530ee434492877f7ec89485b76609e9e377d0bd5d625e1dd8acfd45fca2d99a",
     "source": "spec/sources/installed.md"
   },
   "bin/SupComDataPath.lua": {

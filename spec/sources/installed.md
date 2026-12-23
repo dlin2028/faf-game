@@ -1,10 +1,12 @@
 # Installed custom profile
 
-The profile worker wrote `tools/installed.py` and `adapter/headless.lua` for Switchyard 1.
+The profile worker wrote `tools/installed.py`, `adapter/headless.lua`, and `adapter/categories.lua` for Switchyard 1.
 The generator stages the original map, game rules, runner, and language-only session setup.
 The installed archives supply the simulation, global initialization, and standard hooks.
-The custom headless hook forwards prefetch requests except the unsupported Direct3D texture group.
-Absent categories in the installed AI templates denote an empty set of runners.
+The shared `adapter/headless.lua` forwards prefetch requests except the unsupported Direct3D texture group.
+Only Switchyard adds `adapter/categories.lua` to the generated `globalInit.lua` hook.
+That adapter gives absent categories in installed AI templates an empty set of runners.
+The installed commander skirmish uses the texture fix alone and keeps its own categories.
 This profile tests custom rules. It makes no claim about the installed unit catalog or AI.
 
 ## Interface sources
@@ -26,3 +28,13 @@ All 1,502 native digests matched. Each replay reproduced its live digests and pe
 The headless disk trace showed the installed simulation and the standalone simulation on their respective peers.
 Neither standalone run accessed a game archive. Both peers read the original runner mesh.
 Changing only the installed peer's starting X coordinate produced a native mismatch at tick 1.
+After splitting the hook, I compared the generated file with the one used in the mixed game. The bytes matched.
+
+## Installed skirmish startup
+
+The profile worker wrote `adapter/populate.lua` for the installed skirmish in `faf-game/spec/skirmish.md`.
+The coordinator supplied the scenario utility import path and callback contract.
+I checked only the API names in `scfa-re/src/editor/doc/EdNewMap.cpp`.
+`OnPopulate` calls `InitializeArmies` once. `OnStart` does no additional setup.
+The installed simulation supplies the army setup and starting positions.
+The coordinator runs the live and replay checks for this separate profile.
