@@ -26,6 +26,12 @@ DEPOSITS = [(base + dx, 23.5 + 30 * row + dz)
             for dx in (-8, 8) for dz in (-7, 7)]
 
 
+# The optional fourth datagram word encodes queue replacement in the high bit.
+REPLACE_QUEUE = 1 << 31
+TACTICS = {'stop': 0x100, 'engage': 0x101, 'patrol': 0x102}
+ACTIONS = ('move', 'build', 'foundry', 'fitter', 'pump', *TACTICS)
+
+
 class Seat:
     def __init__(self, folder, channel, index, quarry=False):
         self.quarry = quarry
@@ -92,10 +98,21 @@ class Seat:
                 and 1 <= x <= edge and 1 <= z <= edge):
             raise ValueError('invalid order')
         message = struct.pack('=Iff', unit, x, z)
-        if action in ('build', 'foundry', 'fitter', 'pump'):
-            builder = next(u for u in sample['own'] if u[0] == unit)
-            if len(builder) > 7 and builder[7] < 1:
-                raise ValueError('unfinished builder')
+        replace = data.get('replace', False)
+        if type(replace) is not bool:
+            raise ValueError('invalid queue mode')
+        builder = next(u for u in sample['own'] if u[0] == unit)
+        if len(builder) > 7 and builder[7] < 1:
+            raise ValueError('unfinished unit')
+        product = 0
+        if action in TACTICS:
+            if builder[1] not in ('uel0001', 'ual0001', 'uel0105', 'ual0105'):
+                raise ValueError('expected a mobile unit')
+            if action == 'engage' and not builder[1].endswith('0001'):
+                raise ValueError('expected a combat unit')
+            product = TACTICS[action]
+            replace = replace or action == 'stop'
+        elif action in ('build', 'foundry', 'fitter', 'pump'):
             builders = {'uel0001': 1, 'ual0001': 2, 'uel0105': 1, 'ual0105': 2}
             if action == 'fitter':
                 product = {'ueb0101': 7, 'uab0101': 8}.get(builder[1])
@@ -111,9 +128,10 @@ class Seat:
                     product += 4
             if not product:
                 raise ValueError('unsupported production order')
-            message += struct.pack('=I', product)
         elif action != 'move':
             raise ValueError('unknown action')
+        if product or replace:
+            message += struct.pack('=I', product | (REPLACE_QUEUE if replace else 0))
         self.channel.send(message)
 
 
@@ -157,7 +175,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         seat, path = self.route()
-        if (not seat or seat.index in self.server.bots or path not in ('move', 'build', 'foundry', 'fitter', 'pump') or self.headers.get('Origin') != 'http://' + self.server.address
+        if (not seat or seat.index in self.server.bots or path not in ACTIONS or self.headers.get('Origin') != 'http://' + self.server.address
                 or self.headers.get('Content-Type') != 'application/json'):
             return self.send_error(403)
         try:

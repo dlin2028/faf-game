@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
-// Private datagram input for a local seat. Moves are three words. A build
-// adds a fourth word selecting a blueprint from the approved unit roster.
+// Private datagram input for a local seat. A fourth word can select a
+// production blueprint or a tactical command and request queue replacement.
 #pragma once
 #include <cstdio>
 #include <cstdlib>
@@ -15,11 +15,17 @@
 #include "moho/sim/SimDriver.h"
 
 namespace faf_game {
+constexpr std::uint32_t replace_queue = 0x80000000u;
+constexpr std::uint32_t halt = 0x100, engage = 0x101, patrol = 0x102;
+
 struct Order {
     std::uint32_t id;
     float x;
     float z;
-    std::uint32_t product;
+    std::uint32_t code;
+
+    std::uint32_t action() const { return code & ~replace_queue; }
+    bool clear() const { return (code & replace_queue) != 0; }
 };
 static_assert(sizeof(Order) == 16);
 
@@ -39,18 +45,23 @@ inline moho::RUnitBlueprint* lookup(moho::ISTIDriver& driver, unsigned which) {
 
 inline void target(moho::SSTICommandIssueData& data, const Order& order,
                    moho::RUnitBlueprint* blueprint) {
-    if (blueprint && (order.product == 7 || order.product == 8)) {
+    using Command = moho::EUnitCommandType;
+    if (order.action() == halt || order.action() == 7 || order.action() == 8) {
         data.mTarget.mType = moho::EAiTargetType::AITARGET_None;
         data.mTarget.mPos = moho::math::Vector3f(0,0,0);
-        data.mCommandType = moho::EUnitCommandType::UNITCOMMAND_BuildFactory;
+        data.mCommandType = order.action() == halt ? Command::UNITCOMMAND_Stop : Command::UNITCOMMAND_BuildFactory;
         data.mBlueprint = blueprint;
         return;
     }
     auto& point = data.mTarget.mPos;
     point.x = order.x;
     point.z = order.z;
-    if (blueprint) {
-        data.mCommandType = moho::EUnitCommandType::UNITCOMMAND_BuildMobile;
+    if (order.action() == engage) {
+        data.mCommandType = Command::UNITCOMMAND_AggressiveMove;
+    } else if (order.action() == patrol) {
+        data.mCommandType = Command::UNITCOMMAND_Patrol;
+    } else if (blueprint) {
+        data.mCommandType = Command::UNITCOMMAND_BuildMobile;
         data.mBlueprint = blueprint;
         data.mCells.PushBack(blueprint->mFootprint.ToCellPos(point));
     }
@@ -75,12 +86,15 @@ bool read_order(Live& game, double now, moho::ISTIDriver& driver, Order& order,
     const float edge = quarry ? 255.f : 127.f;
     if (!game.units.contains(order.id) || !(order.x >= 1 && order.x <= edge &&
                                             order.z >= 1 && order.z <= edge)) return false;
-    if (n == 16) {
-        blueprint = lookup(driver, order.product);
+    const auto action = order.action();
+    if (action == halt) {
+        if (!order.clear()) return false;
+    } else if (action != 0 && action != engage && action != patrol) {
+        blueprint = lookup(driver, action);
         if (!blueprint) return false;
-        if (order.product >= 9 && (!quarry || order.x - std::floor(order.x) != .5f ||
+        if (action >= 9 && (!quarry || order.x - std::floor(order.x) != .5f ||
                                    order.z - std::floor(order.z) != .5f)) return false;
-        if (order.product <= 6 && (order.x != std::round(order.x) || order.z != std::round(order.z)))
+        if (action <= 6 && (order.x != std::round(order.x) || order.z != std::round(order.z)))
             return false;
     }
     // The native live driver uses ordered successor selection, wrapping at the end.

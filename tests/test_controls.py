@@ -28,6 +28,20 @@ class ControlsTests(unittest.TestCase):
         self.seat.order(dict(unit=0, x=9, z=4))
         self.assertEqual(struct.unpack('=Iff', self.receive.recv(32)), (0, 9, 4))
 
+    def test_tactical_orders_and_queue_flags(self):
+        own = [[0, 'uel0001'], [1, 'ual0105'], [2, 'ueb0101'], [3, 'uab1101']]
+        self.view.write_text(json.dumps(dict(beat=1, own=own)) + '\n')
+        for action, clear, code in [('move', True, 0x80000000), ('build', True, 0x80000001),
+                                    ('stop', False, 0x80000100), ('engage', True, 0x80000101),
+                                    ('patrol', False, 0x102)]:
+            self.seat.order(dict(unit=0, x=12, z=20, replace=clear), action)
+            self.assertEqual(struct.unpack('=IffI', self.receive.recv(32)), (0, 12, 20, code))
+        for unit, action in [(1, 'engage'), (2, 'patrol'), (3, 'stop')]:
+            with self.assertRaises(ValueError):
+                self.seat.order(dict(unit=unit, x=10, z=20), action)
+        with self.assertRaises(ValueError):
+            self.seat.order(dict(unit=0, x=10, z=20, replace=1))
+
     def test_generator_chosen_by_builder_and_grid(self):
         self.view.write_text(json.dumps(dict(beat=1, own=[[0, 'uel0001'], [1, 'ueb1101']])) + '\n')
         for unit, x in ((0, 8.5), (1, 8)):

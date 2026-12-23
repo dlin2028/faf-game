@@ -65,6 +65,10 @@ constexpr auto independent = "{pins['i']['rules']}";
 """ + driver[before:after] + """
         if (interactive) faf_game::target(data, input, building);
 """ + driver[after:])
+        issue = 'driver.IssueCommand(entities, data, false)'
+        if driver.count(issue) != 1:
+            raise ValueError('Unexpected live order path')
+        driver = driver.replace(issue, 'driver.IssueCommand(entities, data, interactive && input.clear())')
         # Keep the ICE ticker and native issue thread alive at natural game
         # over while a slower peer finishes its last non-advancing packet.
         marker = driver.index('    live.shownBeat = packet.mCurBeat;')

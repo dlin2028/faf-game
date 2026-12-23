@@ -53,10 +53,18 @@ cancels targeting or clears the selection.
 | Order | Control | Cost |
 | --- | --- | --- |
 | Move | Right-click the ground or minimap, or press M then left-click | Free |
+| Attack-move | Select the commander, press G or Engage and choose a point | Free |
+| Patrol | Press L, choose a point, then Shift-click additional points. Escape exits targeting | Free |
+| Stop and clear the queue | Select a commander or engineer and press X | Free |
 | Build a pump in Quarry | Select a builder and click a deposit, or use P and the minimap | 36 mass, 360 energy |
 | Build a Dynamo generator | Select a commander or engineer, press B and click a site | 75 mass, 750 energy |
 | Build a Foundry land factory | Select a commander or engineer, press F and click a site | 240 mass, 2,100 energy |
 | Produce a Fitter engineer | Select a completed Foundry and press E | 52 mass, 260 energy |
+
+New movement and placement orders replace the current queue. Hold **Shift**
+to append an order. Production orders from a Foundry always append.
+The dashed line shows the movement points requested in this browser.
+The engine controls the route around obstacles and the exact stopping point.
 
 The HUD shows the selected unit's health, resource totals, net production
 per second and work progress. Trees and stones are decorative. The two
@@ -82,6 +90,15 @@ npx playwright-core install ffmpeg
 node tests/play_browser.mjs ii
 python3 tools/review.py RUN_DIRECTORY
 ```
+
+For a movement test with the original rigs, run
+`node tests/play_browser.mjs ir tactics` or `node tests/play_browser.mjs ri tactics`.
+The test interrupts a queued move, checks both legs of a repeating patrol
+and sends both commanders home with attack-move. Each direction passed
+606 ticks and twelve network commands. For a complete firefight using
+shared rigs, run `node tests/duel_browser.mjs id engage`. The recorded
+browser game ended at tick 1,473 with a UEF victory. Run
+`python3 tools/review.py RUN_DIRECTORY` on each capture to check playback.
 
 ## Play against a computer pilot
 

@@ -32,8 +32,13 @@ adds optional input to `LiveLockstep.cpp`. When the launcher supplies a local
 `BASIN_INPUT_FD` socket, the live driver flushes buffered output on new beats
 and accepts orders for units owned by its command source. Each
 accepted order goes through the existing scheduler and native network
-order path. A move supplies a unit ID and ground coordinates. A construction
-order adds a product index. The driver looks up the local blueprint.
+order path. A move supplies a unit ID and ground coordinates. The optional
+fourth word selects a product or a tactical action. Its high bit sets
+the existing `IssueCommand` clear flag. The browser sends that flag for
+replacement orders, including `Stop`. The adapter sends `Patrol` and
+`AggressiveMove` with a ground target. The older three-word move still
+appends. No additional replay opcodes or gameplay checksum changes are
+needed. For production the driver looks up the local blueprint.
 For structures it computes the footprint cell and issues a native
 `BuildMobile` command. To train a unit it sends `BuildFactory` with no
 ground target. The browser service chooses the matching faction's

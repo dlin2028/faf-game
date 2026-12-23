@@ -7,6 +7,7 @@ import {createInterface} from 'node:readline';
 import {chromium} from 'playwright-core';
 
 const pair=process.argv[2]??'ii';
+const engage=process.argv.includes('engage');
 const solo=process.argv.includes('bot');
 const front=process.argv.includes('front');
 const teams=front || process.argv.includes('teams');
@@ -36,7 +37,15 @@ try {
   const [one,two]=pages;
   if(solo) assert.match(await one.locator('#call').textContent(),/VS CPU/);
   if(front) await one.waitForFunction(()=>document.querySelector('#time').textContent==='00:03');
-  await Promise.all(pages.map((p,i)=>mapClick(p,i?68.5:60.5,'right')));
+  if(engage) {
+    await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
+    await Promise.all(pages.map(async(p,i)=>{
+      await p.locator('#engage').click();
+      await mapClick(p,i?27.5:100.5,'left');
+    }));
+  } else {
+    await Promise.all(pages.map((p,i)=>mapClick(p,i?68.5:60.5,'right')));
+  }
   await one.mouse.move(640,400);
   await one.mouse.wheel(0,680);
   await mapClick(one,64,'left');
@@ -85,6 +94,13 @@ try {
   assert.deepEqual(errors,[]);
   const report=JSON.parse(await readFile(run+'/report.json','utf8'));
   assert.equal(report.commands,2);
+  if(engage) {
+    for(const side of ['offer','answer'].slice(0,pages.length)) {
+      const commands=(await readFile(run+'/'+side+'/view.jsonl','utf8')).trim().split('\n')
+        .flatMap(line=>JSON.parse(line).cmds??[]);
+      assert.deepEqual(commands.map(c=>[c.type,c.clear]),[['AggressiveMove',1]]);
+    }
+  }
   assert.equal(report.bots??0,front?14:teams?2:0);
   assert.equal(report.winner,1);
   if(solo) assert.equal(report.pilots[2].decisions[0].reason,'advance');

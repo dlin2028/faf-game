@@ -35,7 +35,7 @@ const focus=new T.Vector3(24.5,12,64.5);
 const clamp=(v,lo,hi)=>Math.max(lo,Math.min(hi,v));
 let distance=12, desired=12, me=null, frame, seat=0, selected=null, action=null;
 let watching=false;
-let lastUpdate=performance.now(), lastBeat=-1, click=null, destination=null;
+let lastUpdate=performance.now(), lastBeat=-1, click=null;
 const route = new T.Line(new T.BufferGeometry(),new T.LineDashedMaterial({
   color:0xfff4be,dashSize:.26,gapSize:.14,transparent:true,opacity:.94,depthTest:false
 }));
@@ -88,9 +88,9 @@ const units={
   pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
   factory:['Foundry','Land factory'], generator:['Dynamo','Generator']
 };
-const actions=['move','build','foundry','fitter','pump'];
+const travel=['move','engage','patrol'];
+const actions=[...travel,'stop','build','foundry','fitter','pump'];
 function select(actor) {
-  if(actor!==selected) destination=null;
   selected=actor;
   $('selection').hidden=!actor;
   mode(null);
@@ -105,7 +105,10 @@ function panel() {
   document.querySelector('.hp i').style.width=100*hp/max+'%';
   $('coords').textContent='X '+goal.x.toFixed(1)+'   Z '+goal.z.toFixed(1);
   const active=!watching && fraction===1;
-  for(const id of actions) $(id).hidden=!active || (id==='pump' && !deposits) || (id==='fitter'?kind!=='factory':selected.structure);
+  for(const id of actions) {
+    $(id).hidden=!active || (id==='pump' && !deposits) || (id==='engage' && kind!=='commander') ||
+      (id==='fitter'?kind!=='factory':selected.structure);
+  }
 }
 function mode(next) {
   if(watching || (next && (!selected || $(next).hidden))) next=null;
@@ -116,15 +119,17 @@ function mode(next) {
     action==='pump'?'Choose a green deposit  ·  36 mass  /  360 energy  ·  Esc to cancel':
     action==='build'?'Place Dynamo  ·  75 mass  /  750 energy  ·  Esc to cancel':
     action==='foundry'?'Place Foundry  ·  240 mass  /  2,100 energy  ·  Esc to cancel':
-    action==='move'?'Click a destination  ·  Esc to cancel':
+    action==='engage'?'Attack-move to a point  ·  Shift to queue  ·  Esc to cancel':
+    action==='patrol'?'Choose a point  ·  Shift-click more points to patrol  ·  Esc to cancel':
+    action==='move'?'Click a destination  ·  Shift to queue  ·  Esc to cancel':
     selected?.kind==='factory'?'Fitter  ·  52 mass  /  260 energy  ·  Tab to cycle units':
     selected?.structure?'Space to focus commander  ·  Tab to cycle units':
     selected && deposits?'Click a green deposit to build a pump  ·  Scroll to zoom':
-    selected?'Right-click to move  ·  Tab to cycle units  ·  Scroll to zoom':'Click a unit to select  ·  Space to focus';
+    selected?'Right-click to move  ·  Shift to queue  ·  Tab to cycle units':'Click a unit to select  ·  Space to focus';
 }
 $('focus').onclick=center;
 for(const name of actions) $(name).onclick=()=>{
-  if(name==='fitter') issue(selected.goal,'fitter');
+  if(name==='fitter' || name==='stop') issue(selected.goal,name);
   else mode(action===name?null:name);
 };
 function cycle() {
@@ -138,26 +143,28 @@ function notice(label) {
   $('notice').hidden=!label;
   $('notice').textContent=label;
 }
+let pendingOrder=Promise.resolve();
 async function issue(point, command=action || 'move') {
   if(watching || !frame || !me || !selected || !point || $('link').textContent!=='LIVE') return;
   if($(command).hidden) return;
   const source=selected;
-  mode(null);
+  const shift=keys.has('ShiftLeft') || keys.has('ShiftRight');
+  const replace=command==='stop' || (!shift && command!=='fitter');
+  if((!shift && command!=='patrol') || command==='stop') mode(null);
   const structure=command==='build' || command==='foundry' || command==='pump';
   const site=grid(point,command);
   if(!site) return notice('Choose a green deposit');
   const x=structure?site.x:clamp(point.x,1,extent-1);
   const z=structure?site.z:clamp(point.z,1,extent-1);
-  const response=await fetch('./'+command,{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({unit:source.id,x,z})}).catch(()=>null);
+  // Preserve click order when two waypoints arrive in the same frame.
+  pendingOrder=pendingOrder.then(()=>fetch('./'+command,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({unit:source.id,x,z,replace})})).catch(()=>null);
+  const response=await pendingOrder;
   if(!response?.ok) return notice('Order rejected');
-  if(selected!==source) return;
-  if(command!=='move') {
-    destination=null;
-    return;
+  if(replace) source.path=[];
+  if(travel.includes(command)) {
+    source.path.push({point:new T.Vector3(x,height(x,z)+.085,z),command});
   }
-  destination=new T.Vector3(x,height(x,z)+.085,z);
-  reticle.position.copy(destination);
 }
 screen.oncontextmenu=e=>e.preventDefault();
 screen.onpointerdown=e=>{
@@ -253,6 +260,9 @@ window.onkeydown=e=>{
   if(e.code==='KeyE' && selected && !e.repeat && !$('fitter').hidden) issue(selected.goal,'fitter');
   if(e.code==='KeyB' && selected) mode('build');
   if(e.code==='KeyM' && selected) mode('move');
+  if(e.code==='KeyG' && selected) mode('engage');
+  if(e.code==='KeyL' && selected) mode('patrol');
+  if(e.code==='KeyX' && selected && !e.repeat && !$('stop').hidden) issue(selected.goal,'stop');
   if(e.code==='Escape') action?mode(null):select(null);
   keys.add(e.code);
 };
@@ -299,7 +309,7 @@ function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
     mesh.position.set(x,y,z);
     mesh.rotation.y=structure?0:own && seat===0 ? .86 : -.86;
     scene.add(mesh,icon);
-    a={mesh,icon,kind,bp,own,ally,structure,goal:new T.Vector3(),id,angle:mesh.rotation.y};
+    a={mesh,icon,kind,bp,path:[],own,ally,structure,goal:new T.Vector3(),id,angle:mesh.rotation.y};
     actors.set(id,a);
   }
   a.goal.set(x,y,z);
@@ -507,11 +517,23 @@ function draw(now) {
   if(selected) {
     outline.position.copy(selected.mesh.position); outline.position.y+=.09;
     outline.scale.setScalar(Math.max(selected.kind==='factory'?3.1:selected.kind==='engineer' ? .6 : 1,distance*.016));
-    if(destination && destination.distanceTo(selected.mesh.position)<.5) destination=null;
+    const next=selected.path[0];
+    if(next && next.command!=='patrol' && next.point.distanceTo(selected.mesh.position)<1.1)
+      selected.path.shift();
   }
-  route.visible=reticle.visible=!!(selected && destination);
+  route.visible=reticle.visible=!!selected?.path.length;
   if(route.visible) {
-    route.geometry.setFromPoints([outline.position,destination]);
+    const points=selected.path.map(item=>item.point);
+    reticle.position.copy(points[points.length-1]);
+    const loop=points.length>1 && selected.path.every(item=>item.command==='patrol');
+    if(loop) points.push(points[0]);
+    else points.unshift(outline.position);
+    if(route.geometry.attributes.position?.count!==points.length) {
+      route.geometry.dispose();
+      route.geometry=new T.BufferGeometry();
+    }
+    route.geometry.setFromPoints(points);
+    route.geometry.computeBoundingSphere();
     route.computeLineDistances();
     reticle.scale.setScalar(1+.13*Math.sin(now*.006));
   }
