@@ -20,15 +20,15 @@ end
 
 -- The two tips sweep the outer edge closest to the builder. Use the same
 -- world-space top edge on each pass to avoid accumulating rounding errors.
-local function scan(site, one, two, dx, dz)
+local function scan(site, one, two, dx, dz, width, height, depth)
     local p = site:GetPosition()
-    local ceiling = p[2] + .75
+    local ceiling = p[2] + height
     local sign = 1
-    local x, z = p[1]+.5*dx, p[3]+.5*dz
-    local tx, tz = math.abs(dz), math.abs(dx)
+    local x, z = p[1]+.5*width*dx, p[3]+.5*depth*dz
+    local tx, tz = width*math.abs(dz), depth*math.abs(dx)
     coroutine.yield(8)
     while site.markers do
-        local level = ceiling - .75 * site:GetFractionComplete()
+        local level = ceiling - height * site:GetFractionComplete()
         for _, spark in ipairs({one,two}) do
             Warp(spark, {x+.5*sign*tx, level, z+.5*sign*tz})
             spark:SetVelocity(-sign*tx*2,0,-sign*tz*2)
@@ -39,7 +39,7 @@ local function scan(site, one, two, dx, dz)
     end
 end
 
-local function assemble(site, builder)
+local function assemble(site, builder, width, height, depth)
     local p, b = site:GetPosition(), builder:GetPosition()
     local dx, dz = b[1]-p[1], b[3]-p[3]
     if math.abs(dx) > math.abs(dz) then
@@ -49,38 +49,40 @@ local function assemble(site, builder)
     end
     site.markers = {}
     marker(site, Plane, 0,0,0)
-    local tx, tz = math.abs(dz), math.abs(dx)
-    local left = marker(site, Seam, .5*(dx+tx),0,.5*(dz+tz))
-    local right = marker(site, Seam, .5*(dx-tx),0,.5*(dz-tz))
-    ForkThread(scan, site, left, right, dx, dz)
+    local tx, tz = width*math.abs(dz), depth*math.abs(dx)
+    local left = marker(site, Seam, .5*(width*dx+tx),0,.5*(depth*dz+tz))
+    local right = marker(site, Seam, .5*(width*dx-tx),0,.5*(depth*dz-tz))
+    ForkThread(scan, site, left, right, dx, dz, width, height, depth)
     coroutine.yield(1)
     if not site.markers then return end
-    local shell = marker(site, Frame, 0,-.75,0)
-    shell:SetVelocity(0,1.05,0)
+    local shell = marker(site, Frame, 0,-height,0)
+    shell:SetVelocity(0,1.4*height,0)
     coroutine.yield(8)
     if not site.markers then return end
     shell:SetVelocity(0,0,0)
     coroutine.yield(3)
     while site.markers do
-        local offset = .75 * (1 - site:GetFractionComplete())
+        local offset = height * (1 - site:GetFractionComplete())
         marker(site, Plane, 0,offset,0, shell)
         coroutine.yield(12)
     end
 end
 
 local function base(site, builder)
+    site.began = GetGameTick()
     builder.beam = anchor()
     Warp(builder.beam, site:GetPosition())
     coroutine.yield(1)
     local glow = site:CreateProjectile(Foundation)
+    glow:SetOrientation(site:GetOrientation(), true)
     glow:SetCollision(false)
     glow:SetMaxHealth(1)
     glow:SetHealth(site, 1)
     site.glow = glow
 end
 
-local function fade(glow)
-    coroutine.yield(5)
+local function fade(glow, elapsed)
+    coroutine.yield(6 - math.mod(elapsed,5))
     glow:Destroy()
 end
 
@@ -111,15 +113,22 @@ function methods:OnStartBuild(site)
         site.pad = {pattern=surface, turn=Random(1,4)}
     end
     self.sound = anchor(self)
-    if site:GetBlueprint().BlueprintId == 'uab1101' then
+    local id = site:GetBlueprint().BlueprintId
+    if id == 'uab1101' or id == 'uab0101' or id == 'uab0102' then
         ForkThread(base, site, self)
-    elseif site:GetBlueprint().BlueprintId == 'ueb1101' then
+    elseif id == 'ueb1101' or id == 'ueb0101' or id == 'ueb0102' then
         self.project = site
-        ForkThread(assemble, site, self)
+        local extents = {ueb1101={1,.75,1}, ueb0101={5,4.5,5.45}, ueb0102={5.5,4.5,5.5}}
+        ForkThread(assemble, site, self, unpack(extents[id]))
     end
 end
 
+function methods:OnPrepareArmToBuild()
+    if self.arm then moho.manipulator_methods.Enable(self.arm) end
+end
+
 function methods:OnStopBuild()
+    if self.arm then moho.manipulator_methods.Disable(self.arm) end
     local site = self.project
     if site and site.markers then
         site.markers[2]:Destroy()
@@ -147,10 +156,11 @@ function methods:OnStopBuild()
     self:SetConsumptionActive(false)
     self:SetConsumptionPerSecondMass(0)
     self:SetConsumptionPerSecondEnergy(0)
+    if self.advance then ForkThread(self.advance, self) end
 end
 
 function methods:OnStopBeingBuilt()
-    if self.glow then ForkThread(fade, self.glow) end
+    if self.glow then ForkThread(fade, self.glow, GetGameTick()-self.began) end
     local economy = self:GetBlueprint().Economy
     if self:GetBlueprint().Physics.FlattenSkirt then self.loop = anchor(self) end
     if economy.ProductionPerSecondEnergy then

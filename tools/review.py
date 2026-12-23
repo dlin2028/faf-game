@@ -1,4 +1,4 @@
-"""Replay both captures, verify all live ticks and compare both commanders' views."""
+"""Replay both captures, verify all live ticks and compare every army's view."""
 import argparse
 from contextlib import ExitStack
 import json
@@ -28,8 +28,11 @@ def review(run, reference, engine=None):
             net.require(net.catalog.verify(role, root) == report['native_rules'][i], 'profile changed')
         if role != 'i' and report.get('map', 'basin') == 'basin':
             init = net.reference_map(run / 'review.lua', init, role == 'd')
+        elif role == 'r' and report.get('bootstrap') == 'reference-ai.lua':
+            init = net.headless_init(run / 'review.lua', root)
         inits.append(init)
-    for focus in range(2):
+    count = 2 + report.get('bots', 0)
+    for focus in range(count):
         views = []
         with ExitStack() as stack:
             children = []
@@ -65,6 +68,7 @@ def review(run, reference, engine=None):
         for name in ('offer', 'answer'):
             peer = run / name
             out = peer / f'army{focus}'
+            net.check_sim(out/'sim.log')
             actual = (out/'digests').read_text().splitlines()
             net.require(actual[:ticks] == (peer/'digests').read_text().splitlines(), 'playback drift')
             if report.get('ended'):
@@ -77,17 +81,17 @@ def review(run, reference, engine=None):
         for t, (a, b) in enumerate(zip(*views)):
             net.require(a == b, f'different views for army {focus} at {t}')
         frames = views[0]
-        expected = len(net.table(run / ('offer', 'answer')[focus] / 'orders'))
+        expected = len(net.table(run / ('offer', 'answer')[focus] / 'orders')) if focus < 2 else 0
         net.require(sum(len(f['cmds']) for f in frames) == expected, 'wrong number of moves')
         start = frames[0]['own'][0]
-        if not report.get('interactive'):
+        if focus < 2 and not report.get('interactive'):
             net.require(expected == 3, 'expected three decoded moves')
             net.require(any(f['own'][0][2:5] != start[2:5] for f in frames), 'unit never moved')
         net.require(any(f['eco']['stored'] == [650, 4000] for f in frames), 'missing initial resources')
         remaining = [u for u in frames[-1]['own'] if u[0] == start[0]]
         end = remaining[0][2:5] if remaining else 'destroyed'
         print(f'Army {focus+1}: {start[1]} start {start[2:5]}, end {end}')
-    print(f'PASS: both views match for {ticks} ticks, both recordings reproduce the live checksums')
+    print(f'PASS: all {count} views match for {ticks} ticks, both recordings reproduce the live checksums')
 
 
 if __name__ == '__main__':

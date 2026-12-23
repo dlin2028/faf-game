@@ -1,3 +1,4 @@
+doscript('/lua/sim/opening.lua')
 local function deploy(unit)
     coroutine.yield(30)
     unit:SetBlockCommandQueue(true)
@@ -22,6 +23,7 @@ local function fund(brain, tick)
 end
 
 function InitializeArmies()
+    local teams = {}
     for i, brain in ipairs(ArmyBrains) do
         local name = brain.Name
         local army = ScenarioInfo.ArmySetup[name]
@@ -45,12 +47,24 @@ function InitializeArmies()
         u.arm:SetAimingArc(-180, 180, 360, -90, 90, 360)
         u:SetCustomName(brain.Nickname)
         ForkThread(fund, brain, c.reserveTick)
+        if not army.Human and c.land then
+            ForkThread(OpenBase, brain, u, c)
+            ForkThread(WatchBase, brain, u)
+        end
         if ScenarioInfo.Options.PrebuiltUnits == 'Off' then ForkThread(deploy, u) end
-        for j, peer in ipairs(ArmyBrains) do
-            if j > i then
-                local ally = army.Team > 1 and army.Team == ScenarioInfo.ArmySetup[peer.Name].Team
-                SetAlliance(i, j, ally and 'Ally' or 'Enemy')
-            end
+        for j = 1,table.getn(ArmyBrains) do
+            if i != j then SetAlliance(i, j, 'Enemy') end
+        end
+        if army.Team > 1 then
+            teams[army.Team] = teams[army.Team] or {}
+            table.insert(teams[army.Team], 1, i)
+        end
+    end
+    -- The engine rebuilds visibility when allies are linked. Finish placing
+    -- every commander first, then link teams in their lobby order.
+    for team=2,table.getn(ArmyBrains)+1 do
+        for _,i in ipairs(teams[team] or {}) do
+            for _,j in ipairs(teams[team]) do SetAlliance(i, j, 'Ally') end
         end
     end
 end

@@ -342,8 +342,8 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
         roles = roles.replace('r', 'd')
     pipes = ()
     if negotiate:
-        require(scenario == 'basin' and bots == 0 and len(roles) == 2,
-                'catalog exchange is scoped to two Basin seats')
+        require(scenario == 'basin' and bots in (0, 2) and len(roles) == 2,
+                'expected two Basin seats and either zero or two bots')
         checked = {role: catalog.verify(role, init.resolve().parents[1])
                    for role, init in dict(zip(roles, inits)).items()}
         raw = [checked[r] for r in roles]

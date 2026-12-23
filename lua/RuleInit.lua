@@ -1,5 +1,6 @@
 doscript('/lua/fire.lua')
 doscript('/lua/commanders.lua')
+doscript('/lua/factories.lua')
 SpecFootprints {
     { Name='Shore', SizeX=1, SizeZ=1, Caps=3, MaxSlope=0.75, MaxWaterDepth=25, Flags=0 }
 }
@@ -11,6 +12,7 @@ local generators = {
     {0.6,0.85,0.6}, {0.75,0.5,0.75}, {0.6,1.25,0.4}, {0.75,0.5,0.75},
 }
 for i, c in ipairs(Commanders) do
+    registerIndustry(i)
     local size = generators[i]
     local mesh, scale = '/lua/marshal_mesh', 1
     if i < 3 then
@@ -41,7 +43,7 @@ for i, c in ipairs(Commanders) do
         Categories={'ALLUNITS','LAND','MOBILE','COMMAND','SELECTABLE','ENGINEER','CONSTRUCTION','VISIBLETORECON'},
         Defense={ArmorType="Pilot", MaxHealth=c.hull, Health=c.hull, RegenRate=c.regen},
         Economy={StorageMass=650, StorageEnergy=4000, BuildRate=10, MaxBuildDistance=10, NaturalProducer=true,
-                 BuildableCategory={'GENERATOR'..i},
+                 BuildableCategory={'GENERATOR'..i, 'INDUSTRY'..i},
                  ProductionPerSecondMass=1, ProductionPerSecondEnergy=20},
         Intel={VisionRadius=26, OmniRadius=26, WaterVisionRadius=26},
         StrategicIconName='icon_commander_generic',
