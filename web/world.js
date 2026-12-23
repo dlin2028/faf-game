@@ -322,6 +322,31 @@ export function kite(team,hover) {
   return root;
 }
 
+export function lance(team,hover) {
+  const root=new T.Group(), body=new T.Group();
+  const armor=0x425565, charcoal=0x172430, light=0xaefaff;
+  root.add(body);
+  for(const x of [-.275,.275]) {
+    box(body,charcoal,x,.11,0,.176,.216,.81);
+    box(body,team,x,.225,0,.195,.066,.83);
+    if(hover) {
+      box(body,light,x,.012,0,.13,.06,.69);
+    } else {
+      for(const z of [-.28,-.093,.093,.28])
+        axle(body,armor,x,.104,z,.089,.19,.089).rotation.z=PI/2;
+    }
+  }
+  box(body,armor,0,.21,-.03,.44,.22,.78);
+  box(body,team,0,.285,.275,.4,.09,.25).rotation.x=.21;
+  axle(body,charcoal,0,.318,-.065,.24,.07,.24);
+  axle(body,team,0,.397,-.065,.195,.122,.195);
+  box(body,light,0,.421,.119,.166,.033,.043);
+  axle(body,armor,0,.39,.373,.046,.59,.046).rotation.x=PI/2;
+  box(body,charcoal,0,.39,.657,.136,.111,.19);
+  root.userData={body,legs:[],walk:0};
+  return root;
+}
+
 export function sentry(team) {
   const root=new T.Group();
   axle(root,0x242e37,0,.12,0,.57,.26,.57);
@@ -386,6 +411,7 @@ export function strategicIcon(kind,tint) {
     const paths={
       commander:'M48 5 89 29 80 72 48 91 16 72 7 29Z',
       factory:'M8 16H88V80H8Z',
+      tank:'M7 28 48 10 89 28V76H7Z',
       scout:'M48 5 90 85 48 69 6 85Z',
       contact:'M48 6 90 48 48 90 6 48Z',
       engineer:'M8 48 48 8 88 48 48 88Z',
@@ -396,6 +422,7 @@ export function strategicIcon(kind,tint) {
     const marks={
       commander:'M22 32 48 47 74 32V51L48 66 22 51Z',
       factory:'M22 31H74V64H61V45H35V64H22Z',
+      tank:'M40 25H56V43H72V63H24V43H40Z',
       scout:'M48 28 61 55 48 50 35 55Z',
       contact:'M30 39Q30 26 48 26Q66 26 66 39L53 55H43V49L54 38H42V39ZM42 60H54V71H42Z',
       engineer:'M40 26H56V40H70V56H56V70H40V56H26V40H40Z',

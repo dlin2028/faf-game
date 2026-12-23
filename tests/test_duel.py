@@ -17,9 +17,6 @@ class DuelTests(unittest.TestCase):
             self.assertEqual(animation.read_bytes(), duelrig.walk(i))
 
     def test_engineer_rigs_are_generated(self):
-        for i, name in enumerate(("uel0101", "ual0101")):
-            mesh = lockstep.ROOT / "rigs/units" / name / (name + "_lod0.scm")
-            self.assertEqual(mesh.read_bytes(), duelrig.encode(duelrig.scout(i)))
         for i, name in enumerate(("uel0105", "ual0105")):
             folder = lockstep.ROOT / "rigs/units" / name
             mesh = folder / (name + "_lod0.scm")

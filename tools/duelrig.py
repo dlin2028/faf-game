@@ -117,16 +117,6 @@ def unfold():
     return data
 
 
-def scout(aeon):
-    """Kite pivots for a shared gun height of .31 and a .24 barrel."""
-    root = "UAL0101" if aeon else "UEL0101"
-    joints = [(root, -1, (0, 0, 0)), ("Turret", 0, (0, .31/.08, 0))]
-    if not aeon:
-        joints.append(("Turret_Barrel", 1, (0, .045/.08, .02/.08)))
-    joints.append(("Turret_Muzzle", len(joints)-1, (0, 0, .24/.08)))
-    return joints
-
-
 if __name__ == "__main__":
     for i, name in enumerate(("uel0001", "ual0001")):
         folder = Path(__file__).resolve().parents[1] / "rigs/units" / name
@@ -139,7 +129,3 @@ if __name__ == "__main__":
         (folder / (name + "_lod0.scm")).write_bytes(encode(fitter(i)))
         if i:
             (folder / "ual0105_aopen01.sca").write_bytes(unfold())
-    for i, name in enumerate(("uel0101", "ual0101")):
-        folder = Path(__file__).resolve().parents[1] / "rigs/units" / name
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / (name + "_lod0.scm")).write_bytes(encode(scout(i)))

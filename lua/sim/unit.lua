@@ -278,7 +278,7 @@ function methods:OnStopBeingBuilt()
             self.loop = anchor(self)
             if bp.BlueprintId==spec.generator then ForkThread(foundry.Feed,self) end
         end
-    elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout then
+    elseif bp.BlueprintId==spec.engineer or bp.BlueprintId==spec.scout or bp.BlueprintId==spec.tank then
         self:SetProductionActive(true)
         if bp.BlueprintId==Commanders[1].engineer then
             self.arm=CreateBuilderArmController(self,'Turret','Turret_Barrel',0)
@@ -404,7 +404,7 @@ end
 function methods:OnMotionHorzEventChange(now,old)
     if self:GetHealth()<=0 then return end
     local id=self:GetBlueprint().BlueprintId
-    if id~=Commanders[1].engineer and id~=Commanders[2].engineer and not EntityCategoryContains(categories.SCOUT,self) then return end
+    if not EntityCategoryContains(categories.MOBILE-categories.COMMAND,self) then return end
     local moving=now=='TopSpeed' or now=='Cruise'
     if moving and not self.motor then
         self.motor=anchor(self)

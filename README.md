@@ -21,16 +21,17 @@ The first letter is the ICE offerer and the second is the answerer.
 | --- | --- |
 | `i` | This project alone, including commander, engineer and scout rigs |
 | `r` | Local reference archives, the shared map and the headless prefetch hook |
-| `d` | Same as `r` plus nine locally mounted replacement rig files |
+| `d` | Same as `r` plus seven locally mounted replacement rig files |
 
 Use **`ii`** to play without the original installation. For Quarry,
 **`ir`** and **`ri`** support complete economic matches with the
-original geometry on the reference seat. Use **`id`** or
+original geometry on the reference seat, including the scout fight
+described below. Use **`id`** or
 **`di`** for a duel with a friend using their own reference data. The
 reference player needs the same private engine build and the Duel geometry
 pack in this repository. Both use the same map script. Each installation
 runs its own unit, weapon and projectile scripts. **`ir` and `ri` still
-desynchronize in combat** with the original geometry.
+desynchronize in commander combat** with the original geometry.
 
 ## Play locally
 
@@ -316,6 +317,41 @@ one side of a four-army Basin opening. Both peers detected the first
 different checksum at tick 10 in both mixed directions, with identical
 seeds and the same six human orders.
 
+### Quarry raid
+
+The two network seats each build a Foundry, train a Kite, move it into
+combat and build one pump. The reference player uses the original model
+and weapon scripts. The independent player uses the generated sockets,
+a separate turret controller and its own projectile and wreck logic.
+The UEF scout survives the fight, but the Aeon team wins the pump race.
+Both players can also issue these orders through the browser.
+
+```sh
+python3 tests/quarry_network.py --raid
+python3 tests/quarry_network.py --raid --pair ri --seed 127
+python3 tests/quarry_network.py --raid --pair ir --seed 841
+node tests/quarry_browser.mjs ir raid
+node tests/quarry_browser.mjs ri raid
+python3 tools/review.py RUN_DIRECTORY
+```
+
+The automated test checks all eight orders, damage on both scouts,
+the casualty, the economic score and all sixteen individual outcomes.
+At seed 91, all four pairings finished 15–17 on tick 898. The browser
+runs in both host directions and the additional seed 127 and 841 runs
+above also finished 15–17. Both recordings reproduced all sixteen views
+and all 900 checksums per side including setup and closure. The browser
+records the first player's view under the printed run directory.
+
+With an enemy scout sighted, the AI can choose a light tank instead of an
+engineer at the factory. Threat and resource demand are sampled independently.
+Command timing affects this draw even with the same seed. The independent
+tank implementation currently covers assembly and rollout. Tank combat
+and subsequent orders are unfinished. Other factory locations can change
+commander arm timing. For example, placing the Aeon factory at (174.5, 24.5)
+in a local comparison changed the build start by one tick. These tests
+cover specific openings and objectives. Unrestricted play remains unverified.
+
 ## Separate players on a trusted LAN
 
 Each player needs the same revision and local build above. Only the player
@@ -511,9 +547,9 @@ The screenshot above was captured with `ii`.
 
 The `rr` game uses the original motion geometry on both seats. The `d`
 profile substitutes the UEF and Aeon commander skeletons and walk cycles,
-both engineer and scout skeletons and the Aeon engineer's deployment
+both engineer skeletons and the Aeon engineer's deployment
 motion through a temporary search path. The reference installation stays intact.
-Run `python3 tools/duelrig.py` to recreate all nine files. The engineer
+Run `python3 tools/duelrig.py` to recreate all seven files. The engineer
 rigs supply target points that affect projectile trajectories in Front.
 The independent geometry has fixed weapon mounts and moving feet. The
 reference walk cycle also moves the muzzle and aim points. Using the
@@ -574,9 +610,8 @@ The browser test operates both seats. It checks the six orders, both
 completed scouts and the radar contacts at the end of an 821-tick run.
 Run the review command with each printed directory to compare the two
 recordings and every observed tick. The mixed cases use the installed
-models on the reference peer. In a closer approach with `ri` or `ir`,
-the different muzzle geometry changes the first shot at tick 617.
-Use the shared rigs for combat.
+models on the reference peer. For a complete match that includes
+scout fire with those models, see the [Quarry raid](#quarry-raid).
 
 ## Scout battle and commander duel
 
@@ -601,9 +636,12 @@ and matching replays from both perspectives.
 The browser run uses two player views and records the first one. As with
 other interactive runs, command ticks can vary. The client infers a scout
 trail from a visible hit when it sees one plausible shooter. The simulation
-controls targeting, impact, radar loss and wreckage. The scout mounts in
-`rigs/` supply the same turret pivots and muzzle lengths on both sides of
-a mixed Duel. The result covers this approach and these two scout types.
+controls targeting, impact, radar loss and wreckage. Only the independent
+side loads the scout sockets generated by `tools/rig.py`. These use measured
+functional axis heights, pitch and barrel lengths. A local comparison
+against the original geometry matched through the scout engagement and
+first differed at tick 1,016 during commander combat. Use the `d` profile
+for the full raid.
 
 ## Factory and engineer regression
 
@@ -666,7 +704,7 @@ at 778. Rush and Adaptive start theirs at 759. On Basin the second engineer
 adds another 10 mass capacity at 908 for Easy or 889 for Rush and
 Adaptive. The next one starts 39 ticks later on Basin. On Delta the
 Rush factories start a third engineer after 20 ticks, at tick 909. The factory receives an
-energy discount of 1/64 per connected generator. Its three-joint headless
+energy discount of 1/64 per connected generator. Its four-joint headless
 build platform is generated by `tools/rig.py`. On Delta the test checks
 each base for both completed and unfinished extractors. At tick 838 the
 14 Rush bots have 25 active pumps and another 14 in progress. On tick
@@ -695,8 +733,8 @@ deposit and trains a scout once three engineers have been assigned to
 local extraction. Two advance parties can leave the local workforce.
 The next replacement engineer can search farther afield. Scouts receive
 orders in army order every five seconds. Their opening search covers the
-first eight army slots. A longer Delta replay first disagrees at tick 1,261
-when two scouts fire. These tests stop before combat and team victory.
+first eight army slots. A longer Delta replay first disagrees at tick 1,263
+on a subsequent scout's route. These tests stop before combat and team victory.
 
 ## Quarry economic victory with sixteen native AI players
 

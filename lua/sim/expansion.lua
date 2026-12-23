@@ -15,17 +15,25 @@ local function deposits(brain,radius)
 end
 
 -- The first survey phase runs before engineer rollout. Join the next
--- cycle when the first engineer leaves the factory.
+-- cycle when the first factory opens. Sample the local threat on a
+-- separate phase of the same clock.
 local function monitor(brain)
     brain.samples={}
     local slot=1
     local period=brain.buildPriority==100 and 59 or 58
     local survey=28
+    local perimeter=49
+    while perimeter<GetGameTick() do perimeter=perimeter+period end
     while survey<GetGameTick() do survey=survey+period end
     while true do
         brain.samples[slot]={brain:GetEconomyIncome('MASS'),brain:GetEconomyRequested('MASS'),
                              brain:GetEconomyIncome('ENERGY'),brain:GetEconomyRequested('ENERGY')}
         slot=math.mod(slot,50)+1
+        if GetGameTick()==perimeter then
+            local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+            brain.hostile=brain:GetThreatAtPosition(home,10,true,'AntiSurface')>0
+            perimeter=perimeter+period
+        end
         if GetGameTick()==survey then
             brain.mine=deposits(brain,150)
             brain.distant=brain.mine or deposits(brain,250)
@@ -37,13 +45,17 @@ end
 
 -- Compare income to requests over five seconds of simulation. Equal
 -- priority projects enter the same draw, with power before extraction.
-local function needsPower(brain)
+local function efficiency(brain)
     local m,mc,e,ec=0,0,0,0
     for _,v in ipairs(brain.samples) do
         m,mc,e,ec=m+v[1],mc+v[2],e+v[3],ec+v[4]
     end
-    if mc==0 or ec==0 then return false end
-    local rm,re=m/mc,e/ec
+    if mc==0 or ec==0 then return 0,0 end
+    return m/mc,e/ec
+end
+
+local function needsPower(brain)
+    local rm,re=efficiency(brain)
     return rm>.8 and re>.5 and rm<2 and re<1.4
 end
 
@@ -233,13 +245,17 @@ local function task(unit,spec)
     end
 end
 
+function Survey(brain)
+    if not brain.samples then ForkThread(monitor,brain) end
+end
+
 function Deploy(unit,station)
     local brain=station:GetAIBrain()
     local army=ScenarioInfo.ArmySetup[brain.Name]
     if army.Human then return end
-    if not brain.samples then ForkThread(monitor,brain) end
     station.delivered=(station.delivered or 0)+1
     local spec=Commanders[army.Faction]
+    if unit:GetBlueprint().BlueprintId==spec.tank then return end
     local recon=unit:GetBlueprint().BlueprintId==spec.scout
     if recon then
         brain.recon=unit
@@ -256,6 +272,12 @@ function Deploy(unit,station)
         if station:BeenDestroyed() then return end
         -- A forward party is no longer part of the local construction crew.
         local orders={(brain.tenders or 0)>=3 and spec.scout or spec.engineer}
+        -- A detected surface threat adds armor to the same draw as the
+        -- usual production order if both budgets can support it.
+        local mass,energy=efficiency(brain)
+        if brain.hostile and mass>=.7 and energy>=1.05 then
+            table.insert(orders,spec.tank)
+        end
         IssueBuildFactory({station},orders[Random(1,table.getn(orders))],1)
     end)
 end

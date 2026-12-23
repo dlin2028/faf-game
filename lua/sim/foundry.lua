@@ -109,6 +109,7 @@ local function startWeld(site)
 end
 
 local function rail(site)
+    if EntityCategoryContains(categories.DIRECTFIRE,site) then return 'Track' end
     return EntityCategoryContains(categories.SCOUT,site) and 'Scout' or 'Rail'
 end
 
@@ -146,7 +147,10 @@ function Release(site)
     site:DetachFrom(true)
 end
 
+local expansion=import('/lua/sim/expansion.lua')
+
 local function staff(station, spec)
+    expansion.Survey(station:GetAIBrain())
     coroutine.yield(1)
     if station:BeenDestroyed() then return end
     local jobs={spec.engineer}
@@ -165,8 +169,6 @@ function Commission(station)
         ForkThread(staff,station,spec)
     end
 end
-
-local expansion=import('/lua/sim/expansion.lua')
 
 Assist=expansion.Assist
 

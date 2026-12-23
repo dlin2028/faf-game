@@ -65,10 +65,9 @@ function registerIndustry(faction)
                  FlattenSkirt=false,SkirtOffsetX=0,SkirtOffsetZ=0,SkirtSizeX=1,SkirtSizeZ=1},
     }
     local scout='/lua/scout'..faction..'_mesh'
-    local key=Commanders[faction].scout
     RegisterMeshBlueprint {
         BlueprintId=scout,Source=scout..'.bp',
-        LODs={{MeshName='/units/'..key..'/'..key..'_lod0.scm',LODCutoff=200}},
+        LODs={{MeshName='/lua/kite'..faction..'.scm',LODCutoff=200}},
     }
     local speed=uef and 4.5 or 5
     local life=uef and 29 or 20
@@ -90,6 +89,25 @@ function registerIndustry(faction)
         SizeX=uef and .35 or .5,SizeY=uef and .4 or .3,SizeZ=uef and .65 or .6,
         CollisionOffsetY=uef and 0 or -.1,CollisionOffsetZ=uef and 0 or .05,
         StrategicIconName='icon_land1_intel',
+    }
+    local armor=uef and 300 or 140
+    local drives=uef and 3.4 or 3.1
+    RegisterUnitBlueprint {
+        BlueprintId=Commanders[faction].tank,Source='/lua/factories.lua',
+        Categories={'ALLUNITS','LAND','MOBILE','DIRECTFIRE','TECH1','SELECTABLE','VISIBLETORECON'},
+        Display={MeshBlueprint=scout,UniformScale=uef and .07 or .1,SpawnRandomRotation=not uef},
+        Defense={MaxHealth=armor,Health=armor,SurfaceThreatLevel=1,ArmorType='Normal'},
+        Economy={BuildCostEnergy=uef and 266 or 260,BuildCostMass=uef and 56 or 52,BuildTime=uef and 280 or 260},
+        General={UnitName='Lance',Category='Direct Fire',CommandCaps={RULEUCC_Attack=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
+        Intel={VisionRadius=20},
+        Physics={MotionType=uef and 'RULEUMT_Land' or 'RULEUMT_Hover',
+                 BankingSlope=0,Elevation=uef and 0 or .25,DragCoefficient=.2,
+                 MaxSteerForce=uef and 10 or 1000,MaxSpeed=drives,MaxAcceleration=drives,MaxBrake=drives,
+                 MinSpeedPercent=0,MaxSpeedReverse=0,RotateBodyWhileMoving=not uef,
+                 TurnFacingRate=uef and 0 or 120,TurnRadius=0,TurnRate=90},
+        Footprint={SizeX=1,SizeZ=1},
+        SizeX=.7,SizeY=.5,SizeZ=.9,CollisionOffsetY=0,CollisionOffsetZ=0,
+        StrategicIconName='icon_land1_directfire',
     }
     local hp = uef and 150 or 120
     local id=Commanders[faction].engineer

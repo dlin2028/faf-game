@@ -11,7 +11,13 @@ local function scatter(unit,bp)
         radius=6+4*Random(), height=10.5+4*Random(), heading=2*math.pi*Random(),
         phase=Random(), sparks=200+150*Random(), smoke=300+300*Random(),
     }
-    local count=Random()>.5 and 3 or 2
+    -- A light scout sheds one or two pieces. A construction hull
+    -- has a heavier frame and sheds two or three.
+    local draw=Random()
+    local count=draw>.5 and 3 or 2
+    if EntityCategoryContains(categories.SCOUT,unit) then
+        count=draw>1/3 and 2 or 1
+    end
     local ex,ey,ez=bp.SizeX*10,bp.SizeY*10,bp.SizeZ*10
     for i=1,count do
         local x=Random()*bp.SizeX-bp.SizeX/2

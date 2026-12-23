@@ -15,15 +15,18 @@ from review import review
 
 
 class Raid(Builders):
+    quarry = False
+    orders = [
+        (65, "foundry", ("uel0001", "ual0001"), (30, 96), 64),
+        (415, "kite", ("ueb0101", "uab0101"), (30, 96), 64),
+        (530, "move", ("uel0101", "ual0101"), (57, 71), 45),
+        (820, "engage", ("uel0001", "ual0001"), (64.5, 64.5), 77.5),
+    ]
+
     def start(self, run):
-        seats = [Seat(run / name, self.writers[i], i) for i, name in enumerate(("offer", "answer"))]
-        orders = [
-            (65, "foundry", ("uel0001", "ual0001"), (30, 96), 64),
-            (415, "kite", ("ueb0101", "uab0101"), (30, 96), 64),
-            (530, "move", ("uel0101", "ual0101"), (57, 71), 45),
-            (820, "engage", ("uel0001", "ual0001"), (64.5, 64.5), 77.5),
-        ]
-        for tick, action, units, columns, z in orders:
+        seats = [Seat(run / name, self.writers[i], i, self.quarry)
+                 for i, name in enumerate(("offer", "answer"))]
+        for tick, action, units, columns, z in self.orders:
             deadline = time.monotonic() + 25
             while True:
                 views = [seat.read() for seat in seats]

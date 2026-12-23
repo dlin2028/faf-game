@@ -1,6 +1,6 @@
 import {combat} from './combat.js';
 import * as T from './three.module.js';
-import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, sentry, ring, strategicIcon} from './world.js';
+import {height, terrain, marshal, dynamo, pump, deposit, foundry, fitter, kite, lance, sentry, ring, strategicIcon} from './world.js';
 
 const $=id=>document.getElementById(id);
 const screen=$('field'), radar=$('radar');
@@ -85,7 +85,7 @@ function center() {
 }
 const units={
   commander:['Marshal','Commander'], engineer:['Fitter','Engineer'],
-  scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
+  tank:['Lance','Light tank'], scout:['Kite','Radar scout'], pump:['Pump','Mass extractor'], sentry:['Sentry','Defense'],
   factory:['Foundry','Land factory'], generator:['Dynamo','Generator']
 };
 const travel=['move','engage','patrol'];
@@ -113,7 +113,7 @@ function panel() {
   const active=!watching && fraction===1;
   for(const id of actions) {
     $(id).hidden=!active || (id==='pump' && !deposits) || (id==='engage' && kind!=='commander') ||
-      (kind==='scout' && construction.includes(id)) ||
+      ((kind==='scout' || kind==='tank') && construction.includes(id)) ||
       (products.includes(id)?kind!=='factory':selected.structure);
   }
 }
@@ -315,6 +315,7 @@ function minimap() {
 }
 function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   const kind=!bp?'contact':bp==='uel0101' || bp==='ual0101'?'scout':
+    bp==='uel0201' || bp==='ual0201'?'tank':
     bp?.endsWith('1103')?'pump':bp?.endsWith('1101')?'generator':bp?.endsWith('2101')?'sentry':
     bp?.endsWith('0101') || bp?.endsWith('0102')?'factory':
     bp?.endsWith('0105')?'engineer':'commander';
@@ -326,7 +327,7 @@ function actor(id,bp,x,y,z,own,fraction=1,ally=false) {
   }
   if(!a) {
     const tint=kind==='contact'?0xffd966:ally?0x57aaff:colors[own?seat:1-seat];
-    const model={pump,sentry,scout:kite,contact:()=>new T.Group(),factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
+    const model={pump,sentry,tank:lance,scout:kite,contact:()=>new T.Group(),factory:foundry,engineer:fitter,generator:dynamo,commander:marshal}[kind];
     const mesh=model(tint,bp?.startsWith('ual')), icon=strategicIcon(kind,tint);
     mesh.position.set(x,y,z);
     mesh.rotation.y=structure?0:own && seat===0 ? .86 : -.86;
@@ -515,7 +516,7 @@ function draw(now) {
         head.position.z=working ? .48*Math.cos(now*.003):0;
       }
       if(me && a.own && a.fraction<1) {
-        const builder=[...actors.values()].filter(u=>u.own && !u.structure && u.kind!=='scout' && u.fraction===1)
+        const builder=[...actors.values()].filter(u=>u.own && (u.kind==='commander' || u.kind==='engineer') && u.fraction===1)
           .sort((b,c)=>b.goal.distanceTo(a.goal)-c.goal.distanceTo(a.goal))[0] || me;
         const source=builder.mesh.localToWorld(builder.kind==='engineer'?new T.Vector3(0,.68,.5):new T.Vector3(-.5,1.05,.38));
         const end=mesh.position.clone().add(new T.Vector3(.4*Math.sin(now*.005),mesh.scale.y,0));

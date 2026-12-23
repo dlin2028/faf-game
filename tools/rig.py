@@ -44,6 +44,31 @@ def pump():
     ])
 
 
+def scout(faction):
+    """Generate the three functional weapon sockets for the Kite.
+
+    The gun controller uses faction-specific bearing heights and barrel
+    lengths in .08-unit coordinates. Even sub-degree pitch differences
+    affect the engine's single-precision projectile velocity.
+    """
+    joints = [('Hull', -1, (0, 0, 0))]
+    axes = {'Hull': (.99999994, 8.4293696e-8, 0, 0)}
+    if faction == 1:
+        joints.extend([
+            ('Turret', 0, (-1.76973991e-8, 3.03757334, -.874640942)),
+            ('Turret_Barrel', 1, (1.76973991e-8, .502415597, .452157855)),
+            ('Turret_Muzzle', 2, (0, -.0518977791, 2.1357348)),
+        ])
+    else:
+        axes['Turret'] = (1, 2**-22, 0, 0)
+        joints.extend([
+            ('Turret', 0, (8.51239701e-9, 1.19744396, -.232652634)),
+            ('Guide', 1, (3.42413813e-8, .0758408904, 2.13065052)),
+            ('Turret_Muzzle', 2, (0, 1.1415927e-7, -1.58055258e-7)),
+        ])
+    return encode(joints, axes)
+
+
 def yard(faction):
     """The scout rail holds the smaller chassis 0.2 units lower.
 
@@ -57,8 +82,9 @@ def yard(faction):
     joints = [('Mill', -1, (0, 0, 0)), ('Rail', 0, center)]
     x, y, z = center
     joints.append(('Scout', 0, (x, y-.2, z)))
+    joints.append(('Track', 0, (x, y-(.15 if faction == 1 else .1), z)))
     orientation = (.7071067, tilt, .7071067, tilt)
-    return encode(joints, {'Rail': orientation, 'Scout': orientation})
+    return encode(joints, {'Rail': orientation, 'Scout': orientation, 'Track': orientation})
 
 
 if __name__ == '__main__':
@@ -66,4 +92,5 @@ if __name__ == '__main__':
     (destination / 'pump.scm').write_bytes(pump())
     (destination / 'marshal.scm').write_bytes(skeleton())
     for faction in (1, 2):
+        (destination / f'kite{faction}.scm').write_bytes(scout(faction))
         (destination / f'yard{faction}.scm').write_bytes(yard(faction))

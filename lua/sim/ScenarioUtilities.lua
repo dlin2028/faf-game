@@ -29,7 +29,9 @@ function InitializeArmies()
         if m.resource and m.type == 'Mass' then
             local p = m.position
             CreateResourceDeposit('Mass',p[1],p[2],p[3],m.size)
-            m.heading = Random(0,360)
+            -- Deposits include a physical marker. Its position in the prop
+            -- pool affects later wrecks even when no one mines this site.
+            CreatePropHPR('/lua/seam_prop.bp',p[1],p[2],p[3],Random(0,360),0,0)
         end
     end
     local byName = {}

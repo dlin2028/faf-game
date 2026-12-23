@@ -107,3 +107,8 @@ RegisterProjectileBlueprint {
         MinBounceCount=3,MaxBounceCount=10,BounceVelDamp=.5,
     },
 }
+
+RegisterPropBlueprint {
+    BlueprintId='/lua/seam_prop.bp', Source='/lua/seam_prop.bp',
+    Display={MeshBlueprint='/lua/marker_mesh'},
+}
