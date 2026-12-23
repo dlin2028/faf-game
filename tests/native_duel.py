@@ -42,7 +42,9 @@ def check_support(ally, rival):
 # Each entry gives the victory tick and surviving generator health
 # immediately before the blast, observed on the reference pair.
 BREACH_RESULTS = {
+    62: (1375, []),
     65: (1374, []), 66: (1374, []),
+    71: (1379, [156]),
     99: (1418, [140]),
     115: (1424, [35]), 116: (1435, []),
     117: (1429, [21.2]), 118: (1429, [21.2]),
@@ -50,6 +52,7 @@ BREACH_RESULTS = {
     121: (1440, []),
     122: (1434, []), 123: (1434, []), 124: (1434, []),
     125: (1444, [80, 39.4]), 126: (1445, [80, 39.4]),
+    145: (1464, [192, 125.7]),
     147: (1459, [65.2]), 148: (1459, [65.2]),
 }
 
@@ -109,11 +112,16 @@ def verify(run, reference, teams, front, breach=False):
     sites = {unit[0] for frame in opponent for unit in frame["own"] if unit[1].endswith("1101")}
     issued = commands[0]["b"]
     blocked = breach and issued in (65, 66)
-    require(len(sites) == 1 if blocked else len(sites) >= 4, "missing interrupted construction")
     factory = [unit for frame in opponent for unit in frame["own"] if unit[1].endswith("0101")]
-    require(factory, "missing factory site")
-    progress = max(u[7] for u in factory)
-    require(progress == 0 if blocked else 0 < progress < 1, "expected interrupted factory")
+    if breach and issued == 71:
+        # A pending check discards the blocked site, then the next check
+        # advances past the yard before the commander lays a foundation.
+        require(len(sites) == 2 and not factory, "unexpected factory after the blocked opening")
+    else:
+        require(len(sites) == 1 if blocked else len(sites) >= 4, "missing interrupted construction")
+        require(factory, "missing factory site")
+        progress = max(u[7] for u in factory)
+        require(progress == 0 if blocked else 0 < progress < 1, "expected interrupted factory")
     health = [next((u[5] for u in frame["own"] if u[1].endswith("0001")), 0) for frame in opponent]
     require(sum(a - b >= 99 for a, b in zip(health, health[1:])) > 100, "missing sustained fire")
     require(health.index(0) + 1 == report["decided"], "incorrect death tick")
@@ -169,8 +177,9 @@ if __name__ == "__main__":
     parser.add_argument("--breach", action="store_true", help="advance into the Rush base on March Front")
     parser.add_argument("--delay", type=int, default=32, help="earliest observed beat to send the assault")
     args = parser.parse_args()
-    if args.breach and not (26 <= args.delay <= 39 or 109 <= args.delay <= 120 or args.delay in (59, 93, 141)):
-        parser.error("tested --breach delays are 26–39, 59, 93, 109–120 and 141")
+    if args.breach and not (26 <= args.delay <= 39 or 109 <= args.delay <= 120 or
+                            args.delay in (56, 59, 65, 93, 139, 141)):
+        parser.error("tested --breach delays are 26–39, 56, 59, 65, 93, 109–120, 139 and 141")
     if not args.breach and not 20 <= args.delay <= 100:
         parser.error("choose an opening beat from 20 through 100")
     if args.front and not args.breach and (args.seed not in (127, 91, 841) or not 26 <= args.delay <= 39):

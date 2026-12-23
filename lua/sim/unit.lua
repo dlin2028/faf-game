@@ -559,11 +559,6 @@ end
 
 function methods:OnDestroy()
     -- A builder reclaimed at work can disappear without OnStopBuild.
-    if self.tips then
-        for _,tip in ipairs(self.tips) do
-            if not tip:BeenDestroyed() then tip:Destroy() end
-        end
-    end
     if self.railLight and not self.railLight:BeenDestroyed() then self.railLight:Destroy() end
     if self.product and not self.product:BeenDestroyed() and self.product:GetFractionComplete()<1 then
         self.product:Destroy()
@@ -577,7 +572,14 @@ function methods:OnDestroy()
     end
     if self.motor then self.motor:Destroy() end
     if self.loop then self.loop:Destroy() end
+    -- A dead engineer skips the normal build stop. Its attached
+    -- sound expires before its welding tips in this teardown path.
     if self.sound then self.sound:Destroy() end
+    if self.tips then
+        for _,tip in ipairs(self.tips) do
+            if not tip:BeenDestroyed() then tip:Destroy() end
+        end
+    end
     -- Disconnect the physical nodes in branch order. A generator may
     -- already have removed its end of a link.
     if self.grid then

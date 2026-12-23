@@ -502,14 +502,16 @@ local function tower(brain,unit,blueprint,rollout,reserve)
     local ids={blueprint}
     local id=ids[Random(1,table.getn(ids))]
     ForkThread(function()
-        local at={home[1],home[3]+3,0}
-        if rollout and not brain:CanBuildStructureAt(id,world(at)) then at[1]=at[1]+2 end
-        if reserve then
-            for _,offset in ipairs({{0,3},{2,3},{4,-1},{4,1}}) do
-                at={home[1]+offset[1],home[3]+offset[2],0}
-                if brain:CanBuildStructureAt(id,world(at)) then break end
+        -- Score the small-structure lattice against the army start,
+        -- even while the worker is on the factory rail.
+        local sites={{'Defense'}}
+        for dx=-30,30,2 do
+            for dz=-29,29,2 do
+                table.insert(sites,{home[1]+dx,home[3]+dz,0})
             end
         end
+        local at=brain:FindPlaceToBuild('Defense',id,{sites},false,nil,nil,home[1],home[3])
+        if not at then return end
         IssueClearCommands({unit})
         unit.forwardSite=at
         clearSite(brain,unit,world(at))
@@ -834,19 +836,23 @@ function Deploy(unit,station)
                 if worker.underway then assisting=true break end
             end
         end
-        local buildingYard=not assisting and brain.advanceParties==1 and not HasSurplus(brain) and
+        local funded=mass>=1 and CanRetry(brain)
+        local buildingYard=not assisting and brain.advanceParties==1 and not funded and
                            table.getn(brain:GetListOfUnits(categories.FACTORY,false))>1
         local flak=(yards>1 or buildingYard or expanding) and mass>.8 and energy>1.05
+        -- For engineers the power assignment outranks factories.
         local moreYards=yards<2 and ((not easy or yards==0) and (assisting or HasSurplus(brain)) or easy and addHangar(brain)
-            or (not easy and not brain.advanceParties and yards==1 and mass>1.1 and energy>1.2 and CanRetry(brain)))
+            or (not easy and yards==1 and funded and not needsPower(brain)))
+        -- The local land limit includes unfinished factories. The
+        -- income test counts completed yards and active builders.
+        local ground=table.getn(brain:GetListOfUnits(categories.FACTORY*categories.LAND,false))
+        local preferAir=(brain.buildPriority==99 and ground>2) or
+                        (brain.buildPriority==100 and funded and ground>=2)
         if not easy and station.delivered>=3 and vacant(brain) then
             local plans={task}
             ForkThread(plans[Random(1,table.getn(plans))],unit,spec,true)
             explore=true
-        -- With two additional land yards reserved, a balanced opening
-        -- can fund a hangar ahead of the usual anti-air assignment.
-        elseif station.delivered==3 and moreYards and not easy and brain.buildPriority==99 and not brain.advanceParties and
-               table.getn(brain:GetListOfUnits(categories.FACTORY*categories.LAND,false))>2 then
+        elseif station.delivered==3 and moreYards and not easy and not brain.advanceParties and preferAir then
             local jobs={spec.air}
             ForkThread(workshop,brain,unit,jobs[Random(1,table.getn(jobs))])
             explore=true

@@ -20,8 +20,10 @@ const front=process.argv.includes('front');
 const outposts=process.argv.includes('outposts');
 const watch=outposts || process.argv.includes('watch');
 const breach=process.argv.includes('breach');
+const reverse=process.argv.includes('reverse');
 const stagger=process.argv.includes('stagger');
 const late=stagger || process.argv.includes('late');
+if(reverse) assert.ok(front && march && native && !easy && !breach);
 if(late) assert.ok(breach);
 if(breach) assert.ok(front && march && native && !easy);
 if(watch) assert.ok(front && march && !solo && !engage);
@@ -44,6 +46,7 @@ const child=spawn('python3',[
   ...(front?['--front']:[]),
   ...(teams && (!front || easy)?['--allies',easy?'easy':'adaptive']:[]),
   ...(easy?['--seed','841']:[]),
+  ...(reverse?['--seed','571','--factions','2','1']:[]),
 ],
   {stdio:['ignore','pipe','inherit']});
 const done=once(child,'close');
@@ -128,11 +131,12 @@ try {
     });
   } else if(native) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:03');
-    if(late) await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:11');
-    // Leave four more simulation beats for the build crew. The live
-    // recorder supplies the exact delivery beat for the assertion below.
+    if(late || reverse) await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:11');
+    // Let construction progress. The live recorder supplies the exact
+    // delivery beat for the assertion below.
     if(stagger) await one.waitForTimeout(4*26);
-    await mapClick(one,breach?78.5:front?65.5:92.5,'right');
+    if(reverse) await one.waitForTimeout(5*26);
+    await mapClick(one,reverse?77.5:breach?78.5:front?65.5:92.5,'right');
   } else if(engage) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
     await Promise.all(pages.map(async(p,i)=>{
@@ -261,7 +265,18 @@ try {
   } else if(native) {
     assert.equal(report.native_ai,front?15:teams?3:1);
     assert.equal(report.opponent,opponent);
-    if(breach) {
+    if(reverse) {
+      assert.deepEqual(report.factions,[2,1]);
+      assert.deepEqual(report.seeds,[571,571]);
+      const orders=(await readFile(run+'/offer/view.jsonl','utf8')).trim().split('\n')
+        .flatMap(line=>JSON.parse(line).cmds??[]);
+      assert.deepEqual(orders.map(c=>c.target.ground),[[77.5,0,64.5]]);
+      console.log('Aeon assault issued on beat',orders[0].b);
+      const victories=new Map([
+        [120,1540],[121,1550],[122,1545],[123,1545],[124,1545],[125,1566],
+      ]);
+      assert.equal(report.decided,victories.get(orders[0].b));
+    } else if(breach) {
       const orders=(await readFile(run+'/offer/view.jsonl','utf8')).trim().split('\n')
         .flatMap(line=>JSON.parse(line).cmds??[]);
       assert.deepEqual(orders.map(c=>c.target.ground),[[78.5,0,64.5]]);
@@ -277,7 +292,8 @@ try {
     }
     assert.equal(report.pilots,undefined);
     const frames=(await readFile(run+'/answer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
-    assert.ok(frames.some(v=>v.own.some(u=>u[1]==='uab0101' && u[7]>0)));
+    const project=reverse?'ueb1101':'uab0101';
+    assert.ok(frames.some(v=>v.own.some(u=>u[1]===project && u[7]>0)));
     assert.ok(frames.every(v=>!v.cmds.length));
   } else if(solo) assert.equal(report.pilots[2].decisions[0].reason,'advance');
   assert.equal(report.ticks,report.decided+2);

@@ -560,21 +560,27 @@ deliver the order on a later beat.
 
 | Test delay | Order issued | UEF victory | Ticks checked | Enemy generator HP before the blast |
 | --- | --- | --- | --- | --- |
+| 56 | 62 | 1,375 | 1,377 | None left |
 | 59 | 65 | 1,374 | 1,376 | None left |
+| 65 | 71 | 1,379 | 1,381 | 156 |
 | 93 | 99 | 1,418 | 1,420 | 140 |
 | 110 | 116 | 1,435 | 1,437 | None left |
 | 113 | 119 | 1,429 | 1,431 | 15.8 |
 | 117 | 123 | 1,434 | 1,436 | None left |
 | 119 | 125 | 1,444 | 1,446 | 80 and 39.4 |
+| 139 | 145 | 1,464 | 1,466 | 192 and 125.7 |
 | 141 | 147 | 1,459 | 1,461 | 65.2 |
 
 ```sh
+python3 tests/native_duel.py --front --breach --delay 56
 python3 tests/native_duel.py --front --breach --delay 59
+python3 tests/native_duel.py --front --breach --delay 65
 python3 tests/native_duel.py --front --breach --delay 93
 python3 tests/native_duel.py --front --breach --delay 110
 python3 tests/native_duel.py --front --breach --delay 113
 python3 tests/native_duel.py --front --breach --delay 117
 python3 tests/native_duel.py --front --breach --delay 119
+python3 tests/native_duel.py --front --breach --delay 139
 python3 tests/native_duel.py --front --breach --delay 141
 node tests/duel_browser.mjs ir march native front breach late
 node tests/duel_browser.mjs ri march native front breach late
@@ -601,6 +607,52 @@ and all sixteen replay views. In each match one source closed a tick
 early in the recording. The audit checked the final checksum against
 the overlapping peer logs. The staggered browser tests issued the same
 move on beat 122 in both directions. UEF won on tick 1,434.
+
+#### What happens to an interrupted build
+
+A construction check stays with its builder across changes of platoon.
+It first wakes after four ticks and, while the builder is busy, checks
+again every 29 ticks. A failed build retries the same site. An idle
+check can advance past an obstructed site. A platoon formed and
+disbanded on the same tick postpones reassignment by nine ticks.
+
+With the order on beat 71, the Aeon commander tries to reclaim the
+attacker on tick 227. The check started on tick 224 wakes on tick 228
+and advances to a blocked factory site. The next check starts on tick
+229 and moves on to a generator at tick 233. The factory never gets a
+foundation. In the beat 62 game an older check wakes at tick 1,351 and
+clears the weapon target of a supporting commander. These timings
+originally caused desyncs on ticks 228 and 1,351. All four pairings
+passed both routes and the beat 145 route.
+
+The additional games below use one player order, fifteen native Rush
+bots and both network seats. The original order time matters. The test
+checks the recorded issue beat, both recordings, every army view and
+the tick of the opposing commander's death. With `rr` it also replays
+both recordings using the independent data on the stock engine.
+
+| Seed | Western player | Order beat | Destination | Victory tick |
+| --- | --- | --- | --- | --- |
+| 157 | UEF | 71 | 78.5, 64.5 | 1,379 |
+| 293 | UEF | 145 | 78.5, 64.5 | 1,464 |
+| 571 | Aeon | 121 | 77.5, 64.5 | 1,550 |
+| 571 | Aeon | 123 | 77.5, 64.5 | 1,545 |
+| 333 | UEF | 84 | 72.5, 64.5 | 1,406 |
+
+```sh
+python3 tests/reassignment.py --pair ir
+python3 tests/reassignment.py --pair ri
+python3 tests/reassignment.py --pair rr --seed 571
+python3 tests/reassignment.py --pair ii --seed 571
+node tests/duel_browser.mjs ri march native front reverse
+python3 tools/play.py --pair ii --march --front --opponent rush --seed 571 --factions 2 1
+```
+
+In the last command, right-click near (77.5, 64.5) about 11 seconds
+into the match. The [independent gameplay recording](docs/reassignment.mp4)
+shows the move on beat 122 and Aeon winning on tick 1,545.
+
+![Aeon commander approaching two generators defended by a UEF commander](docs/reassignment.png)
 
 ### Recheck a reference match after changing the independent game
 
@@ -1938,7 +1990,13 @@ hangar starts a sixth engineer while that factory is 76% complete.
 ### Remaining March Front gaps
 
 The successful lineups cover specific production choices, firing angles
-and alarm timing.
+and alarm timing. The [one-player Rush games](#what-happens-to-an-interrupted-build)
+on seeds 157, 293, 333 and 571 passed in both mixed directions. Giving
+the western seat to another native bot changes the battle. In those four
+sixteen-bot games the stock server finished, but independent playback
+diverged during base defense and production. Use the verified sixteen-bot
+lineups above for regression tests.
+
 Other seeds, arbitrary orders, wider artillery use and standard annihilation
 games still need validation.
 
