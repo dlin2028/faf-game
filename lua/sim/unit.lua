@@ -337,13 +337,14 @@ function methods:OnHealthChanged(now, before)
     -- An unfinished air factory can cross a health band when funding
     -- changes. Its 32 damage points are independent of the render mesh.
     local factory=bp.BlueprintId=='ueb0102'
-    if bp.Defense.ArmorType != 'Pilot' and not factory then return end
+    local scout=EntityCategoryContains(categories.SCOUT,self)
+    if bp.Defense.ArmorType != 'Pilot' and not factory and not scout then return end
     self.scars = self.scars or {}
     if now > before then self.scars[now] = nil return end
     if not plumes[before] then return end
     local layer = {}
     self.scars[before] = layer
-    for n=1,2 do
+    for n=1,(scout and 1 or 2) do
         local group = Random(1,2) == 1 and plumes[before] or {'sparks'}
         local joint = Random(1,factory and 32 or self:GetBoneCount()) - 1
         for _,effect in ipairs(group) do
@@ -388,11 +389,12 @@ function methods:OnKilled(instigator,kind,excess)
         self.sound=nil
     end
     self:DisableIntel('Omni')
+    if EntityCategoryContains(categories.SCOUT,self) then self:DisableIntel('Radar') end
     local bp = self:GetBlueprint()
     if bp.Defense.ArmorType == 'Pilot' then
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
         ForkThread(release, self, pulse)
-    elseif bp.BlueprintId==Commanders[1].engineer or bp.BlueprintId==Commanders[2].engineer then
+    elseif bp.BlueprintId==Commanders[1].engineer or bp.BlueprintId==Commanders[2].engineer or EntityCategoryContains(categories.SCOUT,self) then
         ForkThread(salvage.BreakUp,self,bp,excess or 0)
     end
 end

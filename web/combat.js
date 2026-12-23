@@ -28,9 +28,10 @@ export function combat(scene, colors) {
     }
   }
   function hit(from,to,side) {
-    const muzzle=from.mesh.localToWorld(new T.Vector3(.58,1.15,.93));
+    const port=from.kind==='scout'?new T.Vector3(0,.34,.24):new T.Vector3(.58,1.15,.93);
+    const muzzle=from.mesh.localToWorld(port);
     const point=to.mesh.position.clone();
-    point.y+=to.structure?.45:1.32;
+    point.y+=to.kind==='scout' ? .27 : to.structure ? .45 : 1.32;
     const delta=point.clone().sub(muzzle);
     const trail=instance(rod,colors[side],muzzle.lerp(point,.5),.2,0);
     trail.scale.y=delta.length();

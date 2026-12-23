@@ -431,6 +431,18 @@ function update(data) {
         (data.front?allies+' allies  ·  ':'')+friend.toLocaleString('en-US')+' HP':'No contact';
     $('ally').querySelector('span').textContent='Factories '+plants+'  ·  Engineers '+engineers;
   }
+  // Radar alone cannot reveal a firing position. Draw a scout trail
+  // only across an observed exchange with a single plausible attacker.
+  for(const target of actors.values()) {
+    if(target.kind!=='scout' || target.beat!==frame.beat || !target.hit) continue;
+    const sources=[...actors.values()].filter(u=>u.beat===frame.beat && u.hp>0 &&
+      (u.own || u.ally)!==(target.own || target.ally) &&
+      (u.kind==='scout' || u.kind==='commander') && u.goal.distanceTo(target.goal)<=26);
+    if(sources.length===1 && sources[0].kind==='scout') {
+      const source=sources[0];
+      effects.hit(source,target,source.own || source.ally ? seat : 1-seat);
+    }
+  }
   $('enemy').hidden=!rival;
   if(me && rival) {
     for(const a of actors.values()) {
@@ -444,7 +456,7 @@ function update(data) {
     }
   }
   for(const [id,a] of actors) if(a.beat!==frame.beat) {
-    if(a.own || data.outcome) effects.burst(a.mesh.position.clone(),!a.structure);
+    if(a.own || data.outcome) effects.burst(a.mesh.position.clone(),a.kind==='commander');
     scene.remove(a.mesh,a.icon);
     actors.delete(id);
     if(a===me) me=null;

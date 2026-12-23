@@ -51,14 +51,8 @@ def yard(faction):
     return encode(joints, {'Rail': orientation, 'Scout': orientation})
 
 
-def kite():
-    return encode([('Hull', -1, (0,0,0)), ('Mast', 0, (0,.31,0)),
-                   ('Cradle', 1, (0,.045,.02)), ('Port', 2, (0,0,.24))])
-
-
 if __name__ == '__main__':
     destination = Path(__file__).resolve().parents[1] / 'lua'
-    (destination / 'kite.scm').write_bytes(kite())
     (destination / 'marshal.scm').write_bytes(skeleton())
     for faction in (1, 2):
         (destination / f'yard{faction}.scm').write_bytes(yard(faction))

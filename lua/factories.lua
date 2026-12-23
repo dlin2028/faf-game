@@ -17,11 +17,6 @@ local function deck(uef)
     return faces
 end
 
-RegisterMeshBlueprint {
-    BlueprintId='/lua/kite_mesh',Source='/lua/kite_mesh.bp',
-    LODs={{MeshName='/lua/kite.scm',LODCutoff=200}},
-}
-
 -- Tier one construction specifications for the two supported factions.
 local hulls = {
     {hp=4800, land={4.2,.6,4.4}, air={3.5,.75,3.5}},
@@ -62,12 +57,18 @@ function registerIndustry(faction)
         Physics={MotionType='RULEUMT_None',BuildOnLayerCaps={LAYER_Land=true},
                  FlattenSkirt=false,SkirtOffsetX=0,SkirtOffsetZ=0,SkirtSizeX=1,SkirtSizeZ=1},
     }
+    local scout='/lua/scout'..faction..'_mesh'
+    local key=Commanders[faction].scout
+    RegisterMeshBlueprint {
+        BlueprintId=scout,Source=scout..'.bp',
+        LODs={{MeshName='/units/'..key..'/'..key..'_lod0.scm',LODCutoff=200}},
+    }
     local speed=uef and 4.5 or 5
     local life=uef and 29 or 20
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].scout,Source='/lua/factories.lua',
         Categories={'ALLUNITS','LAND','MOBILE','SCOUT','TECH1','SELECTABLE','VISIBLETORECON'},
-        Display={MeshBlueprint='/lua/kite_mesh',UniformScale=1,SpawnRandomRotation=true},
+        Display={MeshBlueprint=scout,UniformScale=.08,SpawnRandomRotation=true},
         Weapon=scoutBattery(faction),
         Defense={MaxHealth=life,Health=life,SurfaceThreatLevel=.1,ArmorType='Normal'},
         Economy={BuildCostEnergy=uef and 80 or 40,BuildCostMass=uef and 12 or 8,BuildTime=80},

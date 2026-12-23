@@ -1,4 +1,4 @@
--- A destroyed Fitter leaves a stationary hull. Its fragment launcher is
+-- A destroyed Fitter or Kite leaves a stationary hull. Its fragment launcher is
 -- a separate entity so the pieces can hit the departing chassis.
 local entity={__index=moho.entity_methods}
 
@@ -12,11 +12,12 @@ local function scatter(unit,bp)
         phase=Random(), sparks=200+150*Random(), smoke=300+300*Random(),
     }
     local count=Random()>.5 and 3 or 2
+    local ex,ey,ez=bp.SizeX*10,bp.SizeY*10,bp.SizeZ*10
     for i=1,count do
         local x=Random()*bp.SizeX-bp.SizeX/2
         local y=Random()*bp.SizeY
         local z=Random()*bp.SizeZ-bp.SizeZ/2
-        local dx,dy,dz=Random()*8-4,Random()*7+4.5,Random()*8-4
+        local dx,dy,dz=Random()*ex-ex/2,Random()*ey+4.5,Random()*ez-ez/2
         -- The compatibility launch convention samples all three offsets,
         -- then uses the vertical draw for both the lateral and vertical axes.
         local piece=emitter:CreateProjectile(Shard,y,y,z,dx,dy,dz)

@@ -7,13 +7,15 @@ import {createInterface} from 'node:readline';
 import {chromium} from 'playwright-core';
 
 const pair=process.argv[2]??'ii';
+const raid=process.argv.includes('raid');
 const engage=process.argv.includes('engage');
 const solo=process.argv.includes('bot');
 const front=process.argv.includes('front');
 const teams=front || process.argv.includes('teams');
+if(raid) assert.ok(!solo && !teams && !engage);
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
-const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last','1850','--pace','26',...(solo?['--bot','2']:[]),...(front?['--front']:teams?['--allies','adaptive']:[])],
+const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',raid?'2550':'1850','--pace',raid?'32':'26',...(solo?['--bot','2']:[]),...(front?['--front']:teams?['--allies','adaptive']:[])],
   {stdio:['ignore','pipe','inherit']});
 const done=once(child,'close');
 const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
@@ -30,14 +32,50 @@ try {
     await page.waitForFunction(()=>document.querySelector('#link').textContent==='LIVE');
     return page;
   }));
-  async function mapClick(page,x,button) {
+  async function mapClick(page,x,button,z=64.5) {
     const r=await page.locator('#radar').boundingBox();
-    await page.mouse.click(r.x+x*r.width/128,r.y+64.5*r.height/128,{button});
+    await page.mouse.click(r.x+x*r.width/128,r.y+z*r.height/128,{button});
   }
   const [one,two]=pages;
   if(solo) assert.match(await one.locator('#call').textContent(),/VS CPU/);
   if(front) await one.waitForFunction(()=>document.querySelector('#time').textContent==='00:03');
-  if(engage) {
+  const battleZ=raid?77.5:64.5;
+  if(raid) {
+    const both=fn=>Promise.all(pages.map(fn));
+    const at=stamp=>both(p=>p.waitForFunction(time=>document.querySelector('#time').textContent>=time,
+      stamp,{timeout:20000}));
+    await at('00:06');
+    await both(async(p,i)=>{
+      await p.keyboard.press('f');
+      await mapClick(p,i?96.5:30.5,'left');
+    });
+    await one.mouse.move(640,400);
+    await one.mouse.wheel(0,350);
+    await at('00:20');
+    await one.screenshot({path:run+'/construction.png'});
+    await at('00:41');
+    await both(async p=>{
+      await p.keyboard.press('Tab');
+      await p.locator('#kite').click();
+    });
+    await at('00:53');
+    await both(async(p,i)=>{
+      await p.keyboard.press('Tab');
+      assert.equal(await p.locator('#unitName').textContent(),'Kite');
+      await mapClick(p,i?71:57,'right',45);
+    });
+    await one.mouse.move(640,400);
+    await one.mouse.wheel(0,250);
+    await mapClick(one,64,'left',45);
+    await at('01:08');
+    await one.screenshot({path:run+'/scouts.png'});
+    await at('01:22');
+    await both(async p=>{
+      await p.keyboard.press('Space');
+      await p.keyboard.press('g');
+      await mapClick(p,64.5,'left',battleZ);
+    });
+  } else if(engage) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
     await Promise.all(pages.map(async(p,i)=>{
       await p.locator('#engage').click();
@@ -48,13 +86,13 @@ try {
   }
   await one.mouse.move(640,400);
   await one.mouse.wheel(0,680);
-  await mapClick(one,64,'left');
+  await mapClick(one,64,'left',battleZ);
   await one.waitForTimeout(1300);
   await one.screenshot({path:run+'/approach.png'});
   await one.locator('#enemy').waitFor({state:'visible',timeout:16000});
   await one.mouse.move(640,400);
   await one.mouse.wheel(0,-560);
-  await mapClick(one,64,'left');
+  await mapClick(one,64,'left',battleZ);
   await one.waitForTimeout(3300);
   await one.screenshot({path:run+'/duel.png'});
   await one.waitForTimeout(6300);
@@ -77,11 +115,11 @@ try {
       await one.screenshot({path:run+'/front.png'});
       for(let i=0;i<6;i++) await one.mouse.wheel(0,-300);
     }
-    await mapClick(one,64,'left');
+    await mapClick(one,64,'left',battleZ);
     await one.mouse.wheel(0,-290);
   }
   await one.mouse.wheel(0,210);
-  await Promise.all(pages.map(p=>p.locator('#result').waitFor({state:'visible',timeout:45000})));
+  await Promise.all(pages.map(p=>p.locator('#result').waitFor({state:'visible',timeout:60000})));
   assert.deepEqual(await Promise.all(pages.map(p=>p.locator('#result strong').textContent())),solo?['Victory']:['Victory','Defeat']);
   await one.screenshot({path:run+'/victory.png'});
   if(!solo) await two.screenshot({path:run+'/defeat.png'});
@@ -93,12 +131,13 @@ try {
   assert.deepEqual(await done,[0,null]);
   assert.deepEqual(errors,[]);
   const report=JSON.parse(await readFile(run+'/report.json','utf8'));
-  assert.equal(report.commands,2);
-  if(engage) {
+  assert.equal(report.commands,raid?8:2);
+  if(engage || raid) {
     for(const side of ['offer','answer'].slice(0,pages.length)) {
       const commands=(await readFile(run+'/'+side+'/view.jsonl','utf8')).trim().split('\n')
         .flatMap(line=>JSON.parse(line).cmds??[]);
-      assert.deepEqual(commands.map(c=>[c.type,c.clear]),[['AggressiveMove',1]]);
+      const opening=raid?[['BuildMobile',1],['BuildFactory',0],['Move',1]]:[];
+      assert.deepEqual(commands.map(c=>[c.type,c.clear]),[...opening,['AggressiveMove',1]]);
     }
   }
   assert.equal(report.bots??0,front?14:teams?2:0);

@@ -19,9 +19,9 @@ The first letter is the ICE offerer and the second is the answerer.
 
 | Role | Data loaded |
 | --- | --- |
-| `i` | This project alone, including its commander and engineer rigs |
+| `i` | This project alone, including commander, engineer and scout rigs |
 | `r` | Local reference archives, the shared map and the headless prefetch hook |
-| `d` | Same as `r` plus seven locally mounted replacement rig files |
+| `d` | Same as `r` plus nine locally mounted replacement rig files |
 
 Use **`ii`** to play without the original installation. For Quarry,
 **`ir`** and **`ri`** support complete economic matches with the
@@ -468,9 +468,9 @@ The screenshot above was captured with `ii`.
 
 The `rr` game uses the original motion geometry on both seats. The `d`
 profile substitutes the UEF and Aeon commander skeletons and walk cycles,
-both engineer skeletons and the Aeon engineer's deployment motion through
-a temporary search path. Nothing is written to the reference installation.
-Run `python3 tools/duelrig.py` to recreate all seven files. The engineer
+both engineer and scout skeletons and the Aeon engineer's deployment
+motion through a temporary search path. The reference installation stays intact.
+Run `python3 tools/duelrig.py` to recreate all nine files. The engineer
 rigs supply target points that affect projectile trajectories in Front.
 The independent geometry has fixed weapon mounts and moving feet. The
 reference walk cycle also moves the muzzle and aim points. Using the
@@ -531,10 +531,36 @@ The browser test operates both seats. It checks the six orders, both
 completed scouts and the radar contacts at the end of an 821-tick run.
 Run the review command with each printed directory to compare the two
 recordings and every observed tick. The mixed cases use the installed
-models on the reference peer. Keep the scouts outside firing range in
-mixed games. In a separate closer approach, the first shot differed at
-tick 617. The independent turret has different muzzle geometry. The
-commander and engineer rig overlay does not cover scouts.
+models on the reference peer. In a closer approach with `ri` or `ir`,
+the different muzzle geometry changes the first shot at tick 617.
+Use the shared rigs for combat.
+
+## Scout battle and commander duel
+
+```sh
+python3 tests/raid.py --pair rr
+python3 tests/raid.py
+node tests/duel_browser.mjs id raid
+python3 tools/review.py RUN_DIRECTORY
+```
+
+The first command tests two reference peers using their own geometry.
+The second runs `ii`, `dd`, `di` and `id`. Use `--pair ii` for a standalone
+test. The two human command sources issue four real orders each. Both
+commanders build a Foundry and each factory launches a Kite. The scouts
+move to opposite sides of the northern clearing, detect one another on
+radar and then exchange fire. The test checks both health histories and
+requires the UEF scout to survive. Both commanders then attack-move
+to the south. On seed 127 the UEF won on tick 2,243. The test requires
+the native game ending, all eight orders, sustained commander damage
+and matching replays from both perspectives.
+
+The browser run uses two player views and records the first one. As with
+other interactive runs, command ticks can vary. The client infers a scout
+trail from a visible hit when it sees one plausible shooter. The simulation
+controls targeting, impact, radar loss and wreckage. The scout mounts in
+`rigs/` supply the same turret pivots and muzzle lengths on both sides of
+a mixed Duel. The result covers this approach and these two scout types.
 
 ## Factory and engineer regression
 
