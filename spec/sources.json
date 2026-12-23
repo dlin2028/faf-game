@@ -1,0 +1,18 @@
+{
+  "lua/runner.scm": {
+    "sha256": "0906b72a100d9e04d0c7dc3d3ea1ce9b651fd9d7cd749e58b9ae56bc6d01db39",
+    "source": "spec/sources/mesh.md"
+  },
+  "maps/switchyard/switchyard.scmap": {
+    "sha256": "0ed48f23078b3342f94f968e025f1f84932eebbc88ebe1c997a8b119f0dab314",
+    "source": "spec/sources/terrain.md"
+  },
+  "maps/switchyard/switchyard_save.lua": {
+    "sha256": "3884b2225e868b6f23ba9883901cf1f68ed6622bff59d17cc0b5413d4bbe7ece",
+    "source": "spec/sources/terrain.md"
+  },
+  "maps/switchyard/switchyard_scenario.lua": {
+    "sha256": "89d55b30a3fd68c203aaf425bc2f48f6cd43b8974766b59277d2469e74670dae",
+    "source": "spec/sources/terrain.md"
+  }
+}
