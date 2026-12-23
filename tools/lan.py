@@ -126,7 +126,7 @@ def receipt(histories, orders):
 def play(args):
     i = int(args.join is not None)
     role = args.pair[i]
-    scenario = 'quarry' if args.quarry else 'front' if args.front else 'rally' if args.rally else 'basin'
+    scenario = net.battlefield(args.front, args.quarry, args.rally)
     bots = 14 if args.front or args.quarry else 2 if args.allies else 0
     root = net.ROOT if role == 'i' else args.reference.resolve()
     engine = net.ROOT / '.runs/basin-peer'
@@ -199,15 +199,15 @@ if __name__ == '__main__':
     parser.add_argument('--scripted', action='store_true', help='use the six test moves without a browser')
     maps = parser.add_mutually_exclusive_group()
     maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
-    maps.add_argument('--rally', action='store_true', help='commanders hold fire for the first 35 seconds')
+    parser.add_argument('--rally', action='store_true', help='commanders hold fire for 35 seconds on Basin or 20 on Front')
     maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
     parser.add_argument('--allies', choices=['adaptive','rush','easy'], help='add a native AI teammate to each side')
     parser.add_argument('--seed', type=int, default=127)
     parser.add_argument('--last', type=int, default=6000)
     parser.add_argument('--pace', type=int, default=100)
     options = parser.parse_args()
-    if options.rally and 'd' in options.pair:
-        parser.error('Rally uses stock geometry on reference seats')
+    if options.rally and (options.quarry or 'd' in options.pair):
+        parser.error('Rally requires Basin or Front and stock geometry on reference seats')
     if options.allies == 'easy' and not options.quarry:
         parser.error('Easy allies are supported in Quarry')
     net.require(1 <= options.seed < 2**24-1 and options.last > 0 and options.pace > 0,

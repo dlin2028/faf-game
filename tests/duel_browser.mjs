@@ -14,7 +14,7 @@ const solo=process.argv.includes('bot');
 const front=process.argv.includes('front');
 const teams=front || process.argv.includes('teams');
 if(raid) assert.ok(!solo && !teams && !engage);
-if(rally) assert.ok(!raid && !front && !engage && !pair.includes('d'));
+if(rally) assert.ok(!raid && !engage && !pair.includes('d'));
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
 const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',raid?'2550':'1850','--pace',raid?'32':'26',...(rally?['--rally']:[]),...(solo?['--bot','2']:[]),...(front?['--front']:teams?['--allies','adaptive']:[])],
@@ -42,7 +42,7 @@ try {
   if(solo) assert.match(await one.locator('#call').textContent(),/VS CPU/);
   if(rally) {
     await one.locator('#rally').waitFor({state:'visible'});
-    assert.equal(await one.locator('.ident b').textContent(),'RALLY');
+    assert.equal(await one.locator('.ident b').textContent(),front?'RALLY FRONT':'RALLY');
   }
   if(front) await one.waitForFunction(()=>document.querySelector('#time').textContent==='00:03');
   const battleZ=raid?77.5:64.5;
@@ -100,7 +100,7 @@ try {
   if(rally) {
     await one.screenshot({path:run+'/deploy.png'});
     await one.locator('#rally').waitFor({state:'hidden',timeout:15000});
-    assert.ok((await one.locator('#time').textContent())>='00:35');
+    assert.ok((await one.locator('#time').textContent())>=(front?'00:20':'00:35'));
   }
   await one.mouse.wheel(0,-560);
   await mapClick(one,64,'left',battleZ);
@@ -142,7 +142,7 @@ try {
   assert.deepEqual(await done,[0,null]);
   assert.deepEqual(errors,[]);
   const report=JSON.parse(await readFile(run+'/report.json','utf8'));
-  if(rally) assert.equal(report.map,'rally');
+  if(rally) assert.equal(report.map,front?'rallyfront':'rally');
   assert.equal(report.commands,raid?8:2);
   if(engage || raid) {
     for(const side of ['offer','answer'].slice(0,pages.length)) {

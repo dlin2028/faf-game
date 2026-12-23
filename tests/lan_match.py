@@ -114,9 +114,12 @@ def run(pair, reference, interactive, allies=None, front=False, quarry=False, in
             if p.returncode or 'PASS' not in out:
                 raise RuntimeError(f'failed, inspect {host} and {join}')
         results = []
+        layout = 'quarry' if quarry else 'front' if front else 'basin'
+        if rally:
+            layout = 'rallyfront' if front else 'rally'
         for i, folder in enumerate((host, join)):
             record = json.loads((folder/'receipt.json').read_bytes())
-            if record.get('allies') != allies or record.get('map') != ('quarry' if quarry else 'front' if front else 'rally' if rally else 'basin'):
+            if record.get('allies') != allies or record.get('map') != layout:
                 raise ValueError('wrong team layout')
             if record.pop('seat') != i or record['commands'] != (12 if siege else 8 if armor else 2 if interactive else 6):
                 raise ValueError('wrong seat or orders')
@@ -172,12 +175,12 @@ if __name__ == '__main__':
     maps.add_argument('--quarry', action='store_true')
     maps.add_argument('--front', action='store_true')
     parser.add_argument('--armor', action='store_true', help='play a tank raid on Quarry and replay both seats')
-    maps.add_argument('--rally', action='store_true', help='play a full commander duel with a deployment phase')
+    parser.add_argument('--rally', action='store_true', help='play a full commander duel with a deployment phase')
     maps.add_argument('--siege', action='store_true', help='defeat the UEF commander on Basin')
     args = parser.parse_args()
     if args.siege and (args.armor or args.allies or 'd' in (args.pair or '')):
         parser.error('the siege uses two standard seats on Basin')
-    if args.rally and (args.armor or 'd' in (args.pair or '')):
+    if args.rally and (args.quarry or args.siege or args.armor or 'd' in (args.pair or '')):
         parser.error('Rally uses standard seats and no tank raid')
     if args.armor:
         if args.front or args.allies not in (None, 'rush'):

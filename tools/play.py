@@ -13,10 +13,10 @@ import webbrowser
 
 if __package__:
     from . import pilot
-    from .lockstep import PAIRS, ROOT, play
+    from .lockstep import PAIRS, ROOT, battlefield, play
 else:
     import pilot
-    from lockstep import PAIRS, ROOT, play
+    from lockstep import PAIRS, ROOT, battlefield, play
 
 
 # Public Delta markers from the map definition. Commands must hit the
@@ -269,7 +269,7 @@ if __name__ == '__main__':
     parser.add_argument('--bot', choices=['1','2','both'], help='automate a Duel seat or watch two pilots')
     maps = parser.add_mutually_exclusive_group()
     maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
-    maps.add_argument('--rally', action='store_true', help='commanders hold fire for the first 35 seconds')
+    parser.add_argument('--rally', action='store_true', help='commanders hold fire for 35 seconds on Basin or 20 on Front')
     maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
     parser.add_argument('--allies', choices=['adaptive', 'rush', 'easy'], help='add a native AI teammate to each side')
     parser.add_argument('--style', choices=['charge','builder','mining'])
@@ -281,8 +281,8 @@ if __name__ == '__main__':
     parser.add_argument('--last', type=int, default=6000)
     parser.add_argument('--pace', type=int, default=100)
     args = parser.parse_args()
-    if args.rally and 'd' in args.pair:
-        parser.error('Rally uses stock geometry on reference seats')
+    if args.rally and (args.quarry or 'd' in args.pair):
+        parser.error('Rally requires Basin or Front and stock geometry on reference seats')
     if args.allies == 'easy' and not args.quarry:
         parser.error('Easy allies are supported in Quarry')
     if args.quarry:
@@ -303,7 +303,7 @@ if __name__ == '__main__':
     windows = PlayerWindows(not args.no_open, args.port, bots, args.allies, args.front, args.quarry, args.rally)
     try:
         inits = [(ROOT if role == 'i' else args.reference) / 'bin/SupComDataPath.lua' for role in args.pair]
-        run = play(ROOT/'.runs/basin-peer', inits, 'quarry' if args.quarry else 'front' if args.front else 'rally' if args.rally else 'basin', last=args.last, pace=args.pace,
+        run = play(ROOT/'.runs/basin-peer', inits, battlefield(args.front, args.quarry, args.rally), last=args.last, pace=args.pace,
              timeout=60 + args.last*args.pace/500, negotiate=args.pair[0] != args.pair[1], controls=windows,
              bots=14 if args.front or args.quarry else 2 if args.allies else 0, personality=args.allies or 'adaptive',
              duel='d' in args.pair, seed=args.seed, factions=args.factions)

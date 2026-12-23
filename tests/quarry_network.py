@@ -31,6 +31,12 @@ class QuarryRaid(Raid):
     ]
 
 
+class OffsetRaid(QuarryRaid):
+    # A two-cell change in the east factory site exercises the builder's
+    # transition from turning to a stationary first construction tick.
+    orders = [(65, "foundry", ("uel0001", "ual0001"), (82, 174), 24), *QuarryRaid.orders[1:]]
+
+
 class QuarryArmor(Raid):
     quarry = True
     orders = [
@@ -41,8 +47,8 @@ class QuarryArmor(Raid):
     ]
 
 
-def skirmish(pair, reference, seed, armor):
-    scenario = QuarryArmor if armor else QuarryRaid
+def skirmish(pair, reference, seed, armor, offset=False):
+    scenario = QuarryArmor if armor else OffsetRaid if offset else QuarryRaid
     inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
     with ExitStack() as stack:
         return play(ROOT / ".runs/basin-peer", inits, "quarry", seed=seed,
@@ -123,18 +129,19 @@ if __name__ == "__main__":
     parser.add_argument("--allies", choices=CASES, default="rush")
     combat = parser.add_mutually_exclusive_group()
     combat.add_argument("--armor", action="store_true", help="send light tanks to fight before scoring")
+    combat.add_argument("--offset", action="store_true", help="test the alternate factory sites in a scout raid")
     combat.add_argument("--raid", action="store_true", help="send scouts to fight before scoring")
     parser.add_argument("--seed", type=int, help="simulation seed for --raid or --armor (default 91)")
     args = parser.parse_args()
-    fight = args.raid or args.armor
+    fight = args.raid or args.armor or args.offset
     if fight and args.allies != "rush":
         parser.error("the raid regression uses Rush allies")
     if not fight and args.seed is not None:
-        parser.error("--seed requires --raid or --armor")
+        parser.error("--seed requires --raid, --offset or --armor")
     for pair in [args.pair] if args.pair else ["ii", "rr", "ri", "ir"]:
         if fight:
             seed = 91 if args.seed is None else args.seed
-            check(skirmish(pair, args.reference, seed, args.armor), args.reference,
+            check(skirmish(pair, args.reference, seed, args.armor, args.offset), args.reference,
                   raid_seed=seed, armor=args.armor)
             continue
         proc = subprocess.run(

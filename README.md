@@ -304,6 +304,35 @@ unit observations and does not draw the individual simulation fragments.
 The stock-geometry combat gap also applies to Front. For a separate test
 with sixteen native bots and no network pilots, see the Delta opening below.
 
+### Rally Front with original commander geometry
+
+Combine `--rally` and `--front` on both launchers. The central pair
+starts closer together here, so the map releases commanders at tick 200
+(20 simulation seconds). Order the two central commanders to (60.5, 64.5)
+and (68.5, 64.5) early enough to stop before firing. With `--bot 2`, the
+second seat does this automatically. Seven AI teammates on each side
+build bases and send engineers to construct defenses across the valley.
+
+```sh
+python3 tools/play.py --pair ir --rally --front --bot 2
+python3 tests/pilot_matches.py --rally --front
+for pair in ir ri; do
+    python3 tests/pilot_matches.py --rally --front --pair "$pair" --allies adaptive --seed 91
+done
+python3 tests/lan_match.py --rally --front --pair ri
+node tests/duel_browser.mjs ir rally bot front
+```
+
+At seed 127 with Rush teammates and seed 91 with Adaptive teammates,
+the UEF team lost six engineers and Aeon lost seven before the commander
+blast. UEF won on tick 1,426. Both recordings reproduced all 1,428 ticks
+from each of the sixteen perspectives. The commander construction arm
+and the native gun share a torso bearing. The independent rigs include
+both sets of pivots. The debris count for a UEF engineer uses an estimated
+threshold, so other seeds could still change the number of fragments.
+Reversing the factions at seed 311 exposed a projectile orientation
+difference on tick 1,351 in a mixed game.
+
 ## Play Quarry with a friend or computer pilots
 
 Quarry is an 8v8 economic race on Delta. Capture deposits with pumps.
@@ -417,10 +446,12 @@ changes the first shot tick between games.
 With an enemy scout sighted, the AI can choose a light tank instead of an
 engineer at the factory. Threat and resource demand are sampled independently.
 Command timing affects this draw even with the same seed. The AI can build
-tanks but does not yet direct their attacks. Other factory locations can change
-commander arm timing. For example, placing the Aeon factory at (174.5, 24.5)
-in a local comparison changed the build start by one tick. These tests
-cover specific openings and objectives. Unrestricted play remains unverified.
+tanks but does not yet direct their attacks. Factory sites can change the
+timing of the transition from walking to building. The Aeon arm now turns
+at separate moving and stationary rates. The alternate scout raid with
+the east factory at (174.5, 24.5) passed all 900 ticks in both mixed
+directions. Run it with `python3 tests/quarry_network.py --offset`.
+Unrestricted play remains unverified.
 
 ## Separate players on a trusted LAN
 

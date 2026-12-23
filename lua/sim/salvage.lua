@@ -14,7 +14,10 @@ local function scatter(unit,bp)
     -- A light scout sheds one or two pieces. A construction hull
     -- has a heavier frame and sheds two or three.
     local draw=Random()
-    local count=draw>.5 and 3 or 2
+    -- The smaller UEF engineer needs a higher draw for a third
+    -- fragment. The boundary is estimated from observed wrecks.
+    local cutoff=bp.BlueprintId=='uel0105' and 5/7 or .5
+    local count=draw>cutoff and 3 or 2
     if EntityCategoryContains(categories.SCOUT,unit) then
         count=draw>1/3 and 2 or 1
     end
@@ -32,8 +35,6 @@ local function scatter(unit,bp)
         piece:SetHealth(unit,1)
     end
     emitter:Destroy()
-    coroutine.yield(2)
-    unit:Destroy()
 end
 
 function BreakUp(unit,bp,excess)
@@ -55,5 +56,9 @@ function BreakUp(unit,bp,excess)
         hull.salvage=bp.Economy.BuildCostMass*.9*(1-excess)
         hull.plume={phase=Random(),duration=100+900*Random(),scale=.25+.75*Random()}
     end
+    -- Keep the destruction in the original thread. When another hull
+    -- breaks on the next tick this preserves entity insertion order.
     ForkThread(scatter,unit,bp)
+    coroutine.yield(2)
+    unit:Destroy()
 end

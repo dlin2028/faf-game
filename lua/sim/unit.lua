@@ -333,6 +333,10 @@ function methods:OnDamage(instigator, amount, direction, kind)
 end
 
 -- Damage overlays are picked on downward crossings of the three hull bands.
+-- Small chassis expose one damage group. The number of possible
+-- attachment points includes emitters omitted by the headless rigs.
+local damagePoints={uel0105=13,ual0105=11,ueb2101=4,uab2101=4}
+local vents={uel0001=3,uab2101=1}
 local plumes = {
     [0.75] = {'smoke'}, [0.50] = {'smoke','flame','embers'}, [0.25] = {'flame','embers'},
 }
@@ -341,7 +345,8 @@ function methods:OnHealthChanged(now, before)
     -- An unfinished air factory can cross a health band when funding
     -- changes. Its 32 damage points are independent of the render mesh.
     local factory=bp.BlueprintId=='ueb0102'
-    local vehicle=EntityCategoryContains(categories.SCOUT+categories.DIRECTFIRE,self)
+    local points=damagePoints[bp.BlueprintId]
+    local vehicle=points or EntityCategoryContains(categories.SCOUT+categories.DIRECTFIRE,self)
     if bp.Defense.ArmorType != 'Pilot' and not factory and not vehicle then return end
     self.scars = self.scars or {}
     if now > before then self.scars[now] = nil return end
@@ -349,10 +354,12 @@ function methods:OnHealthChanged(now, before)
     local layer = {}
     self.scars[before] = layer
     for n=1,(vehicle and 1 or 2) do
-        local group = Random(1,2) == 1 and plumes[before] or {'sparks'}
-        local joint = Random(1,factory and 32 or self:GetBoneCount()) - 1
+        local variants=bp.BlueprintId=='uab2101' and plumes[.50] or plumes[before]
+        local group = Random(1,2) == 1 and variants or {'sparks'}
+        local joint = Random(1,factory and 32 or points or self:GetBoneCount()) - 1
         for _,effect in ipairs(group) do
-            local vent = bp.BlueprintId == 'uel0001' and Random(1,3) or nil
+            local options=vents[bp.BlueprintId]
+            local vent=options and Random(1,options) or nil
             table.insert(layer, {kind=effect, bone=joint, vent=vent})
         end
     end
@@ -406,6 +413,11 @@ end
 function methods:OnMotionHorzEventChange(now,old)
     if self:GetHealth()<=0 then return end
     local id=self:GetBlueprint().BlueprintId
+    -- A moving Aeon shoulder sweeps more slowly than the resting rig.
+    -- Both rates affect the first tick the native arm reports on target.
+    if id=='ual0001' and self.arm then
+        self.arm:SetAimingArc(-180,180,now=='Stopped' and 360 or 345,-90,90,360)
+    end
     if not EntityCategoryContains(categories.MOBILE-categories.COMMAND,self) then return end
     local moving=now=='TopSpeed' or now=='Cruise'
     if moving and not self.motor then

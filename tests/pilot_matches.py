@@ -13,22 +13,25 @@ from tools.review import review
 
 def front_armies(run, report):
     """Both network seats and fourteen in-sim AIs must participate."""
-    require(report["map"] == "front" and report["bots"] == 14, "incomplete teams")
+    require(report["map"] in ("front", "rallyfront") and report["bots"] == 14, "incomplete teams")
     require(report["sources"] == 2 and report["commands"] == 2, "network orders")
     defenses = {}
+    losses = [0, 0]
     for army in range(2, 16):
         path = run / "offer" / f"army{army}" / "view.jsonl"
         with path.open() as f:
             next(f)
             first = json.loads(next(f))["own"]
+            require(len(first) == 1 and first[0][0] == army << 20, "incorrect AI spawn")
+            produced = set()
             for _ in range(report["decided"] - 1):
-                line = next(f)
-            base = json.loads(line)["own"]
-        require(len(first) == 1 and first[0][0] == army << 20, "incorrect AI spawn")
+                base = json.loads(next(f))["own"]
+                alive = {u[0] for u in base if u[1].endswith("0105") and u[7] == 1 and u[5] > 0}
+                produced.update(alive)
         require(any(u[1].endswith("0101") and u[7] == 1 for u in base), "no factory")
-        engineers = [u for u in base if u[1].endswith("0105") and u[7] == 1]
-        require(len(engineers) >= 2, "insufficient production")
-        require(any(abs(u[2] - first[0][2]) > 48 for u in engineers), "no advance")
+        require(len(produced) >= 2, "insufficient production")
+        losses[army % 2] += len(produced - alive)
+        require(any(u[0] in alive and abs(u[2] - first[0][2]) > 48 for u in base), "no advance")
         # Several armies cooperate on the same Sentry. Only its owner lists it.
         for unit in base:
             if unit[1].endswith("2101") and unit[5] > 0:
@@ -37,6 +40,9 @@ def front_armies(run, report):
     for side, unit in defenses.items():
         require(unit[7] > 0.1 and abs(unit[2] - (46.5 if side else 81.5)) < 5,
                 "insufficient construction at opposing base")
+    if report["map"] == "rallyfront":
+        require(min(losses) > 0, "expected engineer losses on both teams before the blast")
+        print("PASS engineer losses before commander blast", losses)
     print("PASS all 14 allies advanced engineers and both teams built forward defenses")
 
 
@@ -108,6 +114,12 @@ def launch(pair, style, reference, allies, front=False, seed=127, swap=False, ra
     )
     run = Path(child.stdout.splitlines()[0])
     print(run, flush=True)
+    if rally:
+        report = json.loads((run / "report.json").read_text())
+        require(report["map"] == ("rallyfront" if front else "rally"), "wrong deployment rules")
+        for seat in ("offer", "answer"):
+            release = 200 if front else 350
+            require(f"RALLY weapons free at {release}" in (run / seat / "sim.log").read_text(), "no release")
     check(run, reference, style, allies, front, seed, swap)
     print(f"PASS {pair} {style} seed {seed} UEF seat {2 if swap else 1}", flush=True)
 
@@ -121,9 +133,9 @@ if __name__ == "__main__":
     parser.add_argument("--seed", type=int, default=127)
     parser.add_argument("--swap", action="store_true", help="put the UEF pilot in seat two")
     parser.add_argument("--front", action="store_true", help="8v8 with two charge pilots and 14 in-sim bots")
-    parser.add_argument("--rally", action="store_true", help="use the 35-second deployment phase")
+    parser.add_argument("--rally", action="store_true", help="use the commander deployment phase")
     args = parser.parse_args()
-    if args.rally and (args.front or "d" in (args.pair or "")):
+    if args.rally and "d" in (args.pair or ""):
         parser.error("Rally uses standard seats on the valley map")
     if args.pair in ("ri", "ir") and not args.rally:
         parser.error("Original commander geometry requires --rally in this regression")

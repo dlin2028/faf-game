@@ -370,12 +370,13 @@ function update(data) {
       document.querySelector('aside .row span:last-child').textContent='256 × 256';
     }
     if(data.rally) {
-      document.querySelector('.ident b').textContent='RALLY';
-      document.title='Rally · faf-game';
-      screen.setAttribute('aria-label','Rally battlefield');
-      $('result').querySelector('small').textContent=data.allies?'RALLY  /  2 VS 2':'RALLY DUEL';
-    }
-    if(data.front) {
+      const label=data.front?'Rally Front':'Rally';
+      document.querySelector('.ident b').textContent=label.toUpperCase();
+      document.title=label+' · faf-game';
+      screen.setAttribute('aria-label',label+' battlefield');
+      $('result').querySelector('small').textContent=data.front?'RALLY FRONT  /  8 VS 8':
+        data.allies?'RALLY  /  2 VS 2':'RALLY DUEL';
+    } else if(data.front) {
       document.querySelector('.ident b').textContent='FRONT';
       document.title='Front · faf-game';
       screen.setAttribute('aria-label','Front battlefield');
@@ -389,7 +390,7 @@ function update(data) {
   }
   if(first) document.documentElement.style.setProperty('--team',seat?'#ff9168':'#65ffe1');
   if(data.rally) {
-    const remaining=Math.ceil((350-frame.tick)/10);
+    const remaining=Math.ceil(((data.front?200:350)-frame.tick)/10);
     $('rally').hidden=remaining<=0;
     if(remaining>0) $('rally').querySelector('b').textContent='Deploy your forces  ·  '+remaining+'s';
   }

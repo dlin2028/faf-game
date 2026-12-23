@@ -11,7 +11,8 @@ local function opening()
             table.insert(commanders,unit)
         end
     end
-    coroutine.yield(350)
+    -- The central pair on Front starts closer together.
+    coroutine.yield(table.getn(ArmyBrains)==16 and 200 or 350)
     for _,unit in ipairs(commanders) do
         if not unit:BeenDestroyed() then unit:SetFireState('ReturnFire') end
     end
