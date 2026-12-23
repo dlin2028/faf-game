@@ -53,6 +53,7 @@ local function restart(brain,unit,spec,continuing,followup)
     local function factoryReady()
         return brain:GetCurrentUnits(categories.FACTORY)>0
     end
+    local released=followup~='interrupted' and brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
     local function buildPower()
         local jobs={spec.generator}
         local origin=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
@@ -62,12 +63,17 @@ local function restart(brain,unit,spec,continuing,followup)
             if not at then return end
         end
         local job={id=jobs[Random(1,table.getn(jobs))],at=at}
-        ForkThread(function()
+        local function place()
             if followup=='contested' then obstructed(brain,unit,at) end
             brain:BuildStructure(unit,job.id,at,false)
             unit.projects={list={job},brain=brain,assigned=GetGameTick(),power=spec}
             unit.advance(unit)
-        end)
+        end
+        if released and not easy then
+            ForkThread(function() ForkThread(place) end)
+        else
+            ForkThread(place)
+        end
     end
     if followup=='contested' then
         coroutine.yield(10)
@@ -77,14 +83,16 @@ local function restart(brain,unit,spec,continuing,followup)
         end
         return
     end
-    local released=followup~='interrupted' and brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
-    if easy and released and possible() and factoryReady() and industry.NeedsPower(brain) then
+    if released and possible() and factoryReady() and industry.NeedsPower(brain) and
+       (easy or (brain.buildPriority==100 and not industry.CanRetry(brain))) then
         buildPower()
         return
     end
     if not continuing and not released then coroutine.yield(followup=='interrupted' and 11 or 10) end
     local recovery=not followup and not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
     local favorPower=brain.buildPriority==99 or (not brain.outpost and brain.buildPriority~=100)
+    -- A funded yard takes precedence once mass has recovered.
+    if recovery and brain:GetEconomyStoredRatio('MASS')>.05 and industry.CanRetry(brain) then recovery=false end
     if recovery and (favorPower or brain:GetCurrentUnits(categories.FACTORY)>1) then
         buildPower()
         return
@@ -95,35 +103,15 @@ local function restart(brain,unit,spec,continuing,followup)
     -- A nearly full energy store can fund the first replacement.
     local reserves=not brain.samples and brain:GetEconomyStoredRatio('ENERGY')>.9
     local rebuild=unit.freeAt and not easy and (reserves or (factoryReady() and industry.CanRetry(brain)))
-    if rebuild and reserves then brain.urgent=true end
-    if not followup and not continuing and not urgent and not released and not recovery and not rebuild then coroutine.yield(50) end
-    if not possible() then return end
-    -- A captured yard remains on the last perimeter survey until the
-    -- next pass. A new one is available as soon as it finishes.
-    if followup=='air' and table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=4 then return end
-    local deferred=false
-    while not recovery and not rebuild and (factoryReady() or brain.hasYard) and
-          not (followup=='air' and industry.CanRetry(brain)) and not industry.HasSurplus(brain) do
-        if not unit.freeAt then return end
-        deferred=true
-        coroutine.yield(50)
-        if not possible() then return end
+    -- A first factory lost under fire needs both stores to be full
+    -- enough for an immediate replacement.
+    if urgent and not factoryReady() and not brain.samples and brain:GetEconomyStoredRatio('MASS')<.9 then
+        urgent=false
+        rebuild=false
+        brain.urgent=false
     end
-    -- Easy replaces a missing production line even on a thin income.
-    -- With an operating yard the next line must pass the income test.
-    if not easy and not followup and factoryReady() and unit.freeAt and not continuing and
-       not industry.CanRetry(brain) and not released then return end
-    if easy and (table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=2 or
-       (factoryReady() and not industry.CanRetry(brain))) then return end
-    local choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
-    if easy then choices={spec.land} end
-    -- An air opening with a single surviving yard first restores
-    -- ground production. Other rebuilds can pick either yard.
-    if brain.buildPriority==100 and (recovery or (not continuing and factoryReady())) then choices={spec.land} end
-    if followup=='air' then choices={spec.air} end
-    -- Both ground-production assignments remain eligible while
-    -- someone else is already building the hangar.
-    if followup=='land' then choices={spec.land,spec.land} end
+    if rebuild and reserves then brain.urgent=true end
+    local choices
     local choose
     local function place(id)
         local job,pos=factoryJob(brain,unit,id,continuing)
@@ -201,12 +189,38 @@ local function restart(brain,unit,spec,continuing,followup)
             ForkThread(place,job)
         end
     end
-    -- A deferred air-base assignment shares its draw with the placement
-    -- pass. This orders it after builders already active on the same tick.
-    if deferred and brain.buildPriority==100 and not brain.sent then
-        ForkThread(function() place(choices[Random(1,table.getn(choices))]) end)
+    -- Each idle survey starts a fresh thread before waiting. This keeps
+    -- simultaneous assignments in order with other builders and wrecks.
+    local function assign(wait)
+        if wait then coroutine.yield(50) end
+        if not possible() then return end
+        if followup=='air' and table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=4 then return end
+        if not recovery and not rebuild and (factoryReady() or brain.hasYard) and
+           not (followup=='air' and industry.CanRetry(brain)) and not industry.HasSurplus(brain) then
+            if unit.freeAt then ForkThread(assign,true) end
+            return
+        end
+        -- Easy replaces a missing production line even on a thin income.
+        -- With an operating yard the next line must pass the income test.
+        if not easy and not followup and factoryReady() and unit.freeAt and not continuing and
+           not industry.CanRetry(brain) and not released then return end
+        if easy and (table.getn(brain:GetListOfUnits(categories.FACTORY,false))>=2 or
+           (factoryReady() and not industry.CanRetry(brain))) then return end
+        choices=brain.buildPriority==100 and {spec.land,spec.air} or {spec.land,spec.air,spec.land}
+        if easy then choices={spec.land} end
+        -- An air opening with a single surviving yard first restores
+        -- ground production. Other rebuilds can pick either yard.
+        if brain.buildPriority==100 and (recovery or (not continuing and factoryReady())) then choices={spec.land} end
+        if followup=='air' then choices={spec.air} end
+        -- Both ground-production assignments remain eligible while
+        -- someone else is already building the hangar.
+        if followup=='land' then choices={spec.land,spec.land} end
+        if followup=='interrupted' then ForkThread(choose) else choose() end
+    end
+    if followup or continuing or urgent or released or recovery or rebuild then
+        assign(false)
     else
-        choose()
+        ForkThread(assign,true)
     end
 end
 
@@ -931,6 +945,9 @@ local function interrupt(group,unit)
     -- The engine releases the order queue before the death animation ends.
     if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
     local site=unit.underway
+    -- A dead foundation stays in the world while the wreck settles.
+    -- Treat the repair as having lost its target during that interval.
+    if site and site:GetHealth()<=0 then site=nil end
     local job=unit:GetCommandQueue()[1]
     local scrapping=unit.scrapping
     unit.interrupting=true

@@ -19,7 +19,8 @@ const solo=native || process.argv.includes('bot');
 const front=process.argv.includes('front');
 const watch=process.argv.includes('watch');
 const breach=process.argv.includes('breach');
-const late=process.argv.includes('late');
+const stagger=process.argv.includes('stagger');
+const late=stagger || process.argv.includes('late');
 if(late) assert.ok(breach);
 if(breach) assert.ok(front && march && native && !easy);
 if(watch) assert.ok(front && march && !solo && !engage);
@@ -126,6 +127,9 @@ try {
   } else if(native) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:03');
     if(late) await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:11');
+    // Leave four more simulation beats for the build crew. The live
+    // recorder supplies the exact delivery beat for the assertion below.
+    if(stagger) await one.waitForTimeout(4*26);
     await mapClick(one,breach?78.5:front?65.5:92.5,'right');
   } else if(engage) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
@@ -242,7 +246,12 @@ try {
         .flatMap(line=>JSON.parse(line).cmds??[]);
       assert.deepEqual(orders.map(c=>c.target.ground),[[78.5,0,64.5]]);
       if(late) {
-        const victories=new Map([[115,1424],[116,1435],[117,1429],[118,1429]]);
+        const victories=new Map([
+          [115,1424],[116,1435],[117,1429],[118,1429],[119,1429],[120,1429],
+          [121,1440],[122,1434],[123,1434],[124,1434],[125,1444],[126,1445],
+        ]);
+        if(stagger) assert.ok(orders[0].b>=119);
+        console.log('Assault issued on beat',orders[0].b);
         assert.equal(report.decided,victories.get(orders[0].b));
       } else assert.equal(report.decided,1370);
     }

@@ -46,6 +46,10 @@ BREACH_RESULTS = {
     99: (1418, [140]),
     115: (1424, [35]), 116: (1435, []),
     117: (1429, [21.2]), 118: (1429, [21.2]),
+    119: (1429, [15.8]), 120: (1429, [15.8]),
+    121: (1440, []),
+    122: (1434, []), 123: (1434, []), 124: (1434, []),
+    125: (1444, [80, 39.4]), 126: (1445, [80, 39.4]),
     147: (1459, [65.2]), 148: (1459, [65.2]),
 }
 
@@ -165,8 +169,8 @@ if __name__ == "__main__":
     parser.add_argument("--breach", action="store_true", help="advance into the Rush base on March Front")
     parser.add_argument("--delay", type=int, default=32, help="earliest observed beat to send the assault")
     args = parser.parse_args()
-    if args.breach and not (26 <= args.delay <= 39 or args.delay in (59, 93, 110, 141)):
-        parser.error("tested --breach delays are 26–39, 59, 93, 110 and 141")
+    if args.breach and not (26 <= args.delay <= 39 or 109 <= args.delay <= 120 or args.delay in (59, 93, 141)):
+        parser.error("tested --breach delays are 26–39, 59, 93, 109–120 and 141")
     if not args.breach and not 20 <= args.delay <= 100:
         parser.error("choose an opening beat from 20 through 100")
     if args.front and not args.breach and (args.seed not in (127, 91, 841) or not 26 <= args.delay <= 39):

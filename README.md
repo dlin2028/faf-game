@@ -563,15 +563,23 @@ deliver the order on a later beat.
 | 59 | 65 | 1,374 | 1,376 | None left |
 | 93 | 99 | 1,418 | 1,420 | 140 |
 | 110 | 116 | 1,435 | 1,437 | None left |
+| 113 | 119 | 1,429 | 1,431 | 15.8 |
+| 117 | 123 | 1,434 | 1,436 | None left |
+| 119 | 125 | 1,444 | 1,446 | 80 and 39.4 |
 | 141 | 147 | 1,459 | 1,461 | 65.2 |
 
 ```sh
 python3 tests/native_duel.py --front --breach --delay 59
 python3 tests/native_duel.py --front --breach --delay 93
 python3 tests/native_duel.py --front --breach --delay 110
+python3 tests/native_duel.py --front --breach --delay 113
+python3 tests/native_duel.py --front --breach --delay 117
+python3 tests/native_duel.py --front --breach --delay 119
 python3 tests/native_duel.py --front --breach --delay 141
 node tests/duel_browser.mjs ir march native front breach late
 node tests/duel_browser.mjs ri march native front breach late
+node tests/duel_browser.mjs ir march native front breach stagger
+node tests/duel_browser.mjs ri march native front breach stagger
 ```
 
 With the attack issued on beat 65 the opponent tries to build a factory
@@ -579,12 +587,44 @@ before completing its first generator. The attack on beat 116 opens an
 outpost site near the opposing start. Support armies survey it and
 issue construction orders before the match ends.
 
-These checks cover particular timings. In a replay of a reference
-match with the move issued on beat 119, the independent simulation
-diverged on tick 1,326. An order issued on beat 123 diverged on tick
-1,399. The radar project and Sentry cover initial construction only.
-One alternate route triggered a Lua error in a
-reference-only match.
+Moving on beat 119 or 120 leaves a single damaged Aeon generator.
+On beat 123 the UEF starts a radar station before the blast. The
+construction rig for that station affects the checksum. A single beat
+also changes how the Aeon commander handles an interrupted repair.
+The factory is still alive when the commander checks it after a beat
+125 attack. With a beat 126 attack it has already been destroyed and
+the commander waits for the next queue check.
+
+The mixed matches on beats 119, 123 and 125 used one player order and
+fifteen native AI armies. Both host directions agreed on every tick
+and all sixteen replay views. In each match one source closed a tick
+early in the recording. The audit checked the final checksum against
+the overlapping peer logs. The staggered browser tests issued the same
+move on beat 122 in both directions. UEF won on tick 1,434.
+
+### Recheck a reference match after changing the independent game
+
+Save the run directory printed by a completed `rr` match on a shared
+map. Pass one or more of these directories to the offline checker.
+
+```sh
+python3 tests/native_duel.py --pair rr --front --breach --delay 113
+python3 tools/compare_replay.py RUN_DIRECTORY
+```
+
+The checker audits the recorded network commands, checksums and results.
+It then runs both recordings through the unmodified headless engine with
+the current independent installation. It checks each catalog against its
+own pinned opening checksum and compares every subsequent tick, including
+the final game-over packet. It reports the first different tick and exits
+with an error if any run fails. Keep local recordings private. This check
+does not establish a new network connection.
+
+The checker passed on reference orders issued on every beat from 119
+through 126, and on beats 151 and 153. Other timings still diverge.
+Orders on beats 62, 71 and 145 first differed at ticks 1,351, 228 and 354
+respectively. The radar project and Sentry cover initial construction
+only. One alternate route triggered a Lua error in a reference-only match.
 
 ## Rally deployment
 

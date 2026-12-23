@@ -90,11 +90,14 @@ local function assemble(site, builder, width, height, depth)
 end
 
 local function base(site, builder)
-    if builder.underway~=site then return end
+    -- The foundation belongs to the site even if a defense order
+    -- cancels the beam on the same tick construction begins.
     local joined=site.began
     site.began = joined or GetGameTick()
-    builder.beam = anchor()
-    Warp(builder.beam, site:GetPosition())
+    if builder.underway==site then
+        builder.beam = anchor()
+        Warp(builder.beam, site:GetPosition())
+    end
     if joined then return end
     coroutine.yield(1)
     local glow = site:CreateProjectile(Foundation)
@@ -120,7 +123,7 @@ local function fade(glow, elapsed, interval)
     else
         coroutine.yield(3+interval-math.mod(elapsed,interval))
     end
-    glow:Destroy()
+    if not glow:BeenDestroyed() then glow:Destroy() end
 end
 
 function methods:CheckBuildRestriction(bp)
@@ -145,6 +148,7 @@ local foundations = {
     uab3101=true, uab2101=true, uab2104=true, uab1101=true, uab1103=true, uab0101=true, uab0102=true,
 }
 local extents = {
+    ueb3101={1.1,2.75,1.1},
     ueb2101={1.1,1.15,1.1}, ueb2104={1.1,1.15,1.1},
     ueb1101={1,.75,1}, ueb1103={1.25,1.25,1.25},
     ueb0101={5,4.5,5.45}, ueb0102={5.5,4.5,5.5},
@@ -505,10 +509,14 @@ local function release(self, pulse)
         }
         ignition(pulse, Halo)
     end
-    DamageArea(self, self:GetPosition(), 30, 45000, 'Deathnuke', true, true)
-    DamageArea(self, self:GetPosition(), 40, 5000, 'Deathnuke', true, true)
+    -- Both damage rings originate at the projectile. The smaller
+    -- Aeon shock wave originates one unit above the local surface.
+    local center=pulse:GetPosition()
+    DamageArea(self, center, 30, 45000, 'Deathnuke', true, true)
+    DamageArea(self, center, 40, 5000, 'Deathnuke', true, true)
     if self:GetBlueprint().BlueprintId=='ual0001' then
-        DamageArea(self,self:GetPosition(),5,1,'Force',true)
+        local x,z=center[1],center[3]
+        DamageArea(pulse,{x,GetSurfaceHeight(x,z)+1,z},5,1,'Force',true)
     end
 end
 
@@ -605,6 +613,11 @@ function methods:OnKilled(instigator,kind,excess)
     credit(instigator,self)
     self:DisableIntel('Omni')
     if EntityCategoryContains(categories.SCOUT,self) then self:DisableIntel('Radar') end
+    -- Damage wakes the cleanup thread on the following tick. Ignore
+    -- a glow that has already been removed with the building.
+    if self.glow and self:GetFractionComplete()<1 then
+        ForkThread(fade,self.glow,GetGameTick()+1-self.began,8)
+    end
     local bp = self:GetBlueprint()
     if bp.Defense.ArmorType == 'Pilot' then
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)

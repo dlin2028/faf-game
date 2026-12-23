@@ -414,11 +414,22 @@ local function reserveYard(brain,unit,id,at,delay)
             ForkThread(continueBuild,brain,unit,id)
         end
         coroutine.yield(5)
-        if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
-        if vacant(brain) then
-            unit.forwardSite=nil
-            ForkThread(dispatch,brain,unit,Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction])
+        -- An idle worker can take over a forward site after a later
+        -- perimeter survey frees it. Stop polling when it receives work.
+        local function check(delayed)
+            if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
+            if vacant(brain) then
+                unit.forwardSite=nil
+                local spec=Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction]
+                if delayed then dispatch(brain,unit,spec) else ForkThread(dispatch,brain,unit,spec) end
+            else
+                ForkThread(function()
+                    coroutine.yield(50)
+                    check(true)
+                end)
+            end
         end
+        check(false)
     end
 end
 
@@ -812,6 +823,13 @@ function Deploy(unit,station)
         if not easy and station.delivered>=3 and vacant(brain) then
             local plans={task}
             ForkThread(plans[Random(1,table.getn(plans))],unit,spec,true)
+            explore=true
+        -- With two additional land yards reserved, a balanced opening
+        -- can fund a hangar ahead of the usual anti-air assignment.
+        elseif station.delivered==3 and moreYards and not easy and brain.buildPriority==99 and not brain.advanceParties and
+               table.getn(brain:GetListOfUnits(categories.FACTORY*categories.LAND,false))>2 then
+            local jobs={spec.air}
+            ForkThread(workshop,brain,unit,jobs[Random(1,table.getn(jobs))])
             explore=true
         elseif station.delivered==3 and (radar or flak) then
             tower(brain,unit,flak and spec.flak or spec.radar,true)
