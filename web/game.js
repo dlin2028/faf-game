@@ -22,7 +22,7 @@ Object.assign(light.shadow.camera,{left:-18,right:18,top:18,bottom:-18,near:1,fa
 light.shadow.normalBias=.018;
 light.shadow.bias=-.00022;
 scene.add(light,light.target,new T.HemisphereLight(0xd6edff,0xc5a27d,1.7));
-const {deposits}=await (await fetch('./state')).json();
+const {deposits,exhibition}=await (await fetch('./state')).json();
 const extent=deposits ? 256 : 128;
 const ground=terrain(scene,extent);
 const markers=(deposits || []).map(([x,z])=>deposit(x,z));
@@ -126,7 +126,8 @@ function mode(next) {
   action=next;
   preview.visible=false;
   for(const button of actions) $(button).classList.toggle('active',action===button);
-  $('tip').textContent=watching?'Watching computer pilots  ·  Space to focus  ·  Scroll to zoom  ·  Drag to pan':
+  $('tip').textContent=exhibition?'16 native bots  ·  Tab to cycle units  ·  Space to focus  ·  Scroll to zoom':
+    watching?'Watching computer pilots  ·  Space to focus  ·  Scroll to zoom  ·  Drag to pan':
     action==='pump'?'Choose a green deposit  ·  36 mass  /  360 energy  ·  Esc to cancel':
     action==='build'?'Place Dynamo  ·  75 mass  /  750 energy  ·  Esc to cancel':
     action==='foundry'?'Place Foundry  ·  240 mass  /  2,100 energy  ·  Esc to cancel':
@@ -387,6 +388,20 @@ function update(data) {
     }
     watching=data.automated;
     $('call').textContent=watching?'SPECTATOR':'PILOT 0'+(seat+1)+(data.rival?'  /  VS CPU':'');
+    if(exhibition) {
+      $('call').textContent='ARMY 0'+(seat+1)+'  /  '+data.profile.toUpperCase();
+      $('switch').hidden=false;
+      $('switch').href=data.other;
+      $('switch').textContent='View army 0'+(2-seat)+' →';
+      if(exhibition==='firstblood') {
+        document.querySelector('.ident b').textContent='FIRST BLOOD';
+        document.title='First Blood · faf-game';
+        screen.setAttribute('aria-label','First Blood battlefield');
+        $('rally').hidden=false;
+        $('rally').querySelector('small').textContent='8 VS 8  /  FIRST BLOOD';
+        $('rally').querySelector('b').textContent='First team to lose a mobile unit loses';
+      }
+    }
     if(watching) {
       $('move').hidden=$('build').hidden=true;
       mode(null);
@@ -502,10 +517,18 @@ async function poll() {
     if(data.outcome) {
       const {winner,tick}=data.outcome;
       $('link').textContent='FINAL';
+      $('switch').hidden=true;
+      $('rally').hidden=true;
       $('result').hidden=false;
       $('result').querySelector('strong').textContent=!winner?'Draw':winner===seat+1?'Victory':'Defeat';
       if(data.allies && !data.rally) $('result').querySelector('small').textContent=deposits?'QUARRY  /  8 VS 8':data.front?'FRONT  /  8 VS 8':'BASIN  /  2 VS 2';
-      const detail=deposits?data.score[seat]+' – '+data.score[1-seat]+' pumps':data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
+      if(exhibition) {
+        $('result').querySelector('strong').textContent=winner?'Team 0'+winner+' wins':'Draw';
+        if(!deposits) $('result').querySelector('small').textContent='FIRST BLOOD  /  8 VS 8';
+      }
+      const detail=exhibition?(deposits?data.score.join(' – ')+' pumps':
+        (winner?'Team 0'+(3-winner)+' lost a mobile unit':'Simultaneous losses')):
+        deposits?data.score[seat]+' – '+data.score[1-seat]+' pumps':data.allies?(!winner?'Both teams lost a commander':'Team 0'+winner+' wins'):
         (!winner?'Both commanders lost':
         'Pilot 0'+(3-winner)+' lost their commander');
       $('result').querySelector('span').textContent=detail+'  ·  Tick '+tick;

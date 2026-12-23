@@ -1,3 +1,7 @@
+if ScenarioInfo.Options.BasinWatch then
+    import('/maps/basin/watch.lua').AssignComputers()
+end
+
 -- Quarry uses Delta's starting positions and 64 resource deposits.
 -- Both installations load this custom map. Each provides its own army initialization.
 function OnPopulate()

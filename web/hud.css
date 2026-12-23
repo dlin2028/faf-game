@@ -70,3 +70,7 @@ kbd{position:absolute;right:6px;top:4px}
 #rally{position:absolute;top:92px;left:50%;transform:translateX(-50%);padding:9px 15px;pointer-events:none;text-align:center}
 #rally small{color:#ffda71;margin:0 0 4px}
 #rally b{font-size:13px;font-variant-numeric:tabular-nums}
+
+#switch{pointer-events:auto;align-self:center;padding:12px 16px;color:var(--team);font:600 12px ui-monospace,monospace;text-decoration:none}
+#switch:hover,#switch:focus-visible{border-color:var(--team)}
+@media(max-width:850px){#switch{padding:7px;font-size:10px}.ident b{font-size:12px}}

@@ -169,6 +169,9 @@ class Handler(BaseHTTPRequestHandler):
             state = dict(seat=seat.index, allies=self.server.allies, front=self.server.front, rally=self.server.rally, march=self.server.march,
                          automated=seat.index in self.server.bots, rival=self.server.bots.get(1-seat.index),
                          view=seat.read(), desync=seat.desync, outcome=seat.confirmed)
+            if self.server.watch:
+                state.update(automated=True, exhibition=self.server.watch, profile=self.server.lead if seat.index == 0 else self.server.allies,
+                             other=self.server.seats[1-seat.index].route)
             if seat.quarry:
                 state.update(score=seat.score, deposits=DEPOSITS)
             self.reply(json.dumps(state).encode())
@@ -179,7 +182,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         seat, path = self.route()
-        if (not seat or seat.index in self.server.bots or path not in ACTIONS or self.headers.get('Origin') != 'http://' + self.server.address
+        if (not seat or self.server.watch or seat.index in self.server.bots or path not in ACTIONS or self.headers.get('Origin') != 'http://' + self.server.address
                 or self.headers.get('Content-Type') != 'application/json'):
             return self.send_error(403)
         try:
@@ -193,12 +196,14 @@ class Handler(BaseHTTPRequestHandler):
 
 
 class PlayerWindows:
-    def __init__(self, auto_open, port, bots=None, allies=None, front=False, quarry=False, rally=False, march=False):
+    def __init__(self, auto_open, port, bots=None, allies=None, front=False, quarry=False, rally=False, march=False, *, watch=None, lead=None):
         self.auto_open = auto_open
         self.writers, self.inputs = zip(*(socket.socketpair(socket.AF_UNIX, socket.SOCK_DGRAM)
                                           for _ in range(2)))
         self.http = ThreadingHTTPServer(('127.0.0.1', port), Handler)
         self.http.address = '127.0.0.1:' + str(self.http.server_port)
+        self.http.watch = watch
+        self.http.lead = lead
         self.http.bots = bots or {}
         self.http.allies = allies
         self.http.front = front
@@ -226,7 +231,7 @@ class PlayerWindows:
         for seat in self.http.seats:
             address = 'http://' + self.http.address + seat.route
             print(f'Player {seat.index+1}  {address}', flush=True)
-            if self.auto_open:
+            if self.auto_open and (not self.http.watch or seat.index == 0):
                 webbrowser.open_new_tab(address)
 
     def verify_bots(self, run, report):
@@ -269,6 +274,8 @@ if __name__ == '__main__':
     parser.add_argument('--pair', choices=PAIRS, default='ii')
     parser.add_argument('--bot', choices=['1','2','both'], help='automate a Duel seat or watch two pilots')
     maps = parser.add_mutually_exclusive_group()
+    maps.add_argument('--watch', choices=['firstblood','quarry'], help='watch 16 native AI armies, with no player orders')
+    parser.add_argument('--lead', choices=['rush','adaptive','easy'], help='personality for army one when watching')
     maps.add_argument('--quarry', action='store_true', help='8v8 race to control sixteen extractors')
     rules = parser.add_mutually_exclusive_group()
     rules.add_argument('--march', action='store_true', help='use the shared commander walk cycle on Basin or Front')
@@ -276,7 +283,7 @@ if __name__ == '__main__':
     maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
     parser.add_argument('--allies', choices=['adaptive', 'rush', 'easy'], help='add a native AI teammate to each side')
     parser.add_argument('--style', choices=['charge','builder','armor','mining'])
-    parser.add_argument('--seed', type=int, default=127)
+    parser.add_argument('--seed', type=int)
     parser.add_argument('--factions', nargs=2, choices=[1,2], type=int, default=(1,2))
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
     parser.add_argument('--no-open', action='store_true')
@@ -284,9 +291,19 @@ if __name__ == '__main__':
     parser.add_argument('--last', type=int, default=6000)
     parser.add_argument('--pace', type=int, default=100)
     args = parser.parse_args()
+    if args.lead and not args.watch:
+        parser.error('--lead requires --watch')
+    if args.watch:
+        if args.bot or args.style or args.rally or args.march or 'd' in args.pair:
+            parser.error('Native AI matches use ii, rr, ir or ri and no player controls or other rules')
+        args.quarry = args.watch == 'quarry'
+        args.front = args.watch == 'firstblood'
+        args.lead = args.lead or args.allies or ('adaptive' if args.quarry else 'rush')
+    if args.seed is None:
+        args.seed = 91 if args.watch == 'quarry' else 127
     if (args.rally or args.march) and (args.quarry or 'd' in args.pair):
         parser.error('Rally and March require Basin or Front and stock geometry on reference seats')
-    if args.allies == 'easy' and not args.quarry:
+    if args.allies == 'easy' and not (args.quarry or args.watch):
         parser.error('Easy allies are supported in Quarry')
     if args.style == 'armor' and (args.front or args.allies):
         parser.error('Armor pilots use the two-player valley layout')
@@ -305,11 +322,14 @@ if __name__ == '__main__':
     if args.pace < 1 or args.last < 1:
         parser.error('Use a positive tick limit and pace')
     bots = {i: args.style for i in range(2) if args.bot in ('both',str(i+1))}
-    windows = PlayerWindows(not args.no_open, args.port, bots, args.allies, args.front, args.quarry, args.rally, args.march)
+    windows = PlayerWindows(not args.no_open, args.port, bots, args.allies, args.front, args.quarry,
+                            args.rally, args.march, watch=args.watch, lead=args.lead)
     try:
         inits = [(ROOT if role == 'i' else args.reference) / 'bin/SupComDataPath.lua' for role in args.pair]
-        run = play(ROOT/'.runs/basin-peer', inits, battlefield(args.front, args.quarry, args.rally, args.march), last=args.last, pace=args.pace,
-             timeout=60 + args.last*args.pace/500, negotiate=args.pair[0] != args.pair[1], controls=windows,
+        scenario = args.watch or battlefield(args.front, args.quarry, args.rally, args.march)
+        run = play(ROOT/'.runs/basin-peer', inits, scenario, last=args.last, pace=args.pace,
+             timeout=60 + args.last*args.pace/500, negotiate=args.pair[0] != args.pair[1], controls=None if args.watch else windows,
+             watch=args.lead, observer=windows if args.watch else None,
              bots=14 if args.front or args.quarry else 2 if args.allies else 0, personality=args.allies or 'adaptive',
              duel='d' in args.pair, seed=args.seed, factions=args.factions)
         report = json.loads((run/'report.json').read_bytes())

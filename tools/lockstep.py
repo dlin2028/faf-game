@@ -30,7 +30,7 @@ def require(condition, what):
 # Each shared scenario declares the supported number of in-sim allies.
 LAYOUTS = {
     'basin': (0, 2), 'rally': (0, 2), 'march': (0, 2), 'marchfront': (14,),
-    'front': (14,), 'rallyfront': (14,), 'delta': (14,), 'quarry': (14,),
+    'front': (14,), 'rallyfront': (14,), 'delta': (14,), 'quarry': (14,), 'firstblood': (14,),
 }
 
 
@@ -46,11 +46,16 @@ def battlefield(front, quarry, rally, march=False):
     return 'rally' if rally else 'basin'
 
 
-def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai_lead=None):
+def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai_lead=None, watch=None):
     """Alternate teams. ai_lead gives the first army a profile in an all-AI game."""
     require(re.fullmatch(r'[a-z0-9_]+', scenario), 'invalid map identifier')
     require(personality in ('easy', 'adaptive', 'rush'), 'unknown personality')
     require(ai_lead in (None, 'easy', 'adaptive', 'rush'), 'unknown army 1 personality')
+    mode = ''
+    if watch is not None:
+        require(watch in ('easy', 'adaptive', 'rush') and not ai_lead, 'invalid observer setup')
+        require(scenario in ('quarry', 'firstblood') and bots == 14, 'unsupported exhibition')
+        mode = f"BasinWatch='{watch}', "
     slots = []
     for n in range(1, 3 + bots):
         color = (n-1) % 8 + 1
@@ -64,7 +69,7 @@ def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai
 MatchConfig = {{
   Observers={{}}, GameMods={{}},
   GameOptions={{
-    ScenarioFile='/maps/{scenario}/{scenario}_scenario.lua',
+    {mode}ScenarioFile='/maps/{scenario}/{scenario}_scenario.lua',
     Victory='demoralization', TeamSpawn='fixed', TeamLock='locked',
     GameSpeed='normal', UnitCap='500', FogOfWar='explored',
     Share='ShareUntilDeath', NoRushOption='Off',
@@ -338,15 +343,15 @@ def independent_init(roles):
 
 
 def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
-               bind='127.0.0.1', scenario='basin', factions=(1, 2), bots=0, personality='adaptive'):
+               bind='127.0.0.1', scenario='basin', factions=(1, 2), bots=0, personality='adaptive', watch=None):
     p = run / ('offer', 'answer')[i]
     p.mkdir()
     if scenario in LAYOUTS and init.resolve() != ROOT / 'bin/SupComDataPath.lua':
         init = reference_map(p / 'reference.lua', init, roles[i] == 'd')
     elif roles[i] == 'i':
         init = independent_init(roles)
-    (p / 'launch.lua').write_text(match(scenario, seed, factions, bots, personality))
-    if controls:
+    (p / 'launch.lua').write_text(match(scenario, seed, factions, bots, personality, watch=watch))
+    if controls or watch:
         (p / 'schedule').touch()
     else:
         (p / 'schedule').write_text('0.15 1\n0.35 2\n' if i == 0 else '0.20 2\n0.40 1\n')
@@ -364,8 +369,9 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
         fd = pipe.fileno()
         env.update(BASIN_CONNECTED_FD=str(fd), BASIN_ROLES=roles, BASIN_SEAT=str(i))
         extra['pass_fds'] = (fd,)
-    if controls:
+    if controls or watch:
         command += ['--focus', str(i), '--bot-obs', 'view.jsonl', '--bot-obs-every', '1']
+    if controls:
         input_fd = controls.inputs[i].fileno()
         env['BASIN_INPUT_FD'] = str(input_fd)
         if scenario == 'quarry':
@@ -377,7 +383,12 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
 
 
 def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bots=0,
-         factions=(1, 2), personality='adaptive', timeout=45, negotiate=False, controls=None, duel=False, drain=0):
+         factions=(1, 2), personality='adaptive', timeout=45, negotiate=False, controls=None, duel=False, drain=0,
+         watch=None, observer=None):
+    if observer:
+        require(watch, 'observer requires a native AI match')
+    if watch is not None:
+        require(not controls and not duel, 'native AI seats accept no external controls')
     require(0 <= drain <= 16 and (not drain or not negative), 'invalid timed test extension')
     require(1 <= seed < 2**24-1 and 0 <= bots <= 14, 'unsupported seed or bot count')
     require(all(f.is_file() for f in (engine, *inits)), 'missing executable or init file')
@@ -405,11 +416,13 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
         for i, init in enumerate(inits):
             processes.append(start_peer(run, engine, init, i, roles, seeds[i], last+drain, pace, controls,
                                         pipes[i] if negotiate else None, scenario=scenario,
-                                        factions=factions, bots=bots, personality=personality))
+                                        factions=factions, bots=bots, personality=personality, watch=watch))
             if negotiate:
                 pipes[i].close()
         if controls:
             controls.start(run)
+        if observer:
+            observer.start(run)
         for child in processes:
             child.wait(timeout=max(0, deadline - time.monotonic()))
             # --stop-beat exits with code 2 (incomplete). The audit requires the exact interval.
@@ -421,8 +434,11 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
             if child.poll() is None:
                 child.kill()
             child.wait()
-    report = audit(run, last, seeds, 2+bots, bool(controls), drain)
+    report = audit(run, last, seeds, 2+bots, bool(controls or watch), drain)
     report.update(interactive=bool(controls), map=scenario, pair=roles, negotiated=negotiate, seeds=seeds, factions=factions)
+    if watch:
+        require(report['commands'] == 0, 'external commands in an AI-only game')
+        report.update(watch=watch, native_ai=2+bots)
     if drain:
         report.update(required_wire_ticks=last+1, additional_ticks=drain)
     if bots:

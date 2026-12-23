@@ -5,8 +5,8 @@ Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
 one AI teammate on each side. Front adds an 8v8 formation with seven
 AI allies per side. Quarry supports an economic race between two teams
 of eight, including sixteen native AI players or two network seats and
-fourteen AI teammates. [First Blood](#first-blood-with-sixteen-native-ai-players)
-tests a battle between sixteen native bots. Movement, construction, economy, vision
+fourteen AI teammates. [Watch two teams of native bots](#watch-a-live-8v8-ai-game)
+compete on First Blood or Quarry. Movement, construction, economy, vision
 and combat run in the engine. The 3D browser client displays its per-army
 observations. The tested factions are UEF and Aeon. Full standard matches,
 combat with the original walking animations, sustained military AI and
@@ -1079,6 +1079,57 @@ The original AI starts Aeon `ual0106` and `ual0103` units and the
 independent AI still requests scouts. The engine can send several ticks
 ahead of the display. A run with the display stopping at tick 1,294
 therefore failed the wire check as well.
+
+## Watch a live 8v8 AI game
+
+After building the private peer and installing the client, run either game
+without an original installation. Click **View army** to switch between
+the two lead armies. Each view follows that army's normal visibility.
+Tab selects another unit and Space centers the camera.
+
+```sh
+python3 tools/play.py --pair ii --watch firstblood
+python3 tools/play.py --pair ii --watch quarry
+```
+
+For a mixed game on the same machine, use `ir` or `ri` and specify
+`--reference /path/to/game` if needed. The default First Blood game
+uses Rush and seed 127. Quarry uses an Adaptive lead with fifteen Rush
+armies and seed 91. Use `--allies` to set all sixteen personalities and
+`--lead` to override army one. The tables below list the tested setups.
+
+```sh
+python3 tools/play.py --pair ir --watch firstblood --allies easy --seed 841
+python3 tools/play.py --pair ri --watch quarry --allies adaptive --lead rush --seed 311 --factions 2 1
+```
+
+![Independent UEF base in First Blood](docs/firstblood.png)
+
+[Watch the independent game through first loss](docs/firstblood.mp4)
+
+Both peers exchange native checksums over UDP. The shared map assigns
+the two network armies to the native AI before creating the army brains.
+Each peer simulates all sixteen armies with its own game files. The
+spectator cannot submit orders. Both input schedules must be empty.
+For live games with actual player orders, see [Quarry](#play-quarry-with-a-friend-or-computer-pilots)
+and [March](#march).
+
+```sh
+python3 tests/native_network.py --map firstblood
+python3 tests/native_network.py --map quarry
+python3 tests/native_network.py --map firstblood --pair ir --all-seeds
+python3 tests/native_network.py --map quarry --pair ri --all-seeds
+node tests/native_browser.mjs ii firstblood
+```
+
+The first two commands each test `ii`, `rr`, `ir` and `ri` at the default
+seed. Both mixed directions also passed all four seeds on each map.
+The test checks both streams, each army's result and every army's view
+in both replays. All sixteen armies must independently complete a land
+factory and an engineer. Gameplay checksums from tick one through the
+decision must match the recorded digest of the offline reference game.
+The opening catalog and final non-advancing network tick are checked
+separately by the live audit. These checks cover local UDP peers.
 
 ## First Blood with sixteen native AI players
 

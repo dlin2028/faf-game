@@ -1,3 +1,7 @@
+if ScenarioInfo.Options.BasinWatch then
+    import('/maps/basin/watch.lua').AssignComputers()
+end
+
 -- A short 8v8 battle on the March Front layout. Count each completed
 -- mobile unit independently so reinforcements cannot mask a loss.
 local march=import('/maps/march/march_script.lua')

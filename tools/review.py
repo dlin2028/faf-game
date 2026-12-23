@@ -126,7 +126,9 @@ def replay(peers, report, reference, engine):
         expected = len(net.table(peers[focus] / 'orders')) if focus < 2 else 0
         net.require(sum(len(f['cmds']) for f in frames) == expected, 'wrong number of moves')
         start = frames[0]['own'][0]
-        if focus < 2 and not report.get('interactive'):
+        if report.get('watch'):
+            net.require(not expected and not report['commands'], 'unexpected spectator input')
+        elif focus < 2 and not report.get('interactive'):
             net.require(expected == 3, 'expected three decoded moves')
             net.require(any(f['own'][0][2:5] != start[2:5] for f in frames), 'unit never moved')
         net.require(any(f['eco']['stored'] == [650, 4000] for f in frames), 'missing initial resources')

@@ -2,12 +2,26 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from tools.lockstep import ROOT, check_verdict, digests, recording
+from tools.lockstep import ROOT, check_verdict, digests, match, recording
 from tools.rig import fitter, hangar, lance, pump, scout, skeleton, yard
 from tools.terrain import basin, delta, terrain
 
 
 class LockstepTests(unittest.TestCase):
+    def test_native_ai_has_two_network_sources(self):
+        game = match('quarry', 91, bots=14, personality='rush', watch='adaptive')
+        self.assertEqual(game.count('Human=true'), 2)
+        self.assertEqual(game.count("AIPersonality='rush'"), 14)
+        self.assertIn("BasinWatch='adaptive'", game)
+        self.assertNotIn('BasinWatch', match('quarry', 91, bots=14))
+        self.assertNotIn('BasinWatch', match('quarry', 91, bots=14, ai_lead='adaptive'))
+
+    def test_invalid_exhibition_settings(self):
+        for options in (dict(scenario='delta', bots=14), dict(scenario='quarry', bots=2),
+                        dict(scenario='firstblood', bots=14, ai_lead='easy')):
+            with self.assertRaises(ValueError):
+                match(seed=91, watch='rush', **options)
+
     def test_terrain_is_reproducible(self):
         self.assertEqual((ROOT / 'maps/basin/basin.scmap').read_bytes(), terrain(128, basin))
         self.assertEqual((ROOT / 'maps/delta/delta.scmap').read_bytes(), terrain(256, delta))
