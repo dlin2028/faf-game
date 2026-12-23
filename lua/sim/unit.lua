@@ -154,6 +154,9 @@ end
 function methods:OnPrepareArmToBuild()
     if self:GetBlueprint().Defense.ArmorType=='Pilot' and self:GetWeaponCount()>0 then
         local gun=self:GetWeapon(1)
+        -- Switching to the arm interrupts the firing cycle, even when the
+        -- native weapon retains a valid target throughout construction.
+        gun.interrupted=gun:WeaponHasTarget()
         gun:SetEnabled(false)
         gun.aim:SetEnabled(false)
         moho.manipulator_methods.SetPrecedence(self.arm,20)

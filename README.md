@@ -232,8 +232,20 @@ reproduced all 1,458 ticks. The mixed raid exercises a Foundry, scout
 production, radar, mobile combat and commander attack-move on each seat.
 The first scout loss and the final commander loss agreed over 2,245 ticks.
 
+Four more duels check how the commanders fight after changing orders.
+They build generators under fire and resume shooting, circle one another,
+retreat out of sight and return, or break off an attack-move and re-engage.
+The regression checks the commands, damage, regeneration, visibility and
+the final result from each seat. All sixteen games across the four pairings
+ended in a UEF victory at seed 127. Match lengths ranged from 1,497 to
+1,894 ticks because the live orders can arrive on different ticks between
+runs. Both peers and their replays must agree on every tick within a run.
+
 ```sh
-for pair in ii rr ri ir; do python3 tools/duel.py --march --pair "$pair"; done
+for pair in ii rr ri ir; do
+    python3 tools/duel.py --march --pair "$pair"
+    python3 tests/maneuvers.py --pair "$pair"
+done
 for pair in ir ri; do
     python3 tests/raid.py --march --pair "$pair"
     python3 tests/lan_match.py --march --allies adaptive --pair "$pair"
@@ -845,8 +857,9 @@ both peers. Changing geometry changes the game, even though the scripts
 are untouched. Neither this test nor the earlier movement tests establish
 full reference compatibility.
 
-The tests cover a head-on encounter. They do not establish parity for free
-maneuvering, firing while building, other structures, destruction of bases,
+The shared-rig tests cover a head-on encounter. [March](#march) adds
+movement and construction during a firefight. Compatibility remains
+unverified for arbitrary maneuvers, other structures, destruction of bases,
 upgrades, orders against specific targets or other maps. A successful
 Duel ends on the first loss. A longer simulation of the aftermath, wreckage
 and stock victory processing is outside this mode.

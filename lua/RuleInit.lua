@@ -27,6 +27,7 @@ for i, c in ipairs(Commanders) do
     end
     RegisterUnitBlueprint {
         BlueprintId=c.generator, Source='/lua/commanders.lua',
+        CollisionOffsetY=i==1 and -.25 or 0,
         Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','LAND','SELECTABLE','VISIBLETORECON',
                     'TECH1','ENERGYPRODUCTION', 'GENERATOR'..i},
         Defense={ArmorType='Building', EconomyThreatLevel=1, MaxHealth=600, Health=600},

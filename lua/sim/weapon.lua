@@ -20,6 +20,9 @@ local function launch(self)
         -- A tank can be destroyed while the emitter is charging.
         if self:BeenDestroyed() then return end
     end
+    -- A shot already scheduled when construction began completes
+    -- in the deferred pass and starts the ordinary reload cycle.
+    self.interrupted=false
     local bolt=self:CreateProjectile(spec.TurretBoneMuzzle)
     if bolt then
         bolt.power=spec.Damage
@@ -37,6 +40,18 @@ local function launch(self)
     end
 end
 
-function gun:OnFire() ForkThread(launch,self) end
+function gun:OnGotTarget()
+    self.interrupted=false
+end
+
+function gun:OnFire()
+    -- A fresh target primes the weapon in OnGotTarget. For a retained
+    -- target the first signal after building restores that state instead.
+    if self.interrupted then
+        self.interrupted=false
+        return
+    end
+    ForkThread(launch,self)
+end
 
 Weapon = {__index=function(self, key) return gun[key] or moho.weapon_methods[key] end}
