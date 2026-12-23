@@ -115,7 +115,12 @@ function Alert(brain,unit)
                     site.retried=true
                     ForkThread(resume,unit,site)
                 end
-                if brain:GetThreatAtPosition(foe:GetPosition(),1,true,'AntiSurface')<limit then return end
+                if brain:GetThreatAtPosition(foe:GetPosition(),1,true,'AntiSurface')<limit then
+                    -- End the engagement after the five-second defense interval.
+                    coroutine.yield(50)
+                    if unit:BeenDestroyed() then return end
+                    group:Stop()
+                end
             end
         end
         coroutine.yield(4)

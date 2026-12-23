@@ -90,3 +90,19 @@ end
 blast(Shock, {Lifetime=100, InitialSpeed=.1, VelocityAlign=true, DirectionX=0, DirectionY=1, DirectionZ=0, DirectionXRange=0, DirectionYRange=0, DirectionZRange=0})
 blast(Halo, {Lifetime=25, InitialSpeed=0, PositionY=3, MaxSpeed=1, VelocityAlign=false, DirectionX=0, DirectionY=0, DirectionZ=0, DirectionXRange=0, DirectionYRange=0, DirectionZRange=0})
 blast(Core, {Lifetime=100, InitialSpeed=0, VelocityAlign=false})
+
+-- Salvage and fragments remain collidable after their builder is lost.
+RegisterPropBlueprint {
+    BlueprintId=Hulk, Source=Hulk, Display={MeshBlueprint='/lua/marker_mesh'},
+    Defense={MaxHealth=50,Health=50},
+}
+RegisterProjectileBlueprint {
+    BlueprintId=Shard, Source=Shard, Display={MeshBlueprint='/lua/marker_mesh'},
+    Physics={
+        InitialSpeed=5.5,InitialSpeedRange=6,MaxSpeed=24,Lifetime=20,UseGravity=true,
+        DirectionX=0,DirectionY=.75,DirectionZ=0,DirectionXRange=1,DirectionYRange=.5,DirectionZRange=1,
+        VelocityAlign=false,RotationalVelocity=360,RotationalVelocityRange=180,
+        CollideSurface=true,CollideEntity=true,DestroyOnWater=true,
+        MinBounceCount=3,MaxBounceCount=10,BounceVelDamp=.5,
+    },
+}

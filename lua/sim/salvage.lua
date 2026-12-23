@@ -1,0 +1,52 @@
+-- A destroyed Fitter leaves a stationary hull. Its fragment launcher is
+-- a separate entity so the pieces can hit the departing chassis.
+local entity={__index=moho.entity_methods}
+
+local function scatter(unit,bp)
+    local emitter=_c_CreateEntity(setmetatable({},entity), {Owner=unit})
+    Warp(emitter,unit:GetPosition())
+    -- Sample the burst before the fragment count. These particle parameters
+    -- share the simulation's random stream even on a headless server.
+    unit.burst={
+        radius=6+4*Random(), height=10.5+4*Random(), heading=2*math.pi*Random(),
+        phase=Random(), sparks=200+150*Random(), smoke=300+300*Random(),
+    }
+    local count=Random()>.5 and 3 or 2
+    for i=1,count do
+        local x=Random()*bp.SizeX-bp.SizeX/2
+        local y=Random()*bp.SizeY
+        local z=Random()*bp.SizeZ-bp.SizeZ/2
+        local dx,dy,dz=Random()*8-4,Random()*7+4.5,Random()*8-4
+        -- The compatibility launch convention samples all three offsets,
+        -- then uses the vertical draw for both the lateral and vertical axes.
+        local piece=emitter:CreateProjectile(Shard,y,y,z,dx,dy,dz)
+        piece.drift=x
+        piece:SetMaxHealth(1)
+        piece:SetHealth(unit,1)
+    end
+    emitter:Destroy()
+    coroutine.yield(2)
+    unit:Destroy()
+end
+
+function BreakUp(unit,bp,excess)
+    -- The death thread and the scatter thread run in separate scheduler passes.
+    local delay=.5*Random()
+    coroutine.yield(math.max(2,math.floor(delay*10)))
+    if unit:BeenDestroyed() then return end
+    if excess<1 then
+        local p=unit:GetPosition()
+        local hull=CreateProp({p[1],GetTerrainHeight(p[1],p[3]),p[3]},Hulk)
+        hull:SetScale(bp.Display.UniformScale)
+        hull:SetOrientation(unit:GetOrientation(),true)
+        hull:SetCollisionShape('Box',0,bp.CollisionOffsetY,bp.CollisionOffsetZ,
+                               bp.SizeX/2,bp.SizeY/2,bp.SizeZ/2)
+        local hp=bp.Defense.MaxHealth
+        hull:SetMaxHealth(hp)
+        hull:SetHealth(unit,hp*.9)
+        hull.source=bp.BlueprintId
+        hull.salvage=bp.Economy.BuildCostMass*.9*(1-excess)
+        hull.plume={phase=Random(),duration=100+900*Random(),scale=.25+.75*Random()}
+    end
+    ForkThread(scatter,unit,bp)
+end

@@ -306,12 +306,15 @@ function methods:GetWeaponClass(label)
 end
 
 function methods:OnCollisionCheck(other)
-    return self:GetArmy() ~= other:GetArmy()
+    return self:GetArmy() ~= other:GetArmy() or other:GetBlueprint().BlueprintId==Shard
 end
 
 function methods:OnDamage(instigator, amount, direction, kind)
+    local remaining=self:GetHealth()-amount
     self:AdjustHealth(instigator, -amount)
-    if self:GetHealth() <= 0 then self:Kill(instigator, kind, 0) end
+    if self:GetHealth() <= 0 then
+        self:Kill(instigator,kind,math.max(0,-remaining)/self:GetMaxHealth())
+    end
 end
 
 -- Damage overlays are picked on downward crossings of the three hull bands.
@@ -320,7 +323,10 @@ local plumes = {
 }
 function methods:OnHealthChanged(now, before)
     local bp = self:GetBlueprint()
-    if bp.Defense.ArmorType != 'Pilot' then return end
+    -- An unfinished air factory can cross a health band when funding
+    -- changes. Its 32 damage points are independent of the render mesh.
+    local factory=bp.BlueprintId=='ueb0102'
+    if bp.Defense.ArmorType != 'Pilot' and not factory then return end
     self.scars = self.scars or {}
     if now > before then self.scars[now] = nil return end
     if not plumes[before] then return end
@@ -328,7 +334,7 @@ function methods:OnHealthChanged(now, before)
     self.scars[before] = layer
     for n=1,2 do
         local group = Random(1,2) == 1 and plumes[before] or {'sparks'}
-        local joint = Random(1,self:GetBoneCount()) - 1
+        local joint = Random(1,factory and 32 or self:GetBoneCount()) - 1
         for _,effect in ipairs(group) do
             local vent = bp.BlueprintId == 'uel0001' and Random(1,3) or nil
             table.insert(layer, {kind=effect, bone=joint, vent=vent})
@@ -359,7 +365,13 @@ local function release(self, pulse)
     DamageArea(self, self:GetPosition(), 40, 5000, 'Deathnuke', true, true)
 end
 
-function methods:OnKilled()
+local salvage=import('/lua/sim/salvage.lua')
+
+function methods:OnDestroy()
+    if self.motor then self.motor:Destroy() end
+end
+
+function methods:OnKilled(instigator,kind,excess)
     if self.sound then
         self.sound:Destroy()
         self.sound=nil
@@ -369,6 +381,8 @@ function methods:OnKilled()
     if bp.Defense.ArmorType == 'Pilot' then
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
         ForkThread(release, self, pulse)
+    elseif bp.BlueprintId==Commanders[1].engineer or bp.BlueprintId==Commanders[2].engineer then
+        ForkThread(salvage.BreakUp,self,bp,excess or 0)
     end
 end
 

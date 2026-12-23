@@ -182,6 +182,7 @@ health and the factory and engineer counts visible to the player.
 
 ```sh
 python3 tests/pilot_matches.py --front
+python3 tests/front_combat.py
 for pair in id di; do
     python3 tests/pilot_matches.py --front --pair "$pair" --allies adaptive --seed 91
     python3 tests/pilot_matches.py --front --pair "$pair" --seed 311 --swap
@@ -203,11 +204,19 @@ in the reversed match. Each run verified 1,327 ticks.
 The browser test captures the battle, an allied base, the strategic view
 and the result along with a WebM recording in its run directory.
 
-The 8v8 result applies to this formation and route with the shared geometry.
-Other timings can expose differences in target selection, engineer deaths,
-wreckage and subsequent AI decisions. In development, moving the two
-central starts five units farther back on each side extended the battle
-past the first engineer deaths. Checksums then diverged at tick 1,340.
+The separate `front_combat.py` regression delays the two opening moves
+until both players have observed beat 90. This lets the flanking commanders
+intercept enemy engineers. At seed 127 all four pairings (`dd`, `ii`, `di`,
+`id`) lost six Aeon engineers before the commander blast. Two died on
+beat 1,339. Wrecks, bouncing fragments and the resumption of base defense
+remained in sync through the UEF victory at tick 1,370. Both recordings
+reproduced all 1,372 ticks for every army. Run one pairing with
+`python3 tests/front_combat.py --pair id`.
+
+These checks cover the tested timings and shared rigs. Other engagements
+can still diverge. Reclaim orders, structure wreckage and sustained
+production after the opening are unverified. The client only receives
+unit observations and does not draw the individual simulation fragments.
 The stock-geometry combat gap also applies to Front. For a separate test
 with sixteen native bots and no network pilots, see the Delta opening below.
 
