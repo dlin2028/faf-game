@@ -19,11 +19,9 @@ if __package__:
         require,
     )
     from .reference_ai import replay
-    from .terrain import terrain
 else:
     from lockstep import ENGINE, ROOT, check_sim, digests, headless_init, match, require
     from reference_ai import replay
-    from terrain import terrain
 
 
 def results(path):
@@ -104,8 +102,7 @@ def bot_game(server, reference, scenario, seed, factions, lead, others, opening=
     maps = None
     if scenario == "delta":
         maps = run / "maps"
-        shutil.copytree(ROOT / "tests/maps/delta", maps / "delta")
-        (maps / "delta/delta.scmap").write_bytes(terrain(256, lambda x, z: 12))
+        shutil.copytree(ROOT / "maps/delta", maps / "delta")
         count = 16
     else:
         require(

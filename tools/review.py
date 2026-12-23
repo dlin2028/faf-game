@@ -27,7 +27,7 @@ def review(run, reference, engine=None):
         init = root / 'bin/SupComDataPath.lua'
         if protocol:
             net.require(net.catalog.verify(role, root) == report['native_rules'][i], 'profile changed')
-        if role != 'i' and report.get('map', 'basin') == 'basin':
+        if role != 'i' and report.get('map', 'basin') in ('basin', 'delta'):
             init = net.reference_map(run / 'review.lua', init, role == 'd')
         elif role == 'r' and report.get('bootstrap') == 'reference-ai.lua':
             init = net.headless_init(run / 'review.lua', root)

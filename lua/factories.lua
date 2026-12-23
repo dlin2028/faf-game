@@ -7,6 +7,21 @@ local hulls = {
 function registerIndustry(faction)
     local hull = hulls[faction]
     if not hull then return end
+    RegisterUnitBlueprint {
+        BlueprintId=Commanders[faction].extractor, Source='/lua/factories.lua',
+        Categories={'ALLUNITS','STRUCTURE','TECH1','SELECTABLE','VISIBLETORECON',
+                    'MASSEXTRACTION','MASSPRODUCTION','INDUSTRY'..faction},
+        Defense={ArmorType='Building', MaxHealth=600, Health=600},
+        Economy={BuildCostEnergy=360, BuildCostMass=36, BuildTime=60, BuildRate=10,
+                 ProductionPerSecondMass=2, MaintenanceConsumptionPerSecondEnergy=2},
+        General={UnitName='Pump', Category='Economy'},
+        SizeX=.75, SizeY=1.4, SizeZ=.75,
+        StrategicIconName='icon_structure1_mass',
+        Footprint={SizeX=1, SizeZ=1},
+        Physics={MotionType='RULEUMT_None', BuildOnLayerCaps={LAYER_Land=true,LAYER_Seabed=true},
+                 BuildRestriction='RULEUBR_OnMassDeposit', FlattenSkirt=true,
+                 SkirtOffsetX=-.5, SkirtOffsetZ=-.5, SkirtSizeX=2, SkirtSizeZ=2},
+    }
     for _, domain in ipairs({'land','air'}) do
         local air = domain == 'air'
         local size = hull[domain]

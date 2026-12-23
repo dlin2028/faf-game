@@ -114,11 +114,11 @@ function methods:OnStartBuild(site)
     end
     self.sound = anchor(self)
     local id = site:GetBlueprint().BlueprintId
-    if id == 'uab1101' or id == 'uab0101' or id == 'uab0102' then
+    if id == 'uab1103' or id == 'uab1101' or id == 'uab0101' or id == 'uab0102' then
         ForkThread(base, site, self)
-    elseif id == 'ueb1101' or id == 'ueb0101' or id == 'ueb0102' then
+    elseif id == 'ueb1103' or id == 'ueb1101' or id == 'ueb0101' or id == 'ueb0102' then
         self.project = site
-        local extents = {ueb1101={1,.75,1}, ueb0101={5,4.5,5.45}, ueb0102={5.5,4.5,5.5}}
+        local extents = {ueb1103={1.25,1.25,1.25}, ueb1101={1,.75,1}, ueb0101={5,4.5,5.45}, ueb0102={5.5,4.5,5.5}}
         ForkThread(assemble, site, self, unpack(extents[id]))
     end
 end
@@ -163,6 +163,12 @@ function methods:OnStopBeingBuilt()
     if self.glow then ForkThread(fade, self.glow, GetGameTick()-self.began) end
     local economy = self:GetBlueprint().Economy
     if self:GetBlueprint().Physics.FlattenSkirt then self.loop = anchor(self) end
+    if economy.ProductionPerSecondMass and economy.MaintenanceConsumptionPerSecondEnergy then
+        self:SetProductionPerSecondMass(economy.ProductionPerSecondMass)
+        self:SetConsumptionPerSecondEnergy(economy.MaintenanceConsumptionPerSecondEnergy)
+        self:SetConsumptionActive(true)
+        self:SetProductionActive(true)
+    end
     if economy.ProductionPerSecondEnergy then
         self:SetProductionPerSecondEnergy(economy.ProductionPerSecondEnergy)
         self:SetProductionActive(true)

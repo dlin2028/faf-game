@@ -8,6 +8,10 @@ def basin(x, z):
     return 12 + 0.6 * cos(x/11) * sin(z/15)
 
 
+def delta(x, z):
+    return 12
+
+
 def terrain(size, height):
     # File format 2, empty v2 preview, terrain format 56, heights in 1/128 world units.
     header = pack('<4sIIIffHII', b'Map\x1a', 2, 0xbeeffeed, 2, size, size, 0, 0, 0)
@@ -24,5 +28,6 @@ def terrain(size, height):
 
 
 if __name__ == '__main__':
-    directory = Path(__file__).resolve().parents[1] / 'maps/basin'
-    (directory / 'basin.scmap').write_bytes(terrain(128, basin))
+    directory = Path(__file__).resolve().parents[1] / 'maps'
+    (directory / 'basin/basin.scmap').write_bytes(terrain(128, basin))
+    (directory / 'delta/delta.scmap').write_bytes(terrain(256, delta))

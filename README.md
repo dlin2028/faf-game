@@ -5,8 +5,8 @@ Basin Duel is a playable two-commander game with native movement, construction,
 resource flow, vision, automatic fire and a win condition. The browser displays
 the engine's per-army observations. Only the UEF and Aeon duel is supported.
 This is an early compatibility experiment. Standard multiplayer, complete
-mixed AI matches and unmodified mixed combat remain open. A separate
-four-army opening test exercises independent AI against installed AI.
+mixed AI matches and unmodified mixed combat remain open. The team tests run
+independent AI against installed AI on four- and sixteen-army openings.
 
 ![Independent commanders exchanging fire in the 3D client](docs/basin-duel.png)
 
@@ -319,7 +319,7 @@ bonuses are unverified. The preview snaps to a grid. The engine decides
 whether the site is buildable. Other structures and builder types are
 unavailable.
 
-## Mixed AI opening on Basin
+## Mixed AI openings on Basin and Delta
 
 Rebuild the local peer after changing versions. Then run the full matrix
 or select one pairing.
@@ -327,16 +327,18 @@ or select one pairing.
 ```sh
 python3 tools/build_peer.py
 python3 tools/ai_opening.py
+python3 tools/ai_opening.py --map delta
 python3 tools/ai_opening.py --pair ir --personality rush --seed 311 --factions 2 1
 ```
 
-Two network peers each send three real orders. Army 3 is allied with
-player 1 and army 4 with player 2. Each simulation controls both bots.
+Two network peers each send three real orders. On Basin, army 3 is allied
+with player 1 and army 4 with player 2. On Delta, each team has one network
+seat and seven native bots. Each simulation controls every bot.
 On a mixed pair the reference seat runs its installed AI while the independent
 seat runs the Lua planner in `lua/sim/opening.lua`. Neither sends the other
 its bot decisions. The test checks every live checksum through tick 560,
-replays both recordings from all four perspectives and compares all
-observations. Both bots must complete generators at ticks 159 and 303
+replays both recordings from every perspective and compares all
+observations. Each bot must complete generators at ticks 159 and 303
 and start their first land factory at tick 305. At fast test speeds the
 recorders can close with remote checksums still in flight. The team test
 runs eight additional ticks. It requires both wire streams through tick
@@ -344,19 +346,21 @@ runs eight additional ticks. It requires both wire streams through tick
 replays and every army view through tick 568. Any extra remote checksums
 received for those ticks must agree too.
 
-| Personality | Seed | Player factions | Tested pairings |
-| --- | --- | --- | --- |
-| Adaptive | 127 | UEF, Aeon | rr, ii, ri, ir |
-| Easy | 91 | UEF, Aeon | ri, ir |
-| Rush | 311 | Aeon, UEF | ri, ir |
+| Map | Personality | Seed | Player factions | Tested pairings |
+| --- | --- | --- | --- | --- |
+| Basin | Adaptive | 127 | UEF, Aeon | rr, ii, ri, ir |
+| Basin | Easy | 91 | UEF, Aeon | ri, ir |
+| Basin | Rush | 311 | Aeon, UEF | ri, ir |
+| Delta | Rush | 91 | UEF, Aeon | rr, ii, ri, ir |
 
 These are **timed team openings**. The independent planner covers the
-initial build layout on this terrain, path checks and periodic threat
-queries. It has no general expansion or combat policy. The AI benchmark
+initial build layout, resource reservations, path checks and periodic
+threat queries. Delta has 64 mass deposits. The planner calls the engine
+to choose between legal extractor sites. These tests stop before extraction. It has no general expansion or combat policy. The AI benchmark
 uses the original reference geometry even in mixed runs. A longer Adaptive
 comparison diverged at tick 606 as the factory completed. Factory orders,
-adjacency bonuses and engineer production still need work. Four-army
-play has no team victory rule yet.
+adjacency bonuses and engineer production still need work. Team play
+has no victory rule yet.
 
 ## Installed AI benchmarks
 

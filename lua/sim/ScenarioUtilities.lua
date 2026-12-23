@@ -25,9 +25,17 @@ local function fund(brain, tick)
 end
 
 function InitializeArmies()
-    local teams = {}
+    for _, m in Scenario.MasterChain._MASTERCHAIN_.Markers do
+        if m.resource and m.type == 'Mass' then
+            local p = m.position
+            CreateResourceDeposit('Mass',p[1],p[2],p[3],m.size)
+            m.heading = Random(0,360)
+        end
+    end
+    local byName = {}
     for i, brain in ipairs(ArmyBrains) do
         local name = brain.Name
+        byName[name] = i
         local army = ScenarioInfo.ArmySetup[name]
         local c = Commanders[army.Faction]
         SetArmyEconomy(name, 0, 0)
@@ -57,13 +65,17 @@ function InitializeArmies()
         for j = 1,table.getn(ArmyBrains) do
             if i != j then SetAlliance(i, j, 'Enemy') end
         end
-        if army.Team > 1 then
+    end
+    -- Team membership follows the lobby table traversal. The order matters
+    -- because linking allies rebuilds visibility on existing units.
+    local teams = {}
+    for name, army in ScenarioInfo.ArmySetup do
+        local i = byName[name]
+        if i and army.Team > 1 then
             teams[army.Team] = teams[army.Team] or {}
-            table.insert(teams[army.Team], 1, i)
+            table.insert(teams[army.Team], i)
         end
     end
-    -- The engine rebuilds visibility when allies are linked. Finish placing
-    -- every commander first, then link teams in their lobby order.
     for team=2,table.getn(ArmyBrains)+1 do
         for _,i in ipairs(teams[team] or {}) do
             for _,j in ipairs(teams[team]) do SetAlliance(i, j, 'Ally') end

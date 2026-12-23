@@ -1,4 +1,4 @@
-"""Run two human command sources and two native AI teammates on Basin."""
+"""Run two human command sources and native AI teammates on Basin or Delta."""
 
 import argparse
 import json
@@ -32,38 +32,40 @@ def check_base(frames):
     }
 
 
-def opening(pair, reference, seed, personality, factions):
+def opening(pair, reference, seed, personality, factions, scenario='basin'):
+    bots = 14 if scenario == 'delta' else 2
     inits = [
         (ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair
     ]
     run = play(
         ROOT / ".runs/basin-peer",
         inits,
-        "basin",
+        scenario,
         seed=seed,
         last=560,
-        pace=10,
+        pace=15 if bots == 14 else 10,
         drain=8,
-        bots=2,
+        bots=bots,
         personality=personality,
         factions=factions,
         negotiate=pair[0] != pair[1],
     )
     review(run, reference)
     results = []
-    for army in (2, 3):
+    for army in range(2, 2 + bots):
         with (run / "offer" / f"army{army}/view.jsonl").open() as f:
             next(f)
             results.append(check_base([json.loads(next(f)) for _ in range(561)]))
     (run / "bases.json").write_text(json.dumps(results, indent=2) + "\n")
     print(
-        f"PASS {pair} {personality} seed {seed} {factions}, two bases through tick 560",
+        f"PASS {pair} {personality} seed {seed} {factions}, {bots} bases on {scenario} through tick 560",
         flush=True,
     )
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--map", choices=["basin", "delta"], default="basin")
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument("--pair", choices=["ii", "rr", "ri", "ir"])
     parser.add_argument("--seed", type=int, default=127)
@@ -73,7 +75,10 @@ if __name__ == "__main__":
     parser.add_argument("--factions", type=int, nargs=2, choices=[1, 2], default=(1, 2))
     args = parser.parse_args()
     if args.pair:
-        opening(args.pair, args.reference, args.seed, args.personality, args.factions)
+        opening(args.pair, args.reference, args.seed, args.personality, args.factions, args.map)
+    elif args.map == "delta":
+        for pair in ("rr", "ii", "ri", "ir"):
+            opening(pair, args.reference, 91, "rush", (1, 2), args.map)
     else:
         for pair in ("rr", "ii", "ri", "ir"):
             opening(pair, args.reference, 127, "adaptive", (1, 2))
