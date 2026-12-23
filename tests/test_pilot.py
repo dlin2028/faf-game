@@ -62,6 +62,38 @@ class PilotTests(unittest.TestCase):
         self.frame["own"][-1][7] = 1
         self.assertEqual(pilot.decide(self.frame)["data"], dict(unit=0, x=68.5, z=30.5))
 
+    def test_armor_deploys_only_completed_tanks(self):
+        pilot = Pilot(0, "armor")
+        def decide(tick):
+            self.frame["tick"] = tick
+            return pilot.decide(self.frame)
+
+        self.assertEqual(decide(60)["action"], "foundry")
+        yard = [1, "ueb0101", 30.5, 12, 64.5, 2500, 5000, .5]
+        self.frame["own"].append(yard)
+        self.assertIsNone(decide(100))
+        yard[7] = 1
+        self.frame["eco"]["stored"] = [55, 500]
+        self.assertIsNone(decide(370))
+        self.frame["eco"]["stored"] = [200, 2000]
+        self.assertEqual(decide(380)["data"]["unit"], 1)
+        self.assertEqual(decide(420)["action"], "lance")
+        tank = [2, "uel0201", 30.5, 12, 64.5, 150, 300, .5]
+        self.frame["own"].append(tank)
+        self.assertIsNone(decide(460))
+        tank[7] = 1
+        self.assertEqual(decide(520)["action"], "engage")
+        self.assertIsNone(decide(560))
+        self.frame["own"].append([3, *tank[1:]])
+        self.assertEqual(decide(700)["data"]["unit"], 3)
+        self.assertEqual(decide(740)["reason"], "advance")
+
+    def test_armor_recovers_from_factory_loss(self):
+        pilot = Pilot(0, "armor")
+        self.assertEqual(pilot.decide(self.frame)["action"], "foundry")
+        self.frame["tick"] += 40
+        self.assertEqual(pilot.decide(self.frame)["reason"], "advance")
+
     def test_no_commander(self):
         self.frame["own"] = [[1, "ueb1101", 20, 12, 64, 600]]
         self.assertIsNone(Pilot(0, "charge").decide(self.frame))

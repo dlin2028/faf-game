@@ -133,6 +133,7 @@ python3 tools/play.py --pair ii --bot 2
 python3 tools/play.py --pair ii --bot 1 --style builder
 python3 tools/play.py --pair id --bot 2
 python3 tools/play.py --pair di --bot both --style builder
+python3 tools/play.py --pair ir --march --bot 2 --style armor
 ```
 
 Choose the pilot's seat with `--bot 1` or `--bot 2`. The other seat opens
@@ -154,13 +155,38 @@ python3 tests/pilot_matches.py
 node tests/duel_browser.mjs id bot
 ```
 
-The first command tests both pilot styles on `ii`, `rr`, `di` and `id`.
+The first command tests charge and builder pilots on `ii`, `rr`, `di` and `id`.
 It checks a natural finish, all gameplay ticks, the winning side and
 damage to the two generators in the builder cases. The second drives one
 browser against a computer opponent and saves the recording locally.
 `tools/review.py` reconstructs the pilots' decisions from each peer's
 replay and compares the units, actions and destinations to the decoded
 network orders. Timing on the wire can vary across separate matches.
+
+### Armor pilots
+
+On the two-player layout, the armor pilot places a Foundry, waits for the
+finished structure and checks the cost of each light tank against current
+resources. It queues two Lances and gives each an attack-move order toward
+the rival base when it rolls out. The commander then advances, pursues
+visible enemies and searches the last known location if it loses contact.
+
+```sh
+python3 tests/pilot_matches.py --march --style armor
+python3 tests/pilot_matches.py --march --style armor --pair ri --seed 311 --swap
+python3 tests/pilot_matches.py --march --style armor --pair ir --seed 311 --swap
+node tests/duel_browser.mjs ir march bot armor
+```
+
+With both network seats automated at seed 127, all four pairings agreed
+for 2,126 ticks with 13 commands. The test requires all four tanks to
+advance, take damage and die before the commander blast. It checks the
+producer and product for each factory order and reproduces the decisions
+from the two recorded perspectives. In the reversed seed 311 games, UEF
+won from the east in 2,137 ticks in both mixed directions. The browser
+test gives the first seat a move order and checks that the computer rival
+produces tanks and hits the player before its commander becomes visible.
+The recorded browser run finished in 2,083 ticks.
 
 ## March
 
@@ -591,6 +617,7 @@ python3 tests/clean_install.py
 python3 tests/clean_install.py --compare /path/to/game
 python3 tests/clean_install.py --compare /path/to/game --armor
 python3 tests/clean_install.py --compare /path/to/game --armor --combat
+python3 tests/clean_install.py --compare /path/to/game --march
 ```
 
 The first command exports the current Git commit, extracts it twice,
@@ -608,6 +635,12 @@ each Quarry game. With `--combat`, the independent pair and each mixed
 pair with original rigs also play Siege, 2v2 Rally with Adaptive allies and
 8v8 Rally Front with Rush allies. The test checks the reference mount
 list for the installed unit archive.
+
+The last command focuses on March. It exercises 2v2 with Adaptive allies
+and 8v8 with Rush allies. Both independent seats and the two mixed
+directions completed all six games. Combine `--march` with `--combat`
+to add these cases to the longer suite.
+
 Each launcher checks both command sources, the tick history and the
 outcome. The test retains the exported source, builds and receipts in
 the printed directory. See `installed.json` for the commit, archive hash,

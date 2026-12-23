@@ -15,7 +15,11 @@ end
 
 local function launch(self)
     local spec=self:GetBlueprint()
-    if (spec.MuzzleChargeDelay or 0)>0 then coroutine.yield(10*spec.MuzzleChargeDelay) end
+    if (spec.MuzzleChargeDelay or 0)>0 then
+        coroutine.yield(10*spec.MuzzleChargeDelay)
+        -- A tank can be destroyed while the emitter is charging.
+        if self:BeenDestroyed() then return end
+    end
     local bolt=self:CreateProjectile(spec.TurretBoneMuzzle)
     if bolt then
         bolt.power=spec.Damage
@@ -27,6 +31,7 @@ local function launch(self)
             self.slide=CreateSlider(bolt:GetLauncher(),spec.TurretBonePitch)
             self.slide:SetGoal(0,0,spec.RackRecoilDistance):SetSpeed(-1)
             coroutine.yield(2)
+            if self:BeenDestroyed() then return end
             self.slide:SetGoal(0,0,0):SetSpeed(2.5)
         end
     end

@@ -10,12 +10,54 @@ else:
     from lockstep import require
 
 
+class ArmoredOpening:
+    """Build a Foundry, send out two Lances, then let the commander pursue."""
+
+    def __init__(self, index):
+        self.site = (96 if index else 30, 64)
+        self.enemy = (24.5 if index else 103.5, 64.5)
+        self.ordered = 0
+        self.deployed = set()
+        self.started = False
+        self.complete = False
+
+    def decide(self, frame, commander):
+        mass, energy = frame["eco"]["stored"]
+        if not self.started:
+            if mass < 240 or energy < 2100:
+                return None
+            self.started = True
+            return commander, self.site, "base", "foundry"
+
+        yard = next((u for u in frame["own"] if u[1] in ("ueb0101", "uab0101") and u[5] > 0), None)
+        if not yard:
+            # A destroyed factory leaves the commander to defend the base.
+            self.complete = True
+            return None
+        if yard[7] < 1:
+            return None
+
+        for tank in frame["own"]:
+            if tank[1] not in ("uel0201", "ual0201") or tank[0] in self.deployed:
+                continue
+            if tank[7] == 1 and tank[5] > 0:
+                self.deployed.add(tank[0])
+                self.complete = len(self.deployed) == 2
+                return tank, self.enemy, "sortie", "engage"
+        cost, power = (56, 266) if yard[1] == "ueb0101" else (52, 260)
+        if self.ordered < 2 and mass >= cost and energy >= power:
+            self.ordered += 1
+            return yard, (yard[2], yard[4]), "reinforce", "lance"
+        return None
+
+
 class Pilot:
     """Decide from one army's observations and the public start markers."""
 
     def __init__(self, index, style, front=False):
         self.front = front
         self.style = style
+        self.armor = ArmoredOpening(index) if style == "armor" else None
         self.deposit = None
         self.destination = None
         self.last_contact = None
@@ -46,7 +88,7 @@ class Pilot:
             return None
         here = unit[2], unit[4]
 
-        def send(point, reason, action="move"):
+        def send(point, reason, action="move", actor=unit):
             self.next_order = tick + 40
             if action == "move":
                 self.destination = point
@@ -54,8 +96,16 @@ class Pilot:
                 "tick": tick,
                 "reason": reason,
                 "action": action,
-                "data": {"unit": unit[0], "x": point[0], "z": point[1]},
+                "data": {"unit": actor[0], "x": point[0], "z": point[1]},
             }
+
+        if self.armor and not self.armor.complete:
+            task = self.armor.decide(frame, unit)
+            if task:
+                actor, point, reason, action = task
+                return send(point, reason, action, actor)
+            if not self.armor.complete:
+                return None
 
         if self.style == "mining":
             # Survey the home deposits. Wait for a completed pump before
@@ -158,6 +208,7 @@ def verify(folder, index, style, ticks, *, observations=None, front=False):
     pilot = Pilot(index, style, front)
     decisions = []
     orders = []
+    actors = {}
     with (observations or folder / "view.jsonl").open() as stream:
         require(json.loads(next(stream))["army"] == index, "wrong pilot view")
         for beat in range(ticks):
@@ -166,6 +217,8 @@ def verify(folder, index, style, ticks, *, observations=None, front=False):
             decision = pilot.decide(frame)
             if decision:
                 decisions.append(decision)
+                subject = decision["data"]["unit"]
+                actors[subject] = next(u[1] for u in frame["own"] if u[0] == subject)
             orders.extend(frame["cmds"])
     logged = [
         json.loads(line)
@@ -175,13 +228,22 @@ def verify(folder, index, style, ticks, *, observations=None, front=False):
     require(len(orders) == len(decisions) > 0, "pilot order missing")
     for decision, cmd in zip(decisions, orders):
         data = decision["data"]
-        expected = "BuildMobile" if decision["action"] in ("build", "pump") else "Move"
+        action = decision["action"]
+        expected = {"move": "Move", "engage": "AggressiveMove", "build": "BuildMobile",
+                    "pump": "BuildMobile", "foundry": "BuildMobile", "lance": "BuildFactory"}[action]
         require(
             cmd["type"] == expected
             and cmd["units"] == [data["unit"]]
             and cmd["b"] >= decision["tick"],
             "pilot order changed",
         )
+        if action in ("foundry", "lance", "build", "pump"):
+            faction = actors[data["unit"]][:2]
+            kind = {"foundry": "b0101", "lance": "l0201", "build": "b1101", "pump": "b1103"}
+            require(cmd.get("bp") == faction + kind[action], "pilot blueprint changed")
+        if action == "lance":
+            require(cmd["target"] is None and not cmd["clear"], "tank production queue changed")
+            continue
         target = cmd["target"]["ground"]
         require(
             math.dist([target[0], target[2]], [data["x"], data["z"]]) < 0.01,

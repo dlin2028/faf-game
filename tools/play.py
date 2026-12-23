@@ -275,7 +275,7 @@ if __name__ == '__main__':
     rules.add_argument('--rally', action='store_true', help='commanders hold fire for 35 seconds on Basin or 20 on Front')
     maps.add_argument('--front', action='store_true', help='play 8v8 on Front with seven Rush allies per side')
     parser.add_argument('--allies', choices=['adaptive', 'rush', 'easy'], help='add a native AI teammate to each side')
-    parser.add_argument('--style', choices=['charge','builder','mining'])
+    parser.add_argument('--style', choices=['charge','builder','armor','mining'])
     parser.add_argument('--seed', type=int, default=127)
     parser.add_argument('--factions', nargs=2, choices=[1,2], type=int, default=(1,2))
     parser.add_argument('--reference', type=Path, default=ROOT.parent/'game')
@@ -288,6 +288,8 @@ if __name__ == '__main__':
         parser.error('Rally and March require Basin or Front and stock geometry on reference seats')
     if args.allies == 'easy' and not args.quarry:
         parser.error('Easy allies are supported in Quarry')
+    if args.style == 'armor' and (args.front or args.allies):
+        parser.error('Armor pilots use the two-player valley layout')
     if args.quarry:
         if 'd' in args.pair or args.style not in (None, 'mining'):
             parser.error('Quarry uses the original geometry on reference seats and mining pilots')

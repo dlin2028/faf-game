@@ -50,6 +50,23 @@ def front_armies(run, report):
     print("PASS all 14 allies advanced engineers and both teams built forward defenses")
 
 
+def check_armor(folder, decisions, decided):
+    with (folder / "view.jsonl").open() as stream:
+        next(stream)
+        frames = [json.loads(next(stream)) for _ in range(decided)]
+    require([d["action"] for d in decisions[:5]] ==
+            ["foundry", "lance", "lance", "engage", "engage"], "wrong armor opening")
+    strikes = {d["data"]["unit"] for d in decisions if d["action"] == "engage"}
+    require(len(strikes) == 2, "missing tank sortie")
+    for actor in strikes:
+        tanks = [u for frame in frames for u in frame["own"] if u[0] == actor and u[7] == 1]
+        require(tanks and tanks[0][1] in ("uel0201", "ual0201"), "missing tank")
+        require(abs(tanks[0][2]-tanks[-1][2]) > 15, "tank stayed at the base")
+        require(any(0 < u[5] < u[6] for u in tanks), "tank never took fire")
+        require(not any(u[0] == actor for u in frames[-1]["own"]), "expected tank loss before blast")
+    print("PASS both tanks advanced, took damage and fell before the commander blast")
+
+
 def check(run, reference, style, allies, front=False, seed=127, swap=False):
     report = json.loads((run / "report.json").read_bytes())
     factions = [2, 1] if swap else [1, 2]
@@ -68,8 +85,10 @@ def check(run, reference, style, allies, front=False, seed=127, swap=False):
             "advance" in choices and (("power" in choices) == (style == "builder")),
             "missing pilot strategy",
         )
+        name = "offer" if seat == "1" else "answer"
+        if style == "armor":
+            check_armor(run / name, log["decisions"], report["decided"])
         if style == "builder":
-            name = "offer" if seat == "1" else "answer"
             with (run / name / "view.jsonl").open() as f:
                 frames = [json.loads(line) for line in f if '"beat"' in line]
             plants = [
@@ -100,7 +119,7 @@ def launch(pair, style, reference, allies, front=False, seed=127, swap=False, ra
         "--pace",
         "10" if front else "6",
         "--last",
-        "2200",
+        "3000" if style == "armor" else "2200",
         "--no-open",
         "--reference",
         reference,
@@ -138,7 +157,7 @@ if __name__ == "__main__":
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument("--pair", choices=["rr", "ii", "dd", "di", "id", "ri", "ir"])
     parser.add_argument("--allies", choices=["adaptive", "rush"])
-    parser.add_argument("--style", choices=["charge", "builder"])
+    parser.add_argument("--style", choices=["charge", "builder", "armor"])
     parser.add_argument("--seed", type=int, default=127)
     parser.add_argument("--swap", action="store_true", help="put the UEF pilot in seat two")
     parser.add_argument("--front", action="store_true", help="8v8 with two charge pilots and 14 in-sim bots")
@@ -146,6 +165,8 @@ if __name__ == "__main__":
     rules.add_argument("--march", action="store_true", help="use the shared commander walk cycle")
     rules.add_argument("--rally", action="store_true", help="use the commander deployment phase")
     args = parser.parse_args()
+    if args.style == "armor" and (not args.march or args.allies or args.front):
+        parser.error("The two-player armor regression uses --march")
     standard = args.rally or args.march
     if standard and "d" in (args.pair or ""):
         parser.error("Rally and March use standard seats on the valley map")

@@ -10,16 +10,18 @@ const pair=process.argv[2]??'ii';
 const rally=process.argv.includes('rally');
 const march=process.argv.includes('march');
 const raid=process.argv.includes('raid');
+const armor=process.argv.includes('armor');
 const engage=process.argv.includes('engage');
 const solo=process.argv.includes('bot');
 const front=process.argv.includes('front');
 const teams=front || process.argv.includes('teams');
+if(armor) assert.ok(march && solo && !teams && !engage);
 if(march) assert.ok(!rally && !pair.includes('d'));
 if(raid) assert.ok(!solo && !teams && !engage);
 if(rally) assert.ok(!raid && !engage && !pair.includes('d'));
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
-const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',raid?'2550':'1850','--pace',raid?'32':'26',...(rally?['--rally']:march?['--march']:[]),...(solo?['--bot','2']:[]),...(front?['--front']:teams?['--allies','adaptive']:[])],
+const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',raid || armor?'2550':'1850','--pace',raid?'32':'26',...(rally?['--rally']:march?['--march']:[]),...(solo?['--bot','2']:[]),...(armor?['--style','armor']:[]),...(front?['--front']:teams?['--allies','adaptive']:[])],
   {stdio:['ignore','pipe','inherit']});
 const done=once(child,'close');
 const lines=createInterface({input:child.stdout})[Symbol.asyncIterator]();
@@ -98,6 +100,12 @@ try {
   await mapClick(one,64,'left',battleZ);
   await one.waitForTimeout(1300);
   await one.screenshot({path:run+'/approach.png'});
+  if(armor) {
+    await mapClick(one,69,'left',66);
+    await one.waitForFunction(()=>document.querySelector('#time').textContent>='01:04');
+    await one.screenshot({path:run+'/tanks.png'});
+    await mapClick(one,64,'left');
+  }
   await one.locator('#enemy').waitFor({state:'visible',timeout:16000});
   await one.mouse.move(640,400);
   if(rally) {
@@ -148,7 +156,7 @@ try {
   const report=JSON.parse(await readFile(run+'/report.json','utf8'));
   if(march) assert.equal(report.map,front?'marchfront':'march');
   if(rally) assert.equal(report.map,front?'rallyfront':'rally');
-  assert.equal(report.commands,raid?8:2);
+  assert.equal(report.commands,raid?8:armor?7:2);
   if(engage || raid) {
     for(const side of ['offer','answer'].slice(0,pages.length)) {
       const commands=(await readFile(run+'/'+side+'/view.jsonl','utf8')).trim().split('\n')
@@ -159,7 +167,15 @@ try {
   }
   assert.equal(report.bots??0,front?14:teams?2:0);
   assert.equal(report.winner,1);
-  if(solo) assert.equal(report.pilots[2].decisions[0].reason,'advance');
+  if(armor) {
+    assert.deepEqual(report.pilots[2].decisions.map(d=>d.reason),
+      ['base','reinforce','reinforce','sortie','sortie','advance']);
+    const frames=(await readFile(run+'/offer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);
+    assert.ok(frames.some(view=>view.contacts.some(c=>c[1]==='ual0201')));
+    const enemy=frames.findIndex(view=>view.contacts.some(c=>c[1]==='ual0001'));
+    const hit=frames.findIndex(view=>view.own.some(u=>u[5]<u[6]));
+    assert.ok(hit>0 && hit<enemy);
+  } else if(solo) assert.equal(report.pilots[2].decisions[0].reason,'advance');
   assert.equal(report.ticks,report.decided+2);
   assert.equal(report.ended,true);
   assert.equal(report.differences,0);

@@ -35,10 +35,11 @@ def mounts(path):
 
 def exercise(installs, pair, game, mode):
     quarry = mode in ("quarry", "armor")
-    front = mode == "rallyfront"
-    allies = "rush" if quarry or front else "adaptive" if mode == "rally" else None
+    front = mode in ("rallyfront", "marchfront")
+    allies = "rush" if quarry or front else "adaptive" if mode in ("rally", "march") else None
     folders = run(pair, game, True, allies, quarry=quarry, installs=installs,
-                  armor=mode == "armor", siege=mode == "siege", rally=front or mode == "rally", front=front)
+                  armor=mode == "armor", siege=mode == "siege", rally=mode.startswith("rally"),
+                  march=mode.startswith("march"), front=front)
     for i, folder in enumerate(folders):
         receipt = json.loads((folder / "receipt.json").read_text())
         if not (receipt["peer_confirmed"] and not receipt["desync_reports"] and receipt["ending"]):
@@ -64,6 +65,7 @@ def main():
     parser.add_argument("--compare", type=Path, metavar="GAME", help="also play mixed matches in both directions")
     parser.add_argument("--armor", action="store_true", help="include tank combat and all sixteen replay views on Quarry")
     parser.add_argument("--combat", action="store_true", help="also test Siege, Rally 2v2 and Rally Front 8v8")
+    parser.add_argument("--march", action="store_true", help="exercise the March 2v2 and 8v8 variants")
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     (ROOT / ".runs").mkdir(exist_ok=True)
@@ -75,12 +77,18 @@ def main():
     installs = (temp / "Player One", temp / "Player Two")
     for dest in installs:
         install(archive, args.build.resolve(), dest)
-    for pair in (["ii", "ir", "ri", "id", "di"] if args.compare else ["ii"]):
-        modes = ["armor" if args.armor else "quarry"]
+    pairs = ["ii", "ir", "ri"] if args.compare else ["ii"]
+    march_only = args.march and not (args.combat or args.armor)
+    if args.compare and not march_only:
+        pairs.extend(["id", "di"])
+    for pair in pairs:
+        modes = [] if march_only else ["armor" if args.armor else "quarry"]
         if "d" in pair:
             modes = ["duel"]
         elif args.combat:
             modes.extend(["siege", "rally", "rallyfront"])
+        if args.march and "d" not in pair:
+            modes.extend(["march", "marchfront"])
         for mode in modes:
             print(f"Testing {mode} on {pair}", flush=True)
             report["results"].append(exercise(installs, pair, args.compare, mode))
