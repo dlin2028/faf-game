@@ -274,3 +274,51 @@ angles, movement to distant jobs, interruption, assistance and adjacency
 bonuses are unverified. The preview snaps to a grid. The engine decides
 whether the site is buildable. Other structures and builder types are
 unavailable.
+
+## Installed AI benchmarks
+
+Both benchmarks require a local reference installation. They run the installed
+army logic with the original engine executables. These are separate from
+Basin Duel and do not demonstrate independent AI compatibility.
+
+Build the native targets in your own engine checkout. Adjust the build path
+as needed. Use `--reference /path/to/game` for a different installation.
+
+```sh
+cmake --build ../scfa-re/build/macos-clang-arm64-release --target headless server
+python3 tools/reference_ai.py
+python3 tools/reference_ai.py --personality adaptive --seed 127 --last 680
+python3 tools/reference_ai.py --map scmp_008 --personality rush --seed 311 --last 680
+python3 tools/bot_game.py --opening 680
+python3 tools/bot_game.py --map scmp_001 --seed 127
+python3 tools/bot_game.py
+```
+
+* `reference_ai.py` runs two networked command sources and two additional
+  native bots. It verifies both wire captures through the requested tick,
+  resimulates both recordings from each bot's perspective and compares
+  every observation. Each bot must complete a building. The first three
+  runs check the openings on SCMP_001 and SCMP_008.
+* `bot_game.py` runs the dedicated server offline with AI armies only.
+  The default Delta map uses sixteen start positions, four mass deposits
+  per base and two teams of eight. The first army uses Adaptive and the
+  other fifteen use Rush. A stock map selects a 1v1. You can change the
+  seed, faction pair and personalities. The server produces the reference
+  recording. A separate headless process resimulates it, checking every
+  server digest and the order, tick and outcome of each result. A time
+  limit fails the full test. Only the explicit `--opening` mode accepts
+  an early stop. See `verified.json` in the printed run directory.
+* The headless Lua hook in `interop/headless` leaves out D3D texture
+  prefetch requests. Those requests otherwise interrupt the installed
+  startup hook that loads AI plans. An unrelated user-interface warning
+  about `GetPreference` in SessionInit remains. The offline server also
+  uses `interop/finish` to signal game over when the installed script
+  publishes victory or draw. Without that signal the server keeps
+  simulating after the last result. Neither hook edits installed files.
+
+For a regression against previously measured outcomes, run
+`python3 tests/ai_games.py`. It checks the winning armies, length and
+SHA-256 of the complete server digest file after replay verification.
+Use `--map delta` for the 8v8 test alone. On the tested build, Delta
+ended at tick 17,082 with all eight Aeon armies victorious. SCMP_001
+ended at tick 15,545 with a UEF victory.

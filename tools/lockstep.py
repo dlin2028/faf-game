@@ -27,17 +27,20 @@ def require(condition, what):
         raise ValueError(what)
 
 
-def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive'):
-    """The first two slots are command sources. Additional armies alternate teams."""
+def match(scenario, seed, factions=(1, 2), bots=0, personality='adaptive', *, ai_lead=None):
+    """Alternate teams. ai_lead gives the first army a profile in an all-AI game."""
     require(re.fullmatch(r'[a-z0-9_]+', scenario), 'invalid map identifier')
     require(personality in ('easy', 'adaptive', 'rush'), 'unknown personality')
+    require(ai_lead in (None, 'easy', 'adaptive', 'rush'), 'unknown army 1 personality')
     slots = []
     for n in range(1, 3 + bots):
-        controller = (f"Human=true, OwnerID='{1000+n}'" if n <= 2
-                      else f"Human=false, AIPersonality='{personality}'")
+        color = (n-1) % 8 + 1
+        profile = ai_lead if n == 1 and ai_lead else personality
+        controller = (f"Human=true, OwnerID='{1000+n}'" if n <= 2 and not ai_lead
+                      else f"Human=false, AIPersonality='{profile}'")
         slots.append(f"""    [{n}]={{PlayerName='Pilot{n}', {controller}, StartSpot={n},
-       Team={2+(n-1)%2}, Faction={factions[(n-1)%len(factions)]}, ArmyColor={n},
-       PlayerColor={n}, Civilian=false, Ready=true}},""")
+       Team={2+(n-1)%2}, Faction={factions[(n-1)%len(factions)]}, ArmyColor={color},
+       PlayerColor={color}, Civilian=false, Ready=true}},""")
     return f"""MatchSeed = {seed}
 MatchConfig = {{
   Observers={{}}, GameMods={{}},
@@ -162,12 +165,16 @@ def histories(sums, last, closing=None):
     return result
 
 
+def check_sim(path):
+    sim = path.read_text(errors='replace')
+    require(not re.search(r'SCR_LuaDoFileConcat:.*failed|Script module .* is not defined|Failed to run .*? script|Fault running lua|Fault in file /lua/RuleInit|Fault in lua|BeginSession\(\) choked|Error calling|blew up', sim),
+            f'{path}: runtime Lua failure')
+
+
 def audit_peer(p, i, last, seed, armies, interactive, closing=None):
     trace = digests(p / 'digests', last)
     log = (p / 'stdout').read_text()
-    sim = (p / 'sim.log').read_text(errors='replace')
-    require(not re.search(r'SCR_LuaDoFileConcat:.*failed|Script module .* is not defined|Failed to run .*? script|Fault running lua|Fault in file /lua/RuleInit|Fault in lua|BeginSession\(\) choked|Error calling', sim),
-            f'{p}: runtime Lua failure')
+    check_sim(p / 'sim.log')
     reports = int(re.search(r'desync-reports=(\d+)', log)[1])
     require('crash=False' in log and 'timeout=True' not in log, f'{p}: abnormal end')
     require([int(r['beat']) for r in table(p / 'shown')] == list(range(last+1)), 'lost tick')
@@ -352,6 +359,8 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
             child.wait()
     report = audit(run, last, seeds, 2+bots, bool(controls))
     report.update(interactive=bool(controls), map=scenario, pair=roles, negotiated=negotiate, seeds=seeds, factions=factions)
+    if bots:
+        report.update(bots=bots, personality=personality)
     if negotiate:
         for n, name in enumerate(('offer', 'answer')):
             verify_peer_opening(run/name, n, roles, raw)
