@@ -1670,6 +1670,42 @@ schedules, factory choices, guard formation, commander alerts and reserve
 jobs are partial implementations. The Rush match exercises Aeon Skipper
 production through 78 percent completion. Its rollout and gun are unverified.
 
+### Rush with the factions reversed
+
+At seed 311, Aeon starts on the left and UEF on the right. All sixteen
+armies use Rush. Watch locally with `ii` or use `ir` or `ri` with the
+reference files on one peer.
+
+```sh
+python3 tools/play.py --pair ii --watch marchfront --allies rush --factions 2 1 --seed 311
+python3 tests/reversed_front.py
+python3 tests/reversed_front.py --server /path/to/server
+node tests/native_browser.mjs ii marchfront reversed
+```
+
+[Watch the independent match](docs/reversed.mp4)
+
+![Aeon base during the reversed Rush match](docs/reversed.png)
+
+The UEF commander's pod staging category affects movement around
+engineers. Adding it resolved the first checksum difference at tick
+1,073. The second UEF land factory starts at (75.5, 56.5) on tick
+1,395. A commander responding to an earlier alarm advances from
+(81.5, 68.2) at tick 1,519 to (65.9, 58.5) by tick 2,002.
+
+The Aeon commander salvages wreckage as the base comes under fire.
+Reclaimed mass rises from 52.1 to 84.2 between ticks 1,475 and 1,480.
+A generator explosion kills a Fitter at full health on tick 1,751.
+The Aeon commander has 36 HP on tick 2,875 and dies one tick later.
+UEF wins on tick 2,877 with 9,293 HP left on its lead commander.
+
+The regression checks all 2,879 live ticks in each of the four pairings,
+including the opening and closing ticks. It verifies all sixteen army
+views in both replays and compares the gameplay checksums with a trace
+from the unmodified reference server. The mixed runs needed the final
+two checksums in one direction and one in the other from the overlapping
+peer logs because one recording closed early in each match.
+
 ## March Front with sixteen native Adaptive bots
 
 At seed 91, Aeon defeats UEF on tick 4,152. Both sides simulate all
@@ -1813,9 +1849,8 @@ hangar starts a sixth engineer while that factory is 76% complete.
 
 ### Remaining March Front gaps
 
-The reversed Rush pairing on seed 311 (Aeon vs UEF) diverged on tick 1,073
-in offline replay. The original match ended at tick 2,877. The successful
-lineups cover specific production choices, firing angles and alarm timing.
+The successful lineups cover specific production choices, firing angles
+and alarm timing.
 Other seeds, arbitrary orders, wider artillery use and standard annihilation
 games still need validation.
 

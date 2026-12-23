@@ -107,10 +107,18 @@ end
 function BreakUp(unit,bp,excess)
     if bp.BlueprintId=='uel0106' then fall(unit,bp,excess) end
     local delay=.5*Random()
-    coroutine.yield(math.max(2,math.floor(delay*10)))
+    -- A generator's blast follows the killing blow by two ticks. It
+    -- can ignite its neighbors before the randomly delayed wreck.
+    local wait=math.max(2,math.floor(delay*10))
+    if EntityCategoryContains(categories.ENERGYPRODUCTION,unit) and excess<1 then
+        coroutine.yield(2)
+        if unit:BeenDestroyed() then return end
+        DamageArea(unit,unit:GetPosition(),2,250,'Normal',true,false)
+        if wait>2 then coroutine.yield(wait-1) end
+    else
+        coroutine.yield(wait)
+    end
     if unit:BeenDestroyed() then return end
-    -- A generator hit by ordinary fire can ignite its neighbors before
-    -- the wreck materializes. A lethal commander blast leaves no hull.
     local structure=EntityCategoryContains(categories.STRUCTURE,unit)
     -- A factory begins collapsing even if its unfinished scaffold will
     -- decay before the second explosion.
@@ -118,9 +126,7 @@ function BreakUp(unit,bp,excess)
         if EntityCategoryContains(categories.FACTORY,unit) then
             collapse(unit,bp)
             if unit:BeenDestroyed() then return end
-        elseif EntityCategoryContains(categories.ENERGYPRODUCTION,unit) then
-            DamageArea(unit,unit:GetPosition(),2,250,'Normal',true,false)
-        elseif not EntityCategoryContains(categories.MASSEXTRACTION,unit) then
+        elseif not EntityCategoryContains(categories.MASSEXTRACTION+categories.ENERGYPRODUCTION,unit) then
             unit:Destroy()
             return
         end

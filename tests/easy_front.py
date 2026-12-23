@@ -1,8 +1,6 @@
 """Verify artillery, recovery and commander loss in a complete Easy 8v8 battle."""
 
-import json
-
-from march_battle import require, run_battle
+from march_battle import require, run_battle, sample_frames
 
 # Measured on the unmodified server at revision 3b137b2cb with the original game.
 LAST = 4089
@@ -10,16 +8,7 @@ GAMEPLAY = "59bd12f23859202a7fad028660bb25df01fcbae84a10a5b9d4ff5307a4923c4c"
 
 
 def samples(peer, army, ticks):
-    frames = {}
-    with (peer / f"army{army - 1}/view.jsonl").open() as stream:
-        next(stream)
-        for tick in range(max(ticks) + 1):
-            line = next(stream)
-            if tick in ticks:
-                frame = json.loads(line)
-                require(frame["beat"] == tick, "wrong replay frame")
-                frames[tick] = frame["own"]
-    return frames
+    return {t: f["own"] for t, f in sample_frames(peer, army, ticks).items()}
 
 
 def check(peer):

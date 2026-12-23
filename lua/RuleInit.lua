@@ -40,11 +40,16 @@ for i, c in ipairs(Commanders) do
         Physics={MotionType='RULEUMT_None', BuildOnLayerCaps={LAYER_Land=true}, FlattenSkirt=true,
                  SkirtOffsetX=-0.5, SkirtOffsetZ=-0.5, SkirtSizeX=2, SkirtSizeZ=2},
     }
+    -- The UEF commander hosts engineering pods. The engine also uses
+    -- this capability when finding an exit through moving allies.
+    local roles={'ALLUNITS','RECLAIM','PATROLHELPER','LAND','MOBILE','COMMAND','REPAIR',
+                 'SELECTABLE','ENGINEER','CONSTRUCTION','VISIBLETORECON'}
+    if i==1 then table.insert(roles,'PODSTAGINGPLATFORM') end
     RegisterUnitBlueprint {
         BlueprintId=c.id, Weapon=battery(i), Display={MeshBlueprint=mesh, UniformScale=scale},
         AI={TargetBones=i<3 and {'Head','Right_Arm_B01','Left_Arm_B01','Torso','Left_Leg_B01','Right_Leg_B01'} or {}},
         Source='/lua/commanders.lua',
-        Categories={'ALLUNITS','RECLAIM','PATROLHELPER','LAND','MOBILE','COMMAND','REPAIR','SELECTABLE','ENGINEER','CONSTRUCTION','VISIBLETORECON'},
+        Categories=roles,
         Defense={ArmorType="Pilot", SurfaceThreatLevel=75, EconomyThreatLevel=5, MaxHealth=c.hull, Health=c.hull, RegenRate=c.regen},
         Economy={StorageMass=650, StorageEnergy=4000, BuildRate=10, MaxBuildDistance=10, NaturalProducer=true,
                  BuildableCategory={'GENERATOR'..i, 'INDUSTRY'..i},

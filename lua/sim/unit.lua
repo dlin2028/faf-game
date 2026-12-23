@@ -48,7 +48,8 @@ local function assemble(site, builder, width, height, depth)
     local assist=site.markers~=nil
     local p, b = site:GetPosition(), builder:GetPosition()
     local dx, dz = b[1]-p[1], b[3]-p[3]
-    if math.abs(dx) > math.abs(dz) then
+    -- The face nearest a diagonal approach depends on both dimensions.
+    if width*math.abs(dx) > depth*math.abs(dz) then
         dx, dz = dx > 0 and 1 or -1, 0
     else
         dx, dz = 0, dz > 0 and 1 or -1
@@ -518,6 +519,12 @@ function methods:OnDecayed()
 end
 
 function methods:OnDestroy()
+    -- A builder reclaimed at work can disappear without OnStopBuild.
+    if self.tips then
+        for _,tip in ipairs(self.tips) do
+            if not tip:BeenDestroyed() then tip:Destroy() end
+        end
+    end
     if self.railLight and not self.railLight:BeenDestroyed() then self.railLight:Destroy() end
     if self.product and not self.product:BeenDestroyed() and self.product:GetFractionComplete()<1 then
         self.product:Destroy()
@@ -525,6 +532,10 @@ function methods:OnDestroy()
     if self.welder then self.welder:Destroy() end
     if self.branches then foundry.Disconnect(self) end
     if self.captureSound then self.captureSound:Destroy() end
+    if self.reclaimFirst and self.reclaimSound then
+        self.reclaimSound:Destroy()
+        self.reclaimSound=nil
+    end
     if self.motor then self.motor:Destroy() end
     if self.loop then self.loop:Destroy() end
     if self.sound then self.sound:Destroy() end
@@ -578,11 +589,10 @@ local function credit(killer,loss)
 end
 
 function methods:OnKilled(instigator,kind,excess)
-    credit(instigator,self)
-    -- A loss leaves a decaying warning at the victim, scaled to the
+    -- A mobile loss leaves a decaying warning at the victim, scaled to the
     -- current surface threat in the attacker's sector.
     local brain=self:GetAIBrain()
-    if instigator and not instigator:BeenDestroyed() and not ScenarioInfo.ArmySetup[brain.Name].Human then
+    if instigator and not instigator:BeenDestroyed() and EntityCategoryContains(categories.MOBILE,self) and not ScenarioInfo.ArmySetup[brain.Name].Human then
         local level=brain:GetThreatAtPosition(instigator:GetPosition(),0,true,'AntiSurface')
         brain:AssignThreatAtPosition(self:GetPosition(),level*.5,level>0 and .1 or .01,'AntiSurface')
     end
@@ -592,6 +602,7 @@ function methods:OnKilled(instigator,kind,excess)
         self.sound:Destroy()
         self.sound=nil
     end
+    credit(instigator,self)
     self:DisableIntel('Omni')
     if EntityCategoryContains(categories.SCOUT,self) then self:DisableIntel('Radar') end
     local bp = self:GetBlueprint()
@@ -732,6 +743,9 @@ end
 
 function methods:OnStopReclaim()
     local target=self.scrapping
+    -- A motor still active on release outlives later reclaim sounds.
+    -- The order of destruction affects the final tick of both anchors.
+    if self.motor then self.reclaimFirst=true end
     self.scrapping=nil
     local pending=self.projects
     -- Reaching the end of a reclaim and receiving a defense order can

@@ -1,4 +1,9 @@
 local methods = {}
+-- Remove the wreck from this tick's entity list at the end of a
+-- reclaim. The engine alone would defer removal to the next tick.
+function methods:OnKilled() self:Destroy() end
+function methods:OnReclaimed() self:Destroy() end
+
 function methods:OnDamage(source, amount)
     -- The physical marker for a deposit survives explosions. Only the
     -- extractor above it can be destroyed.

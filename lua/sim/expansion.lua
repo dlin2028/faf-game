@@ -393,6 +393,7 @@ local function dispatch(brain,unit,spec)
     end)
 end
 
+local RECLAIM=19
 local function reserveYard(brain,unit,id,at,delay)
     unit.reserved=GetGameTick()
     unit.towerPlan=id
@@ -403,10 +404,13 @@ local function reserveYard(brain,unit,id,at,delay)
     brain:BuildStructure(unit,id,at,false)
     if delay then coroutine.yield(60) end
     if delay and (unit:BeenDestroyed() or unit:IsUnitState('Building')) then return end
+    -- Inspect the queue before continueBuild replaces it. A reclaim
+    -- already schedules its own path check, even if the target is gone.
+    local prior=delay and unit:GetCommandQueue()[1]
     continueBuild(brain,unit,id)
     if delay then
-        -- Finishing a reclaim already schedules its own path check.
-        if not unit.cleared and table.getn(unit:GetCommandQueue())>0 then
+        local order=unit:GetCommandQueue()[1]
+        if not unit.cleared and order and prior and prior.commandType~=RECLAIM then
             ForkThread(continueBuild,brain,unit,id)
         end
         coroutine.yield(5)
@@ -423,7 +427,10 @@ end
 local function reserveNearby(brain,worker,id,inner)
     local here=worker:GetPosition()
     local slots={{'Workshop'},{-1,4,0},{-3,4,0},{-1,-8,0},{7,0,0}}
-    if not inner then table.insert(slots,{9,2,0}) end
+    if not inner then
+        table.insert(slots,{9,2,0})
+        table.insert(slots,{3,6,0})
+    end
     local pos=brain:FindPlaceToBuild('Workshop',id,{slots},true,worker,nil,here[1],here[3])
     if not pos then return false end
     reserveYard(brain,worker,id,{here[1]+pos[1],here[3]+pos[2],0},false)
@@ -497,7 +504,7 @@ local function workshop(brain,unit,id,reserve)
         local at=brain:FindPlaceToBuild('Workshop',id,{slots},false,unit)
         if at then return reserveYard(brain,unit,id,at,not reserve) end
     end
-    local slots={{'Workshop'},{-1,-8,0},{-3,-8,0},{-1,8,0},{7,0,0},{-9,0,0},{-3,-12,0},{13,2,0}}
+    local slots={{'Workshop'},{-1,-8,0},{-3,-8,0},{-1,8,0},{7,0,0},{-9,0,0},{-3,-12,0},{13,2,0},{3,6,0}}
     if reserve and brain:GetCurrentUnits(categories.FACTORY)>0 then table.insert(slots,2,{-3,4,0}) end
     local offset=brain:FindPlaceToBuild('Workshop',id,{slots},true,unit,nil,here[1],here[3])
     if offset then
@@ -535,7 +542,10 @@ local function defend(brain,unit,spec)
     if easy and addHangar(brain) then
         return chooseYard(brain,unit,{spec.air})
     end
-    if mass>1.5 and energy>1.1 and not easy and (CanRetry(brain) or brain.advanceParties) then
+    -- Keep the only remaining worker on home defense.
+    local lone=brain.advanceParties and brain:GetCurrentUnits(categories.FACTORY)>0 and
+               brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)==1
+    if mass>1.5 and energy>1.1 and not easy and not lone and (CanRetry(brain) or brain.advanceParties) then
         return chooseYard(brain,unit,brain.buildPriority==100 and {spec.land} or {spec.land,spec.air})
     end
     if needsPower(brain) then
@@ -693,6 +703,9 @@ standby=function(brain,unit,spec,retry)
                brain:GetEconomyIncome('ENERGY')>15 and brain:GetCurrentUnits(categories.RADAR)==0 then
             tower(brain,unit,spec.radar,false,true)
             return
+        elseif not retry and m>=1 and e>1.05 and table.getn(brain:GetListOfUnits(categories.FACTORY,false))>2 then
+            tower(brain,unit,spec.flak,false,true)
+            return
         elseif m>(retry and 1.1 or 1.5) and e>1.1 and (retry=='radar' or brain:GetCurrentUnits(categories.FACTORY)<2) then
             local function evaluate()
                 local landOnly=brain.reservingAir or retry=='radar'
@@ -783,10 +796,18 @@ function Deploy(unit,station)
         local radar=homeRadar or brain.advanceParties==1 and brain.basePriority==100 and
                     brain.buildPriority==98 and mass>1.5 and energy>1.5 and energy<2
         local expanding=not easy and table.getn(brain:GetListOfUnits(categories.FACTORY,false))>2
-        local buildingYard=brain.advanceParties==1 and not HasSurplus(brain) and
+        -- A forward worker still building can support another yard.
+        -- Include engineers who are absent from the home garrison.
+        local assisting=false
+        if not easy and mass>1.1 and energy>1.1 and not expanding and brain.advanceParties==1 then
+            for _,worker in ipairs(brain:GetListOfUnits(categories.ENGINEER-categories.COMMAND,false)) do
+                if worker.underway then assisting=true break end
+            end
+        end
+        local buildingYard=not assisting and brain.advanceParties==1 and not HasSurplus(brain) and
                            table.getn(brain:GetListOfUnits(categories.FACTORY,false))>1
         local flak=(yards>1 or buildingYard or expanding) and mass>.8 and energy>1.05
-        local moreYards=yards<2 and ((not easy or yards==0) and HasSurplus(brain) or easy and addHangar(brain)
+        local moreYards=yards<2 and ((not easy or yards==0) and (assisting or HasSurplus(brain)) or easy and addHangar(brain)
             or (not easy and not brain.advanceParties and yards==1 and mass>1.1 and energy>1.2 and CanRetry(brain)))
         if not easy and station.delivered>=3 and vacant(brain) then
             local plans={task}
@@ -833,6 +854,14 @@ function Deploy(unit,station)
         end
     end
     ForkThread(restock,station,brain,spec,(explore and engineer) or recon or EntityCategoryContains(categories.BOT,unit))
+end
+
+-- After a capture the base can run short of power even when a
+-- completed reclaim temporarily pushes mass income above demand.
+function PowerShortfall(brain)
+    if not brain.samples then return false end
+    local m,e=efficiency(brain)
+    return m>.8 and e>.5 and e<1.25
 end
 
 function NeedsPower(brain)

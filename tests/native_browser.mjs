@@ -11,8 +11,9 @@ const scenario=process.argv[3]??'firstblood';
 const quarry=scenario==='quarry', front=scenario==='marchfront';
 const adaptive=process.argv[4]==='adaptive';
 const easy=process.argv[4]==='easy';
-if (process.argv[4]) assert.ok(front && (adaptive || easy),'expected marchfront adaptive or easy');
-const options=easy?['--allies','easy','--seed','841']:adaptive?['--allies','adaptive','--seed','91']:[];
+const reversed=process.argv[4]==='reversed';
+if (process.argv[4]) assert.ok(front && (adaptive || easy || reversed),'expected marchfront adaptive, easy or reversed');
+const options=reversed?['--factions','2','1','--seed','311']:easy?['--allies','easy','--seed','841']:adaptive?['--allies','adaptive','--seed','91']:[];
 const browser=await chromium.launch({channel:'chrome',headless:true,
   args:process.platform==='darwin'?['--enable-gpu','--use-angle=metal']:['--enable-gpu']});
 const child=spawn('python3',['-u','tools/play.py','--pair',pair,'--no-open','--last',adaptive || easy?'4400':front?'3600':'1300',
@@ -90,9 +91,9 @@ try {
     await page.keyboard.press('Space');
     await at('04:38');
     await page.mouse.wheel(0,290);
-    await at('05:00');
+    await at(reversed?'04:40':'05:00');
     await page.screenshot({path:run+'/clash.png'});
-    await at('05:28');
+    await at(reversed?'04:46':'05:28');
     await page.screenshot({path:run+'/last-stand.png'});
     if(easy) {
       await page.locator('#switch').click();
@@ -135,7 +136,7 @@ try {
   assert.equal(report.map,scenario);
   assert.equal(report.native_ai,16);
   assert.equal(report.commands,0);
-  assert.equal(report.decided,quarry?898:easy?4089:adaptive?4152:front?3405:1115);
+  assert.equal(report.decided,quarry?898:reversed?2877:easy?4089:adaptive?4152:front?3405:1115);
   assert.equal(report.ended,true);
   assert.equal(report.differences,0);
   assert.deepEqual(report.desync_reports,[0,0]);

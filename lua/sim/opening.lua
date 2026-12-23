@@ -63,10 +63,19 @@ local function restart(brain,unit,spec,continuing,followup)
         end
         local job={id=jobs[Random(1,table.getn(jobs))],at=at}
         ForkThread(function()
+            if followup=='contested' then obstructed(brain,unit,at) end
             brain:BuildStructure(unit,job.id,at,false)
             unit.projects={list={job},brain=brain,assigned=GetGameTick(),power=spec}
             unit.advance(unit)
         end)
+    end
+    if followup=='contested' then
+        coroutine.yield(10)
+        while possible() and not unit.projects do
+            if industry.PowerShortfall(brain) then buildPower() return end
+            coroutine.yield(50)
+        end
+        return
     end
     local released=followup~='interrupted' and brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
     if easy and released and possible() and factoryReady() and industry.NeedsPower(brain) then
@@ -75,7 +84,8 @@ local function restart(brain,unit,spec,continuing,followup)
     end
     if not continuing and not released then coroutine.yield(followup=='interrupted' and 11 or 10) end
     local recovery=not followup and not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain)
-    if recovery and ((not brain.outpost and brain.buildPriority~=100) or brain:GetCurrentUnits(categories.FACTORY)>1) then
+    local favorPower=brain.buildPriority==99 or (not brain.outpost and brain.buildPriority~=100)
+    if recovery and (favorPower or brain:GetCurrentUnits(categories.FACTORY)>1) then
         buildPower()
         return
     end
@@ -204,8 +214,51 @@ local function danger(brain,p)
     for _,v in ipairs(brain:GetUnitsAroundPoint(categories.MOBILE*categories.LAND,p,10,'Enemy')) do
         if EntityCategoryContains(categories.SCOUT+categories.COMMAND,v) then return true end
     end
-    return brain:GetNumUnitsAroundPoint(categories.FACTORY,p,10,'Enemy')>0 and
+    return brain:GetNumUnitsAroundPoint(categories.STRUCTURE,p,10,'Enemy')>0 and
         brain:GetNumUnitsAroundPoint(categories.ENGINEER,p,10,'Enemy')==0
+end
+
+-- A commander who has lost every generator can return to power
+-- production after clearing a raider. Keep the six-tick build survey
+-- aligned with the previous job. A failed income check starts a new
+-- thread for the slower reassignment cycle.
+local function restorePower(brain,unit,spec,assigned)
+    local origin=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    local at={origin[1],origin[3]+3,0}
+    local pos={at[1],0,at[2]}
+    local industry=import('/lua/sim/expansion.lua')
+    local jobs={spec.generator}
+    local function place(id)
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
+        id=id or jobs[Random(1,table.getn(jobs))]
+        IssueClearCommands({unit})
+        obstructed(brain,unit,at)
+        brain:BuildStructure(unit,id,at,false)
+        IssueClearCommands({unit})
+        if unit:CanPathTo(pos) and not obstructed(brain,unit,at) and not danger(brain,pos) then
+            brain:BuildStructure(unit,id,at,false)
+        end
+    end
+    local function attempt(waiting)
+        while not unit:BeenDestroyed() and not unit.projects and unit:GetHealth()>0 do
+            coroutine.yield(waiting and 50 or 7-math.mod(GetGameTick()-assigned-4,6))
+            if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects or not unit:IsIdleState() then return end
+            if industry.NeedsPower(brain) or industry.PowerShortfall(brain) then
+                -- The reassignment picks before placement. The fast
+                -- queue selects its job on the placement pass itself.
+                local choice=waiting and jobs[Random(1,table.getn(jobs))]
+                ForkThread(place,choice)
+                waiting=false
+            else
+                if not waiting then
+                    IssueClearCommands({unit})
+                    ForkThread(attempt,true)
+                end
+                return
+            end
+        end
+    end
+    attempt(false)
 end
 
 -- A scout in the yard interrupts the replacement order. Check for idle
@@ -214,6 +267,13 @@ end
 local function resurvey(brain,unit,site,spec,assigned,occupied)
     local jobs=brain.buildPriority==100 and {spec.air} or {spec.land,spec.air,spec.land}
     local p={site[1],0,site[2]}
+    assigned=assigned or GetGameTick()
+    local denied=not occupied and brain:GetCurrentUnits(categories.FACTORY)>0 and
+                 brain:GetNumUnitsAroundPoint(categories.ENERGYPRODUCTION,p,10,'Enemy')>0
+    if denied and unit.freeAt and unit.freeAt<GetGameTick() and
+       brain:GetCurrentUnits(categories.ENERGYPRODUCTION)==0 then
+        return restorePower(brain,unit,spec,assigned)
+    end
     local retryAt
     local function survey()
         if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
@@ -268,15 +328,32 @@ local function resurvey(brain,unit,site,spec,assigned,occupied)
                 end
             end
             check()
+            if denied then
+                coroutine.yield(7)
+                if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
+                IssueClearCommands({unit})
+                restart(brain,unit,spec,false,'contested')
+            end
         end)
     end
     local function checkSite()
         unit.lastSurvey=GetGameTick()
-        if occupied or (brain.wasDisplaced and brain.sent) or brain:GetNumUnitsAroundPoint(categories.FACTORY,p,10,'Enemy')>0 then
+        if occupied or (brain.wasDisplaced and brain.sent) or brain:GetNumUnitsAroundPoint(categories.STRUCTURE,p,10,'Enemy')>0 then
             survey()
         else
             ForkThread(survey)
         end
+    end
+    if denied then
+        -- A captured generator blocks the yard. Clear the reservation
+        -- before handing the job back to the economy survey.
+        coroutine.yield(16)
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 or unit.projects then return end
+        IssueClearCommands({unit})
+        coroutine.yield(10)
+        -- Only the first loss of a site opens another survey.
+        if not unit.lastSurvey and not unit:BeenDestroyed() and not unit.projects then checkSite() end
+        return
     end
     if math.mod(GetGameTick()+1-assigned,6)==3 then
         coroutine.yield(2)
@@ -395,7 +472,11 @@ local function nextProject(unit)
                 end
             else
                 pending.placing=job
-                pending.brain:BuildStructure(unit,job.id,job.at,false)
+                if job.repair and not job.repair:BeenDestroyed() then
+                    IssueRepair({unit},job.repair)
+                else
+                    pending.brain:BuildStructure(unit,job.id,job.at,false)
+                end
             end
             return
         end
@@ -625,15 +706,18 @@ local function surveyDefense(brain,leader)
     while not leader:BeenDestroyed() and leader:GetHealth()>0 do
         coroutine.yield(110)
         if leader:BeenDestroyed() or leader:GetHealth()<=0 then return end
-        if easy then
+        -- Keep old sectors under observation after their last structure falls.
+        do
+            local active={}
             for _,structure in ipairs(brain:GetListOfUnits(categories.STRUCTURE,false)) do
                 local p=structure:GetPosition()
                 local x,z=sector(p[1]),sector(p[3])
                 local key=x..','..z
+                active[key]=true
                 if not sectors[key] then sectors[key]={x,GetSurfaceHeight(x,z),z} end
             end
-            for _,point in pairs(sectors) do
-                if not brain.emergency and brain:GetThreatAtPosition(point,0,true,'Overall')>1 then
+            for key,point in pairs(sectors) do
+                if not brain.emergency and (easy or not active[key]) and brain:GetThreatAtPosition(point,0,true,'Overall')>=1 then
                     ForkThread(monitorSector,brain,point)
                 end
             end
@@ -653,6 +737,10 @@ end
 local alarms={}
 local function aid(brain,leader)
     local site=brain.incursion
+    if not site and brain.garrison and brain.advanceParties and brain.localAlarm and
+       brain.localAlarm[1]>0 and brain.localAlarm[3]>0 then
+        site=brain.localAlarm
+    end
     local emergency=brain.emergency and brain:GetCurrentUnits(categories.FACTORY)>0
     if emergency then site=brain.emergency end
     if not site then return end
@@ -687,7 +775,7 @@ local function aid(brain,leader)
         -- a surface threat and can be redirected during a previous call.
         if leader.responding and not leader.projects and leader:IsIdleState() then leader.responding=nil end
         if available and not leader.responding and not leader.recalled and not leader.projects and (leader:IsIdleState() or brain.sent) and
-           (emergency or brain:GetThreatAtPosition(site,0,true,'AntiSurface')>1) then
+           (emergency or brain:GetThreatAtPosition(site,0,true,'AntiSurface')>0) then
             table.insert(crew,leader)
             if defending then holdPosition=true end
         end
@@ -825,7 +913,15 @@ local function resume(unit, site)
     if unit:BeenDestroyed() or site:BeenDestroyed() then return end
     IssueClearCommands({unit})
     local pos=site:GetPosition()
-    if unit:CanPathTo({pos[1],0,pos[3]}) then IssueRepair({unit},site) end
+    if not unit:CanPathTo({pos[1],0,pos[3]}) then return end
+    local plan=unit.projects
+    if plan and plan.power and plan.placing and obstructed(unit:GetAIBrain(),unit,{pos[1],pos[3]}) then
+        -- Reclaim the intruder before resuming the existing foundation.
+        plan.placing.repair=site
+        table.insert(plan.list,1,plan.placing)
+        return
+    end
+    IssueRepair({unit},site)
 end
 
 -- Stop before resubmitting the project. A first interruption becomes
@@ -930,7 +1026,7 @@ function Alert(brain,unit)
             if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
         end
         unit.recalled=nil
-        if close(unit,26) and brain:GetNumUnitsAroundPoint(categories.LAND-categories.SCOUT,home,range,'Enemy')>0 then
+        if close(unit,26) and brain:GetNumUnitsAroundPoint(categories.LAND*categories.MOBILE-categories.SCOUT,home,range,'Enemy')>0 then
             local site=unit.underway
             local group=brain:MakePlatoon('','')
             brain:AssignUnitsToPlatoon(group,{unit},'Support','None')

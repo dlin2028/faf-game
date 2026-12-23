@@ -11,7 +11,20 @@ from tools.bot_game import bot_game, results
 from tools.lockstep import ROOT, require
 
 
-def run_battle(description, personality, seed, last, gameplay, check):
+def sample_frames(peer, army, ticks):
+    frames = {}
+    with (peer / f"army{army - 1}/view.jsonl").open() as stream:
+        next(stream)
+        for tick in range(max(ticks) + 1):
+            line = next(stream)
+            if tick in ticks:
+                frame = json.loads(line)
+                require(frame["beat"] == tick, "wrong replay frame")
+                frames[tick] = frame
+    return frames
+
+
+def run_battle(description, personality, seed, last, gameplay, check, *, factions=(1, 2)):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument("--pair", choices=("ii", "rr", "ir", "ri"))
@@ -33,7 +46,7 @@ def run_battle(description, personality, seed, last, gameplay, check):
 
     if args.server:
         for role in roles:
-            run = bot_game(args.server, args.reference, "marchfront", seed, (1, 2),
+            run = bot_game(args.server, args.reference, "marchfront", seed, factions,
                            personality, personality, independent=role == "i")
             verify_trace(run, role)
             require(results(run / "out/server.log") == verdicts, "wrong offline army results")
@@ -42,7 +55,7 @@ def run_battle(description, personality, seed, last, gameplay, check):
         inits = [roots[role] / "bin/SupComDataPath.lua" for role in pair]
         run = lockstep.play(
             ROOT / ".runs/basin-peer", inits, "marchfront", seed=seed, bots=14,
-            factions=(1, 2), personality=personality, watch=personality, last=last + 40,
+            factions=factions, personality=personality, watch=personality, last=last + 40,
             pace=7, timeout=120, negotiate=pair[0] != pair[1],
         )
         report = json.loads((run / "report.json").read_bytes())
