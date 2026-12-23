@@ -33,9 +33,12 @@ def mounts(path):
     return [(str(Path(src.replace('\\', '/')).resolve()), dest) for src, dest in rows]
 
 
-def exercise(installs, pair, game, quarry, armor):
-    folders = run(pair, game, True, "rush" if quarry else None, quarry=quarry, installs=installs,
-                  armor=quarry and armor)
+def exercise(installs, pair, game, mode):
+    quarry = mode in ("quarry", "armor")
+    front = mode == "rallyfront"
+    allies = "rush" if quarry or front else "adaptive" if mode == "rally" else None
+    folders = run(pair, game, True, allies, quarry=quarry, installs=installs,
+                  armor=mode == "armor", siege=mode == "siege", rally=front or mode == "rally", front=front)
     for i, folder in enumerate(folders):
         receipt = json.loads((folder / "receipt.json").read_text())
         if not (receipt["peer_confirmed"] and not receipt["desync_reports"] and receipt["ending"]):
@@ -50,7 +53,7 @@ def exercise(installs, pair, game, quarry, armor):
                 raise ValueError(f"unexpected independent search paths in {folder}: {loaded}")
         elif not any(src.endswith("/gamedata/units.scd") for src, _ in loaded):
             raise ValueError(f"reference archives absent in {folder}")
-    return dict(pair=pair, map=receipt["map"], folders=[str(p) for p in folders],
+    return dict(pair=pair, mode=mode, map=receipt["map"], folders=[str(p) for p in folders],
                 ticks=receipt["ticks"], winner=receipt["ending"]["winner"],
                 commands=receipt["commands"], checksums=receipt["checksums"], inputs=receipt["inputs"])
 
@@ -60,6 +63,7 @@ def main():
     parser.add_argument("--build", type=Path, default=ROOT.parent / "scfa-re/build/macos-clang-arm64-release")
     parser.add_argument("--compare", type=Path, metavar="GAME", help="also play mixed matches in both directions")
     parser.add_argument("--armor", action="store_true", help="include tank combat and all sixteen replay views on Quarry")
+    parser.add_argument("--combat", action="store_true", help="also test Siege, Rally 2v2 and Rally Front 8v8")
     args = parser.parse_args()
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     (ROOT / ".runs").mkdir(exist_ok=True)
@@ -72,8 +76,15 @@ def main():
     for dest in installs:
         install(archive, args.build.resolve(), dest)
     for pair in (["ii", "ir", "ri", "id", "di"] if args.compare else ["ii"]):
-        report["results"].append(exercise(installs, pair, args.compare, "d" not in pair, args.armor))
-        (temp / "installed.json").write_text(json.dumps(report, indent=2) + "\n")
+        modes = ["armor" if args.armor else "quarry"]
+        if "d" in pair:
+            modes = ["duel"]
+        elif args.combat:
+            modes.extend(["siege", "rally", "rallyfront"])
+        for mode in modes:
+            print(f"Testing {mode} on {pair}", flush=True)
+            report["results"].append(exercise(installs, pair, args.compare, mode))
+            (temp / "installed.json").write_text(json.dumps(report, indent=2) + "\n")
     print("PASS two fresh installs, native search paths, results and matching receipts")
 
 

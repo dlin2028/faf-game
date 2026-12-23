@@ -11,16 +11,10 @@ local function scatter(unit,bp)
         radius=6+4*Random(), height=10.5+4*Random(), heading=2*math.pi*Random(),
         phase=Random(), sparks=200+150*Random(), smoke=300+300*Random(),
     }
-    -- A light scout sheds one or two pieces. A construction hull
-    -- has a heavier frame and sheds two or three.
-    local draw=Random()
-    -- The smaller UEF engineer needs a higher draw for a third
-    -- fragment. The boundary is estimated from observed wrecks.
-    local cutoff=bp.BlueprintId=='uel0105' and 5/7 or .5
-    local count=draw>cutoff and 3 or 2
-    if EntityCategoryContains(categories.SCOUT,unit) then
-        count=draw>1/3 and 2 or 1
-    end
+    -- Fragment density depends on chassis width. Keep the fractional
+    -- contribution until the end. For example, a 0.7-wide tank needs
+    -- a draw above roughly 0.716 for the third piece.
+    local count=1+math.floor(1.665*bp.SizeX*(1+Random()))
     local ex,ey,ez=bp.SizeX*10,bp.SizeY*10,bp.SizeZ*10
     for i=1,count do
         local x=Random()*bp.SizeX-bp.SizeX/2
@@ -42,6 +36,12 @@ function BreakUp(unit,bp,excess)
     local delay=.5*Random()
     coroutine.yield(math.max(2,math.floor(delay*10)))
     if unit:BeenDestroyed() then return end
+    -- All hulls schedule a death delay, including those caught in the
+    -- final blast. Only light vehicles currently model physical debris.
+    if not EntityCategoryContains(categories.MOBILE-categories.COMMAND,unit) then
+        unit:Destroy()
+        return
+    end
     if excess<1 then
         local p=unit:GetPosition()
         local hull=CreateProp({p[1],GetTerrainHeight(p[1],p[3]),p[3]},Hulk)

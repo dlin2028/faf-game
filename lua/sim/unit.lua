@@ -134,7 +134,7 @@ function methods:OnStartBuild(site)
     self:SetConsumptionPerSecondMass(plan.BuildCostMass / duration * (1-(self.mines or 0)/40))
     self:SetConsumptionPerSecondEnergy(plan.BuildCostEnergy / duration * (1-(self.feeds or 0)/64))
     self:SetConsumptionActive(true)
-    if site:GetBlueprint().Physics.FlattenSkirt and (not site.pad or self:GetBlueprint().BlueprintId==Commanders[1].id) then
+    if site:GetBlueprint().Physics.FlattenSkirt and not site.pad then
         local surface = pavings[Random(1, table.getn(pavings))]
         site.pad = {pattern=surface, turn=Random(1,4)}
     end
@@ -177,6 +177,15 @@ end
 function methods:OnStopBuild(target)
     self.underway=nil
     if target and target:GetFractionComplete()<1 and EntityCategoryContains(categories.FACTORY,target) and not ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Human then
+        -- The first interruption of a UEF scaffold selects a second
+        -- surface treatment in the deferred stop pass. The resume tick
+        -- can have other deaths or construction jobs ahead of it.
+        if self:GetBlueprint().BlueprintId==Commanders[1].id and not target.interrupted then
+            target.interrupted=true
+            ForkThread(function()
+                target.pad={pattern=pavings[Random(1,table.getn(pavings))], turn=Random(1,4)}
+            end)
+        end
         ForkThread(function()
             coroutine.yield(10)
             if not target:BeenDestroyed() then
@@ -405,9 +414,8 @@ function methods:OnKilled(instigator,kind,excess)
     if bp.Defense.ArmorType == 'Pilot' then
         local pulse = ignition(self, bp.BlueprintId == 'ual0001' and Shock or Core)
         ForkThread(release, self, pulse)
-    elseif bp.BlueprintId==Commanders[1].engineer or bp.BlueprintId==Commanders[2].engineer or EntityCategoryContains(categories.SCOUT+categories.DIRECTFIRE,self) then
-        ForkThread(salvage.BreakUp,self,bp,excess or 0)
     end
+    ForkThread(salvage.BreakUp,self,bp,excess or 0)
 end
 
 function methods:OnMotionHorzEventChange(now,old)

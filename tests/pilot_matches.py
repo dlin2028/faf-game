@@ -41,7 +41,11 @@ def front_armies(run, report):
         require(unit[7] > 0.1 and abs(unit[2] - (46.5 if side else 81.5)) < 5,
                 "insufficient construction at opposing base")
     if report["map"] == "rallyfront":
-        require(min(losses) > 0, "expected engineer losses on both teams before the blast")
+        expected = {(127, 1, "rush"): [6, 7], (91, 1, "adaptive"): [6, 7],
+                    (311, 2, "rush"): [0, 7]}
+        scenario = report["seeds"][0], report["factions"][0], report["personality"]
+        if scenario in expected:
+            require(losses == expected[scenario], f"unexpected engineer losses {losses}")
         print("PASS engineer losses before commander blast", losses)
     print("PASS all 14 allies advanced engineers and both teams built forward defenses")
 

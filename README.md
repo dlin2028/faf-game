@@ -318,6 +318,7 @@ python3 tools/play.py --pair ir --rally --front --bot 2
 python3 tests/pilot_matches.py --rally --front
 for pair in ir ri; do
     python3 tests/pilot_matches.py --rally --front --pair "$pair" --allies adaptive --seed 91
+    python3 tests/pilot_matches.py --rally --front --pair "$pair" --swap --seed 311
 done
 python3 tests/lan_match.py --rally --front --pair ri
 node tests/duel_browser.mjs ir rally bot front
@@ -328,10 +329,16 @@ the UEF team lost six engineers and Aeon lost seven before the commander
 blast. UEF won on tick 1,426. Both recordings reproduced all 1,428 ticks
 from each of the sixteen perspectives. The commander construction arm
 and the native gun share a torso bearing. The independent rigs include
-both sets of pivots. The debris count for a UEF engineer uses an estimated
-threshold, so other seeds could still change the number of fragments.
-Reversing the factions at seed 311 exposed a projectile orientation
-difference on tick 1,351 in a mixed game.
+both sets of pivots. In the reversed Rush game at seed 311 only UEF
+lost engineers before the blast. Seven died and UEF won from seat two.
+Both mixed directions reproduced the full 1,428 ticks.
+
+The reversed game exercises the folded engineer's target pivot and the
+order of interrupted factory jobs. The debris count scales with the
+width of each light vehicle. This also matters in a siege, where a
+destroyed 0.7-wide tank can leave either two or three fragments. The
+simulation schedules the death delay even for commanders and structures.
+Their full wreckage behavior after the match remains unimplemented.
 
 ## Play Quarry with a friend or computer pilots
 
@@ -515,6 +522,7 @@ The launchers exchange no replay files during play.
 python3 tests/clean_install.py
 python3 tests/clean_install.py --compare /path/to/game
 python3 tests/clean_install.py --compare /path/to/game --armor
+python3 tests/clean_install.py --compare /path/to/game --armor --combat
 ```
 
 The first command exports the current Git commit, extracts it twice,
@@ -528,8 +536,10 @@ against that installation's own `rigs`, `lua` and `maps` directories.
 The optional second command repeats the clean install and adds both mixed
 directions on Quarry with stock geometry and on Basin with shared rigs.
 The third command adds the tank engagement and all-army replay audit to
-each Quarry game. The test checks the reference mount list for the installed
-unit archive.
+each Quarry game. With `--combat`, the independent pair and each mixed
+pair with original rigs also play Siege, 2v2 Rally with Adaptive allies and
+8v8 Rally Front with Rush allies. The test checks the reference mount
+list for the installed unit archive.
 Each launcher checks both command sources, the tick history and the
 outcome. The test retains the exported source, builds and receipts in
 the printed directory. See `installed.json` for the commit, archive hash,

@@ -106,7 +106,9 @@ def fitter(faction):
     joints = [('Frame', -1, (0, 0, 0))]
     if faction == 1:
         joints.extend([
-            ('Turret', 0, (0, 2.91551089, -1.02251422)),
+            # Calibrated with the tool folded during travel. One float step
+            # on the depth axis can change the incoming projectile rotation.
+            ('Turret', 0, (0, 2.91551089, -1.022514105)),
             ('Turret_Barrel', 1, (0, 1, 0)),
             ('Turret_Muzzle', 2, (0, 0, 5)),
             ('Exhaust_Left', 0, (-2, 1, -3)),
