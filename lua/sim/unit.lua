@@ -14,7 +14,7 @@ local function marker(site, kind, x, y, z, origin)
     m:SetCollision(false)
     m:SetMaxHealth(1)
     m:SetHealth(site, 1)
-    table.insert(site.markers, m)
+    if kind~=Seam then table.insert(site.markers, m) end
     return m
 end
 
@@ -44,6 +44,7 @@ local function assemble(site, builder, width, height, depth)
     -- A single scaffold carries a pair of welding tips per commander or a
     -- single tip per engineer. A builder can leave before the site finishes.
     local assist=site.markers~=nil
+    if assist then site.shared=true end
     local p, b = site:GetPosition(), builder:GetPosition()
     local dx, dz = b[1]-p[1], b[3]-p[3]
     if math.abs(dx) > math.abs(dz) then
@@ -201,7 +202,7 @@ function methods:OnStopBuild(target)
         moho.manipulator_methods.Disable(self.arm)
     end
     local site = self.project
-    if site and site.markers and self.tips then
+    if self.tips then
         for _,t in ipairs(self.tips) do t:Destroy() end
         self.tips=nil
         self.project = nil
@@ -248,7 +249,13 @@ function methods:OnStopBuild(target)
             self:SetBlockCommandQueue(false)
         end)
     end
-    if self.advance then ForkThread(self.advance, self) end
+    if self.advance then
+        if target and target.shared and self:GetArmy()==target:GetArmy() and not target.markers then
+            local dx,_,dz=self:GetVelocity()
+            self.assisted=dx==0 and dz==0
+        end
+        ForkThread(self.advance, self)
+    end
 end
 
 function methods:OnStopBeingBuilt()
@@ -406,6 +413,9 @@ end
 -- The engine calls both stop and failure on an interrupted mobile build.
 -- The unspent part of the previous economy grant is returned by each callback.
 function methods:OnFailedToBuild()
+    if self.forwardSite and self.advance then
+        ForkThread(foundry.Assist,self,self.forwardSite)
+    end
     self:SetConsumptionPerSecondEnergy(0)
     self:SetConsumptionPerSecondMass(0)
     self:SetConsumptionActive(false)

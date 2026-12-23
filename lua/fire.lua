@@ -27,7 +27,7 @@ function scoutBattery(faction)
                      or '/projectiles/adflaserlight02/adflaserlight02_proj.bp'
     RegisterProjectileBlueprint {
         Display={MeshBlueprint='/lua/marker_mesh'}, Source=round, BlueprintId=round,
-        Physics={InitialSpeed=land and 22 or 14, DestroyOnWater=true, UseGravity=not land,
+        Physics={InitialSpeed=land and 22 or 14, DestroyOnWater=true, UseGravity=true,
                  VelocityAlign=land, Lifetime=land and 0 or 1.5},
     }
     return {{

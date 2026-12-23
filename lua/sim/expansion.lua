@@ -1,3 +1,51 @@
+-- The economy samples and periodic site survey have independent clocks.
+-- A deposit can be taken between a survey and the next construction order.
+local function deposits(brain)
+    local spec=Commanders[ScenarioInfo.ArmySetup[brain.Name].Faction]
+    local markers=Scenario.MasterChain._MASTERCHAIN_.Markers
+    local home=markers[brain.Name].position
+    for _,m in markers do
+        if m.resource and m.type=='Mass' then
+            local p=m.position
+            local dx,dz=p[1]-home[1],p[3]-home[3]
+            if dx*dx+dz*dz<22500 and brain:CanBuildStructureAt(spec.extractor,p) then return true end
+        end
+    end
+    return false
+end
+
+-- The first survey phase runs before engineer rollout. Join the next
+-- cycle when the first engineer leaves the factory.
+local function monitor(brain)
+    brain.samples={}
+    local slot=1
+    local period=brain.buildPriority==100 and 59 or 58
+    local survey=28
+    while survey<GetGameTick() do survey=survey+period end
+    while true do
+        brain.samples[slot]={brain:GetEconomyIncome('MASS'),brain:GetEconomyRequested('MASS'),
+                             brain:GetEconomyIncome('ENERGY'),brain:GetEconomyRequested('ENERGY')}
+        slot=math.mod(slot,50)+1
+        if GetGameTick()==survey then
+            brain.mine=deposits(brain)
+            survey=survey+period
+        end
+        coroutine.yield(2)
+    end
+end
+
+-- Compare income to requests over five seconds of simulation. Equal
+-- priority projects enter the same draw, with power before extraction.
+local function needsPower(brain)
+    local m,mc,e,ec=0,0,0,0
+    for _,v in ipairs(brain.samples) do
+        m,mc,e,ec=m+v[1],mc+v[2],e+v[3],ec+v[4]
+    end
+    if mc==0 or ec==0 then return false end
+    local rm,re=m/mc,e/ec
+    return rm>.8 and re>.5 and rm<2 and re<1.4
+end
+
 -- Survey the nearest unused deposit from the exit of the production line.
 local function prospect(brain,unit,spec)
     local p=unit:GetPosition()
@@ -70,25 +118,73 @@ local function continueBuild(brain,unit,id)
     if unit:CanPathTo({goal[1],0,goal[2]}) then brain:BuildStructure(unit,id,goal,false) end
 end
 
+-- If another army won the race to a deposit, offer the allied site a
+-- repair. Native repair tasks also handle a pump that has just finished.
+function Assist(unit,goal)
+    if unit:BeenDestroyed() then return end
+    local p={goal[1],GetSurfaceHeight(goal[1],goal[2]),goal[2]}
+    local brain=unit:GetAIBrain()
+    local allies=brain:GetUnitsAroundPoint(categories.MASSEXTRACTION,p,1,'Ally')
+    if allies[1] then
+        IssueClearCommands({unit})
+        if unit:CanPathTo(p) then IssueRepair({unit},allies[1]) end
+    end
+end
+
+local function reinforce(brain,unit,spec)
+    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+    local slots={{'Dynamo'}}
+    for dx=-4,0,2 do
+        table.insert(slots,{home[1]+dx,home[3]-5,0})
+        table.insert(slots,{home[1]+dx,home[3]+5,0})
+    end
+    table.insert(slots,{home[1],home[3]+3,0})
+    local pos=brain:FindPlaceToBuild('Dynamo',spec.generator,{slots},false,unit)
+    if not pos then return end
+    IssueClearCommands({unit})
+    unit.forwardSite=pos
+    brain:BuildStructure(unit,spec.generator,pos,false)
+    continueBuild(brain,unit,spec.generator)
+end
+
 -- A completed extractor frees the engineer to claim another deposit.
 -- A rejected build leaves the engineer idle. Dispatch a fresh survey
 -- on the fourth tick, after other engineers have made their claims.
 local function expand(unit,spec)
     local brain=unit:GetAIBrain()
-    local plans={prospect}
+    local plans={}
+    if needsPower(brain) then table.insert(plans,reinforce) end
+    if brain.mine then table.insert(plans,prospect) end
+    if table.getn(plans)==0 then plans={probe} end
     local job=plans[Random(1,table.getn(plans))]
-    if not job(brain,unit,spec) then return end
-    continueBuild(brain,unit,spec.extractor)
-    coroutine.yield(5)
-    if not unit:BeenDestroyed() and unit:IsIdleState() then
-        ForkThread(expand,unit,spec)
-    end
+    ForkThread(function()
+        if job==probe then
+            unit.advance=nil
+            probe(brain,unit,spec)
+            continueBuild(brain,unit,spec.guard)
+            return
+        end
+        if job==reinforce then
+            reinforce(brain,unit,spec)
+            return
+        end
+        if not prospect(brain,unit,spec) then return end
+        continueBuild(brain,unit,spec.extractor)
+        -- Allow a stationary owner extra time to release a shared site.
+        local delay=unit.assisted and 20 or 5
+        unit.assisted=nil
+        coroutine.yield(delay)
+        if not unit:BeenDestroyed() and unit:IsIdleState() then
+            ForkThread(expand,unit,spec)
+        end
+    end)
 end
 
 local function task(unit,spec)
     local brain=unit:GetAIBrain()
-    local pumping=prospect(brain,unit,spec)
+    local pumping=(brain.mine~=false) and prospect(brain,unit,spec)
     if pumping then
+        brain.tenders=(brain.tenders or 0)+1
         unit.advance=function(unit)
             expand(unit,spec)
         end
@@ -108,22 +204,22 @@ function Deploy(unit,station)
     local brain=station:GetAIBrain()
     local army=ScenarioInfo.ArmySetup[brain.Name]
     if army.Human then return end
+    if not brain.samples then ForkThread(monitor,brain) end
     station.delivered=(station.delivered or 0)+1
     local spec=Commanders[army.Faction]
     if station.delivered>3 then return end
     -- Send up to two advance parties when the survey found no deposits.
-    local deposits=table.getn(brain.expansion or {})==0
-    local explore=deposits or (army.AIPersonality~='easy' and
+    local explore=table.getn(brain.expansion or {})==0 or (army.AIPersonality~='easy' and
         (station.delivered==1 or (station.delivered==2 and nextBase(brain))))
     if explore then
         local plans={task}
         ForkThread(plans[Random(1,table.getn(plans))],unit,spec)
     end
-    local advance=explore and station.delivered<=2
     ForkThread(function()
-        coroutine.yield(advance and 20 or 39)
+        coroutine.yield(explore and 20 or 39)
         if station:BeenDestroyed() then return end
-        local orders={spec.engineer}
+        -- A forward party is no longer part of the local construction crew.
+        local orders={(brain.tenders or 0)>=3 and spec.scout or spec.engineer}
         IssueBuildFactory({station},orders[Random(1,table.getn(orders))],1)
     end)
 end

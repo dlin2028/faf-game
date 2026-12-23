@@ -81,7 +81,7 @@ function registerIndustry(faction)
         Footprint={SizeX=1,SizeZ=1},
         SizeX=uef and .35 or .5,SizeY=uef and .4 or .3,SizeZ=uef and .65 or .6,
         CollisionOffsetY=uef and 0 or -.1,CollisionOffsetZ=uef and 0 or .05,
-        StrategicIconName='icon_land1_scout',
+        StrategicIconName='icon_land1_intel',
     }
     local hp = uef and 150 or 120
     local id=Commanders[faction].engineer
@@ -94,11 +94,11 @@ function registerIndustry(faction)
         BlueprintId=Commanders[faction].engineer, Source='/lua/factories.lua',
         AI={TargetBones=uef and {"Turret"} or {"Panel_01","Panel_02","Panel_03","Panel_04"}},
         Display={MeshBlueprint=frame,UniformScale=uef and .075 or .08,SpawnRandomRotation=not uef},
-        Categories={'ALLUNITS','LAND','MOBILE','ENGINEER','CONSTRUCTION','TECH1','SELECTABLE','VISIBLETORECON'},
+        Categories={'ALLUNITS','LAND','MOBILE','ENGINEER','REPAIR','CONSTRUCTION','TECH1','SELECTABLE','VISIBLETORECON'},
         Defense={ArmorType='Normal',MaxHealth=hp,Health=hp},
         Economy={BuildRate=5,StorageMass=10,BuildTime=260,BuildCostEnergy=260,BuildCostMass=52,MaxBuildDistance=5,
                  BuildableCategory={'GENERATOR'..faction,'INDUSTRY'..faction}},
-        General={UnitName='Fitter',Category='Construction',CommandCaps={RULEUCC_Move=true,RULEUCC_Stop=true}},
+        General={UnitName='Fitter',Category='Construction',CommandCaps={RULEUCC_Repair=true,RULEUCC_Move=true,RULEUCC_Stop=true}},
         Physics={MotionType=uef and 'RULEUMT_AmphibiousFloating' or 'RULEUMT_Hover',
                  BackUpDistance=4,TurnRadius=0,MinSpeedPercent=0,
                  BankingSlope=uef and 0 or .5,RotateOnSpot=not uef,RotateBodyWhileMoving=not uef,

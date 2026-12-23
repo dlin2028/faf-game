@@ -168,6 +168,8 @@ end
 
 local expansion=import('/lua/sim/expansion.lua')
 
+Assist=expansion.Assist
+
 function Launch(unit,factory)
     local uef=factory:GetBlueprint().BlueprintId==Commanders[1].land
     local p=factory:GetPosition()
