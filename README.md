@@ -4,7 +4,7 @@ An independent game data project for [scfa-re](https://github.com/Draiget/scfa-r
 Basin supports a 1v1 commander duel and a 2v2 sudden-death match with
 one AI teammate on each side. Front adds an 8v8 formation with seven
 AI allies per side. [March](#duel-a-native-ai-commander) lets you assault
-a native AI base in 1v1 or 2v2. Quarry supports an economic race between two teams
+a native AI base in 1v1, 2v2 or [8v8](#assault-an-ai-base-on-march-front). Quarry supports an economic race between two teams
 of eight with zero, one or two human players. [Play against native AI](#play-quarry-against-native-ai)
 or [watch two teams of native bots](#watch-a-live-8v8-ai-game)
 compete on First Blood or Quarry. Movement, construction, economy, vision
@@ -350,6 +350,39 @@ opponent with two Adaptive teammates on seed 127. These are early
 assaults with UEF on the left and Aeon on the right. Other routes, team
 compositions and longer games can reach production or defense decisions
 that still diverge.
+
+### Assault an AI base on March Front
+
+Start with one human, seven allied computers and eight opponents. This
+version of Front uses the shared March walk cycle. Each peer runs all
+fifteen AI armies locally. The second network source sends checksums
+and no player orders. The default pairing needs no reference installation.
+
+```sh
+python3 tools/play.py --march --front --opponent rush
+python3 tools/play.py --pair ir --march --front --opponent rush
+```
+
+For the tested assault, leave the defaults at Rush, seed 127 and UEF
+versus Aeon. At 00:03, right-click just east of the minimap center
+(65.5, 64.5). Your commander moves into range and fires automatically.
+Watch for an enemy engineer building a Sentry near your starting point.
+Allied engineers salvage wrecks while factories start scouts and tanks.
+The first commander loss ends the game.
+
+```sh
+python3 tests/native_duel.py --front
+node tests/duel_browser.mjs ir march native front
+node tests/duel_browser.mjs ri march native front
+```
+
+The network test checks the human order, all sixteen army views in
+both recordings, support production, mass recovery and the reactor
+blast. All four pairings reached the same UEF victory at tick 1373.
+This is one early assault. The radar project and Sentry cover initial
+construction only. Moving farther into the enemy base, delaying the
+attack or changing AI profiles can still desync. One alternate route
+also triggered a Lua error in a reference-only match.
 
 ## Rally deployment
 

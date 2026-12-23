@@ -106,13 +106,13 @@ end
 
 -- A forward team claims an off-axis start only once. Keep the marker
 -- traversal order as the tie breaker for equidistant starts.
-local function nextBase(brain)
+local function nextBase(brain,exclude)
     local markers=Scenario.MasterChain._MASTERCHAIN_.Markers
     local base=markers[brain.Name].position
     local best
     brain.claimed=brain.claimed or {}
     for name,marker in markers do
-        if string.sub(name,1,5)=='ARMY_' and not brain.claimed[name] then
+        if name~=exclude and string.sub(name,1,5)=='ARMY_' and not brain.claimed[name] then
             local point=marker.position
             local dx,dz=point[1]-base[1],point[3]-base[3]
             if dx~=0 and dz~=0 and IsEnemy(brain:GetArmyIndex(),tonumber(string.sub(name,6))) then
@@ -129,12 +129,12 @@ end
 -- When the expansion teams are away, a spare engineer searches the
 -- area around home. Patrol between the nearest and most distant objects
 -- outside its immediate reach while either resource is in demand.
-local function gather(brain,unit)
+local function gather(brain,unit,patrol)
     local base=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     local x,z=base[1],base[3]
     local objects=GetReclaimablesInRect(x-100,z-100,x+100,z+100)
     if not objects then return end
-    IssueClearCommands({unit})
+    if not patrol then IssueClearCommands({unit}) end
     if brain:GetEconomyStoredRatio('MASS')>=.9 and brain:GetEconomyStoredRatio('ENERGY')>=.9 then return end
     local here=unit:GetPosition()
     local near,far,lo,hi=nil,nil,nil,0
@@ -146,11 +146,15 @@ local function gather(brain,unit)
         if r>4 and r>hi then far,hi=p,r end
     end
     if near then
-        local party=brain:MakePlatoon('','')
-        brain:AssignUnitsToPlatoon(party,{unit},'Support','None')
+        local party=patrol or brain:MakePlatoon('','')
+        if not patrol then brain:AssignUnitsToPlatoon(party,{unit},'Support','None') end
         party:Stop()
         party:Patrol(near)
         party:Patrol(far)
+        coroutine.yield(344)
+        if not unit:BeenDestroyed() and unit:GetHealth()>0 and brain:PlatoonExists(party) then
+            gather(brain,unit,party)
+        end
     end
 end
 
@@ -234,10 +238,10 @@ function Assist(unit,goal)
     end
 end
 
-local function reinforce(brain,unit,spec)
+local function reinforce(brain,unit,spec,rollout)
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     local slots={{'Dynamo'}}
-    for dx=-4,-2,2 do
+    for dx=-6,-2,2 do
         table.insert(slots,{home[1]+dx,home[3]-5,0})
         table.insert(slots,{home[1]+dx,home[3]+5,0})
     end
@@ -249,6 +253,7 @@ local function reinforce(brain,unit,spec)
     unit.forwardSite=pos
     clearSite(brain,unit,world(pos))
     brain:BuildStructure(unit,spec.generator,pos,false)
+    if rollout then coroutine.yield(60) end
     continueBuild(brain,unit,spec.generator)
 end
 
@@ -324,7 +329,30 @@ local function defend(brain,unit,spec)
     coroutine.yield(50)
     if unit:BeenDestroyed() then return end
     local mass,energy=efficiency(brain)
-    if mass<.8 or energy<1.05 then return end
+    if needsPower(brain) then
+        local plans={reinforce}
+        ForkThread(plans[Random(1,table.getn(plans))],brain,unit,spec)
+        return
+    end
+    if mass<.8 or energy<1.05 then
+        if not spec.radar then return end
+        coroutine.yield(50)
+        if unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
+        mass,energy=efficiency(brain)
+        if mass<1.5 or energy<1.5 then return end
+        local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+        local ids={spec.radar}
+        local id=ids[Random(1,table.getn(ids))]
+        ForkThread(function()
+            local at={home[1],home[3]+3,0}
+            IssueClearCommands({unit})
+            unit.forwardSite=at
+            clearSite(brain,unit,world(at))
+            brain:BuildStructure(unit,id,at,false)
+            continueBuild(brain,unit,id)
+        end)
+        return
+    end
     local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
     local sites={{home[1],home[3]+3,0}}
     local pos=sites[Random(1,table.getn(sites))]
@@ -337,10 +365,12 @@ end
 
 local function produce(station,brain,spec)
     if station:BeenDestroyed() then return end
-    local orders={(brain.tenders or 0)+table.getn(brain.garrison or {})>=3 and spec.scout or spec.engineer}
+    local hands=brain:GetCurrentUnits(categories.ENGINEER-categories.COMMAND)-(brain.advanceParties or 0)
+    local orders={hands>=3 and spec.scout or spec.engineer}
     -- Contact adds armor to the production draw when both budgets allow it.
     local mass,energy=efficiency(brain)
     if brain.hostile and mass>=.7 and energy>=1.05 then
+        if hands>=3 and mass>=.9 and energy>=1.1 then orders={} end
         table.insert(orders,spec.tank)
     end
     IssueBuildFactory({station},orders[Random(1,table.getn(orders))],1)
@@ -375,7 +405,10 @@ function Deploy(unit,station)
         (station.delivered==1 or (station.delivered==2 and nextBase(brain))))
     if table.getn(brain.expansion or {})>0 then
         local base=nextBase(brain)
-        if base and not brain.outpost and brain:GetThreatAtPosition(base.position,2,true,'StructuresNotMex')>0 then
+        -- When the only forward site is contested, keep the first
+        -- engineer in reserve. A second site permits a patrol instead.
+        if base and not brain.outpost and not nextBase(brain,base.name) and
+           brain:GetThreatAtPosition(base.position,2,true,'StructuresNotMex')>0 then
             explore=false
         end
     end
@@ -390,10 +423,26 @@ function Deploy(unit,station)
             ForkThread(plans[Random(1,table.getn(plans))],brain,unit)
             explore=true
         else
+            if needsPower(brain) then
+                local plans={reinforce}
+                local plan=plans[Random(1,table.getn(plans))]
+                ForkThread(plan,brain,unit,spec,true)
+                ForkThread(restock,station,brain,spec,true)
+                return
+            end
             brain.garrison=brain.garrison or {}
             table.insert(brain.garrison,unit)
             if station.delivered==3 then ForkThread(defend,brain,unit,spec) end
         end
     end
     ForkThread(restock,station,brain,spec,explore or recon)
+end
+
+function NeedsPower(brain)
+    return brain.samples and needsPower(brain)
+end
+function HasSurplus(brain)
+    if not brain.samples then return false end
+    local m,e=efficiency(brain)
+    return m>1.5 and e>1.1
 end

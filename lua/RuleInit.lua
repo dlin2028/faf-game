@@ -96,6 +96,7 @@ blast(Core, {Lifetime=100, InitialSpeed=0, VelocityAlign=false})
 -- Salvage and fragments remain collidable after their builder is lost.
 RegisterPropBlueprint {
     BlueprintId=Hulk, Source=Hulk, Display={MeshBlueprint='/lua/marker_mesh'},
+    Categories={'RECLAIMABLE'},Economy={ReclaimMassMax=1,ReclaimTime=5},
     Defense={MaxHealth=50,Health=50},
 }
 RegisterProjectileBlueprint {

@@ -18,7 +18,7 @@ const front=process.argv.includes('front');
 const watch=process.argv.includes('watch');
 if(watch) assert.ok(front && march && !solo && !engage);
 const teams=front || process.argv.includes('teams');
-if(native) assert.ok(march && !front && !armor && !engage && !raid);
+if(native) assert.ok(march && !armor && !engage && !raid);
 if(armor) assert.ok(march && solo && !teams && !engage);
 if(march) assert.ok(!rally && !pair.includes('d'));
 if(raid) assert.ok(!solo && !teams && !engage);
@@ -108,7 +108,7 @@ try {
     });
   } else if(native) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:03');
-    await mapClick(one,92.5,'right');
+    await mapClick(one,front?65.5:92.5,'right');
   } else if(engage) {
     await one.waitForFunction(()=>document.querySelector('#time').textContent>='00:06');
     await Promise.all(pages.map(async(p,i)=>{
@@ -138,7 +138,7 @@ try {
   }
   // Attack-move stops at weapon range. Frame both firing positions.
   if(!raid && !engage) await one.mouse.wheel(0,native?-65:-560);
-  await mapClick(one,native?98:64,'left',raid?74.5:native?66:battleZ);
+  await mapClick(one,native?(front?75:98):64,'left',raid?74.5:native?66:battleZ);
   await one.waitForTimeout(3300);
   await one.screenshot({path:run+'/duel.png'});
   await one.waitForTimeout(6300);
@@ -169,7 +169,7 @@ try {
       await one.screenshot({path:run+'/front.png'});
       for(let i=0;i<6;i++) await one.mouse.wheel(0,-300);
     }
-    await mapClick(one,native?98:64,'left',native?66:battleZ);
+    await mapClick(one,native?(front?75:98):64,'left',native?66:battleZ);
     await one.mouse.wheel(0,-290);
   }
   await one.mouse.wheel(0,210);
@@ -213,7 +213,7 @@ try {
     const hit=frames.findIndex(view=>view.own.some(u=>u[5]<u[6]));
     assert.ok(hit>0 && hit<enemy);
   } else if(native) {
-    assert.equal(report.native_ai,teams?3:1);
+    assert.equal(report.native_ai,front?15:teams?3:1);
     assert.equal(report.opponent,'rush');
     assert.equal(report.pilots,undefined);
     const frames=(await readFile(run+'/answer/view.jsonl','utf8')).trim().split('\n').slice(1).map(JSON.parse);

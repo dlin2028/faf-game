@@ -33,6 +33,11 @@ RegisterMeshBlueprint {
     LODs={{MeshName='/lua/hangar.scm',LODCutoff=200}},
 }
 
+RegisterMeshBlueprint {
+    BlueprintId='/lua/sentry_mesh',Source='/lua/sentry_mesh.bp',
+    LODs={{MeshName='/lua/sentry.scm',LODCutoff=200}},
+}
+
 function registerIndustry(faction)
     local hull = hulls[faction]
     if not hull then return end
@@ -54,9 +59,27 @@ function registerIndustry(faction)
                  SkirtOffsetX=-.5, SkirtOffsetZ=-.5, SkirtSizeX=2, SkirtSizeZ=2},
     }
     local uef = faction==1
+    if uef then
+        RegisterUnitBlueprint {
+            BlueprintId=Commanders[faction].radar,Source='/lua/factories.lua',
+            Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','LAND','RADAR','INTELLIGENCE',
+                        'TECH1','SELECTABLE','VISIBLETORECON','INDUSTRY'..faction},
+            Defense={ArmorType='Building',MaxHealth=10,Health=10},
+            Economy={BuildCostEnergy=720,BuildCostMass=80,BuildTime=80,MaintenanceConsumptionPerSecondEnergy=20},
+            General={UnitName='Beacon',Category='Intel'},
+            Intel={VisionRadius=20,RadarRadius=115},
+            StrategicIconName='icon_structure1_radar',
+            SizeX=.6,SizeY=1.25,SizeZ=.3,CollisionOffsetY=-.25,
+            Footprint={SizeX=1,SizeZ=1},
+            Physics={MotionType='RULEUMT_None',BuildOnLayerCaps={LAYER_Land=true},FlattenSkirt=true,
+                     SkirtOffsetX=-.5,SkirtOffsetZ=-.5,SkirtSizeX=2,SkirtSizeZ=2},
+        }
+    end
     local width=uef and .6 or .5
     RegisterUnitBlueprint {
         BlueprintId=Commanders[faction].guard,Source='/lua/factories.lua',
+        AI={TargetBones=uef and {} or {'mount','base'}},
+        Display=uef and {} or {MeshBlueprint='/lua/sentry_mesh',UniformScale=1},
         Categories={'ALLUNITS','RECLAIMABLE','STRUCTURE','LAND','DEFENSE','TECH1','SELECTABLE',
                     'VISIBLETORECON','INDUSTRY'..faction},
         Defense={ArmorType='Building',MaxHealth=1300,Health=1300,SurfaceThreatLevel=6,EconomyThreatLevel=3},

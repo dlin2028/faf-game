@@ -79,7 +79,7 @@ local function assemble(site, builder, width, height, depth)
     local last
     while site.markers and not site:BeenDestroyed() do
         local progress=site:GetFractionComplete()
-        if progress>(last or 0) and (last or builder.underway==site) then
+        if progress>(last or 0) and (last or builder.underway==site or site.stopped==GetGameTick()) then
             local offset = height * (1 - progress)
             marker(site, Plane, 0,offset,0, shell)
             last=progress
@@ -102,12 +102,23 @@ local function base(site, builder)
     glow:SetMaxHealth(1)
     glow:SetHealth(site, 1)
     site.glow = glow
+    if site:GetBlueprint().BlueprintId==Commanders[2].guard then
+        local lift=CreateSlider(site,'mount')
+        lift:SetGoal(0,-1.1,0):SetSpeed(-1)
+        site.lift=lift
+        coroutine.yield(2)
+        if not site:BeenDestroyed() then lift:SetGoal(0,0,0):SetSpeed(.05) end
+    end
 end
 
 -- The foundation checks progress at a shorter interval for the pump
 -- and air factory. Keep the interval aligned to the first construction tick.
 local function fade(glow, elapsed, interval)
-    coroutine.yield(3 + interval - math.mod(elapsed,interval))
+    if interval==8 then
+        coroutine.yield(8-math.mod(elapsed+1,4))
+    else
+        coroutine.yield(3+interval-math.mod(elapsed,interval))
+    end
     glow:Destroy()
 end
 
@@ -223,6 +234,7 @@ function methods:OnStopBuild(target)
         for _,panel in ipairs(self.panels) do moho.manipulator_methods.Destroy(panel) end
         self.panels=nil
     end
+    if target then target.stopped=GetGameTick() end
     self.underway=nil
     if target and target:GetFractionComplete()<1 and EntityCategoryContains(categories.FACTORY,target) and not ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Human then
         ForkThread(function()
@@ -385,8 +397,8 @@ end
 -- Damage overlays are picked on downward crossings of the three hull bands.
 -- Small chassis expose one damage group. The number of possible
 -- attachment points includes emitters omitted by the headless rigs.
-local damagePoints={ueb1101=8,uel0105=13,ual0105=11,ueb2101=4,uab2101=4}
-local vents={uel0001=3,uab2101=1,uab0101=8,uab0102=5}
+local damagePoints={uab1101=2,ueb1101=8,uel0105=13,ual0105=11,ueb2101=4,uab2101=4}
+local vents={uab1101=4,uel0001=3,uab2101=1,uab0101=8,uab0102=5}
 -- A funding change can take a factory under construction below a
 -- health threshold. Both the sockets and the number of plumes matter.
 local exhaust={'smoke','flame','embers','soot'}
@@ -460,6 +472,15 @@ function methods:OnDecayed()
 end
 
 function methods:OnDestroy()
+    if self.motor then self.motor:Destroy() end
+    if self.loop then self.loop:Destroy() end
+    if self.sound then self.sound:Destroy() end
+    if self.beam then self.beam:Destroy() end
+    if self.reclaimSound then self.reclaimSound:Destroy() end
+    if self.reclaimPoint then
+        self.reclaimPoint:Destroy()
+        self.reclaimPoint=nil
+    end
     if self.markers then
         for _,m in ipairs(self.markers) do
             if not m:BeenDestroyed() then m:Destroy() end
@@ -467,7 +488,6 @@ function methods:OnDestroy()
         self.markers=nil
     end
     if self.glow and not self.glow:BeenDestroyed() then self.glow:Destroy() end
-    if self.motor then self.motor:Destroy() end
 end
 
 function methods:OnKilled(instigator,kind,excess)
@@ -551,7 +571,8 @@ function methods:OnStopCapture()
 end
 
 function methods:GetReclaimCosts(target)
-    local costs=target.costs or target:GetBlueprint().Economy
+    if target.salvage then return target.salvage/(10*self:GetBuildRate()),0,target.salvage end
+    local costs=target:GetBlueprint().Economy
     local energy,mass=costs.BuildCostEnergy or 0,costs.BuildCostMass or 0
     return math.max(energy/10,mass/2)/self:GetBuildRate(),energy,mass
 end
@@ -587,6 +608,6 @@ function methods:OnReclaimed()
     self:Destroy()
 end
 
-function methods:CreateWreckageProp(fraction)
-    return salvage.Wreck(self,self:GetBlueprint(),fraction)
+function methods:CreateWreckageProp(excess)
+    return salvage.Wreck(self,self:GetBlueprint(),1-(excess or 0))
 end

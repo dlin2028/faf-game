@@ -37,20 +37,37 @@ def check_support(ally, rival):
     raise AssertionError("no scout fire on a rival engineer")
 
 
-def verify(run, reference, teams):
+def check_front(armies):
+    # A Sentry on the player's doorstep, recovered mass, and mobile armor
+    # distinguish this route from a duel with inactive support slots.
+    ids = set()
+    recovered = 0
+    for army in armies[2:]:
+        require(any(u[1].endswith("l0105") and u[7] == 1 for frame in army for u in frame["own"]),
+                "inactive support base")
+        for frame in army:
+            ids.update(u[1] for u in frame["own"])
+            recovered = max(recovered, frame["eco"]["reclaimed"][0])
+    require({"uab2101", "uel0201", "uel0101"} <= ids, "missing defense, tank or scout")
+    require(recovered > 0, "no mass recovered by a support army")
+
+
+def verify(run, reference, teams, front):
     report = json.loads((run / "report.json").read_bytes())
     profile, factions = CASES[report["seeds"][0]]
-    require(report["map"] == "march" and report["factions"] == list(factions), "wrong battlefield")
-    if teams:
-        require(report["bots"] == 2 and report["personality"] == profile, "wrong allies")
-    require(report["native_ai"] == (3 if teams else 1) and report["opponent"] == profile and not report.get("pilots"),
+    battlefield = "marchfront" if front else "march"
+    require(report["map"] == battlefield and report["factions"] == list(factions), "wrong battlefield")
+    bots = 14 if front else 2 if teams else 0
+    if bots:
+        require(report["bots"] == bots and report["personality"] == profile, "wrong allies")
+    require(report["native_ai"] == 1 + bots and report["opponent"] == profile and not report.get("pilots"),
             "wrong opponent")
     require(report["sources"] == 2 and report["commands"] == 1, "expected one live order")
     require(report["ended"] and report["winner"] == 1 and report["ticks"] == report["decided"] + 2,
             "wrong result")
     review(run, reference)
     armies = []
-    for index in range(4 if teams else 2):
+    for index in range(2 + bots):
         with (run / "offer" / f"army{index}" / "view.jsonl").open() as stream:
             next(stream)
             armies.append([json.loads(next(stream)) for _ in range(report["ticks"])])
@@ -59,7 +76,7 @@ def verify(run, reference, teams):
     require(len(commands) == 1 and commands[0]["type"] == "Move" and commands[0]["units"] == [0],
             "wrong human input")
     require(not any(frame["cmds"] for army in armies[1:] for frame in army), "unexpected input on computer army")
-    require(any(frame["own"][0][2] > 88 for frame in player), "player did not reach base")
+    require(any(frame["own"][0][2] > (64 if front else 88) for frame in player), "player did not reach base")
     sites = {unit[0] for frame in opponent for unit in frame["own"] if unit[1].endswith("1101")}
     require(len(sites) >= 4, "missing interrupted construction")
     factory = [unit for frame in opponent for unit in frame["own"] if unit[1].endswith("0101")]
@@ -73,23 +90,27 @@ def verify(run, reference, teams):
     before = power(opponent[report["decided"] - 1])
     damage = 501 if factions[1] == 2 else 500
     expected = {key: hp - damage for key, hp in before.items()}
-    require(len(before) == 2 and power(opponent[-1]) == expected, "wrong decay or blast damage")
+    require(len(before) == (0 if front else 2) and power(opponent[-1]) == expected, "wrong decay or blast damage")
     require(player[-1]["own"][0][5] < player[0]["own"][0][5], "missing reactor damage")
-    if teams:
+    if front:
+        check_front(armies)
+    elif teams:
         check_support(*armies[2:])
     print(f"PASS {report['pair']} {profile} seed {report['seeds'][0]}, native commander lost at {report['decided']}")
 
 
-def exercise(pair, seed, reference, teams, delay):
+def exercise(pair, seed, reference, teams, front, delay):
     profile, factions = CASES[seed]
     inits = [(ROOT if role == "i" else reference) / "bin/SupComDataPath.lua" for role in pair]
     with ExitStack() as stack:
         player = Patrol(stack)
-        player.route = [(delay, (92.5,))]
-        run = play(ROOT / ".runs/basin-peer", inits, "march", seed=seed, factions=factions,
+        player.route = [(delay, (65.5 if front else 92.5,))]
+        run = play(ROOT / ".runs/basin-peer", inits, "marchfront" if front else "march",
+                   seed=seed, factions=factions,
                    last=2000, pace=14, timeout=80, controls=player, opponent=profile,
-                   bots=2 if teams else 0, personality=profile, negotiate=pair[0] != pair[1])
-    verify(run, reference, teams)
+                   bots=14 if front else 2 if teams else 0, personality=profile,
+                   negotiate=pair[0] != pair[1])
+    verify(run, reference, teams, front)
 
 
 if __name__ == "__main__":
@@ -97,12 +118,16 @@ if __name__ == "__main__":
     parser.add_argument("--pair", choices=("ii", "rr", "ir", "ri"))
     parser.add_argument("--reference", type=Path, default=ROOT.parent / "game")
     parser.add_argument("--seed", type=int, choices=CASES, default=127)
-    parser.add_argument("--teams", action="store_true", help="add two native teammates")
+    layout = parser.add_mutually_exclusive_group()
+    layout.add_argument("--front", action="store_true", help="add fourteen native support armies")
+    layout.add_argument("--teams", action="store_true", help="add two native teammates")
     parser.add_argument("--delay", type=int, default=32, help="earliest observed beat to send the assault")
     args = parser.parse_args()
     if not 20 <= args.delay <= 100:
         parser.error("choose an opening beat from 20 through 100")
+    if args.front and (args.seed != 127 or not 26 <= args.delay <= 39):
+        parser.error("Front regression covers Rush 127, opening beats 26–39")
     if args.teams and args.seed not in (127, 91):
         parser.error("team regression covers Rush 127 and Adaptive 91")
     for pair in [args.pair] if args.pair else ("ii", "rr", "ir", "ri"):
-        exercise(pair, args.seed, args.reference, args.teams, args.delay)
+        exercise(pair, args.seed, args.reference, args.teams, args.front, args.delay)

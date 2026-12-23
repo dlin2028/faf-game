@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 from tools.lockstep import ROOT, check_verdict, digests, match, recording
-from tools.rig import fitter, hangar, lance, pump, scout, skeleton, yard
+from tools.rig import fitter, hangar, lance, pump, scout, sentry, skeleton, yard
 from tools.terrain import basin, delta, terrain
 
 
@@ -28,8 +28,9 @@ class LockstepTests(unittest.TestCase):
         self.assertNotIn('BasinWatch', game)
         self.assertIn("BasinOpponent='rush'", match('march', 127, opponent='rush'))
         self.assertIn("BasinOpponent='rush'", match('march', 127, bots=2, opponent='rush'))
+        self.assertIn("BasinOpponent='rush'", match('marchfront', 127, bots=14, opponent='rush'))
         with self.assertRaises(ValueError):
-            match('marchfront', 127, bots=14, opponent='rush')
+            match('front', 127, bots=14, opponent='rush')
         for options in (dict(bots=14, watch='rush'), dict(bots=14, ai_lead='easy'), dict(bots=2)):
             with self.assertRaises(ValueError):
                 match('quarry', 91, opponent='easy', **options)
@@ -45,6 +46,7 @@ class LockstepTests(unittest.TestCase):
 
     def test_rig_is_reproducible(self):
         self.assertEqual((ROOT / 'lua/pump.scm').read_bytes(), pump())
+        self.assertEqual((ROOT / 'lua/sentry.scm').read_bytes(), sentry())
         self.assertEqual((ROOT / 'lua/marshal.scm').read_bytes(), skeleton())
         for faction in (1, 2):
             self.assertEqual((ROOT / f'lua/kite{faction}.scm').read_bytes(), scout(faction))

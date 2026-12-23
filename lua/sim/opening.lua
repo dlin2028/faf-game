@@ -14,27 +14,65 @@ local function layout(easy)
     return {power,industry}
 end
 
--- A base that never completed a factory can try a new yard on the
--- opposite side of its generators when the opening queue is exhausted.
+-- A reservation tests for enemy builders before the site is in range.
+-- The engine can reject a reclaim order and still run target selection.
+local function obstructed(brain,unit,at)
+    local blocked=false
+    for _,v in ipairs(brain:GetUnitsAroundPoint(categories.ENGINEER,{at[1],0,at[2]},10,'Enemy')) do
+        IssueReclaim({unit},v)
+        blocked=true
+    end
+    return blocked
+end
+
+-- Reassign the commander when a defense alert exhausted its queue.
+-- A commander released from a five-second hold has already waited for
+-- the job survey. Others first check power and then reconsider factories.
 local function restart(brain,unit,spec)
-    coroutine.yield(59)
-    if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
-    if brain:GetCurrentUnits(categories.FACTORY)>0 then return end
+    local urgent=brain.urgent
+    local industry=import('/lua/sim/expansion.lua')
+    local function possible()
+        return not unit:BeenDestroyed() and unit:GetHealth()>0 and unit:IsIdleState()
+    end
+    local function factoryReady()
+        return brain:GetCurrentUnits(categories.FACTORY)>0
+    end
+    local released=brain.samples and unit.freeAt and unit.freeAt-GetGameTick()==3
+    if not released then coroutine.yield(10) end
+    if not released and unit.freeAt and possible() and factoryReady() and industry.NeedsPower(brain) then
+        local jobs={spec.generator}
+        local origin=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
+        local at={origin[1],origin[3]+3,0}
+        local job={id=jobs[Random(1,table.getn(jobs))],at=at}
+        ForkThread(function()
+            brain:BuildStructure(unit,job.id,at,false)
+            unit.projects={list={job},brain=brain,assigned=GetGameTick()}
+            unit.advance(unit)
+        end)
+        return
+    end
+    if not urgent and not released then coroutine.yield(50) end
+    if not possible() then return end
+    if factoryReady() and not industry.HasSurplus(brain) then return end
     local count=brain.buildPriority==100 and 2 or 3
     local id=Random(1,count)==2 and spec.air or spec.land
-    local home=Scenario.MasterChain._MASTERCHAIN_.Markers[brain.Name].position
-    local pos=brain:FindPlaceToBuild('Factory',id,{{{'Factory'},{3,6,0}}},true,unit,nil,home[1],home[3])
-    if not pos then return end
-    local job={id=id,at={home[1]+pos[1],home[3]+pos[2],0}}
-    brain:BuildStructure(unit,id,job.at,false)
-    IssueClearCommands({unit})
-    unit.projects={list={job},brain=brain,assigned=GetGameTick()}
-    unit.advance(unit)
+    ForkThread(function()
+        local home=unit:GetPosition()
+        local slots={{'Factory'},{-1,2,0},{3,2,0},{-5,4,0},{7,-2,0}}
+        local pos=brain:FindPlaceToBuild('Factory',id,{slots},true,unit,nil,home[1],home[3])
+        if not pos then return end
+        local job={id=id,at={home[1]+pos[1],home[3]+pos[2],0}}
+        IssueClearCommands({unit})
+        obstructed(brain,unit,job.at)
+        brain:BuildStructure(unit,id,job.at,false)
+        unit.projects={list={job},brain=brain,assigned=GetGameTick()}
+        unit.advance(unit)
+    end)
 end
 
 local function danger(brain,p)
     for _,v in ipairs(brain:GetUnitsAroundPoint(categories.MOBILE*categories.LAND,p,10,'Enemy')) do
-        if EntityCategoryContains(categories.SCOUT,v) then return true end
+        if EntityCategoryContains(categories.SCOUT+categories.COMMAND,v) then return true end
     end
     return false
 end
@@ -42,28 +80,31 @@ end
 -- A scout in the yard interrupts the replacement order. Check for idle
 -- work three ticks into each six-tick cycle. A blocked site is surveyed
 -- again every fifteen ticks, independent of the first idle check.
-local function resurvey(brain,unit,site,spec,assigned)
+local function resurvey(brain,unit,site,spec,assigned,occupied)
     local jobs=brain.buildPriority==100 and {spec.air} or {spec.land,spec.air,spec.land}
     local p={site[1],0,site[2]}
     local function survey()
         if unit:BeenDestroyed() or unit:GetHealth()<=0 or not unit:IsIdleState() then return end
         local job=jobs[Random(1,table.getn(jobs))]
-        brain:BuildStructure(unit,job,site,false)
-        IssueClearCommands({unit})
-        if unit:CanPathTo(p) and not danger(brain,p) then
-            unit.projects={list={{id=job,at=site}},brain=brain,assigned=GetGameTick()}
-            unit.advance(unit)
-        end
+        ForkThread(function()
+            obstructed(brain,unit,site)
+            brain:BuildStructure(unit,job,site,false)
+            IssueClearCommands({unit})
+            if unit:CanPathTo(p) and not obstructed(brain,unit,site) and not danger(brain,p) then
+                unit.projects={list={{id=job,at=site}},brain=brain,assigned=GetGameTick()}
+                unit.advance(unit)
+            end
+        end)
     end
     if math.mod(GetGameTick()+1-assigned,6)==3 then
         coroutine.yield(2)
-        ForkThread(survey)
+        if occupied then survey() else ForkThread(survey) end
         coroutine.yield(15)
     else
-        coroutine.yield(16)
+        coroutine.yield((brain.urgent or not occupied) and 16 or 15)
     end
     while not unit:BeenDestroyed() and unit:GetHealth()>0 and not unit.projects and unit:IsIdleState() do
-        ForkThread(survey)
+        if occupied then survey() else ForkThread(survey) end
         coroutine.yield(16)
     end
 end
@@ -71,6 +112,7 @@ end
 local function nextProject(unit)
     local pending = unit.projects
     if not pending or unit:BeenDestroyed() or unit:GetHealth()<=0 then return end
+    IssueClearCommands({unit})
     while table.getn(pending.list)>0 do
         local job = table.remove(pending.list,1)
         local p={job.at[1],0,job.at[2]}
@@ -78,7 +120,7 @@ local function nextProject(unit)
             if not pending.spec and danger(pending.brain,p) then
                 local spec=Commanders[ScenarioInfo.ArmySetup[pending.brain.Name].Faction]
                 unit.projects=nil
-                ForkThread(resurvey,pending.brain,unit,job.at,spec,pending.assigned)
+                ForkThread(resurvey,pending.brain,unit,job.at,spec,pending.assigned,obstructed(pending.brain,unit,job.at))
                 return
             end
             local occupied=false
@@ -87,8 +129,16 @@ local function nextProject(unit)
                 occupied=true
             end
             if occupied then
-                table.insert(pending.list,1,job)
+                if unit:IsIdleState() then
+                    ForkThread(function()
+                        coroutine.yield(7)
+                        if not unit:BeenDestroyed() and unit.projects==pending and unit:IsIdleState() then nextProject(unit) end
+                    end)
+                else
+                    table.insert(pending.list,1,job)
+                end
             else
+                pending.placing=job
                 pending.brain:BuildStructure(unit,job.id,job.at,false)
             end
             return
@@ -327,6 +377,10 @@ local function interrupt(group,unit)
     local job=unit:GetCommandQueue()[1]
     group:Stop()
     if site and not site.retried and not site:BeenDestroyed() and site:GetFractionComplete()<1 then
+        if unit.projects and unit.projects.spec and
+           unit:GetAIBrain():GetCurrentUnits(categories.ENERGYPRODUCTION)==0 then
+            unit.projects.brain.urgent=true
+        end
         site.retried=true
         ForkThread(resume,unit,site)
     elseif site and site.retried and unit.projects then
@@ -334,7 +388,7 @@ local function interrupt(group,unit)
     elseif not site and job and job.commandType==RECLAIM and unit.projects then
         ForkThread(nextProject,unit)
     elseif not site and job and job.commandType==BUILD_MOBILE and unit.projects then
-        table.insert(unit.projects.list,1,{id=job.blueprintId,at={job.x,job.z,0}})
+        table.insert(unit.projects.list,1,unit.projects.placing or {id=job.blueprintId,at={job.x,job.z,0}})
         ForkThread(nextProject,unit)
     end
 end

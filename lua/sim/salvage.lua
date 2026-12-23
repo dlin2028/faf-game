@@ -43,7 +43,6 @@ function Wreck(unit,bp,fraction)
     hull:SetHealth(unit,hp*.9)
     hull.source=bp.BlueprintId
     hull.salvage=bp.Economy.BuildCostMass*.9*fraction
-    hull.costs=bp.Economy
     hull.plume={phase=Random(),duration=100+900*Random(),scale=.25+.75*Random()}
     return hull
 end

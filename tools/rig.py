@@ -34,6 +34,11 @@ def encode(joints, rotations=None):
     return header+bytes(16)+names+records
 
 
+def sentry():
+    """The Aeon guard exposes a rising mount and a fixed repair target."""
+    return encode([('base', -1, (0, 0, 0)), ('mount', 0, (0, .10217762, 0))])
+
+
 def pump():
     """An intake, piston and outlet provide three repair targets."""
     return encode([
@@ -161,6 +166,7 @@ def yard(faction):
 if __name__ == '__main__':
     destination = Path(__file__).resolve().parents[1] / 'lua'
     (destination / 'hangar.scm').write_bytes(hangar())
+    (destination / 'sentry.scm').write_bytes(sentry())
     (destination / 'pump.scm').write_bytes(pump())
     (destination / 'marshal.scm').write_bytes(skeleton())
     for faction in (1, 2):
