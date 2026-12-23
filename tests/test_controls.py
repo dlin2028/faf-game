@@ -36,6 +36,20 @@ class ControlsTests(unittest.TestCase):
         self.seat.order(dict(unit=0, x=8, z=4), 'build')
         self.assertEqual(struct.unpack('=IffI', self.receive.recv(32)), (0, 8, 4, 1))
 
+    def test_faction_production_and_ownership(self):
+        own = [[i, bp, 10, 12, 10, 100, 100, 1] for i, bp in enumerate(
+            ['uel0001', 'ual0105', 'ueb0101', 'uab0101', 'ueb1101'])]
+        own.append([5, 'ueb0101', 10, 12, 10, 50, 100, .5])
+        self.view.write_text(json.dumps(dict(beat=1, own=own)) + '\n')
+        for unit, action, code in [(0, 'foundry', 5), (1, 'foundry', 6), (1, 'build', 2),
+                                   (2, 'fitter', 7), (3, 'fitter', 8)]:
+            self.seat.order(dict(unit=unit, x=10, z=10), action)
+            self.assertEqual(struct.unpack('=IffI', self.receive.recv(32)), (unit, 10, 10, code))
+        for unit, action in [(1, 'fitter'), (2, 'build'), (4, 'foundry'), (4, 'fitter'),
+                             (5, 'fitter'), (6, 'fitter'), (0, 'unknown')]:
+            with self.assertRaises(ValueError):
+                self.seat.order(dict(unit=unit, x=10, z=10), action)
+
     def test_only_complete_samples(self):
         with self.view.open('a') as stream:
             stream.write('{"beat":2,')

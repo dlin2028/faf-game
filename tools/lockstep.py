@@ -345,7 +345,7 @@ def start_peer(run, engine, init, i, roles, seed, last, pace, controls, pipe,
 
 def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bots=0,
          factions=(1, 2), personality='adaptive', timeout=45, negotiate=False, controls=None, duel=False, drain=0):
-    require(0 <= drain <= 16 and (not drain or (not controls and not negative)), 'invalid timed test extension')
+    require(0 <= drain <= 16 and (not drain or not negative), 'invalid timed test extension')
     require(1 <= seed < 2**24-1 and 0 <= bots <= 14, 'unsupported seed or bot count')
     require(all(f.is_file() for f in (engine, *inits)), 'missing executable or init file')
     runs = ROOT / '.runs'

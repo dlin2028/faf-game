@@ -30,13 +30,15 @@ The first change calls the negotiation code at the end of simulation
 construction in `Sim.cpp` after hashing the native catalog. The second
 adds optional input to `LiveLockstep.cpp`. When the launcher supplies a local
 `BASIN_INPUT_FD` socket, the live driver flushes buffered output on new beats
-and accepts ground targets for units owned by its command source. Each
-accepted target goes through the existing scheduler and native network
+and accepts orders for units owned by its command source. Each
+accepted order goes through the existing scheduler and native network
 order path. A move supplies a unit ID and ground coordinates. A construction
-order adds a generator index. The driver looks up the local blueprint,
-computes its footprint cell and issues a native `BuildMobile` command.
-The browser service limits construction to UEF and Aeon commanders and
-selects their corresponding generator. The renderer uses the engine's existing per-army observation
+order adds a product index. The driver looks up the local blueprint.
+For structures it computes the footprint cell and issues a native
+`BuildMobile` command. To train a unit it sends `BuildFactory` with no
+ground target. The browser service chooses the matching faction's
+generator or land factory for a UEF or Aeon builder and the matching
+engineer for a land factory. The renderer reads the engine's per-army
 output. At a natural game end with local controls or catalog negotiation,
 the private driver keeps its game link alive for another 750 ms so that a
 slower peer can receive its final packet before teardown. This delay adds

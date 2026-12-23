@@ -40,12 +40,20 @@ python3 tools/play.py --pair ii
 ```
 
 This starts two local processes without the original installation. Each tab
-has its own army's engine observations. Press Space to select and center the
-commander. Right-click the ground or minimap to move. You can also press M
-and left-click. With a UEF or Aeon commander selected, press B and left-click
-an open site nearby to build a Dynamo. Drag or use WASD to pan and scroll to zoom. Escape cancels
-targeting or clears selection. The HUD shows the simulation's resource totals,
-net production per second, health and construction progress. Trees and stones are decorative. The two
+has its own army's engine observations. Click a unit or structure to select
+it. Tab cycles between completed commanders, factories and engineers. Space
+returns to the commander. Drag or use WASD to pan and scroll to zoom. Escape
+cancels targeting or clears the selection.
+
+| Order | Control | Cost |
+| --- | --- | --- |
+| Move | Right-click the ground or minimap, or press M then left-click | Free |
+| Build a Dynamo generator | Select a commander or engineer, press B and click a site | 75 mass, 750 energy |
+| Build a Foundry land factory | Select a commander or engineer, press F and click a site | 240 mass, 2,100 energy |
+| Produce a Fitter engineer | Select a completed Foundry and press E | 52 mass, 260 energy |
+
+The HUD shows the selected unit's health, resource totals, net production
+per second and work progress. Trees and stones are decorative. The two
 commanders use the same original model with different team colors.
 
 Move within 22 map units of the opponent to fire automatically. The first
@@ -316,8 +324,35 @@ views through tick 420, including terrain leveling, progress from 1 to
 These cases cover single nearby sites on the cardinal axes. Arbitrary
 angles, movement to distant jobs, interruption, assistance and adjacency
 bonuses are unverified. The preview snaps to a grid. The engine decides
-whether the site is buildable. Other structures and builder types are
-unavailable.
+whether the site is buildable.
+
+## Factory and engineer regression
+
+Rebuild the private peer for the extra input commands. See the
+[engine changes](interop/README.md). The interactive test uses the same
+orders as the browser. Each seat places a land factory, trains an engineer,
+moves the engineer off the deck and orders it to build a generator.
+
+```sh
+python3 tools/build_peer.py
+for pair in rr ii ri ir; do python3 tools/industry.py --pair "$pair"; done
+python3 tools/industry.py --pair ir --seed 991 --factions 2 1
+node tests/play_browser.mjs ri industry
+```
+
+![A Fitter building a Dynamo in an independent client session](docs/basin-fitter.png)
+
+The test requires all eight commands on the wire through tick 1040 and
+checks both replays, army views and local simulation logs through tick
+1048. It checks construction progress, the correct builder and faction for
+each order, completed hit points, 740 mass capacity and 40 energy per
+second. The reference seat retains its installed commander geometry.
+These cases exercise production in isolation. They do not verify attacks
+on a factory or engineer, cancellation, multiple queued units, assisting
+construction or bases in prolonged combat. The client shows one active
+construction progress bar. When several builders are nearby the beam
+origin is estimated from distance.
+
 
 ## Mixed AI openings on Basin and Delta
 

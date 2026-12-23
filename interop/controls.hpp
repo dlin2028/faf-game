@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 // Private datagram input for a local seat. Moves are three words. A build
-// adds a fourth word selecting a generator from the approved unit roster.
+// adds a fourth word selecting a blueprint from the approved unit roster.
 #pragma once
 #include <cstdio>
 #include <cstdlib>
@@ -19,13 +19,16 @@ struct Order {
     std::uint32_t id;
     float x;
     float z;
-    std::uint32_t generator;
+    std::uint32_t product;
 };
 static_assert(sizeof(Order) == 16);
 
-inline moho::RUnitBlueprint* plant(moho::ISTIDriver& driver, unsigned which) {
-    constexpr const char* ids[] = {"ueb1101", "uab1101", "urb1101", "xsb1101"};
-    if (which < 1 || which > 4) return nullptr;
+inline moho::RUnitBlueprint* lookup(moho::ISTIDriver& driver, unsigned which) {
+    constexpr const char* ids[] = {
+        "ueb1101", "uab1101", "urb1101", "xsb1101",
+        "ueb0101", "uab0101", "uel0105", "ual0105"
+    };
+    if (which < 1 || which > sizeof(ids)/sizeof(ids[0])) return nullptr;
     const auto* sim = static_cast<moho::CSimDriver&>(driver).GetSimForReplayCheck();
     if (!sim || !sim->mRules) return nullptr;
     moho::RResId key{};
@@ -35,6 +38,13 @@ inline moho::RUnitBlueprint* plant(moho::ISTIDriver& driver, unsigned which) {
 
 inline void target(moho::SSTICommandIssueData& data, const Order& order,
                    moho::RUnitBlueprint* blueprint) {
+    if (blueprint && (order.product == 7 || order.product == 8)) {
+        data.mTarget.mType = moho::EAiTargetType::AITARGET_None;
+        data.mTarget.mPos = moho::math::Vector3f(0,0,0);
+        data.mCommandType = moho::EUnitCommandType::UNITCOMMAND_BuildFactory;
+        data.mBlueprint = blueprint;
+        return;
+    }
     auto& point = data.mTarget.mPos;
     point.x = order.x;
     point.z = order.z;
@@ -63,8 +73,9 @@ bool read_order(Live& game, double now, moho::ISTIDriver& driver, Order& order,
     if (!game.units.contains(order.id) || !(order.x >= 1 && order.x <= 127 &&
                                             order.z >= 1 && order.z <= 127)) return false;
     if (n == 16) {
-        blueprint = plant(driver, order.generator);
-        if (!blueprint || order.x != std::round(order.x) || order.z != std::round(order.z))
+        blueprint = lookup(driver, order.product);
+        if (!blueprint) return false;
+        if (order.product <= 6 && (order.x != std::round(order.x) || order.z != std::round(order.z)))
             return false;
     }
     // The native live driver uses ordered successor selection, wrapping at the end.

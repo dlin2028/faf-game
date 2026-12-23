@@ -88,7 +88,7 @@ local function base(site, builder)
 end
 
 local function fade(glow, elapsed)
-    coroutine.yield(6 - math.mod(elapsed,5))
+    coroutine.yield(11 - math.mod(elapsed,8))
     glow:Destroy()
 end
 
@@ -205,7 +205,7 @@ function methods:OnStopBeingBuilt()
     local spec=Commanders[ScenarioInfo.ArmySetup[self:GetAIBrain().Name].Faction]
     local factory=bp.BlueprintId==spec.land or bp.BlueprintId==spec.air
     if self.glow then
-        local phase=bp.BlueprintId==spec.generator and GetGameTick()-self.began or 0
+        local phase=GetGameTick()-self.began
         ForkThread(fade,self.glow,phase)
     end
     if bp.Physics.FlattenSkirt then

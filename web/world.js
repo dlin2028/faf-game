@@ -211,3 +211,82 @@ export function dynamo(team) {
   chassis.userData={fan};
   return chassis;
 }
+
+// A raised assembly cradle, a travelling overhead tool and two open exits.
+export function foundry(team) {
+  const root=new T.Group(), gantry=new T.Group(), head=new T.Group();
+  const base=0x202c35, steel=0x495967, tile=0xbec6bd, cap=0xe0e4d5, amber=0xffab3c;
+  box(root,base,0,.025,0,5.4,.14,5.25);
+  for(const side of [-1,1]) {
+    const ramp=box(root,steel,1.86*side,.235,0,1.65,.14,2.55);
+    ramp.rotation.z=-side*.27;
+    for(let j=-3;j<=3;j++) {
+      const line=box(root,j===0?team:base,1.86*side,.31,j*.29,1.65,.015,.062);
+      line.rotation.z=-side*.27;
+    }
+    box(root,steel,0,.21,side*1.96,5.42,.27,1.15);
+    box(root,base,0,.415,side*1.79,4.7,.25,.57);
+    box(root,team,0,.565,side*1.72,4.91,.06,.12);
+    box(root,tile,0,.67,side*1.94,4.76,.1,.15);
+    for(const end of [-1,1]) {
+      const x=end*2.11,z=side*2.07;
+      box(root,base,x,.62,z,.91,.84,.98);
+      box(root,tile,x,.94,z,.98,.4,1);
+      box(root,team,x,1.2,z,.91,.15,.93);
+      box(root,base,x,1.3,z,.68,.08,.61);
+      for(let j=-2;j<=2;j++) box(root,steel,x+j*.123,1.35,z,.061,.06,.5);
+      box(root,0x83faff,x,.94,z+side*.51,.47,.066,.025);
+      for(let j=-1;j<=1;j++) box(root,amber,x+j*.19,.54,z+side*.5,.095,.25,.025).rotation.z=-.3;
+    }
+    for(let i=-3;i<=3;i++) {
+      box(root,steel,i*.42,.425,side*2.34,.37,.23,.42);
+      box(root,i===0?team:tile,i*.42,.56,side*2.35,.35,.055,.36);
+    }
+    const post=new T.Group();
+    gantry.add(post);
+    post.position.set(0,.64,side*1.81);
+    box(post,base,0,.18,0,.86,.39,.61);
+    box(post,steel,0,.9,0,.44,1.5,.42);
+    box(post,cap,0,1.18,side*.1,.52,.96,.51);
+    box(post,team,0,1.81,0,.54,.37,.58);
+    box(post,base,0,1.2,side*.37,.17,.59,.055);
+    box(post,0x83faff,0,1.21,side*.4,.07,.33,.018);
+  }
+  box(root,base,0,.245,0,2.22,.45,2.68);
+  for(let i=-3;i<=3;i++) box(root,steel,i*.305,.48,0,.285,.06,2.57);
+  axle(root,tile,0,.54,0,.97,.065,.97);
+  axle(root,base,0,.585,0,.79,.03,.79);
+  for(const side of [-1,1]) box(root,amber,side*.95,.56,0,.057,.02,1.73);
+  for(const x of [-.17,.17]) box(gantry,steel,x,2.41,0,.15,.16,3.6);
+  box(head,base,0,2.4,0,.69,.5,.62);
+  box(head,team,0,2.64,0,.74,.13,.69);
+  box(head,cap,0,2.745,0,.57,.1,.42);
+  axle(head,steel,0,2.01,0,.19,.28,.19);
+  axle(head,0x83faff,0,1.83,0,.12,.12,.12);
+  gantry.add(head);
+  root.add(gantry);
+  root.userData={gantry,head};
+  return root;
+}
+
+export function fitter(team,hover) {
+  const root=new T.Group(), body=new T.Group();
+  const steel=0x536573, base=0x1a252f, ivory=0xe8e2cc;
+  root.add(body);
+  for(const side of [-1,1]) {
+    box(root,base,side*.277,.143,0,.205,.249,.79);
+    box(root,team,side*.27,.28,0,.234,.08,.71);
+    for(let i=-1;i<=1;i++)
+      axle(root,hover?0x83faff:steel,side*.376,.134,i*.245,.094,.035,.094).rotation.z=PI/2;
+  }
+  box(body,steel,0,.265,0,.48,.28,.71);
+  box(body,ivory,0,.382,.07,.47,.147,.51);
+  box(body,0x83faff,0,.354,.34,.31,.074,.047);
+  axle(body,base,0,.469,-.07,.195,.073,.195);
+  axle(body,team,0,.529,-.07,.165,.085,.165);
+  box(body,steel,0,.64,.014,.092,.14,.36).rotation.x=-.53;
+  box(body,ivory,0,.73,.296,.16,.14,.38).rotation.x=.21;
+  box(body,0x83faff,0,.684,.499,.097,.071,.072);
+  root.userData={body,legs:[],walk:0};
+  return root;
+}

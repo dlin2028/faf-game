@@ -78,12 +78,22 @@ class Seat:
                 and 1 <= x <= 127 and 1 <= z <= 127):
             raise ValueError('invalid order')
         message = struct.pack('=Iff', unit, x, z)
-        if action == 'build':
+        if action in ('build', 'foundry', 'fitter'):
             builder = next(u for u in sample['own'] if u[0] == unit)
-            generators = {'uel0001': 1, 'ual0001': 2}
-            if builder[1] not in generators or not x.is_integer() or not z.is_integer():
-                raise ValueError('expected a supported engineer and grid coordinate')
-            message += struct.pack('=I', generators[builder[1]])
+            if len(builder) > 7 and builder[7] < 1:
+                raise ValueError('unfinished builder')
+            builders = {'uel0001': 1, 'ual0001': 2, 'uel0105': 1, 'ual0105': 2}
+            if action == 'fitter':
+                product = {'ueb0101': 7, 'uab0101': 8}.get(builder[1])
+            else:
+                product = builders.get(builder[1])
+                if not x.is_integer() or not z.is_integer():
+                    raise ValueError('expected a grid coordinate')
+                if action == 'foundry' and product:
+                    product += 4
+            if not product:
+                raise ValueError('unsupported production order')
+            message += struct.pack('=I', product)
         elif action != 'move':
             raise ValueError('unknown action')
         self.channel.send(message)
@@ -124,7 +134,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         seat, path = self.route()
-        if (not seat or seat.index in self.server.bots or path not in ('move', 'build') or self.headers.get('Origin') != 'http://' + self.server.address
+        if (not seat or seat.index in self.server.bots or path not in ('move', 'build', 'foundry', 'fitter') or self.headers.get('Origin') != 'http://' + self.server.address
                 or self.headers.get('Content-Type') != 'application/json'):
             return self.send_error(403)
         try:
