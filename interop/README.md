@@ -1,0 +1,75 @@
+# Basin catalog exchange
+
+This is a two-process, same-machine interoperability experiment for a personal
+build of scfa-re at `3b137b2cb3253e84542a7d537c760cb0808627fb`. Both peers
+run the same executable. The reference seat loads its own retail archives.
+Only the custom map is shared between data installations.
+
+## Why a local engine change is needed
+
+In a normal game the first beat fingerprints the complete catalog. It is
+independent of which units are currently in use. A restricted roster on the
+reference side also changes what the original Lua can instantiate. For example,
+an early local test with just the small set of replacement definitions broke
+the original commander's bone initialization. The mixed test keeps the full
+original catalog on that seat.
+
+## Changes to the engine
+
+`tools/build_peer.py` uses compile and link commands from a completed Ninja
+build. It inserts a single negotiation call at the end of simulation construction
+in a private temporary compilation unit and links a separate
+`.runs/basin-peer`. It leaves the source checkout, existing objects and
+headless executable untouched. The executable is for local use only.
+
+The negotiation is opt-in. Without the supplied socket the engine uses its
+original protocol. With it, the opening beat changes as follows.
+
+1. The launcher verifies SHA-256 fingerprints of the map and data directories
+   against [basin.json](basin.json). Each entry in a directory fingerprint
+   contributes its relative POSIX path, a zero byte and the binary SHA-256 of
+   its contents. Directory groups and files are sorted. Finder metadata is
+   ignored. The baseline covers all reference `gamedata` files and the
+   independent `bin` and `lua` directories.
+2. Each engine computes its normal native rules digest in full. The new
+   code checks it against the compiled pin for that seat. There is no attempt
+   to make the two native catalog digests equal.
+3. Through a separate connected loopback TCP socket each peer sends its
+   role, SHA-256 of the profile file and actual native rules digest. Both
+   verify the remote report before play. A wrong role, profile or rules digest
+   aborts the launch. This assumes trusted local processes. It provides no
+   authentication for Internet play.
+4. The engine hashes the protocol prefix `faf-game/basin-1/`, both 97-byte
+   reports in seat order and a trailing zero as the opening commitment.
+   The script independently recalculates it and checks the logs and both
+   recordings. All gameplay ticks retain the engine's original checksum,
+   exchange, comparison and desync reporting paths.
+
+A profile approves specific data builds for comparison. It cannot establish
+that their behavior is equivalent. The unmodified engine still reports a
+mismatch at tick 0 in a mixed pair. A negotiated capture needs the same
+profile and negotiation at playback. The tests preserve that distinction.
+
+## Reproduction
+
+Build the engine yourself using its own instructions, with Ninja, a release
+configuration and `SCFA_HEADLESS_LIVE=ON`. The test builder uses the existing
+macOS arm64 CMake build directory by default. Use `--build` to point at
+another build directory. Other toolchains are untested.
+
+```sh
+python3 tools/build_peer.py
+python3 -m unittest discover -s tests -v
+python3 tools/matrix.py
+```
+
+The unit suite includes a temporary copy of the independent data with one
+extra point of commander health. It separately tests launcher rejection and
+engine rejection. The matrix also changes the seed on one seat to exercise
+the native gameplay desync path. A missing or incomplete recording is a
+failure. Mixed runs need the supplied reference on the machine because the
+test starts **both** seats. Use `--pair ii` to test without any reference.
+
+Changing any covered input requires separate review, new measurements of
+each affected catalog on the stock engine, a profile update and a rebuild.
+Never learn or accept new expected fingerprints from the other seat.

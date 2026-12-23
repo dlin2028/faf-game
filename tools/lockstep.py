@@ -2,6 +2,9 @@
 import argparse
 import csv
 import io
+import os
+import socket
+from hashlib import md5, sha256
 import json
 from pathlib import Path
 import re
@@ -9,6 +12,11 @@ import struct
 import subprocess
 import tempfile
 import time
+
+if __package__:
+    from . import catalog
+else:
+    import catalog
 
 ROOT = Path(__file__).resolve().parents[1]
 ENGINE = ROOT.parent / 'scfa-re/build/macos-clang-arm64-release/headless'
@@ -188,8 +196,31 @@ protocols = {{}}
     return path
 
 
+def sockets():
+    """Hand the two processes opposite ends of a dedicated loopback TCP link."""
+    with socket.socket() as listener:
+        listener.bind(('127.0.0.1', 0))
+        listener.listen(1)
+        left = socket.create_connection(listener.getsockname(), timeout=5)
+        left.settimeout(None)
+        right, _ = listener.accept()
+        return left, right
+
+
+def verify_opening(run, roles, raw):
+    identity = sha256(catalog.PROFILE.read_bytes()).hexdigest()
+    frame = 'faf-game/basin-1/' + ''.join(r + identity + digest for r, digest in zip(roles, raw))
+    expected = md5(frame.encode() + bytes(1)).hexdigest()
+    for n, name in enumerate(('offer', 'answer')):
+        p = run / name
+        line = f'BASIN seat={n} native={raw[n]} peer={raw[1-n]} opening={expected}'
+        require(line in (p / 'stdout').read_text(), 'missing negotiation evidence')
+        with (p / 'digests').open() as f:
+            require(f.readline().strip() == f'0 {expected}', 'wrong opening checksum')
+
+
 def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bots=0,
-         factions=(1, 2), personality='adaptive', timeout=45):
+         factions=(1, 2), personality='adaptive', timeout=45, negotiate=False):
     require(1 <= seed < 2**24-1 and 0 <= bots <= 14, 'unsupported seed or bot count')
     require(all(f.is_file() for f in (engine, *inits)), 'missing executable or init file')
     runs = ROOT / '.runs'
@@ -197,6 +228,15 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
     run = Path(tempfile.mkdtemp(dir=runs, prefix='pair-'))
     print(run, flush=True)
     seeds = [seed, seed+int(negative)]
+    roles = ''.join('i' if p.resolve() == ROOT / 'bin/SupComDataPath.lua' else 'r' for p in inits)
+    pipes = ()
+    if negotiate:
+        require(scenario == 'basin' and bots == 0 and len(roles) == 2,
+                'catalog exchange is scoped to two Basin seats')
+        checked = {role: catalog.verify(role, init.resolve().parents[1])
+                   for role, init in dict(zip(roles, inits)).items()}
+        raw = [checked[r] for r in roles]
+        pipes = sockets()
     processes = []
     deadline = time.monotonic() + timeout
     try:
@@ -215,18 +255,33 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
                        '--checksum-period', '1', '--digests', 'digests',
                        '--stop-beat', str(last), '--pace', str(pace), '/notelemetry',
                        '/prefs', p / 'prefs', '/log', p / 'sim.log', '/init', init.resolve()]
+            env = {k: v for k, v in os.environ.items() if not k.startswith('BASIN_')}
+            extra = {}
+            if negotiate:
+                fd = pipes[i].fileno()
+                env.update(BASIN_CONNECTED_FD=str(fd), BASIN_ROLES=roles, BASIN_SEAT=str(i))
+                extra['pass_fds'] = (fd,)
             with (p / 'stdout').open('wb') as f:
-                processes.append(subprocess.Popen(command, cwd=p, stdout=f, stderr=subprocess.STDOUT))
+                processes.append(subprocess.Popen(command, cwd=p, stdout=f, env=env,
+                                                  stderr=subprocess.STDOUT, **extra))
+            if negotiate:
+                pipes[i].close()
         for child in processes:
             child.wait(timeout=max(0, deadline - time.monotonic()))
             # --stop-beat exits with code 2 (incomplete). The audit requires the exact interval.
             require(child.returncode in (0, 2), f'engine exited {child.returncode}, inspect {run}')
     finally:
+        for pipe in pipes:
+            pipe.close()
         for child in processes:
             if child.poll() is None:
                 child.kill()
             child.wait()
     report = audit(run, last, seeds, 2+bots, negative)
+    report.update(map=scenario, pair=roles, negotiated=negotiate, seeds=seeds, factions=factions)
+    if negotiate:
+        verify_opening(run, roles, raw)
+        report.update(native_rules=raw)
     (run / 'report.json').write_text(json.dumps(report, indent=2) + '\n')
     print(report, flush=True)
     check_verdict(report, negative)
@@ -236,7 +291,9 @@ def play(engine, inits, scenario, seed=127, last=60, pace=20, negative=False, bo
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--engine', type=Path, default=ENGINE)
+    parser.add_argument('--engine', type=Path)
+    parser.add_argument('--negotiate', action='store_true',
+                        help='use the separately built Basin catalog exchange protocol')
     parser.add_argument('--reference', type=Path, default=ROOT.parent / 'game')
     parser.add_argument('--pair', choices=['rr', 'ii', 'ri', 'ir'], required=True,
                         help='offerer then answerer (r=reference, i=independent)')
@@ -250,5 +307,6 @@ if __name__ == '__main__':
     parser.add_argument('--timeout', type=float, default=45)
     args = parser.parse_args()
     inits = [(args.reference if c == 'r' else ROOT) / 'bin/SupComDataPath.lua' for c in args.pair]
-    play(args.engine, inits, args.map, args.seed, args.last, args.pace,
-         args.negative, args.bots, factions=args.factions, timeout=args.timeout)
+    engine = args.engine or (ROOT / '.runs/basin-peer' if args.negotiate else ENGINE)
+    play(engine, inits, args.map, args.seed, args.last, args.pace,
+         args.negative, args.bots, factions=args.factions, timeout=args.timeout, negotiate=args.negotiate)

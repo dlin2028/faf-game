@@ -73,3 +73,22 @@ This repository's work is licensed under [GPLv3](LICENSE).
 The engine is a separate prerequisite with [its own license](https://github.com/Draiget/scfa-re/blob/master/LICENSE).
 No engine source, engine binaries, retail assets, FAF archives or reference
 recordings belong in this repository.
+
+## Negotiated opening on a local build
+
+The [Basin experiment](interop/README.md) adds an opt-in catalog exchange
+to a separate local build. Both sides validate the original fingerprints
+and bind the two catalogs together at tick zero. The unmodified protocol
+remains the default. The additional handshake currently works on loopback.
+
+```sh
+python3 tools/build_peer.py
+python3 tools/lockstep.py --pair ri --negotiate --last 500
+python3 tools/lockstep.py --pair ir --negotiate --last 500
+python3 tools/matrix.py
+```
+
+Pass the printed run directory to `python3 tools/review.py RUN_DIRECTORY`
+to replay both recordings with each army in focus. This checks the recorded
+inputs against the live digests and compares both armies' observed positions,
+health, economy, contacts and orders at each tick.
