@@ -125,7 +125,7 @@ export function aircraft(g) {
   }
   if (carrier) {
     block([0,-.165,-.012],[.573,.146,.71],iron,0,.911,.19)
-    for (const b of bones.filter(t => t.role==='hook')) {
+    for (const b of g.hooks) {
       const [x,y,z] = b.p
       block([x,y+.05,z],[.082,.129,.095],alloy,b.i,.9,.171)
     }

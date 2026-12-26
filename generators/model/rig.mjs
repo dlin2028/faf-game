@@ -141,14 +141,15 @@ function nearest(token, choices, index) {
 }
 
 const panelEffects = {
-  uaa0203: { 8: [0, .188, .152, 4] },
-  uaa0303: { 4: [-.48, 0, -.28] },
-  uaa0304: { 3: [.48, 0, -.28], 4: [-.48, 0, -.28] },
+  uaa0203: { 8: [0, .188, .152, 4], 9: [0, .188, .152, 4] },
+  uaa0303: { 4: [-.48, 0, -.28], 5: [.48, 0, -.28] },
+  uaa0304: { 1: [0, -.09, .46], 3: [.48, 0, -.28], 4: [-.48, 0, -.28] },
   uas0202: { 13: [.066, .338, .469, 5], 14: [-.066, .338, .469, 5] },
   uas0304: { 7: [0, .25, .46] },
+  uea0104: { 67: [0, .188, -.048, 31], 72: [0, .188, .482, 39] },
   uea0302: { 1: [.48, 0, -.28], 2: [-.48, 0, -.28] },
   uea0304: { 7: [0, -.09, .46], 9: [.48, 0, -.28] },
-  uea0305: { 19: [0, .188, .152, 8], 20: [0, .188, .152, 8] },
+  uea0305: { 4: [0, -.17, -.065], 19: [0, .188, .152, 8], 20: [0, .188, .152, 8] },
   ues0302: {
     45: [.297, .338, .333, 20],
     47: [-.297, .338, .333, 21],
@@ -158,13 +159,15 @@ const panelEffects = {
   ura0104: { 29: [-.31, -.16, .28] },
   ura0203: { 1: [0, .005, -.41], 4: [.31, .005, -.41] },
   ura0204: { 5: [-.48, 0, -.28], 7: [.48, 0, -.28] },
-  ura0302: { 4: [-.48, 0, -.28] },
+  ura0302: { 3: [.48, 0, -.28], 4: [-.48, 0, -.28] },
   ura0304: { 5: [0, -.09, .46], 10: [.297, .188, .152, 3], 11: [.297, .188, .152, 3] },
-  url0208: { 7: [.31, .002, .32] },
-  url0309: { 4: [-.23, .59, .38], 5: [0, .59, .38], 8: [.31, .002, .32] },
+  url0208: { 6: [-.31, .002, .32], 7: [.31, .002, .32] },
+  url0309: { 3: [.23, .59, .38], 4: [-.23, .59, .38], 5: [0, .59, .38], 7: [-.31, .002, .32], 8: [.31, .002, .32] },
+  urs0201: { 37: [0, .338, -.062, 5] },
   xaa0305: { 10: [0, .188, .152, 4] },
-  xaa0306: { 2: [-.48, 0, -.28] },
-  xra0305: { 7: [0, .005, -.41], 9: [0, .188, .152, 4] },
+  xaa0306: { 2: [-.48, 0, -.28], 3: [.48, 0, -.28] },
+  xea0002: { 6: [0, .16, .15] },
+  xra0305: { 7: [0, .005, -.41], 8: [0, .005, -.41], 9: [0, .188, .152, 4], 10: [0, .188, .152, 4] },
   xsa0104: {
     36: [0, .005, -.41],
     38: [-.297, .188, .152, 5],
@@ -177,12 +180,15 @@ const panelEffects = {
   },
   xsa0204: { 2: [.48, 0, -.28] },
   xsa0302: { 2: [-.31, .005, -.41], 3: [.31, .005, -.41] },
-  xsa0303: { 3: [-.48, 0, -.28] },
+  xsa0303: { 2: [.48, 0, -.28], 3: [-.48, 0, -.28] },
   xsa0304: { 1: [-.31, .005, -.41], 5: [.31, .005, -.41] },
+  xsb2101: { 4: [0, .768, .482, 3] },
+  xsl0303: { 11: [0, .16, .44] },
   xsl0309: { 6: [0, .748, .457, 4] },
 }
 
 const effects = {
+  ura0104: { 5: [.234, -.175, .149], 6: [-.234, -.175, -.149] },
   dra0202: { 2: [0, 0, -.41], 4: [0, 0, -.41] },
   drl0204: { 20: [0, .808, .457, 13], 21: [0, .808, .457, 13] },
   xsa0203: { 1: [.181, .024, -.456] },
@@ -276,12 +282,22 @@ function weapons(r) {
   r.barrels = barrels
 }
 
+function compareHooks(a, b) {
+  return (a.hookOrder ?? a.i) - (b.hookOrder ?? b.i)
+}
+
 function carriage(r) {
   const { bones, id } = r
   if (!/a010[47]$|xea0306/.test(id)) return
   const small = id.endsWith('0107')
   const free = bones.slice(1).filter(b => !b.external && !b.role)
-  // Add independent berths around the known carrier hooks. The class is case sensitive.
+  if (id === 'ura0104') {
+    for (const [slot, order] of [[22,5], [23,6]]) {
+      if (!free.includes(bones[slot]) || bones[order]?.role !== 'emitter') throw Error('Invalid transport hook '+slot)
+      bones[slot].hookOrder = order
+    }
+    free.sort(compareHooks)
+  }
   for (const [type, n] of [['Attachpoint_Lrg', small ? 0 : 2], ['Attachpoint_Med', small ? 2 : 4],
     ['Attachpoint', small ? 6 : 12]]) {
     const known = bones.filter(b => type === 'Attachpoint' ? /Attachpoint(?!_Med|_Lrg)/.test(b.name) : b.name.includes(type))
@@ -297,7 +313,7 @@ function anchors(r) {
   const panels = r.panels = []
   const rotors = bones.filter(b => !b.role && (r.rotators.has(b.i) || /Spin|dish|array|turbine|orb|sphere|blade|shaft/i.test(b.name)))
   for (const b of bones.slice(1)) {
-    if (panelEffects[r.id]?.[b.i] || (b.role === 'sleeve' && recoilLinks[r.id])) panels.push(0)
+    if (b.hookOrder || panelEffects[r.id]?.[b.i] || (b.role === 'sleeve' && recoilLinks[r.id])) panels.push(0)
     if (b.role) continue
     const { name, i } = b
     const side = sideOf(name)
@@ -519,6 +535,7 @@ export function rig(path, id, count, scale, obs, builder) {
   weapons(result)
   carriage(result)
   anchors(result)
+  result.hooks = bones.filter(b => b.role === 'hook').sort(compareHooks)
   if (id === 'uel0001') gunBracket(result)
   if (id === 'uaa0310') keelEmitter(result)
   for (const b of bones) {

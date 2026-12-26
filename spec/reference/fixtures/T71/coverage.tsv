@@ -1,0 +1,8 @@
+case	control	new_names	checked_states	altered_states	first_state	last_state	changed_checks	first_check	reported_beats	missing_beats	native_mismatches	changed_from_prior_states	changed_from_prior_checks
+A29	final1	3	61	56	5	60	1	50	0,50	-	1	0	0
+A29	final2	4	61	56	5	60	1	50	0,50	-	1	0	0
+A29	final3	7	61	56	5	60	1	50	0	50	0	0	0
+A29	final4	2	61	56	5	60	1	50	0,50	-	1	0	0
+A28	final4	1	61	56	5	60	1	50	0,50	-	1	0	0
+A30	final1	1	61	56	5	60	1	50	0,50	-	1	0	0
+A30	final3	2	61	56	5	60	1	50	0	50	0	0	0

@@ -1,4 +1,5 @@
 import {fieldReads} from './field-reads.mjs'
+import { fields, qualify } from './selector-controls.mjs'
 import { atlas, continuation, followups, sleeves, trials } from './edition.mjs'
 import { byIndex, requireFact, sameSet, uint, unique } from './tables.mjs'
 
@@ -402,6 +403,10 @@ export function selectors(table, { catalog, evidence, props }) {
             `${at} no matching case read`)
         }
       }
+      if (tag === 'T63' || tag === 'T59') {
+        requireFact(api === 'cfunc_EntityIsValidBoneL' && status === 'hit' &&
+          !model.bindings.has(selector) && !model.slots.has(+index), `${at} expected new positive slot`)
+      }
       checkQuery(row, model, tag === 'T07')
       const key = [path, api, arg, rule, kind, selector, index, status].join('|')
       requireFact(!seen.has(key), `${at} duplicate query group`)
@@ -467,6 +472,14 @@ export function selectors(table, { catalog, evidence, props }) {
     const failed = table('fixtures/' + prefix + 'requests.tsv',
       'case unit reported model api arg rule kind selector status calls control log_actor log_api', requests)
     attribute(actors, trial, 'T57', failed, targets, established)
+  }
+  for (const field of fields) {
+    const { series, trial, added } = field
+    const prefix = series + '/' + trial.toLowerCase() + '-'
+    const queries = observe(series, prefix, added)
+    const targets = crossCheckTargets(table, actors, prefix, queries)
+    const failed = qualify(table, prefix, field, catalog, actors, established, targets)
+    attribute(actors, trial, series, failed, targets, established)
   }
   observe('T07', 'T07/', 351)
   splitProps(table, catalog, props)

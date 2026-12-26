@@ -10,8 +10,7 @@ import { auditAccess, auditRegistry } from './access.mjs'
 import { diagnosePlayback, validateTrial, verifyResultBoundary } from './evidence.mjs'
 import { matchPlan } from './match.mjs'
 import { atlas } from '../generators/map/atlas.mjs'
-import { atlasTrialPlan, batchPasses, outcomeReceipt } from './atlas-batch.mjs'
-import edition from '../spec/forms/sim-26/edition.json' with {type:'json'}
+import { atlasTrialPlan, atlasManifest, batchPasses, outcomeReceipt } from './atlas-batch.mjs'
 import { readReplay } from './replay.mjs'
 
 const toolNames = ['server_x64.exe','headless_x64.exe','scfa-lua.nx2']
@@ -228,9 +227,9 @@ function prepareRun(root,output,plan,leadMs,timeoutSeconds) {
   return run
 }
 
-export async function runAtlasBatch(root,output,label) {
+export async function runAtlasBatch(root,output,label,edition) {
   const {plan,timeoutSeconds,leadMs}=atlasTrialPlan(label)
-  const manifestSha256=edition.manifest_sha256
+  const manifestSha256=atlasManifest(label,edition)
   const manifest=recheck(root,manifestSha256)
   const cases=matchPlan(plan,manifest.scenarios)
   for (const [i,{request}] of cases.entries()) {

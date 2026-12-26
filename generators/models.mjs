@@ -46,7 +46,8 @@ function observations(reference, files) {
   for (const prefix of ['a09-', 'b09-']) {
     rows.push(...table(reference, 'fixtures/T45/' + prefix + 'model-queries'))
   }
-  for (const source of ['T46/a30-', 'T46/a29-', 'T48/a11-', 'T50/c09-', 'T53/d09-', 'T56/e09-', 'T57/a30-']) {
+  for (const source of ['T46/a30-', 'T46/a29-', 'T48/a11-', 'T50/c09-', 'T53/d09-', 'T56/e09-', 'T57/a30-',
+      'T57/a14-', 'T63/a30-', 'T59/a29-', 'T59/a52-', 'T59/a07-', 'T59/a28-']) {
     rows.push(...table(reference,'fixtures/'+source+'model-queries'))
   }
   const result = new Map()

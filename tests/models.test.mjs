@@ -21,7 +21,8 @@ test('the package registers the complete model and animation inventory',()=>{
 })
 
 const selectors = ['T01','T02','T03','T04','T06','T14','T15','T16','T23','T26','T32'].flatMap(id => read('fixtures/'+id+'/model-queries'))
-for(const source of ['T46/a30-','T46/a29-','T48/a11-','T50/c09-','T53/d09-','T56/e09-','T57/a30-']) selectors.push(...read('fixtures/'+source+'model-queries'))
+for(const source of ['T46/a30-','T46/a29-','T48/a11-','T50/c09-','T53/d09-','T56/e09-','T57/a30-','T57/a14-',
+    'T63/a30-','T59/a29-','T59/a52-','T59/a07-','T59/a28-']) selectors.push(...read('fixtures/'+source+'model-queries'))
 for(const prefix of ['a09-','b09-']) selectors.push(...read('fixtures/T45/'+prefix+'model-queries'))
 for(const prefix of ['a11-','b11-','c11-']) selectors.push(...read('fixtures/T42/'+prefix+'model-queries'))
 for(const prefix of ['','a06-','a09-','a10-']) selectors.push(...read('fixtures/T41/'+prefix+'model-queries'))
@@ -525,6 +526,57 @@ function verifyBearing({bones,tokens,skins}) {
   }
 }
 
+function verifyAttachmentPoints(rigs) {
+  for (const [id,slot,name,parent,point] of [
+    ['uaa0203',9,'Turret_Muzzle03',4,[0,0.188,0.152]],
+    ['uaa0303',5,'Contrail_Right',0,[0.48,0,-0.28]],
+    ['uaa0304',1,'Muzzle',0,[0,-0.09,0.46]],
+    ['uea0104',67,'Back_Up_Muzzle02',31,[0,0.188,-0.048]],
+    ['uea0104',72,'Front_Up_Muzzle02',39,[0,0.188,0.482]],
+    ['uea0305',4,'Turret_Down_02',0,[0,-0.17,-0.065]],
+    ['ura0104',5,'Char03',0,[0.234,-0.175,0.149]],
+    ['ura0104',6,'Char01',0,[-0.234,-0.175,-0.149]],
+    ['ura0302',3,'Contrail_Right',0,[0.48,0,-0.28]],
+    ['url0208',6,'Front_Left_Wake',0,[-0.31,0.002,0.32]],
+    ['url0309',3,'Buildpoint_Right',0,[0.23,0.59,0.38]],
+    ['url0309',7,'Front_Left_Wake',0,[-0.31,0.002,0.32]],
+    ['urs0201',37,'AA_Barrel_R02',5,[0,0.338,-0.062]],
+    ['xaa0306',3,'Contrail02',0,[0.48,0,-0.28]],
+    ['xea0002',6,'Shell01',0,[0,0.16,0.15]],
+    ['xra0305',8,'Exhaust02',0,[0,0.005,-0.41]],
+    ['xra0305',10,'Turret_Up_Muzzle_02',4,[0,0.188,0.152]],
+    ['xsa0303',2,'Contrail_Right',0,[0.48,0,-0.28]],
+    ['xsb2101',4,'Turret_Muzzle_02',3,[0,0.768,0.482]],
+    ['xsl0303',11,'Torpedo_Muzzle',0,[0,0.16,0.44]],
+  ]) {
+    const dims=read('fixtures/T05/scale').find(row=>row[0]===id).slice(2,5).map(Number)
+    const model=rigs.get('/units/'+id+'/'+id+'_lod0.scm')
+    assert.equal(model.tokens[slot],name,id+' slot '+slot)
+    assert.equal(model.bones[slot].parent,parent,id+' parent of '+name)
+    assert.ok(model.bones[slot].world.every((v,k)=>close(v,point[k]*dims[k])),id+' '+name)
+    assert.ok(!model.skins.has(slot),id+' marker owns a panel at '+slot)
+  }
+  const carrier=rigs.get('/units/ura0104/ura0104_lod0.scm')
+  const hooks=carrier.tokens.flatMap((name,i)=>name.startsWith('Attachpoint') ? [[i,name]] : [])
+  const sizes=[['Lrg_', [1,2]], ['Med_', [3,4,22,23]], ['', [7,8,9,10,11,12,13,14,15,16,18,19]]]
+  assert.deepEqual(hooks,sizes.flatMap(([size,slots])=>slots.map((i,j)=>[i,'Attachpoint_'+size+'Clamp'+j])).sort((a,b)=>a[0]-b[0]))
+  const envelope=read('fixtures/T05/scale').find(([id])=>id==='ura0104').slice(2,5).map(Number)
+  for(const [slot,x] of [[22,-.12],[23,.12]]){
+    assert.ok(carrier.skins.has(slot))
+    assert.equal(carrier.bones[slot].parent,0)
+    assert.ok(carrier.bones[slot].world.every((v,k)=>close(v,[x,-.31,.18][k]*envelope[k])))
+  }
+  for(const lod of [0,1]){
+    const child=rigs.get('/units/ura0104/ura0104_lod'+lod+'.scm')
+    assert.equal(child.tokens[5],'Char03')
+    assert.equal(child.tokens[6],'Char01')
+    assert.ok(!child.skins.has(5) && !child.skins.has(6))
+    assert.equal(rigs.get('/units/xea0002/xea0002_lod'+lod+'.scm').tokens[6],'Shell01')
+  }
+  const lower=rigs.get('/units/uea0305/uea0305_lod0.scm')
+  assert.equal(lower.bones[10].parent,3)
+}
+
 test('the complete model provider is deterministic and preserves the measured interfaces',t=>{
   const rigs = new Map(), animations = new Map(), seen = new Set()
   const second = models(reference)
@@ -676,6 +728,7 @@ test('the complete model provider is deterministic and preserves the measured in
       if(id==='uel0205' && [2,3,4].includes(slot))assert.ok(model.skins.has(slot),name)
     }
   }
+  verifyAttachmentPoints(rigs)
   const recoil=rigs.get('/units/uel0303/uel0303_lod0.scm')
   const bounds=read('fixtures/T05/scale').find(([id])=>id==='uel0303').slice(2,5).map(Number)
   assert.equal(recoil.tokens[20],'Barrel_L')
@@ -727,7 +780,7 @@ test('the complete model provider is deterministic and preserves the measured in
       }
     }
   }
-  assert.deepEqual([hits,misses,callbacks],[4290,269,13])
+  assert.deepEqual([hits,misses,callbacks],[4310,269,13])
   let scaled=0
   for(const [id,,x,y,z] of read('fixtures/T05/scale')) {
     const model=rigs.get('/units/'+id+'/'+id+'_lod0.scm')

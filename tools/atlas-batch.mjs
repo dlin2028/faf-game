@@ -2,9 +2,18 @@ import {readFileSync} from 'node:fs'
 import {join} from 'node:path'
 import {atlas} from '../generators/map/atlas.mjs'
 import batches from '../spec/reference/fixtures/T52/batches.json' with {type:'json'}
+import baseline from '../spec/forms/sim-26/edition.json' with {type:'json'}
+import attachments from '../spec/forms/sim-30/edition.json' with {type:'json'}
 import {checkPlayback} from './evidence.mjs'
 import {checkedFile,fileMatches,hashFile,requireFact} from './files.mjs'
 import {verifyReplayOutcomes} from './replay/outcomes.mjs'
+
+export function atlasManifest(label, edition='sim-26') {
+  if (edition === 'sim-26') return baseline.manifest_sha256
+  requireFact(edition === 'sim-30', 'Unknown Atlas edition')
+  requireFact(label !== 'lead1' && label !== 'lead2', 'The lead trials require sim-26')
+  return attachments.manifest_sha256
+}
 
 export function batchPlan(label,groups=batches) {
   requireFact(typeof label==='string' && /^[1-8]$/.test(label),'Expected a batch number from 1 to 8')

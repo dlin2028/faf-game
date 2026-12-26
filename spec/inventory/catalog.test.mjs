@@ -97,7 +97,9 @@ test('A30 adds 14 confirmed targets and A11 contributes only two additional name
     ['xsa0203',8,'Left_Muzzle02'],['xsa0203',10,'Right_Muzzle02'],['ura0203',4,'Exhaust_Right'],
     ['xsa0204',2,'Contrail_R']
   ]) assert.equal(nameAt(id,index),token)
-  assert.ok(!unit('url0309').names.some(r=>r.name==='Buildpoint_Right'))
+  const right = unit('url0309').queries.filter(q=>q.selector==='Buildpoint_Right')
+  assert.deepEqual(right.map(q=>q.source), ['fixtures/T63/a30-model-queries.tsv'])
+  assert.equal(nameAt('url0309',3),'Buildpoint_Right')
 })
 
 test('target order, absent names, callbacks and numeric slots remain separate', () => {

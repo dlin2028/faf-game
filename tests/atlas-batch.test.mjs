@@ -2,7 +2,22 @@ import assert from 'node:assert/strict'
 import {test} from 'node:test'
 import {atlas} from '../generators/map/atlas.mjs'
 import batches from '../spec/reference/fixtures/T52/batches.json' with {type:'json'}
-import {batchPlan, batchPasses, atlasTrialPlan} from '../tools/atlas-batch.mjs'
+import {batchPlan, batchPasses, atlasTrialPlan, atlasManifest} from '../tools/atlas-batch.mjs'
+
+test('each full batch requires its independently pinned edition',()=>{
+  for(const label of '12345678'){
+    assert.equal(atlasManifest(label),'8dc8f37c536edccc310f03dde8c78f0783ef52ad655dffad216f737c5b509bab')
+    assert.equal(atlasManifest(label,'sim-26'),atlasManifest(label))
+    assert.equal(atlasManifest(label,'sim-30'),'166329b5477172a5136a92857a6bca5661dc4e4d9259612e83e2dd2ae6066de4')
+  }
+  for(const label of ['lead1','lead2']){
+    assert.equal(atlasManifest(label),atlasManifest('1'))
+    assert.throws(()=>atlasManifest(label,'sim-30'),/lead/)
+  }
+  for(const invalid of [null,0,'','latest','sim-29','SIM-30','sim-30 ','../sim-30',{},['sim-30']]){
+    assert.throws(()=>atlasManifest('1',invalid),/edition/)
+  }
+})
 
 test('the full Atlas series covers all fields once, including the separately capped field',()=>{
   const seen=new Set()
