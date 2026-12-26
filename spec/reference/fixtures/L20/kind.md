@@ -1,0 +1,5 @@
+# L20 · Type of the second host argument
+
+The first arm measured two arguments. The second was not a string, so the conditional path for a title stayed inactive. The original argument-count error persisted. The hidden process closed normally. No guest ran.
+
+Repeat the [passive control](README.md) using only the public Lua type discriminator. Record whether argument 2 is nil, a boolean, a number, a table, or another type, with the boolean value for a boolean. No table members, numbers, program data, object identities or script fragments. If it is a literal nil, test the standard equivalence of an omitted optional argument and a trailing nil in another process with the exact observed shape. The native HostGame method takes no arguments. Retain the ordinary receiver and call that existing method. All other extra arguments, including false, must preserve the rejection. Do not drop a non-nil argument. The rest of the shutdown and observation protocol remains unchanged. No guest until a confirmed host.

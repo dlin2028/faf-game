@@ -1,0 +1,11 @@
+# L16 · The host's default player options
+
+Determine whether the standalone host can express a genuine open-seat request from the [vanilla guest](../L11/findings.md) without inventing another player's profile. The host in [L12](../L12/findings.md) was the original client. The role under examination here is the opposite one.
+
+Use the private two-person setup with the standalone host on Relay Plain and the same selected guest. Preserve the L03, L09 and L11 restrictions. Only the scfa-re test process may carry private measurement code. Observe a same-build guest and the unmodified vanilla guest separately. Keep the ordinary welcome and peer-list behavior. In both trials read the two requests with L11's bounded grammar. Leave 159 unhandled. Do not send additional packets or interact with the UI.
+
+## Default options comparison
+
+The scfa-re API `RULE_GetDefaultPlayerOptions` in `src/moho/sim/RRuleGameRules.cpp` calls the local rule provider's default player constructor. The editor's player setup in `src/editor/EdPlay.cpp` sets the actual player name, faction and human flag. At the host's receipt of the first guest operation, after successful Join and assignment to 1, construct an isolated unsent player template with the native API and current UI state. Do not edit an existing player or add a seat. In case of an unavailable or non-table result record failure and stop this measurement. Serialize the returned table as PlayerOptions under an unsent AddPlayer event to permit structural comparison with the real scfa-re guest. Never supply this generated template as a network input in this test.
+
+Use the [bounded reader](../L10/README.md) with the [L13](../L13/README.md) vocabulary and limits. Record field counts, types and aggregate unknowns. At positions for the synthetic sender and owner, compare equality only. In addition to the earlier fields, compare only whether the human player's AI string is empty and whether its initial BadMap boolean is true or false. Do not report any other strings or account values. Check both sessions independently. Keep checks for a 107 ordinary guest or a 159 vanilla guest separate. Report peer membership, callback events and exits. No inference of a game setting from a provider default is permitted. This test neither enters the player nor authorizes sending an absent profile or a fabricated GameInfo.

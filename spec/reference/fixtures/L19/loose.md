@@ -1,0 +1,5 @@
+# L19 · Development data selection
+
+The first run in a new directory without the optional data folder stopped at the same missing `ScaleNumber` as [L03](../L03/findings.md). The engine logged extraction and mounting of its embedded archive. The folder's absence selects the built-in hooks.
+
+The public [development data selection](https://github.com/Draiget/scfa-re/blob/3478e1617c8d20e97d5ec1789c58b70ebf759406/src/moho/misc/StartupHelpers.cpp#L730-L773) selects a neighboring `scfa` directory, when present, instead of the built-in data in a development build. Repeat the [unchanged procedure](README.md) in a fresh directory containing the same three verified binaries and a new empty `scfa` development data folder. Verify the engine reports that path. Keep the ordinary game mounts, including the game's own hook directory. Do not alter game files, version identifiers, integrity logic or executable code. A UI function that remains missing stops this arm. Allow a second process only after host readiness. This tests a configuration of scfa-re against the private original inputs. The standalone deployment continues using the normal published inputs.

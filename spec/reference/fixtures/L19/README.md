@@ -1,0 +1,11 @@
+# L19 · Stock UI control with the standard engine
+
+The first [base-only control](../L03/findings.md) failed before opening its lobby. Its log reported a missing ScaleNumber during UI text initialization. The original UI had been combined with an scfa-re UI extension. The public engine in `src/moho/misc/StartupHelpers.cpp` uses a neighboring application data folder for this development build. `data/scfa/lua/maui/text.lua` uses the scaling function. No FAF Lua replacement applied in the failed run.
+
+## Procedure
+
+Keep this private reference test separate from the independent game, the FAF 3840 control and the original executable. Use the [unmodified pinned development program and its two graphics libraries](../../runtime-inputs.tsv) in a new test directory without the optional FAF UI replacement archive or scfa-re data folder. Confirm their SHA-256 values on both sides of the test. The supplied game stays in place with ordinary base mounts, built-in game hooks, maps and fonts. Do not read its script contents or copy its files. No game data or converted material enters the repository. No local or service access policy changes, executable changes, identity alterations, disabled integrity checks or acceptance substitutions are allowed.
+
+1. Run a single hidden scfa-re process as host on SCMP_012 with the [private LAN arguments](../L03/lan.md) and no guest. Keep the same user-interface initialization, fresh isolated working directory, preferences and logging. Select loopback as the local interface. No discovery query. End with the local engine's own exit command. Record the first failure, port status, host identity, UI status, normal exit and accessibility differences.
+2. If successful, test an unmodified guest using **the same engine and stock data** on loopback. Preserve ordinary messages. Arrange a normal private shutdown on both. Verify the host processed Join and locate the first player or rejection event. Keep only type identifiers, order, sizes, recognized fields, broad diagnostics and outcomes. No game start.
+3. Enforce the [rights limits](../../rights.md). This control can show whether the base UI runs without the extension. It cannot be credited toward the standalone data implementation, compatible execution under a different ruleset or a playable mixed session.
