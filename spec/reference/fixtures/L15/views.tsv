@@ -1,0 +1,5 @@
+trial	host	width	height	guest_escape_ms	callback	host_at_1	guest_at_2	guest_faction	visible_players	displayed_capacity	map	ready	peer_lists	host_exit	guest_exit	accessibility_changes
+lanjoin24	sim-29	1280	800	-	1	-	-	-	-	-	-	-	2	0	0	0
+lanjoin25	vanilla	1280	800	-	1	-	-	-	-	-	-	-	2	0	0	0
+lanjoin26	sim-29	1920	1080	14000	1	1	1	1	2	2	relay_plain.v0001	0	2	0	0	0
+lanjoin27	vanilla	1920	1080	14000	1	0	1	1	1	16	blank	0	2	0	0	0

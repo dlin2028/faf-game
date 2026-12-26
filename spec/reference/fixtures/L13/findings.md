@@ -1,0 +1,7 @@
+# A guest at slot 2
+
+[Both hosts](assignment.tsv) chose slot 2 for the synthetic guest on their respective maps. Both assignment messages referred to the expected human name by string equality and to the expected owner by decimal string equality. They carried faction 1, team 1, Human true, Ready false and Civilian false. Both peers reported connectivity in both trials. All four exits were zero with no accessibility differences. The private observer had SHA-256 `f667d05849e9716e30a800dca53fe253b9b6de8d61a428b85f9cff2f5132f518`.
+
+The 11 common option keys were PlayerColor, Civilian, StartSpot, AIPersonality, ArmyColor, OwnerID, Faction, Team, Human, PlayerName and Ready. Both AIPersonality fields were strings. Their text was not recorded. ArmyColor was 1 in the mixed case and 2 in the same-build control. PlayerColor was 2 in both. StartSpot was 1 in both messages. The control's ordinary host reported the guest's StartSpot as 2 in later player options. Use Slot for assignment and keep the two fields distinct.
+
+The ordinary control delivered GameInfo, CPUBenchmark, SlotAssigned and another CPUBenchmark. Its assignment also included four numeric fields MEAN, DEV, PL and NG, a boolean BadMap, a string Country and five unclassified option fields. The mixed host only sent the assignment in the observation window. The mixed guest did not deliver that event. A matching owner and slot are insufficient to infer a game configuration or a usable game.

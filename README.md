@@ -2,7 +2,7 @@
 
 A private Windows x64 game-data provider for **scfa-re**. Play skirmishes on 54 new Atlas maps and seven smaller Relay maps. The engine runs the simulation, draws the game, hosts the native lobby and records matches. The launcher lets you choose starting positions, teams, factions, AI opponents and game rules.
 
-**Mixed play with an unmodified vanilla client is still blocked.** A [private LAN prototype](spec/reference/fixtures/L12/findings.md) reached a slot assignment from the vanilla host. The guest could not use the reply. The playable build supports same-build LAN. All 54 independent fields differ from stock at the initial simulation state. Public matchmaking, replay interchange with vanilla and distribution clearance remain open.
+**Mixed play with an unmodified vanilla client is still blocked.** The vanilla host assigned slot 2 to the [experimental guest](spec/reference/fixtures/L15/findings.md). The guest showed its own player, an empty host slot and no map. The playable build supports same-build LAN. All 54 independent fields differ from stock at the initial simulation state. Public matchmaking, replay interchange with vanilla and distribution clearance remain open.
 
 ![The field atlas showing Kestrel Reach with eight numbered starting positions](docs/field-atlas.png)
 
