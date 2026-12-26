@@ -1,0 +1,677 @@
+{
+  "results": [
+    {
+      "arm": "S",
+      "binary": "e314161ddc04383e5f80d4281924a6e1fb9ee64335ace9651db407fd591b598d",
+      "exit": 1,
+      "stages": {
+        "initializations": 1,
+        "prefetchKinds": 0,
+        "handles": 0,
+        "getterReads": 0,
+        "failed": []
+      },
+      "access": {
+        "mounts": 20,
+        "archives": 10,
+        "mapFiles": 3,
+        "operations": {
+          "map": 8260,
+          "read": 22,
+          "open": 2,
+          "stat": 7764,
+          "list": 10,
+          "listed": 4073
+        }
+      },
+      "aiLists": [
+        0,
+        0,
+        0
+      ],
+      "warnings": 15,
+      "gameOver": true,
+      "ended": false,
+      "crash": false,
+      "checks": {
+        "checkFile": true,
+        "stateFile": true,
+        "stored": 12,
+        "computed": 12,
+        "equal": 1,
+        "different": [
+          50,
+          100,
+          150,
+          200,
+          250,
+          300,
+          350,
+          400,
+          450,
+          500,
+          550
+        ],
+        "missing": [],
+        "extra": [],
+        "withoutState": [],
+        "firstDifference": 50,
+        "startup": "equal",
+        "observedStates": 586,
+        "lastState": 585,
+        "absentStates": 0,
+        "firstAbsentState": null,
+        "exactCheckCoverage": true,
+        "allChecksEqual": false,
+        "expectedStateSpan": true
+      },
+      "events": {
+        "beats": 586,
+        "frames": 586,
+        "syncBytes": 75366,
+        "commands": {
+          "added": [
+            [
+              256,
+              1
+            ]
+          ],
+          "updated": [
+            [
+              256,
+              1
+            ]
+          ],
+          "removed": [
+            [
+              344,
+              1
+            ]
+          ],
+          "released": [
+            [
+              344,
+              1
+            ]
+          ]
+        },
+        "desyncs": [
+          [
+            51,
+            1
+          ],
+          [
+            101,
+            1
+          ],
+          [
+            151,
+            1
+          ],
+          [
+            201,
+            1
+          ],
+          [
+            251,
+            1
+          ],
+          [
+            301,
+            1
+          ],
+          [
+            351,
+            1
+          ],
+          [
+            401,
+            1
+          ],
+          [
+            451,
+            1
+          ],
+          [
+            501,
+            1
+          ],
+          [
+            551,
+            1
+          ]
+        ],
+        "gameEnded": [],
+        "results": []
+      }
+    },
+    {
+      "arm": "R",
+      "binary": "3fc9aee351b28b7abce6ac10ce10255734b9bf682dfff1af715bf64ed8726b3f",
+      "exit": 0,
+      "stages": {
+        "initializations": 1,
+        "prefetchKinds": 1,
+        "handles": 0,
+        "getterReads": 0,
+        "failed": []
+      },
+      "access": {
+        "mounts": 20,
+        "archives": 10,
+        "mapFiles": 3,
+        "operations": {
+          "map": 8314,
+          "read": 30,
+          "open": 2,
+          "stat": 7849,
+          "list": 13,
+          "listed": 4113
+        }
+      },
+      "aiLists": [
+        5,
+        12,
+        23
+      ],
+      "warnings": 2,
+      "gameOver": true,
+      "ended": false,
+      "crash": false,
+      "checks": {
+        "checkFile": true,
+        "stateFile": true,
+        "stored": 12,
+        "computed": 12,
+        "equal": 12,
+        "different": [],
+        "missing": [],
+        "extra": [],
+        "withoutState": [],
+        "firstDifference": null,
+        "startup": "equal",
+        "observedStates": 583,
+        "lastState": 582,
+        "absentStates": 3,
+        "firstAbsentState": 583,
+        "exactCheckCoverage": true,
+        "allChecksEqual": true,
+        "expectedStateSpan": false
+      },
+      "events": {
+        "beats": 583,
+        "frames": 583,
+        "syncBytes": 259623,
+        "commands": {
+          "added": [
+            [
+              10,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              158,
+              1
+            ],
+            [
+              177,
+              1
+            ],
+            [
+              256,
+              1
+            ],
+            [
+              302,
+              1
+            ],
+            [
+              304,
+              2
+            ]
+          ],
+          "updated": [
+            [
+              10,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              158,
+              1
+            ],
+            [
+              177,
+              1
+            ],
+            [
+              256,
+              1
+            ],
+            [
+              302,
+              1
+            ],
+            [
+              304,
+              2
+            ]
+          ],
+          "removed": [
+            [
+              158,
+              2
+            ],
+            [
+              302,
+              2
+            ],
+            [
+              324,
+              1
+            ]
+          ],
+          "released": [
+            [
+              10,
+              10
+            ],
+            [
+              158,
+              2
+            ],
+            [
+              302,
+              2
+            ],
+            [
+              324,
+              1
+            ]
+          ]
+        },
+        "desyncs": [],
+        "gameEnded": [],
+        "results": [
+          [
+            378,
+            2,
+            "defeat"
+          ],
+          [
+            552,
+            1,
+            "victory"
+          ]
+        ]
+      }
+    },
+    {
+      "arm": "RP",
+      "binary": "fa34b0cfd25af474a0078b05ee15d18c0804eb72307aa0f31a3030f5ede0f98b",
+      "exit": 0,
+      "stages": {
+        "initializations": 1,
+        "prefetchKinds": 1,
+        "handles": 0,
+        "getterReads": 1,
+        "failed": []
+      },
+      "access": {
+        "mounts": 20,
+        "archives": 10,
+        "mapFiles": 3,
+        "operations": {
+          "map": 8324,
+          "read": 30,
+          "open": 2,
+          "stat": 7850,
+          "list": 13,
+          "listed": 4113
+        }
+      },
+      "aiLists": [
+        5,
+        12,
+        23
+      ],
+      "warnings": 2,
+      "gameOver": true,
+      "ended": false,
+      "crash": false,
+      "checks": {
+        "checkFile": true,
+        "stateFile": true,
+        "stored": 12,
+        "computed": 12,
+        "equal": 12,
+        "different": [],
+        "missing": [],
+        "extra": [],
+        "withoutState": [],
+        "firstDifference": null,
+        "startup": "equal",
+        "observedStates": 583,
+        "lastState": 582,
+        "absentStates": 3,
+        "firstAbsentState": 583,
+        "exactCheckCoverage": true,
+        "allChecksEqual": true,
+        "expectedStateSpan": false
+      },
+      "events": {
+        "beats": 583,
+        "frames": 583,
+        "syncBytes": 259623,
+        "commands": {
+          "added": [
+            [
+              10,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              158,
+              1
+            ],
+            [
+              177,
+              1
+            ],
+            [
+              256,
+              1
+            ],
+            [
+              302,
+              1
+            ],
+            [
+              304,
+              2
+            ]
+          ],
+          "updated": [
+            [
+              10,
+              1
+            ],
+            [
+              32,
+              1
+            ],
+            [
+              158,
+              1
+            ],
+            [
+              177,
+              1
+            ],
+            [
+              256,
+              1
+            ],
+            [
+              302,
+              1
+            ],
+            [
+              304,
+              2
+            ]
+          ],
+          "removed": [
+            [
+              158,
+              2
+            ],
+            [
+              302,
+              2
+            ],
+            [
+              324,
+              1
+            ]
+          ],
+          "released": [
+            [
+              10,
+              10
+            ],
+            [
+              158,
+              2
+            ],
+            [
+              302,
+              2
+            ],
+            [
+              324,
+              1
+            ]
+          ]
+        },
+        "desyncs": [],
+        "gameEnded": [],
+        "results": [
+          [
+            378,
+            2,
+            "defeat"
+          ],
+          [
+            552,
+            1,
+            "victory"
+          ]
+        ]
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "from": "B",
+      "to": "S",
+      "identicalSync": true,
+      "identicalLanes": true,
+      "states": {
+        "baseline": 586,
+        "variant": 586,
+        "matched": 586,
+        "changed": 0,
+        "firstChange": null,
+        "removed": 0,
+        "added": 0,
+        "firstRemoved": null,
+        "firstAdded": null,
+        "files": [
+          true,
+          true
+        ]
+      },
+      "checks": {
+        "baseline": 12,
+        "variant": 12,
+        "matched": 12,
+        "changed": 0,
+        "firstChange": null,
+        "removed": 0,
+        "added": 0,
+        "firstRemoved": null,
+        "firstAdded": null,
+        "files": [
+          true,
+          true
+        ]
+      },
+      "registry": {
+        "files": [
+          true,
+          true
+        ],
+        "baseline": 3778,
+        "variant": 3778,
+        "addedRows": 0,
+        "removedRows": 0,
+        "newKinds": 0,
+        "vanishedKinds": 0,
+        "multiplicityChanges": 0,
+        "firstDifferentRow": null
+      },
+      "access": {
+        "files": [
+          true,
+          true
+        ],
+        "baseline": 20131,
+        "variant": 20131,
+        "addedRows": 0,
+        "removedRows": 0,
+        "newKinds": 0,
+        "vanishedKinds": 0,
+        "multiplicityChanges": 0,
+        "firstDifferentRow": 3
+      }
+    },
+    {
+      "from": "S",
+      "to": "R",
+      "identicalSync": false,
+      "identicalLanes": false,
+      "states": {
+        "baseline": 586,
+        "variant": 583,
+        "matched": 0,
+        "changed": 583,
+        "firstChange": 0,
+        "removed": 3,
+        "added": 0,
+        "firstRemoved": 583,
+        "firstAdded": null,
+        "files": [
+          true,
+          true
+        ]
+      },
+      "checks": {
+        "baseline": 12,
+        "variant": 12,
+        "matched": 1,
+        "changed": 11,
+        "firstChange": 50,
+        "removed": 0,
+        "added": 0,
+        "firstRemoved": null,
+        "firstAdded": null,
+        "files": [
+          true,
+          true
+        ]
+      },
+      "registry": {
+        "files": [
+          true,
+          true
+        ],
+        "baseline": 3778,
+        "variant": 3778,
+        "addedRows": 0,
+        "removedRows": 0,
+        "newKinds": 0,
+        "vanishedKinds": 0,
+        "multiplicityChanges": 0,
+        "firstDifferentRow": null
+      },
+      "access": {
+        "files": [
+          true,
+          true
+        ],
+        "baseline": 20131,
+        "variant": 20321,
+        "addedRows": 190,
+        "removedRows": 0,
+        "newKinds": 154,
+        "vanishedKinds": 0,
+        "multiplicityChanges": 3,
+        "firstDifferentRow": 3
+      }
+    },
+    {
+      "from": "R",
+      "to": "RP",
+      "identicalSync": true,
+      "identicalLanes": true,
+      "states": {
+        "baseline": 583,
+        "variant": 583,
+        "matched": 583,
+        "changed": 0,
+        "firstChange": null,
+        "removed": 0,
+        "added": 0,
+        "firstRemoved": null,
+        "firstAdded": null,
+        "files": [
+          true,
+          true
+        ]
+      },
+      "checks": {
+        "baseline": 12,
+        "variant": 12,
+        "matched": 12,
+        "changed": 0,
+        "firstChange": null,
+        "removed": 0,
+        "added": 0,
+        "firstRemoved": null,
+        "firstAdded": null,
+        "files": [
+          true,
+          true
+        ]
+      },
+      "registry": {
+        "files": [
+          true,
+          true
+        ],
+        "baseline": 3778,
+        "variant": 3778,
+        "addedRows": 0,
+        "removedRows": 0,
+        "newKinds": 0,
+        "vanishedKinds": 0,
+        "multiplicityChanges": 0,
+        "firstDifferentRow": null
+      },
+      "access": {
+        "files": [
+          true,
+          true
+        ],
+        "baseline": 20321,
+        "variant": 20332,
+        "addedRows": 11,
+        "removedRows": 0,
+        "newKinds": 0,
+        "vanishedKinds": 0,
+        "multiplicityChanges": 11,
+        "firstDifferentRow": 17
+      }
+    }
+  ]
+}

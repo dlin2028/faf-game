@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import {Reader,scrKeys} from '../../../../tools/replay/binary.mjs'
 
-const header='beat,new_entities,new_units,entity_updates,unit_updates,delete_ids,erase_ids,army_updates,new_grids,' +
+export const laneHeader='beat,new_entities,new_units,entity_updates,unit_updates,delete_ids,erase_ids,army_updates,new_grids,' +
   'command_new,command_updates,command_removed,command_released,decals_add,decals_remove,cam_shakes,' +
   'cam_follows,pose_updates,audio_requests,playable_rects,print_lines,extra_unit_data,desyncs,' +
   'entity_update_bytes,unit_update_bytes,army_update_bytes,lua_sync_bytes'
@@ -11,7 +11,7 @@ function decimal(value){
   return Number(value)
 }
 
-function observeSync(bytes,beat,seen){
+function observeSync(bytes,beat,seen,bare){
   const reader=new Reader(bytes)
   const sync=reader.scr()
   reader.finish()
@@ -29,16 +29,26 @@ function observeSync(bytes,beat,seen){
     assert(Number.isInteger(army)&&army>=1&&army<=4&&!armies.has(army),'invalid army')
     armies.add(army)
     assert(typeof result==='string'&&result.trim(),'invalid result')
-    const label=/^(?:victory 10|defeat -10|draw 0)$/.test(result)?result.split(' ')[0]:'other'
+    const label=bare ? (/^(?:victory|defeat|draw)$/.test(result)?result:'other') :
+      (/^(?:victory 10|defeat -10|draw 0)$/.test(result)?result.split(' ')[0]:'other')
     seen.results.push([beat,army,label])
   }
 }
 
 export function auditFrames(lanes,bytes){
+  return readFrames(lanes,bytes,586,false)
+}
+
+export function auditVariantFrames(lanes,bytes,expected){
+  assert(expected===583||expected===586,'unrecognized L23 span')
+  return readFrames(lanes,bytes,expected,true)
+}
+
+function readFrames(lanes,bytes,expected,bare){
   const [first,...rows]=lanes.replaceAll('\r\n','\n').split('\n')
-  assert.equal(first,header)
+  assert.equal(first,laneHeader)
   assert.equal(rows.pop(),'')
-  assert.equal(rows.length,586)
+  assert.equal(rows.length,expected)
   const commands={added:[],updated:[],removed:[],released:[]}
   const observation={beats:rows.length,frames:0,syncBytes:0,commands,desyncs:[],gameEnded:[],results:[]}
   let position=0
@@ -56,7 +66,7 @@ export function auditFrames(lanes,bytes){
     assert.equal(bytes.readUInt32LE(position),beat)
     assert.equal(bytes.readUInt32LE(position+4),length)
     position+=8
-    observeSync(bytes.subarray(position,position+length),beat,observation)
+    observeSync(bytes.subarray(position,position+length),beat,observation,bare)
     observation.frames++
     observation.syncBytes+=length
     position+=length
