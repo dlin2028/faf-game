@@ -1,4 +1,6 @@
 import test from 'node:test'
+import { execFileSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 import { auditAccess, auditRegistry } from '../tools/access.mjs'
 import { inputList, readTable } from '../tools/runtime.mjs'
@@ -43,6 +45,13 @@ const data = [
   'map ' + installed(model),
 ]
 const trace = data.join('\n').toLowerCase()
+
+test('saved access reports release the large traces they describe', () => {
+  const helper = fileURLToPath(new URL('./helpers/retained-access.mjs', import.meta.url))
+  execFileSync(process.execPath, ['--expose-gc', helper], {
+    windowsHide: true, input: JSON.stringify({ options, trace, generation })
+  })
+})
 
 test('only the exact independent edition can count its own positive mesh reads', () => {
   const {manifest: separate} = loadReconstruction()

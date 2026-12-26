@@ -83,7 +83,7 @@ export function auditAccess(text, { root, replay, toolDir, local, manifest, map 
       const id = /^scfa-([a-f0-9]{16})[/\\]scfa\.nx2[/\\]lua[/\\]/i.exec(path.slice(resources.length))?.[1]
       requireFact(id && id === id.toLowerCase() && (!generation || generation === id),
         'Unexpected simulation resource ' + path)
-      generation = id
+      generation ??= Buffer.from(id, 'ascii').toString('ascii')
       target = 'simulation resource'
     } else if (name.startsWith(installation)) {
       const relative = name.slice(installation.length)
