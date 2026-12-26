@@ -1,0 +1,139 @@
+{
+  "edition": "sim-29",
+  "manifestSha256": "d79bc87db85d97dbb585e6e1aa774f94541bfa7af6ee48500d1c8e55bca13d32",
+  "node": "v24.24.0",
+  "tools": [
+    {
+      "name": "server_x64.exe",
+      "bytes": 25460736,
+      "sha256": "d7ebf767c4ab903b487662f63e189365309813f57494b02aa9bf6df14c84396b"
+    },
+    {
+      "name": "headless_x64.exe",
+      "bytes": 25781248,
+      "sha256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284"
+    },
+    {
+      "name": "scfa-lua.nx2",
+      "bytes": 122,
+      "sha256": "316f493f92a8cb535d927a4b7f0cb779bf060d1ca1f7bd8b47898b2db580bcc3"
+    }
+  ],
+  "attempts": [
+    {
+      "scope": "subset",
+      "passed": false,
+      "requested": {
+        "cases": 6,
+        "slots": 17
+      },
+      "matched": {
+        "cases": 5,
+        "slots": 15,
+        "states": 880,
+        "checks": 20
+      },
+      "warnings": {
+        "server": {
+          "otherWarning": 36,
+          "preferences": 6
+        },
+        "reader": {
+          "otherWarning": 30,
+          "preferences": 5
+        }
+      },
+      "failures": [
+        "matrix-s12-1"
+      ],
+      "status": 1
+    },
+    {
+      "scope": "subset",
+      "passed": true,
+      "requested": {
+        "cases": 6,
+        "slots": 17
+      },
+      "matched": {
+        "cases": 6,
+        "slots": 17,
+        "states": 956,
+        "checks": 22
+      },
+      "warnings": {
+        "server": {
+          "otherWarning": 36,
+          "preferences": 6
+        },
+        "reader": {
+          "otherWarning": 36,
+          "preferences": 6
+        }
+      },
+      "failures": [],
+      "status": 0
+    },
+    {
+      "scope": "full",
+      "passed": false,
+      "requested": {
+        "cases": 265,
+        "slots": 550
+      },
+      "matched": {
+        "cases": 264,
+        "slots": 548,
+        "states": 44064,
+        "checks": 1008
+      },
+      "warnings": {
+        "server": {
+          "otherWarning": 1590,
+          "preferences": 265
+        },
+        "reader": {
+          "otherWarning": 1584,
+          "preferences": 264
+        }
+      },
+      "failures": [
+        "matrix-s21-1"
+      ],
+      "status": 1
+    }
+  ],
+  "summary": {
+    "scope": "full",
+    "passed": true,
+    "requested": {
+      "cases": 265,
+      "slots": 550
+    },
+    "matched": {
+      "cases": 265,
+      "slots": 550,
+      "states": 44140,
+      "checks": 1010
+    },
+    "warnings": {
+      "server": {
+        "otherWarning": 1590,
+        "preferences": 265
+      },
+      "reader": {
+        "otherWarning": 1590,
+        "preferences": 265
+      }
+    },
+    "failures": [],
+    "status": 0
+  },
+  "digests": {
+    "attempts": "fe4a3b528de12c7366c8b8f7ed7a072cc2f35b8e2b80cdb9888bae857cf6bfb4",
+    "runs": "2ccbaf160710d64cf24e17d377c0cc5b28f1b31537d2884957deb1a1ecc31b16",
+    "reports": "9f4c24e59f75b4e5e5d937239201c8d1a97c6d6c4ed63b7b6f74166d30e7b075",
+    "markers": "175dca63fa4fccd2ac7384983c3ee40dfb4c353735367760f5b0262009c7104e",
+    "access": "6b0bbbe5eab1f9898dbe373389f2339b9763bb9361fc3fd9eaae2f4f5dfc152c"
+  }
+}
