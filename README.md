@@ -1,8 +1,22 @@
 # faf-game
 
-A private Windows x64 game-data provider for **scfa-re**. Play skirmishes on 54 new Atlas maps and seven smaller Relay maps. The engine runs the simulation, draws the game, hosts the native lobby and records matches. The launcher lets you choose starting positions, teams, factions, AI opponents and game rules.
+A Windows x64 real-time strategy game built on scfa-re. Use the field atlas to set up a skirmish, host a private match or watch a recording.
 
-**Mixed play with an unmodified vanilla client is still blocked.** The vanilla host assigned slot 2 to the [experimental guest](spec/reference/fixtures/L15/findings.md). The guest showed its own player, an empty host slot and no map. The playable build supports same-build LAN. All 54 independent fields differ from stock at the initial simulation state. Public matchmaking, replay interchange with vanilla and distribution clearance remain open.
+## Project status
+
+| Goal | Status | Evidence and remaining gaps |
+| --- | --- | --- |
+| Use scfa-re | **Working** | The [native engine](spec/reference/desktop.md) runs the simulation, renderer, lobby and replay system. |
+| Play without the original installation | **Working** | The [standalone build](spec/reference/assembly.md) uses the pinned engine and nine FAF packages. It runs without the original game or its files. |
+| Rebuild from the specification alone | **Partial** | A [separate implementation](spec/reproduction/README.md) reproduced all 6,276 sim-24 provider files byte for byte. The handoff still lacks some vanilla behavior. |
+| Support all multiplayer maps | **Partial** | All 54 [Atlas maps](spec/atlas/trials/README.md) ran in duels and at capacity. They have different initial states from the originals. The launcher also includes seven Relay maps. |
+| Cover factions, AI, player counts and settings | **Tested locally** | The [265-case suite](spec/reference/fixtures/T66/README.md) passed on sim-29. It covers four factions, 12 AI personalities, one to eight seats and 33 settings. |
+| Host and join between faf-game clients | **Working on one PC** | [Two local installations](spec/reference/fixtures/L07/observations.md) finished a match and played each other’s recordings. A two-computer test is still open. |
+| Cross-play with unmodified vanilla clients | **Blocked** | [Both host directions connected](spec/reference/fixtures/L09/findings.md). The [experimental guest](spec/reference/fixtures/L15/findings.md) showed its own seat but no host or map. No mixed match started. Public matchmaking is unverified. |
+| Match every simulation outcome | **Diverges** | [Four controlled comparisons](spec/reference/fixtures/T57/verification.md) differed from the reference at tick 5 and again at the tick 50 checksum. |
+| Replay a match on the same build | **Partial** | [All 54 sim-26 matches](spec/reference/fixtures/T52/findings.md) reproduced all 277 army outcomes. Only 45 recordings had every expected report exactly once. |
+| Exchange replays with vanilla | **Blocked** | [Vanilla](spec/reference/fixtures/L05/findings.md) could not play the scfa-re recording. [scfa-re](spec/reference/fixtures/L05/reverse.md) stopped before the first tick of the vanilla recording. |
+| Distribute the assembled game | **Unresolved** | The [US and California rights checklist](spec/reference/rights.md) lists third-party permissions that still need review. |
 
 ![The field atlas showing Kestrel Reach with eight numbered starting positions](docs/field-atlas.png)
 
@@ -42,15 +56,13 @@ A host and a guest can also start in separate PowerShell windows on the same mac
 .\Play.ps1 -JoinPort 16337 -PeerAddress 127.0.0.1 -PlayerName South
 ```
 
-[Same-build loopback tests](spec/reference/fixtures/L04/observations.md) reached a game result and reopened both recordings. [Two separately reconstructed installations](spec/reference/fixtures/L07/observations.md) also completed a match and read each other's recordings. These tests used one computer. The mixed-client [peer-list tests](spec/reference/fixtures/L09/findings.md) established transport connectivity in both directions without a shared match.
-
 ### Watch a recording
 
 Choose **Recordings** in the atlas. The list reads local session headers when opened. Select an entry, verify the source and confirm trust before watching. The build label describes the launch manifest. It cannot tell you whether a recording is complete. Sessions from the direct launcher and older builds can show an unknown build. The picture below uses synthetic sessions for all three labels.
 
 ![Local recordings browser with a map preview and a confirmation checkbox](docs/recordings.png)
 
-Keep the original build for important recordings. Find session logs and native files under `%LOCALAPPDATA%\faf-game\runs`. Use `.\Play.ps1 -Replay 'C:\path\to\game.scfareplay'` for a trusted local file. See [recording inspection](docs/reader.md) for offline diagnostics. The [vanilla playback trials](spec/reference/fixtures/L05/findings.md) failed even for a recording naming an installed map. In the opposite direction the [scfa-re reader](spec/reference/fixtures/L05/reverse.md) stopped before the first beat of an original recording. A [diagnostic](spec/reference/fixtures/L08/findings.md) accounted for all records without playing them.
+Keep the original build for important recordings. Find session logs and native files under `%LOCALAPPDATA%\faf-game\runs`. Use `.\Play.ps1 -Replay 'C:\path\to\game.scfareplay'` for a trusted local file. See [recording inspection](docs/reader.md) for offline diagnostics.
 
 ## Build from source
 
@@ -62,19 +74,9 @@ The commands below run from the directory containing this README. Use Node.js 24
 .\out\faf-game\Maps.cmd
 ```
 
-The build creates a new folder and includes the dependencies. No original installation, original map, registry lookup for a game path or download is required to supply the generated provider. Keep the installation together. To keep an existing build, pass the same fresh `-Output` path to build and verification. Verification against the current source is deliberately strict. Use the installed `Play.ps1 -Check` for an older folder.
+The build creates a new folder and includes the dependencies. Keep the installation together. To keep an existing build, pass the same fresh `-Output` path to build and verification. Verification against the current source is deliberately strict. Use the installed `Play.ps1 -Check` for an older folder.
 
-## What the evidence covers
-
-| Question | Current evidence |
-| --- | --- |
-| Can someone implement from the spec alone? | [A separate implementation](spec/reproduction/README.md) regenerated all 6,276 provider files for sim-24 byte for byte. It used the documented engine and nine FAF packages to run two matches and exchange four recordings with the regular installation. The handoff still lacks the behavior needed for full vanilla compatibility. |
-| Do the new maps work locally? | [Short trials](spec/atlas/trials/README.md) cover every Atlas field at capacity and in a duel. In the [sim-26 series](spec/reference/fixtures/T52/findings.md) all 54 games reached a winner. Their same-build readers matched all 277 army results. Nine recordings missed the strict report-count test. |
-| Can these replace stock maps in a live match? | No. The 54 alternatives have distinct identifiers and layouts. All 54 differ in initial state. Even private controls using the same field still expose unit and simulation differences. |
-| Does a complete local replay establish cross-play? | No. [Tests on the same recording](spec/reference/fixtures/T46/matches/README.md) show that even versions of this provider can disagree. The [per-army check](spec/reference/fixtures/T51/findings.md) verifies reported outcomes independently. |
-| Is the package cleared for distribution? | No release approval has been established. The engine, companion libraries, nine rules and asset archives and the provider each need a provenance and terms review. |
-
-Start with the [frozen specification](spec/SPEC.md) and the [supplements](spec/UPDATES.md). The [provenance record](spec/reference/rights.md) explains the US and California review questions and the limits of the shared-workspace procedure. [NOTICE](NOTICE.md) explains the private assembly. No service credentials, installation media or original game files belong in this repository.
+See the [base specification](spec/SPEC.md), [supplements](spec/UPDATES.md) and [private build notice](NOTICE.md) for the implementation contracts, evidence and limitations.
 
 ## License
 
