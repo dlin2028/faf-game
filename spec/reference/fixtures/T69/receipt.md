@@ -1,0 +1,7 @@
+# Terminal bound and input identities
+
+In the measured [order](integration.md), E is the last live beat and Q is the largest multiple of 50 no greater than E. The permissible count of unit advances N is **E + 1 through Q + 50, inclusive** for the gated producer. A count beyond Q + 50 could include an issued advance beyond the next checkpoint. At E = 49 only N = 50 is permitted. At E = 4,075 the ceiling is 4,100. Enforce the same condition for fresh native trials and offline review. Keep the upper bound of the other two arms separate. Include a negative test even when the later shutdown frames look consistent with an excessive advance count.
+
+Pin the full recorded [summary](summary.json) as the SHA-256 of its parsed JSON serialized compactly, preserving key order and using UTF-8. The required value is `6045a7c09e3ec72de3277f0ca5b4427017e7bec993a53649774c9cc9075781aa`. Check it before using its source, object, compiler, executable, match, input-tool and table hashes. The A12 and A13 entries, in order, are mandatory. A table hash cannot qualify its own replacement. If the binary matches the archived producer, require the complete historical build receipt. A new build with its own explicit hash remains a separate experiment. Retain all the source and compiler checks for that mode.
+
+Only run the build and native tools from the private working copy specified in [the reproduction guide](reproduce.md). Reject attempts to write experiment outputs beside the source fixtures. Do not move private paths, tools, compiler output or runtime assets into the handoff.

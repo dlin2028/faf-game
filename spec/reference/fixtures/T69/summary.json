@@ -1,0 +1,82 @@
+{
+  "sources": {
+    "server/ServerMain.cpp": "b73cc3688d5d0dd86ad10a21cb58b7038df66b230ea5d897d702bf705e08f0bc",
+    "moho/sim/SimDriver.cpp": "78dc02e8dc4566e268cacaa06ec73ae65d049ddf4e1a4fa75a7dcb30a9b64462",
+    "moho/sim/SimTick.cpp": "80d8fd082951ffe970095be9ec3168da8b0faa15359cbb77321627da70dadaf3",
+    "moho/sim/SimChecksum.inl": "91c9d2b480300a7f32f945c7d7f03c4ecf003756f2612774be243ab5e8551a13",
+    "moho/net/CClientManagerImpl.cpp": "960637f2cec5d14a9fc4e294cba194bd2541c0260b178884ea720be4f2f163b2",
+    "moho/net/CClientBase.cpp": "9bf30902c1decac184f65b1977d052286c6d62a64483afeea454a2c87edc66ac",
+    "moho/net/CLocalClient.cpp": "b7ff8dc1343e1419b14547831c444e55e3736230d79e1b203042422388f04e11",
+    "moho/misc/CDecoder.cpp": "97ddefa1f0d2480f0cd4b897293091e5919d84ccc4a565b77ca5f495e88d9beb",
+    "headless/ReplayRunner.cpp": "3adafb40232649530354cda10b4b50fa75efed1b4de7b6005a218107517dc062"
+  },
+  "tool": {
+    "compiler": "6692256b824551ab2cae62d4b8351b2357ec79fe5ddd6129b5f6d95616140383",
+    "linker": "09e9fd8c1bba1ac771f45f3c79f0c08ad3f1fa249fe64aed33764292f9240e5b",
+    "ninja": "4ddd9a7821052f656027a2b68c0691f2885b10b26c1e4f89785aea0b4df95623",
+    "compileCommands": "72becafb6608ecae6b95bbeb89a27cad2b758b218881a5519a12748eb54379c3",
+    "source": {
+      "driver": "78dc02e8dc4566e268cacaa06ec73ae65d049ddf4e1a4fa75a7dcb30a9b64462",
+      "server": "b73cc3688d5d0dd86ad10a21cb58b7038df66b230ea5d897d702bf705e08f0bc"
+    },
+    "changed": {
+      "driver": "24623bb78fd7b04f2e20bebf1e39eed77b530a3493ae8e72311e7dd8d9dca58b",
+      "server": "0878a4972807d8ce9958707e9b250b2f02a8e85e905fa204a340374afa223792"
+    },
+    "gate": "1826517dbe7db538252d022e8484cd92639cd65e7b18311e9aa0f14e256eb12f",
+    "objects": "19f2b17eaa61674eeec463ebff90d64c41dcfffc3829abcceb084081322fe5bd",
+    "binary": "453288d1ec4a8315c3d66db0d8807e52d44f50b408d3ddd18e331313324acea4"
+  },
+  "commandPins": [
+    {
+      "field": "A12",
+      "manifest": "d79bc87db85d97dbb585e6e1aa774f94541bfa7af6ee48500d1c8e55bca13d32",
+      "match": "d4040d6d582d1e946e407eee87f72c4f6dbacb3c59725ef19d745dbb64f7c6ed",
+      "pins": [
+        {
+          "name": "server_x64.exe",
+          "bytes": 25460736,
+          "sha256": "d7ebf767c4ab903b487662f63e189365309813f57494b02aa9bf6df14c84396b"
+        },
+        {
+          "name": "headless_x64.exe",
+          "bytes": 25781248,
+          "sha256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284"
+        },
+        {
+          "name": "scfa-lua.nx2",
+          "bytes": 122,
+          "sha256": "316f493f92a8cb535d927a4b7f0cb779bf060d1ca1f7bd8b47898b2db580bcc3"
+        }
+      ]
+    },
+    {
+      "field": "A13",
+      "manifest": "d79bc87db85d97dbb585e6e1aa774f94541bfa7af6ee48500d1c8e55bca13d32",
+      "match": "14702b5bc2bc879f9aa77fe5695ecf8753e5e0005034ec4c14740a6f16f9fdfd",
+      "pins": [
+        {
+          "name": "server_x64.exe",
+          "bytes": 25460736,
+          "sha256": "d7ebf767c4ab903b487662f63e189365309813f57494b02aa9bf6df14c84396b"
+        },
+        {
+          "name": "headless_x64.exe",
+          "bytes": 25781248,
+          "sha256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284"
+        },
+        {
+          "name": "scfa-lua.nx2",
+          "bytes": 122,
+          "sha256": "316f493f92a8cb535d927a4b7f0cb779bf060d1ca1f7bd8b47898b2db580bcc3"
+        }
+      ]
+    }
+  ],
+  "digests": {
+    "positions.tsv": "0338cbe696d6cff301761af549fad7f80ba4363258c2f8f4db9c87ba92e89adb",
+    "native.tsv": "db10453f06d1ddf194f0fe00b74fbb1db9b027a5df8bb1ec62e7269fa91cdf65",
+    "warnings.tsv": "630544560748e545d21fd1969c56f9901335b36d81616d8d8ac05aaa0fdd0aa8",
+    "outcomes.tsv": "84655f41de7dff4d6c167ef29ea6df6df5ea90fb5e55961d27ce071f1d378f75"
+  }
+}
