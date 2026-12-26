@@ -1,0 +1,133 @@
+{
+  "binary": "b7e8f3916dda4fdf76430714babde5220ff4a12a96ffb0e8573bb4bbe3912841",
+  "exit": 1,
+  "registrations": 3778,
+  "access": {
+    "mounts": 20,
+    "archives": 10,
+    "mapFiles": 3,
+    "operations": {
+      "map": 8260,
+      "read": 22,
+      "open": 2,
+      "stat": 7764,
+      "list": 10,
+      "listed": 4073
+    }
+  },
+  "checks": {
+    "checkFile": true,
+    "stateFile": true,
+    "stored": 12,
+    "computed": 12,
+    "equal": 1,
+    "different": [
+      50,
+      100,
+      150,
+      200,
+      250,
+      300,
+      350,
+      400,
+      450,
+      500,
+      550
+    ],
+    "missing": [],
+    "extra": [],
+    "withoutState": [],
+    "firstDifference": 50,
+    "startup": "equal",
+    "observedStates": 586,
+    "lastState": 585,
+    "absentStates": 0,
+    "firstAbsentState": null,
+    "exactCheckCoverage": true,
+    "allChecksEqual": false,
+    "expectedStateSpan": true
+  },
+  "events": {
+    "beats": 586,
+    "frames": 586,
+    "syncBytes": 75366,
+    "commands": {
+      "added": [
+        [
+          256,
+          1
+        ]
+      ],
+      "updated": [
+        [
+          256,
+          1
+        ]
+      ],
+      "removed": [
+        [
+          344,
+          1
+        ]
+      ],
+      "released": [
+        [
+          344,
+          1
+        ]
+      ]
+    },
+    "desyncs": [
+      [
+        51,
+        1
+      ],
+      [
+        101,
+        1
+      ],
+      [
+        151,
+        1
+      ],
+      [
+        201,
+        1
+      ],
+      [
+        251,
+        1
+      ],
+      [
+        301,
+        1
+      ],
+      [
+        351,
+        1
+      ],
+      [
+        401,
+        1
+      ],
+      [
+        451,
+        1
+      ],
+      [
+        501,
+        1
+      ],
+      [
+        551,
+        1
+      ]
+    ],
+    "gameEnded": [],
+    "results": []
+  },
+  "warnings": 18,
+  "gameOver": true,
+  "ended": false,
+  "crash": false
+}

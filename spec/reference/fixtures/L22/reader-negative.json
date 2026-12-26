@@ -1,0 +1,119 @@
+{
+  "binary": "b7e8f3916dda4fdf76430714babde5220ff4a12a96ffb0e8573bb4bbe3912841",
+  "probes": [
+    {
+      "id": "no-cli",
+      "stage": "arguments",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "unused-switch",
+      "stage": "arguments",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "unknown-mode",
+      "stage": "arguments",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "wrong-focus",
+      "stage": "arguments",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "other-limit",
+      "stage": "arguments",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "reorder",
+      "stage": "arguments",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "input-location",
+      "stage": "arguments",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "output-location",
+      "stage": "arguments",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "init-location",
+      "stage": "arguments",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "stale-prefs",
+      "stage": "output",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "stale-record",
+      "stage": "output",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "absent",
+      "stage": "recording",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "empty",
+      "stage": "recording",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "short",
+      "stage": "recording",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "long",
+      "stage": "recording",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "all-zero",
+      "stage": "recording",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "foreign-family",
+      "stage": "recording",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "prefix-only",
+      "stage": "recording",
+      "status": 64,
+      "unchanged": true
+    },
+    {
+      "id": "malformed",
+      "stage": "recording",
+      "status": 64,
+      "unchanged": true
+    }
+  ]
+}
