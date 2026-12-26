@@ -1,0 +1,9 @@
+case	role	calls	multiplicities	prior_spelling	same_sequence
+A30	overlay	6	2,1,3	0	true
+A30	all	6	2,1,3	0	true
+A30	fresh-live	6	2,1,3	0	true
+A30	fresh-reader	6	2,1,3	0	true
+A14	overlay	0	-	0	true
+A14	all	0	-	0	true
+A14	fresh-live	0	-	0	true
+A14	fresh-reader	0	-	0	true

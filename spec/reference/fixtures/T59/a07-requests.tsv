@@ -1,0 +1,2 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control	log_actor	log_api
+A07	ueb2304	ueb2304	/units/ueb2304/ueb2304_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle_Left03	error	2	final1	-	cfunc_CreateAttachedEmitterL

@@ -1,0 +1,2 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control
+A10	xsb2104	xsb2104	/units/xsb2104/xsb2104_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle01	error	1	final4

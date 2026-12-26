@@ -1,0 +1,10 @@
+role	api	selector	unit	calls	error_order
+overlay	CreateSlider	Turret_Recoil_Right	-	2	1,2
+overlay	CreateAttachedEmitter	Turret_Muzzle02	-	1	3
+overlay	CreateTrail	Contrail_Left	uea0304	2	4,5
+observer	CreateSlider	Turret_Recoil_Right	-	2	1,2
+observer	CreateAttachedEmitter	Turret_Muzzle02	-	1	3
+observer	CreateTrail	Contrail_Left	uea0304	2	4,5
+plain	CreateSlider	Turret_Recoil_Right	-	2	1,2
+plain	CreateAttachedEmitter	Turret_Muzzle02	-	1	3
+plain	CreateTrail	Contrail_Left	uea0304	2	4,5

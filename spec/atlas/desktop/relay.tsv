@@ -1,0 +1,8 @@
+id	title	side	slots	order	mass	hydro	rush	water	raw_min	raw_max	hints	seed	radius	expansion	ring	rock	clay	moss	description
+relay_plain	Relay Plain	256	2	1,2	12	2	36	off	2048	2048	0	811	0	0	0	414844	977d5a	506950	Two bases face each other across open ground. Spare deposits lie north and south of the crossing.
+relay_tufa_spurs	Tufa Spurs	512	3	1,2,3	33	3	40	on	249	5120	69	539	166	105	45	525240	ba996f	708259	Three limestone spurs meet at a dry pass. Sail around the headlands to reach the exposed flanks.
+relay_ember_terraces	Ember Terraces	512	4	1,2,3,4	52	4	40	off	3072	6016	48	911	184	117	46	654134	bf7c4d	716848	Cross the red basin or take the high terraces. Gaps in the rock lead to deposits between neighboring bases.
+relay_violet_caldera	Violet Caldera	512	5	1,2,3,4,5	65	5	40	off	3072	5178	60	411	178	115	38	493b53	9e7b74	6f5d77	Five passes cut through the caldera wall. Hold the inner basin or use the outer ring to raid across the ash flats.
+relay_verdigris_sound	Verdigris Sound	512	6	1,2,3,4,5,6	66	6	40	on	275	4992	138	347	169	108	45	2e444a	a49971	3b6f5e	Six tidal channels divide the coast. The center offers a land crossing while ships can shell the narrow approaches.
+relay_copper_deltas	Copper Deltas	512	7	1,2,3,4,5,6,7	77	7	40	on	262	4736	161	221	169	103	132	524c39	af6d45	5f704a	An inland sea splits the delta. Push around its banks for the rich inner sites and defend your outer harbor.
+relay_selenic_reaches	Selenic Reaches	512	8	1,2,3,4,5,6,7,8	88	8	40	on	280	5376	192	139	167	127	39	3d485e	af9f8a	5f7c7a	Eight islands surround a mountain of pale ore. Use ships, transports or amphibious units to claim the central shore.

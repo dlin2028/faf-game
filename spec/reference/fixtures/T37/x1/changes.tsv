@@ -1,0 +1,13 @@
+case	arm	lane	id	first	last	count
+stride	sim11	u	00000001	155	156	2
+stride	sim11	e	00000001	155	270	116
+stride	sim11	n	00000000	155	270	115
+stride	sim11	n	00000001	155	156	2
+stride	both	u	00000001	155	156	2
+stride	both	e	00000001	155	270	116
+stride	both	n	00000000	155	270	115
+stride	both	n	00000001	155	156	2
+stride	x1	u	00000001	155	156	2
+stride	x1	e	00000001	155	270	116
+stride	x1	n	00000000	155	270	115
+stride	x1	n	00000001	155	156	2

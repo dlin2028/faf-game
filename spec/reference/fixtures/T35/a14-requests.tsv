@@ -1,0 +1,8 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control
+A14	uel0205	-	/units/uel0205/uel0205_lod0.scm	cfunc_CreateSliderL	2	actor	string	Turret_Recoil_Left	error	5	final1
+A14	xsb3202	xsb3202	/units/xsb3202/xsb3202_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	XSB3102	error	123	final4
+A14	xss0202	xss0202	/units/xss0202/xss0202_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Projectile01	error	2	final4
+A14	xss0202	xss0202	/units/xss0202/xss0202_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Right_Turret01_Muzzle02	error	2	final4
+A14	url0202	url0202	/units/url0202/url0202_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle02	error	6	final3
+A14	xss0202	xss0202	/units/xss0202/xss0202_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Left_Turret01_Muzzle02	error	2	final4
+A14	drl0204	drl0204	/units/drl0204/drl0204_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle_02	error	2	final3

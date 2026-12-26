@@ -1,0 +1,4 @@
+role	operation	source	group	original	repeated
+observer	stat	content	props	1	2
+t16-plain	stat	packages	meshes.nx2	1	2
+t16-plain	stat	content	props	1	2

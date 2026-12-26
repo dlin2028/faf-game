@@ -1,0 +1,2 @@
+test	input_sha256	argument	limit_s	close_s	elapsed_ms	polls	log_lines	ui_init	replay_verdict	confirmed_beat	close_requested	exit	flags_equal	hashes_equal
+completed1	fedb222f16cb204bbc61a8bc4eb8179da7fee2c54ea99174e5ea381366f1c936	replay	50	16	66719	65	83	true	unknown	-	false	-1	true	true

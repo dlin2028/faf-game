@@ -1,0 +1,9 @@
+case	role	total	preferences	missingMesh	selector	checksum	aiFault	locationLookup	discardedObject	otherFault	otherWarning
+A02	server	94	1	0	0	0	0	3	73	0	17
+A02	reader	95	1	0	0	0	0	3	73	0	18
+A06	server	37	1	0	0	0	1	1	21	0	13
+A06	reader	39	1	0	0	0	1	1	21	0	15
+A09	server	98	1	0	1	0	0	3	70	0	23
+A09	reader	99	1	0	1	0	0	3	70	0	24
+A10	server	27	1	0	0	0	0	2	19	0	5
+A10	reader	29	1	0	0	0	0	2	19	0	7

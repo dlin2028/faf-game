@@ -1,0 +1,7 @@
+vpath	role	width	height	mip_count	format
+/env/common/splats/scorch_002_albedo.dds	load	128	128	1	DXT5
+/env/common/splats/scorch_005_albedo.dds	load	128	128	8	DXT5
+/textures/ui/common/dialogs/options/slider-back_bmp.dds	load	196	20	1	DXT5
+/textures/ui/common/faction_icon-lg/uef_ico.dds	load	60	60	1	DXT5
+/textures/ui/common/slider02/slider_btn_up.dds	load	32	24	1	DXT5
+/textures/ui/uef/game/mfd_btn/team-color_btn_dis.dds	load	44	32	1	DXT5

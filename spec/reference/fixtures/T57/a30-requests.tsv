@@ -1,0 +1,11 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control	log_actor	log_api
+A30	ura0204	ura0204	/units/ura0204/ura0204_lod0.scm	cfunc_CreateTrailL	2	extended	string	Contrail_GunR	error	1	final3	ura0204	cfunc_CreateTrailL
+A30	uea0304	uea0304	/units/uea0304/uea0304_lod0.scm	cfunc_CreateTrailL	2	extended	string	Contrail_Right	error	582	final1	uea0304	cfunc_CreateTrailL
+A30	uea0302	uea0302	/units/uea0302/uea0302_lod0.scm	cfunc_CreateTrailL	2	extended	string	Contrail_Right	error	22	final1	uea0302	cfunc_CreateTrailL
+A30	ueb2304	ueb2304	/units/ueb2304/ueb2304_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle_Left03	error	3	final1	-	cfunc_CreateAttachedEmitterL
+A30	uea0305	uea0305	/units/uea0305/uea0305_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Up_Muzzle_02	error	6	final1	-	cfunc_CreateAttachedEmitterL
+A30	url0309	url0309	/units/url0309/url0309_lod0.scm	cfunc_AttachBeamEntityToEntityL	2	extended	string	Buildpoint_Center	error	10	final3	-	-
+A30	xsa0302	xsa0302	/units/xsa0302/xsa0302_lod0.scm	cfunc_CreateTrailL	2	extended	string	Exhaust_Left	error	3	final4	xsa0302	cfunc_CreateTrailL
+A30	ura0104	ura0104	/units/ura0104/ura0104_lod0.scm	cfunc_CreateLightParticleL	2	extended	string	Front_Left_Leg03_B02	error	1	final3	-	cfunc_CreateLightParticleL
+A30	xsa0304	xsa0304	/units/xsa0304/xsa0304_lod0.scm	cfunc_CreateTrailL	2	extended	string	Right_Exhaust	error	5	final4	xsa0304	cfunc_CreateTrailL
+A30	uaa0304	uaa0304	/units/uaa0304/uaa0304_lod0.scm	cfunc_CreateTrailL	2	extended	string	Right_Contrail	error	1	final2	uaa0304	cfunc_CreateTrailL

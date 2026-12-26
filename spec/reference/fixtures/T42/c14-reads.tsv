@@ -1,0 +1,4 @@
+role	model	source	reads
+reader	/units/uel0205/uel0205_lod0.scm	sim-18	1
+observer	/units/uel0205/uel0205_lod0.scm	sim-18	1
+t16-plain	/units/uel0205/uel0205_lod0.scm	sim-18	1

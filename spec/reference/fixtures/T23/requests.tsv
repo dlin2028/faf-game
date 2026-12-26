@@ -1,0 +1,10 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control
+006	uel0103	uel0103	/units/uel0103/uel0103_lod0.scm	GetBestAttachPoint	0	passenger	string	AttachPoint	miss	31	final1
+006	uel0303	-	/units/uel0303/uel0303_lod0.scm	cfunc_CreateSliderL	2	actor	string	Barrel_R	error	3	final1
+006	uel0307	uel0307	/units/uel0307/uel0307_lod0.scm	GetBestAttachPoint	0	passenger	string	AttachPoint	miss	6	final1
+010	uaa0204	uaa0204	/units/uaa0204/uaa0204_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Torpedo	error	1	final2
+010	uaa0204	uaa0204	/units/uaa0204/uaa0204_lod0.scm	cfunc_CreateTrailL	2	extended	string	Contrail_L	error	11	final2
+010	uas0201	uas0201	/units/uas0201/uas0201_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Projectile01	error	1	final2
+010	uea0204	uea0204	/units/uea0204/uea0204_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Projectile	error	1	final1
+010	uea0204	uea0204	/units/uea0204/uea0204_lod0.scm	cfunc_CreateTrailL	2	extended	string	Contrail_Left	error	48	final1
+010	ueb2305	ueb2305	/units/ueb2305/ueb2305_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Muzzle	error	1	final1

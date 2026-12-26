@@ -1,0 +1,17 @@
+# T46 · Selector failures on the two long sim-11 repeats
+
+Use only the retained March of Terns A30 repeat and then the Outer Beacon A29 repeat. The earlier timeouts are outside the sample. Keep the recordings, generated scenario, roster, options, program identities, focus and provider manifest fixed. Follow [T42](../T42/README.md) and the [T32 limits](../T32/README.md).
+
+A30 ended naturally. Check its strict verdict and both reader tail states. A29 stopped at the requested beat. Preserve the original diagnostic failure, absent verdict and missing final report. Apply the [stopped game rule](../T33/stops.md) and count the reader tail separately. A stopped match cannot establish victory.
+
+Run the pinned T16 observer and plain reader serially, with isolated profiles. Require each to agree with the original reader on every state, computed check, registry entry, outcome, selector warning and warning category. Keep any private profile startup notice separate. Check the field reads and compare all published live states and checks to the matching reader interval. Count ordinary misses, invalid results and errors separately. Keep any disagreements and withhold attribution from affected evidence.
+
+Before attributing a failure, match the native call and logged warning, positive model read on each reader, unique [T06 actor](../T06/actors.tsv) and any reported actor. Preserve unidentified calls. Group by model, reported actor, caller, argument, rule, selector type and exact value. Never guess names or identify by spelling alone.
+
+Reuse every exact prior model and selector measurement, including misses. Check T32, T35, T41, T42 and the concurrent T45 work before any fresh controls. For an unmeasured pair, use only the exact failed request on its actor in the existing T06 control. Compare the plain and observed arms within sim-11 and within the reference through beat 60. Check registration, logged validity, native result, reference identity and positive model reads. Preserve failed attempts and differences between providers. Report a slot only for a confirmed reference hit within the existing bounds. Leave playback, data and validation unchanged. Keep assets, trace text, local paths, private identities and recordings outside the fixture.
+
+## Reading and checking the results
+
+See [March of Terns](a30.md) for the completed match and [Outer Beacon](a29.md) for the capped match. In the request tables, `reported` is the native actor, `log_actor` is the warning's actor and `log_api` is the named caller in the warning stack. A dash indicates no observation or an inapplicable field. A zero-based slot appears only for a measured hit. The targets column `prior` holds the failing provider's result. Separate prior tables list exact measurements from earlier studies.
+
+From this directory run `node validate.mjs` and `node --test validate.test.mjs` to check both cases and the rejection tests. To verify one case, run `node validate-a30.mjs` or `node validate-a29.mjs`. Passing the fixture directory, for example `node validate.mjs ..` after installation, also checks the project catalog, T06 identities, slot bounds and earlier measurement tables. The portable checks recompute counts and joins and validate the saved observations against the [A30](a30-checks.json) and [A29](a29-checks.json) file identities. Repeating the native comparisons requires the original private inputs.

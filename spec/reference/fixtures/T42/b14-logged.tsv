@@ -1,0 +1,10 @@
+role	api	selector	unit	calls
+overlay	CreateSlider	Turret_Recoil_Left	-	5
+overlay	CreateAttachedEmitter	Turret_Muzzle_03	-	1
+overlay	CreateTrail	Exhaust_Left	ura0203	1
+observer	CreateSlider	Turret_Recoil_Left	-	5
+observer	CreateAttachedEmitter	Turret_Muzzle_03	-	1
+observer	CreateTrail	Exhaust_Left	ura0203	1
+plain	CreateSlider	Turret_Recoil_Left	-	5
+plain	CreateAttachedEmitter	Turret_Muzzle_03	-	1
+plain	CreateTrail	Exhaust_Left	ura0203	1

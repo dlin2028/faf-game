@@ -1,0 +1,4 @@
+trial	host	guest	host_map	mode	availability_bytes	player_bytes	availability_id	player_id	both_peer_lists	host_saw_both	assignment_id	assignment_bytes	assignment_pairs	guest_dispatched	host_exit	guest_exit	accessibility_changes
+lanjoin17	sim-29	vanilla	relay_plain.v0001	passive	234	99	159	159	1	0	-	-	-	0	0	0	0
+lanjoin18	sim-29	sim-29	relay_plain.v0001	ordinary	47	372	107	107	1	1	106	380	25	1	0	0	0
+lanjoin19	vanilla	sim-29	scmp_012	request	34	99	159	159	1	1	158	197	14	0	0	0	0

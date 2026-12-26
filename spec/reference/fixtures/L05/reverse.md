@@ -1,0 +1,15 @@
+# First vanilla recording
+
+The [visible game](visible.md) launched but stayed black at the splash and logged a lost display device. The first private child did not close normally and exited −1 after two close attempts. The lab restored only the affected accessibility shortcut bits. All three post-run differences measured zero. No recording was opened in this attempt.
+
+The [ordinary intro](intro.md) reached the menu. A single normal AI opposed the test profile on the default SCMP_039. The game started and opened the requested file. The operator issued a move and then self-destructed the commander. The scoreboard displayed elimination of the human and a surviving opponent. The client loaded its results module. No explicit winner screen was observed. The client exited normally through the menu. The file was empty during play and contained 6,553 bytes on exit. SHA-256 is `dc5210132d508f3e335bfc28673613a7cfd1b787cb8ebc43e8b94eddd86050bc`.
+
+The same vanilla executable in a new private run opened this unchanged file using ordinary local replay mode, loaded SCMP_039, reached the destruction effects and loaded the results module. The live game and native replay each logged an error in the user interface involving the missing global `GpgNetSend` near elimination. Neither explicitly reported the final simulation tick or a clean end of stream. A bounded process close exited normally after 91 seconds. No digest mismatch was logged. The input digest remained unchanged. No sampled endpoint triggered the stop condition. The original executable still logged Steam statistics. All three accessibility checks were unchanged after each of these two runs.
+
+## Independent playback contract
+
+Treat the positive vanilla startup and late result events as evidence of playback on the producing version. Document limitations separately. Try this same file as-is with the headless reader pinned by [the reproduction tools](../../../reproduction/pins.json) on sim-29 and on the private reference mounts. Use fresh tools and output directories, ordinary validation, disk and state traces, isolated cache and preferences, and no network or user interaction. Record version handling and the first failure. If the reader advances, count and compare all available check reports, state rows and game outcomes separately. Never infer state agreement from event order. Do not substitute a version, scenario, hash, rule or file, and do not reinterpret a failed run as a successful one. The skirmish inspector reported its first version-signature disagreement at offset 21. Record the native result independently.
+
+## Reader results
+
+Both runs exited 4 with a combined open or unsupported-version error. The reader reported zero beats, last beat −1, no game over, no digests and no mismatch reports. Neither run produced a state, digest or registration file. No simulation comparison occurred. The file and reader hashes matched after each run. The independent inspector and the native reader are different gates. The latter message alone cannot distinguish failed opening from an unsupported version.

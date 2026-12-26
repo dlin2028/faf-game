@@ -1,0 +1,7 @@
+test	unit	model	order	selector	index	prior
+final3	drl0204	/units/drl0204/drl0204_lod0.scm	1	Turret_Muzzle_02	21	-
+final3	url0202	/units/url0202/url0202_lod0.scm	1	Turret_Muzzle02	6	-
+final4	xss0202	/units/xss0202/xss0202_lod0.scm	1	Projectile01	7	-
+final4	xss0202	/units/xss0202/xss0202_lod0.scm	2	Right_Turret01_Muzzle02	12	-
+final4	xss0202	/units/xss0202/xss0202_lod0.scm	3	Left_Turret01_Muzzle02	10	-
+final4	xsb3202	/units/xsb3202/xsb3202_lod0.scm	1	XSB3102	0	-

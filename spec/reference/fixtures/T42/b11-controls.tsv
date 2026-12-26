@@ -1,0 +1,5 @@
+test	provider	observer	recording_sha256	registry	states	checks	warnings	mismatches	ended
+final3	overlay	false	290de68ec5172e11330c92ec1ebe62072df6a635d74ebdfe12e6b195cc06df69	5334	61	2	7	0	False
+final3	overlay	true	290de68ec5172e11330c92ec1ebe62072df6a635d74ebdfe12e6b195cc06df69	5334	61	2	7	0	False
+final3	reference	false	290de68ec5172e11330c92ec1ebe62072df6a635d74ebdfe12e6b195cc06df69	5334	61	2	7	0	False
+final3	reference	true	290de68ec5172e11330c92ec1ebe62072df6a635d74ebdfe12e6b195cc06df69	5334	61	2	7	0	False

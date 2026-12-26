@@ -1,0 +1,2 @@
+model	api	arg	rule	kind	selector	index	status	tests
+/units/uel0205/uel0205_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Turret_Recoil_Left	3	hit	final1

@@ -1,0 +1,63 @@
+{
+  "map": "relay_plain.v0001",
+  "seed": 3169465,
+  "version": 3840,
+  "content": "08648a5f2f4a571b",
+  "discovery": "loopback",
+  "completed": false,
+  "end": null,
+  "defeat": null,
+  "victory": null,
+  "moves": [],
+  "toggle": null,
+  "checks": 3,
+  "digests": [
+    "ebbdf7577758ae7bc9a86cf15132d8fc",
+    "86a70c1756f4a2b04dbf547457b1be78",
+    "e9e395383de9cf780746b1d520c67e28"
+  ],
+  "matchingStates": 103,
+  "firstDifferentState": 103,
+  "reorderedTables": 5,
+  "identicalCommands": false,
+  "commonThrough": 102,
+  "host": {
+    "size": 3895,
+    "sha256": "90eab50d512511a0e983ca50a4fced7f6b829f817075e7d34ac8b657ec0097e9",
+    "headerBytes": 2196,
+    "headerSha256": "95b5d5e4c5e70d8880f97c15dc4355244b050def89c5bdf429bcef27a21a3282",
+    "commandBytes": 1699,
+    "commandSha256": "7c2a24c9123c43fc7286c5ea84c99ba47f4a5063ad9cd4f7550d7390e8d76a17",
+    "advances": 102,
+    "callbacks": 0,
+    "warnings": 10,
+    "reports": 5,
+    "sameBeat": 5,
+    "missingReports": [
+      {
+        "source": 0,
+        "beat": 100
+      }
+    ],
+    "states": 105,
+    "stateSha256": "f8d893396d401299de49c7c60682343b8b46d286ec2a6b5d09758d8482155388",
+    "digestSha256": "92b4a5e10cc792aa820ec5614e71b1d8a63881d34f437f138cf09f8c69b581e5"
+  },
+  "guest": {
+    "size": 3963,
+    "sha256": "43776876c413c66850ed11e244d01a8fa68978242fbd7eba6695a71cc2176080",
+    "headerBytes": 2196,
+    "headerSha256": "5fbfd1dff060585e7d4ae7c527ffcdceb74918d3b0b13dd37679920712c6c636",
+    "commandBytes": 1767,
+    "commandSha256": "f14634c8b2b7de2850c709362c43140ab006f915b0f4bfa665ff20a0a62ab2e4",
+    "advances": 105,
+    "callbacks": 0,
+    "warnings": 10,
+    "reports": 6,
+    "sameBeat": 5,
+    "missingReports": [],
+    "states": 108,
+    "stateSha256": "321cf1deae0fefe2c11797a106da25edc03780b824c2211a9ababc7753feec87",
+    "digestSha256": "92b4a5e10cc792aa820ec5614e71b1d8a63881d34f437f138cf09f8c69b581e5"
+  }
+}

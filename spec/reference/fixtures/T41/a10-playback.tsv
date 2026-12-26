@@ -1,0 +1,5 @@
+role	registry	states	checks	game_end	ended	exit	crash	reports	mismatches	first_mismatch	muzzle01_errors	muzzle02_errors	projectile_errors	warnings
+original	5334	12294	246	12291	True	0	False	246	0	-	1	0	0	27
+overlay	5334	12295	246	-	False	1	False	246	105	7050	0	1	1	151
+observer	5334	12295	246	-	False	1	False	246	105	7050	0	1	1	152
+plain	5334	12295	246	-	False	1	False	246	105	7050	0	1	1	152

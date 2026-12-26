@@ -1,0 +1,4 @@
+vpath	provider	read_in	version	bone_count
+/effects/entities/spheresection01/spheresection01_lod0.scm	effects.scd	shield1	5	1
+/projectiles/cifneutronclusterbomb01/cifneutronclusterbomb01_lod0.scm	projectiles.scd	009	5	1
+/projectiles/cifneutronclusterbomb02/cifneutronclusterbomb02_lod0.scm	projectiles.scd	009	5	1

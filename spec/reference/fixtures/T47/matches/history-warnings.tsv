@@ -1,0 +1,5 @@
+case	scope	total	preferences	missingMesh	selector	checksum	aiFault	locationLookup	discardedObject	otherFault	otherWarning
+A30	overlay	868	1	146	659	0	0	4	48	0	10
+A30	all	962	1	0	427	424	0	4	97	0	9
+A29	overlay	7162	1	4756	2246	0	0	0	146	0	13
+A29	all	1794	1	0	1036	518	0	0	233	0	6

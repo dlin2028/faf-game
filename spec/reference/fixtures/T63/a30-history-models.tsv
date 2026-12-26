@@ -1,0 +1,11 @@
+t57_group	unit	selector	t57_errors	overlay_reads	overlay_errors	all_reads	all_errors	fresh_reads	fresh_errors
+1	ura0204	Contrail_GunR	1	1	0	1	0	1	0
+2	uea0304	Contrail_Right	582	1	0	1	0	1	0
+3	uea0302	Contrail_Right	22	1	0	1	0	1	0
+4	ueb2304	Turret_Muzzle_Left03	3	1	0	1	0	1	0
+5	uea0305	Turret_Up_Muzzle_02	6	1	0	1	0	1	0
+6	url0309	Buildpoint_Center	10	2	0	2	0	2	0
+7	xsa0302	Exhaust_Left	3	0	0	0	0	0	0
+8	ura0104	Front_Left_Leg03_B02	1	1	0	1	0	1	0
+9	xsa0304	Right_Exhaust	5	0	0	0	0	0	0
+10	uaa0304	Right_Contrail	1	1	0	1	0	1	0

@@ -1,0 +1,15 @@
+model	api	arg	rule	kind	selector	index	status	tests
+/units/uaa0304/uaa0304_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Left_Contrail	4	hit	final2
+/units/uea0302/uea0302_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_Left	2	hit	final1
+/units/uea0304/uea0304_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Projectile02	7	hit	final1
+/units/ura0204/ura0204_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_GunL	5	hit	final3
+/units/url0309/url0309_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Buildpoint_Left	4	hit	final3
+/units/xsa0104/xsa0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Exhaust	36	hit	final4
+/units/xsa0104/xsa0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Left_Turret_Barrel_Muzzle02	38	hit	final4
+/units/xsa0104/xsa0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Right_Turret_Barrel_Muzzle02	40	hit	final4
+/units/xsa0202/xsa0202_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Bomb_Muzzle	1	hit	final4
+/units/xsa0203/xsa0203_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Left_Muzzle02	8	hit	final4
+/units/xsa0203/xsa0203_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Right_Muzzle02	10	hit	final4
+/units/xsa0303/xsa0303_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_Left	3	hit	final4
+/units/xsa0304/xsa0304_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Left_Exhaust	1	hit	final4
+/units/xsl0309/xsl0309_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Turret_Muzzle	6	hit	final4

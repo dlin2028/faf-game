@@ -1,0 +1,3 @@
+selector	api	reported	calls
+Left_Muzzle02	cfunc_CreateAttachedEmitterL	-	1
+Right_Muzzle02	cfunc_CreateAttachedEmitterL	-	1

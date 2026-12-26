@@ -1,0 +1,13 @@
+id	before	after	first_state	first_check	first_view	first_entry	entry_types	first_builder	first_structure	first_later_projectile	first_army	different_states	different_checks	different_views	different_entries
+testone	reference	single	56	100	56	56	e0+n0+u0	56	56	57	57	55	1	55	116
+testone	reference	full	56	100	56	56	e0+n0+u0	56	56	57	57	55	1	55	116
+testone	single	full	-	-	-	-	-	-	-	-	-	0	0	0	0
+testtwo	reference	single	-	-	-	-	-	-	-	-	-	0	0	0	0
+testtwo	reference	full	-	-	-	-	-	-	-	-	-	0	0	0	0
+testtwo	single	full	-	-	-	-	-	-	-	-	-	0	0	0	0
+testthree	reference	single	-	-	-	-	-	-	-	-	-	0	0	0	0
+testthree	reference	full	-	-	-	-	-	-	-	-	-	0	0	0	0
+testthree	single	full	-	-	-	-	-	-	-	-	-	0	0	0	0
+testfour	reference	single	57	100	57	57	e0+n0+u0	57	57	58	58	54	1	54	114
+testfour	reference	full	57	100	57	57	e0+n0+u0	57	57	58	58	54	1	54	114
+testfour	single	full	-	-	-	-	-	-	-	-	-	0	0	0	0

@@ -1,0 +1,3 @@
+trial	host	guest	first	bytes_first	result_first	second	bytes_second	result_second	listener	host_exit	guest_exit
+lanjoin06	sim-29	sim-29	102	24	welcome_match	105	8	list_match	ordinary	0	0
+lanjoin07	vanilla	sim-29	132	24	welcome_match	137	8	list_match	absent	0	0

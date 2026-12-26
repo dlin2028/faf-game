@@ -1,0 +1,13 @@
+id	provider	result	first_motion	builder_x	builder_y	builder_z	accepted_x	accepted_y	accepted_z	created	first_projectile	next_projectile	first_usage	first_progress	first_health_gain	usage_ticks
+testone	reference	static	-	101	16	156	108.5	16	160.5	56	31	57	57	58	58	54
+testone	single	static	-	101	16	156	108.5	16	160.5	57	31	58	58	59	59	53
+testone	full	static	-	101	16	156	108.5	16	160.5	57	31	58	58	59	59	53
+testtwo	reference	static	-	150	16	90	144.5	16	88.5	58	31	59	59	60	60	52
+testtwo	single	static	-	150	16	90	144.5	16	88.5	58	31	59	59	60	60	52
+testtwo	full	static	-	150	16	90	144.5	16	88.5	58	31	59	59	60	60	52
+testthree	reference	static	-	158	16	112	154.5	16	118.5	55	31	56	56	57	57	55
+testthree	single	static	-	158	16	112	154.5	16	118.5	55	31	56	56	57	57	55
+testthree	full	static	-	158	16	112	154.5	16	118.5	55	31	56	56	57	57	55
+testfour	reference	static	-	124	16	140	130.5	16	146.5	58	31	59	59	60	60	52
+testfour	single	static	-	124	16	140	130.5	16	146.5	57	31	58	58	59	59	53
+testfour	full	static	-	124	16	140	130.5	16	146.5	57	31	58	58	59	59	53

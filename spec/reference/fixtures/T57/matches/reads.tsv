@@ -1,0 +1,9 @@
+case	role	operations
+A30	old-reader	1,1,1,1,1,1,2,1,1,1
+A30	overlay	1,1,1,1,1,1,2,0,0,1
+A30	all	1,1,1,1,1,1,2,0,0,1
+A30	fresh-reader	1,1,1,1,1,1,2,0,0,1
+A14	old-reader	0,1,1,1,0,0,0,0,0,0
+A14	overlay	0,1,1,1,0,0,0,0,0,0
+A14	all	0,1,1,1,0,0,0,0,0,0
+A14	fresh-reader	0,1,1,1,0,0,0,0,0,0

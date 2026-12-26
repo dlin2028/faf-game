@@ -1,0 +1,4 @@
+provider	unit	model	api	arg	rule	kind	selector	index	hits	errors	other_errors	invalid	ordinary_misses	rows
+sim-10	uel0303	/units/uel0303/uel0303_lod0.scm	cfunc_CreateSliderL	2	actor	string	Barrel_L	-	0	1	0	0	607	901143
+sim-12	uel0303	/units/uel0303/uel0303_lod0.scm	cfunc_CreateSliderL	2	actor	string	Barrel_L	-	0	0	0	0	592	893597
+overlay	uel0303	/units/uel0303/uel0303_lod0.scm	cfunc_CreateSliderL	2	actor	string	Barrel_L	20	45	0	0	0	592	879107

@@ -1,0 +1,5 @@
+case	role	total	preferences	missingMesh	selector	checksum	aiFault	locationLookup	discardedObject	otherFault	otherWarning
+A30	server	108	1	0	6	0	0	4	90	1	6
+A30	reader	110	1	0	6	0	0	4	90	1	8
+A14	server	76	1	0	0	0	7	3	40	1	24
+A14	reader	78	1	0	0	0	7	3	40	1	26

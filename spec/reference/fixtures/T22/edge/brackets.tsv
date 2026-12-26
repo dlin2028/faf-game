@@ -1,0 +1,7 @@
+range	direction	lower_id	lower_degrees	lower_beat	upper_id	upper_degrees	upper_beat	width	observations
+6	negative	h6n6	-49.63	55	h5n6	-49.66	56	0.03	9
+6	positive	h4p6	44.88	55	g6k0ph	44.91	56	0.03	6
+8	negative	h6n8	-49.95	55	h5n8	-49.98	56	0.03	9
+8	positive	h4p8	46.41	55	h3p8	46.44	56	0.03	6
+11	negative	h6n11	-50.24	55	h5n11	-50.27	56	0.03	9
+11	positive	h2p11	47.67	55	h4p11	47.7	56	0.03	6

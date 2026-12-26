@@ -1,0 +1,2 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control
+A02	uel0205	-	/units/uel0205/uel0205_lod0.scm	cfunc_CreateSliderL	2	actor	string	Turret_Recoil_Left	error	2	final1

@@ -1,0 +1,3 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control
+B11	dra0202	dra0202	/units/dra0202/dra0202_lod0.scm	cfunc_CreateTrailL	2	extended	string	B04	error	1	final3
+B11	drl0204	drl0204	/units/drl0204/drl0204_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle_03	error	1	final3

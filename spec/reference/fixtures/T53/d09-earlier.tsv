@@ -1,0 +1,9 @@
+history	unit	model	api	selector	source	index	hits	errors
+T35/A09	ueb2304	/units/ueb2304/ueb2304_lod0.scm	cfunc_CreateAttachedEmitterL	Turret_Muzzle_Left01	T35/a09-model-queries.tsv	6	2	0
+T35/A09	xaa0202	/units/xaa0202/xaa0202_lod0.scm	cfunc_CreateTrailL	Contrail_Left	T35/a06-model-queries.tsv	14	3	0
+T41/A09	ueb2304	/units/ueb2304/ueb2304_lod0.scm	cfunc_CreateAttachedEmitterL	Turret_Muzzle_Right01	T41/a09-model-queries.tsv	9	2	0
+T41/A09	xaa0202	/units/xaa0202/xaa0202_lod0.scm	cfunc_CreateTrailL	Contrail_Right	T41/a06-model-queries.tsv	15	3	0
+T45/B09	ueb2304	/units/ueb2304/ueb2304_lod0.scm	cfunc_CreateAttachedEmitterL	Turret_Muzzle_Left02	T45/b09-model-queries.tsv	4	2	0
+T45/B09	uaa0204	/units/uaa0204/uaa0204_lod0.scm	cfunc_CreateTrailL	Contrail_R	T35/a11-model-queries.tsv	3	0	0
+T45/A09	uel0205	/units/uel0205/uel0205_lod0.scm	cfunc_CreateSliderL	Turret_Recoil_Right	T45/a09-model-queries.tsv	4	0	0
+T50/C09	ueb2304	/units/ueb2304/ueb2304_lod0.scm	cfunc_CreateAttachedEmitterL	Turret_Muzzle_Right02	T50/c09-model-queries.tsv	7	2	0

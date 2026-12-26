@@ -1,0 +1,5 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control	log_actor	log_api
+A52	ura0204	ura0204	/units/ura0204/ura0204_lod0.scm	cfunc_CreateTrailL	2	extended	string	Contrail_GunR	error	4	final3	ura0204	cfunc_CreateTrailL
+A52	uea0104	uea0104	/units/uea0104/uea0104_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Front_Up_Muzzle02	error	1	final1	-	cfunc_CreateAttachedEmitterL
+A52	uea0104	uea0104	/units/uea0104/uea0104_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Back_Up_Muzzle02	error	1	final1	-	cfunc_CreateAttachedEmitterL
+A52	uea0304	uea0304	/units/uea0304/uea0304_lod0.scm	cfunc_CreateTrailL	2	extended	string	Contrail_Right	error	85	final1	uea0304	cfunc_CreateTrailL

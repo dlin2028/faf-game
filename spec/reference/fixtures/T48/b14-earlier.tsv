@@ -1,0 +1,11 @@
+unit	model	api	selector	histories	previous_errors	source	index	hits	errors
+uel0205	/units/uel0205/uel0205_lod0.scm	cfunc_CreateSliderL	Turret_Recoil_Left	T35/A14,T42/B14	5,5	T35/model-queries.tsv	3	1	0
+xsb3202	/units/xsb3202/xsb3202_lod0.scm	cfunc_CreateAttachedEmitterL	XSB3102	T35/A14	123	T35/a14-model-queries.tsv	0	0	0
+xss0202	/units/xss0202/xss0202_lod0.scm	cfunc_CreateAttachedEmitterL	Projectile01	T35/A14	2	T35/a14-model-queries.tsv	7	0	0
+xss0202	/units/xss0202/xss0202_lod0.scm	cfunc_CreateAttachedEmitterL	Right_Turret01_Muzzle02	T35/A14	2	T35/a14-model-queries.tsv	12	0	0
+url0202	/units/url0202/url0202_lod0.scm	cfunc_CreateAttachedEmitterL	Turret_Muzzle02	T35/A14	6	T35/a14-model-queries.tsv	6	0	0
+xss0202	/units/xss0202/xss0202_lod0.scm	cfunc_CreateAttachedEmitterL	Left_Turret01_Muzzle02	T35/A14	2	T35/a14-model-queries.tsv	10	0	0
+drl0204	/units/drl0204/drl0204_lod0.scm	cfunc_CreateAttachedEmitterL	Turret_Muzzle_02	T35/A14	2	T35/a14-model-queries.tsv	21	0	0
+ura0203	/units/ura0203/ura0203_lod0.scm	cfunc_CreateTrailL	Exhaust_Left	T42/B14	1	T42/a11-model-queries.tsv	5	0	0
+drl0204	/units/drl0204/drl0204_lod0.scm	cfunc_CreateAttachedEmitterL	Turret_Muzzle_03	T42/B14	1	T42/b11-model-queries.tsv	20	0	0
+uel0205	/units/uel0205/uel0205_lod0.scm	cfunc_CreateAttachedEmitterL	Turret_Muzzle_Right	T42/C14	1	T41/model-queries.tsv	9	4	0

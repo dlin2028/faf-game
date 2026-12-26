@@ -1,0 +1,3 @@
+case	rows	named_errors	invalid	named_misses	known_misses	unmeasured_misses	unattributed
+006	1165476	3	0	615	578	37	0
+010	1972544	63	0	1408	1408	0	0

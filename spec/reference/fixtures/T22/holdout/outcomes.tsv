@@ -1,0 +1,5 @@
+id	result	reference	single	candidate	candidate_exact	kit	kit_exact	all_retests_exact
+testone	static	56	57	56	true	56	true	true
+testtwo	static	58	58	58	true	58	true	true
+testthree	static	55	55	55	true	55	true	true
+testfour	static	58	57	58	true	58	true	true

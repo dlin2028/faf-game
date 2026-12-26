@@ -1,0 +1,5 @@
+id	result	reference	single	candidate	candidate_exact	kit	kit_exact	all_retests_exact
+newl65	static	56	55	56	true	56	true	true
+newr65	static	55	56	55	true	55	true	true
+newl10	static	57	56	57	true	57	true	true
+newr10	static	56	57	56	true	56	true	true

@@ -1,0 +1,5 @@
+case	provider	manifest	recording_sha256	states	checks	status	mismatches	success	operations	vpath	first_state_vs_plain	first_check_vs_plain	first_state_vs_reference	first_check_vs_reference
+p01	sim-21	419a5f04497a059d571c9a605cd211952c5de0b1dd22d08062cab8a5aab4ed60	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	61	2	1	1	true	1	/projectiles/caamissilenanite01/caamissilenanite01_lod0.scm	5	50	5	50
+p02	sim-21	419a5f04497a059d571c9a605cd211952c5de0b1dd22d08062cab8a5aab4ed60	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	61	2	1	1	true	1	/projectiles/caananodart01/caananodart01_lod0.scm	5	50	5	50
+p03	sim-21	419a5f04497a059d571c9a605cd211952c5de0b1dd22d08062cab8a5aab4ed60	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	61	2	1	1	true	1	/projectiles/cdfrocketiridium01/cdfrocketiridium01_lod0.scm	5	50	5	50
+p04	sim-21	419a5f04497a059d571c9a605cd211952c5de0b1dd22d08062cab8a5aab4ed60	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	61	2	1	1	true	1	/projectiles/cifcorsairmissile01/cifcorsairmissile01_lod0.scm	5	50	5	50

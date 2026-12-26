@@ -1,0 +1,5 @@
+trial	live_states	checks	entries	first_state	different_states	first_check	different_checks	first_view	different_views	first_entry	different_entries
+empty	61	2	213	-	0	-	0	-	0	-	0
+plain	61	2	836	5	56	50	1	5	56	5	224
+turn	61	2	836	5	56	50	1	5	56	5	224
+settle	261	6	3491	5	256	50	5	5	256	5	1024

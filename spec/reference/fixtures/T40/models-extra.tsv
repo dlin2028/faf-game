@@ -1,0 +1,6 @@
+vpath	provider	read_in	version	bone_count
+/projectiles/caananodart01/caananodart01_lod0.scm	projectiles.scd	p02	5	1
+/projectiles/caananodart01/caananodartunpacked01_lod0.scm	projectiles.scd	p01	5	1
+/projectiles/cdfrocketiridium01/cdfrocketiridium01_lod0.scm	projectiles.scd	p03	5	1
+/projectiles/cdfrocketmeson01/cdfrocketmeson01_lod0.scm	projectiles.scd	p04	5	1
+/projectiles/cdfrocketmeson01/cdfrocketmesonunpacked01_lod0.scm	projectiles.scd	p05	5	1

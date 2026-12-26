@@ -1,0 +1,280 @@
+{
+  "inputs": {
+    "host": {
+      "profile": "production",
+      "manifest": "9d3963ad0fd1de2f8a1f44db0ea141a36bb185e20279a5558d25d5a28f59358e",
+      "files": 6481,
+      "exe": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+      "init": {
+        "bytes": 740,
+        "sha256": "3ef0680ee6428fcf6b6d710af368e10ee95ffadd8974d45aa3d9261f81129cba"
+      },
+      "steps": {
+        "bytes": 462,
+        "sha256": "c3a40f9b42697dc3bc5dc16788caca336261ee36c1db3ad5797a499ee15d8111"
+      }
+    },
+    "guest": {
+      "profile": "reproduction",
+      "manifest": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+      "files": 6467,
+      "exe": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+      "init": {
+        "bytes": 740,
+        "sha256": "3ef0680ee6428fcf6b6d710af368e10ee95ffadd8974d45aa3d9261f81129cba"
+      },
+      "steps": {
+        "bytes": 412,
+        "sha256": "f17d807ca3349000ba0174945e9967e1a98948eda9cd4f436b7b63d8b481bbeb"
+      }
+    }
+  },
+  "readings": {
+    "host": {
+      "provider": "reproduction",
+      "registry": {
+        "registrations": 5334
+      },
+      "access": {
+        "operations": {
+          "read": 7,
+          "map": 9436,
+          "open": 2,
+          "stat": 9093,
+          "list": 15,
+          "listed": 4741
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 10,
+        "models": 5
+      },
+      "manifest": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+      "capture": {
+        "bytes": 13042,
+        "sha256": "b35153757b8f3905387827ddadf5a877552c84f70154d8cf00e23db7b076ff60"
+      },
+      "tool": {
+        "name": "headless_x64.exe",
+        "bytes": 25781248,
+        "sha256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284"
+      },
+      "status": 0,
+      "client": {
+        "game.log": {
+          "bytes": 62215,
+          "sha256": "36e2c635dd9e3d8723319e0a61a1946089ad8c7dd2b55cb1c37d39835f0826ed"
+        },
+        "quit.steps": {
+          "bytes": 550,
+          "sha256": "5c88b42dee5638b2376bedea3a0dfb19a97989021f58c6d43a6cbe4ec833b73f"
+        }
+      },
+      "reader": {
+        "out.txt": {
+          "bytes": 472,
+          "sha256": "f085090b71c7c2a9538ca634d18319e63aa21422478fe0919c0498da232d1247"
+        },
+        "digests.txt": {
+          "bytes": 225,
+          "sha256": "49898889b8b5e9e4d88f2a3ddef2434a80fd78fb53ed960d6c4f16c4a32b7373"
+        },
+        "state.txt": {
+          "bytes": 6358,
+          "sha256": "af71ab38173c57216eeaf784678697a5da12e7a65021cbbb5b34ddb3e29ca78f"
+        },
+        "game.log": {
+          "bytes": 10926,
+          "sha256": "262eff5915f7835806125037d56e35c237205ec1be3d1f18949c9567d5ff0d90"
+        },
+        "err.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ordinals.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        },
+        "access.txt": {
+          "bytes": 2811888,
+          "sha256": "aebe36664dbb8d03a2fff1120acff14bb397df43d7cdd1acfbe53c5d957d28ab"
+        }
+      }
+    },
+    "guest": {
+      "provider": "production",
+      "registry": {
+        "registrations": 5334
+      },
+      "access": {
+        "operations": {
+          "read": 7,
+          "map": 9436,
+          "open": 2,
+          "stat": 9093,
+          "list": 15,
+          "listed": 4741
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 10,
+        "models": 5
+      },
+      "manifest": "9d3963ad0fd1de2f8a1f44db0ea141a36bb185e20279a5558d25d5a28f59358e",
+      "capture": {
+        "bytes": 13042,
+        "sha256": "0b077e129a5af0a2bbea487eea88371ca02935d65ee2bdacc75d48bc36dc6998"
+      },
+      "tool": {
+        "name": "headless_x64.exe",
+        "bytes": 25781248,
+        "sha256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284"
+      },
+      "status": 0,
+      "client": {
+        "game.log": {
+          "bytes": 59371,
+          "sha256": "2ba9b41f3a415446f110e76260f44f6d42e791dbd2e8c17ef35f6b07ce1a5f09"
+        },
+        "quit.steps": {
+          "bytes": 497,
+          "sha256": "1b3fc2cb64bdaf7468c5b6505609118804ae7aea51721cb17f5d794022831fd4"
+        }
+      },
+      "reader": {
+        "out.txt": {
+          "bytes": 473,
+          "sha256": "7927c5718c2bba2d34cc935627092cb2f87d5a9ce0fd7251ac89b264ed255a83"
+        },
+        "digests.txt": {
+          "bytes": 225,
+          "sha256": "49898889b8b5e9e4d88f2a3ddef2434a80fd78fb53ed960d6c4f16c4a32b7373"
+        },
+        "state.txt": {
+          "bytes": 6358,
+          "sha256": "af71ab38173c57216eeaf784678697a5da12e7a65021cbbb5b34ddb3e29ca78f"
+        },
+        "game.log": {
+          "bytes": 10818,
+          "sha256": "11fe58fe60454e0fc19864c914a576136a48acce949d34a4cbb3b7e0028b0ca1"
+        },
+        "err.txt": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "ordinals.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        },
+        "access.txt": {
+          "bytes": 2608122,
+          "sha256": "87016fad82b68534ec2e205c0b435b69871668993f7e15491a6c0bb3794f493d"
+        }
+      }
+    }
+  },
+  "controller": {
+    "bytes": 294,
+    "sha256": "b152d534b424cd04ba9ed945eec0474c2c971731bf95b5403218821d9b2b3eac"
+  },
+  "summary": {
+    "map": "silence_ridge.v0001",
+    "seed": 3801600,
+    "version": 3840,
+    "content": "08648a5f2f4a571b",
+    "discovery": "loopback",
+    "completed": true,
+    "end": 291,
+    "defeat": 209,
+    "victory": 261,
+    "moves": [
+      {
+        "source": 1,
+        "beat": 98,
+        "entity": 1048576,
+        "id": 16777216,
+        "position": [
+          193.19677734375,
+          59.640625,
+          92.00599670410156
+        ]
+      },
+      {
+        "source": 0,
+        "beat": 105,
+        "entity": 0,
+        "id": 0,
+        "position": [
+          63.228240966796875,
+          59.640625,
+          165.28390502929688
+        ]
+      }
+    ],
+    "toggle": 134,
+    "checks": 6,
+    "digests": [
+      "ebbdf7577758ae7bc9a86cf15132d8fc",
+      "86dcdc31f0a79a8073b68c79f284b53b",
+      "913878268f2a69cf90e8d09e39a65cd9",
+      "b83e11fa3cc393091d3fd64dc2d5ebd0",
+      "60bea8ef237e784341034eb110255e24",
+      "a34b59dff91e4281da7517f605822ca0"
+    ],
+    "matchingStates": 294,
+    "firstDifferentState": null,
+    "reorderedTables": 5,
+    "identicalCommands": true,
+    "commonThrough": 291,
+    "host": {
+      "size": 13042,
+      "sha256": "b35153757b8f3905387827ddadf5a877552c84f70154d8cf00e23db7b076ff60",
+      "headerBytes": 2198,
+      "headerSha256": "da23aa747f39f00ab900386f5335a2ffba7e30a56d0bfc881835f7ff80ecc361",
+      "commandBytes": 10844,
+      "commandSha256": "f98f721573f9c458fc5fedf29e04ca3f0ae0eaa2e8df2cae87e1239d717dd020",
+      "advances": 300,
+      "callbacks": 12,
+      "warnings": 10,
+      "reports": 12,
+      "sameBeat": 7,
+      "missingReports": [],
+      "states": 294,
+      "stateSha256": "af71ab38173c57216eeaf784678697a5da12e7a65021cbbb5b34ddb3e29ca78f",
+      "digestSha256": "49898889b8b5e9e4d88f2a3ddef2434a80fd78fb53ed960d6c4f16c4a32b7373"
+    },
+    "guest": {
+      "size": 13042,
+      "sha256": "0b077e129a5af0a2bbea487eea88371ca02935d65ee2bdacc75d48bc36dc6998",
+      "headerBytes": 2198,
+      "headerSha256": "3b1d8afaf1f9eca26e31bd38e2a43204e57a92092a917cf707bbac570804320a",
+      "commandBytes": 10844,
+      "commandSha256": "f98f721573f9c458fc5fedf29e04ca3f0ae0eaa2e8df2cae87e1239d717dd020",
+      "advances": 300,
+      "callbacks": 12,
+      "warnings": 10,
+      "reports": 12,
+      "sameBeat": 7,
+      "missingReports": [],
+      "states": 294,
+      "stateSha256": "af71ab38173c57216eeaf784678697a5da12e7a65021cbbb5b34ddb3e29ca78f",
+      "digestSha256": "49898889b8b5e9e4d88f2a3ddef2434a80fd78fb53ed960d6c4f16c4a32b7373"
+    }
+  }
+}

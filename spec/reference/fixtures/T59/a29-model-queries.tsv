@@ -1,0 +1,17 @@
+model	api	arg	rule	kind	selector	index	status	tests
+/units/uaa0203/uaa0203_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Turret_Muzzle03	9	hit	final2
+/units/uaa0303/uaa0303_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_Right	5	hit	final2
+/units/uaa0304/uaa0304_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Muzzle	1	hit	final2
+/units/uea0104/uea0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Back_Up_Muzzle02	67	hit	final1
+/units/uea0104/uea0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Front_Up_Muzzle02	72	hit	final1
+/units/ura0104/ura0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Char03	5	hit	final3
+/units/ura0302/ura0302_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_Right	3	hit	final3
+/units/url0208/url0208_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Front_Left_Wake	6	hit	final3
+/units/url0309/url0309_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Front_Left_Wake	7	hit	final3
+/units/urs0201/urs0201_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AA_Barrel_R02	37	hit	final3
+/units/xaa0306/xaa0306_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail02	3	hit	final2
+/units/xea0002/xea0002_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Shell01	6	hit	final1
+/units/xra0305/xra0305_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Exhaust02	8	hit	final3
+/units/xra0305/xra0305_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Turret_Up_Muzzle_02	10	hit	final3
+/units/xsa0303/xsa0303_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_Right	2	hit	final4
+/units/xsl0303/xsl0303_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Torpedo_Muzzle	11	hit	final4

@@ -1,0 +1,5 @@
+trial	reader	exit	mismatches	extra_states	extra_views	live_entries	carrier_data_ops	single_model_sha256
+settleturn	ref	0	0	15	16	3491	1	-
+settleturn	sim	1	5	15	16	3491	1	4f4108b3498b43d29e8219c4fd2c2389cd798670102c656e0249d64bf61c58aa
+settleturn	refobs	0	0	15	15	3491	1	-
+settleturn	simobs	1	5	15	16	3491	1	4f4108b3498b43d29e8219c4fd2c2389cd798670102c656e0249d64bf61c58aa

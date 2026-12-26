@@ -1,0 +1,3 @@
+vpath	provider	read_in	version	bone_count
+/projectiles/caamissilenanite01/caamissilenanite01_lod0.scm	projectiles.scd	p01	5	1
+/projectiles/cifcorsairmissile01/cifcorsairmissile01_lod0.scm	projectiles.scd	p04	5	1

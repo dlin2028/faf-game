@@ -1,0 +1,5 @@
+# F8 order of pitch corrections
+
+At the original five sample beats the previous F7 design restores translation on every public case, yet its beam rotation is still different on the two quarter turns and the oblique trial. The two fixed pitch corrections can be applied on opposite sides of a local rotation. Keep their sum, reverse their assignment, and compensate the generated seat translation. Freeze LOD0 SHA-256 `6ee40ccfcb0c166ae5340c5e0048666ae64a3e75ca7577bfcbfdb3c89a8a29f5` and the existing F5 gait. This proposal makes no per-scenario choice.
+
+Repeat the [F7 procedure](offaxis.md) independently on F8. In the direct tables keep F6 and F7 as distinct baselines. Explicitly retain the model-only missed long check, any changed onset and the held walking comparison. Check the five sample beats on the same eight calibration cases against the earlier public reference only. Gather no extra observation of original content. Require the complete native results separately from successful geometry tests before accepting any change. Keep model-alone and generated gait trials separate throughout.

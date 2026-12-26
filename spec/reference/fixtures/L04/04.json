@@ -1,0 +1,85 @@
+{
+  "map": "relay_plain.v0001",
+  "seed": 3203966,
+  "version": 3840,
+  "content": "08648a5f2f4a571b",
+  "discovery": "loopback",
+  "completed": true,
+  "end": 311,
+  "defeat": 229,
+  "victory": 281,
+  "moves": [
+    {
+      "source": 1,
+      "beat": 110,
+      "entity": 1048576,
+      "id": 16777216,
+      "position": [
+        203.19737243652344,
+        15.999998092651367,
+        129.00628662109375
+      ]
+    },
+    {
+      "source": 0,
+      "beat": 113,
+      "entity": 0,
+      "id": 0,
+      "position": [
+        53.22821807861328,
+        16.000001907348633,
+        128.28428649902344
+      ]
+    }
+  ],
+  "toggle": 155,
+  "checks": 7,
+  "digests": [
+    "ebbdf7577758ae7bc9a86cf15132d8fc",
+    "9ebf33a6a0b19646d7a97ee4aba6c711",
+    "d76861fde58db0961beafd6ae0dca699",
+    "7bdd986759787aaed1cce65eee5a4dca",
+    "534f171122608019e2f3701d2dea717d",
+    "1922a093eb781d3a2f704815a017cbe1",
+    "085ce1df22095546bdf41272efd09d11"
+  ],
+  "matchingStates": 314,
+  "firstDifferentState": null,
+  "reorderedTables": 5,
+  "identicalCommands": true,
+  "commonThrough": 311,
+  "host": {
+    "size": 13390,
+    "sha256": "2eeef677153ec689c8ddcf8994a06dd006086830bb3ade669129c4e3c13b2c89",
+    "headerBytes": 2196,
+    "headerSha256": "c8f0171b7f0e1185de05bad1101d2d29ac89e1dcb471a2be521da5b04d698b8a",
+    "commandBytes": 11194,
+    "commandSha256": "f218f578c78485c6dbacf79af933dbd71331951eb537e7bb69e3673451ef13e9",
+    "advances": 320,
+    "callbacks": 12,
+    "warnings": 10,
+    "reports": 14,
+    "sameBeat": 9,
+    "missingReports": [],
+    "states": 314,
+    "stateSha256": "cfd644331c0fc75e6a72bf40dab39e51f72ca208fd78b3066c254535df0190e8",
+    "digestSha256": "4c654c7f928cab4c1c0418fed76c65ef4df939b7c27d5a3e75ad4d278aca5abe"
+  },
+  "guest": {
+    "size": 13390,
+    "sha256": "fe940f55fdd7767965edacca105ef5a79a4ed32cfed53180278f2d4e8aaff227",
+    "headerBytes": 2196,
+    "headerSha256": "1ee350b056c2c23bc805d18d848216cf1d825d892cb1426396793aeffc94a78f",
+    "commandBytes": 11194,
+    "commandSha256": "f218f578c78485c6dbacf79af933dbd71331951eb537e7bb69e3673451ef13e9",
+    "advances": 320,
+    "callbacks": 12,
+    "warnings": 10,
+    "reports": 14,
+    "sameBeat": 9,
+    "missingReports": [],
+    "states": 314,
+    "stateSha256": "cfd644331c0fc75e6a72bf40dab39e51f72ca208fd78b3066c254535df0190e8",
+    "digestSha256": "4c654c7f928cab4c1c0418fed76c65ef4df939b7c27d5a3e75ad4d278aca5abe"
+  }
+}

@@ -1,0 +1,5 @@
+role	selector	discarded	preferences	location	ai_fault	other	startup	total
+server	18	96	1	4	10	37	0	166
+reader	18	96	1	4	10	39	0	168
+observer	18	96	1	4	10	39	1	169
+t16-plain	18	96	1	4	10	39	1	169

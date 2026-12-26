@@ -1,0 +1,15 @@
+# Second sliding sleeve and second attachment
+
+[Fresh A09](../reference/fixtures/T45/a09-findings.md) isolated one failed slider. [The B09 model overlay](../reference/fixtures/T45/b09.md) isolated an attached effect. Each test established one additional name at index 4 on its own model in the final1 control. The same number on two models does not give them the same meaning. Use the measured string and index as interface constraints. Shapes and placements below are our own. Do not infer a missing right attachment by symmetry.
+
+## Mechanical design
+
+* UEL0205 retains the single forward bore and existing inner sleeve. At slot 4, name `Turret_Recoil_Right`, add an independent moving collar concentric with slot 3. Place it at (0, 0.678, 0.2722), parent 2, neutral orientation. Carry this part on the five-slot lower-detail model too. For both levels, place a painted eight-sided cylinder with axis from (0, 0.678, 0.255) to (0, 0.678, 0.359), radius 0.068 taper 0.81 and an iron rim, all skinned to 4. Seat the back under the fixed barrel housing. Keep pivots 1 and 2, sleeve 3, its geometry, and both tip transforms from the [first pair of effects](2026-12-26-follow-on-effects.md). The second sliding ring carries neither tip.
+* UEB2304 gains `Turret_Muzzle_Left02` on slot 4 at (0, 0.768, 0.48), parent 3, neutral orientation, coincident with the first effect at the bore end. It is an attachment, with no new geometry. Keep the first two attachment slots, pivot, barrel and the shorter level unchanged.
+* All coordinates are model envelope fractions as in [the initial attachment set](2026-12-26-atlas-bindings.md). Do not add animation channels, motion constants, selectors for other units, adjacent names or commands. Keep the four projectile request outcomes from T47.
+
+## Verification
+
+1. Extend the inventory after T42 with T45 A09 and B09 only, in that order. Require both short control pairs, correct recording, providers, model operations, T06 actors and exact call arguments. Require the long observations and build identities to agree with the T41 runs. Credit the second B09 trail error only to its established T35 measurement. B02 and B06 repeat existing calls and do not create entries.
+2. Verify the two additions, the collar skin at both levels, its local transform and unchanged endpoints. Require 1,436 SCM files and 266 clips. Compare with sim-21. Only UEL0205 at both levels and UEB2304 at level zero may differ. Rebuild the design records and independently reproduce all model and clip checksums.
+3. Use the [historical and fresh protocol](../reference/fixtures/T33/reporting.md) on A02, A06, A09 and A10. Include only the previously defined T35 and T41 sets for these four fields and the two new T45 measurements on the isolated overlay. Use the complete provider in a separate run. Keep every unedited old recording, the built-in AI setup and original timing. Observe addressing of the exact failing slots separately from the presence or absence of an error in a different history. Preserve all mismatch counts and time limits.

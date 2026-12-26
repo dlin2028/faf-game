@@ -1,0 +1,17 @@
+test	provider	observer	unit	model	model_reads	selector	validity
+final2	sim-11	false	uaa0204	/units/uaa0204/uaa0204_lod0.scm	1	Contrail_R	-
+final2	sim-11	true	uaa0204	/units/uaa0204/uaa0204_lod0.scm	1	Contrail_R	false
+final2	reference	false	uaa0204	/units/uaa0204/uaa0204_lod0.scm	1	Contrail_R	-
+final2	reference	true	uaa0204	/units/uaa0204/uaa0204_lod0.scm	1	Contrail_R	true
+final3	sim-11	false	dra0202	/units/dra0202/dra0202_lod0.scm	1	B02	-
+final3	sim-11	false	drl0204	/units/drl0204/drl0204_lod0.scm	1	Turret_Muzzle_02	-
+final3	sim-11	true	dra0202	/units/dra0202/dra0202_lod0.scm	1	B02	false
+final3	sim-11	true	drl0204	/units/drl0204/drl0204_lod0.scm	1	Turret_Muzzle_02	false
+final3	reference	false	dra0202	/units/dra0202/dra0202_lod0.scm	1	B02	-
+final3	reference	false	drl0204	/units/drl0204/drl0204_lod0.scm	1	Turret_Muzzle_02	-
+final3	reference	true	dra0202	/units/dra0202/dra0202_lod0.scm	1	B02	true
+final3	reference	true	drl0204	/units/drl0204/drl0204_lod0.scm	1	Turret_Muzzle_02	true
+final4	sim-11	false	xsa0203	/units/xsa0203/xsa0203_lod0.scm	1	B01	-
+final4	sim-11	true	xsa0203	/units/xsa0203/xsa0203_lod0.scm	1	B01	false
+final4	reference	false	xsa0203	/units/xsa0203/xsa0203_lod0.scm	1	B01	-
+final4	reference	true	xsa0203	/units/xsa0203/xsa0203_lod0.scm	1	B01	true

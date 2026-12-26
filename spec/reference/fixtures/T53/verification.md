@@ -1,0 +1,7 @@
+# D09 attachment and two static panels
+
+[Two native reads](verified-sim-27.tsv) verified slot 5 on the [sim-27](../../../forms/sim-27/edition.json) level-zero model. There was still one mismatch on the final1 sample. The first difference was at live state 5 and the first different check at beat 50. The full installation changed exactly one of 6,481 manifested files from sim-26.
+
+The first design comparison expected the joint record to be the only change. It failed. [The specification](../../../changes/2026-12-26-lacuna-d09.md) excludes vertices on the new tip. Under the existing design's first-panel rule, parts 12 and 13, the pair of fixed flanking blocks, transfer from the former first free joint 5 to the next free joint 8. Both the old lug and the new one are fixed children of 0 with identity orientation. Neither block moves with the turret. The neutral transform of joint 8 itself did not change.
+
+Compare the independently expanded ledgers. Permit only the named joint and those two owner changes. In the generated level-zero binary, require ten joints, 1,272 vertices and 2,232 indices. Check the name, local transform, parent, identity rotation and inverse bind, accounting for the new string size. Check the expanded palette, from six to nine entries, for the new owner. Each vertex using slot 5 in sim-26 must use slot 8 in sim-27. There are 96 such vertices. All other vertex attributes, all other owner indices, every other joint apart from string offsets, and every index byte compared equal. This comparison used our two generated files only.

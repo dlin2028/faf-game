@@ -1,0 +1,2 @@
+case	group	log_name	native_binding	calls
+A07	1	CreateAttachedEmitter	cfunc_CreateAttachedEmitterL	2

@@ -1,0 +1,5 @@
+case	group	log_name	native_binding	calls
+A52	1	CreateTrail	cfunc_CreateTrailL	4
+A52	2	CreateAttachedEmitter	cfunc_CreateAttachedEmitterL	1
+A52	3	CreateAttachedEmitter	cfunc_CreateAttachedEmitterL	1
+A52	4	CreateTrail	cfunc_CreateTrailL	85

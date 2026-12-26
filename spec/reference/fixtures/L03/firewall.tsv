@@ -1,0 +1,4 @@
+trial	transport	host	guest	map	host_bind	guest_bind	host_exit	guest_exit	outcome
+lanapproved01	udp	sim-17	vanilla	relay_plain.v0001	loopback	-	0	0	guest_startup_timeout
+lanapproved02	udp	sim-17	vanilla	relay_plain.v0001	loopback	wildcard	0	0	pending_130
+lanapproved03	udp	vanilla	sim-17	scmp_012	wildcard	loopback	0	0	pending_100

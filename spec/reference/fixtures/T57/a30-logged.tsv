@@ -1,0 +1,11 @@
+api	selector	reported	log_api	calls
+cfunc_CreateTrailL	Contrail_GunR	ura0204	cfunc_CreateTrailL	1
+cfunc_CreateTrailL	Contrail_Right	uea0304	cfunc_CreateTrailL	582
+cfunc_CreateTrailL	Contrail_Right	uea0302	cfunc_CreateTrailL	22
+cfunc_CreateAttachedEmitterL	Turret_Muzzle_Left03	-	cfunc_CreateAttachedEmitterL	3
+cfunc_CreateAttachedEmitterL	Turret_Up_Muzzle_02	-	cfunc_CreateAttachedEmitterL	6
+cfunc_AttachBeamEntityToEntityL	Buildpoint_Center	-	-	10
+cfunc_CreateTrailL	Exhaust_Left	xsa0302	cfunc_CreateTrailL	3
+cfunc_CreateLightParticleL	Front_Left_Leg03_B02	-	cfunc_CreateLightParticleL	1
+cfunc_CreateTrailL	Right_Exhaust	xsa0304	cfunc_CreateTrailL	5
+cfunc_CreateTrailL	Right_Contrail	uaa0304	cfunc_CreateTrailL	1

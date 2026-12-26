@@ -1,0 +1,4 @@
+type	tag	manifest_sha256
+original	sim-11	4cb87cddcb3e6f1214da1055f7a09e013417ebeba7d13599068307748c7db1d7
+replacement	sim-19	db9d8164fe6b35af3476fad67785e5467517fa64519afdcff2051ef4b7fd2a56
+fresh	sim-19	db9d8164fe6b35af3476fad67785e5467517fa64519afdcff2051ef4b7fd2a56

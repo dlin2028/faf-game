@@ -1,0 +1,10 @@
+case	unit	model	selector	control	source	source_case	index	status
+A29	ura0204	/units/ura0204/ura0204_lod0.scm	Contrail_GunR	final3	T57/a30-model-queries.tsv	A30	7	hit
+A29	url0309	/units/url0309/url0309_lod0.scm	Buildpoint_Center	final3	T57/a30-model-queries.tsv	A30	5	hit
+A29	xsa0304	/units/xsa0304/xsa0304_lod0.scm	Right_Exhaust	final4	T57/a30-model-queries.tsv	A30	5	hit
+A29	xsa0302	/units/xsa0302/xsa0302_lod0.scm	Exhaust_Left	final4	T57/a30-model-queries.tsv	A30	2	hit
+A29	uaa0304	/units/uaa0304/uaa0304_lod0.scm	Right_Contrail	final2	T57/a30-model-queries.tsv	A30	3	hit
+A29	uea0305	/units/uea0305/uea0305_lod0.scm	Turret_Up_Muzzle_02	final1	T57/a30-model-queries.tsv	A30	19	hit
+A29	uea0304	/units/uea0304/uea0304_lod0.scm	Contrail_Right	final1	T57/a30-model-queries.tsv	A30	9	hit
+A29	uea0305	/units/uea0305/uea0305_lod0.scm	Turret_Down_02	final1	T63/a30-model-queries.tsv	A30	4	hit
+A29	uea0302	/units/uea0302/uea0302_lod0.scm	Contrail_Right	final1	T57/a30-model-queries.tsv	A30	1	hit

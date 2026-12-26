@@ -1,0 +1,42 @@
+# L08 · Inspect a closed vanilla recording without playback
+
+The [L05 controls](../L05/README.md) separate the producer's own playback from a reverse test in the supplied engine. This experiment asks how far the public [raw recording format](../../replay.md) describes the new local skirmish file after the first signature difference. See the [findings](findings.md) and [screened observation](observation.json).
+
+## Input and authority
+
+Use the single authorized closed recording with SHA-256 `dc5210132d508f3e335bfc28673613a7cfd1b787cb8ebc43e8b94eddd86050bc`. The producer session used the local first seat against a normal AI in the second seat on the operator's chosen map. The operator observed a move followed by a commander self-destruct request. Treat those actions as independent expectations. An order in the file cannot show that a unit executed it.
+
+Implement a separate read-only command, `node tools/vanilla-inspect.mjs FILE`, for this input. Check its pin before interpreting it and check the original again after inspection. Use synthetic byte buffers for tests. Do not open any additional recording or follow any identifier or path in the input. Do not use a compressed wrapper, game installation, native process, network, command execution or playback. Keep the existing replay reader, validator and launch paths unchanged. Do not rewrite the file, substitute bytes in memory, suppress a failed check or infer a version mapping.
+
+## Evidence contract
+
+1. Record the ordinary raw reader's first rejection as a code and zero-based byte offset. It should reject the producer signature at byte 21. Require the exact observed first string with version token `v1.60.   6`, including three spaces before the final digit, for this independent inspection. Reject any other signature. This token has no implied equivalence to `v1.50.3840`.
+2. Test the following fields sequentially using the public v1.9 grammar. Require exact NUL and line separators and the replay banner. Keep any separately documented legacy separator distinct. Check the terrain against the expected scenario, length-bounded tagged values, empty mods, scenario consistency, one local command source, cheats off, two participant armies, any separately identified civilian entries, authority terminators and signed seed. Retain only aggregate facts and byte boundaries. The inspector cannot verify installed content, game options against a ruleset or entity ownership in a running world.
+3. Begin at the exact post-seed offset only after a complete structural header. Require contiguous frames, exact body lengths, known types, valid source selection, ordered entity sets and finite numeric fields. Reject an invalid or terminated source, arithmetic overflow, malformed table, unsupported callback, unexpected execution request or unresolved blueprint. Stop on the first unsupported field. Never scan ahead for a plausible record. Preserve only already established boundaries if a later check fails.
+4. Distinguish the number of advances from their sum. Report checksum reference beats separately from the preceding advance totals. Check for repeated or out-of-order references and note gaps relative to the 50-beat schedule. Report only observations of stored checks. No comparison with a simulation or verification of a reported digest occurs here.
+5. Identify a movement request by the public unit order type and target shape. Identify self-destruct only by a documented command type or a known, strictly typed local callback. Report the order of the requests, command offsets and prior advances. Compare the selected entity sets privately. Withhold identity, coordinates and arguments. An unsupported envelope cannot count as either action.
+6. Distinguish a final empty EndGame record from physical EOF immediately after Advance. Reject trailing bytes, truncation and any unsupported ending. Advance at EOF has no terminal marker. Neither ending proves game completion, result or compatibility. Keep `playbackAuthorized` false on every outcome.
+
+The diagnostic emits only a screened JSON object. A complete supported inspection returns status 0. An unsupported or malformed field returns status 1 with the stage, stable reason and first known offset when available. Return a generic input failure for invalid arguments, file or pin. Exclude source names, personal data, raw game identifiers, paths, settings, descriptions, command payloads, checksum values and exception text under the [evidence boundary](../../rights.md).
+
+## Verification
+
+Write synthetic tests before implementing the inspector. Include both terminal forms, ordered source and command records, the two expected requests, and an independent assertion that the ordinary reader still rejects this producer. Exercise signature, framing, authority, counts, malformed payloads, unsupported types, invalid checks, truncation and privacy failures. Check the byte buffers before and after inspection. Use `node --test tests/vanilla-inspect.test.mjs` from the project root. Run the separate diagnostic on the single approved input only after establishing the public checks. Record the earliest limit even when no later observation can be credited.
+
+The framing references are `src/moho/misc/ReplaySessionSetup.cpp`, `src/moho/misc/CDecoder.cpp`, `src/moho/net/ECmdStreamOp.h` and `src/moho/net/CClientManagerImpl.cpp` in the engine revision pinned in [replay.md](../../replay.md). The existing skirmish tests define the local callback shapes available for comparison.
+
+### Scope of filename comparison
+
+The initial exact comparison stopped at the scenario block. Its terrain, script and save references agree exactly. The scenario filename differs only in ASCII letter case. Require all four references. Keep terrain, script and save comparisons exact. For the scenario filename alone, report an ASCII case difference separately from exact equality. Require the same complete path, separators, stem and suffix. Do not resolve or normalize a path, infer filesystem equivalence or use this observation for admission.
+
+### Roster count
+
+The count field at byte 1,295 declares four armies. The operational expectation of two players does not by itself identify the other entries. Inspect the four declared setup tables and their terminated source lists in sequence, using the public count-prefixed grammar. Require evidence of two ordered participant seats and an explicit distinction for both additional entries before proceeding to the seed. Stop if a role is ambiguous or authority is inconsistent.
+
+The bounded setup tables describe an AI, the local participant and two civilians, in that order. Require four distinct army labels. The participant labels must belong to the declared playable set. The civilian labels must match the additional armies in order. Only the human has a controller and their source name must match. Use human, civilian and AI fields jointly. Treat a repeated start field as an explicit limitation on placement evidence. The recorded order alone cannot reproduce lobby order, a starting location or the AI difficulty. Keep the per-source timeout and scenario option distinct. Their values here do not establish a shared budget.
+
+### Command comparison
+
+The existing local skirmish command policy stops at an unsupported callback at byte 4,329. Keep that failure. Independently test the public frame layout, using the same bounded primitive reader. Restrict this comparison to advances, source controls, reports, empty Resume, inert information pairs, one movement order, one self-destruct request and the two endings. Do not interpret arbitrary information strings or run callback code.
+
+For the movement check a single unit, local command origin, position target, absent second target, finite optional orientation, no blueprint or cells, nil command object and a valid queue flag. For the named self-destruct request require exactly two arguments. The numeric owner must match the human army ordinal. The nested selection must have one numeric key at index one and one canonical decimal string encoding a unit. Require an empty external entity set. Compare the two selections privately, checking the public unit family and packed origin (`src/moho/entity/EntityId.h`). These checks establish a reference and request, without identifying a commander, a handler, current ownership, execution or outcome. The command policy comparison remains separate from the independent observations and cannot grant playback.

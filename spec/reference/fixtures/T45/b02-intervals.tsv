@@ -1,0 +1,9 @@
+role	versus	states_compared	states_different	first_state	missing_states	extra_states	checks_compared	checks_different	first_check	missing_checks	extra_checks
+overlay	server	15190	5897	9293	422	0	304	118	9300	9	0
+overlay	reader	15190	5897	9293	424	0	304	118	9300	9	0
+observer	server	15190	5897	9293	422	0	304	118	9300	9	0
+observer	reader	15190	5897	9293	424	0	304	118	9300	9	0
+observer	overlay	15190	0	-	0	0	304	0	-	0	0
+plain	server	15190	5897	9293	422	0	304	118	9300	9	0
+plain	reader	15190	5897	9293	424	0	304	118	9300	9	0
+plain	overlay	15190	0	-	0	0	304	0	-	0	0

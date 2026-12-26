@@ -1,0 +1,11 @@
+case	provider	recording_sha256	status	mismatches	states	checks	success	vpath	operations	first_state_vs_plain	first_check_vs_plain	first_state_vs_other	first_check_vs_other
+p01	reference	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	true	/projectiles/caananodart01/caananodartunpacked01_lod0.scm	1	5	50	5	50
+p01	sim-11	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	false	-	0	5	50	5	50
+p02	reference	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	true	/projectiles/caananodart01/caananodart01_lod0.scm	1	5	50	5	50
+p02	sim-11	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	false	-	0	5	50	5	50
+p03	reference	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	true	/projectiles/cdfrocketiridium01/cdfrocketiridium01_lod0.scm	1	5	50	5	50
+p03	sim-11	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	false	-	0	5	50	5	50
+p04	reference	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	true	/projectiles/cdfrocketmeson01/cdfrocketmeson01_lod0.scm	1	5	50	5	50
+p04	sim-11	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	false	-	0	5	50	5	50
+p05	reference	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	true	/projectiles/cdfrocketmeson01/cdfrocketmesonunpacked01_lod0.scm	1	5	50	5	50
+p05	sim-11	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	1	1	61	2	false	-	0	5	50	5	50

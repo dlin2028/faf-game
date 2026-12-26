@@ -1,0 +1,7 @@
+# T56 · Last observed error on the sim-27 Lacuna Basin override
+
+The [D09](../T53/README.md) measured selector is installed in [sim-27](../../../forms/sim-27/edition.json). Replaying the original sim-11 A09 recording with the same six model paths now logs one anonymous `Turret_Muzzle_Right03` error and 40 checks that disagree. No end is reported. The error alone does not identify its owner or its location.
+
+Name this observation E09. Repeat the D09 procedure on the new input set. Match the same original sim-11 playback and unmodified command stream. Require all six mounted file hashes and their actual reads, matching registry, order, state, checks, warnings, any unused or missing reports and end status on the ordinary, observed and retained override playbacks. Confirm the earlier calls, including any D09 hits or misses, on this history. Preserve the exact error and its argument, actual unit and model path as measured. Reject contradictory or ambiguous attribution.
+
+Only on a confirmed error use the appropriate T06 actor for paired native validity controls with and without the observer. Require the same unit, same name and exact measured slot on the reference. Keep the sim-27 override miss as a control. Do not derive an index from another name, a remaining slot, a design assumption or symmetry. Retain the strict mismatch evidence even if the name is resolved. Apply [the same boundaries](../../rights.md). Keep raw recordings and local paths outside the handoff. No implementation change is authorized by this test.

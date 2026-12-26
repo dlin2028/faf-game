@@ -1,0 +1,9 @@
+# Verify the nine added names on sim-29
+
+Use the [trail marker specification](../../../changes/2026-12-26-trails.md) with the [sim-29 edition](../../../forms/sim-29/edition.json). The manifest covers 6,481 files totaling 3,464,057,365 bytes. Relative to sim-28 only the nine specified models changed. A comparison of the design records found nine changed joints and twenty changed part owners. In the serialized vertex records only rigid owner bytes changed, 288 for UAA0304, 144 for UEA0302 and 192 each for XSA0302 and XSA0304. That is 816 vertex bindings. Index arrays and all other files agreed.
+
+The [observed lookups](verified.tsv) resolve at all nine specified slots in the four isolated T06 tests. Each has a corresponding clean run. In each pair the 61 states through tick 60, two computed checks, registry, warning counts and native statuses agree. The reader's two scheduled checks are at zero and 50. The public control observes each validity result without altering the game commands.
+
+**All four still differ from the reference.** The [comparison](verified-coverage.tsv) found 56 different states per test from 5 through 60 and one different check at 50. The final1, final2 and final4 recordings contain reports for both checks and each reader reported one mismatch. The final3 recording only contains the beat-zero report. Exit zero in this case cannot establish agreement at beat 50.
+
+The recheck compares ordered state and check outputs separately, then compares the recorded reports with the actual reference and current check at the same beat. A same-beat report at zero must precede the first advance and is compared even if a native reader skips it. The reference reader profiles in T57 carry a separate startup warning. The new controls have the ordinary T06 reader count plus one per reported mismatch.

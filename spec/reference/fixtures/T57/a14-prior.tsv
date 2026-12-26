@@ -1,0 +1,3 @@
+case	unit	model	selector	control	source	source_case	index	status
+A14	uea0302	/units/uea0302/uea0302_lod0.scm	Contrail_Right	final1	T57/a30-model-queries.tsv	A30	1	hit
+A14	uea0304	/units/uea0304/uea0304_lod0.scm	Contrail_Right	final1	T57/a30-model-queries.tsv	A30	9	hit

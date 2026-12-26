@@ -1,0 +1,5 @@
+role	selector	checksum	mesh_warnings	discarded	preferences	location	other	startup	total
+original	5	0	160	80	1	4	20	0	270
+overlay	2	32	165	79	1	4	21	0	304
+observer	2	32	165	79	1	4	21	1	305
+plain	2	32	165	79	1	4	21	1	305

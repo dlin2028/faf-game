@@ -1,0 +1,13 @@
+# L03 · Direct LAN request
+
+The fresh standalone host and a separate host with the nine pinned packages and stock map SCMP_012 each accepted a local UDP connection from the supplied vanilla guest. Both remained Pending with an unhandled message of type 130. Reversing roles produced a vanilla Pending host that reported no receiver for type 100 from either scfa-re guest. No player reached a game through that connection.
+
+A separate read-only scfa-re listener measured the first normal Join request from the same guest. It checked type 130 and exactly 10 payload bytes against the public `MatchLobby.cpp` Join serialization for local test name South, terminating NUL and requested int32 ID -1. All ten bytes matched. On this run, the observer and vanilla applications exited with code zero. These observations identify a protocol difference before any map negotiation.
+
+## Compatibility experiment
+
+1. Leave the vanilla client, installations and engine checkout untouched. Build a private scfa-re host from the pinned public source with only a local LAN message-number mapping. Enable it only on the experimental LAN path. Do not include any adjustment to game identifiers, host policy, identity, installed content, safety checks, protocol features or session validation. The normal replay, launcher, adapter and other paths must keep their original behavior.
+2. For the first experiment, map public Join 100 to vanilla 130 on send, and 130 to 100 on receive, at the typed lobby boundary before dispatch. Keep all other types and bytes unchanged. Keep the engine responsible for framing, peer state, validation and rejection. Require the guest to request an unassigned seat through the ordinary join flow. Do not generate a peer response or issue any commands on its behalf.
+3. Test a stock host and a scfa-re guest, then the two roles in reverse. For a confirmed functional response use the existing public declaration for its content. Record only the identities of non-sensitive message types, lengths and outcomes of comparisons with the public field format. No raw payloads, user or platform identifiers, private sessions or credential data enter the handoff.
+4. For each subsequent type, require a normal peer operation and evidence for the mapping. Keep both implementations' ordinary checks. Stop on unknown or incompatible data instead of guessing valid replies. Do not apply an unverified arithmetic offset across the protocol. Record the first disagreement, including setup failures, and keep LAN results separate from a service match.
+5. If a join succeeds, independently verify version, map, armies, settings, command stream, checks through game end and replays in both directions. A received Join has no implication for the remaining criteria.

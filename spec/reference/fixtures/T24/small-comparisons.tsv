@@ -1,0 +1,4 @@
+trial	live_states	checks	entries	first_state	different_states	first_check	different_checks	first_view	different_views	first_entry	different_entries
+low	61	2	725	5	56	50	1	5	56	5	224
+east	61	2	725	5	56	50	1	5	56	5	224
+back	61	2	725	5	56	50	1	5	56	5	224

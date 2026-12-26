@@ -1,0 +1,4 @@
+suite	unit	model	selector	source	index	hits	errors
+T35	uel0205	/units/uel0205/uel0205_lod0.scm	Turret_Recoil_Left	T35/model-queries.tsv	3	2	0
+T41	uel0205	/units/uel0205/uel0205_lod0.scm	Turret_Muzzle_Right	T41/model-queries.tsv	9	8	0
+T45	uel0205	/units/uel0205/uel0205_lod0.scm	Turret_Recoil_Right	T45/a09-model-queries.tsv	4	0	2

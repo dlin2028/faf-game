@@ -1,0 +1,7 @@
+api	selector	reported	calls
+cfunc_CreateAttachedEmitterL	Turret_Muzzle_03	-	4
+cfunc_CreateTrailL	Contrail_L	xsa0204	1
+cfunc_CreateTrailL	Contrail_Right	xaa0202	2
+cfunc_CreateTrailL	B04	dra0202	1
+cfunc_CreateTrailL	Exhaust_Left	ura0203	1
+cfunc_CreateTrailL	Contrail_Left	uea0304	9

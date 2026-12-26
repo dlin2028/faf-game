@@ -1,0 +1,3 @@
+case	provider	recording_sha256	states	checks	success	model	first_state_vs_plain	first_check_vs_plain	first_state_vs_other	first_check_vs_other
+shield1	ref	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	61	2	true	/effects/entities/spheresection01/spheresection01_lod0.scm	5	50	5	50
+shield1	new	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	61	2	false	-	5	50	5	50

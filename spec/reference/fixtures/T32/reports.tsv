@@ -1,0 +1,8 @@
+provider	role	reports	compared	outside	first_outside	last_outside	different	first_difference	absent	first_absent	last_absent
+sim-10	plain	221	221	0	-	-	0	-	1	11050	11050
+sim-10	observer	221	221	0	-	-	0	-	1	11050	11050
+sim-11	plain	221	221	0	-	-	178	100	1	11050	11050
+sim-12	plain	221	221	0	-	-	178	100	1	11050	11050
+sim-12	observer	221	221	0	-	-	178	100	1	11050	11050
+overlay	plain	221	219	2	10950	11000	8	10550	0	-	-
+overlay	observer	221	219	2	10950	11000	8	10550	0	-	-

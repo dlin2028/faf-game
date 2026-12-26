@@ -1,0 +1,5 @@
+case	series	x	y	z	yaw	target	tx	tz	stop	order	walk
+north	held	146	16	151	-35	xsb0101	146	158	135	issued	unread
+oblique	held	127	16	155	52	xsb0101	120	160	140	issued	unread
+slant	held	156	16	126	-123	xsb1101	150	120	145	issued	unread
+stride	held	163	16	126	90	xsb0101	142	132	270	issued	read

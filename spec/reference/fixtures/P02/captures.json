@@ -1,0 +1,3707 @@
+{
+  "version": 1,
+  "pins": {
+    "engine": "3478e1617c8d20e97d5ec1789c58b70ebf759406",
+    "exe": {
+      "bytes": 50897408,
+      "sha256": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e"
+    },
+    "edition": {
+      "base": {
+        "sha256": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "files": 6467,
+        "bytes": 3463862790
+      },
+      "duel": {
+        "sha256": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "files": 6468,
+        "bytes": 3463882682
+      }
+    }
+  },
+  "setups": {
+    "direct": {
+      "Share": "ShareUntilDeath",
+      "CheatsEnabled": "true",
+      "ScfaSimFixes": "AimLeadOncePerTick,TargetPointCollisionCentre,ProjectileImpactBelowZero,RefuelUndockAboveMaxHealth,ShieldRepair",
+      "Difficulty": 2,
+      "Victory": "sandbox",
+      "TeamShareOverflow": "enabled",
+      "CivilianAlliance": "enemy",
+      "Timeouts": -1,
+      "NoRushOption": "Off",
+      "PrebuiltUnits": "Off",
+      "GameSpeed": "normal",
+      "UnitCap": "500",
+      "DoNotShareUnitCap": true,
+      "FogOfWar": "explored"
+    },
+    "custom": {
+      "Share": "ShareUntilDeath",
+      "DisconnectShare": "SameAsShare",
+      "DisconnectShareCommanders": "Explode",
+      "Unranked": "No",
+      "AllowObservers": false,
+      "UnitCap": "1000",
+      "ShareUnitCap": "allies",
+      "FogOfWar": "explored",
+      "Victory": "demoralization",
+      "Timeouts": "3",
+      "DisconnectionDelay02": "90",
+      "GameSpeed": "normal",
+      "CheatsEnabled": "false",
+      "CivilianAlliance": "enemy",
+      "RevealCivilians": "Yes",
+      "PrebuiltUnits": "Off",
+      "NoRushOption": "Off",
+      "RandomMap": "Off",
+      "Score": "no",
+      "ManualUnitShare": "all",
+      "AIReplacement": "Off",
+      "FafInstantAssist": "Off",
+      "TeamSpawn": "fixed",
+      "TeamLock": "locked",
+      "AutoTeams": "none",
+      "CommonArmy": "Off",
+      "TeamShareOverflow": "enabled",
+      "CheatMult": "1.5",
+      "BuildMult": "1.5",
+      "TMLRandom": "0",
+      "LandExpansionsAllowed": "5",
+      "NavalExpansionsAllowed": "4",
+      "OmniCheat": "on",
+      "ScenarioFile": "/maps/relay_plain.v0001/relay_plain_scenario.lua",
+      "ScfaSimFixes": "AimLeadOncePerTick,TargetPointCollisionCentre,ProjectileImpactBelowZero,RefuelUndockAboveMaxHealth,ShieldRepair"
+    }
+  },
+  "runs": {
+    "finish01": {
+      "launch": {
+        "tree": "old",
+        "mode": "control",
+        "cwd": "bin",
+        "layout": "sibling",
+        "privatePref": false,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "after": null,
+        "warnings": ["appData","installedPrefs","emptyPrefs","voices","prefMove","prefType","prefMove","prefMove","prefMove","grn1","prefMove","blueprintPrefs","blueprintPrefs","props0","prefMove","prefMove"],
+        "steps": "3e7ea26c3908c8b26d7ee7ad8693d999db205fe12bee461fa99f7e3140b1683d",
+        "ceiling": 650,
+        "exitTick": null,
+        "results": [],
+        "endNotice": false,
+        "writerClose": null,
+        "rejected": "extraFile",
+        "recheck": "extraFile"
+      },
+      "record": {
+        "bytes": 4906,
+        "sha256": "d1338515a10e4e1ab262ceb3774cb0408153c00f41d8a68a92f5879544881aa5",
+        "producer": "local",
+        "header": {
+          "bytes": 1803,
+          "sha256": "5e8a6d278e232bfc6b71644394f424a5e95e2b610f4f176c4cdf368526db11ad",
+          "options": "direct",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 1,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,false],
+            [1,"ARMY_2",1,1,1,"rush",0,false],
+            [2,"ARMY_17",1,1,5,"civilian",0,false],
+            [3,"NEUTRAL_CIVILIAN",1,1,5,"civilian",0,false]
+          ]
+        },
+        "advances": 395,
+        "opcodes": {
+          "0": 395,
+          "1": 1,
+          "3": 8,
+          "5": 1,
+          "11": 1,
+          "22": 2
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [
+          ["cheatFlag",1096],
+          ["callback",2644],
+          ["callback",2699]
+        ],
+        "referencesResolved": 0,
+        "callbacks": [
+          [
+            106,
+            "ToggleSelfDestruct",
+            [0]
+          ],
+          [
+            106,
+            "ModeratorEvent",
+            []
+          ]
+        ],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"8cd55205d45df5506c7acd3ab73abec4"],
+          [100,100,0,"d42ca6f6c03bc445412e225572d3c83b"],
+          [150,150,0,"d9394c431b5ce4af73afc91592c9af89"],
+          [200,200,0,"410b1c26a49c0dcec09ac43ec7fcf960"],
+          [250,250,0,"e72f62b2d53e5552044bc467de69a262"],
+          [300,300,0,"77afc9ca0f560fccc0ec8f9e47ef12b3"],
+          [350,350,0,"455729d67967973d9247b637cda86c26"]
+        ],
+        "commandsSha256": "7e0a257e4c4551f76d2821f9582528709125fc830ace807e5968efd30d455b38"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "base",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "d1338515a10e4e1ab262ceb3774cb0408153c00f41d8a68a92f5879544881aa5",
+              "after": "d1338515a10e4e1ab262ceb3774cb0408153c00f41d8a68a92f5879544881aa5"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 398,
+            "last": 397,
+            "desync": 0,
+            "digests": 8,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 28,
+              "map": 9622,
+              "open": 2,
+              "stat": 9742,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 15,
+            "probes": 8,
+            "content": 17,
+            "models": 8,
+            "ordered": "c30d7f42d71dadc8b2cf3d104e9152cb57248cf7b0320c7708eb6ab9744a475a",
+            "sorted": "5c511c143a1afc7177855455b4ca8a81ab427b3fdb429582b38b485c2695920d"
+          },
+          "view": {
+            "packets": 398,
+            "ownRows": 157,
+            "contacts": 0,
+            "commands": 3,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ],
+              [
+                107,
+                "callback",
+                "ToggleSelfDestruct",
+                [0]
+              ],
+              [
+                107,
+                "callback",
+                "ModeratorEvent",
+                []
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 156,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [],
+            "packetsSha256": "84a12302a1ee2c4e8314b5356162c9dbe9e7bf0778d3eb4798270377fb7fe2e3",
+            "fileSha256": "6d71c16893fc43ff89edc12ff7273e35c375106767d82f080c6a7c6048543e47"
+          },
+          "states": [
+            "d4d06d6efab34530f7a524ef386ef9076034e491edbcefa3270e825c8536543bd4491f1ac4d4a69b366073cebfe745eb745c3c1d277f26bbbe1a803cd2899d0b",
+            "57cb26950b8e1c5baffc8f581ae93cabd9f2a9ce759ab17be5314a8d31a175eff1cc80eb50dc733fedf53fe935e79c8ff9f9c8b21665d85f071e137d83fcdcaf",
+            "20983859ea3e4bd345bd5febe788484f0c3606de08d13ebf799d8982f00d861ff4f71514a5c00b4f5589638cdad66fbf8f36b6cced47f7ef722bf81dba1635df",
+            "c55b62c548ef980f46ec98bcabafdf7f3b60c6d1dd398baf47754ea4e37535ab59ef5cd7b0c1189be8ef2799aa76384bf0a3a8506728db3b1a393feab13e2942",
+            "734e8c71f69570e051368b5d30a9686fab182c6c5ed980db70feb479e6aadf5b3bbc8039905f1509d5bef639ebb563b3a8dc805cce35afd36cbe0fbda4256134",
+            "949d6f6837b73c6a9563d4ab0602b22de73384564df735ee60c03b8a78739193cb69e62b5eade8c90d989c1d705fb1125da242a6ee8ac683a7f32ea4e9ccdcb1",
+            "c6e45c6c64e3a1ce8ed1dcb829bf4c383b8486444e46db0d9f309b69c4ca4e02c1ea89de0a00fb2495a0c6d7f5e2fa1c3440bfa7aca1c23aa02beae3bdb30ffb",
+            "6110535f48ae9356f004360f80102ed9976e1360365a255862503ce81c02f66f778e58b51c327440ae7f807f98b471b7da6df5fd52448f7bd97ffd03cea477b3",
+            "f2730133588d674e68b5707d7e88c3e26c2e2b2ea51379a69170eab4ee82b32a8982480c5cd6de838286edb147e70bbd5dcbfa73985c5acc8862b0ee208f88ef",
+            "3db29bf1336b9a8c8c332c18d9a59d43566779bee54523624c3cadd2252b76b33d39340b7329ebf7dbe203c6ac08cab19b1d8d6ecf2c4d30b15549d82f44d661",
+            "131e14c35c9377bf927bdb7efbb48ffa5f3025679b707a4c0f16f3104664878a286d6ccd973d50ce5c690bc255db37c52828a0257384e54a038f4659ae72137c",
+            "275683120ef27d9da675f01cb381cafb0c2aa4a05c0ebd27627163deaa6aeeea546920569afa5eb5042a46cb202344eef91c31f027bd8f55bbdec7e44cadfe57",
+            "552d2167ca0307449adf0b4655b5807436f290f23cbd9c0290e5f79f1463bab81a1e02cfc7e6b4c8cc1e2e4465e5cda45394e0f00e329742cd540c0979ad6a61",
+            "0a3ab07da67f3aa550177869c4517321181ae9b3027527d2486d316e1c9040f287a711cfc727469551c8577982a84a123cb58667831d5480d683a7ad46e321dc",
+            "87dac86eb0ed61f63b3588910678a075a1064dbf55c7f864b4e0ca7b91709b12d3b669fb5e57fd2e57da6ce11be7523f50453f1ffc46d465a5273f21a7a8674a",
+            "332f6f91cbc69e6b9f764477aa8ace2bae0a5d802d75f75d9a298264ce092968374007874122e5eff0182c969eca7915e8deede0a71d8cd01fa3db5d52b4c32c",
+            "4ae39b3ac5864fb25029231f20de0e9f699a4ed072789cc613fbc7e93ea29704a714b716ecfd5d5837871104936fc1c2e11634481c1d2a00060f1a4c3d72d8f5",
+            "022602fd7fcf500678b0c9caed510945f24ae83e6ff98d3869de639b8a7f987a130ba8ed02fe8a37c4bdd20302324a41fe520491a5d2f34e491e4aa2566e5fc8",
+            "10d7d77f86a6e0548179ae5c64247ec860426429d5aee23272a67ba4c79cc027530b0d05c31a86642adb0529e5c142979ea5eb20505bcc3722fbe09a2c49e13d",
+            "b165f642d2d4a55c7913718b8b62e9a049a2bb4419189bcb8e4613fcb6dcee58b4973775c7c8f9b52c1bf8764b3a8647f4a16b02d586328eb2d2021ac3781308",
+            "552bb0e959cc7151cdd892ed5ea2feb161072b925ca2263dccb5824b6f28e5262c01acbb7ebdcbdcd2f6dd072ef8f8a56eb87eba14da399b3f97eda3fccc7776",
+            "34f308e0f8c8bb72e2798a6c90da541e6ca7335e9758e983de7d02a1e82e140702d2d51516f79edc8ec2be937257041a7182cbb9bc95ad562ab502d2cb21303e",
+            "b38225d845e29e6bf5f96adbdc4fe12f0b4ed543041ad544ea6040fa1bae6077a798362a2cff5089caec39645ca9c3b346e4f4741785c7a81eddd5f091357930",
+            "172772076b8f8a410110d5d9b463a9244da15f8a9c590e40ba3db8eb58ba58113945a6b9e9936bdfb1949a2f31a1486f5415ad3260bff76bcc7934023e41f0ff",
+            "be276f27c12d52f1ccca62c44bc840239cbc5e92cb38628efa4c59cb1598c60e0b650458d8270fb9c0f2cff0613ac581ea0fd47baeb225d1b523bcaee9c9bf52",
+            "9df5ba5f02c89eeaba15653d275e1083dd7bf3f7970058971d4e76a6d9da6bcdea141d86fbb7400e8e03435766c016b0733dab015dbe95e241cf3cc0ac003b25",
+            "1910501b662eeda5128a3887c1ee07b92c450df31a9a39d7d12a057ca5130f0ca08e79410fe90e2e582ac04e13ea966bdab3c5b357598162e5c3bb1b440ad573",
+            "2fea01375093dfc66e6cdbb6512dd67f403eb2197de444adb94561458d0b2cf3f658102dc8ad3911bccc55b10d14b38683f23e3cb5628486210a5228f0494cad",
+            "7f1a5ef78498e857d3d2c5eb941ca7db00347efac52bc42de5c4fa21175a306f717ff6fce4eef5eafd81522eaf75b1cc15e4ba6a2a24e5fe0ae154d35794be8b",
+            "b48d20db15eaf7b8b056452ee198532cb834b969e8133746b50394a89de4f898d337d56e335b56c2053ab9752595a013258c5dfa1217515f321390ff40c53ea2",
+            "23a63e6a4b3828d35a2d53c579b9d7bbedecad7bd29f49fd99b08ca798ff5f4c178bcd1ea7a7c225ca3891df9e3897355603ef322a46b145fa66af94041d2d69",
+            "c31c6a2532b8c278ab64f9464c297d40c67fef1fac2c9a0236c3ed88e90dc13b4c1b2840e20852a67cb3ad9a3d327e146a0dbe289dc94fc3f1cb1b61c3508195",
+            "d2e8310d8c54f98a08dd6ba387664a802fe81d5a399f7e2ce5dfa6b651dcfb849d1118e114a7035476d091b3246acf21d40db49a688686a6a524faa2c08eb8fc",
+            "b224ef0c0005b42e6b0cd3ae4dfea084188ad0b5e03eec5c2f00fe2a37c99f41b64228c05b6d6f96f30002dbd6364fc3414f29b7941487c54a3a40e0ad483d02",
+            "7c3c77634ca917dbc0b7711fae00061c9c7ed6b88df370ccba796a0909549651efe38c5a8ec1c18b0c2003f46a0bde19cf03cb6eb928c2812c62757890b166fa",
+            "7382e71e59716bee32097fce28b540aacc072b53bb8d096588fae497d1e56a8584949facbcacb27dd6c1e2ba22aed091586bcc0ed8d2766bd188173aac4f5f3a",
+            "59ac45f9adca3d9a0de71cc2fad59fcfbca019827605ae92011542f5721f77a9666b7c66f28ca5f0e979ac058a383efde0d560c4be88696f5165487840bea02c",
+            "8532b4cf0aae6d121f6776a4d5edda78978d9449ccda64a825f0a588b5e4aaef7207090674eaebe26842f0df092b1b0d92950a764bab46754ea8beabd7612ba9",
+            "a67a5c28fa731cea5f417fd7a64e3fc32cc21a4def423ff8bc69c094306913042072406864210ff66268b431f7f1f0b37840f993aa67fdebfd57b28113268f97",
+            "2f5e53c6f27335d3b57533b798a39eaf315aab3299c967331f8ff1f03b1728388d9fc53ec7598ab342e151483482048b2fff1295ae0b09a280d02a582d90b462",
+            "b53b0aeac099ed423869f46981568e05d3d90a3237c37f3dbfb66e755a2451ce84fd6784f9aa604093b08c744dfd7d2f0e127bec41fbd58d9b61d5c9702262a0",
+            "7830737047f506c79cb50aeb3b9ce8794970bc4b2513d4df9ae6b98c27e68b60508a839034abec9bbca570d582f326074f63b5d4c7800a4ee96b335349833968",
+            "78fc73c62332b0d78e59d2a3b6f04396885a01d9b2ea51c28e230d5e42140abb4e0a2a7a3a8f7c98a64113c01daeb8e0a6b5f1dad9b827e08556e7aafce7410f",
+            "ba5c2c7d6fb57f2e878d24e8081ef88451d94452635e5b37df0a4e76c6c9b5530dd797ef6c8986fb606a5ac7461c9006a3ea384980b6f9b23dd291a86eca6ab8",
+            "4701dbc56680ab7d6decd15d7c4ca4b778f89014f86c85feb0a113c5b1cdc6a763a1ac5dda24aa374c23cb2d9289fbf4b2f9121c59f3244bd60393d004956993",
+            "4b2be8746df61ff373b20d194d1524bcb266803499d760f1e331be0c7eaae9775b117ed2c40b1c25a81da3be890fc68c55716bcfbb9d9148aa08f7d25a58ae1c",
+            "0315a1b1f908049fdfdfad923337d0a3105c63fc18f4ac3f05f0c2e9e224b003bcf2b855bf5fbde97cb885445f55646a273b1c7d559a64609893cb8cad8720e0",
+            "ab6e547f8a1d442a8588b3761b87c9cc3ddd22ba69f1ea906baab186c5eaca2d77e269a3b7c03e126cab73716dee49ddeed54864a7c389fbec2b2a4fd783592a",
+            "f917f9eda10ae43d5783e954417489436d2b57d660e581012a01d3347c51f41fe41ab579d94cabafb2c29e47529fc54e5835e89d9798e4d64f8c198e426bbc8d",
+            "d314b34d4494328f56a396692eb1958bdb71a333db65bf2299e3f079ee64be814e0c7cec41878bb5b01fc8dc8f37c90a"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","8cd55205d45df5506c7acd3ab73abec4","d42ca6f6c03bc445412e225572d3c83b","d9394c431b5ce4af73afc91592c9af89","410b1c26a49c0dcec09ac43ec7fcf960","e72f62b2d53e5552044bc467de69a262","77afc9ca0f560fccc0ec8f9e47ef12b3","455729d67967973d9247b637cda86c26"],
+          "statesSha256": "c83e4f4f444509394c0b3ed13c7eb40c6e506d6c4d9414a53af1a60236ee6008",
+          "checksSha256": "cd2addfb1d52751a9307d1f7d4988e65a39f17bb3991b0f0f137b35411c251ee"
+        }
+      ]
+    },
+    "finish02": {
+      "launch": {
+        "tree": "base",
+        "mode": "control",
+        "cwd": "session",
+        "layout": "sibling",
+        "privatePref": false,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "after": null,
+        "warnings": ["appData","installedPrefs","emptyPrefs","voices","prefMove","prefType","prefMove","prefMove","prefMove","grn3","prefMove","blueprintPrefs","blueprintPrefs","props0","prefMove","prefMove"],
+        "steps": "3e7ea26c3908c8b26d7ee7ad8693d999db205fe12bee461fa99f7e3140b1683d",
+        "ceiling": 650,
+        "exitTick": null,
+        "results": [],
+        "endNotice": false,
+        "writerClose": null,
+        "rejected": "extraDirectory",
+        "recheck": "verified"
+      },
+      "record": {
+        "bytes": 4913,
+        "sha256": "48661261841dddf8094bb5a05411caae839539c81b7f395e52bc0cec8c8a963d",
+        "producer": "local",
+        "header": {
+          "bytes": 1803,
+          "sha256": "9537bac6bc81a2d2d62df7277743a9982c6442e4e973725bfca87ef987b04f3a",
+          "options": "direct",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 2,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,false],
+            [1,"ARMY_2",1,1,3,"rush",0,false],
+            [2,"ARMY_17",1,1,5,"civilian",0,false],
+            [3,"NEUTRAL_CIVILIAN",1,1,5,"civilian",0,false]
+          ]
+        },
+        "advances": 396,
+        "opcodes": {
+          "0": 396,
+          "1": 1,
+          "3": 8,
+          "5": 1,
+          "11": 1,
+          "22": 2
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [
+          ["cheatFlag",1096],
+          ["callback",2651],
+          ["callback",2706]
+        ],
+        "referencesResolved": 0,
+        "callbacks": [
+          [
+            107,
+            "ToggleSelfDestruct",
+            [0]
+          ],
+          [
+            107,
+            "ModeratorEvent",
+            []
+          ]
+        ],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"137421254b381725cc665784980f4e5d"],
+          [100,100,0,"cbead2c4b3a1f43dc29d430eef222c5f"],
+          [150,150,0,"16f59f5bb5a93e671503371360423f18"],
+          [200,200,0,"6dab09357f3e6f589b515819ec451dc0"],
+          [250,250,0,"064eda50b386a6887cc8f6f49e5aec7e"],
+          [300,300,0,"2252594e19a19b25bbc93b7c46e63f63"],
+          [350,350,0,"a14153bc005554ccb404d04ccb4c5db3"]
+        ],
+        "commandsSha256": "fe8746e18b2e5a1ca7f9520ae19398633526c32010d1043d4b7407d21ce7f270"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "base",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "48661261841dddf8094bb5a05411caae839539c81b7f395e52bc0cec8c8a963d",
+              "after": "48661261841dddf8094bb5a05411caae839539c81b7f395e52bc0cec8c8a963d"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 399,
+            "last": 398,
+            "desync": 0,
+            "digests": 8,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 30,
+              "map": 9665,
+              "open": 2,
+              "stat": 9785,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 15,
+            "probes": 8,
+            "content": 17,
+            "models": 8,
+            "ordered": "a416f634dfc6c0971e9f0b2ebf77c25d130742e44047b42e79f954326200135a",
+            "sorted": "723f74bd20d4f7949603d4019b06b310f85bf6b1148b8831a72ba99eb29540b3"
+          },
+          "view": {
+            "packets": 399,
+            "ownRows": 158,
+            "contacts": 0,
+            "commands": 3,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ],
+              [
+                108,
+                "callback",
+                "ToggleSelfDestruct",
+                [0]
+              ],
+              [
+                108,
+                "callback",
+                "ModeratorEvent",
+                []
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 157,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [],
+            "packetsSha256": "85c04f16948fabd94ba2789750553573a89656c61cda7c3de8f25a4b71333b74",
+            "fileSha256": "d3b8953953d7cde0de465af10e80444bb15f74070fab27ad5d24efc449b910fd"
+          },
+          "states": [
+            "3931a4603477753af17c3269ed2bf50c38bdcce55e59318d8b50958d1633445d477643e481cff68dc8616595c128419dc25a46f196b2356d5b6fc3138ada707d",
+            "b47846908bc3eccda800e8fbe8033eddc4df6b92c9205cad709828e2bd5e2ad9ff9ad5d3d3374ee944737171513314b9261040e94984cd49738af4c44b71c119",
+            "d22820656fbe240509695dcfa80d49f965895929b8e7e769285a87679fefdf3904ee3fa30e1753a98ea5a2dfc2a9019990fe81b97f9fa809871d214136b61b79",
+            "9e0051a7b04474e95db280c2950826d9bd93e6f6065a8b496691a857dbf1098d793ec7071d53027dc0f9c292d012cced5585001c24ed945d768a10a8ef3ed0dc",
+            "c70ddb64b802e8be3891f2e6743c933921826927219d0a7d31d7a7a342741a2590e99348e270fbf35f1c037bb8f4c4a5ca7d1cce012abefd7c3a53076dcddba2",
+            "689eb5bc1a846bc4c1f9fe507c4d918b40e41371483303608f679f3ec70502352641bceb3a1d05bfb1afbd41a4ecd934506e3d0411ce11ed4d64e39bce128d4f",
+            "2c5b14282c3eb4800c878a489c461f9e3d38f7cc82573dabba6e9ae732cb5bcc01a0a729c5dc61522a47fdb29d89361a0814603cdcdc2f1444508351f33b02dd",
+            "68df83c5a5874848ed236d2cf59c26d3c254b1b4bb804e821dc7c87593a94cb5b6dd3e8920926e4ae39122c70f3f01bacb4a13a41f9186bdc5736237102c6303",
+            "0fdceb27b69d69a54a76b8b392f179b08c8eb48a973aecae4b08502787adc2a67fda0c698336c77f0e84324d4dd1c49f663f4d5e39d36a42294cc132e79e5aec",
+            "f74af8eab97f3ec730ac4d3227161ea8364af0a5e847e938424f8f1bb0ef4c26c40fac307e9c64cff5ddbcb4c8ead345cf2490f34fd1ffa0a9c22e0493358f44",
+            "de5c301724e4519de27bb484520be16d0f1461311d2d668b7343ea272c605a7947aecad05b1659e45a0a1ff295ab662066b9a6fdd3ffbafe33764c8b975adfa8",
+            "e2e7e984622be395c6beb059530db552cb851d257555d3f9b0bfdf9b7ec5f3f58836e7c713be48ba9c954219c3dd921d1b72b00d8499a4e34a20fd55205a38ce",
+            "ad9d4bca0fec05d0d053b62728830ce49dbe569ecdcb524622f67062984c74699d376549f3168c97ec4cbfa174d87ff4f523e03aa2f0389a294ad3313acb2401",
+            "7461335b79f6b22c47746e4dc1ff3d6f94d4a0d89ef3f325b688d29db81f4f6bcc265ede9a41f97cdf6b36153d79d14c2d8c7f44a9173d452587666202d327f6",
+            "ac2548843aa08e335147a3b63c43566012c040d4a1321b1cd6ac32858caa862d743fe7694a904b24180b530d90cca4310dd31dbf0caf28137dc49c3836420641",
+            "5a572b8bb05bb7efbf98b7e80baf64dab086cd45ec0f383c7cc3d702b1a1cd8a8977975385336be9b23e2d7692e1172cfda4f00317a79538ef475a45c4c80334",
+            "101b3505a8ab45923b567858d36881a2ec41a3ab6f27f5780790d4ff6c882703ebff5149f940e9e3377d966bb882a698bacd321c2b77e83e2e28cc95a7aecf0c",
+            "482756124441a0ca7ae3de528e5b581ddec8b39c18e2de1c6e27bbbfd1c69b530759171b3561dac9a7ce0beee7decf8e6109feb2cb11d73d2847c6b00051c277",
+            "30c257247c584e4940f934eb42bd5734264e6a79a9d446539d4831ac0016698e2e2d5e6b64f19061796195035019618f21029520fb16cb1c19d0ddafea527e37",
+            "9bb595c9ee6469f27bb10bdf70be4fd27841ff0a73aaf804510c1cc693076d3cb0b6ac813e9437c3c7d0d0fd7fbd95e90158e90c8e3cd63ea3ca6bdb4d84297e",
+            "a8b593024e881c841d2a2236ad51a58ecea285b669bf906f324f8c2ccf0a27ed38c1771018e69e76ef090ea620b2cb2e524d2c159157ac4377fa1a68680309c3",
+            "09417b9ddd11e67d5e7cc20c67fc5b894cea4dca6917c8a1f4640139a00e4d737b7361e0aa3baa6d4409efa787aaa1e9cc81e43eb268211bfc7f13571827e321",
+            "c439eab1ba66720cbcb7fdc636d07b6695cbda1d902a12a7ad03fa46d7b72586661cc9ecf20dc5cb0afd482daf72324f04852e3559693e27b0b05a16938d62e1",
+            "d609706ee79248ddb3c1980678019adf0cd647c820511ae9eaee1becd5756dca73f07f06eb28c8c6507719c9e4b00756c9286b9008fe96d06b8198db6ce6f8e5",
+            "d4383c4f49232e5ee77d71eaff028dbb2ffde3ac2081781728387f935c698beb4d0b9f75c1e94018a02fbc59214afdc312a3e6d1b542f91d7e9520f81108d32f",
+            "3aa8efd298dd0f2ea083bb04cbe5d25e2e97df455a733dde3b5695c7b8a0a91388526f568f13f094f91f94d000795a2026a72fdea20be722bf53fdac0cf09516",
+            "3836617075107f458bc620c364cd1b311e257c66246baa84b9e712657db9fd38a5d9097763b81b62b38efd1dcf4afed3b07582c5ccee83033aca863ebb78ab39",
+            "47e8403e284fc215ce741a482dd10f49c7a21974b127114cacdd8502b9fc4fb42591f1fca33bb4b3b0fb7a03530b4da2582d757b719e04447f902c0a85cf3b66",
+            "ec0dfac8c2be31b6112227a394c171159ca31becedc7b2676e25f499cd00c60b1bf8755241eb0dc209817dd6d4159f922410b1cf2d09a72fb1eca213cf349a52",
+            "c2fd324f4bd2f0d7052b663572eb9950cc9c0a0a5a0ce3801383ade97d31c2abc460595fac1191d115876e21a2d5f8d6b9b6982199c0cfefac10d153865590a9",
+            "521dade52168a0c68435ec57fb7d7c72738fb0480fa8ce08029589c97474fdeda4dce46af73ef02b4a021397abf47c5beafe0a6f9c44da77938cc7f9cdf0b8a5",
+            "0cb0b0467636c1fd5be92606864d31514687835082fe3669f40ff5afc16af87592be1c62e65880ac83dc3213998b8fe0332c66275205318913adc6ae85e3f967",
+            "82050677330e7953e7145bd3e85144e057276b72ea3aa3869996ad8ad27fc02687f566efc20e93047fe483389727de2f43948235e33d2b6f2987478ba0465adb",
+            "ebb6742c6d757158fe0fe9a1555f2672e4c869da5d481437e2f272b7646cf9c31f1deea8a790605ffabf0b641680f8a9f47b685b580dc2c54ead4597f8d89cfa",
+            "060b30eb28fc2bbba42573d721c627c5930552b576423a387038a0b0430e7b83d448e8a54154481d52f7365ca1c85c3b9a66412476ea7757052f56f712d8c7cf",
+            "e5e1d04697386673e39fc0ce7d5b837712febbceb9292e528e661306b289fdd3fa6cc30cb936cdc477178eff5312c2008a3d186705d5a897180033b12b6116cd",
+            "7e36ab1a00ba7d0ff0def762bc459a81462f08cafdf53851073260014a316923a8eff69cd59b58bb92c3fdf4bbe72bd1150c8db3e2f55b8f517d7723df03bf27",
+            "4f0b91d1df157c22746713998c13fd8bcdfbf5b185e9539b9669fdbed48961b37f33f6038949d8a2d2d5613f0a80917939bc7c48b45136f2192db58a6d202218",
+            "f88c65f8766fefc80f538bbe85fb298d0eadfa839eb0e0be95ee6f607db8bef9710e5c628a04fa1f9c54b29e22b91d92bcd336a66faa19ebd6bd85c5ae5d8938",
+            "29f61b6551444146a895e2fedb3218cc2618e414c98333a4cd973b84bf77ec81fd6448e22b13887eab8d9f3f586992eae7bcb11d2ad472aea3aded93bfed9d5e",
+            "1bfbffa636fcd67cb79e0c71ec4113dfc7e4cdf2f7d3a778b12493e161297ffdd796bb9214d9d6fed45ebc06b48b9b9f7706ae14f98d341979c24cad90c6fb27",
+            "dec15192204d7c81335730a1d07b0b1f0719cfea8202e491303fa5329a7febbdfdbfc852af9bc3ac6ce4a0aafaba89e0550acb45596ce78cbe205dd1961e44ae",
+            "6d5a050ee7a05c06f999b7bcc2a4145df46ffbbcc143dd20e611a0b71319a19a05c07f326f8c45d38e6310a431158fc7085798cb6c71b9d89bbbec8800ca4d9e",
+            "3cef3f8fa1c85a044b03f0e016293d715d441e06a04c5ff5c21c5cafa8ceb1ef37e0a089f4ceb702876e485e450cd2c8944d511c6ee1eb85424d26d854dd3562",
+            "cafd6b10298411833f59cf3cab7d0aec901280d7f96ce44358c1602561bfde570335f1b05dac4a567c77e7bfc708f1e1d437b9e485e3ce9939a9e8de607e2252",
+            "3e6f0fc967ec2116dccea73c7a4bfd5b330cb3b7873376036f50ad24c9686eb4e3ec6426e19981c5bb1c4cea5fa1384014123ff81001f049d24bfc72ef4e02be",
+            "e1016ad297e50c370e8b92eb3fb4f56b56ffe03e32ea50be188b40a34c6970ac327e71427adfdf58d4cb9f73122ba1465ad49d36446d4ae14600515a0fdc6cae",
+            "d937e47c2ffb267524b048e9366ea57aadb0946ee54ae6e0547c5b3ae19894508638f612d9914a1137036a4c3ecb67b3067b5f53ef13bd6232bf6ef21717473d",
+            "62e9e114aeea0a81978c17359684d0c7b73042a0b9d433ee164dc9c418c706bad39ec5b8e089a44e3cdfc58a513cd7f6bd54c7ef197a5bcc971a09b70ed3ebc4",
+            "322fe23266108258c81f00c3d71a52cef462ac35f94b58187449b2283f3b93cb793f526c300ae1335ee6d25ec9620fc32697c01bd1503c8e"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","137421254b381725cc665784980f4e5d","cbead2c4b3a1f43dc29d430eef222c5f","16f59f5bb5a93e671503371360423f18","6dab09357f3e6f589b515819ec451dc0","064eda50b386a6887cc8f6f49e5aec7e","2252594e19a19b25bbc93b7c46e63f63","a14153bc005554ccb404d04ccb4c5db3"],
+          "statesSha256": "e93c7e35ff8247fb74199cd2349adca7186d54d2e20f942eb51911b97373c9ff",
+          "checksSha256": "6e716c91e2f09b568a83a10bf468b791e59946e0c5be38af19ffbc6ebcf7bab7"
+        }
+      ]
+    },
+    "finish03": {
+      "launch": {
+        "tree": "base",
+        "mode": "control",
+        "cwd": "session",
+        "layout": "sibling",
+        "privatePref": false,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "warnings": ["appData","installedPrefs","emptyPrefs","voices","prefMove","prefType","prefMove","prefMove","prefMove","grn1","prefMove","blueprintPrefs","blueprintPrefs","props0","prefMove","prefMove"],
+        "steps": "3e7ea26c3908c8b26d7ee7ad8693d999db205fe12bee461fa99f7e3140b1683d",
+        "ceiling": 650,
+        "exitTick": null,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "3d715320a4e71e9f64dcde5c8bc4846618576c0036a9a660879bef979cc9ed6f"
+      },
+      "record": {
+        "bytes": 4906,
+        "sha256": "3d715320a4e71e9f64dcde5c8bc4846618576c0036a9a660879bef979cc9ed6f",
+        "producer": "local",
+        "header": {
+          "bytes": 1803,
+          "sha256": "ca020659825276f1c05de4b2bfc0cccd0b419f92835bf0b267143b42768e7e4a",
+          "options": "direct",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 3,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,false],
+            [1,"ARMY_2",1,1,1,"rush",0,false],
+            [2,"ARMY_17",1,1,5,"civilian",0,false],
+            [3,"NEUTRAL_CIVILIAN",1,1,5,"civilian",0,false]
+          ]
+        },
+        "advances": 395,
+        "opcodes": {
+          "0": 395,
+          "1": 1,
+          "3": 8,
+          "5": 1,
+          "11": 1,
+          "22": 2
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [
+          ["cheatFlag",1096],
+          ["callback",2644],
+          ["callback",2699]
+        ],
+        "referencesResolved": 0,
+        "callbacks": [
+          [
+            106,
+            "ToggleSelfDestruct",
+            [0]
+          ],
+          [
+            106,
+            "ModeratorEvent",
+            []
+          ]
+        ],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"8cd55205d45df5506c7acd3ab73abec4"],
+          [100,100,0,"d42ca6f6c03bc445412e225572d3c83b"],
+          [150,150,0,"d9394c431b5ce4af73afc91592c9af89"],
+          [200,200,0,"410b1c26a49c0dcec09ac43ec7fcf960"],
+          [250,250,0,"e72f62b2d53e5552044bc467de69a262"],
+          [300,300,0,"77afc9ca0f560fccc0ec8f9e47ef12b3"],
+          [350,350,0,"455729d67967973d9247b637cda86c26"]
+        ],
+        "commandsSha256": "7e0a257e4c4551f76d2821f9582528709125fc830ace807e5968efd30d455b38"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "base",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "sibling",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "warnings": ["appData","installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "3d715320a4e71e9f64dcde5c8bc4846618576c0036a9a660879bef979cc9ed6f",
+              "after": "3d715320a4e71e9f64dcde5c8bc4846618576c0036a9a660879bef979cc9ed6f"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 398,
+            "last": 397,
+            "desync": 0,
+            "digests": 8,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 28,
+              "map": 9622,
+              "open": 2,
+              "stat": 9741,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 15,
+            "probes": 8,
+            "content": 17,
+            "models": 8,
+            "ordered": "6a45ddff2392b401f7c208712569525a4b8d5de89bddc0ff36e00a1f83b0ec3e",
+            "sorted": "0384695d1960be76fd1a8dfdf7d0945fd621c4c11cfd4204e3f04467fbab2ec8"
+          },
+          "view": {
+            "packets": 398,
+            "ownRows": 157,
+            "contacts": 0,
+            "commands": 3,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ],
+              [
+                107,
+                "callback",
+                "ToggleSelfDestruct",
+                [0]
+              ],
+              [
+                107,
+                "callback",
+                "ModeratorEvent",
+                []
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 156,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [],
+            "packetsSha256": "84a12302a1ee2c4e8314b5356162c9dbe9e7bf0778d3eb4798270377fb7fe2e3",
+            "fileSha256": "efd1ea0213113e8f0fbdfd24d703b7a2bced7af1c48abd0afd9f25dd930b605a"
+          },
+          "states": [
+            "d4d06d6efab34530f7a524ef386ef9076034e491edbcefa3270e825c8536543bd4491f1ac4d4a69b366073cebfe745eb745c3c1d277f26bbbe1a803cd2899d0b",
+            "57cb26950b8e1c5baffc8f581ae93cabd9f2a9ce759ab17be5314a8d31a175eff1cc80eb50dc733fedf53fe935e79c8ff9f9c8b21665d85f071e137d83fcdcaf",
+            "20983859ea3e4bd345bd5febe788484f0c3606de08d13ebf799d8982f00d861ff4f71514a5c00b4f5589638cdad66fbf8f36b6cced47f7ef722bf81dba1635df",
+            "c55b62c548ef980f46ec98bcabafdf7f3b60c6d1dd398baf47754ea4e37535ab59ef5cd7b0c1189be8ef2799aa76384bf0a3a8506728db3b1a393feab13e2942",
+            "734e8c71f69570e051368b5d30a9686fab182c6c5ed980db70feb479e6aadf5b3bbc8039905f1509d5bef639ebb563b3a8dc805cce35afd36cbe0fbda4256134",
+            "949d6f6837b73c6a9563d4ab0602b22de73384564df735ee60c03b8a78739193cb69e62b5eade8c90d989c1d705fb1125da242a6ee8ac683a7f32ea4e9ccdcb1",
+            "c6e45c6c64e3a1ce8ed1dcb829bf4c383b8486444e46db0d9f309b69c4ca4e02c1ea89de0a00fb2495a0c6d7f5e2fa1c3440bfa7aca1c23aa02beae3bdb30ffb",
+            "6110535f48ae9356f004360f80102ed9976e1360365a255862503ce81c02f66f778e58b51c327440ae7f807f98b471b7da6df5fd52448f7bd97ffd03cea477b3",
+            "f2730133588d674e68b5707d7e88c3e26c2e2b2ea51379a69170eab4ee82b32a8982480c5cd6de838286edb147e70bbd5dcbfa73985c5acc8862b0ee208f88ef",
+            "3db29bf1336b9a8c8c332c18d9a59d43566779bee54523624c3cadd2252b76b33d39340b7329ebf7dbe203c6ac08cab19b1d8d6ecf2c4d30b15549d82f44d661",
+            "131e14c35c9377bf927bdb7efbb48ffa5f3025679b707a4c0f16f3104664878a286d6ccd973d50ce5c690bc255db37c52828a0257384e54a038f4659ae72137c",
+            "275683120ef27d9da675f01cb381cafb0c2aa4a05c0ebd27627163deaa6aeeea546920569afa5eb5042a46cb202344eef91c31f027bd8f55bbdec7e44cadfe57",
+            "552d2167ca0307449adf0b4655b5807436f290f23cbd9c0290e5f79f1463bab81a1e02cfc7e6b4c8cc1e2e4465e5cda45394e0f00e329742cd540c0979ad6a61",
+            "0a3ab07da67f3aa550177869c4517321181ae9b3027527d2486d316e1c9040f287a711cfc727469551c8577982a84a123cb58667831d5480d683a7ad46e321dc",
+            "87dac86eb0ed61f63b3588910678a075a1064dbf55c7f864b4e0ca7b91709b12d3b669fb5e57fd2e57da6ce11be7523f50453f1ffc46d465a5273f21a7a8674a",
+            "332f6f91cbc69e6b9f764477aa8ace2bae0a5d802d75f75d9a298264ce092968374007874122e5eff0182c969eca7915e8deede0a71d8cd01fa3db5d52b4c32c",
+            "4ae39b3ac5864fb25029231f20de0e9f699a4ed072789cc613fbc7e93ea29704a714b716ecfd5d5837871104936fc1c2e11634481c1d2a00060f1a4c3d72d8f5",
+            "022602fd7fcf500678b0c9caed510945f24ae83e6ff98d3869de639b8a7f987a130ba8ed02fe8a37c4bdd20302324a41fe520491a5d2f34e491e4aa2566e5fc8",
+            "10d7d77f86a6e0548179ae5c64247ec860426429d5aee23272a67ba4c79cc027530b0d05c31a86642adb0529e5c142979ea5eb20505bcc3722fbe09a2c49e13d",
+            "b165f642d2d4a55c7913718b8b62e9a049a2bb4419189bcb8e4613fcb6dcee58b4973775c7c8f9b52c1bf8764b3a8647f4a16b02d586328eb2d2021ac3781308",
+            "552bb0e959cc7151cdd892ed5ea2feb161072b925ca2263dccb5824b6f28e5262c01acbb7ebdcbdcd2f6dd072ef8f8a56eb87eba14da399b3f97eda3fccc7776",
+            "34f308e0f8c8bb72e2798a6c90da541e6ca7335e9758e983de7d02a1e82e140702d2d51516f79edc8ec2be937257041a7182cbb9bc95ad562ab502d2cb21303e",
+            "b38225d845e29e6bf5f96adbdc4fe12f0b4ed543041ad544ea6040fa1bae6077a798362a2cff5089caec39645ca9c3b346e4f4741785c7a81eddd5f091357930",
+            "172772076b8f8a410110d5d9b463a9244da15f8a9c590e40ba3db8eb58ba58113945a6b9e9936bdfb1949a2f31a1486f5415ad3260bff76bcc7934023e41f0ff",
+            "be276f27c12d52f1ccca62c44bc840239cbc5e92cb38628efa4c59cb1598c60e0b650458d8270fb9c0f2cff0613ac581ea0fd47baeb225d1b523bcaee9c9bf52",
+            "9df5ba5f02c89eeaba15653d275e1083dd7bf3f7970058971d4e76a6d9da6bcdea141d86fbb7400e8e03435766c016b0733dab015dbe95e241cf3cc0ac003b25",
+            "1910501b662eeda5128a3887c1ee07b92c450df31a9a39d7d12a057ca5130f0ca08e79410fe90e2e582ac04e13ea966bdab3c5b357598162e5c3bb1b440ad573",
+            "2fea01375093dfc66e6cdbb6512dd67f403eb2197de444adb94561458d0b2cf3f658102dc8ad3911bccc55b10d14b38683f23e3cb5628486210a5228f0494cad",
+            "7f1a5ef78498e857d3d2c5eb941ca7db00347efac52bc42de5c4fa21175a306f717ff6fce4eef5eafd81522eaf75b1cc15e4ba6a2a24e5fe0ae154d35794be8b",
+            "b48d20db15eaf7b8b056452ee198532cb834b969e8133746b50394a89de4f898d337d56e335b56c2053ab9752595a013258c5dfa1217515f321390ff40c53ea2",
+            "23a63e6a4b3828d35a2d53c579b9d7bbedecad7bd29f49fd99b08ca798ff5f4c178bcd1ea7a7c225ca3891df9e3897355603ef322a46b145fa66af94041d2d69",
+            "c31c6a2532b8c278ab64f9464c297d40c67fef1fac2c9a0236c3ed88e90dc13b4c1b2840e20852a67cb3ad9a3d327e146a0dbe289dc94fc3f1cb1b61c3508195",
+            "d2e8310d8c54f98a08dd6ba387664a802fe81d5a399f7e2ce5dfa6b651dcfb849d1118e114a7035476d091b3246acf21d40db49a688686a6a524faa2c08eb8fc",
+            "b224ef0c0005b42e6b0cd3ae4dfea084188ad0b5e03eec5c2f00fe2a37c99f41b64228c05b6d6f96f30002dbd6364fc3414f29b7941487c54a3a40e0ad483d02",
+            "7c3c77634ca917dbc0b7711fae00061c9c7ed6b88df370ccba796a0909549651efe38c5a8ec1c18b0c2003f46a0bde19cf03cb6eb928c2812c62757890b166fa",
+            "7382e71e59716bee32097fce28b540aacc072b53bb8d096588fae497d1e56a8584949facbcacb27dd6c1e2ba22aed091586bcc0ed8d2766bd188173aac4f5f3a",
+            "59ac45f9adca3d9a0de71cc2fad59fcfbca019827605ae92011542f5721f77a9666b7c66f28ca5f0e979ac058a383efde0d560c4be88696f5165487840bea02c",
+            "8532b4cf0aae6d121f6776a4d5edda78978d9449ccda64a825f0a588b5e4aaef7207090674eaebe26842f0df092b1b0d92950a764bab46754ea8beabd7612ba9",
+            "a67a5c28fa731cea5f417fd7a64e3fc32cc21a4def423ff8bc69c094306913042072406864210ff66268b431f7f1f0b37840f993aa67fdebfd57b28113268f97",
+            "2f5e53c6f27335d3b57533b798a39eaf315aab3299c967331f8ff1f03b1728388d9fc53ec7598ab342e151483482048b2fff1295ae0b09a280d02a582d90b462",
+            "b53b0aeac099ed423869f46981568e05d3d90a3237c37f3dbfb66e755a2451ce84fd6784f9aa604093b08c744dfd7d2f0e127bec41fbd58d9b61d5c9702262a0",
+            "7830737047f506c79cb50aeb3b9ce8794970bc4b2513d4df9ae6b98c27e68b60508a839034abec9bbca570d582f326074f63b5d4c7800a4ee96b335349833968",
+            "78fc73c62332b0d78e59d2a3b6f04396885a01d9b2ea51c28e230d5e42140abb4e0a2a7a3a8f7c98a64113c01daeb8e0a6b5f1dad9b827e08556e7aafce7410f",
+            "ba5c2c7d6fb57f2e878d24e8081ef88451d94452635e5b37df0a4e76c6c9b5530dd797ef6c8986fb606a5ac7461c9006a3ea384980b6f9b23dd291a86eca6ab8",
+            "4701dbc56680ab7d6decd15d7c4ca4b778f89014f86c85feb0a113c5b1cdc6a763a1ac5dda24aa374c23cb2d9289fbf4b2f9121c59f3244bd60393d004956993",
+            "4b2be8746df61ff373b20d194d1524bcb266803499d760f1e331be0c7eaae9775b117ed2c40b1c25a81da3be890fc68c55716bcfbb9d9148aa08f7d25a58ae1c",
+            "0315a1b1f908049fdfdfad923337d0a3105c63fc18f4ac3f05f0c2e9e224b003bcf2b855bf5fbde97cb885445f55646a273b1c7d559a64609893cb8cad8720e0",
+            "ab6e547f8a1d442a8588b3761b87c9cc3ddd22ba69f1ea906baab186c5eaca2d77e269a3b7c03e126cab73716dee49ddeed54864a7c389fbec2b2a4fd783592a",
+            "f917f9eda10ae43d5783e954417489436d2b57d660e581012a01d3347c51f41fe41ab579d94cabafb2c29e47529fc54e5835e89d9798e4d64f8c198e426bbc8d",
+            "d314b34d4494328f56a396692eb1958bdb71a333db65bf2299e3f079ee64be81c2bae3a68c7222abb01fc8dc8f37c90a"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","8cd55205d45df5506c7acd3ab73abec4","d42ca6f6c03bc445412e225572d3c83b","d9394c431b5ce4af73afc91592c9af89","410b1c26a49c0dcec09ac43ec7fcf960","e72f62b2d53e5552044bc467de69a262","77afc9ca0f560fccc0ec8f9e47ef12b3","455729d67967973d9247b637cda86c26"],
+          "statesSha256": "ebea4498f761ef2e53195aa4baf16961e42bd805433425133f5d2ba2d0bacfd0",
+          "checksSha256": "cd2addfb1d52751a9307d1f7d4988e65a39f17bb3991b0f0f137b35411c251ee"
+        }
+      ]
+    },
+    "finish04": {
+      "launch": {
+        "tree": "base",
+        "mode": "control",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","grn1","blueprintPrefs","blueprintPrefs","props0"],
+        "steps": "3e7ea26c3908c8b26d7ee7ad8693d999db205fe12bee461fa99f7e3140b1683d",
+        "ceiling": 650,
+        "exitTick": null,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "49060302d743e9f125ff5c1c5bccf97dccb0d5223bec85c8353cc9567fcb3d61"
+      },
+      "record": {
+        "bytes": 4901,
+        "sha256": "49060302d743e9f125ff5c1c5bccf97dccb0d5223bec85c8353cc9567fcb3d61",
+        "producer": "local",
+        "header": {
+          "bytes": 1805,
+          "sha256": "dfb393f28dd03e536f01f20642afa4d41b5768e8719a88a9b020a0ce9198bb1f",
+          "options": "direct",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 4,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,false],
+            [1,"ARMY_2",1,1,1,"rush",0,false],
+            [2,"ARMY_17",1,1,5,"civilian",0,false],
+            [3,"NEUTRAL_CIVILIAN",1,1,5,"civilian",0,false]
+          ]
+        },
+        "advances": 394,
+        "opcodes": {
+          "0": 394,
+          "1": 1,
+          "3": 8,
+          "5": 1,
+          "11": 1,
+          "22": 2
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [
+          ["cheatFlag",1096],
+          ["callback",2639],
+          ["callback",2694]
+        ],
+        "referencesResolved": 0,
+        "callbacks": [
+          [
+            105,
+            "ToggleSelfDestruct",
+            [0]
+          ],
+          [
+            105,
+            "ModeratorEvent",
+            []
+          ]
+        ],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"8cd55205d45df5506c7acd3ab73abec4"],
+          [100,100,0,"d42ca6f6c03bc445412e225572d3c83b"],
+          [150,150,0,"d9394c431b5ce4af73afc91592c9af89"],
+          [200,200,0,"e339e6ce5e1ec615a544b55ddcdf767e"],
+          [250,250,0,"593c42503704f7390a7ae9902554a97e"],
+          [300,300,0,"dccd7d3fa323d8118be4b3a8765af1a0"],
+          [350,350,0,"d8070f66f72757ea7dae7d83432839d4"]
+        ],
+        "commandsSha256": "f4e39e9c746ee66d953777fe707e877434730cbe31d1e7f9677d0c452cc686c7"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "base",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "49060302d743e9f125ff5c1c5bccf97dccb0d5223bec85c8353cc9567fcb3d61",
+              "after": "49060302d743e9f125ff5c1c5bccf97dccb0d5223bec85c8353cc9567fcb3d61"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 397,
+            "last": 396,
+            "desync": 0,
+            "digests": 8,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 28,
+              "map": 9622,
+              "open": 2,
+              "stat": 9742,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 15,
+            "probes": 8,
+            "content": 17,
+            "models": 8,
+            "ordered": "174722aac1fc12d1fd5b0b67a72f7e5f24bd42ccf42387e6f5291e59c9b535a9",
+            "sorted": "5c511c143a1afc7177855455b4ca8a81ab427b3fdb429582b38b485c2695920d"
+          },
+          "view": {
+            "packets": 397,
+            "ownRows": 156,
+            "contacts": 0,
+            "commands": 3,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ],
+              [
+                106,
+                "callback",
+                "ToggleSelfDestruct",
+                [0]
+              ],
+              [
+                106,
+                "callback",
+                "ModeratorEvent",
+                []
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 155,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [],
+            "packetsSha256": "f00aafdc97a4a978e2465d0571d918325c6e932d8ce3dd56c8e57d563dca3fe1",
+            "fileSha256": "6a72004bc6a78f66d4649fb0383a467bdf5991366715caa6cba6efddc2402619"
+          },
+          "states": [
+            "d4d06d6efab34530f7a524ef386ef9076034e491edbcefa3270e825c8536543bd4491f1ac4d4a69b366073cebfe745eb745c3c1d277f26bbbe1a803cd2899d0b",
+            "57cb26950b8e1c5baffc8f581ae93cabd9f2a9ce759ab17be5314a8d31a175eff1cc80eb50dc733fedf53fe935e79c8ff9f9c8b21665d85f071e137d83fcdcaf",
+            "20983859ea3e4bd345bd5febe788484f0c3606de08d13ebf799d8982f00d861ff4f71514a5c00b4f5589638cdad66fbf8f36b6cced47f7ef722bf81dba1635df",
+            "c55b62c548ef980f46ec98bcabafdf7f3b60c6d1dd398baf47754ea4e37535ab59ef5cd7b0c1189be8ef2799aa76384bf0a3a8506728db3b1a393feab13e2942",
+            "734e8c71f69570e051368b5d30a9686fab182c6c5ed980db70feb479e6aadf5b3bbc8039905f1509d5bef639ebb563b3a8dc805cce35afd36cbe0fbda4256134",
+            "949d6f6837b73c6a9563d4ab0602b22de73384564df735ee60c03b8a78739193cb69e62b5eade8c90d989c1d705fb1125da242a6ee8ac683a7f32ea4e9ccdcb1",
+            "c6e45c6c64e3a1ce8ed1dcb829bf4c383b8486444e46db0d9f309b69c4ca4e02c1ea89de0a00fb2495a0c6d7f5e2fa1c3440bfa7aca1c23aa02beae3bdb30ffb",
+            "6110535f48ae9356f004360f80102ed9976e1360365a255862503ce81c02f66f778e58b51c327440ae7f807f98b471b7da6df5fd52448f7bd97ffd03cea477b3",
+            "f2730133588d674e68b5707d7e88c3e26c2e2b2ea51379a69170eab4ee82b32a8982480c5cd6de838286edb147e70bbd5dcbfa73985c5acc8862b0ee208f88ef",
+            "3db29bf1336b9a8c8c332c18d9a59d43566779bee54523624c3cadd2252b76b33d39340b7329ebf7dbe203c6ac08cab19b1d8d6ecf2c4d30b15549d82f44d661",
+            "131e14c35c9377bf927bdb7efbb48ffa5f3025679b707a4c0f16f3104664878a286d6ccd973d50ce5c690bc255db37c52828a0257384e54a038f4659ae72137c",
+            "275683120ef27d9da675f01cb381cafb0c2aa4a05c0ebd27627163deaa6aeeea546920569afa5eb5042a46cb202344eef91c31f027bd8f55bbdec7e44cadfe57",
+            "552d2167ca0307449adf0b4655b5807436f290f23cbd9c0290e5f79f1463bab81a1e02cfc7e6b4c8cc1e2e4465e5cda45394e0f00e329742cd540c0979ad6a61",
+            "0a3ab07da67f3aa550177869c45173215d4c423f03ed52fce5cff5454378c94887a711cfc727469551c8577982a84a123cb58667831d5480d683a7ad46e321dc",
+            "87dac86eb0ed61f63b3588910678a075a1064dbf55c7f864b4e0ca7b91709b12d3b669fb5e57fd2e57da6ce11be7523f50453f1ffc46d465a5273f21a7a8674a",
+            "332f6f91cbc69e6b9f764477aa8ace2bae0a5d802d75f75d9a298264ce092968374007874122e5eff0182c969eca7915e8deede0a71d8cd01fa3db5d52b4c32c",
+            "4ae39b3ac5864fb25029231f20de0e9f699a4ed072789cc613fbc7e93ea29704a714b716ecfd5d5837871104936fc1c2e11634481c1d2a00060f1a4c3d72d8f5",
+            "022602fd7fcf500678b0c9caed510945f24ae83e6ff98d3869de639b8a7f987a130ba8ed02fe8a37c4bdd20302324a41fe520491a5d2f34e491e4aa2566e5fc8",
+            "10d7d77f86a6e0548179ae5c64247ec860426429d5aee23272a67ba4c79cc027530b0d05c31a86642adb0529e5c142979ea5eb20505bcc3722fbe09a2c49e13d",
+            "b165f642d2d4a55c7913718b8b62e9a049a2bb4419189bcb8e4613fcb6dcee58299eb4b8a980b6950a60202c1301ac7d8ac7afd38ecad26fd62ebc6f8ea0bb43",
+            "66e57e3edde4fa4315111f5143ecd121b31dce2d387d5c7b0e7abdb89843e1e1bfe12b3ccb6cceb1548c0ec75b05d9c50e1a1ff5ff040ac03de7330c6be4f610",
+            "96469bfd6dc65e4b0dbeda217198d533aeb483d4ec4c63356c11fdd67e90102214ff2fb4ac95b605d4c2314a9d7daef2e20d6f2c0f459d51b6980d67b1c1e12b",
+            "152d2ee065d1c892e54d50fc03bbd5a67c2e19b733172423712243ac866671c1b0022155f65c16edbd2a1e4640dd0340ba7a704315d219822a2e5f326dd92fef",
+            "6c54186944ff83332093ba8aebc6edc27e25234ce87c2e1d5b7be9d2f297417384b8edd3074e625a680eabf3deda746589d21793ad21a4e7e9a7ff5701b237e9",
+            "48fca28d9d0e1d5cbeee4931717e585106d96dd87a22b0fb97bf640b0e0d03083bd6add1f0f7fb7fc1d0fd3b046f5b1d6c025132a154da6247b5100461c6628b",
+            "b1fc5a96845e8eb8f9e290cbeb392370b9f2205e1577aaff240acd9604197b974a7a147fed2ba88524f694021bc27fabf4072ab4c51ac8b848912e5e7aa3d900",
+            "546155b5abb9fbb2321f5a7255ce0d68285f60c66ab54c2c5d065fda0a081a47f75c10a98321dfbb22276b551af4c5e0186b143de5ecb519653bad96c0e3a660",
+            "636553949e972b2df22a0eb99589bf91b8aca1bfde2e6848c01457db21081f6357854d0e90e4ceddd48c6c2f53da4b846c968509469e2ba4637760ec34f5520e",
+            "e1250380a457c10237b945b5f1e73c8d5cb9b3b487d1459a9bae2a5f1b1d31de69a3274c6147b5d842eceb4ffb565952274825103cac9baeab1bf81ffadca4b7",
+            "5abe8d0dd2f6dc91fcdb403924dec8746bf6d9610437f37e3e2c8a5f92d9b3e342e91229c8bc3bb7dc9a76a8997e607d9da59e28fd3bcebfd514370ce33626ec",
+            "a650274bc8ff76e1291884ddc1bf71040f57336876fb6a019d6ea253260d7a46c57c818925567c3dc326d356e49f35930ff53948de16e6da38fb3755a215b8e0",
+            "6e747216e80b0fd3c49abb2ddedfc79e905b634b620d1d939d7bddeacfa0809f8f4e34ab8fa97b3b8078a08122cfd5e2e08ba226ff31445b35054c3a74717b2a",
+            "d74f2c3e262a6277276a6c8aeee20ba952cc1c18b679ed044af45d630ff7aa8d2e6cbcb5516c8b25c03ec60675e028f93a85170420ca9857c8a1f94765c736f3",
+            "2ed34ee918b8585b143eabe4f66626f52348a8445c7ceb0ba3bd89a785526f95998dcaf22973bb4e81738ea2a234e422562a3eca23cf8543ca0ace6f3aef1da2",
+            "1a0db4dda9e0f3049add1ceb478601cab4c063849b2290f6af0815e6d46829abb86749ee0b9c5614dd91af6ec9cc7034d429efae0b6e8bf7718e1fe277c0568c",
+            "7a9c9c3f2d0f61e19ee6a0d8a7146f0ee5d38ef4bcbc92783dfb2c08ade17c9cf57bb1afe58115c0befaefd530d049211e18d4289f735f6ef9e95defb293b8ce",
+            "d3ad6bbd046f545f8951f1dbd4590f68cf85485873b2b11346054c7f8ad262e17eba792203e58a9d5fb740d5d3ddbd3291fd733fb6ab3a9bd8f015d8dd6f286d",
+            "8b58bccc5d06379dbb490a12c7bf8ab97558cb544d05ff6efe6a091dff64dbc14ec4388d5e19cdfc09bc1d53e82050262e6f927d862b75d3cdfaecb984f76828",
+            "bc2007b962b7134d4d9e1cd7e3e6f8f355aa1ac1bb6f3517b81a2fd8377209eab99dff2e586a6849a52c77c382b236a775daecf84ada5db566a4710d2f923591",
+            "c516d1e0395f8bdeff2c63fd09d3f7a56f6c7b9290dc311db79e6aad7466aefbb80daa95b71d131304826830db97ea73f8d4fdfa86839a3a41a1b31eff3a7cfe",
+            "5a2c04148f29e2ce9ccbf9f5c872874026dbf2cc60cfff84598acc512895b28d882e28ee3df0a4de70af872adca5942fc03f96b36bf1a9a3f12d317d8e7858ac",
+            "013e5468b8a5ea4ed50b5b933ffe2c433b45c17221112ea486fdb85940d2617161967e3d1674ca23489cedef36a5e094638ace2b42121a6daea857089dea87c8",
+            "fe02d99c9a811bca7469dbe1a7819235421215f30f2c9f4151d7bd50925d490201ca93de4d5e9340ba86f33f4cc81046e07695a62cae72d6bab0ace39a7ce4b8",
+            "4f4dc0c4a416b218b123b3a7ef263433804b6a8653dcb2347e2b3bf7a4eb8b6e60890e202cb6dd05af1b015da322a864ece7c5743789a151a83937bf92b5f82c",
+            "d97db418060b857d09331ec33730a80dc1d09e0e6a08f7350913283f168a8360de072cfbb12eafad65e4c2eb069fd5508a21ec77a2218458ff4124c53e8d63d7",
+            "e13f3588f230be6b2dbf394c34fcf8a4feadcbd17d753bed4319316f017f22a874db954709a600a91782936641362906a142f78b65a174d4e50c05324db84fe1",
+            "f72dde63882296de5453ac1f847644a11c14c853e2478e519ac64d408505f00d4c22242580f807c265966bb7da8262b5da155fddbe562a37d3d3079d97c19616",
+            "a05704fe95d3301d6b7e0ccb381c90f876826ac8a487f5292bf0ea63c3ed51347766bb0675c17c45f795167bca3534306fb322d85afe4c915616b4f4bf3db10c",
+            "7ef666fa60eb6b87905ba95cf5d01450ac4f2f8099b038e4ee8c2b22d58405c96ddb39027ae1e7a0c111b325aea5257471a968773ef82d3f78d4edd503ff7048",
+            "f2b3e76a458e0e4de733b8e00c332aa423a1b3b3d4d32795a4fcefaae6d277c3e80eb12cef47ccdf"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","8cd55205d45df5506c7acd3ab73abec4","d42ca6f6c03bc445412e225572d3c83b","d9394c431b5ce4af73afc91592c9af89","e339e6ce5e1ec615a544b55ddcdf767e","593c42503704f7390a7ae9902554a97e","dccd7d3fa323d8118be4b3a8765af1a0","d8070f66f72757ea7dae7d83432839d4"],
+          "statesSha256": "9c530a9670cb05c2cb353dbcb540683d97d71bdd9c4fb69d076b2c53d2735e47",
+          "checksSha256": "b5877c73e6f1d43298f017d4b112364c0f0d723fd534853c29dba7d1d63ba8f5"
+        }
+      ]
+    },
+    "train01": {
+      "launch": {
+        "tree": "base",
+        "mode": "control",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","grn3","blueprintPrefs","blueprintPrefs","props0"],
+        "steps": "82ae755713b6872cce0dcdb27dfb92266307d43f2c1486be82a47093a6feeeb7",
+        "ceiling": 1050,
+        "exitTick": 1050,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "da6720b31d17310b7a84ccf94df80cc5628c712eda12fc3351869d2282b54821"
+      },
+      "record": {
+        "bytes": 9962,
+        "sha256": "da6720b31d17310b7a84ccf94df80cc5628c712eda12fc3351869d2282b54821",
+        "producer": "local",
+        "header": {
+          "bytes": 1802,
+          "sha256": "586dfae02ead82d92de7e92017dba85bb118e37d51382a22837cf679051a33a1",
+          "options": "direct",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 5,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,false],
+            [1,"ARMY_2",1,1,3,"rush",0,false],
+            [2,"ARMY_17",1,1,5,"civilian",0,false],
+            [3,"NEUTRAL_CIVILIAN",1,1,5,"civilian",0,false]
+          ]
+        },
+        "advances": 1057,
+        "opcodes": {
+          "0": 1057,
+          "1": 1,
+          "3": 22,
+          "5": 1,
+          "11": 1,
+          "12": 3,
+          "13": 1
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [
+          ["cheatFlag",1096],
+          ["reusedId",6257]
+        ],
+        "referencesResolved": 3,
+        "callbacks": [],
+        "orders": [
+          [
+            138,
+            12,
+            [0],
+            0,
+            "BuildMobile",
+            "ueb0101",
+            [
+              47.5,
+              16,
+              119.5
+            ],
+            1,
+            2867,
+            null
+          ],
+          [
+            582,
+            12,
+            [1],
+            0,
+            "BuildFactory",
+            "uel0105",
+            null,
+            0,
+            6246,
+            2867
+          ],
+          [
+            612,
+            12,
+            [1],
+            1,
+            "BuildFactory",
+            "uel0101",
+            null,
+            0,
+            6531,
+            null
+          ],
+          [
+            626,
+            13,
+            [1],
+            2,
+            "Move",
+            "",
+            [
+              56.113338470458984,
+              16,
+              130.16441345214844
+            ],
+            1,
+            6681,
+            null
+          ]
+        ],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"137421254b381725cc665784980f4e5d"],
+          [100,100,0,"cbead2c4b3a1f43dc29d430eef222c5f"],
+          [150,150,0,"0bba335a216dc5ee679a8862812c9b68"],
+          [200,200,0,"eaf6fdc0f2c07dfe6e673c8d16eecedb"],
+          [250,250,0,"f5b5b0aaa3277fa0008f474d5e07867f"],
+          [300,300,0,"19544a922eb8bd6bcc21b02181d0b6c9"],
+          [350,350,0,"1321568b031d5c522546bb4828bc184c"],
+          [400,400,0,"067f8d2c00db1142ccb85a788c7b02aa"],
+          [450,450,0,"9d4efb4fc5199d9872432d2709d57c65"],
+          [500,500,0,"e22ff09027933fca2eefc0454d794439"],
+          [550,550,0,"6d02799d28f508cff7335b3ff8558e29"],
+          [600,600,0,"0235abe996c1c1e1431e2bec57e8424e"],
+          [650,650,0,"8ccad3c22b685e9ab54219c75eaad27d"],
+          [700,700,0,"d7be1a06667048155be923ddc53076e5"],
+          [750,750,0,"2f49189dd545f3a2925fd647e2b92b21"],
+          [800,800,0,"7275eef01d9921415719be5457768c17"],
+          [850,850,0,"9445376c00d6e9a1ee022c856b60a662"],
+          [900,900,0,"e294e9c4e88ef0a5fda1fc7f4ef3a7bf"],
+          [950,950,0,"a84a32877e74e984e34c6d15feea7fd7"],
+          [1000,1000,0,"b97b1beb5f65ed81cb99252ca2fecba8"],
+          [1050,1050,0,"24402957606b74e2b3b69008444b6e50"]
+        ],
+        "commandsSha256": "5311ee02edbd7e3681d844a69e8ab263c98d2e69bd944c08116a1ac26e8780f5"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "base",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "da6720b31d17310b7a84ccf94df80cc5628c712eda12fc3351869d2282b54821",
+              "after": "da6720b31d17310b7a84ccf94df80cc5628c712eda12fc3351869d2282b54821"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 1060,
+            "last": 1059,
+            "desync": 0,
+            "digests": 22,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 40,
+              "map": 9689,
+              "open": 2,
+              "stat": 9812,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 14,
+            "probes": 8,
+            "content": 25,
+            "models": 13,
+            "ordered": "a6735d14cb20a24f4d7b37571925b5d490033197c24297a5a0d6f832f07e9cbf",
+            "sorted": "a736d46ab44f2b378fb2b84b5eee99c450b9150b3fff2b876e4e604a132c8e64"
+          },
+          "view": {
+            "packets": 1060,
+            "ownRows": 2790,
+            "contacts": 0,
+            "commands": 5,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ],
+              [
+                139,
+                "issue",
+                "BuildMobile",
+                [0]
+              ],
+              [
+                583,
+                "issue",
+                "BuildFactory",
+                [1]
+              ],
+              [
+                613,
+                "issue",
+                "BuildFactory",
+                [1]
+              ],
+              [
+                627,
+                "factory",
+                "Move",
+                [1]
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 1059,
+                "origin": [48,16,128],
+                "full": 0
+              },
+              {
+                "id": 1,
+                "bp": "ueb0101",
+                "first": 143,
+                "last": 1059,
+                "origin": [
+                  47.5,
+                  16,
+                  119.5
+                ],
+                "full": 444
+              },
+              {
+                "id": 2,
+                "bp": "uel0105",
+                "first": 583,
+                "last": 1059,
+                "origin": [
+                  47.5,
+                  16.5,
+                  119.8
+                ],
+                "full": 714
+              },
+              {
+                "id": 3,
+                "bp": "uel0101",
+                "first": 724,
+                "last": 1059,
+                "origin": [
+                  47.5,
+                  16.5,
+                  119.8
+                ],
+                "full": 754
+              }
+            ],
+            "final": [
+              [0,"uel0001",48,16,128,12000,12000,1,0,0],
+              [
+                1,
+                "ueb0101",
+                47.5,
+                16,
+                119.5,
+                4000,
+                4000,
+                1,
+                0,
+                0
+              ],
+              [
+                2,
+                "uel0105",
+                56.3,
+                16,
+                130.2,
+                150,
+                150,
+                1,
+                0,
+                0
+              ],
+              [
+                3,
+                "uel0101",
+                54.5,
+                16,
+                128.4,
+                29,
+                29,
+                1,
+                0,
+                0
+              ]
+            ],
+            "packetsSha256": "f955bc713226356710325c1b0c173aa3246329ad287f73f7033351cf2a8aea34",
+            "fileSha256": "dc1c31acd53e6925108faae1ede6d6e175e8bc537bf3d2b0c2fafaa6b90f9ad2"
+          },
+          "states": [
+            "3931a4603477753af17c3269ed2bf50c38bdcce55e59318d8b50958d1633445d477643e481cff68dc8616595c128419dc25a46f196b2356d5b6fc3138ada707d",
+            "b47846908bc3eccda800e8fbe8033eddc4df6b92c9205cad709828e2bd5e2ad9ff9ad5d3d3374ee944737171513314b9261040e94984cd49738af4c44b71c119",
+            "d22820656fbe240509695dcfa80d49f965895929b8e7e769285a87679fefdf3904ee3fa30e1753a98ea5a2dfc2a9019990fe81b97f9fa809871d214136b61b79",
+            "9e0051a7b04474e95db280c2950826d9bd93e6f6065a8b496691a857dbf1098d793ec7071d53027dc0f9c292d012cced5585001c24ed945d768a10a8ef3ed0dc",
+            "c70ddb64b802e8be3891f2e6743c933921826927219d0a7d31d7a7a342741a2590e99348e270fbf35f1c037bb8f4c4a5ca7d1cce012abefd7c3a53076dcddba2",
+            "689eb5bc1a846bc4c1f9fe507c4d918b40e41371483303608f679f3ec70502352641bceb3a1d05bfb1afbd41a4ecd934506e3d0411ce11ed4d64e39bce128d4f",
+            "2c5b14282c3eb4800c878a489c461f9e3d38f7cc82573dabba6e9ae732cb5bcc01a0a729c5dc61522a47fdb29d89361a0814603cdcdc2f1444508351f33b02dd",
+            "68df83c5a5874848ed236d2cf59c26d3c254b1b4bb804e821dc7c87593a94cb5b6dd3e8920926e4ae39122c70f3f01bacb4a13a41f9186bdc5736237102c6303",
+            "0fdceb27b69d69a54a76b8b392f179b08c8eb48a973aecae4b08502787adc2a67fda0c698336c77f0e84324d4dd1c49f663f4d5e39d36a42294cc132e79e5aec",
+            "f74af8eab97f3ec730ac4d3227161ea8364af0a5e847e938424f8f1bb0ef4c26c40fac307e9c64cff5ddbcb4c8ead345cf2490f34fd1ffa0a9c22e0493358f44",
+            "de5c301724e4519de27bb484520be16d0f1461311d2d668b7343ea272c605a7947aecad05b1659e45a0a1ff295ab662066b9a6fdd3ffbafe33764c8b975adfa8",
+            "e2e7e984622be395c6beb059530db552cb851d257555d3f9b0bfdf9b7ec5f3f58836e7c713be48ba9c954219c3dd921d1b72b00d8499a4e34a20fd55205a38ce",
+            "ad9d4bca0fec05d0d053b62728830ce49dbe569ecdcb524622f67062984c74699d376549f3168c97ec4cbfa174d87ff4f523e03aa2f0389a294ad3313acb2401",
+            "7461335b79f6b22c47746e4dc1ff3d6f94d4a0d89ef3f325b688d29db81f4f6b98048838af5c5552df6b36153d79d14c2d8c7f44a9173d452587666202d327f6",
+            "ac2548843aa08e335147a3b63c43566012c040d4a1321b1cd6ac32858caa862d743fe7694a904b24180b530d90cca4310dd31dbf0caf28137dc49c3836420641",
+            "5a572b8bb05bb7efbf98b7e80baf64dab086cd45ec0f383c7cc3d702b1a1cd8a8977975385336be9b23e2d7692e1172cfda4f00317a79538ef475a45c4c80334",
+            "101b3505a8ab45923b567858d36881a2ec41a3ab6f27f5780790d4ff6c882703ebff5149f940e9e3377d966bb882a698bacd321c2b77e83e2e28cc95a7aecf0c",
+            "482756124441a0ca7ae3de528e5b581ddec8b39c18e2de1cb2d0d113f8876283e000f639d3575249a72c64631e3d9b1e11399273fb41b37debef6e7df41abc99",
+            "ea6fac301f3658d7f331a80be42dbb5e44811bd97dfeaa0fca0c4c35230ebf91b2eb1b6ece890d095765c118f14e7c82e2a011863890ec4243d616b689a46d9e",
+            "b6bb64b6111aedb38568f2880f2a61c3dc5139369d523ebec53374101a7c74478684a54316be1e132fa69897d155f893fd68e07319caeade5559b68320b5a18a",
+            "6535d1472e47fa1b1a4945736385b3cd0df3ebeedb6754adccb83ff6c8c4e4cb1e132a47c2a0dd044209da5bf5aebf7129923ea35afde4a3711b89e90906edc3",
+            "d47d37a0aeb85256791f1862d1d6da45e2ed73ea95177fdec64231d1c9b3ae48843b5444bf7efb69adb3601423927a08276d2c88ea2e0ca10debad47f90c1a7e",
+            "bbd0abce045c4b8af78d9b6e1014d34b3b5a5038be76b06c2e9169b4af46da473302f60cff983c1f60411a6b89edf816679cd46c1d49516dc6ca61afe0b61b66",
+            "e39361e1c552d536a6dc25675680fe0c4800eb1ba4fe34b5c902836880a03f286b390ebe634a20dc160609f27a38ecf48b43f875f535740a9b964eb0f89b789e",
+            "30d28ac02780dc562eb228cc2c55bede623a9327eaae2198b4174d352aee5a99aa1efe9a03dd5f5a86c5961ee498bdb2436bf0a46c846b5a538dd565d48cf847",
+            "116df223bf18cf17b6d10b13ca7a6e3c9df0b6d256247fbb6802d440885928f7c867b91e8f663c90e999016387ff09950e39e99678f0a6511357e67812107096",
+            "9e793df465913492ce093147a9785ead61806538b594e736bb9873ff1763426615ae83d10fee2c4a8765138b6fffc66a9d89b33e4f55a91ab7910bd93b01b7e8",
+            "1f5345c120e44df425bd70d9201bcabe0a296988bf7458ed5a48b6326bcfe5a4ff1d15529570e14057ce6d224d09cef6a616d8af6cb9b070017b7ea0f83604da",
+            "e815f70bc7d3df5ef3e3599b877bc4926e2ecdc03ef9aca134eb652d65a0145b84507c0a124f552d8fa37e2874566aac17caa03c5f7219f0bd27fdb28a9cae33",
+            "683cebec9d9783624d82f9a384f3123c55ccf23d79eb53c19bfdc60894eea62305facd13b298aa0168e5f9aed0a8d7509524063269b32c81aeb1e8d13ab3b898",
+            "cc671db6f688816bdd9a06de2a9935a0a35c77f0f0fd29875d2bc31948ba967e2cba0768103dddb5e8f01980d1226e04087e3cda7d50db3e254eb33eb30edcde",
+            "2b524b7774dd5790e1f06020e2fda69b1ad43ff87c43e02970059d06bd82c884e7d3f5a3bc851f9c92ca8f25889facdd1d61f93ea62ff4619a8363562eb5b544",
+            "7c3f53f4aa269af6feeedae052523e47aed11c0a36516aaa30bae9b6e12a15724f7f0e0514ae3b9a260b2938a199821457780be6da3765c88da3f093ae9713c9",
+            "cd50a8f7c7ceb0f41a6a315a085a1378f4fbac3b4b2c969ba41e5c6f51c2e6270b4805f1445040ad9c2dce189b05bfb224f58668f3f4cb5033d8d4d1aa97c000",
+            "b6bf97ea2fcaf76ab109938826952b866c4cb16c552d60b2826bb729f2a548ef6687f51c4c597d609c652a6b3168de988e58e32489cb8275f8599b9e37c227f6",
+            "7eedea4aba44c190dfad69a0860c82e6d8df88ac63a6362275681b71387fb65a4c72df168c95c584f9b1cf39eafc37ead74840128c323a0d63ad8c70e6368030",
+            "ea4795dd799cdad15c75f00062cc0e8cfab620fd1391488fbbd072d8ed932ff88f1569e1feb72c4b3332a02ded82dde9b90936ee196d74b2a568b407c573a07b",
+            "ec596a7198abb30fccbf3feec6ea960ce09fc54978c0e2152540838bddcd44b6f97197b5387c153d72f1b26f2ae6468af83f1d3094fa5ae776f302c8ed5ac854",
+            "2032e87587961fc208f162c5f5596ba79bc06dae6c289eb41d148beb8b86b95805f2ac8a346fcd1391670520882d3ad006be4754589c6ea9b41c2e440d47c1b7",
+            "7c808d8f7bafb09cbd4b0497caed7feadaf4211445fa08435228133533e40657ce8a6fefd9b91d3a57286a98faf37221b7118c9c6e33287340d37b818bf5fc0b",
+            "9e5c2766bd50e4e5bde7d9252154f858acaf93885682e1249fd78e52d525182fa37ac91df8489b9d36e55951dadc474df46d23ec639245f6859d88e81c905af0",
+            "267d959005eacaca9696e401f89cec12650d3e18801c1e3eb2d001c5a82bd13ef7f5a7b99e80154a47e5e59b83dfa15f5fe269f7b9f8db654a0598204fa2eee0",
+            "2ed0906739e1c4c308f8478ef615c037196ab5c8111089e1d4f4ece16781bfabbf3d9191522faaf26a16150b108719db78abdf366f450dcc935f687bcbeecd95",
+            "953a78fed9a8fa47d64fcd0d45526b41909a75df8c61a1602f6997abbec3392eafe44f08d40f8ab0e892daecd9050acd2c7dad292dc4b4fec353773de6914da8",
+            "f29e482beb1fc10d84809a2541484869ee8661a63558c8d8ad02f33bf5e24c67c3133ac93859c3b7caf3a1ea89d00f654aee818c152252d8a1df4b707f18acdd",
+            "719346ba2e4d5bf4bc90801ef794e59cec77011efd39e1e6399e4be695f590bcbe7e3525e076bcc9e2f91bc0853f42aa2d879cdd4c7b0e385a0a3c3bb9382120",
+            "39ff761f975df93547cbfc2fb6b56a7e0b2811f719896b996ee6bbe841a6d1345db805ff2b103a70a070468415ec4912595850441bbeee3083196471cfe36eb9",
+            "03b1687d40ad2bf45affc5f5324afa587ace97d3fbdb2a0548d7469ca908977c789394ec31698f33c99ba0b6d6f155dbf1c8da842dc2da1d1dc1ef38ed210eec",
+            "b98ed29720ab18d909fa853f48cc786a7b0c4213129da30f79fee1ad5ac2d1c9dc9f28c68ee0dab877af372089079985930e1eb38141e659dcf846b88538141b",
+            "23865b92e4c9872d03ab487b038842e39a2c1f0fac0cac7b6ff290513c9dae70f7ba2f8a0ff0d8fb5af62b72dd841fbe7a9928b59d0717d36be4d368aa5d112b",
+            "0e33443a1dfab6a71a2d72eaf9b5276e2066cba52238b1097a9e5b194468618c0fb7567a08c2faf9ca82e649d86cb3d98f48ce8a8dd7e818882b289f424a1b55",
+            "3369946c9632bd9b4e55a73b2f74489e268c4f37b4ee67d9159f5cae4ee9df226118c0634d0de62a36603b4f3f72eb3465e9aeead115c66d6c27d238bc13c8d9",
+            "52345d941afdc5acd7e401f6dd327c9b243ef5e1dcfc501f2d838146772f35b7d43c4b3719c7342c89041635e8116f1fdd42acd70c8a8fa2d6c40ef2be03214a",
+            "633e12dad3cc36fecd357fd83e3cbd8e29768a2ab2049852d912d02398e476c68255ecc44debc8725cdc6ec2147027fd785a5f6fc7a3a73a9461f9a56334e729",
+            "d353163d9e800cbbaa2781f1fb7be887922cbe52e4f6d24eac7da9465cae81f29f983ea362a08e64f41cc8004b070b9af982442d731c2930bec29cc2d5aba4f1",
+            "9147cf8df3968e2cbd0583e6985319165b69a0b59f0b0131b42992dc843c4e03cdd5ee8ad9d58ba25c1a44203e952d5b98713c6435362cf9a61de1d13b4323be",
+            "b45f6846cf683ef218eb31a193e826deffc9cb6491f13ea3e92fe602ef57761bddc76f7704872fa23408d6154696ba874cd1a93ff7362d4ffd8c7a8f8123994c",
+            "c474e40434dc61e52d79bfc324a4322a3020e6b2a659ffc0359f7c4662cb2192d3480c68153a3e150c7221ae2ca9c27357207e33f16e1e4e14e330e4be6755cc",
+            "0abcc7949698452f468e3790979a646c89de38a49e0ffd396e6d1f0bca5be05b59a5acfd77bc5c8ba1f17403163c10bb4dd35baca4220c3623ecfc9ee302af19",
+            "e0a8c96a1a6cf658e89e262b995d6697ed0679fa49a66b2963a7714ae9651125e538c41c734c4b19dafe7223118deb92894ad2e6c58c0d53781cd2bdb5a0095a",
+            "e7ee7ea0994f0de5029a78271e5bbcfe53ba2e2dd543919eea89027e50537a7bab21fe6069a456a0b8f886c69869e5f87bd0421a2d431e9c56b649b742caf7be",
+            "afa9963e2a5af5502df6751b0e7884e399c3c7a4bf0a8ff0cd985f00818d9a06bd2cb23c14656b39ae07509046ba87ed0884b66e5342076b57bc989d696ac056",
+            "f5788c2f5e4db7183a60a4b0fe1aca13f0c633ea8e5f9c5b76b03240cd24baf0a44297f8bfb051f3509cf6ee4ad39db546f6dae006716bd8de6f1788ea44ae04",
+            "0087203c5f00e8c40f58590db6afca3c2d27192c5e75b39e57c523e2ff66b565f7049009c5681a21c76639e673503e0b03409964774c082b06e7e18fb88d12e6",
+            "2a7c3f79b6ed612777d0d459ba9b148e600816c2c086bf42db8eb403dd91c9b5f9cc364605c5da85f66e4e5843918da6059778267c292091c12286fab76aa18e",
+            "aec12ada356a788f326d24126d51941bbe45b52f2e220f1c006de937684dfb2f213f1fb641dabe9c9d941fa36db6603c1dff14b6e66e47982ffb88c7536460b6",
+            "79c37f446a7abb58a52807304f0b5fb8c1060939249d61e1d484e74dc288aa9c528da0491ae03dd644c872aaf6709ebd9f0195669dd1249fcd2517e187c97bf1",
+            "11af7ee418e43279a4c2e0b0ce7945320046a560e3b36951cd2e0e16e6b90485525806dff01e51b63ad8a6c2f2c3865f58d1a39d88288e846d73b9a095b78ac0",
+            "136103baec9230470747b57a39e5c61a22550633281fffee2d34cd533a1a8b0261003f4e81b134eccdaa0d770d77c94194ae910b2f4e1b24adfe838372a0f986",
+            "f5b7e982dff946e6ec128a1f36f039b737a03ce7f167d0a1e0eedf1fdc29c199e46c6a2cfe925e328f73cd4650165015815ee1fa907d67e5f2f8366694ac613b",
+            "e98a323c051cc3197c3f7ee361d1de1316fde9b76098a13d21e46281868ec5b73263739049b0799290af23bbebd0fed5412ed3be491f6c14e77819f693ed1f62",
+            "45fc30f5d092f523d2205caafe435889eecbe77840616dd8f3c05f36da63992464534dfdb92e9b40f1452397da2e32332682d4fb97caa95e9641f50de5b3b0b7",
+            "47c6802ff51740eab4367af1695d4ab8e3a4af70b67103e51d978337d9d4eca48e7d46cfd49d60af2882d024b56b5efe4aea0127cccc8062b4db73424274b2a3",
+            "5fb30de69f9a5f484885a54829d70f1fbb533fc050c8b7f0995fabfa306338b45b96a2891a5d1c1eb267413a8eaf95f1ab729f92a8dbec1b5538716a10ca4a0d",
+            "04a2e31aa24e160aa2c990203f124409850bca7f8ae466c9559d656f33919bccf3084ea9cf35732d0855d3b973fb6f847d7e9c0992db97bdd1704b6069043610",
+            "aa842abb84aecd72bcfd5396921d426dc7992227cec88da813af52efe4dbb3f6be2b6585a759d48f008f1bfc6f1343cba0ee3d55ec8c3c9373b7f6ae5489089a",
+            "683f826308ed779b548661dc4a3b649e2e62c8160acec46f1c141515e38dd7e57c2f13ecff6d184271ffa1be4f78598dbeca2fe2252c64c77b975afd406076d8",
+            "325ee6c5b5494e1a398493a9ec31a808ed2c38fbdef91d908b979b9d41afdcc4be3e67c17596641de2c327fc6bda003b69118a256e3fecd4f8ee43d1f025f345",
+            "475f9dff5aae8fb8d656d1e866b224a18471fdcc4bef9931e74b1fa077bed8dde96ab258e63c60ae12580a13983e6e95cc4e947f359a6fc3559a9e791a890dfa",
+            "3ddb6d148048c9b1e36e10e17cdb6d668f4ef9727986f6f4262384e3b2f4be199da0f73630588cd0607f927f3800cba8980214a5c043309575d4ad87cceaee10",
+            "b95053c42e38121278c7551aac76ed79503cc2ed2b30f1b485ee5543b9a23f770c2feead21ba93acc8d0008fc9f7309a110749399983b04ef996f839dc5580b0",
+            "bf00de48abec669f10c307986121797fc2e8f76a5952bddfbd90996d2b3734b29914e485130cd16fb0868fdb012db492435798c37662ad3d93917e267a76c464",
+            "1e54b36c3b95e022b0eafd7483e19061f968099df1c6d016cb07fc26d8eb9840ced0819bcffe39bbf333678d565e312f132e8f4e2089e318a6f6c081f29652d9",
+            "e35e61cb6e29dee91241be1dc30eca01c12ce5e344f928511332212ae877f2a06141c4cb544722d315ceecce0d4c12691ca081d76ffcbdf0a1312f99dc095c47",
+            "ea17570cedc1db30ca463bb4becb71a64ba2a1cbc0dac3492762c46028eff45fb4945d11bf3b3a0b251d669ec64cea6cb677f7fe143d7f9b80de7e7f590981c9",
+            "d4edc2711163981989f6107bb05c42f80fa74ef1d896aa40c7f993b21abe691f27f4224ba3391f9e9c486a790e1e65dfade9671bda7c032ab935df13f9772f0d",
+            "5453b12adbe5825030bbcf4e735f5993715a478b27d9c1aea58240c231e508295dada3ddfd1e316c8ec5f2653b7d69b092828fb7a97b3d80519e0ab17abef4bc",
+            "a429ce34a7f8f961e0cdcdd721f38b5c94bf0847ce338eceb12f87bb6a8c4291c07b225baca60909b883de005c4575753d2893430052b0662aa7ca12dd9adc12",
+            "9fb82fcccb98951ff39926692adc076eee716eb6c35608f34a0d195cf2e2acce6e8dc2082ef453d88a006a6abf7c6ba53527690ab3981619c3921f528d6dd6d7",
+            "905f4c02bf7dd72fca73ae66df8ce259ef8b8036b9d5c03313e782c47f9d06d1b60db2daed3ab187e4f6881f037207bff55e432acdbe571e03ad3b74e62b57f4",
+            "21e0fb7c984f681c18cbd61ea0bf6802f27a09e2bdef0ca1cf5cf0244c8804d668f19731525b7a4d3f90c1e40c46983996d472701dbc1863cd05c8b97fcecd7e",
+            "06359e570097d0d6fdcb56509ddaaeeb505cd671b1ff056c5f1e4fe019e181601afe1995a69cd1e769b20cff5556760753095bd8e35af7898f6ade06c324edd3",
+            "3afab5b75c23ef8ad4f553604d50579cfdcade1ec6dc6c4d87b10d175413b86ee54e76555a99a2183c7ebb150716b333edaa94019da1dfce6b5d9c824df7ac8f",
+            "0d605275a4a124106e1324d0941d59afb4efd27f3d22709b586f22f8e7b072ef7f8cf283308f592db2cc73390312f64547e162abd2077529449fbe421041a8ee",
+            "bb4f7c0789b651206f9c226f407d7eb181a53cbe643088d2c5cb2c8b44adb0717d1fdb6feae921557a749135a4cc4bb9dd4d41cee38f956efcca6598415f4887",
+            "dbfe92a40112f3403c8b94309b62d4d943f591ed00f3f455ecf78b9b245a449eb592f41b300b1f334f9ed21ddfd7c23c7442a24ac690c0eb9708ebf55b8656ff",
+            "8491380936ea64b2e4b7611dfc6442e827fdd3e98f23432f1dc5ddc10a67ac771c54e9b218041576785be0e3cdeb8d9a7a1269cc1c6d3dd2dfb0f936bbac697f",
+            "5b8026d89796ecaa4d61cf10543fa5a056408aa154fa76e75556db61a20aa430993b26b64d62b331f1a42fb1105da204d80e7e3ebe996d3fadf171c665f48c98",
+            "0f4e4ae3117c2fa76edfadd73703766bc49850566365a006291f10b6475a922d17f10bdc236be2677844cf05762f41c1bc98b6e08f778058b08b40a7195f3a61",
+            "29f25cd4797626d2243e238c9e5e09bd3949f9dbc58b8f7aeb0d996e7e9e2756829301c417d9e3ddb77d7fc845fdc60b8d5dc6a212936f83dc8203c6ae0d0e3a",
+            "ff4706aeb312ea1280b2cb5d638026a5e7292185d3b7d38d74a34d6615e4078debead2b5550eda06c4f7359b80a473aa913381d704b362069d006a928040ada6",
+            "e028cf55a3251452911cf4c7341a8908900958b651f201b423b0c7eab693fc27cc2f2dd52bb6969c402bdb3ee252e8715fadd5cd679a02b0a991eb8ea30bf111",
+            "a1a0cad43dc568ce9f0e8efd2a71555caa1553cf1a94ef399c306c06936a845efde48f4d0d045811ef7736322e7f7a82b751c541d75bb6950221a147612a3925",
+            "803acfdea663e606a4813f550b7a5f1a63ad96c084c717f1048706791e9aa54c6ebb6ae15f23162b5e798d6c16bd1b0cf3207a0e5b15199fcd6895a2f22655d9",
+            "4256524682378d6e0545883632a3c8f369c18b9c5507a1e5c506bd7b0fa928b5fa6adf6a7e335e324a0ac5026bf97cce30b9fcfbe0b47d3eaaf27b874e922cd2",
+            "753bb459fe83495c88d767c86f2e09e37881eae5e2f2bea3bd6254bce9fc0d82d38aac9f8456f444081c157ee1ffedfad7575fdf5fc52e7eaedaa01d4b993ff7",
+            "cebbcbbe0ff6bde2c40d8a90fb06af89edd12640c96ef7846bc01ea70c19de1a5fd8ab495b422133171946f106c6a10ad17cb66ca863d4588cf97febe7d52997",
+            "1ebd15b9ae8050d5156087fdf3a9b6217a0f637b65b28a3dffa2e1a1ad6acb40f041b1759a3c90c4229ea4eea28decef1d7e5f46d6462814f74a8cfe5376aa48",
+            "f94e8dfdcbd392fcbeb56b6c186f7735d03935bca2cef8cbc9c290d4419d2d1b836da2096f38055ef23e9a224ccbb8e401027f55a0ff1e65f425b878895df762",
+            "5faa02e840451893daf9ce2ae3475475958035240c169827d96550e6a115a661ec13aaf777000d5e2400437b53d8e9adf7bb08ebe02f5c04f497a9c779ad41bd",
+            "a4260ac7a0a92d80676ce37df32d6eff43d97b5dfd7e827800b20e45605c2190bc95fa35f8535f48e405836e8204e784bb54855c7996a0d32ded7df106dce63a",
+            "0b437c6cae0f6150b7d03d1b9989fb10792a24fae54c17b57bc9c5d3dea936cc99bb587ab5f4ccac8737c4d9d67bca1c18e130a07da01223cc14e671a278ceb2",
+            "972356e24cafc07695c499b64636ae41bfb43245e180f7590b3a23b56e8c9986438ec59b206fba750034391a9ff720a4c8187536cbd8fa47efbb7ba2fe8e5d3c",
+            "3ef17f05f63163c2e8f0b0872aeff67556be266a4fdbc0ec0191b7e77c4f337d71a798147a75a0c55b2dc709b41996459d70167dda5c179bda509d998e1b2c4c",
+            "a8e1cf95890b7dc1198420b61acb24c3f6ea89e630a3f7bf2e5864f24320891ae60af77485e00f2aced77ef918d47c3f61169549053a7e68ef9c931b7cca6542",
+            "74fb08c89da76c49b7d3b1efe9d551ccdf033dd76d9f285881b56af6d451fcb936b6a35d2e051515700c6615d3901f82dccb367f5160a8425c3551e81a89d63a",
+            "9f22003fecf5681ca9ae7c372ae2f5da7ad1e26d916b2b3e837c6a47b0326e741d257a4db22b34749333819c6113b595d1c9c13847d8549aac8e784793c7e7c9",
+            "24d3e65f2ccf2ffe17e2045118acf3943eec760b20dfcc035e1c09bb382eba797d5f5590576241b7078b944daaa06040ecebea81814de363ba5c094f54beae04",
+            "dcde71d5fcae2d105af3db6ba903a86c8e2d6e5a283f4bba771d1a9303cf2eab7a3a8bbc4f8310a257362a4aa678993eecafaf10584f3d76a112bc9cd13a5b89",
+            "28374587024d585fad45b1a2fe8169786ac11d0b1344b3dbd12b9c0fef1af57018af06d5021b53b06670842f5e1bc60fece6361a481db01f8b5a899ed726f84f",
+            "b4695f4b0be6ad19efe3dc46eaff46329154208733080a750d3e6a6ce2c9caf7e756ba4a7ca11b3c5494dba3142f8754a206020f6adbb809384978ea4b957615",
+            "0db12d80f9fb84adf0e5adf0df8e21acc258534994db81bce49e6124316e76acdce26e705d9fd08c9646e26878c1c42317ecb51ed6aa737653a4bca1f8342943",
+            "3ed820a01bfc784ce1e7eb45f2c32532cf44bcc3c47cb02aaacbe70c32d643644287fb8a51f476073edaf2039ee3efd0723c9549f10bf197a00b1151aef1337d",
+            "d2ad926f64c5e7534142e18b76c85019fb521ae08dcdcf4fde9541cd1d7df7901047dc1daef1f866c70893ba4ca6a38b1ad0a0b2fed39ca29e0fb8a7dbace489",
+            "7c1e993812086803036190a82a62710a737e16ff0d01916353c57038aaa799da3069c8f69694d2239ec1ae6cec83d8d248d77d65ef9b78894a1c8a02d44882a8",
+            "b59c6e4c42ee94577dca41175d58a2543e44649a7efc245267d608208b5c920c375c5f2b8be5d87e7179ffee94a30165cfeed3c8a645d8d6194658e4ff176ccc",
+            "7b44e80ed55a0f0a2cca34eca31745fc31cc54acd04781f01bc2e77207fb4e3732f956afa3cc9a5a3134c0c31446998d8a2bf785ee42f32ea8cee28f5f7cb17c",
+            "74a5dee50fb42f7a1789571018f9a4b222e14c76601c4effca869ae0c55f2353e574381881c08c2039964ae4e26f9744ed81ded44c363a1b8c31cba1ff53f444",
+            "10abd2ffa3fb40e8dcde1c21bd9376da9e308246a9278c72a9732f5d82416a88f51264989ef5ca2c7f6ccf9de6e746e1f134cc36696a71234b5f72d8521eb174",
+            "6376934cc04e46e123f1592a440dd798f04d3fc19703a067a978ad8039ef2875d09d1654ca7ae8b18e9e7a4b3775e6f9ac3c57252de935e4c9e5d6379d473d96",
+            "d97ad0d79bb48d456b6da7aa313a1fc46cb726a2d7694b514d6b1cef0155f2ff27e534e4c99a08fb0001d19b6d8e689424e8f8fca97dc9c5818241ae02c09c45",
+            "8e5a1e7c3ccd790986b3e206b9b16100f13c7d5f713557b437a8474b4b07b426ff052814cc2688bfb5bd77a6b3b76675688b7a820a9278295fde9927654a1abd",
+            "baf82defd0b6de22d85c7c517c09b7467e734ca4d2aab87fefc832694c8ffbdf"
+          ],
+          "checks": [
+            "ebbdf7577758ae7bc9a86cf15132d8fc",
+            "137421254b381725cc665784980f4e5d",
+            "cbead2c4b3a1f43dc29d430eef222c5f",
+            "0bba335a216dc5ee679a8862812c9b68",
+            "eaf6fdc0f2c07dfe6e673c8d16eecedb",
+            "f5b5b0aaa3277fa0008f474d5e07867f",
+            "19544a922eb8bd6bcc21b02181d0b6c9",
+            "1321568b031d5c522546bb4828bc184c",
+            "067f8d2c00db1142ccb85a788c7b02aa",
+            "9d4efb4fc5199d9872432d2709d57c65",
+            "e22ff09027933fca2eefc0454d794439",
+            "6d02799d28f508cff7335b3ff8558e29",
+            "0235abe996c1c1e1431e2bec57e8424e",
+            "8ccad3c22b685e9ab54219c75eaad27d",
+            "d7be1a06667048155be923ddc53076e5",
+            "2f49189dd545f3a2925fd647e2b92b21",
+            "7275eef01d9921415719be5457768c17",
+            "9445376c00d6e9a1ee022c856b60a662",
+            "e294e9c4e88ef0a5fda1fc7f4ef3a7bf",
+            "a84a32877e74e984e34c6d15feea7fd7",
+            "b97b1beb5f65ed81cb99252ca2fecba8",
+            "24402957606b74e2b3b69008444b6e50"
+          ],
+          "statesSha256": "61784f6da76b8a1e2b2a30e5d1d024e7f5ddca82fd710a5ec5b16683488978e5",
+          "checksSha256": "8333c1bb06a607ca69376e1e83edd0552abf77190a9bb71df49813a45b328936"
+        }
+      ]
+    },
+    "duel01": {
+      "launch": {
+        "tree": "duel",
+        "mode": "control",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","blueprintPrefs","blueprintPrefs","props0"],
+        "setup": "s1010000017301110511020101010208020101020301010101010101020101010101010101111101060501",
+        "steps": "3e7ea26c3908c8b26d7ee7ad8693d999db205fe12bee461fa99f7e3140b1683d",
+        "ceiling": 650,
+        "exitTick": null,
+        "results": [
+          [
+            193,
+            1,
+            "defeat",
+            -10
+          ],
+          [245,2,"victory",10]
+        ],
+        "endNotice": true,
+        "writerClose": "2384bc49ced24e316165c5c295b88a8e4f9d38ec305c68a310b70408f49165fb"
+      },
+      "record": {
+        "bytes": 7017,
+        "sha256": "2384bc49ced24e316165c5c295b88a8e4f9d38ec305c68a310b70408f49165fb",
+        "producer": "skirmish",
+        "header": {
+          "bytes": 1859,
+          "sha256": "a3cb5fe3887fae3ecfb29b837a09397f62c7d60e3eade4e77199ae1549b92df2",
+          "options": "custom",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 6,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,true],
+            [1,"ARMY_2",2,1,1,"rush",0,true]
+          ]
+        },
+        "advances": 279,
+        "opcodes": {
+          "0": 279,
+          "1": 1,
+          "3": 6,
+          "5": 1,
+          "11": 1,
+          "22": 7
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [],
+        "referencesResolved": 0,
+        "callbacks": [
+          [
+            117,
+            "ToggleSelfDestruct",
+            [0]
+          ],
+          [
+            117,
+            "ModeratorEvent",
+            []
+          ],
+          [
+            200,
+            "ModeratorEvent",
+            []
+          ],
+          [
+            252,
+            "ModeratorEvent",
+            []
+          ],
+          [
+            277,
+            "ModeratorEvent",
+            []
+          ],
+          [
+            277,
+            "ModeratorEvent",
+            []
+          ],
+          [
+            278,
+            "ModeratorEvent",
+            []
+          ]
+        ],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"586e59b497232bbf1cbb339a37cc42e3"],
+          [100,100,0,"77ab3a43905a3ec865714609c5ef33dd"],
+          [150,150,0,"5f8cf3065cc5353e76e4ac4801e4c732"],
+          [200,200,0,"e58db004860657c209895edf3f971d64"],
+          [250,250,0,"4bb598a41b6c8b982749329d044f9bf6"]
+        ],
+        "commandsSha256": "b496ce2c13a84e42c5aedfb9e0d3007b71762edf65745ed8ed9ac7180459818b"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "duel",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "2384bc49ced24e316165c5c295b88a8e4f9d38ec305c68a310b70408f49165fb",
+              "after": "2384bc49ced24e316165c5c295b88a8e4f9d38ec305c68a310b70408f49165fb"
+            }
+          },
+          "native": {
+            "ended": true,
+            "gameOver": true,
+            "endBeat": 275,
+            "beats": 278,
+            "last": 277,
+            "desync": 0,
+            "digests": 6,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 24,
+              "map": 9618,
+              "open": 2,
+              "stat": 9734,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 15,
+            "probes": 8,
+            "content": 14,
+            "models": 6,
+            "ordered": "d5ba08961834254de3faa4bd8b3d576e9d6b7a6904ba0129c96dd76ceab7b7be",
+            "sorted": "fde3162d5579f081733f3255bed5245ea9473f45d2b4bda51200471150647c18"
+          },
+          "view": {
+            "packets": 278,
+            "ownRows": 168,
+            "contacts": 0,
+            "commands": 8,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ],
+              [
+                118,
+                "callback",
+                "ToggleSelfDestruct",
+                [0]
+              ],
+              [
+                118,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                201,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                253,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                278,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                278,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                279,
+                "callback",
+                "ModeratorEvent",
+                []
+              ]
+            ],
+            "closing": [278,278,279],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 167,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [],
+            "packetsSha256": "ba4ce74d806b90bbec80be1fde7ace5e33445016796a528a74a19979b18f39a6",
+            "fileSha256": "69488e60d1352ee5a363a1a05ec7b4721f806d8e30490d699409ad40342afd69"
+          },
+          "states": [
+            "4e16d0c81b8070c19312ff35d969ed171b5ec1150c7ebe23fc183f7dcc5a92bbc08898f4cda82b1b6644945fd65ea86bff38aeed0c07f53b459feaf1bcf8d58b",
+            "1b2e5619f362c2db99a227cb32a3ff2bfa9d5df4df548dfbd9ee88ca27ac9c38e3626031c8d50bbfbc161cb26ade350f7a4b0905e0e9d2dfed80ab252e08d52f",
+            "a7c86cfaa719449fc50e404ce23fb0cf960789ab40ee2f3fcf72d302debfaa9fe8465098c32a33cf0062331d1475a03f38fe5a8f4f79806f8373c8a4d5fa445f",
+            "a70640fc569b008f9dbfaec1ded6afffe5822da73f7b442f17f05b6a2394382b544de0ca027d1d1b064e40966f5f02cbc33a5fcc0488d9bb63f2052ed296c827",
+            "25879ca678bcb5f71a91dc3b6a4571cfcc25f90d1dff7cdb640ab54310499a1f722735864e4a23afb3397a2035845b5310939178db92da53169913f62f15ad9b",
+            "04478b139ef4f6c32b8474059c03fdffddc3f6b9d0dbb6b72aa52b06dc087a0f69b3e5c6789fac0bd6bf5b6b592efddbeab697042c3be4a7ec500db3cb4462df",
+            "359cb33357778937c4a991f60c1151ffd4a9d79e80d305e3cd4fef402ad944c2cafd20b9eee56b55b448b51932b5f9f5c3ca92067b6cb2253555c6cc206fe451",
+            "18519f176ea803ed9e07b3ddb6e494891173d1d889ad6fed050fcfb9c2c84bd1ff93f4c88fc711099d7776c09d85f881d06be58272965851ba704a3044573402",
+            "49fd7d6b7759a6bf31480d73a14056675baa26ddabe4daad1c30e070cbe9835412ef407cc06f84567670003ff1aa3b60500ce9678c5811ab052c4abd7c763cf0",
+            "9562516ffcf98726790c2d70e07e1f6221275ddf64368b5ec88591fc29620e0b7e42f13b17f2ce2fde30e34aff946af9c1c1a20904976def70b81d224406b5dc",
+            "e096443ad563ed84b3953b9361dc583e024ce9ea2a6593a3e68369dd88dc1617c7da41d732711a9bcd97e96fc88e2e38bdb70f149b6864c86fc94cc34b4dd42d",
+            "4a4433f68c7adfb713c67acf1ce6e9157c0c06e3a2e1d65968acba1887d4264dcd38c28e52974349d45ff0320245a379e924df50dbb30564ba01e4ffaea88f1d",
+            "356d4bb8fca10e45efa2ded2a033a598b53123de9be31537479805e408623dddf42f68fc6686686b1132ffda6a869e10781367eb0f6ca7df7e48a71b46b6f493",
+            "f42e9ab249c693ce26d0ceeb7f6ecda1bc85410d1913af4d26348ed81c39ea1326bd33293a31eb65705640dd0a3ef67f7be7d506005f920f3803ddd91ebfe86d",
+            "b92e089f91552cf1e741ffa9085bab8572d308f208032b525356c566c94072505c6c48a6b369210cd211049daa1e08653bfe3f1d2d9a3c955694a76687af418d",
+            "9228f8dd2d65bc2e5cf1e95b81ff79c0a334277b6d76dfb82a3a278db4d93562850a40adf52a01932e9dbf4e29c442adeb2fb2ad53e15e31fb1e9aea5ddaf1db",
+            "0b0af76d855d5360b68b31cb70fdcd3accc55419fc738f7f92ec2fff2772cfee82481463358964aaed9cc72881d6e3587a4c7f65883b57460eca0793d52898f0",
+            "7d73fa6a436a3bb161af5c471557a7549f595d9c663645ced008f6dfa2d894dfd0e2a6fbc75a7952715b50b7f4e16cec643513fb9a6999ff92563420ecc65676",
+            "a93b4cca7a8a53250598b45676058b82552ded7262fc57d962b9b969e4a877289b5fac17991cdfaa1c32d011f806fb35eec8f86cbc857a29242fb7a88e23b560",
+            "c80a418114824f62b09502845943ece6a77ce483cd0ed0ae2a1cf5dd9ecfd5c13ccd20c23c7a32ba73a64262ca32b5dce5c99ae6063646629757627b58d9df23",
+            "afe963a818649757bd5179604961036b9dbf1ba34c48050950f9b1262f25b21166a73e2e18333e31316bc8cae2081484e1c40c9fe2cc5d63cf2205528fd32036",
+            "ec99be77415cbbe60f0b693d4bccdefb18c2d2bc02f179569d75c75a9c127c8624528a1812c24461331876ac41d0748b76e9e1f752ee047b818b97dfa80557b5",
+            "701281ea0b34b87cc59673fd128c87921b4c25f7e286f2f1476ac6f1f6114c7cbaf80bcd16086eab46c8ff5559d1c495ca0897de25da283e48b5e35d93396734",
+            "c1fa3fc2f4a468a4a5b723c387749bf8e77a156e71ebb92651bf9550211de17f02a609a87f35bc2e07d1101aeffbbf8f758ef461770dbbce1b7526371cb1cfb1",
+            "1e7cb6c25bb26291d79dd8ed705553a8b8216ab3ab65a163424f0b2555c259e02253623043181473cc1ddf7a1a883a320fee75b3699b0b4541b103ff8e37441c",
+            "369ae7de94623c92cc7e809c7198fe1ca6f4911449a12a781dce67f8a02b11dd633263107d9c44353066d8d6022696a0536f0ff6b89ef645e744b7779d5c72db",
+            "7bd6f905c91be945d96f87d9a85168c4468c1ef08c0b86084a76f06baca0b7ecd0971e3c84c603ccb83cdf8991e9d9e82e868b6005583c92ccfa4760395952d2",
+            "79a5a2f537184507ade0da1851f6e9e93076773b96bc9d494217c4551e8a74e52f4b19ae4f1e7afb17fe457a47084e1e1abcb1b10f981913f7facf1f3ef0c5cc",
+            "5aa160f2e5dea530f6e232d82d20b739ced5d6c64a626158ca164920ad6547ad54b4e06de8abe982cdcdc5474bd2f1cf4f497d944fae9439baf691a13d74e644",
+            "3dd150b1121476b03bbda8a8b3c095a3d2a9c3ef58e510c76929cf4572300d6994f6c4a6a7b912f675b855535d5de786b11c6e8495d58a8a36017b24c865e820",
+            "bb38aa09bbf9cb5551e4ae6ed6e3d5d3af8448b81a60b33f6f0fee5018def191d4b45d3f62ee8b089aa6c903fc0f0b580f8df7cff910f1a54965f01ecf6d9c10",
+            "1c31ceb236dee9985b62fd19748346f1f3f4bee4a20478d04b8466f327840bab4b8abe6b7a88c1376bafda8b843f5ba8f9b9511a7ede667097670cb706221e89",
+            "aea8732c8a150ea8c38b5aeca506b486c22b44b64342ac550d73730318e408765d6b7bfc6c33c6e5ef3446a21dc1b1bbcae936543a54ef70849148f3f71ca5d8",
+            "21b2bd7150b60d18a30a72da70a089d67e99e4c68c03c7fd5b51020994ee8bd382c6b0417acecba930f5de99217f55038dd2cb4b292becc8f22af7e365f9e858",
+            "28180f1f245db3935580770ca76db9582f4643d1324c7f3e607cea06830412f3af6ba1a3c79d4e85233d86887e1cf1a5"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","586e59b497232bbf1cbb339a37cc42e3","77ab3a43905a3ec865714609c5ef33dd","5f8cf3065cc5353e76e4ac4801e4c732","e58db004860657c209895edf3f971d64","4bb598a41b6c8b982749329d044f9bf6"],
+          "statesSha256": "647edf6a80b8fc4a9dcc5b3420972eb6f04f4c6318c33ba3c44150e28fbf6bc0",
+          "checksSha256": "1b5f21df1236ca98300dd8dee86ca2c7087f7ca449d9d298818f933a8baac066"
+        },
+        {
+          "launch": {
+            "tree": "base",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "2384bc49ced24e316165c5c295b88a8e4f9d38ec305c68a310b70408f49165fb",
+              "after": "2384bc49ced24e316165c5c295b88a8e4f9d38ec305c68a310b70408f49165fb"
+            }
+          },
+          "native": {
+            "ended": true,
+            "gameOver": true,
+            "endBeat": 275,
+            "beats": 278,
+            "last": 277,
+            "desync": 0,
+            "digests": 6,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 24,
+              "map": 9618,
+              "open": 2,
+              "stat": 9734,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 15,
+            "probes": 8,
+            "content": 14,
+            "models": 6,
+            "ordered": "590a07102434a220de1403fb011d7cf9100c1e8cc5c7323cba63738d9f6b9215",
+            "sorted": "fde3162d5579f081733f3255bed5245ea9473f45d2b4bda51200471150647c18"
+          },
+          "view": {
+            "packets": 278,
+            "ownRows": 168,
+            "contacts": 0,
+            "commands": 8,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ],
+              [
+                118,
+                "callback",
+                "ToggleSelfDestruct",
+                [0]
+              ],
+              [
+                118,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                201,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                253,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                278,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                278,
+                "callback",
+                "ModeratorEvent",
+                []
+              ],
+              [
+                279,
+                "callback",
+                "ModeratorEvent",
+                []
+              ]
+            ],
+            "closing": [278,278,279],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 167,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [],
+            "packetsSha256": "ba4ce74d806b90bbec80be1fde7ace5e33445016796a528a74a19979b18f39a6",
+            "fileSha256": "69488e60d1352ee5a363a1a05ec7b4721f806d8e30490d699409ad40342afd69"
+          },
+          "states": [
+            "4e16d0c81b8070c19312ff35d969ed171b5ec1150c7ebe23fc183f7dcc5a92bbc08898f4cda82b1b6644945fd65ea86bff38aeed0c07f53b459feaf1bcf8d58b",
+            "1b2e5619f362c2db99a227cb32a3ff2bfa9d5df4df548dfbd9ee88ca27ac9c38e3626031c8d50bbfbc161cb26ade350f7a4b0905e0e9d2dfed80ab252e08d52f",
+            "a7c86cfaa719449fc50e404ce23fb0cf960789ab40ee2f3fcf72d302debfaa9fe8465098c32a33cf0062331d1475a03f38fe5a8f4f79806f8373c8a4d5fa445f",
+            "a70640fc569b008f9dbfaec1ded6afffe5822da73f7b442f17f05b6a2394382b544de0ca027d1d1b064e40966f5f02cbc33a5fcc0488d9bb63f2052ed296c827",
+            "25879ca678bcb5f71a91dc3b6a4571cfcc25f90d1dff7cdb640ab54310499a1f722735864e4a23afb3397a2035845b5310939178db92da53169913f62f15ad9b",
+            "04478b139ef4f6c32b8474059c03fdffddc3f6b9d0dbb6b72aa52b06dc087a0f69b3e5c6789fac0bd6bf5b6b592efddbeab697042c3be4a7ec500db3cb4462df",
+            "359cb33357778937c4a991f60c1151ffd4a9d79e80d305e3cd4fef402ad944c2cafd20b9eee56b55b448b51932b5f9f5c3ca92067b6cb2253555c6cc206fe451",
+            "18519f176ea803ed9e07b3ddb6e494891173d1d889ad6fed050fcfb9c2c84bd1ff93f4c88fc711099d7776c09d85f881d06be58272965851ba704a3044573402",
+            "49fd7d6b7759a6bf31480d73a14056675baa26ddabe4daad1c30e070cbe9835412ef407cc06f84567670003ff1aa3b60500ce9678c5811ab052c4abd7c763cf0",
+            "9562516ffcf98726790c2d70e07e1f6221275ddf64368b5ec88591fc29620e0b7e42f13b17f2ce2fde30e34aff946af9c1c1a20904976def70b81d224406b5dc",
+            "e096443ad563ed84b3953b9361dc583e024ce9ea2a6593a3e68369dd88dc1617c7da41d732711a9bcd97e96fc88e2e38bdb70f149b6864c86fc94cc34b4dd42d",
+            "4a4433f68c7adfb713c67acf1ce6e9157c0c06e3a2e1d65968acba1887d4264dcd38c28e52974349d45ff0320245a379e924df50dbb30564ba01e4ffaea88f1d",
+            "356d4bb8fca10e45efa2ded2a033a598b53123de9be31537479805e408623dddf42f68fc6686686b1132ffda6a869e10781367eb0f6ca7df7e48a71b46b6f493",
+            "f42e9ab249c693ce26d0ceeb7f6ecda1bc85410d1913af4d26348ed81c39ea1326bd33293a31eb65705640dd0a3ef67f7be7d506005f920f3803ddd91ebfe86d",
+            "b92e089f91552cf1e741ffa9085bab8572d308f208032b525356c566c94072505c6c48a6b369210cd211049daa1e08653bfe3f1d2d9a3c955694a76687af418d",
+            "9228f8dd2d65bc2e5cf1e95b81ff79c0a334277b6d76dfb82a3a278db4d93562850a40adf52a01932e9dbf4e29c442adeb2fb2ad53e15e31fb1e9aea5ddaf1db",
+            "0b0af76d855d5360b68b31cb70fdcd3accc55419fc738f7f92ec2fff2772cfee82481463358964aaed9cc72881d6e3587a4c7f65883b57460eca0793d52898f0",
+            "7d73fa6a436a3bb161af5c471557a7549f595d9c663645ced008f6dfa2d894dfd0e2a6fbc75a7952715b50b7f4e16cec643513fb9a6999ff92563420ecc65676",
+            "a93b4cca7a8a53250598b45676058b82552ded7262fc57d962b9b969e4a877289b5fac17991cdfaa1c32d011f806fb35eec8f86cbc857a29242fb7a88e23b560",
+            "c80a418114824f62b09502845943ece6a77ce483cd0ed0ae2a1cf5dd9ecfd5c13ccd20c23c7a32ba73a64262ca32b5dce5c99ae6063646629757627b58d9df23",
+            "afe963a818649757bd5179604961036b9dbf1ba34c48050950f9b1262f25b21166a73e2e18333e31316bc8cae2081484e1c40c9fe2cc5d63cf2205528fd32036",
+            "ec99be77415cbbe60f0b693d4bccdefb18c2d2bc02f179569d75c75a9c127c8624528a1812c24461331876ac41d0748b76e9e1f752ee047b818b97dfa80557b5",
+            "701281ea0b34b87cc59673fd128c87921b4c25f7e286f2f1476ac6f1f6114c7cbaf80bcd16086eab46c8ff5559d1c495ca0897de25da283e48b5e35d93396734",
+            "c1fa3fc2f4a468a4a5b723c387749bf8e77a156e71ebb92651bf9550211de17f02a609a87f35bc2e07d1101aeffbbf8f758ef461770dbbce1b7526371cb1cfb1",
+            "1e7cb6c25bb26291d79dd8ed705553a8b8216ab3ab65a163424f0b2555c259e02253623043181473cc1ddf7a1a883a320fee75b3699b0b4541b103ff8e37441c",
+            "369ae7de94623c92cc7e809c7198fe1ca6f4911449a12a781dce67f8a02b11dd633263107d9c44353066d8d6022696a0536f0ff6b89ef645e744b7779d5c72db",
+            "7bd6f905c91be945d96f87d9a85168c4468c1ef08c0b86084a76f06baca0b7ecd0971e3c84c603ccb83cdf8991e9d9e82e868b6005583c92ccfa4760395952d2",
+            "79a5a2f537184507ade0da1851f6e9e93076773b96bc9d494217c4551e8a74e52f4b19ae4f1e7afb17fe457a47084e1e1abcb1b10f981913f7facf1f3ef0c5cc",
+            "5aa160f2e5dea530f6e232d82d20b739ced5d6c64a626158ca164920ad6547ad54b4e06de8abe982cdcdc5474bd2f1cf4f497d944fae9439baf691a13d74e644",
+            "3dd150b1121476b03bbda8a8b3c095a3d2a9c3ef58e510c76929cf4572300d6994f6c4a6a7b912f675b855535d5de786b11c6e8495d58a8a36017b24c865e820",
+            "bb38aa09bbf9cb5551e4ae6ed6e3d5d3af8448b81a60b33f6f0fee5018def191d4b45d3f62ee8b089aa6c903fc0f0b580f8df7cff910f1a54965f01ecf6d9c10",
+            "1c31ceb236dee9985b62fd19748346f1f3f4bee4a20478d04b8466f327840bab4b8abe6b7a88c1376bafda8b843f5ba8f9b9511a7ede667097670cb706221e89",
+            "aea8732c8a150ea8c38b5aeca506b486c22b44b64342ac550d73730318e408765d6b7bfc6c33c6e5ef3446a21dc1b1bbcae936543a54ef70849148f3f71ca5d8",
+            "21b2bd7150b60d18a30a72da70a089d67e99e4c68c03c7fd5b51020994ee8bd382c6b0417acecba930f5de99217f55038dd2cb4b292becc8f22af7e365f9e858",
+            "28180f1f245db3935580770ca76db9582f4643d1324c7f3e607cea06830412f3af6ba1a3c79d4e85233d86887e1cf1a5"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","586e59b497232bbf1cbb339a37cc42e3","77ab3a43905a3ec865714609c5ef33dd","5f8cf3065cc5353e76e4ac4801e4c732","e58db004860657c209895edf3f971d64","4bb598a41b6c8b982749329d044f9bf6"],
+          "statesSha256": "647edf6a80b8fc4a9dcc5b3420972eb6f04f4c6318c33ba3c44150e28fbf6bc0",
+          "checksSha256": "1b5f21df1236ca98300dd8dee86ca2c7087f7ca449d9d298818f933a8baac066"
+        }
+      ],
+      "accessRows": {
+        "common": 24196,
+        "different": 13633,
+        "first": 46,
+        "onlyBase": 0,
+        "onlyOther": 0
+      }
+    },
+    "D1": {
+      "launch": {
+        "tree": "base",
+        "mode": "play",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","grn3","blueprintPrefs","blueprintPrefs","props0"],
+        "ceiling": 240,
+        "exitTick": 240,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "3a2ea141612df0f1e0ad1f2b3557a04e7ee2bdf0cd3717c16b0e19332577214d"
+      },
+      "record": {
+        "bytes": 3676,
+        "sha256": "3a2ea141612df0f1e0ad1f2b3557a04e7ee2bdf0cd3717c16b0e19332577214d",
+        "producer": "local",
+        "header": {
+          "bytes": 1802,
+          "sha256": "c4dba035eec0dad34aaceccb4c22fa82d3946318fddd1cd7f978260e14850047",
+          "options": "direct",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 7,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,false],
+            [1,"ARMY_2",1,1,3,"rush",0,false],
+            [2,"ARMY_17",1,1,5,"civilian",0,false],
+            [3,"NEUTRAL_CIVILIAN",1,1,5,"civilian",0,false]
+          ]
+        },
+        "advances": 247,
+        "opcodes": {
+          "0": 247,
+          "1": 1,
+          "3": 5,
+          "5": 1,
+          "11": 1
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [
+          ["cheatFlag",1096]
+        ],
+        "referencesResolved": 0,
+        "callbacks": [],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"137421254b381725cc665784980f4e5d"],
+          [100,100,0,"cbead2c4b3a1f43dc29d430eef222c5f"],
+          [150,150,0,"16f59f5bb5a93e671503371360423f18"],
+          [200,206,0,"4a200607f7a44772d9a2c5342dbad1c6"]
+        ],
+        "commandsSha256": "3bced8dc04dbd90a7d85dc0aff244eb03c1b6b76c4cc8562ec741128695710c0"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "base",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "3a2ea141612df0f1e0ad1f2b3557a04e7ee2bdf0cd3717c16b0e19332577214d",
+              "after": "3a2ea141612df0f1e0ad1f2b3557a04e7ee2bdf0cd3717c16b0e19332577214d"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 250,
+            "last": 249,
+            "desync": 0,
+            "digests": 5,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 25,
+              "map": 9644,
+              "open": 2,
+              "stat": 9751,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 14,
+            "probes": 8,
+            "content": 12,
+            "models": 4,
+            "ordered": "2b1efb4bb6aba5f4a18a20370192f2c85b3a4b23e13bf4d1e25971f14af4e683",
+            "sorted": "819b46435772eb603b4fe28891e97c3981d90b6e7b7d4cb5b3a8b5a9a34a2afb"
+          },
+          "view": {
+            "packets": 250,
+            "ownRows": 250,
+            "contacts": 0,
+            "commands": 1,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 249,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [
+              [0,"uel0001",48,16,128,12000,12000,1,0,0]
+            ],
+            "packetsSha256": "4e3b5b24ea019b3ba13fdd1ecc67ef62d646a8dbd5365607f4ab98773de8ee26",
+            "fileSha256": "4970811fa109d770b77124be18c1e90177ebec5e96066f4ef6199b7946c2b68b"
+          },
+          "states": [
+            "3931a4603477753af17c3269ed2bf50c38bdcce55e59318d8b50958d1633445d477643e481cff68dc8616595c128419dc25a46f196b2356d5b6fc3138ada707d",
+            "b47846908bc3eccda800e8fbe8033eddc4df6b92c9205cad709828e2bd5e2ad9ff9ad5d3d3374ee944737171513314b9261040e94984cd49738af4c44b71c119",
+            "d22820656fbe240509695dcfa80d49f965895929b8e7e769285a87679fefdf3904ee3fa30e1753a98ea5a2dfc2a9019990fe81b97f9fa809871d214136b61b79",
+            "9e0051a7b04474e95db280c2950826d9bd93e6f6065a8b496691a857dbf1098d793ec7071d53027dc0f9c292d012cced5585001c24ed945d768a10a8ef3ed0dc",
+            "c70ddb64b802e8be3891f2e6743c933921826927219d0a7d31d7a7a342741a2590e99348e270fbf35f1c037bb8f4c4a5ca7d1cce012abefd7c3a53076dcddba2",
+            "689eb5bc1a846bc4c1f9fe507c4d918b40e41371483303608f679f3ec70502352641bceb3a1d05bfb1afbd41a4ecd934506e3d0411ce11ed4d64e39bce128d4f",
+            "2c5b14282c3eb4800c878a489c461f9e3d38f7cc82573dabba6e9ae732cb5bcc01a0a729c5dc61522a47fdb29d89361a0814603cdcdc2f1444508351f33b02dd",
+            "68df83c5a5874848ed236d2cf59c26d3c254b1b4bb804e821dc7c87593a94cb5b6dd3e8920926e4ae39122c70f3f01bacb4a13a41f9186bdc5736237102c6303",
+            "0fdceb27b69d69a54a76b8b392f179b08c8eb48a973aecae4b08502787adc2a67fda0c698336c77f0e84324d4dd1c49f663f4d5e39d36a42294cc132e79e5aec",
+            "f74af8eab97f3ec730ac4d3227161ea8364af0a5e847e938424f8f1bb0ef4c26c40fac307e9c64cff5ddbcb4c8ead345cf2490f34fd1ffa0a9c22e0493358f44",
+            "de5c301724e4519de27bb484520be16d0f1461311d2d668b7343ea272c605a7947aecad05b1659e45a0a1ff295ab662066b9a6fdd3ffbafe33764c8b975adfa8",
+            "e2e7e984622be395c6beb059530db552cb851d257555d3f9b0bfdf9b7ec5f3f58836e7c713be48ba9c954219c3dd921d1b72b00d8499a4e34a20fd55205a38ce",
+            "ad9d4bca0fec05d0d053b62728830ce49dbe569ecdcb524622f67062984c74699d376549f3168c97ec4cbfa174d87ff4f523e03aa2f0389a294ad3313acb2401",
+            "7461335b79f6b22c47746e4dc1ff3d6f94d4a0d89ef3f325b688d29db81f4f6b98048838af5c5552df6b36153d79d14c2d8c7f44a9173d452587666202d327f6",
+            "ac2548843aa08e335147a3b63c43566012c040d4a1321b1cd6ac32858caa862d743fe7694a904b24180b530d90cca4310dd31dbf0caf28137dc49c3836420641",
+            "5a572b8bb05bb7efbf98b7e80baf64dab086cd45ec0f383c7cc3d702b1a1cd8a8977975385336be9b23e2d7692e1172cfda4f00317a79538ef475a45c4c80334",
+            "101b3505a8ab45923b567858d36881a2ec41a3ab6f27f5780790d4ff6c882703ebff5149f940e9e3377d966bb882a698bacd321c2b77e83e2e28cc95a7aecf0c",
+            "482756124441a0ca7ae3de528e5b581ddec8b39c18e2de1c6e27bbbfd1c69b530759171b3561dac9a7ce0beee7decf8e6109feb2cb11d73d2847c6b00051c277",
+            "30c257247c584e4940f934eb42bd5734264e6a79a9d446539d4831ac0016698e2e2d5e6b64f19061796195035019618f21029520fb16cb1c19d0ddafea527e37",
+            "9bb595c9ee6469f27bb10bdf70be4fd27841ff0a73aaf804510c1cc693076d3cb0b6ac813e9437c3c7d0d0fd7fbd95e9d4fcdccbc12102aa97e14714ef890d54",
+            "9c6de9dfcd895d6d1c0562dcc7490b3c278f7045f1eb1385011fe66dc5691134be5653391f152c785aa54c3f1577ed73d4c3eb0e28ab54432f7b0178ab896ddd",
+            "8637d6ebb3716557dd3574a605c5876bf97ad778f0936e381fca1b8ad9c77cdf16c3a4f857763f875a0c70a121134f92315e0041c78a7b47f8fbceedbc3561d3",
+            "5c068604edeb45cedbc381e7c3105984b188bd8fd642e7bb66b4f141c6717f422780cb2141ab64a545d7e3a27418e4dc232f067fdbea2d9cbf65fca10bfb45d8",
+            "e23fb7bff9e9968c4fb418eb40ca4dc4743e0206ae14450714e33949a6b568a5f11e3f6a7af3c8f7b11dbe0d2542c6cbaa6864b7cd2fdee28c1192c7044e8dfb",
+            "3e3db1af3136d3c3f6cafbea239b06788f0094d830bd25a6f49e4f862ef92096e25dc70da1279e2f80ae73f108ea3a7a5f8a374049e365c8edada8801bfcc3e6",
+            "66e7acb7fb7f517bf8646da92597cbb3f3951317f794a59ca743376494fb3fcab745f0b7d531aca07946d049626121b42492eadf04a8749d51aea661ac585354",
+            "d6ee2290571754073e02fb2f0071619f04c95d3da59e20b24260368ad18f0c23133e414921d1148031d044e1d6ad39dca6b088ffa9147a2598ddb4b6a27a04d4",
+            "9fa006ada517f15b62e4896e84b24be3a0d8b01e165fb3cd4e957a537680061b492b5908b32fe4f0dd11b65a7639cef7100832d2ef333c60b8e897de05ddefdf",
+            "1d70fc2832c863cd5894ccad186db71b12e47936d3bf8da088d1aa4514351f1bdcefd9a54e0dd3a03b8929d811ba4fb3cfd1ee89f8f5ff585a7a35b7a06f04c8",
+            "9ef27946f7f69fd7af234c91504acdc8633f3d10a91e4c63b69ab1d7f8276158fb666a365e9a466a4feab815bbee730dd26a6081978494eddf26bbc83937b759",
+            "d5ae56a2d611db1710d8e81b41210414445ee17fbbcbc2874ef80c978b52a965d6d88e6b3df338f36cff0d19d8f551fe4bf0b93d9b543e59a3315685f35f4724",
+            "8963683f944cfc35f63db66c6301e2f8"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","137421254b381725cc665784980f4e5d","cbead2c4b3a1f43dc29d430eef222c5f","16f59f5bb5a93e671503371360423f18","4a200607f7a44772d9a2c5342dbad1c6"],
+          "statesSha256": "b75f621ae9b828ca83b1e718066e0d8b67a73fee1948e96aba50b96a0cad9523",
+          "checksSha256": "f106305fa85f581f2177296f519e092c4630356338cd8717b8decc2f39e9f21e"
+        }
+      ]
+    },
+    "D2": {
+      "launch": {
+        "tree": "base",
+        "mode": "play",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","grn4","blueprintPrefs","blueprintPrefs","props0"],
+        "ceiling": 240,
+        "exitTick": 240,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "db2f5c98605168fe2130b639a5028ed892d4f57a58096d04aacdc81c2f98d412"
+      },
+      "record": {
+        "bytes": 3678,
+        "sha256": "db2f5c98605168fe2130b639a5028ed892d4f57a58096d04aacdc81c2f98d412",
+        "producer": "local",
+        "header": {
+          "bytes": 1804,
+          "sha256": "ebe0a78c3c2206f7aef316440cbd46a2d1ffd928a9ec88fa4973109071c9359f",
+          "options": "direct",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 8,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,false],
+            [1,"ARMY_2",1,1,4,"rush",0,false],
+            [2,"ARMY_17",1,1,5,"civilian",0,false],
+            [3,"NEUTRAL_CIVILIAN",1,1,5,"civilian",0,false]
+          ]
+        },
+        "advances": 247,
+        "opcodes": {
+          "0": 247,
+          "1": 1,
+          "3": 5,
+          "5": 1,
+          "11": 1
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [
+          ["cheatFlag",1096]
+        ],
+        "referencesResolved": 0,
+        "callbacks": [],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"19ced72d3d02bc515aa678b179a68ad2"],
+          [100,100,0,"7ef3b3c03a57183cf63756dcde75d3e2"],
+          [150,150,0,"40325257960b0174b18121920d4df563"],
+          [200,200,0,"d04ed078dc786a185ba7d646499b9f4e"]
+        ],
+        "commandsSha256": "3bced8dc04dbd90a7d85dc0aff244eb03c1b6b76c4cc8562ec741128695710c0"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "base",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "db2f5c98605168fe2130b639a5028ed892d4f57a58096d04aacdc81c2f98d412",
+              "after": "db2f5c98605168fe2130b639a5028ed892d4f57a58096d04aacdc81c2f98d412"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 250,
+            "last": 249,
+            "desync": 0,
+            "digests": 5,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 22,
+              "map": 9646,
+              "open": 2,
+              "stat": 9748,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 14,
+            "probes": 8,
+            "content": 12,
+            "models": 4,
+            "ordered": "ba036b55cfe9e0957a904f9c725a673bc100dbdb08cc49b985d7be0b330368c0",
+            "sorted": "83a6c9695b5cc339e56b070889eaff458a69960d312e6c23d86e8d780cf3c146"
+          },
+          "view": {
+            "packets": 250,
+            "ownRows": 250,
+            "contacts": 0,
+            "commands": 1,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 249,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [
+              [0,"uel0001",48,16,128,12000,12000,1,0,0]
+            ],
+            "packetsSha256": "4e3b5b24ea019b3ba13fdd1ecc67ef62d646a8dbd5365607f4ab98773de8ee26",
+            "fileSha256": "26c24ea844afe643f3aa27b63bd02cb2a65b3eb9736e6504a616edd4a0811791"
+          },
+          "states": [
+            "d4d06d6efab34530f7a524ef386ef9076034e491edbcefa3270e825c8536543bd4491f1ac4d4a69b366073cebfe745eb745c3c1d277f26bbbe1a803cd2899d0b",
+            "57cb26950b8e1c5baffc8f581ae93cabd9f2a9ce759ab17be5314a8d31a175eff1cc80eb50dc733fedf53fe935e79c8ff9f9c8b21665d85f071e137d83fcdcaf",
+            "20983859ea3e4bd345bd5febe788484f0c3606de08d13ebf799d8982f00d861ff4f71514a5c00b4f5589638cdad66fbf8f36b6cced47f7ef722bf81dba1635df",
+            "c55b62c548ef980f46ec98bcabafdf7f3b60c6d1dd398baf47754ea4e37535ab59ef5cd7b0c1189be8ef2799aa76384bf0a3a8506728db3b1a393feab13e2942",
+            "734e8c71f69570e051368b5d30a9686fab182c6c5ed980db70feb479e6aadf5b3bbc8039905f1509d5bef639ebb563b3a8dc805cce35afd36cbe0fbda4256134",
+            "949d6f6837b73c6a9563d4ab0602b22de73384564df735ee60c03b8a78739193cb69e62b5eade8c90d989c1d705fb1125da242a6ee8ac683a7f32ea4e9ccdcb1",
+            "c6e45c6c64e3a1ce8ed1dcb829bf4c383b8486444e46db0d9f309b69c4ca4e02c1ea89de0a00fb2495a0c6d7f5e2fa1c3440bfa7aca1c23aa02beae3bdb30ffb",
+            "6110535f48ae9356f004360f80102ed9976e1360365a255862503ce81c02f66f778e58b51c327440ae7f807f98b471b703e65e5e35a9ce43a071d6290b2ada51",
+            "b67a1a62ff681c17e646a9311be9a8d2a10e0875cf900a3715feac6f746fbb80d72f6e3b27f84c3a2ccd99efc0487135d97efd9abd6bd0ebf27e6d082d47807e",
+            "9a954c6ed3acd5be76f9caaf4010e276b4e4e29e0af73a6d9c693beb20532c6caeee6089b4342a9a86f27e85a3dd75b700294238ad50b1f99343b503e682ee52",
+            "1490c7c13cf250d4ebf012172b6222dbdcebeef13a0302eef8849bc895db319b8ab2fa92c8856039207210487dcf00aed468d139fa0c81efdce616efd756ee5a",
+            "64c795ca3ffbd5ecdf645e7d8a151b5c845d946ac42533102d8366785a1a66134c2b74cc18f4856f000323fc54249ca333d5123c56d9e1be8db52f5f6db3f8f8",
+            "25af05d91e8614cd9079ba1a3955d5c6722e75868366a9a34fc92eb30b1827e74b182ed58b2f2f466b0b55594687439ef6f4556eb433951f5cdb1c1f6afe3e0b",
+            "041a96807c7468852b663a36c1489a89ee076fffd9cb6ef00a078f422135d8c50f160e95e683a9ebfb5639111bd945765480422b5af524e49cdf14794036dfd0",
+            "35bd7fd2370c184e29b4a6e53460fae29342ead186921b21bc0e7f8f01b1122faae90aaee8276d11617bb879a0d6cac30b2a26fd7aab64aecb602e98801c0c0f",
+            "642a8524b0cd7f1aaef9ea3410e71220184a671e9fcd2e75d767048a8df5e890b11784e0f9758d8c6b03c9236fddf85262bd4ba7f5b43095d704f97eced70676",
+            "560f4052ba7641575b6b3a4ae5fa80c07d850720ce0b15c51d86a54f0754a8b995017a86cd5d375a5882619b6ad8c38e0f463b2a8d984b37eb4614418105b806",
+            "91de48ba16e25a0ba411b774460dcf03e5f24b2e6e1478a983242d475da8b159c11fe71cdcdbbc082bc434fca89ee4e05fb4cb5c11acee24a89fffd5d59e5f81",
+            "5f293b2a35fac7e08a7f13151f5ace52907b8952e0d280d6382b14104474409c8118662925159b98846aa33801be8c49333d310f6357e0452f45f1abb29b4ef9",
+            "5e3dd537ef588e478856779895f318c8deb55f7cce59af3d8978d77122375bd61c7cbe2ea1d1c462635fd86c878762ff38dfb2303ccb15b7683d800c08dcbcf2",
+            "6ee4c7abc009644013b7b0f9e9b10fc273859ed36592d020e91c0622d5978506b347f1d833fba86d33f613fc3ad59ef558728f43610ec2fada6d4f2bb9f084fb",
+            "bcb03e1ad096aa8e6881a61c8b7930914d1732ec7624d3c94c58851882af3aed9480a5500b1278fa9e79cadd0b52fcc40f236924ea4aaadeadc228174be7fa8d",
+            "4c348cec44bc0cbb35fd65fc14269672c9c79b84c46f10e2bdb46d4ef1f0627864b1f01652226c00068250ce79c6ea06f48300b65ff4eb9904aae7c97b679a7a",
+            "70c4e07a65c9c1cd4d5995676423af2ea2099579ea0525ca83358c87410907ef130fae515a04c49a6f1f04ff8fdb4bcdc6d3f7b9d3a6bb970f069e854e14248d",
+            "653f8c02816ea07a64be8e8f36a22b261fb8f5dd729e41ef26f678d06a8c2a94e6b4caed89080b360c0be2a1e2ff775cf7cc6953b1fe0401c9c91dd781c2d200",
+            "ec702b101f3f127a20fcbf5ac383a8219455792d0e6b0639fbd986480138bc14a1cd38a850c542f13cb823b590d44996b52c7b0305035fc88653843eb7d7ad5e",
+            "28e7d86179ff46f639661881d3920b79a5e0533f1879f9b300dccb7f8fb303fd292773c1120d040944f6742bf9f6806e73df1dc9a921c8b04b0099aacba6d062",
+            "b1a13b72710e334ae1f9522f3b4533cd31cadf6b3634cfa813e37af952a9d8c1e3a87f6bcf3c82dda8079d223aa567f1570a68d026d0cd1d05c48eb2124b8f7d",
+            "30496a240c8e4d00ad0c917abab1bed931dbfe29de114f096adfac2925929be1fd113942fff193d18200c1dd5273a455b8f49cf553d270cd8dbe446668ae0d6e",
+            "9a3239b7ee01159ae124916105430c1248d84c79ba683f42b7e7385af78d900290d84c1e5b9f2a8b802e57d30b1e916b98d48ec5ce204a4c54374d757f217c8b",
+            "3e8116e6345c8c5a6c1784f6fe339a1e93135098c5ba03a69e6e15b63b553347b81ba4c9de54537a2a0d95b75a4dfd10f091f372d3430b38a3c77069d723ea66",
+            "ea2311c22b1278e7f63db66c6301e2f8"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","19ced72d3d02bc515aa678b179a68ad2","7ef3b3c03a57183cf63756dcde75d3e2","40325257960b0174b18121920d4df563","d04ed078dc786a185ba7d646499b9f4e"],
+          "statesSha256": "1bcd7649638b4032d296e115053d9c35c7b99c64c38b217b6874b6566ecb7526",
+          "checksSha256": "22ba355a9c047b68e3a8dd2b6e38c91a59d0df1b6f0e9035ce910c7cabc468b6"
+        }
+      ]
+    },
+    "D3": {
+      "launch": {
+        "tree": "base",
+        "mode": "play",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","grn3","blueprintPrefs","blueprintPrefs","props0"],
+        "ceiling": 240,
+        "exitTick": 240,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "12c751e567162567cfd52dfcc019c4b04b0d82f95dc7b5e453336b313e82a0d8"
+      },
+      "record": {
+        "bytes": 3676,
+        "sha256": "12c751e567162567cfd52dfcc019c4b04b0d82f95dc7b5e453336b313e82a0d8",
+        "producer": "local",
+        "header": {
+          "bytes": 1802,
+          "sha256": "b6d6343cd1046a157d7848c60e4153fa17a89a3abec52e3d8b53d3705a2ab3cb",
+          "options": "direct",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 9,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,false],
+            [1,"ARMY_2",1,1,3,"rush",0,false],
+            [2,"ARMY_17",1,1,5,"civilian",0,false],
+            [3,"NEUTRAL_CIVILIAN",1,1,5,"civilian",0,false]
+          ]
+        },
+        "advances": 247,
+        "opcodes": {
+          "0": 247,
+          "1": 1,
+          "3": 5,
+          "5": 1,
+          "11": 1
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [
+          ["cheatFlag",1096]
+        ],
+        "referencesResolved": 0,
+        "callbacks": [],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"137421254b381725cc665784980f4e5d"],
+          [100,100,0,"cbead2c4b3a1f43dc29d430eef222c5f"],
+          [150,150,0,"16f59f5bb5a93e671503371360423f18"],
+          [200,200,0,"4a200607f7a44772d9a2c5342dbad1c6"]
+        ],
+        "commandsSha256": "3bced8dc04dbd90a7d85dc0aff244eb03c1b6b76c4cc8562ec741128695710c0"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "base",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "after": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "12c751e567162567cfd52dfcc019c4b04b0d82f95dc7b5e453336b313e82a0d8",
+              "after": "12c751e567162567cfd52dfcc019c4b04b0d82f95dc7b5e453336b313e82a0d8"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 250,
+            "last": 249,
+            "desync": 0,
+            "digests": 5,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 25,
+              "map": 9644,
+              "open": 2,
+              "stat": 9751,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 14,
+            "probes": 8,
+            "content": 12,
+            "models": 4,
+            "ordered": "30b4289160ed9098dd8bd2e051aa2f140f99d95743bae67a1f81132d8e210ecb",
+            "sorted": "819b46435772eb603b4fe28891e97c3981d90b6e7b7d4cb5b3a8b5a9a34a2afb"
+          },
+          "view": {
+            "packets": 250,
+            "ownRows": 250,
+            "contacts": 0,
+            "commands": 1,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 249,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [
+              [0,"uel0001",48,16,128,12000,12000,1,0,0]
+            ],
+            "packetsSha256": "4e3b5b24ea019b3ba13fdd1ecc67ef62d646a8dbd5365607f4ab98773de8ee26",
+            "fileSha256": "cf2f580874a72b9d46af381801dce7969d7dd6a369298c3e812cd5a3b9c7e0d5"
+          },
+          "states": [
+            "3931a4603477753af17c3269ed2bf50c38bdcce55e59318d8b50958d1633445d477643e481cff68dc8616595c128419dc25a46f196b2356d5b6fc3138ada707d",
+            "b47846908bc3eccda800e8fbe8033eddc4df6b92c9205cad709828e2bd5e2ad9ff9ad5d3d3374ee944737171513314b9261040e94984cd49738af4c44b71c119",
+            "d22820656fbe240509695dcfa80d49f965895929b8e7e769285a87679fefdf3904ee3fa30e1753a98ea5a2dfc2a9019990fe81b97f9fa809871d214136b61b79",
+            "9e0051a7b04474e95db280c2950826d9bd93e6f6065a8b496691a857dbf1098d793ec7071d53027dc0f9c292d012cced5585001c24ed945d768a10a8ef3ed0dc",
+            "c70ddb64b802e8be3891f2e6743c933921826927219d0a7d31d7a7a342741a2590e99348e270fbf35f1c037bb8f4c4a5ca7d1cce012abefd7c3a53076dcddba2",
+            "689eb5bc1a846bc4c1f9fe507c4d918b40e41371483303608f679f3ec70502352641bceb3a1d05bfb1afbd41a4ecd934506e3d0411ce11ed4d64e39bce128d4f",
+            "2c5b14282c3eb4800c878a489c461f9e3d38f7cc82573dabba6e9ae732cb5bcc01a0a729c5dc61522a47fdb29d89361a0814603cdcdc2f1444508351f33b02dd",
+            "68df83c5a5874848ed236d2cf59c26d3c254b1b4bb804e821dc7c87593a94cb5b6dd3e8920926e4ae39122c70f3f01bacb4a13a41f9186bdc5736237102c6303",
+            "0fdceb27b69d69a54a76b8b392f179b08c8eb48a973aecae4b08502787adc2a67fda0c698336c77f0e84324d4dd1c49f663f4d5e39d36a42294cc132e79e5aec",
+            "f74af8eab97f3ec730ac4d3227161ea8364af0a5e847e938424f8f1bb0ef4c26c40fac307e9c64cff5ddbcb4c8ead345cf2490f34fd1ffa0a9c22e0493358f44",
+            "de5c301724e4519de27bb484520be16d0f1461311d2d668b7343ea272c605a7947aecad05b1659e45a0a1ff295ab662066b9a6fdd3ffbafe33764c8b975adfa8",
+            "e2e7e984622be395c6beb059530db552cb851d257555d3f9b0bfdf9b7ec5f3f58836e7c713be48ba9c954219c3dd921d1b72b00d8499a4e34a20fd55205a38ce",
+            "ad9d4bca0fec05d0d053b62728830ce49dbe569ecdcb524622f67062984c74699d376549f3168c97ec4cbfa174d87ff4f523e03aa2f0389a294ad3313acb2401",
+            "7461335b79f6b22c47746e4dc1ff3d6f94d4a0d89ef3f325b688d29db81f4f6b98048838af5c5552df6b36153d79d14c2d8c7f44a9173d452587666202d327f6",
+            "ac2548843aa08e335147a3b63c43566012c040d4a1321b1cd6ac32858caa862d743fe7694a904b24180b530d90cca4310dd31dbf0caf28137dc49c3836420641",
+            "5a572b8bb05bb7efbf98b7e80baf64dab086cd45ec0f383c7cc3d702b1a1cd8a8977975385336be9b23e2d7692e1172cfda4f00317a79538ef475a45c4c80334",
+            "101b3505a8ab45923b567858d36881a2ec41a3ab6f27f5780790d4ff6c882703ebff5149f940e9e3377d966bb882a698bacd321c2b77e83e2e28cc95a7aecf0c",
+            "482756124441a0ca7ae3de528e5b581ddec8b39c18e2de1c6e27bbbfd1c69b530759171b3561dac9a7ce0beee7decf8e6109feb2cb11d73d2847c6b00051c277",
+            "30c257247c584e4940f934eb42bd5734264e6a79a9d446539d4831ac0016698e2e2d5e6b64f19061796195035019618f21029520fb16cb1c19d0ddafea527e37",
+            "9bb595c9ee6469f27bb10bdf70be4fd27841ff0a73aaf804510c1cc693076d3cb0b6ac813e9437c3c7d0d0fd7fbd95e9d4fcdccbc12102aa97e14714ef890d54",
+            "9c6de9dfcd895d6d1c0562dcc7490b3c278f7045f1eb1385011fe66dc5691134be5653391f152c785aa54c3f1577ed73d4c3eb0e28ab54432f7b0178ab896ddd",
+            "8637d6ebb3716557dd3574a605c5876bf97ad778f0936e381fca1b8ad9c77cdf16c3a4f857763f875a0c70a121134f92315e0041c78a7b47f8fbceedbc3561d3",
+            "5c068604edeb45cedbc381e7c3105984b188bd8fd642e7bb66b4f141c6717f422780cb2141ab64a545d7e3a27418e4dc232f067fdbea2d9cbf65fca10bfb45d8",
+            "e23fb7bff9e9968c4fb418eb40ca4dc4743e0206ae14450714e33949a6b568a5f11e3f6a7af3c8f7b11dbe0d2542c6cbaa6864b7cd2fdee28c1192c7044e8dfb",
+            "3e3db1af3136d3c3f6cafbea239b06788f0094d830bd25a6f49e4f862ef92096e25dc70da1279e2f80ae73f108ea3a7a5f8a374049e365c8edada8801bfcc3e6",
+            "66e7acb7fb7f517bf8646da92597cbb3f3951317f794a59ca743376494fb3fcab745f0b7d531aca07946d049626121b42492eadf04a8749d51aea661ac585354",
+            "d6ee2290571754073e02fb2f0071619f04c95d3da59e20b24260368ad18f0c23133e414921d1148031d044e1d6ad39dca6b088ffa9147a2598ddb4b6a27a04d4",
+            "9fa006ada517f15b62e4896e84b24be3a0d8b01e165fb3cd4e957a537680061b492b5908b32fe4f0dd11b65a7639cef7100832d2ef333c60b8e897de05ddefdf",
+            "1d70fc2832c863cd5894ccad186db71b12e47936d3bf8da088d1aa4514351f1bdcefd9a54e0dd3a03b8929d811ba4fb3cfd1ee89f8f5ff585a7a35b7a06f04c8",
+            "9ef27946f7f69fd7af234c91504acdc8633f3d10a91e4c63b69ab1d7f8276158fb666a365e9a466a4feab815bbee730dd26a6081978494eddf26bbc83937b759",
+            "d5ae56a2d611db1710d8e81b41210414445ee17fbbcbc2874ef80c978b52a965d6d88e6b3df338f36cff0d19d8f551fe4bf0b93d9b543e59a3315685f35f4724",
+            "d968fdb33df1a0fcf63db66c6301e2f8"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","137421254b381725cc665784980f4e5d","cbead2c4b3a1f43dc29d430eef222c5f","16f59f5bb5a93e671503371360423f18","4a200607f7a44772d9a2c5342dbad1c6"],
+          "statesSha256": "4dc96824bb7b81ec5e65e5d77148d9486f4ffbaa40608a5ea78385888f16e33b",
+          "checksSha256": "f106305fa85f581f2177296f519e092c4630356338cd8717b8decc2f39e9f21e"
+        }
+      ]
+    },
+    "F1": {
+      "launch": {
+        "tree": "duel",
+        "mode": "play",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","blueprintPrefs","blueprintPrefs","props0"],
+        "setup": "s1010000017301110511020101010208020101020301010101010101020101010101010101111101060501",
+        "ceiling": 240,
+        "exitTick": 240,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff"
+      },
+      "record": {
+        "bytes": 3733,
+        "sha256": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff",
+        "producer": "skirmish",
+        "header": {
+          "bytes": 1859,
+          "sha256": "a3cb5fe3887fae3ecfb29b837a09397f62c7d60e3eade4e77199ae1549b92df2",
+          "options": "custom",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 6,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,true],
+            [1,"ARMY_2",2,1,1,"rush",0,true]
+          ]
+        },
+        "advances": 247,
+        "opcodes": {
+          "0": 247,
+          "1": 1,
+          "3": 5,
+          "5": 1,
+          "11": 1
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [],
+        "referencesResolved": 0,
+        "callbacks": [],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"586e59b497232bbf1cbb339a37cc42e3"],
+          [100,100,0,"77ab3a43905a3ec865714609c5ef33dd"],
+          [150,150,0,"5f8cf3065cc5353e76e4ac4801e4c732"],
+          [200,200,0,"bf057d1e23840cc3741ac3130829dce8"]
+        ],
+        "commandsSha256": "3bced8dc04dbd90a7d85dc0aff244eb03c1b6b76c4cc8562ec741128695710c0"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "duel",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff",
+              "after": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 250,
+            "last": 249,
+            "desync": 0,
+            "digests": 5,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 22,
+              "map": 9599,
+              "open": 2,
+              "stat": 9704,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 14,
+            "probes": 8,
+            "content": 12,
+            "models": 4,
+            "ordered": "7dad4a6250184db0aadcbe31ef979f9dec9ed12949c2f6766c3951dbcdeb31ec",
+            "sorted": "d5d5687fd78d317089c4b7d404807bbb1d344816cbb5ba34b5195fab9aa016a9"
+          },
+          "view": {
+            "packets": 250,
+            "ownRows": 250,
+            "contacts": 0,
+            "commands": 1,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 249,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [
+              [0,"uel0001",48,16,128,12000,12000,1,0,0]
+            ],
+            "packetsSha256": "4e3b5b24ea019b3ba13fdd1ecc67ef62d646a8dbd5365607f4ab98773de8ee26",
+            "fileSha256": "0579b31b1874d0a22db2242488cac9dbe92a42f4a102dc0f76d3c21aa30020d5"
+          },
+          "states": [
+            "4e16d0c81b8070c19312ff35d969ed171b5ec1150c7ebe23fc183f7dcc5a92bbc08898f4cda82b1b6644945fd65ea86bff38aeed0c07f53b459feaf1bcf8d58b",
+            "1b2e5619f362c2db99a227cb32a3ff2bfa9d5df4df548dfbd9ee88ca27ac9c38e3626031c8d50bbfbc161cb26ade350f7a4b0905e0e9d2dfed80ab252e08d52f",
+            "a7c86cfaa719449fc50e404ce23fb0cf960789ab40ee2f3fcf72d302debfaa9fe8465098c32a33cf0062331d1475a03f38fe5a8f4f79806f8373c8a4d5fa445f",
+            "a70640fc569b008f9dbfaec1ded6afffe5822da73f7b442f17f05b6a2394382b544de0ca027d1d1b064e40966f5f02cbc33a5fcc0488d9bb63f2052ed296c827",
+            "25879ca678bcb5f71a91dc3b6a4571cfcc25f90d1dff7cdb640ab54310499a1f722735864e4a23afb3397a2035845b5310939178db92da53169913f62f15ad9b",
+            "04478b139ef4f6c32b8474059c03fdffddc3f6b9d0dbb6b72aa52b06dc087a0f69b3e5c6789fac0bd6bf5b6b592efddbeab697042c3be4a7ec500db3cb4462df",
+            "359cb33357778937c4a991f60c1151ffd4a9d79e80d305e3cd4fef402ad944c2cafd20b9eee56b55b448b51932b5f9f5c3ca92067b6cb2253555c6cc206fe451",
+            "18519f176ea803ed9e07b3ddb6e494891173d1d889ad6fed050fcfb9c2c84bd1ff93f4c88fc711099d7776c09d85f881d06be58272965851ba704a3044573402",
+            "49fd7d6b7759a6bf31480d73a14056675baa26ddabe4daad1c30e070cbe9835412ef407cc06f84567670003ff1aa3b60500ce9678c5811ab052c4abd7c763cf0",
+            "9562516ffcf98726790c2d70e07e1f6221275ddf64368b5ec88591fc29620e0b7e42f13b17f2ce2fde30e34aff946af9c1c1a20904976def70b81d224406b5dc",
+            "e096443ad563ed84b3953b9361dc583e024ce9ea2a6593a3e68369dd88dc1617c7da41d732711a9bcd97e96fc88e2e38bdb70f149b6864c86fc94cc34b4dd42d",
+            "4a4433f68c7adfb713c67acf1ce6e9157c0c06e3a2e1d65968acba1887d4264dcd38c28e52974349d45ff0320245a379e924df50dbb30564ba01e4ffaea88f1d",
+            "356d4bb8fca10e45efa2ded2a033a598b53123de9be31537479805e408623dddf42f68fc6686686b1132ffda6a869e10781367eb0f6ca7df7e48a71b46b6f493",
+            "f42e9ab249c693ce26d0ceeb7f6ecda1bc85410d1913af4d26348ed81c39ea1326bd33293a31eb65705640dd0a3ef67f7be7d506005f920f3803ddd91ebfe86d",
+            "b92e089f91552cf1e741ffa9085bab8572d308f208032b525356c566c94072505c6c48a6b369210cd211049daa1e0865137b7be5bce0fbf75694a76687af418d",
+            "9228f8dd2d65bc2e5cf1e95b81ff79c0a334277b6d76dfb82a3a278db4d93562850a40adf52a01932e9dbf4e29c442adeb2fb2ad53e15e31fb1e9aea5ddaf1db",
+            "0b0af76d855d5360b68b31cb70fdcd3accc55419fc738f7f92ec2fff2772cfee82481463358964aaed9cc72881d6e3587a4c7f65883b57460eca0793d52898f0",
+            "7d73fa6a436a3bb161af5c471557a7549f595d9c663645ced008f6dfa2d894dfd0e2a6fbc75a7952715b50b7f4e16cec643513fb9a6999ff92563420ecc65676",
+            "a93b4cca7a8a53250598b45676058b82552ded7262fc57d962b9b969e4a877289b5fac17991cdfaa1c32d011f806fb35eec8f86cbc857a29242fb7a88e23b560",
+            "c80a418114824f62b09502845943ece6a77ce483cd0ed0ae2a1cf5dd9ecfd5c13ccd20c23c7a32ba73a64262ca32b5dce5c99ae6063646629757627b58d9df23",
+            "afe963a818649757bd5179604961036b9dbf1ba34c48050950f9b1262f25b21166a73e2e18333e31316bc8cae2081484e1c40c9fe2cc5d63cf2205528fd32036",
+            "53edeb5dea3401128bf7c3ff2657a4bc841cdacb370d9c98b54ee4ced4dbe508eb678d6e09c0b64836d5fce8f0adc3267fc127fd9568286399e7ffb580b6f6ec",
+            "41cc9be7d66e2cf44e1377a4a2d1125709a995fe9f1fd98fb57a4b4333efaed1ba6e79933ca3324aa0c669a9dd0799fd2b816139888dca1699648f95c5608b10",
+            "e6455d095fffd460356972c6c1de6a6f314176c931386da7d9c3595c1f863ea33e8cd400a5794af977daec0274de2e89f9499d66bda54ab55bbd7622ce40ee7d",
+            "7c600cd9e9879924402e079c231facf041bce462f620de81805510f444be5bdbea52000eb785306fa2a499fc8ab03f88454d8b126b4a0cb6a93da844572097df",
+            "4a9a381d3eec088d4aeff80e0dc2fee7686830488b879e5f6b43c7b0f27e3a04fdf1a28794461de051d4185f09593ea4b66f15b7e4e5f205a5e80d923c1890f9",
+            "3742ddfec2ea816e5a95226a06da9afc9b9b2b9560cad95ec0a791e37ad1b01a50ab075d485bcfb7c03ecc7ff870ca928ed20fef8961170de18bda5925697323",
+            "a86e65367a988100a1cae5b40ac416ab86955044a94668e5ebc2c66cf1cef98a2340d6e285b21ccb83f4134e81c8753a54e7723144c5b49c6ea8ab3d0f5c2177",
+            "ca5585748ac5ad9fa5b80aafee153dc23442da323ce893db7ddd865b2c261b044c5afba846e88d0daf377ffee560383caf1715558dcf5dac3515d7081d486baf",
+            "448a47559df98979bea5c832b4a5a5bb32f3eceee494a6df3f03b909d01218c225999ae41f70b6b2b9f448192d21e64804c8e39e4671f9a616279f524633df71",
+            "7020205a69e4bdad338352da9bfd31673e89ef7424c90d5af20efb28c65d38f9f9bb4de8afe787db3a5c05fb02d0f3e80f2b3b9d81563ea41ed1504a4d9c4829",
+            "5a1e2432f404cfa5967ec5c68235e86c"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","586e59b497232bbf1cbb339a37cc42e3","77ab3a43905a3ec865714609c5ef33dd","5f8cf3065cc5353e76e4ac4801e4c732","bf057d1e23840cc3741ac3130829dce8"],
+          "statesSha256": "846b97bd6443ff7f5d6b1333d448ecb9014acc5f8c61a85a83bc26c367a4968f",
+          "checksSha256": "aa256bc004e2e1cc806f0c6ebbd43c0ea0ce365fd5817d1ce21f48042cfa4e3d"
+        }
+      ]
+    },
+    "F2": {
+      "launch": {
+        "tree": "duel",
+        "mode": "play",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","blueprintPrefs","blueprintPrefs","props0"],
+        "setup": "s1010000017301110511020101010208020101020301010101010101020101010101010101111101060501",
+        "ceiling": 240,
+        "exitTick": 240,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff"
+      },
+      "record": {
+        "bytes": 3733,
+        "sha256": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff",
+        "producer": "skirmish",
+        "header": {
+          "bytes": 1859,
+          "sha256": "a3cb5fe3887fae3ecfb29b837a09397f62c7d60e3eade4e77199ae1549b92df2",
+          "options": "custom",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 6,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,true],
+            [1,"ARMY_2",2,1,1,"rush",0,true]
+          ]
+        },
+        "advances": 247,
+        "opcodes": {
+          "0": 247,
+          "1": 1,
+          "3": 5,
+          "5": 1,
+          "11": 1
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [],
+        "referencesResolved": 0,
+        "callbacks": [],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"586e59b497232bbf1cbb339a37cc42e3"],
+          [100,100,0,"77ab3a43905a3ec865714609c5ef33dd"],
+          [150,150,0,"5f8cf3065cc5353e76e4ac4801e4c732"],
+          [200,200,0,"bf057d1e23840cc3741ac3130829dce8"]
+        ],
+        "commandsSha256": "3bced8dc04dbd90a7d85dc0aff244eb03c1b6b76c4cc8562ec741128695710c0"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "duel",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff",
+              "after": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 250,
+            "last": 249,
+            "desync": 0,
+            "digests": 5,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 22,
+              "map": 9599,
+              "open": 2,
+              "stat": 9705,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 14,
+            "probes": 8,
+            "content": 12,
+            "models": 4,
+            "ordered": "8eb7aadb14f7957cceef94706a0d84b3453ba2a0f8067c39ed8bee2160b6b598",
+            "sorted": "fb9c0ebd3ab68b584f2f32654e5e1be3f97b88315cb9ea2cff189d1c1dd1adf9"
+          },
+          "view": {
+            "packets": 250,
+            "ownRows": 250,
+            "contacts": 0,
+            "commands": 1,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 249,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [
+              [0,"uel0001",48,16,128,12000,12000,1,0,0]
+            ],
+            "packetsSha256": "4e3b5b24ea019b3ba13fdd1ecc67ef62d646a8dbd5365607f4ab98773de8ee26",
+            "fileSha256": "fed9b57e7f10056be939ded4b23834792ec861314fa9240b1b9e1cfed0b96918"
+          },
+          "states": [
+            "4e16d0c81b8070c19312ff35d969ed171b5ec1150c7ebe23fc183f7dcc5a92bbc08898f4cda82b1b6644945fd65ea86bff38aeed0c07f53b459feaf1bcf8d58b",
+            "1b2e5619f362c2db99a227cb32a3ff2bfa9d5df4df548dfbd9ee88ca27ac9c38e3626031c8d50bbfbc161cb26ade350f7a4b0905e0e9d2dfed80ab252e08d52f",
+            "a7c86cfaa719449fc50e404ce23fb0cf960789ab40ee2f3fcf72d302debfaa9fe8465098c32a33cf0062331d1475a03f38fe5a8f4f79806f8373c8a4d5fa445f",
+            "a70640fc569b008f9dbfaec1ded6afffe5822da73f7b442f17f05b6a2394382b544de0ca027d1d1b064e40966f5f02cbc33a5fcc0488d9bb63f2052ed296c827",
+            "25879ca678bcb5f71a91dc3b6a4571cfcc25f90d1dff7cdb640ab54310499a1f722735864e4a23afb3397a2035845b5310939178db92da53169913f62f15ad9b",
+            "04478b139ef4f6c32b8474059c03fdffddc3f6b9d0dbb6b72aa52b06dc087a0f69b3e5c6789fac0bd6bf5b6b592efddbeab697042c3be4a7ec500db3cb4462df",
+            "359cb33357778937c4a991f60c1151ffd4a9d79e80d305e3cd4fef402ad944c2cafd20b9eee56b55b448b51932b5f9f5c3ca92067b6cb2253555c6cc206fe451",
+            "18519f176ea803ed9e07b3ddb6e494891173d1d889ad6fed050fcfb9c2c84bd1ff93f4c88fc711099d7776c09d85f881d06be58272965851ba704a3044573402",
+            "49fd7d6b7759a6bf31480d73a14056675baa26ddabe4daad1c30e070cbe9835412ef407cc06f84567670003ff1aa3b60500ce9678c5811ab052c4abd7c763cf0",
+            "9562516ffcf98726790c2d70e07e1f6221275ddf64368b5ec88591fc29620e0b7e42f13b17f2ce2fde30e34aff946af9c1c1a20904976def70b81d224406b5dc",
+            "e096443ad563ed84b3953b9361dc583e024ce9ea2a6593a3e68369dd88dc1617c7da41d732711a9bcd97e96fc88e2e38bdb70f149b6864c86fc94cc34b4dd42d",
+            "4a4433f68c7adfb713c67acf1ce6e9157c0c06e3a2e1d65968acba1887d4264dcd38c28e52974349d45ff0320245a379e924df50dbb30564ba01e4ffaea88f1d",
+            "356d4bb8fca10e45efa2ded2a033a598b53123de9be31537479805e408623dddf42f68fc6686686b1132ffda6a869e10781367eb0f6ca7df7e48a71b46b6f493",
+            "f42e9ab249c693ce26d0ceeb7f6ecda1bc85410d1913af4d26348ed81c39ea1326bd33293a31eb65705640dd0a3ef67f7be7d506005f920f3803ddd91ebfe86d",
+            "b92e089f91552cf1e741ffa9085bab8572d308f208032b525356c566c94072505c6c48a6b369210cd211049daa1e0865137b7be5bce0fbf75694a76687af418d",
+            "9228f8dd2d65bc2e5cf1e95b81ff79c0a334277b6d76dfb82a3a278db4d93562850a40adf52a01932e9dbf4e29c442adeb2fb2ad53e15e31fb1e9aea5ddaf1db",
+            "0b0af76d855d5360b68b31cb70fdcd3accc55419fc738f7f92ec2fff2772cfee82481463358964aaed9cc72881d6e3587a4c7f65883b57460eca0793d52898f0",
+            "7d73fa6a436a3bb161af5c471557a7549f595d9c663645ced008f6dfa2d894dfd0e2a6fbc75a7952715b50b7f4e16cec643513fb9a6999ff92563420ecc65676",
+            "a93b4cca7a8a53250598b45676058b82552ded7262fc57d962b9b969e4a877289b5fac17991cdfaa1c32d011f806fb35eec8f86cbc857a29242fb7a88e23b560",
+            "c80a418114824f62b09502845943ece6a77ce483cd0ed0ae2a1cf5dd9ecfd5c13ccd20c23c7a32ba73a64262ca32b5dce5c99ae6063646629757627b58d9df23",
+            "afe963a818649757bd5179604961036b9dbf1ba34c48050950f9b1262f25b21166a73e2e18333e31316bc8cae2081484e1c40c9fe2cc5d63cf2205528fd32036",
+            "53edeb5dea3401128bf7c3ff2657a4bc841cdacb370d9c98b54ee4ced4dbe508eb678d6e09c0b64836d5fce8f0adc3267fc127fd9568286399e7ffb580b6f6ec",
+            "41cc9be7d66e2cf44e1377a4a2d1125709a995fe9f1fd98fb57a4b4333efaed1ba6e79933ca3324aa0c669a9dd0799fd2b816139888dca1699648f95c5608b10",
+            "e6455d095fffd460356972c6c1de6a6f314176c931386da7d9c3595c1f863ea33e8cd400a5794af977daec0274de2e89f9499d66bda54ab55bbd7622ce40ee7d",
+            "7c600cd9e9879924402e079c231facf041bce462f620de81805510f444be5bdbea52000eb785306fa2a499fc8ab03f88454d8b126b4a0cb6a93da844572097df",
+            "4a9a381d3eec088d4aeff80e0dc2fee7686830488b879e5f6b43c7b0f27e3a04fdf1a28794461de051d4185f09593ea4b66f15b7e4e5f205a5e80d923c1890f9",
+            "3742ddfec2ea816e5a95226a06da9afc9b9b2b9560cad95ec0a791e37ad1b01a50ab075d485bcfb7c03ecc7ff870ca928ed20fef8961170de18bda5925697323",
+            "a86e65367a988100a1cae5b40ac416ab86955044a94668e5ebc2c66cf1cef98a2340d6e285b21ccb83f4134e81c8753a54e7723144c5b49c6ea8ab3d0f5c2177",
+            "ca5585748ac5ad9fa5b80aafee153dc23442da323ce893db7ddd865b2c261b044c5afba846e88d0daf377ffee560383caf1715558dcf5dac3515d7081d486baf",
+            "448a47559df98979bea5c832b4a5a5bb32f3eceee494a6df3f03b909d01218c225999ae41f70b6b2b9f448192d21e64804c8e39e4671f9a616279f524633df71",
+            "7020205a69e4bdad338352da9bfd31673e89ef7424c90d5af20efb28c65d38f9f9bb4de8afe787db3a5c05fb02d0f3e80f2b3b9d81563ea41ed1504a4d9c4829",
+            "5a1e2432f404cfa5967ec5c68235e86c"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","586e59b497232bbf1cbb339a37cc42e3","77ab3a43905a3ec865714609c5ef33dd","5f8cf3065cc5353e76e4ac4801e4c732","bf057d1e23840cc3741ac3130829dce8"],
+          "statesSha256": "846b97bd6443ff7f5d6b1333d448ecb9014acc5f8c61a85a83bc26c367a4968f",
+          "checksSha256": "aa256bc004e2e1cc806f0c6ebbd43c0ea0ce365fd5817d1ce21f48042cfa4e3d"
+        }
+      ]
+    },
+    "F3": {
+      "launch": {
+        "tree": "duel",
+        "mode": "play",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","blueprintPrefs","blueprintPrefs","props0"],
+        "setup": "s1010000017301110511020101010208020101020301010101010101020101010101010101111101060501",
+        "ceiling": 240,
+        "exitTick": 240,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff"
+      },
+      "record": {
+        "bytes": 3733,
+        "sha256": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff",
+        "producer": "skirmish",
+        "header": {
+          "bytes": 1859,
+          "sha256": "a3cb5fe3887fae3ecfb29b837a09397f62c7d60e3eade4e77199ae1549b92df2",
+          "options": "custom",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 6,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,true],
+            [1,"ARMY_2",2,1,1,"rush",0,true]
+          ]
+        },
+        "advances": 247,
+        "opcodes": {
+          "0": 247,
+          "1": 1,
+          "3": 5,
+          "5": 1,
+          "11": 1
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [],
+        "referencesResolved": 0,
+        "callbacks": [],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"586e59b497232bbf1cbb339a37cc42e3"],
+          [100,100,0,"77ab3a43905a3ec865714609c5ef33dd"],
+          [150,150,0,"5f8cf3065cc5353e76e4ac4801e4c732"],
+          [200,200,0,"bf057d1e23840cc3741ac3130829dce8"]
+        ],
+        "commandsSha256": "3bced8dc04dbd90a7d85dc0aff244eb03c1b6b76c4cc8562ec741128695710c0"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "duel",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff",
+              "after": "ec0513f26fc695c4cadfb79b32725116d13b89abbe9932b42eeb18504423efff"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 250,
+            "last": 249,
+            "desync": 0,
+            "digests": 5,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 22,
+              "map": 9599,
+              "open": 2,
+              "stat": 9704,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 14,
+            "probes": 8,
+            "content": 12,
+            "models": 4,
+            "ordered": "532913bf5860c03f5226b5461758e756dbda122d8204f13042d5a3c938cfe95f",
+            "sorted": "d5d5687fd78d317089c4b7d404807bbb1d344816cbb5ba34b5195fab9aa016a9"
+          },
+          "view": {
+            "packets": 250,
+            "ownRows": 250,
+            "contacts": 0,
+            "commands": 1,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 249,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [
+              [0,"uel0001",48,16,128,12000,12000,1,0,0]
+            ],
+            "packetsSha256": "4e3b5b24ea019b3ba13fdd1ecc67ef62d646a8dbd5365607f4ab98773de8ee26",
+            "fileSha256": "6f63e4fdd4d7e827a121b8dfdaff1cfda31893ebc67526aedf2dade66d6b8bff"
+          },
+          "states": [
+            "4e16d0c81b8070c19312ff35d969ed171b5ec1150c7ebe23fc183f7dcc5a92bbc08898f4cda82b1b6644945fd65ea86bff38aeed0c07f53b459feaf1bcf8d58b",
+            "1b2e5619f362c2db99a227cb32a3ff2bfa9d5df4df548dfbd9ee88ca27ac9c38e3626031c8d50bbfbc161cb26ade350f7a4b0905e0e9d2dfed80ab252e08d52f",
+            "a7c86cfaa719449fc50e404ce23fb0cf960789ab40ee2f3fcf72d302debfaa9fe8465098c32a33cf0062331d1475a03f38fe5a8f4f79806f8373c8a4d5fa445f",
+            "a70640fc569b008f9dbfaec1ded6afffe5822da73f7b442f17f05b6a2394382b544de0ca027d1d1b064e40966f5f02cbc33a5fcc0488d9bb63f2052ed296c827",
+            "25879ca678bcb5f71a91dc3b6a4571cfcc25f90d1dff7cdb640ab54310499a1f722735864e4a23afb3397a2035845b5310939178db92da53169913f62f15ad9b",
+            "04478b139ef4f6c32b8474059c03fdffddc3f6b9d0dbb6b72aa52b06dc087a0f69b3e5c6789fac0bd6bf5b6b592efddbeab697042c3be4a7ec500db3cb4462df",
+            "359cb33357778937c4a991f60c1151ffd4a9d79e80d305e3cd4fef402ad944c2cafd20b9eee56b55b448b51932b5f9f5c3ca92067b6cb2253555c6cc206fe451",
+            "18519f176ea803ed9e07b3ddb6e494891173d1d889ad6fed050fcfb9c2c84bd1ff93f4c88fc711099d7776c09d85f881d06be58272965851ba704a3044573402",
+            "49fd7d6b7759a6bf31480d73a14056675baa26ddabe4daad1c30e070cbe9835412ef407cc06f84567670003ff1aa3b60500ce9678c5811ab052c4abd7c763cf0",
+            "9562516ffcf98726790c2d70e07e1f6221275ddf64368b5ec88591fc29620e0b7e42f13b17f2ce2fde30e34aff946af9c1c1a20904976def70b81d224406b5dc",
+            "e096443ad563ed84b3953b9361dc583e024ce9ea2a6593a3e68369dd88dc1617c7da41d732711a9bcd97e96fc88e2e38bdb70f149b6864c86fc94cc34b4dd42d",
+            "4a4433f68c7adfb713c67acf1ce6e9157c0c06e3a2e1d65968acba1887d4264dcd38c28e52974349d45ff0320245a379e924df50dbb30564ba01e4ffaea88f1d",
+            "356d4bb8fca10e45efa2ded2a033a598b53123de9be31537479805e408623dddf42f68fc6686686b1132ffda6a869e10781367eb0f6ca7df7e48a71b46b6f493",
+            "f42e9ab249c693ce26d0ceeb7f6ecda1bc85410d1913af4d26348ed81c39ea1326bd33293a31eb65705640dd0a3ef67f7be7d506005f920f3803ddd91ebfe86d",
+            "b92e089f91552cf1e741ffa9085bab8572d308f208032b525356c566c94072505c6c48a6b369210cd211049daa1e0865137b7be5bce0fbf75694a76687af418d",
+            "9228f8dd2d65bc2e5cf1e95b81ff79c0a334277b6d76dfb82a3a278db4d93562850a40adf52a01932e9dbf4e29c442adeb2fb2ad53e15e31fb1e9aea5ddaf1db",
+            "0b0af76d855d5360b68b31cb70fdcd3accc55419fc738f7f92ec2fff2772cfee82481463358964aaed9cc72881d6e3587a4c7f65883b57460eca0793d52898f0",
+            "7d73fa6a436a3bb161af5c471557a7549f595d9c663645ced008f6dfa2d894dfd0e2a6fbc75a7952715b50b7f4e16cec643513fb9a6999ff92563420ecc65676",
+            "a93b4cca7a8a53250598b45676058b82552ded7262fc57d962b9b969e4a877289b5fac17991cdfaa1c32d011f806fb35eec8f86cbc857a29242fb7a88e23b560",
+            "c80a418114824f62b09502845943ece6a77ce483cd0ed0ae2a1cf5dd9ecfd5c13ccd20c23c7a32ba73a64262ca32b5dce5c99ae6063646629757627b58d9df23",
+            "afe963a818649757bd5179604961036b9dbf1ba34c48050950f9b1262f25b21166a73e2e18333e31316bc8cae2081484e1c40c9fe2cc5d63cf2205528fd32036",
+            "53edeb5dea3401128bf7c3ff2657a4bc841cdacb370d9c98b54ee4ced4dbe508eb678d6e09c0b64836d5fce8f0adc3267fc127fd9568286399e7ffb580b6f6ec",
+            "41cc9be7d66e2cf44e1377a4a2d1125709a995fe9f1fd98fb57a4b4333efaed1ba6e79933ca3324aa0c669a9dd0799fd2b816139888dca1699648f95c5608b10",
+            "e6455d095fffd460356972c6c1de6a6f314176c931386da7d9c3595c1f863ea33e8cd400a5794af977daec0274de2e89f9499d66bda54ab55bbd7622ce40ee7d",
+            "7c600cd9e9879924402e079c231facf041bce462f620de81805510f444be5bdbea52000eb785306fa2a499fc8ab03f88454d8b126b4a0cb6a93da844572097df",
+            "4a9a381d3eec088d4aeff80e0dc2fee7686830488b879e5f6b43c7b0f27e3a04fdf1a28794461de051d4185f09593ea4b66f15b7e4e5f205a5e80d923c1890f9",
+            "3742ddfec2ea816e5a95226a06da9afc9b9b2b9560cad95ec0a791e37ad1b01a50ab075d485bcfb7c03ecc7ff870ca928ed20fef8961170de18bda5925697323",
+            "a86e65367a988100a1cae5b40ac416ab86955044a94668e5ebc2c66cf1cef98a2340d6e285b21ccb83f4134e81c8753a54e7723144c5b49c6ea8ab3d0f5c2177",
+            "ca5585748ac5ad9fa5b80aafee153dc23442da323ce893db7ddd865b2c261b044c5afba846e88d0daf377ffee560383caf1715558dcf5dac3515d7081d486baf",
+            "448a47559df98979bea5c832b4a5a5bb32f3eceee494a6df3f03b909d01218c225999ae41f70b6b2b9f448192d21e64804c8e39e4671f9a616279f524633df71",
+            "7020205a69e4bdad338352da9bfd31673e89ef7424c90d5af20efb28c65d38f9f9bb4de8afe787db3a5c05fb02d0f3e80f2b3b9d81563ea41ed1504a4d9c4829",
+            "5a1e2432f404cfa5967ec5c68235e86c"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","586e59b497232bbf1cbb339a37cc42e3","77ab3a43905a3ec865714609c5ef33dd","5f8cf3065cc5353e76e4ac4801e4c732","bf057d1e23840cc3741ac3130829dce8"],
+          "statesSha256": "846b97bd6443ff7f5d6b1333d448ecb9014acc5f8c61a85a83bc26c367a4968f",
+          "checksSha256": "aa256bc004e2e1cc806f0c6ebbd43c0ea0ce365fd5817d1ce21f48042cfa4e3d"
+        }
+      ]
+    },
+    "C1": {
+      "launch": {
+        "tree": "duel",
+        "mode": "play",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","blueprintPrefs","blueprintPrefs","props0"],
+        "setup": "s1010000017301110531020101010208020101020301010101010101020101010101010101111101060501",
+        "ceiling": 240,
+        "exitTick": 240,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "c625e5e16afbdbf7671524ce69a98c3ec31282d875e8ea4fbb46d9023c83b0ed"
+      },
+      "record": {
+        "bytes": 3733,
+        "sha256": "c625e5e16afbdbf7671524ce69a98c3ec31282d875e8ea4fbb46d9023c83b0ed",
+        "producer": "skirmish",
+        "header": {
+          "bytes": 1859,
+          "sha256": "f5ebf74df1904b1380d01e35a63ece4d130e8ffe09c095218ee7160d356b020d",
+          "options": "custom",
+          "seed": 173,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 6,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,true],
+            [1,"ARMY_2",2,1,3,"rush",0,true]
+          ]
+        },
+        "advances": 247,
+        "opcodes": {
+          "0": 247,
+          "1": 1,
+          "3": 5,
+          "5": 1,
+          "11": 1
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [],
+        "referencesResolved": 0,
+        "callbacks": [],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"509f1df65de6c7cd0d0cde6d6a7114bb"],
+          [100,100,0,"34a43f7b6f1d3885b614845a8b49dd83"],
+          [150,150,0,"b0ba409efd335c881a66bd1c8308c1c3"],
+          [200,200,0,"79ce6af47dca4c767e40dec32b2c2ed0"]
+        ],
+        "commandsSha256": "3bced8dc04dbd90a7d85dc0aff244eb03c1b6b76c4cc8562ec741128695710c0"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "duel",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "c625e5e16afbdbf7671524ce69a98c3ec31282d875e8ea4fbb46d9023c83b0ed",
+              "after": "c625e5e16afbdbf7671524ce69a98c3ec31282d875e8ea4fbb46d9023c83b0ed"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 250,
+            "last": 249,
+            "desync": 0,
+            "digests": 5,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 25,
+              "map": 9644,
+              "open": 2,
+              "stat": 9751,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 14,
+            "probes": 8,
+            "content": 12,
+            "models": 4,
+            "ordered": "9d8a6f9a4b607a1f1c56cff957cf46913ec6c6d87dd2021c9af1e6327ee2000d",
+            "sorted": "f33dbf3ac611eb3ee9acbae670e61d21e55de6ae7335a42d121ec4e23083f8b4"
+          },
+          "view": {
+            "packets": 250,
+            "ownRows": 250,
+            "contacts": 0,
+            "commands": 1,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 249,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [
+              [0,"uel0001",48,16,128,12000,12000,1,0,0]
+            ],
+            "packetsSha256": "4e3b5b24ea019b3ba13fdd1ecc67ef62d646a8dbd5365607f4ab98773de8ee26",
+            "fileSha256": "635785aae5c3dd2c6dcf3559291b7cf07aa7de1e2f4d16a3f9ddf36327bb7d4f"
+          },
+          "states": [
+            "62cd67f7d17678e36d36d458efddf3e8d6e5c5a396d95a0d29f7e72af42b07dd45c40b1372ef5f0d6ff10a933d440c1d0dd2dcbf61126aed85679fb20508cafd",
+            "4790959c07d2cc4d59f27fc301e4025d04dcac0549b8672da07b8d9241780b9aad46fec680b13769d75d99791361e539450456bb8cf177c9288cb2875be09999",
+            "feab871683169109fc7bab6e9eac2f7999558e3de88b63e96b53cedf4e2e2bb9a266557bf8ac67291822227e0733461987b2738455f55d89488a6a98c072d4f9",
+            "76626ee1164bdd6906202f099bd2c859febe915b818ab5c97cc4692756f7320dd9b700cd4e31dcfdcee73b8568dd966d40f52000145957ddca8e77437bc52c69",
+            "c2a059de01b510d1f4db0aec55ffbfe99a6e3c968028317d83c51739e7f6dbd927439c57dd9bfee99012c002bba899ed67faafa40744a97dc1b43bbdb7b427ad",
+            "ec085aa66e0584c537e26ca9590c5c89a92e222418b6e1611db7b58984f6c7a118b578463943fc550eb9353362cf4235619d9e18a19ac8c9cc96443d62ad8889",
+            "120eb03e877261c9e27786740f4dcc8957808f979e05f8c507d5fa6e58d44068a55bb4ae82e542cbab817dcc987d3c7322dd08bace0dada3abcd2d8246bb2477",
+            "f22bf8b7e105fecb58fd794ecb9dbad795df6cb705ee913bfd0ba5a9a2ac91ff5b087fd88673476f7cc008335a158944a69268bba14df24fa2aa905c59511986",
+            "60324ff0ac07f8d462f3e3847f247845257024f11c42abf220b178249a79e554eb15d0c3246b960eb986e5993953b5767fe07f844eae4235253e5e1be9d0405f",
+            "6c020f6508b5caed166100b58598dd19bc6147cd8b3df4bc9a1a160ae3b8137e6ad223f9c8f1f0174b83b63ed6e7d10d3c83dceffb4f96b328ff069270eef7e9",
+            "161c1d7b5d5be57a782f5a224b92a93140ba1370b57a3330670d26ef4ae43280929d5e393aa26391f496b0fc4b780d0195efd726c1a532e03101beb29df2624d",
+            "65039df7d3f7a7a3359a2f6c98592524f60b3a30b96e90f720d3fc72a0ba41f21274fb3317e51092de5911c892fccf0a46668fc30cc2f8bad2b33b84233cddc8",
+            "b4bbc2e7b465e3fd644e3de3637b5af8597e09a4077304b709f033b426ad97f4dd225e726848c45c0e850bdec90c6d14674ba7f2a1f3916bd562c3fe65bc45eb",
+            "0d8a9bb0811c96dff01d029c7771bfc3d45eb52e03bc8c52fc522e654b9e7c383adc762038a16d6eb61d5bb6a5018049a0497b7375b9bad6e27d335b5958cca7",
+            "5c3a5227b24d102484b75fb35e893b20ec9f4030ab802e7ae6f050d95dc4c577f169f055509182ea3566843ca51e4997792207f872827ee1b56d5067a18fbeea",
+            "c9d63dee35f3f2e27561d3114c42c3a58cffb07366649501416eebcb8731c4fc174334917490cbd9ba78abfba3123240d1310b298ed9f5258dd3d0563dd9323f",
+            "176bc3693f833ba4f69bd1ec9f34a63bc2363044aa0ba1d583c6df8428c863a99078449d2d740891d8ebeffc217ebfc2f5e99a048046cdfc6884565e68a1e811",
+            "cde67fbc037a9ffd0f928b88e23a550415f789b071b148f61a9e3b60c52e725285f54c867e60659061777f4670f38cbfe03d7f2076c75ebcd52a729ee8223919",
+            "900fd121c8a936d03f056548925b961ecbfb17cd0b3e30b8ff0c8a066a0324f5096f93b8f79dd57b54dab1730d99a819b5e7a3650cbff10e42d9455799f187e2",
+            "5cbedc54ed60c524dfd08b5efc988ab8070bebfad1ce121dc2969d9ff67fbdd5c119c1249e8ecb7cfa22342818fc3bfa9ead47ac41719558f9ad29dc2ef63368",
+            "78ad8b06698a18e3925bb7718500499c106269e99b6ceef3faa1241e7e92d78704b81f8185a68976f05700290973dab4b3b421e5e54fef5d74446a1a46f33bd0",
+            "eb8a2842b7902cb837bf5cfc94a618c3ac544a646a98773cfcaf56e47b62dbb1bca01f8553c252cb6144061ca9de238f41b043dcb625e7a73a508859c88be43f",
+            "b21f46312b37f52aa0d5b5667c215a9729d2318a27fe457e1edaeb85463f0d6d880e38b060a12a2d02d20ca5a2a2951ba2aeff73a20e9f10e844c7d205039e34",
+            "45027c4a59fc26aaae41ff7efa5b143af5050d1f948c418b84a178f1637f03534bcc38632f0f595ddf2c01dfa00250f267af50773c4e0f915ee80e182b42bd50",
+            "d4a74ab0e4a79b89abd2005e6fd43d5d9756db5ceec28581d3681b357be02bd4f9c39949faf9b43510f4c05a73c427923f29512d7c84ed84b0bc1f2b72ad335f",
+            "2433f84f860e3109189a4136c86a7d1e9ffae019b16eb11e5573fe3cd12fc709783e675df40bdaf0d69de54695d5ad011c9845bbc4fedfb8839c0245399e0b54",
+            "3ba0ab447804919f1dc72cb574be6d1480aae8414836d6ece8b2cdd0c30f582170af52a3fc151474baa1b8b8bf854b014939cb3ce0d2d727ad769ce05bf94656",
+            "c8d724a03e368f80e8b6f1da3857399d74e9006889ba91db2b47358b94f5317d044945f38879767f10d0c2ea99e42c68c2f5cb7cb80c22a318ef01631248cd7c",
+            "b7f80508c403bd01a5d168393faf9e3f17a4068b1dafddbf677882715ac25d0ab2c3ca105c166b203ab451a5f0556ff8a7ea9586808165b361439b6abba62509",
+            "8c7500b5e6ef08ebfa4b86042e6735a3cbe59d539f6a978e054d42078f8fe85cf330ec344bb51ef1de4b3f295e81391b4e8b65b840130ec1e663f50eff1b047b",
+            "66e6d805b315922456873bd6323ff4ff96276f01a454b26a3483051d23fdd42aa85b0e1df43bcb1bd5d6f26bb3e12443612af1181a26f5aed9b7490918f9c123",
+            "825ff6204582971dd486dec1fee1e43f"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","509f1df65de6c7cd0d0cde6d6a7114bb","34a43f7b6f1d3885b614845a8b49dd83","b0ba409efd335c881a66bd1c8308c1c3","79ce6af47dca4c767e40dec32b2c2ed0"],
+          "statesSha256": "642e18c5efbf9063e0094b432a08421213d9f209bdd5a04744abfb2ab51627f6",
+          "checksSha256": "9d5d97c5912b49abbd594ba8b35cb6cacf8a33a650e081232ddc48d3a3bf2275"
+        }
+      ]
+    },
+    "C2": {
+      "launch": {
+        "tree": "duel",
+        "mode": "play",
+        "cwd": "session",
+        "layout": "nested",
+        "privatePref": true,
+        "native": 0,
+        "hotkeys": [0,0,0],
+        "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+        "warnings": ["installedPrefs","emptyPrefs","voices","prefType","blueprintPrefs","blueprintPrefs","props0"],
+        "setup": "s1010000017401110511020101010208020101020301010101010101020101010101010101111101060501",
+        "ceiling": 240,
+        "exitTick": 240,
+        "results": [],
+        "endNotice": false,
+        "writerClose": "a0ec8a75578150d13a8d8ed26a5aa127f3674ac5fefb16cb9f3c466179f32e78"
+      },
+      "record": {
+        "bytes": 3733,
+        "sha256": "a0ec8a75578150d13a8d8ed26a5aa127f3674ac5fefb16cb9f3c466179f32e78",
+        "producer": "skirmish",
+        "header": {
+          "bytes": 1859,
+          "sha256": "35fb5bae621ab8286d3711befc21448cbb373b75e26d9e040f4440393c6408b8",
+          "options": "custom",
+          "seed": 174,
+          "cheats": 0,
+          "mods": 0,
+          "source": [
+            0,
+            -1
+          ],
+          "opponentLabel": 6,
+          "roster": [
+            [0,"ARMY_1",1,1,1,"human",0,true],
+            [1,"ARMY_2",2,1,1,"rush",0,true]
+          ]
+        },
+        "advances": 247,
+        "opcodes": {
+          "0": 247,
+          "1": 1,
+          "3": 5,
+          "5": 1,
+          "11": 1
+        },
+        "terminal": 0,
+        "endOpcode": false,
+        "diagnostics": [],
+        "referencesResolved": 0,
+        "callbacks": [],
+        "orders": [],
+        "reports": [
+          [0,0,0,"ebbdf7577758ae7bc9a86cf15132d8fc"],
+          [50,50,0,"405f8e1a4afbf56d9b261089f21f8f2c"],
+          [100,100,0,"50c524d5ec5c6974bc5baccb76c05644"],
+          [150,150,0,"cce8307877d7b1edee54458d0aeac898"],
+          [200,200,0,"84ed98befc3f0eb30e861a7d8605b22a"]
+        ],
+        "commandsSha256": "3bced8dc04dbd90a7d85dc0aff244eb03c1b6b76c4cc8562ec741128695710c0"
+      },
+      "readers": [
+        {
+          "launch": {
+            "tree": "duel",
+            "mode": "inspect",
+            "cwd": "session",
+            "layout": "nested",
+            "privatePref": false,
+            "native": 0,
+            "hotkeys": [0,0,0],
+            "before": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "after": "262c9b7fbdc0508fc542ed97cbdaebf22d78debb5f0211155b9712d9f17f7bcf",
+            "warnings": ["installedPrefs","emptyPrefs","localization","blueprintPrefs","blueprintPrefs","voices","activeMods","props0"],
+            "input": {
+              "before": "a0ec8a75578150d13a8d8ed26a5aa127f3674ac5fefb16cb9f3c466179f32e78",
+              "after": "a0ec8a75578150d13a8d8ed26a5aa127f3674ac5fefb16cb9f3c466179f32e78"
+            }
+          },
+          "native": {
+            "ended": false,
+            "gameOver": true,
+            "endBeat": null,
+            "beats": 250,
+            "last": 249,
+            "desync": 0,
+            "digests": 5,
+            "mismatches": 0,
+            "crash": false,
+            "decodeErrors": 0
+          },
+          "registry": {
+            "registrations": 5334,
+            "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+          },
+          "access": {
+            "operations": {
+              "read": 22,
+              "map": 9599,
+              "open": 2,
+              "stat": 9704,
+              "list": 21,
+              "listed": 4797
+            },
+            "packages": ["effects","env","loc","lua","meshes","projectiles","units"],
+            "scripts": 14,
+            "probes": 8,
+            "content": 12,
+            "models": 4,
+            "ordered": "dc9cd7c93eabb8649a06d7a0f6c6571dc11515d083f1a87de0f7af05f5d34554",
+            "sorted": "d5d5687fd78d317089c4b7d404807bbb1d344816cbb5ba34b5195fab9aa016a9"
+          },
+          "view": {
+            "packets": 250,
+            "ownRows": 250,
+            "contacts": 0,
+            "commands": 1,
+            "events": [
+              [
+                1,
+                "info",
+                "CustomName",
+                [0]
+              ]
+            ],
+            "closing": [],
+            "units": [
+              {
+                "id": 0,
+                "bp": "uel0001",
+                "first": 0,
+                "last": 249,
+                "origin": [48,16,128],
+                "full": 0
+              }
+            ],
+            "final": [
+              [0,"uel0001",48,16,128,12000,12000,1,0,0]
+            ],
+            "packetsSha256": "4e3b5b24ea019b3ba13fdd1ecc67ef62d646a8dbd5365607f4ab98773de8ee26",
+            "fileSha256": "6dcee9455fa71168449aabf45aafcd53c252e8ba7adf332c87e2a8639c42fda1"
+          },
+          "states": [
+            "1f0fe04156a3aded9312ff35d969ed171b5ec1150c7ebe23fc183f7dcc5a92bbc08898f4cda82b1b6644945fd65ea86bff38aeed0c07f53b459feaf1bcf8d58b",
+            "1b2e5619f362c2db99a227cb32a3ff2bfa9d5df4df548dfbd9ee88ca27ac9c38e3626031c8d50bbfbc161cb26ade350f7a4b0905e0e9d2dfed80ab252e08d52f",
+            "a7c86cfaa719449fc50e404ce23fb0cf960789ab40ee2f3fcf72d302debfaa9fe8465098c32a33cf0062331d1475a03f38fe5a8f4f79806f8373c8a4d5fa445f",
+            "a70640fc569b008f9dbfaec1ded6afffe5822da73f7b442f17f05b6a2394382b544de0ca027d1d1b064e40966f5f02cbc33a5fcc0488d9bbe9224a2ceafe3f79",
+            "d319a60adf823e272f34a7897a2060efc3952991880b4fdc650403c1ef79fb593cba666f1cfdfd7a709b1337017e19a7b054e3c87800ee2e01783e6664618992",
+            "38346f8224da025f15faa94d9418832fc233550be7352deb0af1866b84b5e4fe7072518f192930d6e134cf6a0dee5f109893feb2b669350a5837fef1eca83302",
+            "8b51f16853f2172222f309e2bf6870e9ba13055370ab41c4dcc17f81515d8c93fe7d4dff4bacdf441e1a7ad978807b075ffbff0941512edf287eed9402c68f31",
+            "9c6a91955ae0f7e74d14143e7b2f25404209a4bacb874ab66ad14635abae6adb729b5b4d8962c0f4c553d42dde1740bc6c7e3c0c31bb5cf86c06294acc43eefb",
+            "91866043f980baa5de3d1f7b3a926ff2ca8c20eeee4bdbaf4b2563578cc252ee3a01fccc5aa62d2a9c47707ac684a385036ac17f50d64cd25c5eb9e694945986",
+            "17508135f77cfe62b0261c8b8540e99a98f18b2cbc2ecc8ba5616ba3f11cdfd3a4871e489da1764d51c83fbde7dc75ea231f87055d6b282199c0719161273793",
+            "11f452df0b5992fbf6a053f8d316922fdb67c718213bfdd1d13efa52a51f98c28d650fe09e7b1c33f35b397923cea40d446617c43a7f92963196ddd9a5522707",
+            "cdf83bd93f53eb8bb31e908787f93aa2aabb5a3577eb4200244c657efb906642429d3d98eb72d9266b4d0fa0a307827a981ec7da1429166ac2b75c415adc1ddf",
+            "6c3ff0c2918e12f8b4992fcf35412d92b90b6cbc5442e1abee97a72a26b481ca1d4b17d6e4f5ec55a0402417c11eff7303ba687015c54115ba244184c005910f",
+            "3a9c4b8bc44f905a496d8823ff59d227811443b0e10268e3eb7bf911444b20211f1a735bc7bf826b028e8cfe8efd5df509994275935d3743b1db77734a648afd",
+            "f1324e9dfb8755495eacfd50b19bb64ed7df3c1bdf23bde27905f39e40f6012ce924f1e3ecf8503eb55a76ac0dea419ca0d4484dac62b2980803bb816b75f428",
+            "abd796ee704ea148dceeaa919b3607acc4b7c0a38b1c284bceb104bc821ad691e626f4f6abe0e4c97e4a248588cf0c69a93d5a5924873b7999f35939c861413a",
+            "41f4263ca6f1026ae4640276446763b78e2a6d9fb5f14f75d9610e459862203557deced61cc338e2b2df052eefe21f080522f4543bb5abaf51b9de6dd77276f7",
+            "e873febc3d87333c7ac02af8f3f58c33c6b4a0a482dcdf1bbb6213f5cf4f72989118cda042239d8468200e34ef3b2c7814998db814612ef8682fd708ea404fb5",
+            "7dc93e10166c757203383e5deaf88c9c17eb250d3d633f9c8918f87156d83d36739143780fec4e690f657b772b7101c7d4c067eeebadc1ebdf48423fb74021b7",
+            "103c87ed61879f2cbf46a3f3fa7bfb5a9ed9a6922a35303c9f4fcdfcc0adc35039e01e6fa4754fa3abd5fae4bc11bedfb0e6bfcc1bf0fadb013a2fe9b70706a2",
+            "140de76052723d56e07462d64d5e09f64d28b02d6b759bd6036b22e4da58e4ce70d5b683a96a47916ce17fb343a92b509537e31f6b01b6b08ac85f71db6f9464",
+            "7e20df0808185485b7428209e9321e4d209c67eb014e93c6e0561fd9ac21d6f86d0a67751bfb1b2e50b6cc0f03cca1bae5ecdbab6d50cc559d3b0bc1e656bd3b",
+            "bb16f3fb43c7a93a36e40fbd238c804e303efb0447b27c2c36953da9c50ff504c082ebbd0ae71da8faec914e011b1b0e0a60caa9c91ce9ab71dbc3681ce3158c",
+            "5f3134ada94d9934a1742e771a9a311b26b3e5d3d4ae77dd0a802f1ac7cc131cdb6b77a3d873cb8633c9f1521b57afd3627b00e8e40fc307349ebb7695daad08",
+            "7e6d1d72f5f31dff6620028d948ce87b068dd63cfc494e93268905020164b5b15db9611e1b1da5469bd75076b5d59ab480e58133304674fe6a64ae875ae72d5f",
+            "4df62756290af0a4b78cf787414fa0e0efabbeee5f48ed6922a66caeca038c89b7166ae280aa7264e238701566e076734e47a78db2675875cb06981df8c419a3",
+            "0079f07d0677d32826f456ab111a72b1365d3a3aca1fbfd074b3456b3b2348eea73e446d3be535ac02ba74692c2cfe9d2a372320ec510978fe1f3b9c2177b4b4",
+            "345958d03d1afd73a1e5b8ad0e43f21ac938d349568190ecf60815c9cdd454a55c357ca60ae69ac3a3e9e06809289d8ce77d3c3583d5f4a878bcd934ec7ac6e2",
+            "e71e40b6daa45189ecc4e2e4fdf0c06e4a5ac69ac20fd0469f14f136021313a44bf40fcc9dd1de55ef626b76aeda821267b0fbdab5403e422e55557743c065ce",
+            "3f9a7f5ca97a924e3bdf2ee7763326425d00b0a561109ed1b1684685f715935d33b7a6802d766bb867659ac9a0b7b20623f164fdf6457d5b68a12041abf3b987",
+            "5c3b20bb366bf8d933a9d16adb819ea0310c18a25d5300afe8c24772c6fadf4ceac6ccc50370650df47ad8b3a2a5b9fc41f0d64e51113e569915e41e121e645d",
+            "c7d922c89ac56488f1b6c7eb0aa691e5"
+          ],
+          "checks": ["ebbdf7577758ae7bc9a86cf15132d8fc","405f8e1a4afbf56d9b261089f21f8f2c","50c524d5ec5c6974bc5baccb76c05644","cce8307877d7b1edee54458d0aeac898","84ed98befc3f0eb30e861a7d8605b22a"],
+          "statesSha256": "f8be8aad127659ab323dbbcfcb0dae17ca073813c28e020058a7668707fd8d5a",
+          "checksSha256": "ffef5cd1f1277f5daa2a5b342d2a8bf5b0a3fa350dbbfa541a40cfd4d14ec6c9"
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "D2": {
+      "sameRecording": false,
+      "sameRawHeader": false,
+      "decodedChanges": ["opponentLabel","roster.1.4"],
+      "sameCommands": true,
+      "sameReportTiming": false,
+      "reports": {
+        "common": 5,
+        "different": 4,
+        "first": 50,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "checks": {
+        "common": 5,
+        "different": 4,
+        "first": 50,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "states": {
+        "common": 248,
+        "different": 248,
+        "first": 0,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "shutdown": {
+        "common": 2,
+        "different": 1,
+        "first": 248,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "sameRegistry": true,
+      "samePackets": true,
+      "sameViewFile": false,
+      "sameAccessOrder": false,
+      "sameAccessCounts": false,
+      "accessRows": {
+        "common": 24236,
+        "different": 10528,
+        "first": 236,
+        "onlyBase": 4,
+        "onlyOther": 0
+      }
+    },
+    "D3": {
+      "sameRecording": false,
+      "sameRawHeader": false,
+      "decodedChanges": ["opponentLabel"],
+      "sameCommands": true,
+      "sameReportTiming": false,
+      "reports": {
+        "common": 5,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "checks": {
+        "common": 5,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "states": {
+        "common": 248,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "shutdown": {
+        "common": 2,
+        "different": 1,
+        "first": 248,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "sameRegistry": true,
+      "samePackets": true,
+      "sameViewFile": false,
+      "sameAccessOrder": false,
+      "sameAccessCounts": true,
+      "accessRows": {
+        "common": 24240,
+        "different": 10017,
+        "first": 236,
+        "onlyBase": 0,
+        "onlyOther": 0
+      }
+    },
+    "F2": {
+      "sameRecording": true,
+      "sameRawHeader": true,
+      "decodedChanges": [],
+      "sameCommands": true,
+      "sameReportTiming": true,
+      "reports": {
+        "common": 5,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "checks": {
+        "common": 5,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "states": {
+        "common": 248,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "shutdown": {
+        "common": 2,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "sameRegistry": true,
+      "samePackets": true,
+      "sameViewFile": false,
+      "sameAccessOrder": false,
+      "sameAccessCounts": false,
+      "accessRows": {
+        "common": 24145,
+        "different": 16679,
+        "first": 45,
+        "onlyBase": 0,
+        "onlyOther": 1
+      }
+    },
+    "F3": {
+      "sameRecording": true,
+      "sameRawHeader": true,
+      "decodedChanges": [],
+      "sameCommands": true,
+      "sameReportTiming": true,
+      "reports": {
+        "common": 5,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "checks": {
+        "common": 5,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "states": {
+        "common": 248,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "shutdown": {
+        "common": 2,
+        "different": 0,
+        "first": null,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "sameRegistry": true,
+      "samePackets": true,
+      "sameViewFile": false,
+      "sameAccessOrder": false,
+      "sameAccessCounts": true,
+      "accessRows": {
+        "common": 24145,
+        "different": 9997,
+        "first": 45,
+        "onlyBase": 0,
+        "onlyOther": 0
+      }
+    },
+    "C1": {
+      "sameRecording": false,
+      "sameRawHeader": false,
+      "decodedChanges": ["roster.1.4"],
+      "sameCommands": true,
+      "sameReportTiming": true,
+      "reports": {
+        "common": 5,
+        "different": 4,
+        "first": 50,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "checks": {
+        "common": 5,
+        "different": 4,
+        "first": 50,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "states": {
+        "common": 248,
+        "different": 248,
+        "first": 0,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "shutdown": {
+        "common": 2,
+        "different": 2,
+        "first": 248,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "sameRegistry": true,
+      "samePackets": true,
+      "sameViewFile": false,
+      "sameAccessOrder": false,
+      "sameAccessCounts": false,
+      "accessRows": {
+        "common": 24145,
+        "different": 9988,
+        "first": 45,
+        "onlyBase": 0,
+        "onlyOther": 95
+      }
+    },
+    "C2": {
+      "sameRecording": false,
+      "sameRawHeader": false,
+      "decodedChanges": ["seed"],
+      "sameCommands": true,
+      "sameReportTiming": true,
+      "reports": {
+        "common": 5,
+        "different": 4,
+        "first": 50,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "checks": {
+        "common": 5,
+        "different": 4,
+        "first": 50,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "states": {
+        "common": 248,
+        "different": 218,
+        "first": 0,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "shutdown": {
+        "common": 2,
+        "different": 2,
+        "first": 248,
+        "onlyBase": 0,
+        "onlyOther": 0
+      },
+      "sameRegistry": true,
+      "samePackets": true,
+      "sameViewFile": false,
+      "sameAccessOrder": false,
+      "sameAccessCounts": true,
+      "accessRows": {
+        "common": 24145,
+        "different": 10035,
+        "first": 45,
+        "onlyBase": 0,
+        "onlyOther": 0
+      }
+    }
+  }
+}

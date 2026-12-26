@@ -1,0 +1,12 @@
+id	arm	sim3_folders	state_diff_ref	view_diff_ref	check_diff_ref	entry_diff_ref	lane	entity	digest	state_diff_sim3	view_diff_sim3	check_diff_sim3	entry_diff_sim3
+attack1	isolate	uel0001	32	32	-	32	e	10000001	b9c224791a9bef99	-	-	-	-
+attack2	isolate	ual0001	32	32	-	32	e	10000001	68bf4edbc65ee3d9	32	32	-	32
+attack2	defender	uel0001	32	32	-	32	e	10000001	f647517d533d88ec	32	32	-	32
+attack2	pair	ual0001,uel0001	32	32	-	32	e	10000001	847bb5e732c77b82	-	-	-	-
+attack3	isolate	url0001	31	31	50	31	e	50000000	154f8fef2f8005f6	31	31	50	31
+attack3	defender	uel0001	31	31	50	31	e	50000000	2aa75a2f48abea34	31	31	50	31
+attack3	pair	url0001,uel0001	31	31	50	31	e	50000000	81459f0e73076a56	-	-	-	-
+attack4	isolate	xsl0001	36	36	50	36	e	10000001	093aaabee22cff0c	36	36	50	36
+attack4	defender	uel0001	36	36	50	36	e	10000001	031e70474c470b47	36	36	50	36
+attack4	pair	xsl0001,uel0001	36	36	50	36	e	10000001	7dc30fb7c8fb98dc	-	-	-	-
+near1	isolate	uel0001	32	32	50	32	e	10000001	cf4e04c7c70eae13	-	-	-	-

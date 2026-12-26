@@ -1,0 +1,15 @@
+test	unit	model	order	selector	index	prior
+final1	uea0302	/units/uea0302/uea0302_lod0.scm	1	Contrail_Left	2	-
+final1	uea0304	/units/uea0304/uea0304_lod0.scm	1	Projectile02	7	-
+final2	uaa0304	/units/uaa0304/uaa0304_lod0.scm	1	Left_Contrail	4	-
+final3	ura0204	/units/ura0204/ura0204_lod0.scm	1	Contrail_GunL	5	-
+final3	url0309	/units/url0309/url0309_lod0.scm	1	Buildpoint_Left	4	-
+final4	xsa0104	/units/xsa0104/xsa0104_lod0.scm	1	Exhaust	36	-
+final4	xsa0104	/units/xsa0104/xsa0104_lod0.scm	2	Left_Turret_Barrel_Muzzle02	38	-
+final4	xsa0104	/units/xsa0104/xsa0104_lod0.scm	3	Right_Turret_Barrel_Muzzle02	40	-
+final4	xsa0202	/units/xsa0202/xsa0202_lod0.scm	1	Bomb_Muzzle	1	-
+final4	xsa0203	/units/xsa0203/xsa0203_lod0.scm	1	Left_Muzzle02	8	-
+final4	xsa0203	/units/xsa0203/xsa0203_lod0.scm	2	Right_Muzzle02	10	-
+final4	xsl0309	/units/xsl0309/xsl0309_lod0.scm	1	Turret_Muzzle	6	-
+final4	xsa0303	/units/xsa0303/xsa0303_lod0.scm	1	Contrail_Left	3	-
+final4	xsa0304	/units/xsa0304/xsa0304_lod0.scm	1	Left_Exhaust	1	-

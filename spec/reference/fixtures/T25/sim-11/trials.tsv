@@ -1,0 +1,11 @@
+case	map	seats	recording_sha256	passed	last	winner	states	checks	reader_tail	reader_check_tail	first_state	first_check	different_states	different_checks	reported	covered	missing	extra	duplicate	out_of_order	different	wrong_source	bad_timing
+001	/maps/lichen_court.v0001/lichen_court.scmap	2	05518b6dcccec13fac2be90d0dd029c61d7087afc152bb3ced06816c6176fe06	true	5679	2	5680	114	2	0	-	-	0	0	114	114	-	-	-	-	-	-	-
+002	/maps/arsenic_ford.v0001/arsenic_ford.scmap	2	6d0b7afd1c41b9dc32f1b184e009cc0e28fd023722dfef49eb25419759f20ed8	true	3819	2	3820	77	2	0	-	-	0	0	77	77	-	-	-	-	-	-	-
+003	/maps/ivory_cup.v0001/ivory_cup.scmap	4	7a3878a07f2a25a08302ab4b577d7aa67af4e4abc8c5836064128b423617c421	true	4079	2	4080	82	2	0	-	-	0	0	82	82	-	-	-	-	-	-	-
+004	/maps/relay_plain.v0001/relay_plain.scmap	2	ba871f3e0ad6f2bbdd1f5d6b1419c75927d075ec2c9d1d2b4a40946c492dd67c	true	6523	2	6524	131	2	0	-	-	0	0	131	131	-	-	-	-	-	-	-
+005	/maps/relay_tufa_spurs.v0001/relay_tufa_spurs.scmap	3	32a1afacb7f21f97e144bd3ce578c70e3e841976b30df40b982ba6ac98823976	true	7267	2	7268	146	2	0	-	-	0	0	146	146	-	-	-	-	-	-	-
+006	/maps/relay_ember_terraces.v0001/relay_ember_terraces.scmap	4	4090509d3660da46273985794417d6f3dd944942369b3885bd4592f12bf48c18	true	11639	2	11640	233	2	0	-	-	0	0	233	233	-	-	-	-	-	-	-
+007	/maps/relay_violet_caldera.v0001/relay_violet_caldera.scmap	5	8ac7209368bc616d21e208a33dedaeba4758ef180a1f3f45d43da356f58008e1	true	6615	2	6616	133	2	0	-	-	0	0	133	133	-	-	-	-	-	-	-
+008	/maps/relay_verdigris_sound.v0001/relay_verdigris_sound.scmap	6	8ae1056965a2f6b544e21319ba50c1ccf5cddd529c69bca890a1df45fc505445	true	8459	2	8460	170	2	0	-	-	0	0	170	170	-	-	-	-	-	-	-
+009	/maps/relay_copper_deltas.v0001/relay_copper_deltas.scmap	7	595a10d4e366b728e42ec4f708dedefbdeb94c237f00a37180f5ad831cf892eb	true	7327	2	7328	147	2	0	-	-	0	0	147	147	-	-	-	-	-	-	-
+010	/maps/relay_selenic_reaches.v0001/relay_selenic_reaches.scmap	8	b4da2c0194b5d35b7d24345d99fa01722a0fa667a4686a717c49c6f9a654765f	true	11475	2	11476	230	2	0	-	-	0	0	230	230	-	-	-	-	-	-	-

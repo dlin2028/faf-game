@@ -1,0 +1,2 @@
+case	field	seats	order	match_sha256	replay_sha256	verdict	winner	built	last	advances	live_states	live_checks	tail_states	tail_checks	first_state	first_check	changed_states	changed_checks	reports	covered	missing	extra	duplicate	outOfOrder	different	wrongSource	badTiming
+A30	march_of_terns	8	1,2,3,4,5,6,7,8	260d6c71c474763ba8fd804b1355c98055a638a198753d0f29e9e9ab04c582af	e929844e2b7eab5db7712c299c491a4df014a23009a7712c07dc4af6c6ed5663	pass	2	1538,249,297,357,381,352,360,328	24431	24432	24432	489	2	0	-	-	0	0	489	489	-	-	-	-	-	-	-

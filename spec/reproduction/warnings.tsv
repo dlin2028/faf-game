@@ -1,0 +1,17 @@
+case	capture	role	total	preferences	missingMesh	selector	checksum	aiFault	locationLookup	discardedObject	otherFault	otherWarning
+A16	production	server	5	1	0	0	0	0	0	0	0	4
+A16	production	own	7	1	0	0	0	0	0	0	0	6
+A16	production	peer	7	1	0	0	0	0	0	0	0	6
+A16	first	server	5	1	0	0	0	0	0	0	0	4
+A16	first	own	7	1	0	0	0	0	0	0	0	6
+A16	first	peer	7	1	0	0	0	0	0	0	0	6
+A16	confirm	server	5	1	0	0	0	0	0	0	0	4
+A16	confirm	own	7	1	0	0	0	0	0	0	0	6
+A11	production	server	152	1	0	0	0	0	4	115	0	32
+A11	production	own	152	1	0	0	0	0	4	115	0	32
+A11	production	peer	152	1	0	0	0	0	4	115	0	32
+A11	first	server	152	1	0	0	0	0	4	115	0	32
+A11	first	own	152	1	0	0	0	0	4	115	0	32
+A11	first	peer	152	1	0	0	0	0	4	115	0	32
+A11	confirm	server	152	1	0	0	0	0	4	115	0	32
+A11	confirm	own	152	1	0	0	0	0	4	115	0	32

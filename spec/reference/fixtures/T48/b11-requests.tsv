@@ -1,0 +1,3 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control
+B11	xsa0203	xsa0203	/units/xsa0203/xsa0203_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Left_Muzzle02	error	1	final4
+B11	xsa0203	xsa0203	/units/xsa0203/xsa0203_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Right_Muzzle02	error	1	final4

@@ -1,0 +1,5 @@
+trial	host	guest	map	host_binding	guest_binding	join	allocation	first_unhandled	second_unhandled	recordings	host_exit	guest_exit
+lanjoin02	vanilla	reference	scmp_012	wildcard	loopback	received	assigned	132	137	0	0	0
+lanjoin03	reference	vanilla	scmp_012	loopback	wildcard	received	assigned	102	105	0	0	0
+lanjoin04	vanilla	sim-29	scmp_012	wildcard	loopback	received	assigned	132	137	0	0	0
+lanjoin05	sim-29	vanilla	relay_plain.v0001	loopback	wildcard	received	assigned	102	105	0	0	0

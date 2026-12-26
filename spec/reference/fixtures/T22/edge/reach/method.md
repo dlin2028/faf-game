@@ -1,0 +1,19 @@
+# T22 · Test of the independent reach candidate
+
+The implementation team froze [these products](products.tsv) after the first reflection measurements. The assessor selected no alternatives. The complete comparison includes the 57 heading tests, four newly used reserves and all 61 prior T22 recordings. Keep the earlier comparison and its first frozen candidate separate from these results.
+
+## Protocol
+
+1. Use the T22 setup and script, varying only the [row inputs](inputs.tsv). The first 12 rows are the two endpoint tests for each of the six [observed intervals](../brackets.tsv). They are also part of the 57 heading tests. Count each scene once.
+2. For the 118 previously executed scenes reuse the original private recording, matching the [file identifiers](pins.tsv), including the descriptor, generated terrain and save, both versions of the script and the match. Use the original clean reference replay and observer checks unchanged. For the four reserves run the reference server on each new scenario, then a clean and observed replay, requiring the same live state and scheduled values. Keep the [new reference digests](reserved-reference.tsv) separate.
+3. For `reach`, use only the newly generated level 0 UAL0001 above the private reference setup. Run clean and observed readers on each recording in fresh profiles. For `kit`, mount the three independently generated products above full sim-6. The complete controls repeat the four angle comparisons, all four new reserves and the previous ten movement, probe and held cases. This samples 18 scenes. Use the same observer and checks for every reader. A developer reproducing the exercise can use generated content and the T22 synthetic inputs.
+4. Verify that all readers register the entire T02 sequence and access the expected synthetic map, save, script, commander and target resources. Compare state, view packet, ordered entity entries, army digest and scheduled checks over every live beat. Reject any observer that changes those values. Compare the ordinary public samples with the reference starting at tick 30, retaining movement, target, construction and economy fields. Compare each timestamp as observed. No replay-specific adjustment is allowed.
+
+## Reading the results
+
+* [outcomes.tsv](outcomes.tsv) shows creation beats and exact comparison results. `reflection` records the earlier frozen model where that comparison exists. In the newly held cases its dash indicates it did not run. A dash for a creation timestamp in idle means no structure was expected. The `kit_exact` field is absent as a dash on unsampled inputs.
+* [runs.tsv](runs.tsv) reports the in-window counts, events, native result and first differences. The reference rows include previous evidence used in this comparison. `reach` and `kit` denote the two new runs. The generated model identity refers to the level 0 product. As in T22, `first_sample` and `different_samples` compare every observed tick. The recorded reader window ends at the original live endpoint.
+* [samples.tsv](samples.tsv) retains the T22 event subset for each provider. For the new reserves, the intended choices span a signed heading, an off-axis start relative to the supplied heading, a translated site and a different building. The inputs are independent of the four earlier reserved T22 rows.
+* `node --test reach.test.mjs` reads the portable result set and neighboring angle tables. It checks the product identities and trial groups, the live reference windows for newly used scenes, event and comparison fields, selected public values, and how the validator reacts to modified data.
+
+The resulting record constrains onset on the synthetic terrain. It does not measure construction to completion, queued or assisted construction, a real network match, or unrelated units. A separate stock comparison must report its own outcomes.

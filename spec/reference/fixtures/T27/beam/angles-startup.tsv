@@ -1,0 +1,17 @@
+trial	start_equal	first_displacement	states	controls	first_four_state_diff	first_four_beam_diff	first_four_unit_diff	first_four_fields	first_diff	diff_states	diff_checks	diff_views	other_entries	reader_mismatches	new_states
+a01	1	-	53	2	0	0	0	-	6	47	1	47	20	0	0
+a02	1	-	53	2	3	3	0	z	1	52	1	52	0	0	0
+a03	1	-	53	2	3	3	0	x	1	52	1	52	0	0	0
+a04	1	-	53	2	3	3	0	y	1	52	1	52	0	1	0
+a05	1	-	53	2	3	3	0	qx,qz,x,y	1	52	1	52	0	0	0
+a06	1	-	53	2	3	3	0	qx,z	1	52	1	52	0	0	0
+a07	1	-	53	2	3	3	0	qz	1	52	1	52	0	0	0
+a08	1	-	53	2	3	3	0	qz,x	1	52	1	52	0	0	0
+a09	1	-	53	2	3	3	0	qx,x,y,z	1	52	1	52	0	0	0
+a10	1	-	53	2	3	3	0	qz,x,y	1	52	1	52	0	0	0
+a11	1	-	53	2	3	3	0	x	1	52	1	52	0	0	0
+a12	1	-	53	2	3	3	0	z	1	52	1	52	0	0	0
+a13	1	-	53	2	2	1	0	qz	2	51	1	51	0	0	0
+a14	1	-	53	2	3	3	0	qz,x,y	1	52	1	52	0	0	0
+a15	1	-	53	2	3	3	0	qx,y	1	52	1	52	0	0	0
+a16	1	-	53	2	3	3	0	x	1	52	1	52	0	0	0

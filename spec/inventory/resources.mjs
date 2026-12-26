@@ -1,0 +1,245 @@
+import { base, desktop, measurements } from './edition.mjs'
+import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
+
+const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
+const cursor = '/textures/ui/common/game/cursors/'
+const counts = 'vpath provider stat map read open'
+const aggregate = 'vpath provider operations seen_on data_on'
+
+function traceAccess(table) {
+  const evidence = new Map()
+  function record(row, tag, data, seat = '') {
+    const { vpath, provider, at } = row
+    checkedPath(vpath, at)
+    requireFact(provider === vpath.split('/')[1] + '.scd' || provider === vpath.split('/')[1] + '.nx2',
+      `${at} provider mismatch`)
+    if (!evidence.has(vpath)) {
+      evidence.set(vpath, { vpath, provider, family: vpath.split('.').at(-1), events: new Map() })
+    }
+    const item = evidence.get(vpath)
+    requireFact(item.provider === provider, `${at} conflicting provider`)
+    const key = seat ? tag + '/' + seat : tag
+    unique(item.events, key, { tag, data, seat, cases: row.data_on, request: row.request }, at)
+  }
+
+  function trace(row, tag, seat = '') {
+    if (!/\.(dds|scm|sca|bp)$/i.test(row.vpath)) return
+    if (row.operations !== undefined) {
+      const ops = row.operations.split(',')
+      const data = ops.some(op => ['read', 'map', 'open'].includes(op))
+      requireFact(ops.every(op => ['stat', 'read', 'map', 'open'].includes(op)) &&
+        row.data_on && data === (row.data_on !== '-'), `${row.at} invalid access`)
+      record(row, tag, data)
+    } else {
+      const [stat, map, read, open] = ['stat', 'map', 'read', 'open'].map(k => uint(row[k], row.at))
+      requireFact(stat + map + read + open > 0, `${row.at} no positive access`)
+      record(row, tag, map + read + open > 0, seat)
+    }
+  }
+
+  for (const tag of [...base, 'T07']) {
+    const source = tag === 'T06-actions' ? 'T06/actions-access' : tag + '/access'
+    const fields = tag === 'T01' ? 'vpath provider pass stat map read open'
+      : ['T02', 'T04', 'T06', 'T06-actions'].includes(tag) ? aggregate : counts
+    for (const row of table(`fixtures/${source}.tsv`, fields)) trace(row, tag)
+  }
+
+  for (const [tag, seats] of desktop) {
+    if (tag === 'D10') {
+      const captures = table('fixtures/D10/captures.tsv',
+        'seat mode capture side operations paths data_paths delta_paths recording_sha256', seats)
+      const deltas = table('fixtures/D10/measurements.tsv', 'seat ' + counts)
+      for (const row of deltas) {
+        uint(row.seat, row.at, 1, seats)
+        trace(row, tag, row.seat)
+      }
+      for (const [i, row] of captures.entries()) {
+        requireFact(+row.seat === i + 1 && uint(row.delta_paths, row.at) === deltas.filter(d => d.seat === row.seat).length,
+          `${row.at} inconsistent D10 capture`)
+      }
+    } else {
+      for (let seat = 1; seat <= seats; seat++) {
+        for (const row of table(`fixtures/${tag}/seat${seat}.tsv`, counts)) trace(row, tag, String(seat))
+      }
+    }
+  }
+
+  const shield = table('fixtures/T23/shield.tsv', 'case provider recording_sha256 states checks success model first_state_vs_plain first_check_vs_plain first_state_vs_other first_check_vs_other', 2)
+  const positive = shield.find(r => r.provider === 'ref')
+  const negative = shield.find(r => r.provider === 'new')
+  requireFact(positive?.success === 'true' && negative?.success === 'false' && negative.model === '-' &&
+    positive.recording_sha256 === negative.recording_sha256 &&
+    shield.every(r => r.case === 'shield1' && r.states === '61' && r.checks === '2'), 'T23 shield controls')
+  for (const row of table('fixtures/T23/access.tsv', 'vpath provider test reads sim5_data')) {
+    requireFact(uint(row.reads, row.at, 1) && row.sim5_data === '0', `${row.at} missing additional read`)
+    if (row.test === 'shield1') {
+      requireFact(row.vpath === positive.model, `${row.at} unresolved shield`)
+      row.request = '/effects/entities/shieldsection01/shieldsection01_mesh'
+    }
+    record(row, 'T23', true, row.test)
+  }
+  requireFact(evidence.get(positive.model)?.events.has('T23/shield1'), 'T23 missing shield data')
+  for (const [tag,provider,seats] of [['T40','sim-11',['']], ['T47','sim-20',['_29','_30']]]) {
+    const previous = new Set(evidence.keys())
+    for (const request of projectileReads(table, positive.recording_sha256, tag, provider, seats, previous)) {
+      record(request, tag, true, request.case)
+    }
+  }
+  return evidence
+}
+
+function projectileReads(table, recording, tag, provider, suffixes, previous) {
+  const counts = suffixes.flatMap(suffix => ['server'+suffix,'reader'+suffix])
+  const prefix = 'fixtures/'+tag+'/'
+  const requests = table(prefix+'requests.tsv', 'case request '+counts.join(' '))
+  const readings = table(prefix+'readings.tsv', 'case provider recording_sha256 status mismatches states checks success vpath operations first_state_vs_plain first_check_vs_plain first_state_vs_other first_check_vs_other', requests.length * 2)
+  const cases = new Map()
+  for (const row of requests) {
+    checkedPath(row.request, row.at)
+    const totals = counts.map(field => uint(row[field], row.at))
+    requireFact(/^p\d+$/.test(row.case) && row.request.endsWith('_mesh') &&
+      suffixes.some((_,i) => totals[2*i] && totals[2*i+1]), `${row.at} missing request`)
+    const pair = readings.filter(r => r.case === row.case)
+    const pos = pair.find(r => r.provider === 'reference')
+    const current = pair.find(r => r.provider === provider)
+    const known = previous.has(pos?.vpath)
+    requireFact(pair.length === 2 && pos?.success === 'true' && pos.operations === '1' &&
+      pos.vpath.startsWith('/projectiles/') && pos.vpath.endsWith('.scm') &&
+      current?.success === String(known) && current.operations === (known ? '1' : '0') &&
+      current.vpath === (known ? pos.vpath : '-') &&
+      pos.recording_sha256 === current.recording_sha256 && pos.recording_sha256 === recording &&
+      /^[0-9a-f]{64}$/.test(pos.recording_sha256) &&
+      pair.every(r => r.states === '61' && r.checks === '2' && r.status === '1' && r.mismatches === '1'),
+      `${row.at} unmatched projectile controls`)
+    unique(cases, row.case, { ...pos, provider: 'projectiles.scd', request: row.request }, row.at)
+  }
+  return cases.values()
+}
+
+function textures(table, evidence) {
+  const files = new Map()
+  for (const [tag, , added, promoted] of [['base', 0, 3046, 0], ...desktop]) {
+    const source = tag === 'base' ? 'texture-dimensions.tsv' : `fixtures/${tag}/textures-extra.tsv`
+    const fresh = new Map()
+    const changes = new Map()
+    for (const { vpath, family, events, provider } of evidence.values()) {
+      if (family !== 'dds' || provider.endsWith('.nx2')) continue
+      const seen = [...events.values()].filter(e => tag === 'base' ? base.includes(e.tag) : e.tag === tag)
+      if (!seen.length) continue
+      const loads = seen.filter(e => e.data)
+      if (!files.has(vpath)) fresh.set(vpath, loads.length ? 'load' : 'stat')
+      else if (files.get(vpath).role === 'stat' && loads.length) changes.set(vpath, new Set(loads.map(e => e.seat)))
+    }
+    requireFact(fresh.size === added && changes.size === promoted, `${source} unexpected trace delta`)
+    for (const row of table(source, 'vpath role width height mip_count format', added)) {
+      const { vpath, role, at, format } = row
+      checkedPath(vpath, at)
+      requireFact(fresh.get(vpath) === role, `${at} unsupported texture or role`)
+      const width = uint(row.width, at, 1)
+      const height = uint(row.height, at, 1)
+      const mip_count = uint(row.mip_count || '0', at, 0, 1 + Math.floor(Math.log2(Math.max(width, height)))) || 1
+      requireFact(['DXT1', 'DXT3', 'DXT5', 'B8G8R8A8', 'B8G8R8', 'A8'].includes(format), `${at} DDS format`)
+      if (vpath.startsWith(cursor)) {
+        requireFact(width === 32 && height === 32 && mip_count === 1 && format === 'B8G8R8A8', `${at} cursor layout`)
+      }
+      unique(files, vpath, { source, role, width, height, mip_count, format }, at)
+    }
+    if (tag === 'base') continue
+    const promotions = `fixtures/${tag}/textures-promotions.tsv`
+    for (const row of table(promotions, 'vpath previous_role role seats', promoted)) {
+      const file = files.get(row.vpath)
+      requireFact(file?.role === 'stat' && row.previous_role === 'stat' && row.role === 'load' && changes.has(row.vpath),
+        `${row.at} invalid promotion`)
+      sameSet(row.seats.split(','), changes.get(row.vpath), row.at)
+      file.role = 'load'
+      file.promotion = promotions
+    }
+  }
+  return files
+}
+
+function exactDuration(decimal, at) {
+  const n = Number(decimal)
+  requireFact(/^(0|[1-9]\d*)(\.\d{1,149})?$/.test(decimal) && n > 0 && Number.isFinite(n) && Math.fround(n) === n,
+    `${at} invalid binary32 duration`)
+  const places = decimal.split('.')[1]?.length ?? 0
+  const numerator = BigInt(decimal.replace('.', ''))
+  requireFact((numerator << 149n) === BigInt(n * 2 ** 149) * 10n ** BigInt(places), `${at} inexact decimal duration`)
+  return decimal
+}
+
+function models(table, files, evidence) {
+  for (const [source, stage, count] of measurements) {
+    const presence = source.includes('-presence.')
+    const clip = source.includes('animation-')
+    const list = presence ? 'stat_in' : 'read_in'
+    const fields = clip ? 'frame_count duration_seconds' : 'bone_count'
+    for (const row of table(source, `vpath provider ${list} version ${fields}`, count)) {
+      const { vpath, provider, at } = row
+      checkedPath(vpath, at)
+      const item = evidence.get(vpath)
+      requireFact(item?.provider === provider && provider.endsWith('.scd') && item.family === (clip ? 'sca' : 'scm'),
+        `${at} unmatched measurement`)
+      const events = [...item.events.values()]
+      const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
+      const loads = events.filter(e => e.data)
+      requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47'].includes(stage) ? e.seat : e.tag)
+      sameSet(row[list].split(','), new Set(tests), at)
+      if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
+      if (stage === 'D04' || stage === 'D07') {
+        for (const check of stage === 'D04' ? ['D04', 'D07'] : ['D07']) {
+          requireFact(loads.filter(e => e.tag === check).length === 4, `${at} missing ${check} seat read`)
+        }
+      }
+      const version = uint(row.version, at, 5, 5)
+      const shape = clip
+        ? { frame_count: uint(row.frame_count, at, 2, 65535), duration_seconds: exactDuration(row.duration_seconds, at) }
+        : { bone_count: uint(row.bone_count, at, 1, 65535) }
+      const file = { source, role: loads.length ? 'load' : 'stat', version, ...shape }
+      if (presence && loads.length) file.promotion = loads[0].tag
+      unique(files, vpath, file, at)
+    }
+  }
+}
+
+export function resources(table) {
+  const evidence = traceAccess(table)
+  const files = textures(table, evidence)
+  models(table, files, evidence)
+  const source = 'fixtures/T02/registry.tsv'
+  const registry = table(source, 'ordinal class identifier', 5334)
+  const props = new Set()
+  const meshes = new Set()
+  for (const [index, row] of registry.entries()) {
+    requireFact(uint(row.ordinal, row.at) === index, `${row.at} incorrect ordinal`)
+    if (row.class === 'prop') props.add(row.identifier)
+    if (row.class === 'mesh') meshes.add(row.identifier)
+  }
+  requireFact(registry[4940].identifier === wreck && registry[4940].class === 'prop' &&
+    registry.filter(r => r.identifier === wreck).length === 1 && ['T01', 'T02', 'T03'].every(tag =>
+      evidence.get(wreck)?.events.get(tag)?.data), 'missing wreckage registration or read')
+  unique(files, wreck, { source, role: 'load', ordinal: 4940, authored: ['RECLAIMABLE'],
+    registered: ['RECLAIMABLE', 'OBSTRUCTSBUILDING'] }, source)
+
+  const catalog = new Map()
+  for (const { vpath, family, provider, events } of evidence.values()) {
+    const access = [...events.values()]
+    const role = access.some(e => e.data) ? 'load' : 'stat'
+    const file = files.get(vpath)
+    if (provider.endsWith('.nx2')) requireFact(!file, `retained provider shadowed at ${vpath}`)
+    else requireFact(file && file.role === role, `missing or inconsistent source at ${vpath}`)
+    const entry = { vpath, family, provider, role, ...file }
+    entry.observed = [...new Set(access.map(e => e.tag))]
+    entry.loads = [...events].filter(([, e]) => e.data).map(([key]) => key).sort()
+    for (const key of entry.loads) {
+      const { request } = events.get(key)
+      if (!request) continue
+      requireFact(meshes.has(request), `${key} unknown mesh ID`)
+      entry.requests ??= []
+      entry.requests.push({ test: key, mesh: request })
+    }
+    catalog.set(vpath, entry)
+  }
+  return { catalog, evidence, props }
+}

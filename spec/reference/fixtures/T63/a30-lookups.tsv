@@ -1,0 +1,7 @@
+test	provider	unit	model	api	arg	rule	kind	selector	index	status	logged	calls
+final1	reference	uea0305	/units/uea0305/uea0305_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Turret_Down_02	4	hit	true	1
+final1	sim-29	uea0305	/units/uea0305/uea0305_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Turret_Down_02	-	miss	false	1
+final3	reference	ura0104	/units/ura0104/ura0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Char01	6	hit	true	1
+final3	reference	url0309	/units/url0309/url0309_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Buildpoint_Right	3	hit	true	1
+final3	sim-29	ura0104	/units/ura0104/ura0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Char01	-	miss	false	1
+final3	sim-29	url0309	/units/url0309/url0309_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Buildpoint_Right	-	miss	false	1

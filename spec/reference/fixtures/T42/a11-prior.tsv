@@ -1,0 +1,5 @@
+case	unit	model	selector	control	source	source_case	index	status
+A11	url0202	/units/url0202/url0202_lod0.scm	Turret_Muzzle02	final3	T35/a14-model-queries.tsv	A14	6	hit
+A11	xaa0202	/units/xaa0202/xaa0202_lod0.scm	Contrail_Left	final2	T35/a06-model-queries.tsv	A06	14	hit
+A11	drl0204	/units/drl0204/drl0204_lod0.scm	Turret_Muzzle_02	final3	T35/a11-model-queries.tsv	A11	21	hit
+A11	drl0204	/units/drl0204/drl0204_lod0.scm	Turret_Muzzle_02	final3	T35/a14-model-queries.tsv	A14	21	hit

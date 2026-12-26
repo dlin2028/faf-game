@@ -1,0 +1,16 @@
+id	baseline_history_group	baseline_history_source	alternative_history_source	pair_play	first_play	first_credit_base	first_credit_spaced	last_credit_base	last_credit_spaced	move_ticks_base	move_ticks_spaced	prequote_base	prequote_spaced	postquote_base	postquote_spaced	states	first_state	checks	first_check	views	first_view	entries	first_entry_type	first_entry_beat
+dsplit	0	0	0	0	-	126	126	138	138	0	0	7	7	10	10	6	100	1	100	6	100	10	e2	100
+dturn	0	10	10	0	-	126	126	138	138	0	0	7	7	10	10	6	100	1	100	6	100	10	e2	100
+osplit	0	69	82	16	124	126	125	147	146	0	0	10	9	16	16	26	100	2	100	26	100	79	e2	100
+oturn	0	12	12	0	-	126	126	147	147	0	0	10	10	16	16	9	100	1	100	9	100	16	e2	100
+dhold	0	8	7	7	240	235	235	247	249	111	111	5	7	10	10	15	100	2	100	14	100	34	e2	100
+ohold	0	29	25	18	243	235	235	256	262	111	111	8	14	16	16	26	100	3	100	25	100	60	e2	100
+droot	0	0	0	0	-	126	126	130	130	0	0	3	3	7	7	0	-	0	-	0	-	0	-	-
+oroot	0	0	0	0	-	126	126	132	132	0	0	3	3	8	8	0	-	0	-	0	-	0	-	-
+dsingle	0	0	0	0	-	126	126	126	126	0	0	3	3	2	2	0	-	0	-	0	-	0	-	-
+osingle	0	0	0	0	-	126	126	126	126	0	0	3	3	2	2	0	-	0	-	0	-	0	-	-
+dquiet	0	0	0	0	-	-	-	-	-	0	0	0	0	0	0	1	100	1	100	1	100	5	e2	100
+oquiet	0	0	0	0	-	-	-	-	-	0	0	0	0	0	0	1	100	1	100	1	100	8	e2	100
+absent	0	0	0	0	-	-	-	-	-	0	0	0	0	0	0	0	-	0	-	0	-	0	-	-
+dnew	-	-	-	0	-	124	124	136	136	0	0	5	5	10	10	6	100	1	100	6	100	10	e2	100
+onew	-	-	-	0	-	124	124	145	145	0	0	8	8	16	16	9	100	1	100	9	100	16	e2	100

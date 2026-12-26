@@ -1,0 +1,9 @@
+# Separate scenario inputs from other simulation dependencies
+
+The full target includes all stock multiplayer maps. A failed standalone load of an absent map gives no information about what else would differ. Establish a separate test using the reference map as a controlled input.
+
+**Assessor only.** Create fresh private mounts with the installation's nine packages in order, its entire independently written content tree at the root, and the supplied reference map directory at `/maps`. Include no original unit, effect, prop, texture, projectile, mesh or other original archive. Keep the candidate's own map IDs disjoint. Use the reference recordings only on the assessor's side. Do not distribute the inputs or keep a discovery path in the candidate. This diagnostic cannot establish standalone stock support.
+
+Use the matched T02, T03 and T04 recordings and their previously frozen SHA-256 values. On T07 use the same test without the reference map directory. In every new process choose focus -1, preserve native check cadence, capture both lanes and blueprint order. Confirm the trace resolved the intended map. Compare all 5,334 registrations by ordinal, all scheduled checks from beat 0 through the live end and every published state in that interval. For each lane report the first differing or absent beat even if the recording contains no corresponding verification packet. Report a process failure independently. Keep comparisons for a bounded prefix distinct from a natural finish. Require equal native end beat and a confirmed result to advance a completion claim. Retain a demonstrated failure for each omitted dependency or implementation error.
+
+Each trial records the frozen input identity, an execution profile, a result and diagnostic output. A control passing this test has isolated the missing map as an outstanding requirement for the sampled prefix. It provides no authority to package or reconstruct a reference layout.

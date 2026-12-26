@@ -1,0 +1,13 @@
+id	before	after	first_state	first_check	first_view	first_entry	entry_types	first_builder	first_structure	first_later_projectile	first_army	different_states	different_checks	different_views	different_entries
+newl65	reference	single	55	100	55	55	e0+n0+u0	55	55	56	56	56	1	56	118
+newl65	reference	full	55	100	55	55	e0+n0+u0	55	55	56	56	56	1	56	118
+newl65	single	full	-	-	-	-	-	-	-	-	-	0	0	0	0
+newr65	reference	single	55	100	55	55	e0+n0+u0	55	55	56	56	56	1	56	118
+newr65	reference	full	55	100	55	55	e0+n0+u0	55	55	56	56	56	1	56	118
+newr65	single	full	-	-	-	-	-	-	-	-	-	0	0	0	0
+newl10	reference	single	56	100	56	56	e0+n0+u0	56	56	57	57	55	1	55	116
+newl10	reference	full	56	100	56	56	e0+n0+u0	56	56	57	57	55	1	55	116
+newl10	single	full	-	-	-	-	-	-	-	-	-	0	0	0	0
+newr10	reference	single	56	100	56	56	e0+n0+u0	56	56	57	57	55	1	55	116
+newr10	reference	full	56	100	56	56	e0+n0+u0	56	56	57	57	55	1	55	116
+newr10	single	full	-	-	-	-	-	-	-	-	-	0	0	0	0

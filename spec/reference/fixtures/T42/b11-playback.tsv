@@ -1,0 +1,5 @@
+role	registry	states	checks	game_end	ended	exit	crash	reports	mismatches	first_mismatch	outside	first_outside	last_outside	old_emitter_errors	old_trail_errors	emitter_errors	trail_errors	mesh_warnings	warnings
+original	5334	16562	332	16559	True	0	False	332	0	-	0	-	-	1	4	0	0	160	270
+overlay	5334	16318	327	16315	True	1	False	332	27	15000	5	16350	16550	0	0	1	1	161	290
+observer	5334	16318	327	16315	True	1	False	332	27	15000	5	16350	16550	0	0	1	1	161	290
+plain	5334	16318	327	16315	True	1	False	332	27	15000	5	16350	16550	0	0	1	1	161	290

@@ -1,0 +1,5 @@
+suite	unit	model	selector	source	index	hits
+T35	ueb2304	/units/ueb2304/ueb2304_lod0.scm	Turret_Muzzle_Left01	T35/a09-model-queries.tsv	6	2
+T35	xaa0202	/units/xaa0202/xaa0202_lod0.scm	Contrail_Left	T35/a06-model-queries.tsv	14	3
+T41	ueb2304	/units/ueb2304/ueb2304_lod0.scm	Turret_Muzzle_Right01	T41/a09-model-queries.tsv	9	2
+T41	xaa0202	/units/xaa0202/xaa0202_lod0.scm	Contrail_Right	T41/a06-model-queries.tsv	15	3

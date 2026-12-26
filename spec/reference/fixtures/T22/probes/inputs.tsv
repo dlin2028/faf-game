@@ -1,0 +1,5 @@
+id	series	x	y	z	degrees	qx	qy	qz	qw	target	requested_x	requested_y	requested_z	stop	full
+newl65	probe	128	16	120	0	0	0	0	1	uab0101	120	16	126	110	1
+newr65	probe	129	16	120	0	0	0	0	1	uab0101	136	16	126	110	1
+newl10	probe	128	16	119.5	0	0	0	0	1	uab0101	120	16	120	110	1
+newr10	probe	129	16	119.5	0	0	0	0	1	uab0101	136	16	120	110	1

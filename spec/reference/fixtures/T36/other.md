@@ -1,0 +1,5 @@
+# Opposite seat
+
+The F8 adaptive model-plus-walk comparison reproduced all 551 states. In the complete environment at 62, the second player's view gained a unit-creation entry for family zero, owner 1 and ordinal 1. Direct data operations during the recording include the XSL0001 model and walk. This is a candidate cause, not proof.
+
+Compare all six T04 AI inputs with a faction 4 participant, preserving both seat orders. Adaptive, random and techcheat have that faction second. Rush, adaptivecheat and randomcheat have it first. Check empty, isolated generated XSL0001 level zero, isolated generated walk and both on the unchanged private reference. Use the sim-11 provider as the source of both generated files. Retain every mismatch. Compare each to the neutral reference, the isolated pair to the full candidate and each participant's actual read results. If the walk is not loaded report that condition. Test the proposed actor's own packet view and global state. Do not obtain coordinates, transforms or any raw reference component.

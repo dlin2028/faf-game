@@ -1,0 +1,3 @@
+case	unit	model	selector	control	source	source_case	index	status
+B11	xsa0203	/units/xsa0203/xsa0203_lod0.scm	Left_Muzzle02	final4	T46/a30-model-queries.tsv	A30	8	hit
+B11	xsa0203	/units/xsa0203/xsa0203_lod0.scm	Right_Muzzle02	final4	T46/a30-model-queries.tsv	A30	10	hit

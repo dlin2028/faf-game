@@ -1,0 +1,15 @@
+trial	from	to	common	first_state	state_changes	first_check	check_changes	first_view	view_changes	first_entry	entry_changes	first_nonbeam	nonbeam_changes
+completea	model	both	6760	62	6698	100	134	62	6698	62	1350528	104	1345898
+completea	both	full	5852	1356	3918	1400	80	1356	3918	1356	889431	1356	886014
+matrix-ai-adaptive	model	both	551	-	0	-	0	-	0	-	0	-	0
+matrix-ai-adaptive	both	full	551	62	489	100	10	429	122	429	554	429	554
+matrix-ai-medium	model	both	551	-	0	-	0	-	0	-	0	-	0
+matrix-ai-medium	both	full	551	-	0	-	0	-	0	-	0	-	0
+matrix-ai-random	model	both	551	-	0	-	0	-	0	-	0	-	0
+matrix-ai-random	both	full	551	62	489	100	10	366	124	366	134	366	134
+matrix-ai-tech	model	both	551	-	0	-	0	-	0	-	0	-	0
+matrix-ai-tech	both	full	551	-	0	-	0	-	0	-	0	-	0
+matrix-ai-techcheat	model	both	551	399	152	400	4	399	152	399	246	453	132
+matrix-ai-techcheat	both	full	551	62	489	100	10	62	487	62	1130	62	1130
+matrix-ai-turtlecheat	model	both	551	-	0	-	0	-	0	-	0	-	0
+matrix-ai-turtlecheat	both	full	551	-	0	-	0	-	0	-	0	-	0

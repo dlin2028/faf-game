@@ -1,0 +1,3 @@
+scenario	arm	model_sha256	replay_sha256	status	first_state	different_states	first_check	first_army3_view	different_views	different_entries	entry_changes_at_0
+SCMP_006	isolated	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76	a640165facaeaabe72e4acab06d964b01f20c47cab74f32a53170bcc2416a73a	0	-	0	-	-	0	0	0
+SCMP_006	full	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76	a640165facaeaabe72e4acab06d964b01f20c47cab74f32a53170bcc2416a73a	0	38	12	-	38	12	2503	0

@@ -1,0 +1,5 @@
+role	registry	states	checks	game_end	ended	exit	crash	reports	mismatches	first_mismatch	recoil_errors	emitter_errors	trail_left_errors	trail_right_errors	warnings
+original	5334	14230	285	14227	True	0	False	285	0	-	2	0	1	0	39
+overlay	5334	14230	285	14227	True	0	False	285	0	-	0	2	0	1	39
+observer	5334	14230	285	14227	True	0	False	285	0	-	0	2	0	1	40
+plain	5334	14230	285	14227	True	0	False	285	0	-	0	2	0	1	40

@@ -1,0 +1,9 @@
+test	provider	observer	read	map	open	stat	list	listed	checksum	missingMesh	selector	aiFault	preferences	discardedObject	locationLookup	otherFault	otherWarning	startup
+final1	sim-29	false	136	9674	2	9451	19	4786	1	0	0	0	1	0	0	0	6	1
+final1	sim-29	true	136	9674	2	9451	19	4786	1	0	0	0	1	0	0	0	6	1
+final1	reference	false	136	9674	2	9451	19	4786	0	0	0	0	1	0	0	0	6	1
+final1	reference	true	136	9674	2	9451	19	4786	0	0	0	0	1	0	0	0	6	1
+final3	sim-29	false	163	9697	2	9504	19	4786	0	0	0	0	1	0	0	0	6	1
+final3	sim-29	true	163	9697	2	9504	19	4786	0	0	0	0	1	0	0	0	6	1
+final3	reference	false	163	9697	2	9504	19	4786	0	0	0	0	1	0	0	0	6	1
+final3	reference	true	163	9697	2	9505	19	4786	0	0	0	0	1	0	0	0	6	1

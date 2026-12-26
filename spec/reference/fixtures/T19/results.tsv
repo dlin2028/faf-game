@@ -1,0 +1,5 @@
+case	first_state	first_view	first_entry	first_check	first_hp	ref_shots	new_shots	ref_losses	new_losses	ref_final_hp	new_final_hp
+attack1	32	32	32	-	-	8	8	8	8	11273	11273
+west1	35	35	35	-	-	8	8	8	8	11271	11271
+oblique1	34	34	34	-	-	8	8	8	8	11272	11272
+near1	32	32	32	-	-	8	8	8	8	11274	11274

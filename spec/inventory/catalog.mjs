@@ -1,0 +1,101 @@
+import { createHash } from 'node:crypto'
+import { lstatSync, readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { isDeepStrictEqual } from 'node:util'
+import { expected, sha256 } from './edition.mjs'
+import { resources } from './resources.mjs'
+import { reviewedTrails } from './trails.mjs'
+import { selectors } from './selectors.mjs'
+import { byPath, requireFact, tables } from './tables.mjs'
+
+const referenceDir = fileURLToPath(new URL('../reference/', import.meta.url))
+
+function summarize(files, retained) {
+  const models = files.filter(f => f.queries?.length)
+  const peers = retained.filter(f => f.queries?.length)
+  const queries = models.flatMap(m => m.queries)
+  const checks = queries.filter(q => q.source === 'fixtures/T07/model-queries.tsv')
+  const children = files.flatMap(m => m.children ?? [])
+  const totals = { files: files.length, retained: retained.length }
+  for (const family of ['dds', 'scm', 'sca', 'bp']) {
+    const rows = files.filter(f => f.family === family)
+    const load = rows.filter(f => f.role === 'load').length
+    totals[family] = { load, stat: rows.length - load }
+  }
+  return {
+    ...totals,
+    generatedQueries: queries.length - checks.length,
+    retainedQueries: peers.flatMap(m => m.queries).length,
+    corroboratingQueries: checks.length,
+    generatedModelsQueried: models.length,
+    retainedModelsQueried: peers.length,
+    names: models.flatMap(m => m.names).length,
+    misses: models.flatMap(m => m.misses).length,
+    childSlots: children.length,
+    childModels: files.filter(f => f.children?.length).length,
+    childTargets: new Set(children.map(c => c.spawned_blueprint)).size,
+  }
+}
+
+export function fromTables(read) {
+  const table = tables(reviewedTrails(read))
+  const inputs = resources(table)
+  selectors(table, inputs)
+  const files = []
+  const retained = []
+  for (const entry of [...inputs.catalog.values()].sort(byPath)) {
+    if (entry.provider.endsWith('.nx2')) retained.push(entry)
+    else files.push(entry)
+  }
+  return { version: 1, files, retained, summary: summarize(files, retained) }
+}
+
+export function readReference(root = referenceDir) {
+  const decoder = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
+  return source => {
+    let path = root
+    for (const part of source.split('/')) {
+      requireFact(/^[a-zA-Z0-9-]+(?:\.tsv)?$/.test(part), 'invalid source token')
+      path = join(path, part)
+      requireFact(!lstatSync(path).isSymbolicLink(), `${source} link in source`)
+    }
+    return decoder.decode(readFileSync(path))
+  }
+}
+
+export const canonical = catalog => JSON.stringify(catalog) + '\n'
+export const digest = catalog => createHash('sha256').update(canonical(catalog)).digest('hex')
+
+export function validate(catalog) {
+  requireFact(isDeepStrictEqual(catalog.summary, expected), 'catalog totals differ from edition')
+  requireFact(digest(catalog) === sha256, 'catalog differs from edition')
+  return catalog
+}
+
+export function compile(reference = referenceDir) {
+  return validate(fromTables(readReference(reference)))
+}
+
+function main(args) {
+  const reference = args[0] === '--reference' ? args.splice(0, 2)[1] : referenceDir
+  const mode = args.shift() ?? '--summary'
+  requireFact(reference && !args.length && ['--summary', '--json', '--check', '--propose'].includes(mode),
+    'Usage: node catalog.mjs [--reference DIR] [--summary|--json|--check|--propose]')
+  const catalog = fromTables(readReference(resolve(reference)))
+  if (mode !== '--propose') validate(catalog)
+  if (mode === '--check') {
+    requireFact(Buffer.from(canonical(catalog)).equals(readFileSync(0)), 'input differs from canonical catalog')
+  }
+  if (mode === '--json') process.stdout.write(canonical(catalog))
+  else console.log(JSON.stringify({ ...catalog.summary, sha256: digest(catalog) }, null, 2))
+}
+
+if (import.meta.main) {
+  try {
+    main(process.argv.slice(2))
+  } catch (error) {
+    console.error(error.code ? `inventory read failed (${error.code})` : error.message)
+    process.exitCode = 1
+  }
+}

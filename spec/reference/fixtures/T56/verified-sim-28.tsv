@@ -1,0 +1,2 @@
+case	test	model	selector	verified_slot	manifest_sha256	recording_sha256	registry	states	checks	reports	clean_reads	observer_reads	clean_status	observer_status	warnings	mismatches	ended	first_state_vs_reference	first_check_vs_reference
+E09	final1	/units/ueb2304/ueb2304_lod0.scm	Turret_Muzzle_Right03	8	991f8ef7a85106761037c8c305099297ead419e60292966c80e7baa0983d6428	776693a96096c22607a35d052123f1d796c94768700fc9a0ada37b0d74e5dcce	5334	61	2	2	1	1	1	1	8	1	False	5	50

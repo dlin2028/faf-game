@@ -1,0 +1,13 @@
+unit	before	after	first_state	first_view	first_check	different_states	different_views	different_checks	different_entries
+uec1401	reference	generated	5	5	50	56	56	1	112
+uec1401	reference	sample	-	-	-	0	0	0	0
+uec1401	generated	sampledmodel	-	-	-	0	0	0	0
+uac1401	reference	generated	5	5	50	56	56	1	112
+uac1401	reference	sample	-	-	-	0	0	0	0
+uac1401	generated	sampledmodel	-	-	-	0	0	0	0
+urc1401	reference	generated	5	5	50	56	56	1	112
+urc1401	reference	sample	-	-	-	0	0	0	0
+urc1401	generated	sampledmodel	-	-	-	0	0	0	0
+uac1901	reference	generated	5	5	50	56	56	1	112
+uac1901	reference	sample	-	-	-	0	0	0	0
+uac1901	generated	sampledmodel	-	-	-	0	0	0	0

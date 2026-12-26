@@ -1,0 +1,9 @@
+# Control through the skirmish menu
+
+Test the ordinary local skirmish UI on the unmodified installed vanilla peer. In the pinned engine, `src/moho/net/MatchLobby.cpp` around 3054 and 3097 sets recording at lobby launch. The direct launch helpers consult a separate flag. This difference motivates the test. It does not predict the behavior of the supplied executable.
+
+Use the same L05 isolated working folder, preferences, log, muted window, cache, no movie, profile name, no Steam and private requested recording path as record2. Exclude the map shortcut, scenario shortcut, custom initialization, altered assets, mods, memory inspection and any protocol changes. Confirm the executable digest before launch. Keep untrusted network or login UI, real players, public games and platform actions outside this test. Stop the trial if a nonlocal connection, permission prompt, ambiguous target or unrelated dialog prevents safe play. Check desktop accessibility status before and after normal close.
+
+If the game offers a local skirmish, play against one standard AI on SCMP_012 if it is identifiable, or a stock field selected by the ordinary default menu. Confirm a positive simulation start. Where supported, end the trial by ordinary surrender or the commander's defeat, reach results, and exit normally. Never overwrite a file. Use a known unique file in the new trial folder. Do not open pre-existing user recordings or preferences. A process exit or live simulation alone cannot establish recording.
+
+Record UI reachability, map identifier if available, live start, end, size and digest of the private recording or the first observable failure. Do not publish the menu text, screenshots, raw recording, paths or private logs. Only a new unmodified recording that plays on its own version can be used as positive input to the reverse test in [L05](README.md).

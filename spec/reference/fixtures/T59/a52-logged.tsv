@@ -1,0 +1,5 @@
+api	selector	reported	log_api	calls
+cfunc_CreateTrailL	Contrail_GunR	ura0204	cfunc_CreateTrailL	4
+cfunc_CreateAttachedEmitterL	Front_Up_Muzzle02	-	cfunc_CreateAttachedEmitterL	1
+cfunc_CreateAttachedEmitterL	Back_Up_Muzzle02	-	cfunc_CreateAttachedEmitterL	1
+cfunc_CreateTrailL	Contrail_Right	uea0304	cfunc_CreateTrailL	85

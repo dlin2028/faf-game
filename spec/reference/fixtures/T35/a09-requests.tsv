@@ -1,0 +1,3 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control
+A09	ueb2304	ueb2304	/units/ueb2304/ueb2304_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle_Left01	error	1	final1
+A09	xaa0202	xaa0202	/units/xaa0202/xaa0202_lod0.scm	cfunc_CreateTrailL	2	extended	string	Contrail_Left	error	3	final2

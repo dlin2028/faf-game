@@ -1,0 +1,9 @@
+# T15 · Target selection for buildable units
+
+[T14](../T14/README.md) established a mismatch between the controller calls observed at creation and the slots the native targeting routine can request. Apply its rules to every actor in [T06](../T06/actors.tsv), with separate results for each combination of model and calling unit. Include the four commanders as positive and negative controls. Do not count an actor without a target array as a failure. The engine uses its fallback for that case.
+
+Generate the four T06 final scenarios with [build-inputs.mjs](../T06/build-inputs.mjs). Use the same recording, focus -1, map, rule packages, engine revision and seed for each pair. On a private copy add the [read-only observer](observe.lua) before the scenario code. Immediately before `sample(key,u)` inside `register`, call `observeTargets(u)`. Neither issue an order nor query target choice, which could consume a random value. Keep the baseline map untouched.
+
+Record the actor ID and count, then only the target selectors that this actor supplies to the engine, in order. Match each result to the native named lookup by actor ID, model, selector, argument and validity. If multiple calls disagree, do not guess a slot. Check the result under each provider against its own observation-free run through beat 60 inclusive. Require equal state and scheduled digests with no missing beats. Compare providers separately. An observation can be valid even when the providers have different checksums. Check the public registry and all 429 actor identities. Exclude diagnostic tails from acceptance.
+
+A model must expose each reference hit in its observed slot. Leave each reference miss absent. Retain the original array order and any repetitions by keeping the rule packages in charge. Names and counts do not specify bind positions. Do not infer target equivalence from a successful lookup.

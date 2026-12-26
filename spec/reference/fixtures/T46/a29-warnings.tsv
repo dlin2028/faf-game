@@ -1,0 +1,5 @@
+role	checksum	missingMesh	selector	aiFault	preferences	discardedObject	locationLookup	otherFault	otherWarning	startup	total
+server	0	4992	2246	0	1	146	0	0	11	0	7396
+reader	0	4993	2246	0	1	146	0	0	13	0	7399
+observer	0	4993	2246	0	1	146	0	0	13	1	7400
+t16-plain	0	4993	2246	0	1	146	0	0	13	1	7400

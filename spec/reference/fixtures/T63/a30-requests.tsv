@@ -1,0 +1,4 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control	log_actor	log_api
+A30	url0309	url0309	/units/url0309/url0309_lod0.scm	cfunc_AttachBeamEntityToEntityL	2	extended	string	Buildpoint_Right	error	2	final3	-	-
+A30	ura0104	ura0104	/units/ura0104/ura0104_lod0.scm	cfunc_CreateLightParticleL	2	extended	string	Char01	error	1	final3	-	cfunc_CreateLightParticleL
+A30	uea0305	uea0305	/units/uea0305/uea0305_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Down_02	error	3	final1	uea0305	cfunc_CreateAttachedEmitterL

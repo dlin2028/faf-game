@@ -1,0 +1,7 @@
+model	api	arg	rule	kind	selector	index	status	tests
+/units/uea0102/uea0102_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AttachPoint	-	miss	final1
+/units/uel0203/uel0203_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AttachPoint	5	hit	final1
+/units/url0101/url0101_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AttachPoint	-	miss	final3
+/units/url0107/url0107_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AttachPoint	11	hit	final3
+/units/xel0305/xel0305_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AttachPoint	12	hit	final1
+/units/xsl0105/xsl0105_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AttachPoint	3	hit	final4

@@ -1,0 +1,5 @@
+# Reading the same skirmish on successive builds
+
+Compare the four [T41](../../T41/matches/fresh.tsv) and [T45](fresh.tsv) first-party matches. This test is separate from the historical sim-11 comparison. Require the two manifest digests, each intact recording's identity, identical match bytes, and every live row from each build to agree with its own reader first. Verify the natural end and the recorded result counts. Do not use the comparisons to repair a failure in either test.
+
+For each case and each of the two native streams compare the common live interval. Count old and new rows, common rows, equal rows, differing rows, the first differing beat and any removed or added tail. Give each whole live stream a SHA-256 over its exact bytes. Measure each side's reader up to its own server's end. Exclude its shutdown tail. Report changes in winner, end beat and built units independently of digest agreement. A changed outcome between these two providers does not identify the specific resource responsible. More than one build change occurred between them.

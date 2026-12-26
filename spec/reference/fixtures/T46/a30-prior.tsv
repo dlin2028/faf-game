@@ -1,0 +1,13 @@
+case	unit	model	selector	control	source	source_case	index	status
+A30	xsa0203	/units/xsa0203/xsa0203_lod0.scm	B01	final4	T35/a11-model-queries.tsv	A11	1	hit
+A30	ura0203	/units/ura0203/ura0203_lod0.scm	Exhaust_Left	final3	T42/a11-model-queries.tsv	A11	5	hit
+A30	dra0202	/units/dra0202/dra0202_lod0.scm	B02	final3	T35/a11-model-queries.tsv	A11	4	hit
+A30	xsa0204	/units/xsa0204/xsa0204_lod0.scm	Contrail_L	final4	T42/c11-model-queries.tsv	C11	1	hit
+A30	uea0304	/units/uea0304/uea0304_lod0.scm	Contrail_Left	final1	T42/c11-model-queries.tsv	C11	8	hit
+A30	drl0204	/units/drl0204/drl0204_lod0.scm	Turret_Muzzle_02	final3	T35/a11-model-queries.tsv	A11	21	hit
+A30	drl0204	/units/drl0204/drl0204_lod0.scm	Turret_Muzzle_02	final3	T35/a14-model-queries.tsv	A14	21	hit
+A30	url0202	/units/url0202/url0202_lod0.scm	Turret_Muzzle02	final3	T35/a14-model-queries.tsv	A14	6	hit
+A30	uel0205	/units/uel0205/uel0205_lod0.scm	Turret_Recoil_Left	final1	T35/model-queries.tsv	A02	3	hit
+A30	uaa0204	/units/uaa0204/uaa0204_lod0.scm	Contrail_R	final2	T35/a11-model-queries.tsv	A11	3	hit
+A30	ueb2304	/units/ueb2304/ueb2304_lod0.scm	Turret_Muzzle_Left01	final1	T35/a09-model-queries.tsv	A09	6	hit
+A30	uel0303	/units/uel0303/uel0303_lod0.scm	Barrel_L	final1	T32/model-queries.tsv	006	20	hit

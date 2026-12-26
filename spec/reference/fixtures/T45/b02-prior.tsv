@@ -1,0 +1,4 @@
+case	unit	model	selector	control	source	source_case	index	status
+B02	uel0205	/units/uel0205/uel0205_lod0.scm	Turret_Recoil_Right	final1	T45/a09-model-queries.tsv	A09	4	hit
+B02	url0202	/units/url0202/url0202_lod0.scm	Turret_Muzzle02	final3	T35/a14-model-queries.tsv	A14	6	hit
+B02	uea0304	/units/uea0304/uea0304_lod0.scm	Contrail_Left	final1	T42/c11-model-queries.tsv	C11	8	hit

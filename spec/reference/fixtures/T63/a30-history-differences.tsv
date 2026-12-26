@@ -1,0 +1,9 @@
+scope	baseline	series	prior	count	first	differences	missing	extra
+overlay	server	state	24284	23858	17881	5977	426	0
+overlay	server	checks	486	478	17900	120	8	0
+overlay	reader	state	24286	23858	17881	5977	428	0
+overlay	reader	checks	486	478	17900	120	8	0
+all	server	state	24284	23858	17881	5977	426	0
+all	server	checks	486	478	17900	120	8	0
+all	reader	state	24286	23858	17881	5977	428	0
+all	reader	checks	486	478	17900	120	8	0

@@ -1,0 +1,5 @@
+control	new_names	checked_states	altered_states	first_state	last_state	changed_checks	first_check	reported_beats	missing_beats	native_mismatches
+final1	3	61	56	5	60	1	50	0,50	-	1
+final2	1	61	56	5	60	1	50	0,50	-	1
+final3	3	61	56	5	60	1	50	0	50	0
+final4	2	61	56	5	60	1	50	0,50	-	1

@@ -1,0 +1,8 @@
+test	input_sha256	argument	last_observation	elapsed_ms	socket_polls	exit	new_recording
+control1	bafb392ecd3eb729105d95207b5df6d9c570743df5bc9727aa0e58624b83bc85	replay	splash	38421	47	0	-
+finished1	4cbdb373ce8633e0bf34ad56ac92ebab8099d66a67c9e1e9e58677d6bcb42665	replay	splash	49696	69	0	-
+record1	-	map	simulation	48039	69	0	absent
+profile1	bafb392ecd3eb729105d95207b5df6d9c570743df5bc9727aa0e58624b83bc85	replay-profile	replay-load-error	12807	13	0	-
+profile2	bafb392ecd3eb729105d95207b5df6d9c570743df5bc9727aa0e58624b83bc85	replay	replay-load-error	7755	8	0	-
+profile3	4cbdb373ce8633e0bf34ad56ac92ebab8099d66a67c9e1e9e58677d6bcb42665	replay	replay-load-error	14405	13	0	-
+record2	-	map-profile	simulation	48288	64	0	absent

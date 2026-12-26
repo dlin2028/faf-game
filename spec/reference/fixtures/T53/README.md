@@ -1,0 +1,7 @@
+# T53 · Lacuna Basin after the fourth observed flash
+
+The [T50](../T50/README.md) C09 correction is installed in [sim-25](../../../forms/sim-25/edition.json). Its six-model override on the historical sim-11 recording still has one error. The reported name is now `Turret_Muzzle_Left03`. Treat this as an unassigned request. Do not assume the same caller, lookup kind or emitter as before.
+
+Call the new measurement D09. Use the T50 procedure and its [controls](../T50/c09-controls.tsv) for comparison. Require the original sim-11 capture and exact sim-25 six-path overrides. Recheck full provenance, data access and command counts. Both the ordinary and read-only observed replays must reproduce the original sim-25 override with end 13,307, 13,310 states, 267 checks, 36 mismatch reports and one selector error. Compare ordered warnings and all state, check and registry entries. Preserve the difference from the historical game. On a confirmed new pair use only the matching T06 creation test for the independent name lookup. Require positive and negative pairs both with and without the observer. A positive slot requires a measured hit at the same path. Do not infer an adjacent slot or probe an unrequested name.
+
+Pass only the same functional tables and assertions as T50 under the [rights limits](../../rights.md). Preserve misses and control failures. Neither a recovered name nor an earlier end establishes simulation compatibility. Do not revise the sim-25 measurement or the [sim-26 trial](../T52/README.md) while this investigation runs.

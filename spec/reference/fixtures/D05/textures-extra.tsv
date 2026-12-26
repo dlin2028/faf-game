@@ -1,0 +1,15 @@
+vpath	role	width	height	mip_count	format
+/env/common/decals/tarmacs/tar12x_01_albedo.dds	load	1024	1024	11	DXT5
+/env/common/decals/tarmacs/tar12x_01_normals.dds	load	1024	1024	11	DXT5
+/meshes/game/flag02d_albedo.dds	load	512	512	10	DXT5
+/textures/particles/beam_disruptor.dds	load	64	64	7	DXT5
+/textures/particles/flare_lens_add_01.dds	load	64	64	7	DXT5
+/textures/particles/glow_01.dds	load	256	256	9	DXT5
+/textures/particles/glow_03.dds	load	128	128	8	DXT5
+/textures/particles/ramp_antimatter_02.dds	load	256	4	1	DXT5
+/textures/particles/ramp_blue_01.dds	load	256	4	1	DXT5
+/textures/particles/ramp_green_01.dds	load	16	4	1	B8G8R8A8
+/textures/ui/uef/game/avatar-arrow_btn/tab-open_btn_up.dds	load	12	32	1	DXT5
+/textures/ui/uef/game/avatar/avatar-s-e-f_bmp.dds	load	56	52	1	DXT5
+/textures/ui/uef/game/unit-build-over-panel/healthbar_red.dds	load	192	24	1	DXT5
+/units/ueb0101/ueb0101_lod1_albedo.dds	load	256	256	9	DXT1

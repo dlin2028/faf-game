@@ -1,0 +1,6 @@
+trial	host	guest	scenario	seed	cap	sharing	fixes_key	paired_checks
+local	P1	P1	/maps/relay_plain.v0001/relay_plain_scenario.lua	8197109	1500	FullShare	1	3
+stock	reference	installed	/maps/scmp_012/scmp_012_scenario.lua	8225508	1500	FullShare	0	3
+divergent	P1	installed	/maps/relay_plain.v0001/relay_plain_scenario.lua	11843080	1500	FullShare	0	4
+guest	installed	P2	/maps/relay_plain.v0001/relay_plain_scenario.lua	25708949	1500	FullShare	0	6
+host	P2	installed	/maps/relay_plain.v0001/relay_plain_scenario.lua	15424330	1500	FullShare	0	6

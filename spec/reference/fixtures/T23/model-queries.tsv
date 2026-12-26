@@ -1,0 +1,10 @@
+model	api	arg	rule	kind	selector	index	status	tests
+/units/uaa0204/uaa0204_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_L	2	hit	final2
+/units/uaa0204/uaa0204_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Torpedo	1	hit	final2
+/units/uas0201/uas0201_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Projectile01	6	hit	final2
+/units/uea0204/uea0204_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_Left	2	hit	final1
+/units/uea0204/uea0204_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Projectile	5	hit	final1
+/units/ueb2305/ueb2305_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Muzzle	5	hit	final1
+/units/uel0103/uel0103_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AttachPoint	4	hit	final1
+/units/uel0303/uel0303_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Barrel_R	21	hit	final1
+/units/uel0307/uel0307_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AttachPoint	9	hit	final1

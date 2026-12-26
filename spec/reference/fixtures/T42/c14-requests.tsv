@@ -1,0 +1,2 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control
+C14	uel0205	uel0205	/units/uel0205/uel0205_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle_Right	error	1	final1

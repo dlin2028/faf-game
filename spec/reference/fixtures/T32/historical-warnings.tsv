@@ -1,0 +1,10 @@
+provider	role	total	slider_errors	first_new_category	first_checksum_warning	checksum	discardedObject	locationLookup	otherFault	otherWarning	preferences	selector
+sim-10	server	16	1	-	-	0	6	2	1	5	1	1
+sim-10	reader	18	1	-	-	0	6	2	1	7	1	1
+sim-10	plain	18	1	-	-	0	6	2	1	7	1	1
+sim-10	observer	18	1	-	-	0	6	2	1	7	1	1
+sim-11	plain	200	0	checksum	100	178	13	1	1	6	1	0
+sim-12	plain	200	0	checksum	100	178	13	1	1	6	1	0
+sim-12	observer	200	0	checksum	100	178	13	1	1	6	1	0
+overlay	plain	22	0	checksum	10550	8	4	1	1	7	1	0
+overlay	observer	22	0	checksum	10550	8	4	1	1	7	1	0

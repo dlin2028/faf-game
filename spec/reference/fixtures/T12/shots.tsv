@@ -1,0 +1,9 @@
+id	arm	shot	entity	created_beat	create_digest	update_digest	first_sample_tick	deleted_beat	loss_beat	hp_before	hp_after
+short1	reference	1	10000001	32	93329dec4812e49f	de96d20baec86c8a	33	35	35	12000	11900
+short1	reference	2	10000002	42	2931859db3a08778	bea8298d9bfc3cba	43	45	45	11909	11810
+short1	replacement	1	10000001	32	93329dec4812e49f	cb27ff891880a164	33	36	36	12000	11900
+short1	replacement	2	10000002	42	2931859db3a08778	ea22f86c8c73007f	43	46	46	11909	11810
+oblique1	reference	1	10000001	34	533d45db9ba76b7d	09a88fff379b175c	35	38	38	12000	11900
+oblique1	reference	2	10000002	44	e9118dcfb8e2f2de	14b0a84ae46fe646	45	48	48	11909	11810
+oblique1	replacement	1	10000001	34	533d45db9ba76b7d	2fff1ca0a9249867	35	38	38	12000	11900
+oblique1	replacement	2	10000002	44	e9118dcfb8e2f2de	de5ff8ed9a2e9a2e	45	48	48	11909	11810

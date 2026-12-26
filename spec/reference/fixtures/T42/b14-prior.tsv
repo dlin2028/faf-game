@@ -1,0 +1,8 @@
+unit	selector	hits	errors	reference_index
+uel0205	Turret_Recoil_Left	0	5	3
+xsb3202	XSB3102	783	0	0
+xss0202	Projectile01	522	0	7
+xss0202	Right_Turret01_Muzzle02	291	0	12
+url0202	Turret_Muzzle02	172	0	6
+xss0202	Left_Turret01_Muzzle02	160	0	10
+drl0204	Turret_Muzzle_02	2	0	21

@@ -1,0 +1,11 @@
+case	recording_sha256	map	passed	states	reader_states	checks	reader_checks	reported	first_state_difference	first_check_difference	missing_report_beat	extra_report_beat
+001	f4c71c49318343227fb411f2b6f8708d5864dc3b4123d8491f14eaea05c90de6	/maps/lichen_court.v0001/lichen_court.scmap	true	5728	5730	115	115	115	-	-	-	-
+002	32c55ab15993020944f035f5d12983f6397026b8f3ae17c35fc169f8b33de9a3	/maps/arsenic_ford.v0001/arsenic_ford.scmap	true	2908	2910	59	59	59	-	-	-	-
+003	a2b6b34b01dc27dba8b5f64aa55cf03e564382d60ff914a97f3addad0d9ffc9a	/maps/ivory_cup.v0001/ivory_cup.scmap	true	4376	4378	88	88	88	-	-	-	-
+004	c295a2bddc89c0bb737c2a5395b7e3fc0e365af3017d31715f6ea4a70aa991b3	/maps/relay_plain.v0001/relay_plain.scmap	false	6596	6598	132	132	133	-	-	-	6600
+005	a5453372b6ff5bd72ce8eaae7af70bce83cf19fce181c83472700dae6f7406f6	/maps/relay_tufa_spurs.v0001/relay_tufa_spurs.scmap	true	7268	7270	146	146	146	-	-	-	-
+006	6dde7bfbb6e688f2888308446a09d0cc7cf3d5c43bccf07849f029275cd930f0	/maps/relay_ember_terraces.v0001/relay_ember_terraces.scmap	false	11564	11566	232	232	231	-	-	11550	-
+007	05da1c9e98a556e67a3b67b32891b2d33cfad694e28dd489cabeb26e940d8073	/maps/relay_violet_caldera.v0001/relay_violet_caldera.scmap	true	7492	7494	150	150	150	-	-	-	-
+008	8aa0b15e280e6a66e8fb68b63f0c5d9cd92d8dfb9a619f975a305807820d3664	/maps/relay_verdigris_sound.v0001/relay_verdigris_sound.scmap	true	9596	9598	192	192	192	-	-	-	-
+009	e792ee2c5970925913485142c8d3c767fa6bf0fcebd0c37a6abe1bd9fdf3c012	/maps/relay_copper_deltas.v0001/relay_copper_deltas.scmap	true	8184	8186	164	164	164	-	-	-	-
+010	6c0fa1dc4e0a3c551f40c656877555d3c198b31c2a72a771d847f98faf083d68	/maps/relay_selenic_reaches.v0001/relay_selenic_reaches.scmap	true	19920	19922	399	399	399	-	-	-	-

@@ -1,0 +1,3 @@
+model	api	arg	rule	kind	selector	index	status	tests
+/units/uea0304/uea0304_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_Left	8	hit	final1
+/units/xsa0204/xsa0204_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Contrail_L	1	hit	final4

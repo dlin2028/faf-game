@@ -1,0 +1,4 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control
+B02	uel0205	-	/units/uel0205/uel0205_lod0.scm	cfunc_CreateSliderL	2	actor	string	Turret_Recoil_Right	error	2	final1
+B02	url0202	url0202	/units/url0202/url0202_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle02	error	1	final3
+B02	uea0304	uea0304	/units/uea0304/uea0304_lod0.scm	cfunc_CreateTrailL	2	extended	string	Contrail_Left	error	2	final1

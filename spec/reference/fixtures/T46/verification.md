@@ -1,0 +1,9 @@
+# Independent checks of the sixteen effects
+
+The [six pairs of readers](verified-sim-24.tsv) opened four A30 test scenarios and two A11 test scenarios. Each pair used a T06 recording, the same limited test layout as the positive and negative controls, the same actor and the same operation order. The ordinary and observer runs returned identical native results. The observer identified all 16 named indices on the new provider. Each file was read. All 5,334 registry entries retained their order.
+
+These are **successful lookups with different simulations**. Each 61-state sample first differed from its corresponding reference at beat 5. The first differing computed check was 50. Both final3 probes had only the report at zero and returned process code zero. In the other four pairs, each reader reported one mismatch and exited with status 1. No winner was expected. Code zero here does not establish check agreement.
+
+The [original placement table](../../../changes/2026-12-26-terns.md) specifies our own poses, and the [panel correction](../../../changes/2026-12-26-panel-owners.md) preserves previous geometry. The first candidate changed a lower detail model and was rejected. Against sim-22, sim-24 changed only the 13 specified level-zero models. [The panel test](../../../../tests/panels.test.mjs) checks every authored part and joint against the previous edition and checks the list of allowed differences. The [independent writer](../../../forms/editions.md) regenerated all 1,702 meshes and clips in sim-24 exactly.
+
+The [trace test](verification.test.mjs) checks every row against [A30](a30-model-queries.tsv) or [A11](../T48/a11-model-queries.tsv), the [recording identity](../T06/runs.tsv) and both earlier validity tests. Twenty separate changes to expected values must be rejected. For the method see [T45](../T45/verification.md).

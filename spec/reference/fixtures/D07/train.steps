@@ -1,0 +1,41 @@
+waitlog Linked /lua/ui/game/diplomacy.lua
+wait 9500
+move view 640 384
+wait 300
+down view 547 300 left
+wait 150
+move view 604 360
+wait 150
+move view 684 413
+wait 150
+move view 736 474
+wait 150
+up view 736 474 left
+wait 1500
+move view 718 693
+wait 500
+click view 718 693 left
+wait 600
+move view 640 190
+wait 500
+click view 640 190 left
+wait 5000
+move view 710 552
+wait 35400
+move view 617 187
+wait 450
+click view 617 187 left
+wait 1800
+move view 802 694
+wait 1800
+click view 802 694 left
+wait 1800
+move view 864 694
+wait 1200
+click view 864 694 left
+wait 900
+move view 908 463
+wait 500
+click view 908 463 right
+wait 43000
+log QueueDone

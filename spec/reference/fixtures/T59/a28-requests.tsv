@@ -1,0 +1,2 @@
+case	unit	reported	model	api	arg	rule	kind	selector	status	calls	control	log_actor	log_api
+A28	xsb2101	xsb2101	/units/xsb2101/xsb2101_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle_02	error	2	final4	-	cfunc_CreateAttachedEmitterL

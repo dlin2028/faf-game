@@ -1,0 +1,4 @@
+api	selector	reported	log_api	calls
+cfunc_AttachBeamEntityToEntityL	Buildpoint_Right	-	-	2
+cfunc_CreateLightParticleL	Char01	-	cfunc_CreateLightParticleL	1
+cfunc_CreateAttachedEmitterL	Turret_Down_02	uea0305	cfunc_CreateAttachedEmitterL	3

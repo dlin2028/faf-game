@@ -1,0 +1,4 @@
+vpath	provider	read_in	version	bone_count
+/meshes/game/crosshair02d_lod0.scm	meshes.scd	D07	5	1
+/meshes/game/flag02d_lod0.scm	meshes.scd	D07	5	1
+/meshes/game/rally_lod0.scm	meshes.scd	D07	5	1

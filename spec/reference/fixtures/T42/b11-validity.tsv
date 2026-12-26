@@ -1,0 +1,9 @@
+test	provider	observer	unit	model	model_reads	selector	validity
+final3	overlay	false	dra0202	/units/dra0202/dra0202_lod0.scm	1	B04	-
+final3	overlay	false	drl0204	/units/drl0204/drl0204_lod0.scm	1	Turret_Muzzle_03	-
+final3	overlay	true	dra0202	/units/dra0202/dra0202_lod0.scm	1	B04	false
+final3	overlay	true	drl0204	/units/drl0204/drl0204_lod0.scm	1	Turret_Muzzle_03	false
+final3	reference	false	dra0202	/units/dra0202/dra0202_lod0.scm	1	B04	-
+final3	reference	false	drl0204	/units/drl0204/drl0204_lod0.scm	1	Turret_Muzzle_03	-
+final3	reference	true	dra0202	/units/dra0202/dra0202_lod0.scm	1	B04	true
+final3	reference	true	drl0204	/units/drl0204/drl0204_lod0.scm	1	Turret_Muzzle_03	true

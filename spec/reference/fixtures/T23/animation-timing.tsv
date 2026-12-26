@@ -1,0 +1,14 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/uab1103/uab1103_aupgrade.sca	units.scd	009,010	5	106	3.5
+/units/uab3101/uab3101_aupgrade.sca	units.scd	010	5	46	4.5
+/units/ual0106/ual0106_afold01.sca	units.scd	010	5	20	1.89999997615814208984375
+/units/ueb2108/ueb2108_aopen.sca	units.scd	009,010	5	121	4
+/units/uel0105/uel0105_awheels.sca	units.scd	009,010	5	51	1.66666662693023681640625
+/units/uel0106/uel0106_afold.sca	units.scd	010	5	41	1.33333337306976318359375
+/units/uel0208/uel0208_awheels.sca	units.scd	009,010	5	51	1.66666662693023681640625
+/units/uel0309/uel0309_awheels.sca	units.scd	010	5	51	1.66666662693023681640625
+/units/urb1202/urb1202_aupgrade.sca	units.scd	010	5	101	3.3333332538604736328125
+/units/url0105/url0105_awheels.sca	units.scd	009,010	5	28	0.89999997615814208984375
+/units/url0106/url0106_afold01.sca	units.scd	010	5	12	1.10000002384185791015625
+/units/xsl0101/xsl0101_afold.sca	units.scd	010	5	76	2.5
+/units/xss0203/xss0203_aopen.sca	units.scd	009	5	51	1.66666662693023681640625

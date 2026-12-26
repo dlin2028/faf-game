@@ -1,0 +1,5 @@
+# Visible local control
+
+The user authorized a visible vanilla game for the [skirmish control](skirmish.md). Repeat the hidden pilot with a fresh lab ID, a normal window, the same isolated cache, requested destination, named test profile and no map shortcut. Start no other desktop client. Use only the game window confirmed on the current desktop. No platform action, login, multiplayer or permission change is authorized. Record whether the game reaches the menu, begins a local match, reports its end, exits and writes the requested file. Keep screen images private. Use the standard application exit whenever possible. Check the accessibility settings again and limit recovery to the specific settings changed by this run.
+
+Allow up to five minutes for normal UI navigation. If a recording is available, verify its digest, identity and duration where accessible. Reopen it through the standard vanilla player and apply the [reverse direction criteria](README.md). Distinguish ordinary application startup, an accepted replay, a verified end and an exact simulation comparison.

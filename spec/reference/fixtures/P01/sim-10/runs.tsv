@@ -1,0 +1,4 @@
+case	manifest	field	recording	seed	stop	end	armies	ai	registry	advances	states	checks	reports	mismatches	commands	textures	different	wrong	issues	settings
+a	cceeeb1903fc0cebb5657464167bb20a2dc82f6f57ef2773436a4455afeac73d	relay_ember_terraces	d1ae3d2851c8e2204d41156d05a5aed35591dca5957735b20d476eecd671fe71	34177	258	-	3	2	5334	265	268	6	6	0	0	0	0	0	0	UnitCap=250,Score=yes
+b	cceeeb1903fc0cebb5657464167bb20a2dc82f6f57ef2773436a4455afeac73d	evening_locks	ad37a6e622c641b3de7f8190645619d98eaa8ced6c7f7c4da5c16c2270f66c72	16777215	187	-	8	7	5334	194	197	4	4	0	0	0	0	0	0	UnitCap=125,FogOfWar=none,NoRushOption=1,Score=yes,TeamLock=unlocked
+c	cceeeb1903fc0cebb5657464167bb20a2dc82f6f57ef2773436a4455afeac73d	relay_plain	434841bf598a425e1f4403100e3474c290ec24ae9ef4cbebfac7e1cd81359139	2958341	-	327	2	1	5334	331	330	7	7	0	1	0	0	0	0	FogOfWar=none,Score=yes

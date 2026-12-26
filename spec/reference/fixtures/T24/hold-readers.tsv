@@ -1,0 +1,9 @@
+trial	reader	exit	mismatches	extra_states	extra_views	live_entries	carrier_data_ops	single_model_sha256
+shift	ref	0	0	11	11	836	1	-
+shift	sim	1	1	11	11	836	1	4f4108b3498b43d29e8219c4fd2c2389cd798670102c656e0249d64bf61c58aa
+shift	refobs	0	0	11	11	836	1	-
+shift	simobs	1	1	11	11	836	1	4f4108b3498b43d29e8219c4fd2c2389cd798670102c656e0249d64bf61c58aa
+slant	ref	0	0	12	15	836	1	-
+slant	sim	1	1	12	13	836	1	4f4108b3498b43d29e8219c4fd2c2389cd798670102c656e0249d64bf61c58aa
+slant	refobs	0	0	12	13	836	1	-
+slant	simobs	1	1	12	17	836	1	4f4108b3498b43d29e8219c4fd2c2389cd798670102c656e0249d64bf61c58aa

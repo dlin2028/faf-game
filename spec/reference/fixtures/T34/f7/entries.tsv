@@ -1,0 +1,15 @@
+case	arm	stream	lane	entity	first	last	count
+turnplus	f7	beam	e	50000000	54	140	87
+turnminus	f7	beam	e	50000000	54	140	87
+reverse	f7	beam	e	50000000	54	380	327
+shift	f7	beam	e	50000000	54	140	87
+oblique	f7	beam	e	50000000	54	140	87
+travel	f7	beam	e	50000000	85	479	316
+travel	f7walk	beam	e	50000000	55	479	425
+auditone	f7	beam	e	50000000	54	140	87
+audittwo	f7	beam	e	50000000	54	140	87
+auditthree	f7	beam	e	50000000	54	189	136
+auditfour	f7	beam	e	50000000	67	484	311
+auditfour	f7	other	e	00000002	182	495	310
+auditfour	f7	other	e	00000003	182	493	312
+auditfour	f7walk	beam	e	50000000	55	484	430

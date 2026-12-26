@@ -1,0 +1,13 @@
+trial	transport	host	guest	map	host_bind	guest_bind	host_exit	guest_exit	outcome
+vanpilot02	adapter	vanilla	-	-	-	-	-1	-	helper_failure
+vanpilot03	adapter	vanilla	-	-	-	-	0	-	no_idle
+vanpilot04	adapter	vanilla	-	-	-	-	0	-	no_idle
+lanbase01	udp	stock-control	-	scmp_012	-	-	-2147483645	-	startup_failure
+lanlocal01	udp	sim-4	-	relay_plain.v0001	loopback	-	-1	-	bound_timeout
+lanstock01	udp	vanilla	-	scmp_012	wildcard	-	0	-	bound
+lanpair01	udp	sim-4	vanilla	relay_plain.v0001	loopback	wildcard	-1	0	pending_130
+lanpair02	udp	faf-control	vanilla	scmp_012	loopback	wildcard	0	0	pending_130
+lanreverse01	udp	vanilla	faf-control	scmp_012	wildcard	loopback	0	0	pending_100
+lanreverse02	udp	vanilla	sim-4	scmp_012	wildcard	loopback	0	0	pending_100
+lanread01	udp	observer	vanilla	scmp_012	loopback	wildcard	0	0	observed_130
+lanjoin01	udp	vanilla	join-test	scmp_012	wildcard	-	0	-	process_blocked

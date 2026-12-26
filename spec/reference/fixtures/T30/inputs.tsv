@@ -1,0 +1,15 @@
+case	series	x	y	z	yaw	target	tx	tz	stop	order
+front	primary	128.5	16	120.5	0	urb0101	128.5	128.5	420	issued
+idle	primary	128.5	16	120.5	0	-	128.5	128.5	140	idle
+turnplus	primary	128.5	16	120.5	90	urb0101	128.5	128.5	140	issued
+turnminus	primary	128.5	16	120.5	-90	urb0101	128.5	128.5	140	issued
+reverse	primary	128.5	16	120.5	180	urb0101	128.5	128.5	420	issued
+power	alternate	128.5	16	120.5	0	urb1101	128.5	128.5	240	issued
+shift	primary	107.5	16	80.5	41	urb0101	107.5	87.5	140	issued
+oblique	primary	145.5	16	164.5	-118	urb0101	145.5	175.5	140	issued
+travel	movement	128.5	16	120.5	0	urb0101	154.5	120.5	560	issued
+low	level	128.5	0	120.5	0	urb0101	128.5	128.5	140	issued
+auditone	hold	96.5	16	91.5	64	urb0101	90.5	95.5	140	issued
+audittwo	hold	160.5	16	109.5	-28	urb0101	164.5	117.5	140	issued
+auditthree	hold	109.5	16	135.5	154	urb1101	117.5	136.5	260	issued
+auditfour	hold	139.5	16	107.5	24	urb0101	139.5	134.5	560	issued

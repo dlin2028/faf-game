@@ -1,0 +1,41 @@
+{
+  "cause": "non-loopback TCP",
+  "settings": [
+    0,
+    0,
+    0
+  ],
+  "host": {
+    "manifest": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+    "exitRaw": 4294967295,
+    "untilRequestMs": 9381,
+    "relativeRequestMs": 0,
+    "assigned": false,
+    "launch": true,
+    "result": false,
+    "menu": false,
+    "update": false,
+    "noAutoSignIn": true,
+    "capture": {
+      "bytes": 3680,
+      "sha256": "692d6ac61a58a4ee429a606915a67c4ed540fdd3e5ee6f1089f09426f399f820"
+    },
+    "steps": "5c88b42dee5638b2376bedea3a0dfb19a97989021f58c6d43a6cbe4ec833b73f",
+    "log": "0b8f9f82ad1ad9e045ba36bb8e3d9142fa678e59b9d22a99f5efaeaf9959c75d"
+  },
+  "guest": {
+    "manifest": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+    "exitRaw": 4294967295,
+    "untilRequestMs": 18137,
+    "relativeRequestMs": 26716,
+    "assigned": false,
+    "launch": false,
+    "result": false,
+    "menu": true,
+    "update": true,
+    "noAutoSignIn": true,
+    "capture": null,
+    "steps": "1b3fc2cb64bdaf7468c5b6505609118804ae7aea51721cb17f5d794022831fd4",
+    "log": "406e1e44491f236010683303933457d335eb6445d7166df39b2e1c5c8f136b21"
+  }
+}

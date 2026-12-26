@@ -1,0 +1,5 @@
+test	units	slots	states	checks	first_state_difference	first_check_difference
+final1	2	2	61	2	5	50
+final2	1	1	61	2	5	50
+final3	2	2	61	2	1	50
+final4	6	9	61	2	5	50

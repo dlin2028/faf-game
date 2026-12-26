@@ -1,0 +1,7 @@
+# Stopped games in later provider comparisons
+
+In a fresh trial with a fixed maximum beat, distinguish the server's natural ending from a stop exactly at that beat. The [historical comparisons](reporting.md) use recordings from sim-11. Even a natural ending in the old game cannot supply an ending for the new one.
+
+Keep all ordinary strict checks. Separately, for a stop at 28,000 on A30 or 56,000 on A29, require a server that reports the explicit stop limit, no result screen, no winning army and exactly the agreed eight seats. Require a partition of those seats into defeated and active. Do not infer who would have won. Bind the diagnostic to the matching T46 match digest, installed provider and closed replay. Validate the native reader and earlier retained live boundary diagnostic. Keep states through the stop inclusive and count the three reader-only shutdown states. Keep the scheduled sample exactly at the stop. A missing final VerifyChecksum remains missing. Require matching states, checks, covered reports and all other report conditions for a claim of bounded agreement. Do not include the stop in the table of completed games.
+
+Store separate warnings for both processes. For fresh A11 and A14 on sim-24 and A30 on sim-21 with results use the ordinary T33 tests. Compare each package to its own unmodified historical reader first and to the other provider only on the same recording. Validate scheduled sample counts and warning counts separately. Never rewrite a capped record as a later retry.

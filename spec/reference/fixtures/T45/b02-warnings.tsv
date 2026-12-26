@@ -1,0 +1,5 @@
+role	selector	checksum	ai_fault	discarded	preferences	location	other	startup	total
+original	2	0	0	61	1	3	33	0	100
+overlay	5	118	0	64	1	3	27	0	218
+observer	5	118	0	64	1	3	27	0	218
+plain	5	118	0	64	1	3	27	0	218

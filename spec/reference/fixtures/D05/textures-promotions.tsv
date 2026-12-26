@@ -1,0 +1,4 @@
+vpath	previous_role	role	seats
+/effects/entities/cybranadjacencynode/cybranadjacencynode_albedo.dds	stat	load	1
+/textures/ui/common/icons/units/uab1101_over.dds	stat	load	1
+/units/ueb0101/ueb0101_albedo.dds	stat	load	1

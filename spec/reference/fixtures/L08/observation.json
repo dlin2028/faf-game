@@ -1,0 +1,113 @@
+{
+  "playbackAuthorized": false,
+  "version": "v1.60.   6",
+  "rejection": {
+    "code": "SIGNATURE",
+    "offset": 21
+  },
+  "header": {
+    "format": "1.9",
+    "separatorBytes": 4,
+    "scenarioFilename": "ascii-case-only",
+    "commandOffset": 2025,
+    "humans": 1,
+    "computers": 1,
+    "civilians": 2,
+    "sources": 1,
+    "controlledArmies": 1,
+    "distinctParticipantStarts": false,
+    "sameTimeout": false
+  },
+  "skirmishCommandRejection": {
+    "code": "UNSUPPORTED",
+    "offset": 4329
+  },
+  "stream": {
+    "records": 600,
+    "advances": 583,
+    "beats": 583,
+    "ending": "advance-eof",
+    "lastOffset": 6546,
+    "informationPairs": 1,
+    "resumes": 1,
+    "checks": [
+      {
+        "beat": 0,
+        "priorAdvances": 0,
+        "offset": 2029
+      },
+      {
+        "beat": 50,
+        "priorAdvances": 50,
+        "offset": 2429
+      },
+      {
+        "beat": 100,
+        "priorAdvances": 100,
+        "offset": 2802
+      },
+      {
+        "beat": 150,
+        "priorAdvances": 150,
+        "offset": 3175
+      },
+      {
+        "beat": 200,
+        "priorAdvances": 200,
+        "offset": 3548
+      },
+      {
+        "beat": 250,
+        "priorAdvances": 250,
+        "offset": 3921
+      },
+      {
+        "beat": 300,
+        "priorAdvances": 300,
+        "offset": 4434
+      },
+      {
+        "beat": 350,
+        "priorAdvances": 350,
+        "offset": 4807
+      },
+      {
+        "beat": 400,
+        "priorAdvances": 400,
+        "offset": 5180
+      },
+      {
+        "beat": 450,
+        "priorAdvances": 450,
+        "offset": 5553
+      },
+      {
+        "beat": 500,
+        "priorAdvances": 500,
+        "offset": 5926
+      },
+      {
+        "beat": 550,
+        "priorAdvances": 550,
+        "offset": 6299
+      }
+    ],
+    "missingInteriorChecks": 0,
+    "outsideComparisonWindow": 12,
+    "commands": [
+      {
+        "kind": "move",
+        "priorAdvances": 255,
+        "offset": 3979
+      },
+      {
+        "kind": "self-destruct-request",
+        "priorAdvances": 294,
+        "offset": 4329
+      }
+    ],
+    "sameSelection": true
+  },
+  "bytes": 6553,
+  "sha256": "dc5210132d508f3e335bfc28673613a7cfd1b787cb8ebc43e8b94eddd86050bc"
+}

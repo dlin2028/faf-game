@@ -1,0 +1,3 @@
+selector	api	reported
+Turret_Muzzle_Left02	cfunc_CreateAttachedEmitterL	-
+Contrail_R	cfunc_CreateTrailL	uaa0204

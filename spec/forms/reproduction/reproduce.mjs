@@ -1,0 +1,316 @@
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+
+function check(condition, message) {
+  if (!condition) throw new Error(message)
+}
+
+function vector(v, length = 3) {
+  check(Array.isArray(v) && v.length === length && v.every(Number.isFinite), 'Invalid ' + length + '-vector')
+  return v
+}
+
+function writeFloats(buffer, at, values) {
+  for (const value of values) {
+    check(Number.isFinite(Math.fround(value)), 'Invalid binary32 value')
+    at = buffer.writeFloatLE(value, at)
+  }
+}
+
+function labelTable(items, offset, fields) {
+  check(Array.isArray(items) && items.length, 'Missing labels')
+  const offsets = new Map()
+  for (const item of items) {
+    check(Array.isArray(item) && item.length === fields, 'Malformed labeled record')
+    const label = item[0]
+    check(typeof label === 'string' && label.length && !/[^!-~]/.test(label), 'Invalid label')
+    check(!offsets.has(label), 'Duplicate label ' + label)
+    offsets.set(label, offset)
+    offset += label.length + 1
+  }
+  return { offsets, end: 4 * Math.ceil(offset / 4) }
+}
+
+function header(size, magic, words, offsets) {
+  const buffer = Buffer.alloc(size)
+  buffer.write(magic, 'ascii')
+  words.forEach((word, i) => buffer.writeUInt32LE(word, 4 + i * 4))
+  for (const [label, at] of offsets) buffer.write(label, at, 'ascii')
+  return buffer
+}
+
+export function encodeClip({ duration, frames, tracks }) {
+  check(Number.isInteger(frames) && frames >= 2, 'Invalid frame count')
+  check(Number.isFinite(duration) && duration >= 0, 'Invalid duration')
+  const { offsets, end } = labelTable(tracks, 32, 2)
+  for (const [, keys] of tracks) {
+    check(Array.isArray(keys) && keys.length === frames && keys[0] !== null, 'Missing clip key')
+  }
+  const stride = 8 + 28 * tracks.length
+  const b = header(end + 28 + frames * stride, 'ANIM', [5, frames, 0, tracks.length, 32, 0, end], offsets)
+  writeFloats(b, 12, [duration])
+  b.writeFloatLE(1, end + 12)
+  for (const [i, [, keys]] of tracks.entries()) {
+    let previous
+    let at = end + 28 + 8 + i * 28
+    for (const key of keys) {
+      if (key !== null) previous = vector(key, 7)
+      writeFloats(b, at, previous)
+      at += stride
+    }
+  }
+  return b
+}
+
+const right = [1, 0, 0]
+const up = [0, 1, 0]
+const back = [0, 0, -1]
+const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]]
+const subtract = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]]
+const multiply = (a, k) => [a[0] * k, a[1] * k, a[2] * k]
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2]
+const cross = ([x, y, z], [a, b, c]) => [y * c - z * b, z * a - x * c, x * b - y * a]
+
+function normalize(v) {
+  const length = Math.hypot(...v)
+  check(Number.isFinite(length) && length > 0, 'Degenerate direction or face')
+  return multiply(v, 1 / length)
+}
+
+const materials = [
+  [0.25, 0.25, 0.42, 0.42],
+  [0.75, 0.25, 0.42, 0.42],
+  [0.25, 0.75, 0.42, 0.42],
+  [0.75, 0.75, 0.16, 0.16],
+  [0.16, 0.5, 0.08, 0.08],
+  [0.035, 0.5, 0.04, 0.04],
+  [0.5, 0.5, 1, -1],
+]
+
+function tessellate({ joints, scale, detail, parts }) {
+  check(vector(scale).every(v => v > 0), 'Invalid mesh dimensions')
+  check(Number.isInteger(detail) && detail >= 0, 'Invalid detail')
+  check(Array.isArray(parts) && parts.length, 'Missing parts')
+  const vertices = []
+  const indices = []
+  let palette = 0
+  const world = ([x, y, z]) => [x * scale[0], y * scale[1], z * scale[2]]
+
+  function face(points, material, joint) {
+    check(Number.isInteger(material) && materials[material], 'Invalid material')
+    check(Number.isInteger(joint) && joint >= 0 && joint < Math.min(80, joints.length), 'Invalid skin joint')
+    palette = Math.max(palette, joint + 1)
+    const base = vertices.length
+    check(base + points.length <= 65535, 'Too many vertices')
+    const edge = subtract(points[1], points[0])
+    const n = normalize(cross(edge, subtract(points.at(-1), points[0])))
+    const u = normalize(edge)
+    const v = cross(n, u)
+    const us = points.map(p => dot(p, u))
+    const vs = points.map(p => dot(p, v))
+    const u0 = Math.min(...us), du = Math.max(...us) - u0
+    const v0 = Math.min(...vs), dv = Math.max(...vs) - v0
+    check(du > 0 && dv > 0, 'Degenerate texture coordinates')
+    const [cx, cy, width, height] = materials[material]
+    points.forEach((p, i) => {
+      const s = cx + width * ((us[i] - u0) / du - 0.5)
+      const t = cy + height * ((vs[i] - v0) / dv - 0.5)
+      vertices.push({ values: [...p, ...n, ...u, ...v, s, t, s, t], joint })
+      if (i >= 2) indices.push(base, base + i, base + i - 1)
+    })
+  }
+
+  function extrude(a, b, profile, side, joint, taper, cap, fixed, ends = 'both') {
+    vector(a)
+    vector(b)
+    check(Number.isFinite(taper), 'Invalid taper')
+    let u = right, v = back
+    if (!fixed) {
+      const d = normalize(subtract(b, a))
+      u = normalize(cross(Math.abs(d[1]) > 0.95 ? back : up, d))
+      v = cross(d, u)
+    }
+    const low = [], high = []
+    for (const [x, y] of profile) {
+      const offset = add(multiply(u, x), multiply(v, y))
+      low.push(world(add(a, offset)))
+      high.push(world(add(b, multiply(offset, taper))))
+    }
+    for (let i = 0; i < profile.length; i++) {
+      const j = (i + 1) % profile.length
+      face([low[i], low[j], high[j], high[i]], side, joint)
+    }
+    if (ends === 'both' || ends === 'start') face(low.reverse(), side, joint)
+    if (ends === 'both' || ends === 'end') face(high, cap, joint)
+  }
+
+  function rectangle(w, h, cut) {
+    check(Number.isFinite(w) && w > 0 && Number.isFinite(h) && h > 0 && Number.isFinite(cut), 'Invalid rectangle')
+    const a = w * 0.5, b = h * 0.5, c = Math.min(w, h) * cut
+    if (cut <= 0 || detail >= 2) return [[-a, -b], [a, -b], [a, b], [-a, b]]
+    return [
+      [-a + c, -b], [a - c, -b], [a, -b + c], [a, b - c],
+      [a - c, b], [-a + c, b], [-a, b - c], [-a, -b + c],
+    ]
+  }
+
+  for (const row of parts) {
+    check(Array.isArray(row), 'Invalid part')
+    switch (row[0]) {
+      case 'block': {
+        check(row.length === 9, 'Invalid block')
+        const [, center, dimensions, side, joint, taper, cut, shift, cap] = row
+        const [x, y, z] = vector(center)
+        const [w, h, d] = vector(dimensions)
+        const [s, t] = vector(shift, 2)
+        check(h > 0, 'Invalid block height')
+        extrude([x, y - h / 2, z], [x + s, y + h / 2, z + t], rectangle(w, d, cut),
+          side, joint, taper, cap, true)
+        break
+      }
+      case 'beam': {
+        check(row.length === 10, 'Invalid beam')
+        const [, a, b, w, h, side, joint, taper, cut, cap] = row
+        extrude(a, b, rectangle(w, h, cut), side, joint, taper, cap, false)
+        break
+      }
+      case 'round': {
+        check(row.length === 10, 'Invalid round')
+        const [, a, b, r, side, joint, taper, cap, segments, ends] = row
+        check(['both', 'start', 'end', 'none'].includes(ends), 'Invalid cap selection')
+        check(Number.isFinite(r) && r > 0 && Number.isFinite(segments) && segments > 0, 'Invalid round dimensions')
+        const count = Math.max(4, Math.ceil(segments / (1 + detail * 0.57)))
+        check(count * 4 <= 65535, 'Too many segments')
+        const profile = Array.from({ length: count }, (_, i) => {
+          const angle = i * (2 * Math.PI) / count
+          return [r * Math.cos(angle), r * Math.sin(angle)]
+        })
+        extrude(a, b, profile, side, joint, taper, cap, false, ends)
+        break
+      }
+      case 'plate': {
+        check(row.length === 8, 'Invalid plate')
+        const [, points, y, h, side, joint, taper, cap] = row
+        check(Array.isArray(points) && points.length >= 3, 'Invalid plate profile')
+        check(Number.isFinite(y) && Number.isFinite(h) && h > 0, 'Invalid plate height')
+        let cx = 0, cz = 0
+        for (const point of points) {
+          const [x, z] = vector(point, 2)
+          cx += x / points.length
+          cz += z / points.length
+        }
+        const profile = points.map(([x, z]) => [x - cx, cz - z])
+        const [[ax, ay], [bx, by], [dx, dy]] = profile
+        if ((bx - ax) * (dy - ay) < (by - ay) * (dx - ax)) profile.reverse()
+        const a = [cx, y - h / 2, cz]
+        extrude(a, add(a, [0, h, 0]), profile, side, joint, taper, cap, true)
+        break
+      }
+      case 'panel': {
+        check(row.length === 4, 'Invalid panel')
+        const [, p, w, r] = row
+        check(Number.isFinite(w) && w > 0, 'Invalid panel width')
+        const normal = normalize(cross(right, vector(r)))
+        const center = subtract(vector(p), multiply(r, 0.5))
+        for (const s of [-1, 1]) {
+          const bottom = add(center, multiply(normal, s * 0.003))
+          const offset = multiply(right, s * w * 0.5)
+          const a = subtract(bottom, offset), b = add(bottom, offset)
+          face([a, b, add(b, r), add(a, r)].map(world), 6, 0)
+        }
+        break
+      }
+      default: throw new Error('Unknown part ' + row[0])
+    }
+  }
+  check(vertices.length >= 3 && indices.length >= 3, 'Empty mesh')
+  return { vertices, indices, palette }
+}
+
+export function encodeMesh(mesh) {
+  const { joints } = mesh
+  const { offsets, end } = labelTable(joints, 64, 6)
+  const { vertices, indices, palette } = tessellate(mesh)
+  const v = end + 108 * joints.length
+  const i = v + 68 * vertices.length
+  const b = header(i + 2 * indices.length, 'MODL',
+    [5, end, palette, v, 0, vertices.length, i, indices.length, 0, 0, joints.length], offsets)
+
+  joints.forEach(([label, parent, rest, pitch, local, rotation], j) => {
+    check(Number.isInteger(parent) && (j === 0 ? parent === -1 : parent >= 0 && parent < j), 'Invalid parent')
+    check(Number.isFinite(pitch), 'Invalid pitch')
+    const [x, y, z] = vector(rest)
+    const c = Math.cos(pitch), s = Math.sin(pitch)
+    const inverse = pitch === 0
+      ? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -x, -y, -z, 1]
+      : [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0, -x, -c * y - s * z, s * y - c * z, 1]
+    const at = end + j * 108
+    writeFloats(b, at, [...inverse, ...vector(local), ...vector(rotation, 4)])
+    b.writeUInt32LE(offsets.get(label), at + 92)
+    b.writeInt32LE(parent, at + 96)
+  })
+  vertices.forEach(({ values, joint }, j) => {
+    writeFloats(b, v + 68 * j, values)
+    b[v + 68 * j + 64] = joint
+  })
+  indices.forEach((index, j) => b.writeUInt16LE(index, i + 2 * j))
+  return b
+}
+
+function checkPath(path) {
+  check(typeof path === 'string' && path.startsWith('/') && path === path.toLowerCase(), 'Invalid path')
+  check(!/[^\x20-\x7e]|[<>:"\\|?*]/.test(path), 'Unsafe path ' + path)
+  for (const component of path.slice(1).split('/')) {
+    check(component.length && !/[. ]$/.test(component), 'Unsafe path component in ' + path)
+    check(!/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)/.test(component), 'Reserved path ' + path)
+  }
+}
+
+function parseTable(text, name, encode) {
+  check(text.endsWith('\n') && !text.includes('\r'), name + ' requires LF after each record')
+  let previous = ''
+  return text.slice(0, -1).split('\n').map((line, i) => {
+    try {
+      const row = JSON.parse(line)
+      checkPath(row.path)
+      check(previous < row.path, 'Duplicate or unordered path ' + row.path)
+      previous = row.path
+      return { row, encode }
+    } catch (error) {
+      throw new Error(name + ' line ' + (i + 1) + ' ' + error.message, { cause: error })
+    }
+  })
+}
+
+export function checksums(meshes, clips) {
+  const rows = [...parseTable(meshes, 'meshes', encodeMesh), ...parseTable(clips, 'clips', encodeClip)]
+  const paths = new Set()
+  for (const { row: { path } } of rows) {
+    check(!paths.has(path), 'Duplicate path ' + path)
+    paths.add(path)
+  }
+  for (const path of paths) {
+    for (let i = path.indexOf('/', 1); i >= 0; i = path.indexOf('/', i + 1)) {
+      check(!paths.has(path.slice(0, i)), 'Conflicting path ' + path)
+    }
+  }
+  rows.sort((a, b) => a.row.path < b.row.path ? -1 : 1)
+  const lines = ['path\tbytes\tsha256']
+  for (const { row, encode } of rows) {
+    try {
+      const b = encode(row)
+      lines.push([row.path, b.length, createHash('sha256').update(b).digest('hex')].join('\t'))
+    } catch (error) {
+      throw new Error(row.path + ' ' + error.message, { cause: error })
+    }
+  }
+  return lines.join('\n') + '\n'
+}
+
+if (import.meta.main) {
+  const directory = process.argv[2] ?? join(import.meta.dirname, '..')
+  const meshes = readFileSync(join(directory, 'meshes.jsonl'), 'utf8')
+  const clips = readFileSync(join(directory, 'clips.jsonl'), 'utf8')
+  process.stdout.write(checksums(meshes, clips))
+}

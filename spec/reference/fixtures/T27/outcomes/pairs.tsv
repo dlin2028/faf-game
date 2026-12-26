@@ -1,0 +1,16 @@
+previous	model	split	trials	fixed_states	added_states	fixed_checks	added_checks	fixed_fields	added_fields
+F1	F2	shared	11	60	0	0	0	70	3
+F1	F2	withheld	3	52	18	1	0	52	15
+F1	F3	shared	11	60	0	0	0	70	3
+F1	F3	withheld	3	52	18	1	0	52	15
+F1	F4	shared	11	36	11	0	0	53	26
+F1	F4	withheld	3	0	1	0	0	0	6
+F2	F3	shared	11	0	0	0	0	0	0
+F2	F3	withheld	6	0	0	0	0	0	0
+F2	F3	additional	16	104	0	2	0	156	0
+F2	F4	shared	11	3	38	0	0	6	46
+F2	F4	withheld	6	33	156	0	3	34	161
+F2	F4	additional	16	468	0	9	0	624	0
+F3	F4	shared	11	3	38	0	0	6	46
+F3	F4	withheld	6	33	156	0	3	34	161
+F3	F4	additional	16	364	0	7	0	468	0

@@ -1,0 +1,5 @@
+suite	unit	model	selector	source	index	hits
+T35	uel0205	/units/uel0205/uel0205_lod0.scm	Turret_Recoil_Left	T35/model-queries.tsv	3	2
+T35	xaa0202	/units/xaa0202/xaa0202_lod0.scm	Contrail_Left	T35/a06-model-queries.tsv	14	0
+T41	uel0205	/units/uel0205/uel0205_lod0.scm	Turret_Muzzle_Right	T41/model-queries.tsv	9	8
+T41	xaa0202	/units/xaa0202/xaa0202_lod0.scm	Contrail_Right	T41/a06-model-queries.tsv	15	0

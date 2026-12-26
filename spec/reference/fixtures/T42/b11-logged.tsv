@@ -1,0 +1,7 @@
+role	api	selector	unit
+overlay	CreateAttachedEmitter	Turret_Muzzle_03	-
+overlay	CreateTrail	B04	dra0202
+observer	CreateAttachedEmitter	Turret_Muzzle_03	-
+observer	CreateTrail	B04	dra0202
+plain	CreateAttachedEmitter	Turret_Muzzle_03	-
+plain	CreateTrail	B04	dra0202

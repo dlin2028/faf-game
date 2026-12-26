@@ -1,0 +1,9 @@
+trial	receiver	sender	message	bytes	event	root	total	other	keys
+lanjoin12	sim-29-host	vanilla	159	234	SetAvailableMods	2	7	0	Type=string,Mods=table
+lanjoin12	sim-29-host	vanilla	159	99	AddPlayer	5	5	3	Type=string,Human=boolean
+lanjoin13	sim-29-host	sim-29	107	47	SetAvailableMods	3	3	0	Type=string,Name=string,Mods=table
+lanjoin13	sim-29-host	sim-29	107	372	AddPlayer	2	24	0	Type=string,PlayerOptions=table
+lanjoin14	sim-29-guest	sim-29	107	1326	GameInfo	2	82	0	Type=string,GameInfo=table
+lanjoin14	sim-29-guest	sim-29	107	36	CPUBenchmark	2	2	1	Type=string
+lanjoin14	sim-29-guest	sim-29	106	380	SlotAssigned	3	25	0	Type=string,Slot=number,Options=table
+lanjoin14	sim-29-guest	sim-29	106	46	CPUBenchmark	3	3	2	Type=string

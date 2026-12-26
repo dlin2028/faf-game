@@ -1,0 +1,8 @@
+trial	live_states	checks	entries	first_state	different_states	first_check	different_checks	first_view	different_views	first_entry	different_entries	first_unit_tick	different_unit_samples
+empty	61	2	213	-	0	-	0	-	0	-	0	-	0
+plain	61	2	836	5	56	50	1	5	56	5	56	-	0
+turn	61	2	836	5	56	50	1	5	56	5	56	-	0
+settle	261	6	3491	5	256	50	5	5	256	5	256	-	0
+settleturn	261	6	3491	5	256	50	5	5	256	5	256	-	0
+shift	61	2	836	5	56	50	1	5	56	5	56	-	0
+slant	61	2	836	5	56	50	1	5	56	5	224	5	36

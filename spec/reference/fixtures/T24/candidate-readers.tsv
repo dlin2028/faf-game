@@ -1,0 +1,15 @@
+trial	reader	exit	mismatches	extra_states	extra_views	live_entries	carrier_data_ops	single_model_sha256
+empty	cand	0	0	12	13	213	0	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+empty	candobs	0	0	12	17	213	0	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+plain	cand	1	1	12	15	836	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+plain	candobs	1	1	12	17	836	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+turn	cand	1	1	12	14	836	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+turn	candobs	1	1	12	16	836	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+settle	cand	1	5	14	15	3491	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+settle	candobs	1	5	14	14	3491	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+settleturn	cand	1	5	15	16	3491	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+settleturn	candobs	1	5	15	16	3491	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+shift	cand	1	1	11	11	836	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+shift	candobs	1	1	11	11	836	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+slant	cand	1	1	12	12	836	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76
+slant	candobs	1	1	12	16	836	1	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76

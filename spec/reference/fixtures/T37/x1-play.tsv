@@ -1,0 +1,13 @@
+trial	arm	army	recording_sha256	status	mismatches	model	walk	live_states	states	checks	registry	control_views	reader_views	live_entries	state_deltas	check_deltas	view_deltas	entry_deltas
+matrix-ai-adaptive	model	1	0173648e77b0f634a368894f7737e145c52beb1d26a7a05804df2603f401c635	0	0	true	false	551	563	12	5334	564	564	6897	0	0	0	0
+matrix-ai-adaptive	both	1	0173648e77b0f634a368894f7737e145c52beb1d26a7a05804df2603f401c635	0	0	true	true	551	563	12	5334	564	564	6897	0	0	0	0
+matrix-ai-adaptivecheat	model	0	0975436e66bfb6ef0b619f6d041d70391ed11cc14e5becb4f16826f82689ab4b	0	0	true	false	551	565	12	5334	566	566	13619	0	0	0	0
+matrix-ai-adaptivecheat	both	0	0975436e66bfb6ef0b619f6d041d70391ed11cc14e5becb4f16826f82689ab4b	0	0	true	true	551	565	12	5334	566	566	13619	0	0	0	0
+matrix-ai-random	model	1	fe0db1ff5d4a1643c422022d18533f4b35ccdc107a19ccb589260d1c127f1e77	0	0	true	false	551	562	12	5334	562	562	6893	0	0	0	0
+matrix-ai-random	both	1	fe0db1ff5d4a1643c422022d18533f4b35ccdc107a19ccb589260d1c127f1e77	0	0	true	true	551	562	12	5334	562	562	6893	0	0	0	0
+matrix-ai-randomcheat	model	0	3794f66eef432cb28e02fc03b173bb2ade38b5ea0c813a8ec32c491921284423	0	0	true	false	551	563	12	5334	564	563	13619	0	0	0	0
+matrix-ai-randomcheat	both	0	3794f66eef432cb28e02fc03b173bb2ade38b5ea0c813a8ec32c491921284423	0	0	true	true	551	563	12	5334	564	564	13619	0	0	0	0
+matrix-ai-rush	model	0	6aafdb52b86ab971bad76f7a37bf0a305e46ddddba0369b7f09941aa3f8aa35e	0	0	true	false	551	563	12	5334	564	563	9257	0	0	0	0
+matrix-ai-rush	both	0	6aafdb52b86ab971bad76f7a37bf0a305e46ddddba0369b7f09941aa3f8aa35e	0	0	true	true	551	563	12	5334	564	564	9257	0	0	0	0
+matrix-ai-techcheat	model	1	e913ee7379e385fe0e82649b1dc39da71c68525e07557cfd8d877f31be28c38d	0	0	true	false	551	563	12	5334	564	564	6863	0	0	0	0
+matrix-ai-techcheat	both	1	e913ee7379e385fe0e82649b1dc39da71c68525e07557cfd8d877f31be28c38d	0	0	true	true	551	563	12	5334	564	563	6863	0	0	0	0

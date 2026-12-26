@@ -1,0 +1,20 @@
+waitlog Linked /lua/ui/game/diplomacy.lua
+wait 8200
+move view 640 384
+wait 300
+down view 547 300 left
+wait 150
+move view 604 360
+wait 150
+move view 684 413
+wait 150
+move view 736 474
+wait 150
+up view 736 474 left
+wait 1400
+move view 685 390
+wait 350
+key @view K ctrl
+wait 29000
+log ControllerComplete
+con UI_Lua ExitApplication()

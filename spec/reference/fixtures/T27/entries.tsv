@@ -1,0 +1,13 @@
+trial	variant	army	beats	first_view	different_views	first_entry	entry_changed_beats	first_nonbeam	first_entry_lane	first_entry_family	first_entry_owner	beam_changes	other_changes
+matrix-ai-adaptive	model	0	551	1	550	1	550	65	e	5	0	550	972
+matrix-ai-adaptive	walk	0	551	-	0	-	0	-	-	-	-	0	0
+matrix-ai-adaptive	both	0	551	1	550	1	550	65	e	5	0	550	972
+matrix-ai-adaptive	full	0	551	1	550	1	550	65	e	5	0	550	1310
+matrix-ai-medium	model	1	551	1	550	1	550	62	e	5	1	550	978
+matrix-ai-medium	walk	1	551	-	0	-	0	-	-	-	-	0	0
+matrix-ai-medium	both	1	551	1	550	1	550	62	e	5	1	550	978
+matrix-ai-medium	full	1	551	1	550	1	550	62	e	5	1	550	978
+matrix-n3	model	2	53	1	52	1	52	-	e	5	2	52	0
+matrix-n3	full	2	53	1	52	1	52	-	e	5	2	52	0
+matrix-n4	model	2	53	1	52	1	52	-	e	5	2	52	0
+matrix-n4	full	2	53	1	52	1	52	-	e	5	2	52	0

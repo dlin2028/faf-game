@@ -1,0 +1,26 @@
+wait 9200
+key @view 0x1b
+wait 2400
+move view 1452 1000
+wait 400
+click view 1452 1000 left
+waitlog Linked /lua/ui/game/diplomacy.lua
+wait 7850
+move view 800 422
+wait 300
+down view 800 422 left
+wait 150
+move view 896 489
+wait 150
+move view 985 544
+wait 150
+move view 1088 620
+wait 150
+up view 1088 620 left
+wait 1200
+move view 726 583
+wait 500
+click view 726 583 right
+wait 4400
+key @view K ctrl
+log InputComplete

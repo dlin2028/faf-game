@@ -1,0 +1,13 @@
+id	provider	result	first_motion	builder_x	builder_y	builder_z	accepted_x	accepted_y	accepted_z	created	first_projectile	next_projectile	first_usage	first_progress	first_health_gain	usage_ticks
+newl65	reference	static	-	128	16	120	120.5	16	126.5	56	31	57	57	58	58	54
+newl65	single	static	-	128	16	120	120.5	16	126.5	55	31	56	56	57	57	55
+newl65	full	static	-	128	16	120	120.5	16	126.5	55	31	56	56	57	57	55
+newr65	reference	static	-	129	16	120	136.5	16	126.5	55	31	56	56	57	57	55
+newr65	single	static	-	129	16	120	136.5	16	126.5	56	31	57	57	58	58	54
+newr65	full	static	-	129	16	120	136.5	16	126.5	56	31	57	57	58	58	54
+newl10	reference	static	-	128	16	119.5	120.5	16	120.5	57	31	58	58	59	59	53
+newl10	single	static	-	128	16	119.5	120.5	16	120.5	56	31	57	57	58	58	54
+newl10	full	static	-	128	16	119.5	120.5	16	120.5	56	31	57	57	58	58	54
+newr10	reference	static	-	129	16	119.5	136.5	16	120.5	56	31	57	57	58	58	54
+newr10	single	static	-	129	16	119.5	136.5	16	120.5	57	31	58	58	59	59	53
+newr10	full	static	-	129	16	119.5	136.5	16	120.5	57	31	58	58	59	59	53

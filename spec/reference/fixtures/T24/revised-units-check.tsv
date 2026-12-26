@@ -1,0 +1,13 @@
+trial	observed_unit_rows	different_positions	different_orientations	different_00000001	different_00000002	different_00000003	different_50000000	different_50000002	different_other_entries
+empty	0	0	0	0	0	0	0	0	0
+plain	57	0	0	0	0	0	56	0	0
+turn	57	0	0	0	0	0	56	0	0
+settle	81	0	0	0	0	0	256	0	0
+settleturn	81	0	0	0	0	0	256	0	0
+shift	57	0	0	0	0	0	56	0	0
+slant	57	0	0	0	0	0	56	0	0
+low	57	0	0	0	0	0	56	0	0
+east	57	0	0	0	0	0	56	0	0
+back	57	0	0	0	0	0	56	0	0
+smallshift	57	0	0	0	0	0	56	0	0
+smallslant	57	0	0	0	0	0	56	0	0

@@ -1,0 +1,11 @@
+vpath	role	width	height	mip_count	format
+/env/common/splats/scorch_006_albedo.dds	load	128	128	1	DXT5
+/textures/ui/common/dialogs/time-units-tabs/energy_bmp.dds	load	12	24	1	DXT5
+/textures/ui/common/dialogs/time-units-tabs/panel-tracking_bmp_l.dds	load	24	44	1	DXT5
+/textures/ui/common/dialogs/time-units-tabs/panel-tracking_bmp_m.dds	load	4	44	1	DXT5
+/textures/ui/common/dialogs/time-units-tabs/panel-tracking_bmp_r.dds	load	24	44	1	DXT5
+/textures/ui/common/game/unit-over/icon-skull_bmp.dds	load	24	24	1	DXT5
+/textures/ui/uef/game/mfd_btn/ping-alert_btn_dis.dds	load	44	32	1	DXT5
+/textures/ui/uef/game/mfd_btn/ping-attack_btn_dis.dds	load	44	32	1	DXT5
+/textures/ui/uef/game/mfd_btn/ping-marker_btn_dis.dds	load	44	32	1	DXT5
+/textures/ui/uef/game/mfd_btn/ping-move_btn_dis.dds	load	44	32	1	DXT5

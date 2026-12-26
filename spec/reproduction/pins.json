@@ -1,0 +1,21 @@
+{
+  "production": "9d3963ad0fd1de2f8a1f44db0ea141a36bb185e20279a5558d25d5a28f59358e",
+  "reproduction": "064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806",
+  "tools": [
+    {
+      "name": "server_x64.exe",
+      "bytes": 25460736,
+      "sha256": "d7ebf767c4ab903b487662f63e189365309813f57494b02aa9bf6df14c84396b"
+    },
+    {
+      "name": "headless_x64.exe",
+      "bytes": 25781248,
+      "sha256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284"
+    },
+    {
+      "name": "scfa-lua.nx2",
+      "bytes": 122,
+      "sha256": "316f493f92a8cb535d927a4b7f0cb779bf060d1ca1f7bd8b47898b2db580bcc3"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+case	unit	model	selector	control	source	source_case	index	status
+A52	ura0204	/units/ura0204/ura0204_lod0.scm	Contrail_GunR	final3	T57/a30-model-queries.tsv	A30	7	hit
+A52	uea0104	/units/uea0104/uea0104_lod0.scm	Front_Up_Muzzle02	final1	T59/a29-model-queries.tsv	A29	72	hit
+A52	uea0104	/units/uea0104/uea0104_lod0.scm	Back_Up_Muzzle02	final1	T59/a29-model-queries.tsv	A29	67	hit
+A52	uea0304	/units/uea0304/uea0304_lod0.scm	Contrail_Right	final1	T57/a30-model-queries.tsv	A30	9	hit

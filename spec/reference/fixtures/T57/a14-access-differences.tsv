@@ -1,0 +1,5 @@
+role	operation	source	group	original	repeated
+observer	stat	packages	meshes.nx2	1	2
+observer	read	content	projectiles	256	257
+t16-plain	stat	packages	meshes.nx2	1	2
+t16-plain	read	content	projectiles	256	254

@@ -1,0 +1,2 @@
+case	limit	manifest_sha256	match_sha256	replay_sha256	reason	defeated	active	last	advances	live_states	live_checks	tail_states	tail_checks	first_state	first_check	changed_states	changed_checks	reports	covered	missing	extra	duplicate	outOfOrder	different	wrongSource	badTiming
+A29	56000	419a5f04497a059d571c9a605cd211952c5de0b1dd22d08062cab8a5aab4ed60	0875c2e9ca96ae1aeb48248e82303c6f8a67586a08b7805b18668ed5634f644b	c09e42bfb134f60e714c78ba1ec89cd929ee119e7488db1431d1d672cf901f78	--stop-beat	2,6,8	1,3,4,5,7	56000	56001	56001	1121	3	0	-	-	0	0	1120	1120	56000	-	-	-	-	-	-

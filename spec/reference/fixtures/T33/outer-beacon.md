@@ -1,0 +1,9 @@
+# One more Outer Beacon match
+
+The sim-11 eight-player server reached [56,000](extension.md) after 4,637,312 ms. Three of the four members of team 3 had lost by then. One player on that team remained. There was no winner. Keep the 28,000 and 56,000 stop results and the first timeout. The extension's reader is independent of the following match.
+
+Run one separate attempt with all four opponents on each team on the original sim-11 provider. Start again from beat zero. Use the same executable hashes, default command lead, speed, players, AI, map, seed, rules, generated match bytes and data manifest as in the previous attempts. Double the live beat limit to 112,000. Set a wall time allowance of 16,200 seconds per executable in the private test driver because the second 28,000 beats took more than twice as long as the first. Keep this allowance outside the game and leave the public launcher unchanged. Never alter the recording, use a save, inject a result or attach a player to this trial.
+
+Verify that all complete prior server samples through each earlier limit agree with the new run. Distinguish the first interrupted server's incomplete lines. Take a digest and byte count of the new closed recording before starting the native reader. Verify both after exit. Check the actual server and reader outputs as in [the long trials](README.md), including report coverage and the reader's shutdown samples. Compare all earlier reader states and checks with the new server only through each earlier live interval. Retain all differences separately from premature or missing reports.
+
+Report this attempt in addition to the bounded trials. It can supply the missing terminal outcome for A29 if a natural game end occurs. It can never turn either earlier bounded trial into a pass. Count the field once at most in the end-of-game assessment. Stop this extension at the stated observation limit even if players survive.

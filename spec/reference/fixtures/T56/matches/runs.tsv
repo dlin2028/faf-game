@@ -1,0 +1,2 @@
+case	group	label	limit	watchdog	server_ms	reader_ms	report_lag_min	report_lag_max	same_beat_reports	last_report_after	boundary
+A09	1	001	28000	7200	371827	302327	0	19	2	13306	-

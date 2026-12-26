@@ -1,0 +1,5 @@
+trial	host	guest	host_map	reverse_enabled	welcome_guest_uid	guest_sees	host_sees	unhandled_on_host	host_exit	guest_exit	accessibility_changes
+lanjoin08	sim-29	vanilla	relay_plain.v0001	0	1	1	-	159x2,137-refused	0	0	0
+lanjoin09	vanilla	sim-29	scmp_012	0	1	1	-	107x2,105	0	0	0
+lanjoin10	sim-29	vanilla	relay_plain.v0001	1	1	1	0	159x2	0	0	0
+lanjoin11	vanilla	sim-29	scmp_012	1	1	1	0	107x2	0	0	0

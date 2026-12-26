@@ -1,0 +1,5 @@
+# Named recording control
+
+L05 record1 entered a live scenario without producing a file at the requested destination. The pinned scfa-re implementation checks the launcher's createReplay flag before it uses the supplied recording destination. See SessionStartup.cpp and WldSessionControl.cpp. That implementation does not establish what the vanilla binary does.
+
+Repeat record1 with the normal local profile selection used by profile1. Keep SCMP_012, the unmodified installation, fresh directory, dedicated preferences, cache, log, requested file path within the new directory, the ordinary command-line map operation and the same time budget. Apply [profile control](profile.md) for owner-only dialogs, process and socket observations and ordinary close. Stop on an unexpected dialog or address. Measure a positive live startup separately from new recording creation. Inspect only the fresh trial directory for a file. Do not inspect existing personal recordings. Preserve the native result. If a file exists, hash it, replay it unchanged in the same build and use the [reverse test](README.md).

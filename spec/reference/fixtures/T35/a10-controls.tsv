@@ -1,0 +1,5 @@
+test	provider	observer	recording_sha256	registry	states	checks	model_reads	warnings	mismatches	ended	validity
+final4	sim-11	false	8a9d1cd62b84d85a5a1ed4d3b637df7f142924bbf6b170336d4e1ed7aeb5da42	5334	61	2	1	8	1	False	-
+final4	sim-11	true	8a9d1cd62b84d85a5a1ed4d3b637df7f142924bbf6b170336d4e1ed7aeb5da42	5334	61	2	1	8	1	False	false
+final4	reference	false	8a9d1cd62b84d85a5a1ed4d3b637df7f142924bbf6b170336d4e1ed7aeb5da42	5334	61	2	1	7	0	False	-
+final4	reference	true	8a9d1cd62b84d85a5a1ed4d3b637df7f142924bbf6b170336d4e1ed7aeb5da42	5334	61	2	1	7	0	False	true

@@ -1,0 +1,2 @@
+case	field	players	seed	focus	recording_sha256	match_sha256	manifest_sha256	server_sha256	last_beat	stopped	verdict	advances	live_states	live_checks	reports	missing	same_beat	reader_tail	server_warnings	server_selector_errors
+A28	longswale	8	4165	-1	eca57dc12ee4abaa4a2fa107357ea75c04b51471ebd42a0e946da27ce1001a2b	dedeed773fe768eb24998c2c30d1b6d8baa3514f61f327574733b63603a7424e	8dc8f37c536edccc310f03dde8c78f0783ef52ad655dffad216f737c5b509bab	d7ebf767c4ab903b487662f63e189365309813f57494b02aa9bf6df14c84396b	14343	false	passed	14344	14344	287	287	-	1	2	39	2

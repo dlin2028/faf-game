@@ -1,0 +1,3 @@
+trial	model_sha256	first_state	different_states	first_check	different_checks	first_view	different_views	first_entry	different_entries	first_unit_tick	different_unit_samples	different_positions	e_00000002	e_00000003	e_50000000	e_50000002
+plain	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76	5	56	50	1	5	56	5	56	-	0	0	0	0	56	0
+turn	d60f5ce0dea7d5c4da2ba8deb0879acd28f44f5b44d37abba97fe95efd602b76	5	56	50	1	5	56	5	56	-	0	0	0	0	56	0

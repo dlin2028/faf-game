@@ -1,0 +1,3 @@
+trial	provider	tick	id_hex	unit	parent	attached	hp	fraction	x	y	z	qw	qx	qy	qz
+slant	candidate	5	00000002	zxa0003	other	false	30	1	161.946396	16	70.6198807	1	0	0	0
+slant	candidate	5	00000003	uaa0310ef	other	false	100000	1	161.946396	16	70.6198807	1	0	0	0

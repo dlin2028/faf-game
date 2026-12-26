@@ -1,0 +1,5 @@
+role	registry	states	checks	game_end	ended	exit	crash	reports	mismatches	first_mismatch	selector_errors	warnings
+original	5334	16562	332	16559	True	0	False	332	0	-	5	270
+overlay	5334	16558	332	16555	True	1	False	332	32	15000	2	304
+observer	5334	16558	332	16555	True	1	False	332	32	15000	2	305
+plain	5334	16558	332	16555	True	1	False	332	32	15000	2	305

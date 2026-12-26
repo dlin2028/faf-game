@@ -1,0 +1,9 @@
+# Per-army result checks on an individual match plan
+
+The [D09 comparison](2026-12-26-lacuna-d09.md) needs the same independent [end check](../reference/fixtures/T51/README.md) as [the 54 matches](../reference/fixtures/T52/README.md) on a single new match. Enable the same check for ordinary local native test plans on the current provider.
+
+Add the single flag `--outcomes` after the positional arguments of `node tools/trial.mjs <installation> <new-folder> [plan.json]`. It takes no value. It may appear once in any order among the existing timeout and lead options. Reject duplicates, arguments following the flag other than valid options, misplaced flags and partial options. The programmatic runPlan input may request `measure: true`. Reject non-boolean values. An omitted option preserves the original reader, tool selection, evidence and result schema.
+
+Verify the current installation against the current recipe as usual. Keep the original 900-second default and 7,200-second maximum and the ordinary default lead. Require the exact T52 server, reader and Lua pins when measurement is requested. Measure only on the reader with T52's two extra outputs. Retain both verdicts for every launched case, even on a strict failure, and require both to pass on all cases for a zero exit. Keep the extra files local to the test run. Do not add any diagnostic files or test executables to player installations. Keep the predeclared T52 plan, its pinned provider and all historical evidence unchanged.
+
+Test both CLI option orders and invalid inputs. On the D09 case confirm the new run used the same bytes of match configuration as the predeclared sim-26 case. Confirm the two result files by a separate read and check the individual results. Never infer a multiplayer result from this single-machine check.

@@ -1,0 +1,104 @@
+import { closeSync, lstatSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { compile } from './catalog.mjs'
+import { checkedPath, requireFact as check } from './tables.mjs'
+import { checkDds } from './generated-dds.mjs'
+import { checkSca, checkScm } from './generated-models.mjs'
+import { checkProp } from './generated-prop.mjs'
+
+const readers = { scm: checkScm, sca: checkSca, bp: checkProp }
+
+function ddsHeader(path) {
+  const b = Buffer.alloc(148)
+  const fd = openSync(path, 'r')
+  try {
+    check(readSync(fd, b, 0, 128, 0) === 128, 'short DDS header')
+    if (b.toString('latin1', 84, 88) === 'DX10') {
+      check(readSync(fd, b, 128, 20, 128) === 20, 'short DDS DX10 header')
+    }
+    return b
+  } finally {
+    closeSync(fd)
+  }
+}
+
+function reason(error) {
+  return error.code ?? error.message
+}
+
+export function checkGenerated(root, { files, retained }, exclude = []) {
+  const expected = new Map()
+  const dirs = new Set()
+  for (const entry of files) {
+    const key = checkedPath(entry.vpath, 'catalog')
+    check(!expected.has(key), `duplicate catalog path ${key}`)
+    expected.set(key, entry)
+    for (let i = key.lastIndexOf('/'); i > 0; i = key.lastIndexOf('/', i - 1)) dirs.add(key.slice(0, i))
+  }
+  const excluded = []
+  const skip = new Set()
+  for (const id of exclude) {
+    const dir = '/' + id
+    check(/^[a-z0-9_-]+$/.test(id) && !skip.has(dir) && !dirs.has(dir) &&
+      !retained.some(f => f.vpath.startsWith(dir + '/')), 'cannot exclude this root')
+    skip.add(dir)
+  }
+
+  const issues = []
+  const checked = { dds: 0, scm: 0, sca: 0, bp: 0 }
+  const found = new Map()
+  function visit(path, key) {
+    const stat = lstatSync(path)
+    if (stat.isSymbolicLink()) {
+      issues.push(`link at ${key || '/'}`)
+    } else if (expected.has(key)) {
+      if (!stat.isFile()) issues.push(`expected regular file at ${key}`)
+      else if (stat.nlink !== 1) issues.push(`hard-link alias at ${key}`)
+      else found.set(key, { path, size: stat.size })
+    } else if (!stat.isDirectory()) {
+      issues.push(`expected directory at ${key || '/'}`)
+    } else if (skip.has(key)) {
+      excluded.push(key.slice(1))
+    } else {
+      for (const part of readdirSync(path).sort()) {
+        const child = key + '/' + part
+        if (expected.has(child) || dirs.has(child) || skip.has(child)) visit(join(path, part), child)
+        else issues.push(`unexpected entry ${JSON.stringify(child)}`)
+      }
+    }
+  }
+  visit(resolve(root), '')
+  for (const key of expected.keys()) if (!found.has(key)) issues.push(`missing file ${key}`)
+  if (!issues.length) {
+    for (const [key, { path, size }] of found) {
+      const entry = expected.get(key)
+      try {
+        if (entry.family === 'dds') checkDds(entry, ddsHeader(path), size)
+        else readers[entry.family](entry, readFileSync(path))
+        checked[entry.family]++
+      } catch (error) {
+        issues.push(`${key}  ${reason(error)}`)
+      }
+    }
+  }
+  return { checked, excluded, issues }
+}
+
+if (import.meta.main) {
+  try {
+    const [root, ...args] = process.argv.slice(2)
+    const usage = 'Usage: node check-generated.mjs CONTENT [--exclude-root NAME]...'
+    check(root && !root.startsWith('--') && args.length % 2 === 0, usage)
+    const exclude = []
+    for (let i = 0; i < args.length; i += 2) {
+      check(args[i] === '--exclude-root', usage)
+      exclude.push(args[i + 1])
+    }
+    const result = checkGenerated(root, compile(), exclude)
+    console.log(JSON.stringify(result, null, 2))
+    if (result.issues.length) process.exitCode = 1
+  } catch (error) {
+    console.error(`generated inventory check failed  ${reason(error)}`)
+    process.exitCode = 1
+  }
+}

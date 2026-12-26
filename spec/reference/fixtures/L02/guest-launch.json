@@ -1,0 +1,104 @@
+{
+  "version": "Supreme Commander v1.50.3840",
+  "format": "Replay v1.9",
+  "terrain": "/maps/relay_plain.v0001/relay_plain.scmap",
+  "options": {
+    "TeamLock": "locked",
+    "CheatsEnabled": "false",
+    "Score": "no",
+    "RevealCivilians": "Yes",
+    "ClanTags": {
+      "South": "",
+      "North": ""
+    },
+    "Victory": "demoralization",
+    "CivilianAlliance": "enemy",
+    "Timeouts": "3",
+    "Unranked": "No",
+    "TeamSpawn": "fixed",
+    "GameSpeed": "normal",
+    "FogOfWar": "explored",
+    "Ranked": true,
+    "DisconnectShare": "SameAsShare",
+    "Divisions": {
+      "South": "",
+      "North": ""
+    },
+    "Ratings": {
+      "South": 0,
+      "North": 0
+    },
+    "ShareUnitCap": "allies",
+    "DisconnectShareCommanders": "Explode",
+    "TeamShareOverflow": "enabled",
+    "DisconnectionDelay02": "90",
+    "ScenarioFile": "/maps/relay_plain.v0001/relay_plain_scenario.lua",
+    "UnitCap": "1500",
+    "Share": "FullShare",
+    "PrebuiltUnits": "Off"
+  },
+  "armies": [
+    {
+      "id": 0,
+      "setup": {
+        "MEAN": 1500,
+        "StartSpot": 1,
+        "ArmyColor": 11,
+        "SUBDIV": "",
+        "NG": 0,
+        "Team": 2,
+        "DIV": "",
+        "PlayerColor": 11,
+        "Civilian": false,
+        "PlayerName": "North",
+        "PlayerClan": "",
+        "OwnerID": "101",
+        "Faction": 1,
+        "ArmyName": "ARMY_1",
+        "Human": true,
+        "PL": 0,
+        "DEV": 500
+      },
+      "sources": [
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "setup": {
+        "MEAN": 1500,
+        "StartSpot": 2,
+        "ArmyColor": 1,
+        "SUBDIV": "",
+        "DEV": 500,
+        "Team": 3,
+        "DIV": "",
+        "PlayerColor": 1,
+        "Civilian": false,
+        "PlayerName": "South",
+        "NG": 0,
+        "OwnerID": "202",
+        "Faction": 3,
+        "ArmyName": "ARMY_2",
+        "PL": 0,
+        "Human": true,
+        "PlayerClan": ""
+      },
+      "sources": [
+        1
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": 0,
+      "name": "North",
+      "timeoutBudget": 3
+    },
+    {
+      "id": 1,
+      "name": "South",
+      "timeoutBudget": 3
+    }
+  ]
+}

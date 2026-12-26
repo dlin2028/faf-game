@@ -1,0 +1,4 @@
+role	api	selector	unit	calls	error_order
+overlay	CreateAttachedEmitter	Turret_Muzzle_Left03	-	1	1
+observer	CreateAttachedEmitter	Turret_Muzzle_Left03	-	1	1
+plain	CreateAttachedEmitter	Turret_Muzzle_Left03	-	1	1
