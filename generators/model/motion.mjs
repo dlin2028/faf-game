@@ -1,0 +1,116 @@
+const cycle = 2 * Math.PI
+const ease = t => t*t*(3-2*t)
+
+function track(bone, action) {
+  const {name,gaitLocal:local = bone.local} = bone
+  return {
+    name,
+    sample(t) {
+      const [x,y,z,angle=0,axis=0] = action(t)
+      const rotation = [Math.cos(angle/2),0,0,0]
+      rotation[axis+1] = Math.sin(angle/2)
+      return [local[0]+x,local[1]+y,local[2]+z,...rotation]
+    }
+  }
+}
+
+function step(upper, lower, height, length, phase) {
+  const a = Math.hypot(upper[1],upper[2]), b = Math.hypot(lower[1],lower[2])
+  const drop = -upper[1]-lower[1]
+  const travel = Math.min(.124*length, .72*Math.sqrt((a+b)**2-drop**2))
+  const startA = Math.atan2(upper[2],-upper[1]), startB = Math.atan2(lower[2],-lower[1])
+  const acos = x => Math.acos(Math.min(1,Math.max(-1,x)))
+  return t => {
+    const angle = t*cycle + phase*Math.PI
+    const z = travel*Math.sin(angle)
+    const y = drop + height*(.0033-.072*Math.max(0,Math.cos(angle))**2)
+    const d = Math.hypot(y,z)
+    const thigh = Math.atan2(z,y)+acos((d*d+a*a-b*b)/(2*d*a))
+    const shin = thigh-acos((d*d-a*a-b*b)/(2*a*b))
+    const hipRotation = startA-thigh
+    const lowerRotation = startB-shin
+    return [hipRotation, lowerRotation-hipRotation, -lowerRotation]
+  }
+}
+
+function gait(r) {
+  const {bones,dims:[,height,length]} = r
+  const tracks = []
+  for (const {hip,knee,shoe,lower,phase} of r.legs) {
+    const ankle = shoe ? bones[shoe].local : lower.map((v,k)=>v*r.dims[k]-bones[knee].rest[k])
+    const solve = step(bones[knee].local,ankle,height,length,phase)
+    for (const [i,slot] of [hip,knee,shoe].entries()) {
+      if (slot) tracks.push(track(bones[slot],t=>[0,0,0,solve(t)[i]]))
+    }
+  }
+  if (r.torso) tracks.push(track(bones[r.torso],t=>[0,height*.009*(1-Math.cos(2*cycle*t)),0,.036*Math.sin(t*cycle),1]))
+  return tracks
+}
+
+function landingGear(r) {
+  const height = r.dims[1]
+  const tracks = [track(r.bones[0], t=>[0,.32*height*ease(t),0])]
+  for (const {hip,knee,foot,side} of r.struts) {
+    const a = side*.47, b = -side*.07
+    const [dx,dy] = r.bones[knee].local
+    const [ex,ey] = r.bones[foot].local
+    const drop = .076*height
+    const deployed = r.bones[hip].rest[1]+.32*height+dx*Math.sin(a)+(dy-drop)*Math.cos(a)
+    const extension = -ey-(deployed+ex*Math.sin(b))/Math.cos(b)
+    tracks.push(track(r.bones[hip], t=>[0,0,0,a*ease(t),2]))
+    tracks.push(track(r.bones[knee], t=>[0,-drop*ease(t),0,(b-a)*ease(t),2]))
+    tracks.push(track(r.bones[foot], t=>[0,extension*ease(t),0,-b*ease(t),2]))
+  }
+  return tracks
+}
+
+export function animate(r, path, generated) {
+  const { bones, dims:[width,height,length], kind, id } = r
+  const eligible = generated ? bones : bones.filter(b => b.external)
+  const root = eligible[0]
+  const focus = !generated && root.i === 0 ? root :
+    eligible.find(b => b.role === 'rotor') ?? eligible.find(b => b.role === 'panel') ?? root
+  const clip = path.split('_').at(-1).slice(0,-4)
+  if ((/walk/.test(clip) || /a00[15]/.test(clip)) && r.legs.length) return gait(r)
+  if (clip==='atransform02' && r.struts.length) return landingGear(r)
+  if (/^afold(01)?$/.test(clip) && r.legs.length) {
+    return r.legs.flatMap(({hip,knee,shoe}) => [hip,knee,shoe].filter(Boolean).map(slot =>
+      track(bones[slot],t=>[0,0,0,(slot===knee ? 1.28 : -.64)*ease(t)])))
+  }
+  if (id==='xss0203' && clip==='aopen') {
+    const mount = bones.find(b=>b.name==='AntiTorpedo')
+    return [track(mount,t=>[0,-height*.058*(1-ease(t)),0])]
+  }
+  if (/death|sink/.test(clip)) {
+    const side = /2$/.test(clip) ? -1 : 1
+    const submerge = kind === 'ship' || clip.includes('sink')
+    const depth = submerge ? 1.25 : .435
+    return [track(root,t=>[side*width*.117*ease(t),-height*depth*t*t,-length*.052*t,
+      side*ease(t)*(submerge ? .596 : .95), /3$/.test(clip) ? 0 : 2])]
+  }
+  if (/pump|loop/.test(clip)) {
+    return [track(focus,t=>[0,-.074*height*(1-Math.cos(t*cycle)),0,.086*Math.sin(t*cycle),1])]
+  }
+  if (/takeoff|land/.test(clip)) {
+    const engines = bones.filter(b => b.role === 'engine')
+    return (engines.length ? engines : [focus]).map(b => track(b,t => {
+      const v = ease(clip==='aland' ? 1-t : t)
+      return [0,height*.026*v,0,-v*(engines.length ? .419 : .061)]
+    }))
+  }
+  if (clip === 'a001')
+    return [track(root,t=>[0,.025*height*Math.sin(cycle*t),0,.024*Math.sin(t*cycle),2])]
+  if (generated && (kind==='air' || kind==='builder')) {
+    const panels = eligible.filter(b=>b.role==='panel').slice(0,2)
+    if (panels.length) return panels.map(b=>track(b,t=>{
+      const side = Math.sign(b.p[0])
+      const f = 1-ease(t)
+      if (kind==='air') return [0,0,0,side*.713*f,2]
+      return [-side*width*.048*f,-height*.071*f,0,.42*f]
+    }))
+  }
+  return [track(focus,t=> {
+    const f = 1-ease(t)
+    return [0,-height*(focus === root ? .033 : .14)*f,0,-f*(focus === root ? .046 : .356),1]
+  })]
+}

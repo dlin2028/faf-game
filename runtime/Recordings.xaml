@@ -1,0 +1,82 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="faf-game  /  Recordings" Width="948" Height="622" MinWidth="740" MinHeight="500"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" Background="#10191D" Foreground="#EEF4EF"
+        FontFamily="Segoe UI" FontSize="15" UseLayoutRounding="True" TextOptions.TextFormattingMode="Display">
+    <Viewbox Stretch="Uniform">
+        <Grid Width="920" Height="572" Background="#10191D">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="74"/>
+                <RowDefinition Height="421"/>
+                <RowDefinition Height="77"/>
+            </Grid.RowDefinitions>
+            <DockPanel Margin="22,0">
+                <Path Width="30" Height="30" Stretch="Uniform" Fill="#99E5AF"
+                      Data="M16,0 A16,16 0 1 0 16,32 A16,16 0 1 0 16,0 M12,8 L24,16 12,24 Z"/>
+                <TextBlock Text="Recordings" FontSize="28" FontWeight="SemiBold" Margin="12,0,20,4"/>
+                <Button DockPanel.Dock="Right" x:Name="Refresh" Height="34" Width="93" Content="Refresh"/>
+                <TextBlock x:Name="Total" Margin="0,0,16,0" HorizontalAlignment="Right" Foreground="#B5CBCC" FontSize="14"/>
+            </DockPanel>
+            <Grid Grid.Row="1" Margin="20,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="514"/><ColumnDefinition Width="14"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Border CornerRadius="8" Background="#19262B" Padding="9,0,9,9">
+                    <Grid>
+                        <Grid.RowDefinitions><RowDefinition Height="38"/><RowDefinition/></Grid.RowDefinitions>
+                        <Grid Margin="11,0,0,0">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="315"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                            <TextBlock Text="MAP AND LOCAL TIME" FontSize="12" FontWeight="SemiBold" Foreground="#A9C1C2"/>
+                            <TextBlock Text="SESSION BUILD" Grid.Column="1" FontSize="12" FontWeight="SemiBold" Foreground="#A9C1C2"/>
+                        </Grid>
+                        <ListBox x:Name="Clips" Grid.Row="1" Background="Transparent" BorderThickness="0" AutomationProperties.Name="Local recordings"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Height="51">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="315"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontSize="16" FontWeight="SemiBold"/>
+                                            <TextBlock Text="{Binding When}" Margin="0,3,0,0" Foreground="#C2D4D4" FontSize="13"/>
+                                        </StackPanel>
+                                        <TextBlock Grid.Column="1" Text="{Binding Build}" VerticalAlignment="Center" Foreground="{Binding Tone}" FontSize="14"/>
+                                    </Grid>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <StackPanel x:Name="Blank" Grid.Row="1" VerticalAlignment="Center" Margin="30,0,30,36">
+                            <TextBlock Text="No local recordings found" HorizontalAlignment="Center" FontSize="21" FontWeight="SemiBold"/>
+                            <TextBlock Text="Play a match on an installed map, then return here to watch it."
+                                       HorizontalAlignment="Center" Margin="0,10,0,0" TextWrapping="Wrap" TextAlignment="Center" Foreground="#B6CCCF"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+                <Border Grid.Column="2" Background="#19262B" CornerRadius="8" Padding="20,14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="36"/><RowDefinition Height="235"/>
+                            <RowDefinition Height="30"/><RowDefinition Height="23"/><RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <TextBlock x:Name="Title" FontSize="20" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <Border Grid.Row="1" Background="#101C20" CornerRadius="4">
+                            <Grid>
+                                <Path x:Name="Glyph" Width="43" Height="43" Stretch="Uniform" Fill="#43605D"
+                                      Data="M0,27 L0,8 9,4 9,22 Z M12,22 L12,4 20,9 20,27 Z M23,27 L23,9 32,4 32,23 Z"/>
+                                <Image x:Name="Preview" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality"/>
+                            </Grid>
+                        </Border>
+                        <TextBlock x:Name="Details" Grid.Row="2" FontSize="14"/>
+                        <TextBlock x:Name="Session" Grid.Row="3" FontFamily="Consolas" FontSize="13" Foreground="#A8C1C1"/>
+                        <TextBlock x:Name="Notice" Grid.Row="4" TextWrapping="Wrap" FontSize="14" Foreground="#B7CCCC"/>
+                    </Grid>
+                </Border>
+            </Grid>
+            <Grid Grid.Row="2" Margin="22,0">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="102"/><ColumnDefinition Width="14"/><ColumnDefinition Width="176"/></Grid.ColumnDefinitions>
+                <CheckBox x:Name="Trust" Content="I trust this recording and its source" VerticalAlignment="Center"
+                          VerticalContentAlignment="Center" Foreground="#E1EFED" Padding="6,0" Cursor="Hand"/>
+                <Button Grid.Column="1" x:Name="Cancel" Content="Cancel" Height="41" IsCancel="True"/>
+                <Button Grid.Column="3" x:Name="Play" Height="41" Content="Watch replay" Background="#A8E9B8"
+                        Foreground="#0E2823" BorderBrush="#A8E9B8" FontSize="16" FontWeight="SemiBold" IsEnabled="False"/>
+            </Grid>
+        </Grid>
+    </Viewbox>
+</Window>

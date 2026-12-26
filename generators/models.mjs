@@ -1,0 +1,147 @@
+import { readFileSync } from 'node:fs'
+import { isAbsolute, join } from 'node:path'
+import { rig } from './model/rig.mjs'
+import { surface } from './model/surface.mjs'
+import { animate } from './model/motion.mjs'
+import { writeSCM, writeSCA } from './model/format.mjs'
+
+function table(reference, name) {
+  const [fields, ...rows] = readFileSync(join(reference, name + '.tsv'), 'utf8').trimEnd().split(/\r?\n/)
+  const keys = fields.split('\t')
+  return rows.map(row => {
+    const values = row.split('\t')
+    if (values.length !== keys.length) throw Error('Bad row in ' + name)
+    return Object.fromEntries(keys.map((k, i) => [k, values[i]]))
+  })
+}
+
+function limits(reference, ext, ...tables) {
+  const files = new Map()
+  for (const file of tables) {
+    for (const row of table(reference, file)) {
+      const { vpath, version, provider } = row
+      const expected = '/' + provider.slice(0,-4) + '/'
+      if (version !== '5' || !provider.endsWith('.scd') || !vpath.startsWith(expected) ||
+          !vpath.endsWith(ext) || files.has(vpath))
+        throw Error('Invalid model inventory entry ' + vpath)
+      const n = +(row.bone_count ?? row.frame_count)
+      if (!Number.isInteger(n) || n<1 || n>65535) throw Error('Invalid resource count ' + vpath)
+      files.set(vpath, row)
+    }
+  }
+  return files
+}
+
+function observations(reference, files) {
+  const rows = ['T01','T02','T03','T04','T06','T14','T15','T16','T23','T26','T32'].flatMap(id => table(reference, 'fixtures/' + id + '/model-queries'))
+  for (const prefix of ['', 'a06-', 'a09-', 'a10-', 'a11-', 'a14-']) {
+    rows.push(...table(reference, 'fixtures/T35/' + prefix + 'model-queries'))
+  }
+  for (const prefix of ['', 'a06-', 'a09-', 'a10-']) {
+    rows.push(...table(reference, 'fixtures/T41/' + prefix + 'model-queries'))
+  }
+  for (const prefix of ['a11-', 'b11-', 'c11-']) {
+    rows.push(...table(reference, 'fixtures/T42/' + prefix + 'model-queries'))
+  }
+  for (const prefix of ['a09-', 'b09-']) {
+    rows.push(...table(reference, 'fixtures/T45/' + prefix + 'model-queries'))
+  }
+  for (const source of ['T46/a30-', 'T46/a29-', 'T48/a11-', 'T50/c09-', 'T53/d09-', 'T56/e09-', 'T57/a30-']) {
+    rows.push(...table(reference,'fixtures/'+source+'model-queries'))
+  }
+  const result = new Map()
+  for (const [path, queries] of Map.groupBy(rows, row => row.model)) {
+    const count = files.has(path) ? +files.get(path).bone_count : Infinity
+    const names = new Map()
+    const missing = new Set()
+    const fail = value => { throw Error('Inconsistent selector for ' + path + ' (' + value + ')') }
+    for (const { kind, status, selector, index } of queries) {
+      if (kind === 'string' && status === 'miss') missing.add(selector)
+      if (kind === 'string' && (status === 'hit' || status === 'callback')) {
+        const i = +index
+        if (!Number.isInteger(i) || i < 0 || i >= count || i >= 65535 || (names.has(i) && names.get(i) !== selector))
+          fail(selector)
+        names.set(i, selector)
+      }
+      if (!files.has(path)) continue
+      if (status === 'count' && +index !== count) fail(index)
+      if (status === 'special') {
+        const number = kind === 'number' && index === 'same' && ['-2','-1'].includes(selector)
+        const nil = kind === 'nil' && index === '-1'
+        if (!number && !nil) fail(selector)
+      }
+      if (kind === 'number' && status === 'hit') {
+        for (const range of selector.split(',')) {
+          const [low, high = low] = range.split('..').map(Number)
+          if (!Number.isInteger(low) || !Number.isInteger(high) ||
+              !(low >= 0 && high >= low && high < count && index === 'same')) fail(range)
+        }
+      }
+    }
+    const seen = new Set()
+    for (const token of names.values()) {
+      if (seen.has(token) || missing.has(token)) fail(token)
+      seen.add(token)
+    }
+    result.set(path, { names, missing, queries })
+  }
+  const children = table(reference, 'fixtures/T08/children')
+  for (const { model, index, spawned_blueprint } of children) {
+    if (!result.has(model)) result.set(model, { names: new Map(), missing: new Set(), queries: [] })
+    const { names } = result.get(model)
+    const i = +index
+    if (names.has(i) || !Number.isInteger(i) || !(i>0 && i<+files.get(model)?.bone_count))
+      throw Error('Invalid child slot ' + model)
+    const stem = spawned_blueprint.split('/').at(-1).replace(/_prop\.bp$/, '')
+    names.set(i, stem + '_' + i)
+  }
+  return result
+}
+
+export function* designs(reference) {
+  if (!isAbsolute(reference)) throw TypeError('An absolute reference directory is required')
+  const files = limits(reference, '.scm', 'model-limits', 'model-presence',
+    'fixtures/D07/models-extra', 'fixtures/D07/move-extra', 'fixtures/T23/models-extra', 'fixtures/T40/models-extra', 'fixtures/T47/models-extra')
+  const clips = limits(reference, '.sca', 'animation-timing', 'animation-presence', 'fixtures/T23/animation-timing')
+  const bindings = observations(reference, files)
+  const actors = new Map(table(reference, 'fixtures/T06/actors').map(r => [r.unit, r]))
+  const scale = new Map(table(reference, 'fixtures/T05/scale').map(row =>
+    [row.id, { dims: [+row.bound_x, +row.bound_y, +row.bound_z], motion: +row.motion_index }]))
+  for (const [id, actor] of actors) {
+    const target = actor.model.split('/')[2]
+    if (!scale.has(target) && scale.has(id)) scale.set(target, scale.get(id))
+  }
+  const families = new Map()
+  function family(path, n) {
+    if (!families.has(path)) {
+      const id = path.split('/').at(-1).split('_lod')[0]
+      const obs = bindings.get(path)
+      const count = files.has(path) ? +files.get(path).bone_count :
+        Math.max(1, n, ...Array.from(obs?.names.keys() ?? [], i => i + 1))
+      const result = rig(path, id, count, scale.get(id), obs, +actors.get(id)?.choices_5 > 2)
+      families.set(path, result)
+    }
+    return families.get(path)
+  }
+  for (const [path, row] of files) {
+    const first = path.replace(/_lod[12]/, '_lod0')
+    const lod = +path.at(-5)
+    const count = +row.bone_count
+    const design = family(first, count)
+    yield { path, design, lod, count }
+  }
+  for (const [path, row] of clips) {
+    const id = path.split('/')[2]
+    const first = actors.get(id)?.model ?? '/units/' + id + '/' + id + '_lod0.scm'
+    const design = family(first, 1)
+    const motion = animate(design, path, files.has(first))
+    yield { path, frames:+row.frame_count, duration:+row.duration_seconds, motion }
+  }
+}
+
+export function* models(reference) {
+  for (const {path,design,lod,count,frames,duration,motion} of designs(reference)) {
+    if (motion) yield [path,writeSCA(frames,duration,motion)]
+    else yield [path,writeSCM(design,surface(design,lod,count),count)]
+  }
+}

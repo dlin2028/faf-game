@@ -1,0 +1,59 @@
+import {readFileSync} from 'node:fs'
+import {join} from 'node:path'
+import {atlas} from '../generators/map/atlas.mjs'
+import batches from '../spec/reference/fixtures/T52/batches.json' with {type:'json'}
+import {checkPlayback} from './evidence.mjs'
+import {checkedFile,fileMatches,hashFile,requireFact} from './files.mjs'
+import {verifyReplayOutcomes} from './replay/outcomes.mjs'
+
+export function batchPlan(label,groups=batches) {
+  requireFact(typeof label==='string' && /^[1-8]$/.test(label),'Expected a batch number from 1 to 8')
+  requireFact(groups.length===8 && groups.every(q=>Array.isArray(q) && q.length>0 && q.every(Number.isInteger)) &&
+    groups[0].length===1 && groups[0][0]===29,'Invalid Atlas batches')
+  const fields=groups.flat().sort((a,b)=>a-b)
+  requireFact(atlas.length===54 && fields.length===54 &&
+    fields.every((v,i)=>v===i+1 && atlas[i].case==='A'+String(v).padStart(2,'0')),'Invalid field coverage')
+  const plan=groups[Number(label)-1].map(n=>({
+    scenario:atlas[n-1].id,...(n===29?{limit:112000}:{})
+  }))
+  return {plan,timeoutSeconds:label==='1'?21600:7200}
+}
+
+export function atlasTrialPlan(label) {
+  if (label !== 'lead1' && label !== 'lead2') return batchPlan(label)
+  const fields = label === 'lead1' ? [48,35,39,47,38,17] : [32,2,4,43,54,18]
+  const plan = fields.map(n => ({scenario: atlas[n-1].id}))
+  return {plan, timeoutSeconds:7200, leadMs:25}
+}
+
+export function batchPasses(rows,outcomes) {
+  return rows.length>0 && rows.length===outcomes.length && rows.every((r,i)=>
+    r.label===String(i+1).padStart(3,'0') && r.label===outcomes[i].label &&
+    r.passed===true && outcomes[i].passed===true)
+}
+
+const text=(dir,file)=>readFileSync(checkedFile(dir,file),'utf8')
+const json=(dir,name)=>JSON.parse(text(dir,name+'.json'))
+
+export async function outcomeReceipt(base,request,manifestSha256) {
+  const diagnostic=json(base,'diagnostic')
+  const replay=json(base,'capture')
+  requireFact(diagnostic.manifestSha256===manifestSha256 && diagnostic.replaySha256===replay.sha256,
+    'Mismatched diagnostic identity')
+  const server=join(base,'server'),reader=join(base,'reader')
+  const recording=checkedFile(server,'game.scfareplay')
+  fileMatches(recording,replay)
+  const live=json(server,'result')
+  requireFact(live.map===request.map && live.players.length===request.players.length &&
+    request.players.every(p=>live.players.some(a=>a.army===p.army && a.name===p.name && a.team===p.team && !a.human)),
+    'Different player list on server')
+  checkPlayback(text(reader,'stdout.txt'),live.lastBeat,request.players.length)
+  const sync=checkedFile(reader,'sync.bin'),csv=checkedFile(reader,'lanes.csv')
+  const dump=hashFile(sync),lanes=hashFile(csv)
+  const observed=await verifyReplayOutcomes(sync,csv,live)
+  requireFact(dump.bytes===observed.syncBytes+8*observed.frames,'Inconsistent dump length')
+  fileMatches(sync,dump)
+  fileMatches(csv,lanes)
+  fileMatches(recording,replay)
+  return {manifestSha256,matchSha256:request.matchSha256,replay,dump,lanes,...observed}
+}

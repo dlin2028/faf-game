@@ -1,0 +1,23 @@
+PropBlueprint {
+    ScriptModule = "/lua/wreckage.lua",
+    ScriptClass = "Wreckage",
+    Categories = { "RECLAIMABLE" },
+    CollisionShape = "COLSHAPE_Box",
+    SizeX = 0.3,
+    SizeY = 0.1,
+    SizeZ = 0.5,
+    AverageDensity = 0.49,
+    Defense = {
+        Health = 50,
+        MaxHealth = 50,
+    },
+    Economy = {
+        ReclaimMassMax = 1,
+        ReclaimEnergyMax = 0,
+    },
+    Display = {
+        MeshBlueprint = "/props/defaultwreckage/defaultwreckage_mesh",
+        UniformScale = 1,
+    },
+    LifeBarRender = false,
+}

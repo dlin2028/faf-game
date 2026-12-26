@@ -1,0 +1,292 @@
+import { spawnSync } from 'node:child_process'
+import { isDeepStrictEqual } from 'node:util'
+import pins from '../spec/reproduction/pins.json' with { type:'json' }
+import { constants, copyFileSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { checkedFile, fileMatches, freshDirectory, hashFile, requireFact } from './files.mjs'
+import { generators, recheck, verify } from './package.mjs'
+import { project } from './runtime.mjs'
+import { auditAccess, auditRegistry } from './access.mjs'
+import { diagnosePlayback, validateTrial, verifyResultBoundary } from './evidence.mjs'
+import { matchPlan } from './match.mjs'
+import { atlas } from '../generators/map/atlas.mjs'
+import { atlasTrialPlan, batchPasses, outcomeReceipt } from './atlas-batch.mjs'
+import edition from '../spec/forms/sim-26/edition.json' with {type:'json'}
+import { readReplay } from './replay.mjs'
+
+const toolNames = ['server_x64.exe','headless_x64.exe','scfa-lua.nx2']
+const source = join(project,'.tools-build/src')
+const write = (file,value)=>writeFileSync(file,value,{flag:'wx'})
+const json = (file,value)=>write(file,JSON.stringify(value,null,2)+'\n')
+const text = (dir,name)=>readFileSync(checkedFile(dir,name),'utf8')
+const failure = cause=>cause instanceof Error ? cause.message : String(cause)
+
+function checkLead(leadMs) {
+  requireFact(leadMs === undefined || Number.isInteger(leadMs) && leadMs >= 0 && leadMs <= 150,
+    'Expected a server lead of 0 to 150 ms')
+}
+
+const defaultTimeout = 900
+function checkTimeout(timeoutSeconds) {
+  requireFact(Number.isInteger(timeoutSeconds) && timeoutSeconds>=1 && timeoutSeconds<=7200,
+    'Expected a timeout of 1 to 7200 seconds')
+}
+
+export function parseArgs(input) {
+  const args = input.slice()
+  const options = new Map()
+  while (args.at(-1)==='--outcomes' || ['--lead-ms','--timeout-seconds'].includes(args.at(-2))) {
+    if (args.at(-1)==='--outcomes') {
+      requireFact(!options.has('--outcomes'),'Repeated option --outcomes')
+      options.set(args.pop(),true)
+      continue
+    }
+    const [name,value]=args.splice(-2)
+    requireFact(!options.has(name),'Repeated option '+name)
+    requireFact(/^(?:0|[1-9]\d*)$/.test(value),'Expected a whole number after '+name)
+    options.set(name,Number(value))
+  }
+  const leadMs=options.get('--lead-ms')
+  const timeoutSeconds=options.get('--timeout-seconds') ?? defaultTimeout
+  checkTimeout(timeoutSeconds)
+  checkLead(leadMs)
+  requireFact((args.length === 2 || args.length === 3) && args.every(x=>x && !x.startsWith('-')),
+    'Use node tools/trial.mjs <installation> <new-run-folder> [plan.json] [--lead-ms N] [--timeout-seconds N] [--outcomes]')
+  const [root,output,plan] = args
+  return {root:resolve(root),output:resolve(output),plan:plan ? JSON.parse(readFileSync(plan,'utf8')) : [{}],
+    leadMs, timeoutSeconds,...(options.has('--outcomes')?{measure:true}:{})}
+}
+
+export function childEnv(dir,parents=process.env) {
+  const env = Object.fromEntries(Object.entries(parents)
+    .filter(([key])=>!/^SCFA_|^(LOCALAPPDATA|APPDATA|TEMP|TMP)$/i.test(key)))
+  const temp = join(dir,'temp')
+  return { ...env, LOCALAPPDATA:join(dir,'local'), APPDATA:join(dir,'roaming'),
+    SCFA_ONLINE_VAULT:join(dir,'vault'), TEMP:temp, TMP:temp }
+}
+
+function stage(run) {
+  const toolDir = freshDirectory(join(run,'tools'))
+  const tools = toolNames.map(name=>{
+    const path = checkedFile(source,name)
+    const pin = {name,...hashFile(path)}
+    const target = join(toolDir,name)
+    copyFileSync(path,target,constants.COPYFILE_EXCL)
+    fileMatches(target,pin)
+    return pin
+  })
+  json(join(run,'tools.json'),tools)
+  return {toolDir,tools}
+}
+
+function launch(dir,exe,init,timeoutSeconds,params) {
+  const env = childEnv(dir)
+  for (const name of ['local','roaming','vault','temp']) freshDirectory(join(dir,name))
+  const args = [...params, '/init',init, '/prefs',join(dir,'empty.prefs'), '/log',join(dir,'game.log'),
+    '/nosound','/notelemetry','/nobugreport','/nosteam','--digests',join(dir,'digests.txt'),
+    '--state-digests',join(dir,'state.txt')]
+  json(join(dir,'launch.json'),{exe,args,local:env.LOCALAPPDATA,vault:env.SCFA_ONLINE_VAULT})
+  const start = Date.now()
+  const {status,signal,error,stdout,stderr} = spawnSync(exe,args,{
+    cwd:dir, env, windowsHide:true, encoding:'utf8', timeout:timeoutSeconds * 1000, maxBuffer:32 * 1024 * 1024
+  })
+  const result = {status,signal,error:error?.message,elapsedMs:Date.now()-start}
+  json(join(dir,'process.json'),result)
+  write(join(dir,'stdout.txt'),stdout ?? '')
+  write(join(dir,'stderr.txt'),stderr ?? '')
+  requireFact(status === 0 && !signal && !error, 'Native process failed in ' + dir + ' ' + (error?.message ?? status))
+  return { ...result,stdout,stderr,digests:text(dir,'digests.txt'),states:text(dir,'state.txt') }
+}
+
+export function reopenOnPeer({root,output,replay,receipt,manifestSha256}) {
+  requireFact(manifestSha256===pins.production || manifestSha256===pins.reproduction, 'Unrecognized transfer installation')
+  const manifest = recheck(root,manifestSha256)
+  fileMatches(replay,receipt)
+  const dir = freshDirectory(output,[root,source])
+  const {tools,toolDir} = stage(dir)
+  requireFact(isDeepStrictEqual(tools,pins.tools), 'Reproduction tools changed')
+  const reader = freshDirectory(join(dir,'reader'))
+  const playback = launch(reader,join(toolDir,toolNames[1]),checkedFile(root,'init.lua'),7200,[
+    '--replay',replay,'--focus','-1','--disk-trace',join(reader,'access.txt'),
+    '--blueprint-order',join(reader,'registry.txt')
+  ])
+  for (const tool of tools) fileMatches(checkedFile(toolDir,tool.name),tool)
+  fileMatches(replay,receipt)
+  recheck(root,manifestSha256)
+  return {playback,reader,manifest,toolDir}
+}
+
+export function notices(log) {
+  const counts = {}
+  const lines = log.split(/\r?\n/)
+  for (const [index,row] of lines.entries()) {
+    requireFact(!/^\s*(?:error:|fatal:|exception:)/i.test(row), 'Engine reported ' + row.slice(0,180))
+    if (!/^warning:/i.test(row)) continue
+    let trace = row
+    if (/Fault running lua script/i.test(row)) {
+      for (let i=index+1;i<lines.length && /^[ \t]/.test(lines[i]);i++) trace+='\n'+lines[i]
+    }
+    const group = /checksum does not match/i.test(row) ? 'checksum' :
+      /Could not load mesh|SetMesh gave error/i.test(row) ? 'missingMesh' :
+      /misses bone|Bone name .*unknown|bone .*not found/i.test(row) ? 'selector' :
+      /GetThreatAtPosition|Invalid location - MAIN|No .* unit found for template|PlatoonDisband/i.test(trace) ? 'aiFault' :
+      row.includes("GetPreference'") ? 'preferences' :
+      row.includes("Game object has been discarded") ? 'discardedObject' :
+      row.includes("GetLocationCoords'") ? 'locationLookup' :
+      /Fault |Error running/i.test(row) ? 'otherFault' : 'otherWarning'
+    counts[group] = (counts[group] ?? 0) + 1
+  }
+  return counts
+}
+
+function runPair(base,{request,match},{root,manifest,manifestSha256,toolDir,tools,leadMs,timeoutSeconds,measure}) {
+  const path = join(base,'match.lua')
+  const init = checkedFile(root,'init.lua')
+  const pin = {sha256:request.matchSha256,bytes:match.length}
+  const verifyInputs = ()=>{
+    fileMatches(path,pin)
+    for (const tool of tools) fileMatches(checkedFile(toolDir,tool.name),tool)
+    recheck(root,manifestSha256)
+  }
+  write(path,match)
+  verifyInputs()
+  json(join(base,'input.json'),{...request,manifestSha256})
+  const server = freshDirectory(join(base,'server'))
+  const live = launch(server,join(toolDir,toolNames[0]),init,timeoutSeconds,[
+    '--match',path,'--out',server,'--speed','10','--stop-beat',String(request.limit),
+    ...(leadMs === undefined ? [] : ['--lead-ms',String(leadMs)])
+  ])
+  const replay = checkedFile(server,'game.scfareplay')
+  const recording = hashFile(replay)
+  json(join(base,'capture.json'),recording)
+  const identity = {...request,manifestSha256,replaySha256:recording.sha256}
+  json(join(base,'request.json'),identity)
+  const result = JSON.parse(text(server,'result.json'))
+  const bytes = readFileSync(replay)
+  const stream = readReplay(bytes,{profile:'advance-eof'})
+  fileMatches(replay,recording)
+  verifyInputs()
+  const reader = freshDirectory(join(base,'reader'))
+  const playback = launch(reader,join(toolDir,toolNames[1]),init,timeoutSeconds,[
+    '--replay',replay,'--focus','-1','--disk-trace',join(reader,'access.txt'),
+    '--blueprint-order',join(reader,'registry.txt'),
+    ...(measure?['--sync-dump',join(reader,'sync.bin'),'--lane-sizes',join(reader,'lanes.csv')]:[])
+  ])
+  fileMatches(replay,recording)
+  verifyInputs()
+  const access = auditAccess(text(reader,'access.txt'),{
+    root,replay,toolDir,local:join(reader,'local'),manifest,map:request.map
+  })
+  const registry = auditRegistry(text(reader,'registry.txt'))
+  const logs = {server:notices(text(server,'game.log')), reader:notices(text(reader,'game.log'))}
+  const run = {...live,request:identity,result}
+  const read = {...playback,request:identity}
+  const diagnostic = diagnosePlayback(run,read,stream)
+  json(join(base,'diagnostic.json'),{manifestSha256,replaySha256:identity.replaySha256,...diagnostic,logs})
+  const evidence = {...registry,access,logs,replaySha256:identity.replaySha256}
+  try {
+    return {...validateTrial(identity,run,read,stream),...evidence}
+  } catch (error) {
+    if (stream.counts.Advance === result.lastBeat) {
+      try {
+        const observation = verifyResultBoundary(identity,run,read,bytes,recording)
+        json(join(base,'boundary.json'),{...observation,...evidence,manifestSha256,matchSha256:identity.matchSha256})
+      } catch (reason) {
+        console.error('Result boundary unavailable',failure(reason))
+      }
+    }
+    throw error
+  }
+}
+
+export async function runPlan({root,output,plan,leadMs,timeoutSeconds=defaultTimeout,measure=false}) {
+  requireFact(typeof measure==='boolean','Expected boolean measure option')
+  checkTimeout(timeoutSeconds)
+  checkLead(leadMs)
+  const recipe = await generators()
+  const cases = matchPlan(plan,recipe.scenarios)
+  const run = prepareRun(root,output,plan,leadMs,timeoutSeconds)
+  const {manifest:manifestSha256} = verify(root,recipe)
+  const manifest = JSON.parse(text(root,'manifest.json'))
+  return executeTrials(run,cases,{root,manifest,manifestSha256,leadMs,timeoutSeconds,measure})
+}
+
+export async function runReproductionPlan({root,output,plan,leadMs,timeoutSeconds=defaultTimeout}) {
+  checkTimeout(timeoutSeconds)
+  checkLead(leadMs)
+  const {verifyReconstruction} = await import('./reconstruction.mjs')
+  const {manifest,identity:manifestSha256} = verifyReconstruction(root)
+  const cases = matchPlan(plan,manifest.scenarios)
+  const run = prepareRun(root,output,plan,leadMs,timeoutSeconds)
+  return executeTrials(run,cases,{root,manifest,manifestSha256,leadMs,timeoutSeconds})
+}
+
+function prepareRun(root,output,plan,leadMs,timeoutSeconds) {
+  const run = freshDirectory(output,[root,source])
+  json(join(run,'plan.json'),plan)
+  json(join(run,'timing.json'),{timeoutSeconds,leadMs})
+  return run
+}
+
+export async function runAtlasBatch(root,output,label) {
+  const {plan,timeoutSeconds,leadMs}=atlasTrialPlan(label)
+  const manifestSha256=edition.manifest_sha256
+  const manifest=recheck(root,manifestSha256)
+  const cases=matchPlan(plan,manifest.scenarios)
+  for (const [i,{request}] of cases.entries()) {
+    const field=atlas.find(r=>r.id===plan[i].scenario)
+    requireFact(request.map==='/maps/'+field.id+'.v0001/'+field.id+'.scmap' &&
+      request.players.length===field.slots && request.seed===4165,'Unexpected Atlas match')
+  }
+  const run=prepareRun(root,output,plan,leadMs,timeoutSeconds)
+  return executeTrials(run,cases,{root,manifest,manifestSha256,leadMs,timeoutSeconds,measure:true})
+}
+
+async function executeTrials(run,cases,{root,manifest,manifestSha256,leadMs,timeoutSeconds,measure=false}) {
+  const env = {root,manifest,manifestSha256,leadMs,timeoutSeconds,measure,...stage(run)}
+  if(measure) requireFact(isDeepStrictEqual(env.tools,pins.tools),'Atlas tool pins changed')
+  const records = [],outcomes = []
+  for (const [i,item] of cases.entries()) {
+    const label = String(i+1).padStart(3,'0')
+    const scenario = item.request.map
+    const base = freshDirectory(join(run,label))
+    console.log(label,scenario,'seed',item.request.seed,'seats',item.request.players.length)
+    let row
+    try {
+      row = {label,scenario,passed:true,...runPair(base,item,env)}
+      console.log('Replay matched through beat',row.lastBeat,'for team',row.winner,'with',row.samples,'scheduled checks')
+      if (Object.keys(row.logs.server).length || Object.keys(row.logs.reader).length) console.log('Engine warnings',row.logs)
+    } catch (error) {
+      row = {label,scenario,passed:false,error:failure(error)}
+      console.error(label,row.error)
+    }
+    json(join(base,'verdict.json'),row)
+    records.push(row)
+    if (measure) {
+      let receipt
+      try {
+        receipt={label,passed:true,...await outcomeReceipt(base,item.request,manifestSha256)}
+        console.log(label,'verified outcomes for',receipt.players.length,'armies')
+      } catch (error) {
+        receipt={label,passed:false,error:failure(error)}
+        console.error(label,'outcome check failed',receipt.error)
+      }
+      json(join(base,'outcomes.json'),receipt)
+      outcomes.push(receipt)
+    }
+  }
+  const summary=measure ? {manifestSha256,records,outcomes,passed:batchPasses(records,outcomes)} :
+    {manifestSha256,records,passed:records.every(row=>row.passed)}
+  json(join(run,'summary.json'),summary)
+  return summary
+}
+
+if (import.meta.main) {
+  try {
+    const result = await runPlan(parseArgs(process.argv.slice(2)))
+    if (!result.passed) process.exitCode = 1
+  } catch (error) {
+    console.error(failure(error))
+    process.exitCode = 1
+  }
+}

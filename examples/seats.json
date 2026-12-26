@@ -1,0 +1,9 @@
+[
+  {"scenario":"relay_plain"},
+  {"scenario":"relay_tufa_spurs"},
+  {"scenario":"relay_ember_terraces"},
+  {"scenario":"relay_violet_caldera"},
+  {"scenario":"relay_verdigris_sound"},
+  {"scenario":"relay_copper_deltas"},
+  {"scenario":"relay_selenic_reaches"}
+]

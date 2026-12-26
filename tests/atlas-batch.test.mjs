@@ -1,0 +1,59 @@
+import assert from 'node:assert/strict'
+import {test} from 'node:test'
+import {atlas} from '../generators/map/atlas.mjs'
+import batches from '../spec/reference/fixtures/T52/batches.json' with {type:'json'}
+import {batchPlan, batchPasses, atlasTrialPlan} from '../tools/atlas-batch.mjs'
+
+test('the full Atlas series covers all fields once, including the separately capped field',()=>{
+  const seen=new Set()
+  for(let n=1;n<=8;n++){
+    const {plan,timeoutSeconds}=batchPlan(String(n))
+    assert.equal(timeoutSeconds,n===1?21600:7200)
+    assert.equal(plan.length,batches[n-1].length)
+    for (const [i,item] of plan.entries()){
+      const field=atlas[batches[n-1][i]-1]
+      assert.deepEqual(item,field.case==='A29'?{scenario:'outer_beacon',limit:112000}:{scenario:field.id})
+      assert.ok(!seen.has(item.scenario))
+      seen.add(item.scenario)
+    }
+  }
+  assert.deepEqual(seen,new Set(atlas.map(r=>r.id)))
+})
+
+test('only the two follow-ups add a 25 ms lead to the original protocol',()=>{
+  const cases=[['lead1',[48,35,39,47,38,17]],['lead2',[32,2,4,43,54,18]]]
+  for(const [label, ids] of cases){
+    assert.deepEqual(atlasTrialPlan(label), {
+      plan:ids.map(n=>({scenario:atlas[n-1].id})), timeoutSeconds:7200, leadMs:25,
+    })
+    assert.throws(()=>batchPlan(label))
+  }
+  for(let n=1;n<=8;n++)assert.deepEqual(atlasTrialPlan(String(n)),batchPlan(String(n)))
+  for(const bad of ['lead','lead3','lead0','lead1 ','Lead1','01',1,undefined,{},['lead2']]){
+    assert.throws(()=>atlasTrialPlan(bad))
+  }
+})
+
+test('reject invalid batch labels and a corrupted allocation before a launch',()=>{
+  for(const name of [undefined,'01',1,'','0','9','+1','1 ','1.0','..'])assert.throws(()=>batchPlan(name))
+  for(const change of [
+    q=>q.push([55]),q=>q[1].pop(),q=>q[3].push(4),q=>q[4][0]='49',
+    q=>q[3][0]=[14],q=>q[2].push(q[1].splice(0).flat()),q=>q[1].push(...q[2].splice(0)),
+    q=>[q[0],q[1]]=[q[1],q[0]]
+  ]){
+    const copy=structuredClone(batches)
+    change(copy)
+    assert.throws(()=>batchPlan('2',copy))
+  }
+})
+
+test('a failed or missing per-army observation cannot rescue or supply the strict verdict',()=>{
+  const strict=[{label:'001',passed:true},{label:'002',passed:true}]
+  assert.equal(batchPasses(strict,strict),true)
+  for(const alternate of [[],strict.slice(0,1),[strict[1],strict[0]],
+    strict.map(row=>({...row,passed:false})),strict.map(row=>({...row,passed:'yes'}))]){
+    assert.equal(batchPasses(strict,alternate),false)
+    assert.equal(batchPasses(alternate,strict),false)
+  }
+  assert.equal(batchPasses([],[]),false)
+})

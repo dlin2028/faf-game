@@ -1,0 +1,15 @@
+import {resolve} from 'node:path'
+import {runAtlasBatch} from './trial.mjs'
+
+if(import.meta.main){
+  try {
+    const [root,output,batch,...rest]=process.argv.slice(2)
+    if(!root||!output||!batch||rest.length)
+      throw Error('Use node tools/atlas-trial.mjs <installation> <new directory> <batch 1–8, lead1 or lead2>')
+    const summary=await runAtlasBatch(resolve(root),resolve(output),batch)
+    if(!summary.passed) process.exitCode=1
+  } catch (error) {
+    console.error(error.message)
+    process.exitCode=1
+  }
+}
