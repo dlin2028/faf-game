@@ -1,0 +1,72 @@
+owner	token	value	source	line	value_source	value_line
+ERuleBPUnitBuildRestriction	RULEUBR_None	0	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	118		
+ERuleBPUnitBuildRestriction	RULEUBR_Bridge	1	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	119		
+ERuleBPUnitBuildRestriction	RULEUBR_OnMassDeposit	2	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	120		
+ERuleBPUnitBuildRestriction	RULEUBR_OnHydrocarbonDeposit	3	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	121		
+ERuleBPUnitWeaponBallisticArc	RULEUBA_None	0	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	156		
+ERuleBPUnitWeaponBallisticArc	RULEUBA_LowArc	1	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	157		
+ERuleBPUnitWeaponBallisticArc	RULEUBA_HighArc	2	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	158		
+ERuleBPUnitWeaponTargetType	RULEWTT_Unit	0	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	192		
+ERuleBPUnitWeaponTargetType	RULEWTT_Projectile	1	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	193		
+ERuleBPUnitWeaponTargetType	RULEWTT_Prop	2	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	194		
+ERuleBPUnitMovementType	RULEUMT_None	0	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	228		
+ERuleBPUnitMovementType	RULEUMT_Land	1	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	229		
+ERuleBPUnitMovementType	RULEUMT_Air	2	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	230		
+ERuleBPUnitMovementType	RULEUMT_Water	3	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	231		
+ERuleBPUnitMovementType	RULEUMT_Biped	4	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	232		
+ERuleBPUnitMovementType	RULEUMT_SurfacingSub	5	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	233		
+ERuleBPUnitMovementType	RULEUMT_Amphibious	6	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	234		
+ERuleBPUnitMovementType	RULEUMT_Hover	7	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	235		
+ERuleBPUnitMovementType	RULEUMT_AmphibiousFloating	8	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	236		
+ERuleBPUnitMovementType	RULEUMT_Special	9	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	237		
+ERuleBPUnitCommandCaps	RULEUCC_Move	1	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	271		
+ERuleBPUnitCommandCaps	RULEUCC_Stop	2	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	272		
+ERuleBPUnitCommandCaps	RULEUCC_Attack	4	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	273		
+ERuleBPUnitCommandCaps	RULEUCC_Guard	8	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	274		
+ERuleBPUnitCommandCaps	RULEUCC_Patrol	16	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	275		
+ERuleBPUnitCommandCaps	RULEUCC_RetaliateToggle	32	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	276		
+ERuleBPUnitCommandCaps	RULEUCC_Repair	64	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	277		
+ERuleBPUnitCommandCaps	RULEUCC_Capture	128	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	278		
+ERuleBPUnitCommandCaps	RULEUCC_Transport	256	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	279		
+ERuleBPUnitCommandCaps	RULEUCC_CallTransport	512	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	280		
+ERuleBPUnitCommandCaps	RULEUCC_Nuke	1024	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	281		
+ERuleBPUnitCommandCaps	RULEUCC_Tactical	2048	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	282		
+ERuleBPUnitCommandCaps	RULEUCC_Teleport	4096	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	283		
+ERuleBPUnitCommandCaps	RULEUCC_Ferry	8192	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	284		
+ERuleBPUnitCommandCaps	RULEUCC_SiloBuildTactical	16384	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	285		
+ERuleBPUnitCommandCaps	RULEUCC_SiloBuildNuke	32768	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	286		
+ERuleBPUnitCommandCaps	RULEUCC_Sacrifice	65536	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	287		
+ERuleBPUnitCommandCaps	RULEUCC_Pause	131072	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	288		
+ERuleBPUnitCommandCaps	RULEUCC_Overcharge	262144	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	289		
+ERuleBPUnitCommandCaps	RULEUCC_Dive	524288	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	290		
+ERuleBPUnitCommandCaps	RULEUCC_Reclaim	1048576	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	291		
+ERuleBPUnitCommandCaps	RULEUCC_SpecialAction	2097152	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	292		
+ERuleBPUnitCommandCaps	RULEUCC_Dock	4194304	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	293		
+ERuleBPUnitCommandCaps	RULEUCC_Script	8388608	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	294		
+ERuleBPUnitCommandCaps	RULEUCC_Invalid	16777216	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	295		
+ERuleBPUnitToggleCaps	RULEUTC_ShieldToggle	1	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	329		
+ERuleBPUnitToggleCaps	RULEUTC_WeaponToggle	2	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	330		
+ERuleBPUnitToggleCaps	RULEUTC_JammingToggle	4	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	331		
+ERuleBPUnitToggleCaps	RULEUTC_IntelToggle	8	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	332		
+ERuleBPUnitToggleCaps	RULEUTC_ProductionToggle	16	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	333		
+ERuleBPUnitToggleCaps	RULEUTC_StealthToggle	32	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	334		
+ERuleBPUnitToggleCaps	RULEUTC_GenericToggle	64	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	335		
+ERuleBPUnitToggleCaps	RULEUTC_SpecialToggle	128	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	336		
+ERuleBPUnitToggleCaps	RULEUTC_CloakToggle	256	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	337		
+UnitWeaponRangeCategory	UWRC_Undefined	0	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	371		
+UnitWeaponRangeCategory	UWRC_DirectFire	1	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	372		
+UnitWeaponRangeCategory	UWRC_IndirectFire	2	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	373		
+UnitWeaponRangeCategory	UWRC_AntiAir	3	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	374		
+UnitWeaponRangeCategory	UWRC_AntiNavy	4	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	375		
+UnitWeaponRangeCategory	UWRC_Countermeasure	5	resource/blueprints/RUnitBlueprintEnumTypeInfo.cpp	376		
+ECollisionShape	COLSHAPE_None	0	collision/CColPrimitiveBaseTypeInfo.cpp	70	collision/ECollisionShape.h	13
+ECollisionShape	COLSHAPE_Box	1	collision/CColPrimitiveBaseTypeInfo.cpp	71	collision/ECollisionShape.h	14
+ECollisionShape	COLSHAPE_Sphere	2	collision/CColPrimitiveBaseTypeInfo.cpp	72	collision/ECollisionShape.h	15
+ELayer	LAYER_None	0	entity/ELayerTypeInfo.cpp	58	entity/EntityAttributes.h	28
+ELayer	LAYER_Land	1	entity/ELayerTypeInfo.cpp	59	entity/EntityAttributes.h	30
+ELayer	LAYER_Seabed	2	entity/ELayerTypeInfo.cpp	60	entity/EntityAttributes.h	32
+ELayer	LAYER_Sub	4	entity/ELayerTypeInfo.cpp	61	entity/EntityAttributes.h	34
+ELayer	LAYER_Water	8	entity/ELayerTypeInfo.cpp	62	entity/EntityAttributes.h	36
+ELayer	LAYER_Air	16	entity/ELayerTypeInfo.cpp	63	entity/EntityAttributes.h	38
+ELayer	LAYER_Orbit	32	entity/ELayerTypeInfo.cpp	64	entity/EntityAttributes.h	40
+ELayer	LAYER_All	127	entity/ELayerTypeInfo.cpp	65		

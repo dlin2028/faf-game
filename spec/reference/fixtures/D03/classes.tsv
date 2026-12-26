@@ -1,0 +1,5 @@
+provider	extension	access	paths
+folder	scmap	data	1
+folder	lua	data	3
+textures.scd	dds	data	531
+textures.scd	dds	query	644

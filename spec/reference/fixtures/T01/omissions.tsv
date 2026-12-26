@@ -1,0 +1,12 @@
+run	rows	registry_delta	first_ordinal	checksum_beats	first_state_beat	state_delta	first_view_beat	view_delta	reported_mismatches	ended
+direct1	5334	0	-	-	-	0	-	0	0	false
+mounts1	5334	0	-	-	-	0	-	0	0	false
+minimal1	5334	0	-	-	-	0	-	0	0	false
+noarchives	5333	1	4940	0,50,100,150	0	190	0	188	3	false
+without-effects	5334	0	-	0	0	189	-	0	0	false
+without-env	5334	0	-	0,100,150	55	9	-	0	2	false
+without-meshes	5334	0	-	0	-	0	-	0	0	false
+without-projectiles	5334	0	-	0	-	0	-	0	0	false
+without-props	5333	1	4940	0	-	0	-	0	0	false
+without-textures	5334	0	-	-	-	0	-	0	0	false
+without-units	5334	0	-	0,50,100,150	0	190	0	188	3	false

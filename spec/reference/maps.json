@@ -1,0 +1,6714 @@
+{
+  "schema_version": 1,
+  "engine_commit": "3478e1617c8d20e97d5ec1789c58b70ebf759406",
+  "candidate_root": "game/maps",
+  "overlay_inventory": {
+    "faf_sha256": "092ad90926c949f499b06d632354d1223905d880ebe3938af3ece63f9343c32d",
+    "faf_maps_directory": false,
+    "archives": [
+      {
+        "source": "game",
+        "suffix": "scd",
+        "archives": 17,
+        "files": 23015,
+        "maps_component": 0,
+        "candidate_component": 0,
+        "data_init_suffix": 1
+      },
+      {
+        "source": "faf",
+        "suffix": "nx2",
+        "archives": 11,
+        "files": 12490,
+        "maps_component": 0,
+        "candidate_component": 0,
+        "data_init_suffix": 1
+      },
+      {
+        "source": "faf",
+        "suffix": "faf",
+        "archives": 1,
+        "files": 1177,
+        "maps_component": 0,
+        "candidate_component": 0,
+        "data_init_suffix": 0
+      }
+    ],
+    "live_mount_order": null
+  },
+  "scenario_query": "WLD_LoadScenarioInfo",
+  "roster_query": "BuildLaunchInfo",
+  "terrain_query": "CWldMap::MapLoad",
+  "active_mod": null,
+  "candidate_count": 54,
+  "maps": [
+    {
+      "id": "SCMP_001",
+      "scenario_file": "/maps/SCMP_001/SCMP_001_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 9403136,
+          "sha256": "8681a845cf409edde21edd780df584201c5cf8b997cda34d287166dabecd0bfe"
+        },
+        "_scenario.lua": {
+          "bytes": 1647,
+          "sha256": "58e73214f8f6acb0cbb8099f2a84c1bc3a8975a76d48054bf9b5b3b84d3e0701"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 485828,
+          "sha256": "39d2f5b34444373169a233dac8a543e009934c6f1aa94eaaa954df574fb95c70"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_001/SCMP_001.scmap",
+        "save": "/maps/SCMP_001/SCMP_001_save.lua",
+        "script": "/maps/SCMP_001/SCMP_001_script.lua",
+        "norushradius": 90,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 10
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 10939,
+        "terrain_y": [
+          0,
+          36.6796875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 311,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 94
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_002",
+      "scenario_file": "/maps/SCMP_002/SCMP_002_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 7932320,
+          "sha256": "6b4bbf38d8d9f879e80291237e0ad243469bc3f0024f7c93876416afb61d63b7"
+        },
+        "_scenario.lua": {
+          "bytes": 1494,
+          "sha256": "ce543bbbfddda7c5b5719cd25a898d92c5a9046ac5336cd53037864de7540646"
+        },
+        "_script.lua": {
+          "bytes": 261,
+          "sha256": "28b46537fcbd222309316fabfb04275ecfd00d0e29b7a6c5086d24fd29491ca4"
+        },
+        "_save.lua": {
+          "bytes": 178915,
+          "sha256": "c4ea29e28612c32cead4251c5a2e0f3b35fe08ec983c9e0ce786323e6984b1d3"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_002/SCMP_002.scmap",
+        "save": "/maps/SCMP_002/SCMP_002_save.lua",
+        "script": "/maps/SCMP_002/SCMP_002_script.lua",
+        "norushradius": 100,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 8
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 2226,
+        "terrain_y": [
+          2.25,
+          38.2109375
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 304,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 84
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_003",
+      "scenario_file": "/maps/SCMP_003/SCMP_003_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 8762037,
+          "sha256": "3de847208c4ca7c1be13cd50d03331d2631eda298023f280124ac627fbf6ae23"
+        },
+        "_scenario.lua": {
+          "bytes": 1353,
+          "sha256": "9fc3a2f916a258b2697aba135d1982cd20bc556e1067fb319413748d7c6a4c86"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 373597,
+          "sha256": "e014a9d206790c026fd7adbdf5690f8c9d2b310c1b9d249f98d38620cd99beba"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_003/SCMP_003.scmap",
+        "save": "/maps/SCMP_003/SCMP_003_save.lua",
+        "script": "/maps/SCMP_003/SCMP_003_script.lua",
+        "norushradius": 100,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 7867,
+        "terrain_y": [
+          0,
+          29.4765625
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 304,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 68
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_004",
+      "scenario_file": "/maps/SCMP_004/SCMP_004_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 10751096,
+          "sha256": "d3c7c13cd9ce3e9b59a8c0a7fd7cfb28f69f5128507029f094728664e4dbb7f5"
+        },
+        "_scenario.lua": {
+          "bytes": 1179,
+          "sha256": "c189553b58e6314e35b50391a373fd571453c519de3a0008f1c94239f461c99a"
+        },
+        "_script.lua": {
+          "bytes": 162,
+          "sha256": "6e7b40eb466db4ce5f4d4c7f723ed4443f9fc7dc5e430dc48488c4717c0b7637"
+        },
+        "_save.lua": {
+          "bytes": 107332,
+          "sha256": "54e6886eae2aa51b87a8d2739bd38f2c5f5dc16a3294e00fc147f897cf4f9612"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_004/SCMP_004.scmap",
+        "save": "/maps/SCMP_004/SCMP_004_save.lua",
+        "script": "/maps/SCMP_004/SCMP_004_script.lua",
+        "norushradius": 125,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 4
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 27473,
+        "terrain_y": [
+          0,
+          14.1953125
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 184,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 9
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 56
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_005",
+      "scenario_file": "/maps/SCMP_005/SCMP_005_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 37917381,
+          "sha256": "64874d4064ab9dc48cee655a4e7e8f313675824ca9b09463c7378f108d608d60"
+        },
+        "_scenario.lua": {
+          "bytes": 1490,
+          "sha256": "91058e07562519c9f669a2c016de6955b0bcee60142ce041384a34229044ff5e"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 360270,
+          "sha256": "ba4bb77574f367a4582148e61e44700f9107549ea98a8df8d2dc9233c3b96e7c"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          2048.0,
+          2048.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          2048,
+          2048
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          2048,
+          2048
+        ],
+        "map": "/maps/SCMP_005/SCMP_005.scmap",
+        "save": "/maps/SCMP_005/SCMP_005_save.lua",
+        "script": "/maps/SCMP_005/SCMP_005_script.lua",
+        "norushradius": 175,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 7,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_7",
+        "rejected_count": 8,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 9
+      },
+      "headless_load": {
+        "cells": [
+          2048,
+          2048
+        ],
+        "props": 46971,
+        "terrain_y": [
+          0,
+          34.6484375
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          12,
+          1
+        ]
+      },
+      "save_metadata": {
+        "total": 410,
+        "matching_slots": 7,
+        "blank_slot_markers": 7,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 7
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 76
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_006",
+      "scenario_file": "/maps/SCMP_006/SCMP_006_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 10810411,
+          "sha256": "cbb257274bb57eae4f9379722b381f2aad9e585cc665910007a4c61d89c04551"
+        },
+        "_scenario.lua": {
+          "bytes": 1177,
+          "sha256": "bb054f12c125b0335e21a2ab395d3b5b91c0927428727b295635c198a7303b46"
+        },
+        "_script.lua": {
+          "bytes": 261,
+          "sha256": "28b46537fcbd222309316fabfb04275ecfd00d0e29b7a6c5086d24fd29491ca4"
+        },
+        "_save.lua": {
+          "bytes": 108435,
+          "sha256": "f516b0b44778b1575c07617413bba7017f84e16f9fa9b75c8203af6ac66d5dd2"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_006/SCMP_006.scmap",
+        "save": "/maps/SCMP_006/SCMP_006_save.lua",
+        "script": "/maps/SCMP_006/SCMP_006_script.lua",
+        "norushradius": 220,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 27179,
+        "terrain_y": [
+          23.515625,
+          56.5703125
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 185,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 8
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 56
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_007",
+      "scenario_file": "/maps/SCMP_007/SCMP_007_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2661578,
+          "sha256": "695292d301744c8b869bc9bca05058cc4109bae482a9cdff58beafe72c8b8adc"
+        },
+        "_scenario.lua": {
+          "bytes": 1395,
+          "sha256": "031fad117f3620ada70c9e6182bebe3329c42ce19aaaff368a6c27167332daaf"
+        },
+        "_script.lua": {
+          "bytes": 261,
+          "sha256": "28b46537fcbd222309316fabfb04275ecfd00d0e29b7a6c5086d24fd29491ca4"
+        },
+        "_save.lua": {
+          "bytes": 114996,
+          "sha256": "3c2aea77fb778f02f4af3dcc630ad6f9fddcb4250c9abe5806c1514ed5bb0541"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_007/SCMP_007.scmap",
+        "save": "/maps/SCMP_007/SCMP_007_save.lua",
+        "script": "/maps/SCMP_007/SCMP_007_script.lua",
+        "norushradius": 55,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 6,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_6",
+        "rejected_count": 7,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 4355,
+        "terrain_y": [
+          13.1484375,
+          26.71875
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 193,
+        "matching_slots": 6,
+        "blank_slot_markers": 6,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 6
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 68
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_008",
+      "scenario_file": "/maps/SCMP_008/SCMP_008_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 9892612,
+          "sha256": "2e9cc7e8a04c90e12f1bf65b7de0f56aaa2b1e03643d58c29b004d6053878f67"
+        },
+        "_scenario.lua": {
+          "bytes": 1485,
+          "sha256": "328754beceae4fed2ba1870a7c9456f6694c82a5ff0fe3e4943abfb580a5591e"
+        },
+        "_script.lua": {
+          "bytes": 162,
+          "sha256": "6e7b40eb466db4ce5f4d4c7f723ed4443f9fc7dc5e430dc48488c4717c0b7637"
+        },
+        "_save.lua": {
+          "bytes": 195682,
+          "sha256": "70e84f812a8b10450b323c6952c59b544897c260fd65ea38dbb0316ecc131868"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_008/SCMP_008.scmap",
+        "save": "/maps/SCMP_008/SCMP_008_save.lua",
+        "script": "/maps/SCMP_008/SCMP_008_script.lua",
+        "norushradius": 65,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 8
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 1684,
+        "terrain_y": [
+          7.296875,
+          22.5
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 337,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 1
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 76
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_009",
+      "scenario_file": "/maps/SCMP_009/SCMP_009_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 9636487,
+          "sha256": "562c69bb21af754e9a1ab24203e9355e2273212b5b7a7a450b21fb26d17e5002"
+        },
+        "_scenario.lua": {
+          "bytes": 1535,
+          "sha256": "b09f1a44b5a084506694eace95fcc919f9a3d7637d06cf9983d581d300fe2232"
+        },
+        "_script.lua": {
+          "bytes": 158,
+          "sha256": "119edd1b7464cd84cf47441b6251dfe154a2598d0cf826eef896979d9ac65322"
+        },
+        "_save.lua": {
+          "bytes": 216136,
+          "sha256": "22d404cd3086f45354a8dc0b3747931504dfff8545600d6300193e1f3e0ad69b"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_009/SCMP_009.scmap",
+        "save": "/maps/SCMP_009/SCMP_009_save.lua",
+        "script": "/maps/SCMP_009/SCMP_009_script.lua",
+        "norushradius": 70,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 10
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 5182,
+        "terrain_y": [
+          0,
+          51.1796875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 341,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 8
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 108
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_010",
+      "scenario_file": "/maps/SCMP_010/SCMP_010_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 9939921,
+          "sha256": "e46f8bebbcb34f184e75adea020de3b4d4ad6cbca403df1e66364dd549067848"
+        },
+        "_scenario.lua": {
+          "bytes": 1288,
+          "sha256": "411485d044e11a51f86d2793d1cb2b5242c7bd8a5313d9897bbd48c6a1e41747"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 236941,
+          "sha256": "65c7dde8fccbba801bb9fd4d9729ea72d94fbda9efcd83dcbbcf8c3964ccfa01"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_010/SCMP_010.scmap",
+        "save": "/maps/SCMP_010/SCMP_010_save.lua",
+        "script": "/maps/SCMP_010/SCMP_010_script.lua",
+        "norushradius": 75,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 5,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_5",
+        "rejected_count": 6,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 7
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 9635,
+        "terrain_y": [
+          8.4765625,
+          55.359375
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 281,
+        "matching_slots": 5,
+        "blank_slot_markers": 5,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 5
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 55
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_011",
+      "scenario_file": "/maps/SCMP_011/SCMP_011_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 31151929,
+          "sha256": "cd47341bc9712ac5806918493fc4fab65244eed46e3de3b42a13c3ce18b54867"
+        },
+        "_scenario.lua": {
+          "bytes": 1665,
+          "sha256": "85285d15b93f94f58d9b78c2898f78cb0cf956436645fcd6096934334b253ae3"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 352193,
+          "sha256": "42a119863ac7f8fa1617b6830bf2ddb35bd67119283f4a1af48382fca5fa1ebb"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          2048.0,
+          2048.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          2048,
+          2048
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          2048,
+          2048
+        ],
+        "map": "/maps/SCMP_011/SCMP_011.scmap",
+        "save": "/maps/SCMP_011/SCMP_011_save.lua",
+        "script": "/maps/SCMP_011/SCMP_011_script.lua",
+        "norushradius": 65,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 10
+      },
+      "headless_load": {
+        "cells": [
+          2048,
+          2048
+        ],
+        "props": 306,
+        "terrain_y": [
+          0,
+          30.3984375
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 337,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 1
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 73
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_012",
+      "scenario_file": "/maps/SCMP_012/SCMP_012_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 970905,
+          "sha256": "d2add0a0eb0bbd1a527d91d0cd3aa77de106900efd62062503b80446049cd9e2"
+        },
+        "_scenario.lua": {
+          "bytes": 1062,
+          "sha256": "0ba57951b13d96a23a88bc90ad4330af784ed28271b23d747a7a8b8a478fcc9e"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 88865,
+          "sha256": "d61f62ccb2ae5115c31513c94e7d03f558cd904ac8bc7265ac024a9d2200890b"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/SCMP_012/SCMP_012.scmap",
+        "save": "/maps/SCMP_012/SCMP_012_save.lua",
+        "script": "/maps/SCMP_012/SCMP_012_script.lua",
+        "norushradius": 50,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 2,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_2",
+        "rejected_count": 3,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 4
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 856,
+        "terrain_y": [
+          3.453125,
+          20.1640625
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 88,
+        "matching_slots": 2,
+        "blank_slot_markers": 2,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 2
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 24
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_013",
+      "scenario_file": "/maps/SCMP_013/SCMP_013_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 943002,
+          "sha256": "108895f11bfe286e6c44a452583a45d5173dc8bc548aedbf8d014f9275a46339"
+        },
+        "_scenario.lua": {
+          "bytes": 922,
+          "sha256": "0347a022f68cf0c4385736dd8b661bb81503bcca3505e49e658d27dac223bef3"
+        },
+        "_script.lua": {
+          "bytes": 250,
+          "sha256": "93e04e50dd1a131b171141bf60bad8c7b713c71512d3bf4129598f191b594c44"
+        },
+        "_save.lua": {
+          "bytes": 41889,
+          "sha256": "453d824471a8c69f4161f91595c6d14b4baf9a870a983b8fe8d4f83e1fe2dd38"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/SCMP_013/SCMP_013.scmap",
+        "save": "/maps/SCMP_013/SCMP_013_save.lua",
+        "script": "/maps/SCMP_013/SCMP_013_script.lua",
+        "norushradius": 60,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 2,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_2",
+        "rejected_count": 3,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 2
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 1020,
+        "terrain_y": [
+          52.9921875,
+          71.9765625
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 69,
+        "matching_slots": 2,
+        "blank_slot_markers": 2,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 2
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 16
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_014",
+      "scenario_file": "/maps/SCMP_014/SCMP_014_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 11115631,
+          "sha256": "e70d3167e75b686a4b539f4f157bebdcd5fd5b1ef517943d024c7761a0f8c1be"
+        },
+        "_scenario.lua": {
+          "bytes": 1466,
+          "sha256": "28b59cb61acd1ffd798d17729c51c9a13c2d52d8dc9179496d42bdbcb39ff026"
+        },
+        "_script.lua": {
+          "bytes": 162,
+          "sha256": "6e7b40eb466db4ce5f4d4c7f723ed4443f9fc7dc5e430dc48488c4717c0b7637"
+        },
+        "_save.lua": {
+          "bytes": 181729,
+          "sha256": "f333205ebfa04ba1d9ad686fa09cb026491e5dab8db46ad8347238724d59390f"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_014/SCMP_014.scmap",
+        "save": "/maps/SCMP_014/SCMP_014_save.lua",
+        "script": "/maps/SCMP_014/SCMP_014_script.lua",
+        "norushradius": 60,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 8
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 9364,
+        "terrain_y": [
+          2.7734375,
+          37.875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 308,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 80
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_015",
+      "scenario_file": "/maps/SCMP_015/SCMP_015_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 3929835,
+          "sha256": "9d95b984d1008bd807a5ee9c9a45e81e6f9af17b851b0ef87e14e18fe1ac0a96"
+        },
+        "_scenario.lua": {
+          "bytes": 1215,
+          "sha256": "a37149ff4b46a65f9ed50708ae4be04526ce75fbbc408ba588604fa0954ff93a"
+        },
+        "_script.lua": {
+          "bytes": 251,
+          "sha256": "32a28296f049f27b034944787cb87c5ebb9e3660f7dac93a7ea1342d36f73bc3"
+        },
+        "_save.lua": {
+          "bytes": 98067,
+          "sha256": "ebbbcdb85272288670c88f6c07b85347bd556af0cd5d492c73f710d5fb842572"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_015/SCMP_015.scmap",
+        "save": "/maps/SCMP_015/SCMP_015_save.lua",
+        "script": "/maps/SCMP_015/SCMP_015_script.lua",
+        "norushradius": 80,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 14486,
+        "terrain_y": [
+          24.625,
+          56.515625
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 137,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 44
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_016",
+      "scenario_file": "/maps/SCMP_016/SCMP_016_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 1405495,
+          "sha256": "4f75a3dd2786d03d11ef232d54c502ec9c5f8de87e7d6aa7bfe78dfb89ba41c1"
+        },
+        "_scenario.lua": {
+          "bytes": 911,
+          "sha256": "ccf4037499dfd436431f4574254f78cd8fcf900fa600958f0b3b830a3a910f13"
+        },
+        "_script.lua": {
+          "bytes": 300,
+          "sha256": "0ea6dc790ff040757ae427dd34eedd0f19dd61d6c792cd21dccdc08c922b6884"
+        },
+        "_save.lua": {
+          "bytes": 67149,
+          "sha256": "fbf053904d4310b21ed546465d2d5d92f225dea5771e631dc7af2e43a335c5dc"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/SCMP_016/SCMP_016.scmap",
+        "save": "/maps/SCMP_016/SCMP_016_save.lua",
+        "script": "/maps/SCMP_016/SCMP_016_script.lua",
+        "norushradius": 75,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 2,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_2",
+        "rejected_count": 3,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 2
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 4357,
+        "terrain_y": [
+          16.3984375,
+          31.4140625
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 115,
+        "matching_slots": 2,
+        "blank_slot_markers": 2,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 2
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 26
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_017",
+      "scenario_file": "/maps/SCMP_017/SCMP_017_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2984450,
+          "sha256": "faf741a7791cc16e2e1ed8c41e3a98aed8ace396431ea3943014c0b2f4e0f94c"
+        },
+        "_scenario.lua": {
+          "bytes": 1217,
+          "sha256": "1872eee2e26b3bd3804b189bb07e55e181583cf1f900a472c8fed8268e239731"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "0dbec621992a48bb859f925ecff16f73a89f7a6e6de849bbe766a917795c8573"
+        },
+        "_save.lua": {
+          "bytes": 168423,
+          "sha256": "1408f49bd7bbbf0b6d705609a6b75f0ce7a11f8664f860d5f30f8a5cd51b5594"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_017/SCMP_017.scmap",
+        "save": "/maps/SCMP_017/SCMP_017_save.lua",
+        "script": "/maps/SCMP_017/SCMP_017_script.lua",
+        "norushradius": 80,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 6108,
+        "terrain_y": [
+          32.5234375,
+          71.4140625
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 167,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 48
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_018",
+      "scenario_file": "/maps/SCMP_018/SCMP_018_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2016019,
+          "sha256": "8a31cda249be704cd0d81a833eafc2dd6f1a1881f1590f52f50065a7a91aa6cf"
+        },
+        "_scenario.lua": {
+          "bytes": 1103,
+          "sha256": "c25f4b24e87fa26017ba251a997221c86f1d19e6c4c65d22be43cf338d89efc8"
+        },
+        "_script.lua": {
+          "bytes": 300,
+          "sha256": "521e242480dbfe21123b0d97465730e1a7b808d1eaed8c9de2c6f0ef67753a2d"
+        },
+        "_save.lua": {
+          "bytes": 151543,
+          "sha256": "77129df2dd8418e185240af5254da904c33fc436d2c279327bcdedbde86d5b73"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/SCMP_018/SCMP_018.scmap",
+        "save": "/maps/SCMP_018/SCMP_018_save.lua",
+        "script": "/maps/SCMP_018/SCMP_018_script.lua",
+        "norushradius": 50,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 3,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_3",
+        "rejected_count": 4,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 5
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 11626,
+        "terrain_y": [
+          19.484375,
+          36.125
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 125,
+        "matching_slots": 3,
+        "blank_slot_markers": 3,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 6
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 36
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_019",
+      "scenario_file": "/maps/SCMP_019/SCMP_019_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 3514994,
+          "sha256": "a584c8e46c483f6e90bbce91b71dff630ee1b7571230377b70fd08cd94854b74"
+        },
+        "_scenario.lua": {
+          "bytes": 998,
+          "sha256": "8b58e38fb7698d1d90925ad830e280e3c89223dd08060313515bbafa47cccb53"
+        },
+        "_script.lua": {
+          "bytes": 300,
+          "sha256": "0ea6dc790ff040757ae427dd34eedd0f19dd61d6c792cd21dccdc08c922b6884"
+        },
+        "_save.lua": {
+          "bytes": 97581,
+          "sha256": "57e584a793e78755cfec9d1fea0b1916b7b80d98af8fdc5a628c70594f20bde2"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_019/SCMP_019.scmap",
+        "save": "/maps/SCMP_019/SCMP_019_save.lua",
+        "script": "/maps/SCMP_019/SCMP_019_script.lua",
+        "norushradius": 75,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 2,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_2",
+        "rejected_count": 3,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 4
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 6026,
+        "terrain_y": [
+          11.15625,
+          33.5546875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          14.1025390625,
+          8.5
+        ]
+      },
+      "save_metadata": {
+        "total": 147,
+        "matching_slots": 2,
+        "blank_slot_markers": 2,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 2
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 22
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_020",
+      "scenario_file": "/maps/SCMP_020/SCMP_020_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 10292361,
+          "sha256": "ee92cc7264a92a9abf44671a8e3e85ff6a4d0e1ae401d250620eba131f716849"
+        },
+        "_scenario.lua": {
+          "bytes": 1372,
+          "sha256": "b96f125d7e614b51d53bc97b4251d403fd0e351b13eaf9c7d3e84b783e6e189f"
+        },
+        "_script.lua": {
+          "bytes": 300,
+          "sha256": "0ea6dc790ff040757ae427dd34eedd0f19dd61d6c792cd21dccdc08c922b6884"
+        },
+        "_save.lua": {
+          "bytes": 166210,
+          "sha256": "d3ad5fd81d5d95ccfc83c4ae3388dad4b6616ccc65d3c8af4576b9a02d6ce63b"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_020/SCMP_020.scmap",
+        "save": "/maps/SCMP_020/SCMP_020_save.lua",
+        "script": "/maps/SCMP_020/SCMP_020_script.lua",
+        "norushradius": 100,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 6,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_6",
+        "rejected_count": 7,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 9762,
+        "terrain_y": [
+          1.9921875,
+          20.2421875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 291,
+        "matching_slots": 6,
+        "blank_slot_markers": 6,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 66
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_021",
+      "scenario_file": "/maps/SCMP_021/SCMP_021_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 32213502,
+          "sha256": "ba7a0ef0712f46291e19edfe99a27eac24471460c8fc9289fc27139c5a097584"
+        },
+        "_scenario.lua": {
+          "bytes": 1593,
+          "sha256": "8be6c03eea8c28356e442a9ce89fd5098a5c05a3bc6cf8a3b51ee89a09141e33"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "0dbec621992a48bb859f925ecff16f73a89f7a6e6de849bbe766a917795c8573"
+        },
+        "_save.lua": {
+          "bytes": 455326,
+          "sha256": "5a54780cb5904a66d9d58434b9c0b083c22d3cff1020c935e515676af5297144"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          2048.0,
+          2048.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          2048,
+          2048
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          2048,
+          2048
+        ],
+        "map": "/maps/SCMP_021/SCMP_021.scmap",
+        "save": "/maps/SCMP_021/SCMP_021_save.lua",
+        "script": "/maps/SCMP_021/SCMP_021_script.lua",
+        "norushradius": 120,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 10
+      },
+      "headless_load": {
+        "cells": [
+          2048,
+          2048
+        ],
+        "props": 7701,
+        "terrain_y": [
+          8.78125,
+          76.2109375
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 434,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 1
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 108
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_022",
+      "scenario_file": "/maps/SCMP_022/SCMP_022_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2523108,
+          "sha256": "74c72860bd90ec50cd781c06231460cf15afd50678702edcfe191763a3bb9a0e"
+        },
+        "_scenario.lua": {
+          "bytes": 1193,
+          "sha256": "c31605e4a348819362f2417d8a859596b07ee90c1fd425c4996dbedb40273135"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "0dbec621992a48bb859f925ecff16f73a89f7a6e6de849bbe766a917795c8573"
+        },
+        "_save.lua": {
+          "bytes": 151197,
+          "sha256": "bff432b3488cf235352d3d72d5c3f2d8230182f9665d1fe2f7cf0d7a878dbcf7"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_022/SCMP_022.scmap",
+        "save": "/maps/SCMP_022/SCMP_022_save.lua",
+        "script": "/maps/SCMP_022/SCMP_022_script.lua",
+        "norushradius": 120,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 2732,
+        "terrain_y": [
+          20.265625,
+          44.4375
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 138,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 36
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_023",
+      "scenario_file": "/maps/SCMP_023/SCMP_023_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2451444,
+          "sha256": "acdf96246e562d9e8b08423c57b1db45f4ce83b58f6c831e312ed0ee54611686"
+        },
+        "_scenario.lua": {
+          "bytes": 1006,
+          "sha256": "62609f5b5b3d536d7b6f362b7530cbf93f5f4316727181d9d85730b736dd0ad6"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "0dbec621992a48bb859f925ecff16f73a89f7a6e6de849bbe766a917795c8573"
+        },
+        "_save.lua": {
+          "bytes": 171295,
+          "sha256": "decc165770068fac25b44c0b087449a73240255afa633dea834faf10a0f9d5d5"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_023/SCMP_023.scmap",
+        "save": "/maps/SCMP_023/SCMP_023_save.lua",
+        "script": "/maps/SCMP_023/SCMP_023_script.lua",
+        "norushradius": 185,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 2,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_2",
+        "rejected_count": 3,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 4
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 1924,
+        "terrain_y": [
+          22.078125,
+          47.921875
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 121,
+        "matching_slots": 2,
+        "blank_slot_markers": 2,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 28
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_024",
+      "scenario_file": "/maps/SCMP_024/SCMP_024_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 11950585,
+          "sha256": "a7b9cfe3ea29ba876fa780f2ff8b70ef93f7d2aa23b0621b77e2e5687f271a46"
+        },
+        "_scenario.lua": {
+          "bytes": 1235,
+          "sha256": "75cf469313ed6901d44d466e6914440f7cb6292b8b8fa323ab0ceae19548b981"
+        },
+        "_script.lua": {
+          "bytes": 348,
+          "sha256": "d0e94e1bc7ca03fdcdc3705237cd6eea625af677dbad35b007007f11867edcb5"
+        },
+        "_save.lua": {
+          "bytes": 189517,
+          "sha256": "a8e2adcce9853ff2dafc84ce20d3b26f207dcbdbbd3011affedb8699620f8744"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_024/SCMP_024.scmap",
+        "save": "/maps/SCMP_024/SCMP_024_save.lua",
+        "script": "/maps/SCMP_024/SCMP_024_script.lua",
+        "norushradius": 110,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 6,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_6",
+        "rejected_count": 7,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 21870,
+        "terrain_y": [
+          5.6640625,
+          46.828125
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 332,
+        "matching_slots": 6,
+        "blank_slot_markers": 6,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 6
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 60
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_025",
+      "scenario_file": "/maps/SCMP_025/SCMP_025_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2653413,
+          "sha256": "8267afb7f7082e3be0db9ba646a0a9dad0b6a4ae098685c26304c4c3a0571c27"
+        },
+        "_scenario.lua": {
+          "bytes": 1351,
+          "sha256": "a077910686378ff6b1bf51d5830b249af7d553081c5690cc15f31c34844e61de"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "0dbec621992a48bb859f925ecff16f73a89f7a6e6de849bbe766a917795c8573"
+        },
+        "_save.lua": {
+          "bytes": 345319,
+          "sha256": "9b09c1d8c91330050f212848bbdd636b1d4e16f1f06394daef8e735a5b22c575"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_025/SCMP_025.scmap",
+        "save": "/maps/SCMP_025/SCMP_025_save.lua",
+        "script": "/maps/SCMP_025/SCMP_025_script.lua",
+        "norushradius": 55,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 6,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_6",
+        "rejected_count": 7,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 8
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 3108,
+        "terrain_y": [
+          6.734375,
+          35.2890625
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2
+        ]
+      },
+      "save_metadata": {
+        "total": 203,
+        "matching_slots": 6,
+        "blank_slot_markers": 6,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 3
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 42
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_026",
+      "scenario_file": "/maps/SCMP_026/SCMP_026_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 4023482,
+          "sha256": "ee0e4a2e47311ed9ef68073b99ca08b3384afa82c312c567aa0d3dcd93cf638b"
+        },
+        "_scenario.lua": {
+          "bytes": 1271,
+          "sha256": "1a7539b685e65944666cca9c936ca879eb0d9413049bfb8526b8eed2c662d24c"
+        },
+        "_script.lua": {
+          "bytes": 296,
+          "sha256": "1bab6acc334dfd5bb4649dc01382ee61549b65125c6542e49addcd022505d723"
+        },
+        "_save.lua": {
+          "bytes": 210270,
+          "sha256": "2944f392c3c9cb90b3cf5e14344f808f38b2d5d6b8fdda899b8047793baa7ea1"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_026/SCMP_026.scmap",
+        "save": "/maps/SCMP_026/SCMP_026_save.lua",
+        "script": "/maps/SCMP_026/SCMP_026_script.lua",
+        "norushradius": 125,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 17146,
+        "terrain_y": [
+          19.640625,
+          38.015625
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 178,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 56
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_027",
+      "scenario_file": "/maps/SCMP_027/SCMP_027_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 9244994,
+          "sha256": "6647c35abeb6cf416c371cd52b3efac239fc75242c154147767a7e167adcf923"
+        },
+        "_scenario.lua": {
+          "bytes": 1367,
+          "sha256": "5cb70786856bd96f386d25d268504834e183821d48330b54a6391787c0739c63"
+        },
+        "_script.lua": {
+          "bytes": 300,
+          "sha256": "0ea6dc790ff040757ae427dd34eedd0f19dd61d6c792cd21dccdc08c922b6884"
+        },
+        "_save.lua": {
+          "bytes": 113799,
+          "sha256": "6cf7df4e7182d9703a057b79727e9bf4c0787aeaf608b99bf40f6c9368e08e73"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_027/SCMP_027.scmap",
+        "save": "/maps/SCMP_027/SCMP_027_save.lua",
+        "script": "/maps/SCMP_027/SCMP_027_script.lua",
+        "norushradius": 135,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 6,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_6",
+        "rejected_count": 7,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 8394,
+        "terrain_y": [
+          7.53125,
+          66.4453125
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 193,
+        "matching_slots": 6,
+        "blank_slot_markers": 6,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 6
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 63
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_028",
+      "scenario_file": "/maps/SCMP_028/SCMP_028_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 32455479,
+          "sha256": "800931cc03ddc5a38714ab08bae4be105e4fa365b2d60cd2f447a3a11fd52840"
+        },
+        "_scenario.lua": {
+          "bytes": 1637,
+          "sha256": "6b8258bc64c1ce5a86567f1f1c9542bd3b7c7ea9fb609cca4d3020c64f8fbfdd"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 199157,
+          "sha256": "261762179ca67df4dded2c40abf92211fdd942f9f512f14d3990e85be0d79792"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          2048.0,
+          2048.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          2048,
+          2048
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          2048,
+          2048
+        ],
+        "map": "/maps/SCMP_028/SCMP_028.scmap",
+        "save": "/maps/SCMP_028/SCMP_028_save.lua",
+        "script": "/maps/SCMP_028/SCMP_028_script.lua",
+        "norushradius": 130,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 8
+      },
+      "headless_load": {
+        "cells": [
+          2048,
+          2048
+        ],
+        "props": 10280,
+        "terrain_y": [
+          0.0078125,
+          61.7109375
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 338,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 116
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_029",
+      "scenario_file": "/maps/SCMP_029/SCMP_029_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 121952198,
+          "sha256": "74cfebd9459826c9663f488df06b611ccd16e73902852ce35c2e97a6f17abf0e"
+        },
+        "_scenario.lua": {
+          "bytes": 1362,
+          "sha256": "b3a255660268132b4ca8ca943ad4ba152f81808d9caf782dfd4a5a335797c231"
+        },
+        "_script.lua": {
+          "bytes": 296,
+          "sha256": "1bab6acc334dfd5bb4649dc01382ee61549b65125c6542e49addcd022505d723"
+        },
+        "_save.lua": {
+          "bytes": 478918,
+          "sha256": "a9794283e6c5771fc0d695e8574a5cba9d94fc15dd76ec0bb750f547bbf55c5c"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          4096.0,
+          4096.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          4096,
+          4096
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          4096,
+          4096
+        ],
+        "map": "/maps/SCMP_029/SCMP_029.scmap",
+        "save": "/maps/SCMP_029/SCMP_029_save.lua",
+        "script": "/maps/SCMP_029/SCMP_029_script.lua",
+        "norushradius": 80,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 10
+      },
+      "headless_load": {
+        "cells": [
+          4096,
+          4096
+        ],
+        "props": 8317,
+        "terrain_y": [
+          3.234375,
+          32.4921875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 491,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 1
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 117
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_030",
+      "scenario_file": "/maps/SCMP_030/SCMP_030_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 126844257,
+          "sha256": "d09ef16ba201011dd1b4028a308fceba14ec6688270ba10fece07d60f43f0b75"
+        },
+        "_scenario.lua": {
+          "bytes": 1526,
+          "sha256": "ccb5ed931ccf006dad54d927d0b219e1db7a54ed9fa1df1cb5f06a6a2a3e16b2"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 240549,
+          "sha256": "8bd288fb4c075346ef9f2104c69beda2cd8471e5c99cff9b48282b81531a35fc"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          4096.0,
+          4096.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          4096,
+          4096
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          4096,
+          4096
+        ],
+        "map": "/maps/SCMP_030/SCMP_030.scmap",
+        "save": "/maps/SCMP_030/SCMP_030_save.lua",
+        "script": "/maps/SCMP_030/SCMP_030_script.lua",
+        "norushradius": 250,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 10
+      },
+      "headless_load": {
+        "cells": [
+          4096,
+          4096
+        ],
+        "props": 22898,
+        "terrain_y": [
+          1.9921875,
+          42.3515625
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 405,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 9
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 92
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_031",
+      "scenario_file": "/maps/SCMP_031/SCMP_031_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2643716,
+          "sha256": "4df77c89ab6e32613306e086a9ad74eeeb1d4f93f924f3d52949bdb4ab0e618e"
+        },
+        "_scenario.lua": {
+          "bytes": 1250,
+          "sha256": "567c9d8f91009ea5413c8acc42891056062ff5aa7a2382f5ce2be904428ae6a4"
+        },
+        "_script.lua": {
+          "bytes": 162,
+          "sha256": "6e7b40eb466db4ce5f4d4c7f723ed4443f9fc7dc5e430dc48488c4717c0b7637"
+        },
+        "_save.lua": {
+          "bytes": 209323,
+          "sha256": "ccb3b64989047752c70be5252b643b87b7d1d766f459a7eea29b6b5e11b6b672"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_031/SCMP_031.scmap",
+        "save": "/maps/SCMP_031/SCMP_031_save.lua",
+        "script": "/maps/SCMP_031/SCMP_031_script.lua",
+        "norushradius": 145,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 4820,
+        "terrain_y": [
+          30.078125,
+          47.515625
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 148,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 40
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_032",
+      "scenario_file": "/maps/SCMP_032/SCMP_032_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 3585758,
+          "sha256": "19997a74ccd6f6f5dad973f58001f09dd3853d22c448910908a0279651f3ddf2"
+        },
+        "_scenario.lua": {
+          "bytes": 1324,
+          "sha256": "f0a2e2752d4e971e74de9d05a975ca052526d0a57349fffa59856624caf0f8bc"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 132762,
+          "sha256": "76928b7ca286daac51077b4d7d8208af4972d623728b5a2a0fa6f28aa6070541"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_032/SCMP_032.scmap",
+        "save": "/maps/SCMP_032/SCMP_032_save.lua",
+        "script": "/maps/SCMP_032/SCMP_032_script.lua",
+        "norushradius": 100,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 6849,
+        "terrain_y": [
+          13.921875,
+          41.046875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 209,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 32
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_033",
+      "scenario_file": "/maps/SCMP_033/SCMP_033_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 3587745,
+          "sha256": "d64d68833f2218d6c1271af013a2c147d917e084a1b06a8894f5bc0a0c5afb3a"
+        },
+        "_scenario.lua": {
+          "bytes": 1497,
+          "sha256": "7f3570e5020c42addcef9ca6913064dd4669838fa577bfe0ebbf8ee324b491d7"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 156342,
+          "sha256": "da25beb55df3e2dbf28978e2980d56f78c41a9413c4719b8e24b5963ff6d8f39"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_033/SCMP_033.scmap",
+        "save": "/maps/SCMP_033/SCMP_033_save.lua",
+        "script": "/maps/SCMP_033/SCMP_033_script.lua",
+        "norushradius": 45,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 6,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_6",
+        "rejected_count": 7,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 8
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 2630,
+        "terrain_y": [
+          8.1953125,
+          22.3515625
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          14.9997997284,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 246,
+        "matching_slots": 6,
+        "blank_slot_markers": 6,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 6
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 40
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_034",
+      "scenario_file": "/maps/SCMP_034/SCMP_034_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2905212,
+          "sha256": "6994caaf5b58b08141a9703871304d0a3e48fdf1e4744cbe7d68211e185174ea"
+        },
+        "_scenario.lua": {
+          "bytes": 1085,
+          "sha256": "9e9ec92994581c346866105025f36605d2c0a4143f27a264d24856873b585b8d"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 105079,
+          "sha256": "ad2357627513a9640b439a13de6fdb6157be1956c4bce565783bca72668d19e3"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_034/SCMP_034.scmap",
+        "save": "/maps/SCMP_034/SCMP_034_save.lua",
+        "script": "/maps/SCMP_034/SCMP_034_script.lua",
+        "norushradius": 40,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 3061,
+        "terrain_y": [
+          6.6015625,
+          26.875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 177,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 36
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_035",
+      "scenario_file": "/maps/SCMP_035/SCMP_035_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 3044652,
+          "sha256": "5b6b1dddd434b190f1c1ff76d309c65a4441ec60f7f2573a9160fe020ffe8816"
+        },
+        "_scenario.lua": {
+          "bytes": 1210,
+          "sha256": "8d785c16105084c0493eb172421816eb2cf8484acf6f555e9da3a98fd92b3f92"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 136253,
+          "sha256": "1422f537e0c7a7436e388086efec8e0d1f76c7f0be52c33154c30b313ca4d65d"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/SCMP_035/SCMP_035.scmap",
+        "save": "/maps/SCMP_035/SCMP_035_save.lua",
+        "script": "/maps/SCMP_035/SCMP_035_script.lua",
+        "norushradius": 100,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 2837,
+        "terrain_y": [
+          9.0234375,
+          31.1484375
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 208,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 24
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_036",
+      "scenario_file": "/maps/SCMP_036/SCMP_036_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 1017431,
+          "sha256": "ba9a3a84270b58a37dde6f6484b208dc6275de7884f5d0f33f8b71821fa97393"
+        },
+        "_scenario.lua": {
+          "bytes": 1187,
+          "sha256": "8d81e4d95c8fb5df6a03469a66fc233178f7f110eba590bb3f616a44a0ee7313"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 92418,
+          "sha256": "c74f4680e12de07eb82530016d9e4e013d174150c0f946bd15b08d4e7d90a3ed"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/SCMP_036/SCMP_036.scmap",
+        "save": "/maps/SCMP_036/SCMP_036_save.lua",
+        "script": "/maps/SCMP_036/SCMP_036_script.lua",
+        "norushradius": 55,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 2023,
+        "terrain_y": [
+          17.3125,
+          32
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 120,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 32
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_037",
+      "scenario_file": "/maps/SCMP_037/SCMP_037_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 778041,
+          "sha256": "5b2b7862e6777f65ed893bafdcd156df4a6e95dcb47ec5c724fc44ce012d14b5"
+        },
+        "_scenario.lua": {
+          "bytes": 1002,
+          "sha256": "6533eabdefb5065142dd5caad1939eb165820979f4ae3b2a4f39d37dd5568977"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 66211,
+          "sha256": "b90549899c096dabce8de91f431ede50f59bef4cc2d2bccbbf26747dbe6aafe6"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/SCMP_037/SCMP_037.scmap",
+        "save": "/maps/SCMP_037/SCMP_037_save.lua",
+        "script": "/maps/SCMP_037/SCMP_037_script.lua",
+        "norushradius": 35,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 3,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_3",
+        "rejected_count": 4,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 3
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 0,
+        "terrain_y": [
+          5.15625,
+          17.90625
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 109,
+        "matching_slots": 3,
+        "blank_slot_markers": 3,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 36
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_038",
+      "scenario_file": "/maps/SCMP_038/SCMP_038_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 1304780,
+          "sha256": "5701bddaae42fc78a63c61e7c3ba0aa14567ec05edcccbf9819308650d9a7bea"
+        },
+        "_scenario.lua": {
+          "bytes": 1155,
+          "sha256": "8358b9ff6e770c592d8a3d3ffe2fed3c0153209efc1221cea280902de9347e71"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 155306,
+          "sha256": "6eca2d7613734d0024088be1ce0489e588c751c3c34454aa769ed9923591c6e2"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/SCMP_038/SCMP_038.scmap",
+        "save": "/maps/SCMP_038/SCMP_038_save.lua",
+        "script": "/maps/SCMP_038/SCMP_038_script.lua",
+        "norushradius": 40,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 4820,
+        "terrain_y": [
+          17.3359375,
+          25.9609375
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 102,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 28
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_039",
+      "scenario_file": "/maps/SCMP_039/SCMP_039_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 1228721,
+          "sha256": "604ccabdb750a0e4136abafc75a0ff904b9058adfee3079ba652aefd7be22da5"
+        },
+        "_scenario.lua": {
+          "bytes": 1230,
+          "sha256": "a860a0580278a3459fb11ec7523a76ceed66c2938e867a3af894234bb7c4fd22"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 172176,
+          "sha256": "d24c968ecdf822f5bb415dddcbc98f4530f6d3a28f2f2a9342d52736f6c0a11d"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/SCMP_039/SCMP_039.scmap",
+        "save": "/maps/SCMP_039/SCMP_039_save.lua",
+        "script": "/maps/SCMP_039/SCMP_039_script.lua",
+        "norushradius": 70,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 2002,
+        "terrain_y": [
+          8.8203125,
+          18.40625
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 162,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 28
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "SCMP_040",
+      "scenario_file": "/maps/SCMP_040/SCMP_040_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 9726617,
+          "sha256": "ef48d4d6ba42ab629dc6e4c40aa3e77f5b080b000d4d73f9a056597f75ee2a25"
+        },
+        "_scenario.lua": {
+          "bytes": 1295,
+          "sha256": "08e74676099337567da8cde759efa55b9e3018831db2b9a6d0b6deeeced55d17"
+        },
+        "_script.lua": {
+          "bytes": 298,
+          "sha256": "eb141be8667d9e521cfd7ec5d2d174b0c5c85327096248f8f5805e4b383faedb"
+        },
+        "_save.lua": {
+          "bytes": 136622,
+          "sha256": "17e51199558d4a9b682a141eb1fc4b9d5b4e5a6ae838914fbf7e200fce7d1b8e"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/SCMP_040/SCMP_040.scmap",
+        "save": "/maps/SCMP_040/SCMP_040_save.lua",
+        "script": "/maps/SCMP_040/SCMP_040_script.lua",
+        "norushradius": 100,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 6,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_6",
+        "rejected_count": 7,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 3534,
+        "terrain_y": [
+          10.1875,
+          42.78125
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 233,
+        "matching_slots": 6,
+        "blank_slot_markers": 6,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 64
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_001",
+      "scenario_file": "/maps/X1MP_001/X1MP_001_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 1180873,
+          "sha256": "d62de8a8707aa39f000a8dacf6f03a28e79df8379a1514fc47f0757dfcf54e68"
+        },
+        "_scenario.lua": {
+          "bytes": 1032,
+          "sha256": "cad49cab3397e71bb36f156c3487a85f7991a2327ec63602e9a16c24938af98b"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 141899,
+          "sha256": "375070bf503354207b1f6ff116b557610ee0d00260ab51b7b664a9c5477a857a"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/X1MP_001/X1MP_001.scmap",
+        "save": "/maps/X1MP_001/X1MP_001_save.lua",
+        "script": "/maps/X1MP_001/X1MP_001_script.lua",
+        "norushradius": 85,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 2,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_2",
+        "rejected_count": 3,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 4
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 3912,
+        "terrain_y": [
+          22.2421875,
+          38.53125
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 108,
+        "matching_slots": 2,
+        "blank_slot_markers": 2,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 2
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 30
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_002",
+      "scenario_file": "/maps/X1MP_002/X1MP_002_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 1018469,
+          "sha256": "4f0f054e4bb2042a8d9ddfb7c31ed5615aead3eacbfbe8f423eb64a16d2e6dcc"
+        },
+        "_scenario.lua": {
+          "bytes": 1104,
+          "sha256": "9a81cb571462b500852797fa5e65205d03419e9b6292437ddb3d291d8d577bad"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 55650,
+          "sha256": "a59cd7b42910015166c8224633af5bf6138822b18200d7e322a49d0c3726a982"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          256.0,
+          256.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          256,
+          256
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          256,
+          256
+        ],
+        "map": "/maps/X1MP_002/X1MP_002.scmap",
+        "save": "/maps/X1MP_002/X1MP_002_save.lua",
+        "script": "/maps/X1MP_002/X1MP_002_script.lua",
+        "norushradius": 75,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 2,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_2",
+        "rejected_count": 3,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 4
+      },
+      "headless_load": {
+        "cells": [
+          256,
+          256
+        ],
+        "props": 1626,
+        "terrain_y": [
+          25.5,
+          41.9921875
+        ],
+        "water_enabled": false,
+        "water_y": [
+          -10000,
+          -10000,
+          -10000
+        ]
+      },
+      "save_metadata": {
+        "total": 92,
+        "matching_slots": 2,
+        "blank_slot_markers": 2,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 21
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_003",
+      "scenario_file": "/maps/X1MP_003/X1MP_003_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2356165,
+          "sha256": "8f0a95ca6c44c2c15b0115ada27848468cd8e17a55f6ab70a145733d7886a774"
+        },
+        "_scenario.lua": {
+          "bytes": 1224,
+          "sha256": "1ac4ded3476eeb1dd533bd1864fc08ab2dac492c2d1b170d09baf80e20e3c3e8"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 223833,
+          "sha256": "0babbd416f3cfc92392a94c06554b9f8d62dc031bfe755cc3e46a34ac7a3a6c3"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/X1MP_003/X1MP_003.scmap",
+        "save": "/maps/X1MP_003/X1MP_003_save.lua",
+        "script": "/maps/X1MP_003/X1MP_003_script.lua",
+        "norushradius": 60,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 3,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_3",
+        "rejected_count": 4,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 5
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 537,
+        "terrain_y": [
+          2.3828125,
+          32.9453125
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 189,
+        "matching_slots": 3,
+        "blank_slot_markers": 3,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 27
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_004",
+      "scenario_file": "/maps/X1MP_004/X1MP_004_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 3128924,
+          "sha256": "7896c87df3d2dd6f488a07e382899aa111021a4be1040349273cf1a09fd8c674"
+        },
+        "_scenario.lua": {
+          "bytes": 1378,
+          "sha256": "9087e2763473464620dc2bf5ed2ef8e1bb095d01845bdf2907cdf06770a256f3"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 266427,
+          "sha256": "a966099c73498eeeb64c15a1a5b504aef49688ae09ac3399c43bb1665f504eee"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/X1MP_004/X1MP_004.scmap",
+        "save": "/maps/X1MP_004/X1MP_004_save.lua",
+        "script": "/maps/X1MP_004/X1MP_004_script.lua",
+        "norushradius": 90,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 1430,
+        "terrain_y": [
+          0,
+          36.203125
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 291,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 32
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_005",
+      "scenario_file": "/maps/X1MP_005/X1MP_005_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2797384,
+          "sha256": "b07b3f6aa5c96ae3b863a1227b518eb2401ac7b95f9717ab5ac8813d43df3130"
+        },
+        "_scenario.lua": {
+          "bytes": 1378,
+          "sha256": "2b2fde17f086ec8e120fa26f71b84ccb06ae126e572383a79a0e26ae41d49517"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 378603,
+          "sha256": "770406ceadc9d97c1ead7d2370906b438d74706ec510d4f9f880635bd0db0b8b"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/X1MP_005/X1MP_005.scmap",
+        "save": "/maps/X1MP_005/X1MP_005_save.lua",
+        "script": "/maps/X1MP_005/X1MP_005_script.lua",
+        "norushradius": 50,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 6,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_6",
+        "rejected_count": 7,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 8
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 1898,
+        "terrain_y": [
+          8.1015625,
+          36.625
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          1
+        ]
+      },
+      "save_metadata": {
+        "total": 421,
+        "matching_slots": 6,
+        "blank_slot_markers": 6,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 55
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_006",
+      "scenario_file": "/maps/X1MP_006/X1MP_006_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 2243429,
+          "sha256": "e8b21289c32d82cf4fa0c9564bd07f411f0d33084ba772417fba7a318fe8768c"
+        },
+        "_scenario.lua": {
+          "bytes": 1309,
+          "sha256": "73a9d791c3816f76273ea62cba8780c03e6bb53f7ccb3ce4d6699c4c3697d463"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 349235,
+          "sha256": "d92b53d0c6f83cd3837f840b0fdeb83086f0ad06f6b8a2554286f0e561fcd900"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/X1MP_006/X1MP_006.scmap",
+        "save": "/maps/X1MP_006/X1MP_006_save.lua",
+        "script": "/maps/X1MP_006/X1MP_006_script.lua",
+        "norushradius": 100,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 885,
+        "terrain_y": [
+          9.828125,
+          49.1796875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          0,
+          0,
+          0
+        ]
+      },
+      "save_metadata": {
+        "total": 257,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 48
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_007",
+      "scenario_file": "/maps/X1MP_007/X1MP_007_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 8605144,
+          "sha256": "a1c759d0b82b9dcdc41888240c766cadf7d40839cc501c21df52dc8c65e54f4a"
+        },
+        "_scenario.lua": {
+          "bytes": 1224,
+          "sha256": "560551ea1d3bc14ae9e8b6cb26e8930cb64e5d0b681fbfdb6bdfe1153a17a0dd"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 336323,
+          "sha256": "0f2bf016a79315f8ab9072af3011137627a0a4ee55b8423803557ce5f6d0023a"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/X1MP_007/X1MP_007.scmap",
+        "save": "/maps/X1MP_007/X1MP_007_save.lua",
+        "script": "/maps/X1MP_007/X1MP_007_script.lua",
+        "norushradius": 300,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 6499,
+        "terrain_y": [
+          24.21875,
+          51
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 338,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 76
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_008",
+      "scenario_file": "/maps/X1MP_008/X1MP_008_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 9050100,
+          "sha256": "1e967cda08b73df9b9ca42294d858d70ffccb4d2128eb0edeccc0e41e522f86d"
+        },
+        "_scenario.lua": {
+          "bytes": 1324,
+          "sha256": "24b13f7bdf90039998e1c241bd9d2307ea19405e907f5884d85d453a69a3560f"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 249963,
+          "sha256": "c82a662c4947dc17750e876f7c6c95f5f06ab6db25c9dbb9b19e7650ce7c6bbc"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/X1MP_008/X1MP_008.scmap",
+        "save": "/maps/X1MP_008/X1MP_008_save.lua",
+        "script": "/maps/X1MP_008/X1MP_008_script.lua",
+        "norushradius": 135,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 6,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_6",
+        "rejected_count": 7,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 8
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 5402,
+        "terrain_y": [
+          14.0859375,
+          50
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 352,
+        "matching_slots": 6,
+        "blank_slot_markers": 6,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 6
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 64
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_009",
+      "scenario_file": "/maps/X1MP_009/X1MP_009_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 8464446,
+          "sha256": "f81708c56706eb2f2925ce4faa4f392c5ac3aef39e9f7a9f5ed54ed9f4998370"
+        },
+        "_scenario.lua": {
+          "bytes": 1653,
+          "sha256": "003c87db98e8b4838d80dbb0b2751e564ff741e50c521c2fa0e454ec94fcae3d"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 380095,
+          "sha256": "096efc0dc3315145ac1746504ad501fe09682d55341be77c9ddd5b50ec1fd641"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/X1MP_009/X1MP_009.scmap",
+        "save": "/maps/X1MP_009/X1MP_009_save.lua",
+        "script": "/maps/X1MP_009/X1MP_009_script.lua",
+        "norushradius": 100,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 10
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 4692,
+        "terrain_y": [
+          7,
+          54.921875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          0,
+          0
+        ]
+      },
+      "save_metadata": {
+        "total": 657,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 8
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 112
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_010",
+      "scenario_file": "/maps/X1MP_010/X1MP_010_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 33919715,
+          "sha256": "fa2e66f6f1e258185e2785839c322382604310af05a03f4b10595bf14d1fccec"
+        },
+        "_scenario.lua": {
+          "bytes": 1561,
+          "sha256": "15806e4dc291343b6ada743dd7a0a3640d4757c84b983894ac8f2ba6b469e8b2"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 439319,
+          "sha256": "cce1612fb960f3b0c54986cbfe592ce5b4aa6815a1752f99f24615adbc7d5a46"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          2048.0,
+          2048.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          2048,
+          2048
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          2048,
+          2048
+        ],
+        "map": "/maps/X1MP_010/X1MP_010.scmap",
+        "save": "/maps/X1MP_010/X1MP_010_save.lua",
+        "script": "/maps/X1MP_010/X1MP_010_script.lua",
+        "norushradius": 140,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 10
+      },
+      "headless_load": {
+        "cells": [
+          2048,
+          2048
+        ],
+        "props": 12841,
+        "terrain_y": [
+          8.015625,
+          63.6640625
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 745,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 92
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_011",
+      "scenario_file": "/maps/X1MP_011/X1MP_011_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 32403228,
+          "sha256": "e2afd87694736011d6e2c6672cbbdf9fb1136d76e5a8d832250eeefaa6a12566"
+        },
+        "_scenario.lua": {
+          "bytes": 1530,
+          "sha256": "c971cafd92f6fab7135b1b4442b3fc6bd9d0ce57d2d5007908f35490cbb5c5f6"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 468107,
+          "sha256": "3e6608226e241f481de92428308de4396f5c2089cacc60d536c1c4784e7d9891"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          2048.0,
+          2048.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          2048,
+          2048
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          2048,
+          2048
+        ],
+        "map": "/maps/X1MP_011/X1MP_011.scmap",
+        "save": "/maps/X1MP_011/X1MP_011_save.lua",
+        "script": "/maps/X1MP_011/X1MP_011_script.lua",
+        "norushradius": 175,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_8",
+            "ARMY_7",
+            "ARMY_6",
+            "ARMY_5",
+            "ARMY_4",
+            "ARMY_3",
+            "ARMY_2",
+            "ARMY_1"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_1",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 10
+      },
+      "headless_load": {
+        "cells": [
+          2048,
+          2048
+        ],
+        "props": 2319,
+        "terrain_y": [
+          5.703125,
+          33.7578125
+        ],
+        "water_enabled": true,
+        "water_y": [
+          15,
+          13.5,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 795,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 8
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 141
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_012",
+      "scenario_file": "/maps/X1MP_012/X1MP_012_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 122185542,
+          "sha256": "4076a82b51d1c776fc9401fb03ef88cf4f2a77c10a33e70815af8ca6baef72f9"
+        },
+        "_scenario.lua": {
+          "bytes": 1464,
+          "sha256": "b8b29f1d90acbe9e45034ac33b868b30ed4dcad153044ce567166e11717bf27c"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 540748,
+          "sha256": "31d7527921fb907db10057fd5ccdd4d227a39956ab1b284fab512a4646e888f4"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          4096.0,
+          4096.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          4096,
+          4096
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          4096,
+          4096
+        ],
+        "map": "/maps/X1MP_012/X1MP_012.scmap",
+        "save": "/maps/X1MP_012/X1MP_012_save.lua",
+        "script": "/maps/X1MP_012/X1MP_012_script.lua",
+        "norushradius": 275,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 8,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4",
+            "ARMY_5",
+            "ARMY_6",
+            "ARMY_7",
+            "ARMY_8"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_8",
+        "rejected_count": 9,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 8
+      },
+      "headless_load": {
+        "cells": [
+          4096,
+          4096
+        ],
+        "props": 4292,
+        "terrain_y": [
+          8.5703125,
+          37.140625
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          12,
+          3
+        ]
+      },
+      "save_metadata": {
+        "total": 911,
+        "matching_slots": 8,
+        "blank_slot_markers": 8,
+        "resources": [
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 136
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_014",
+      "scenario_file": "/maps/X1MP_014/X1MP_014_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 10402016,
+          "sha256": "ec2b8337858c1d99577512793ff88016ceef69d0d2064d33d8c74a3d9b440739"
+        },
+        "_scenario.lua": {
+          "bytes": 1286,
+          "sha256": "df681a0ffd6504c9e2e65fdad1112bcc3dba033a361a84d5fc493378da6bc70b"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 448086,
+          "sha256": "fcc64067c894b832e1aaa6578062114de6c175def1800a3ce1691f2f58d9285b"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          1024.0,
+          1024.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          1024,
+          1024
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          1024,
+          1024
+        ],
+        "map": "/maps/X1MP_014/X1MP_014.scmap",
+        "save": "/maps/X1MP_014/X1MP_014_save.lua",
+        "script": "/maps/X1MP_014/X1MP_014_script.lua",
+        "norushradius": 300,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [
+            "ARMY_9",
+            "NEUTRAL_CIVILIAN"
+          ],
+          "customprop_count": 1
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 6
+      },
+      "headless_load": {
+        "cells": [
+          1024,
+          1024
+        ],
+        "props": 12284,
+        "terrain_y": [
+          14.984375,
+          50.9921875
+        ],
+        "water_enabled": true,
+        "water_y": [
+          30,
+          27,
+          11
+        ]
+      },
+      "save_metadata": {
+        "total": 621,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 68
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    },
+    {
+      "id": "X1MP_017",
+      "scenario_file": "/maps/X1MP_017/X1MP_017_scenario.lua",
+      "files": {
+        ".scmap": {
+          "bytes": 3018331,
+          "sha256": "c8fc4dcafab00a8b0b4c02830bc901994cc0d2196a1e197efb38e478a61dcbd8"
+        },
+        "_scenario.lua": {
+          "bytes": 1152,
+          "sha256": "2b362817d3c9a90a0aba4ddc98f275e5a8fb1a8ba9c08561d3862d918a305b48"
+        },
+        "_script.lua": {
+          "bytes": 160,
+          "sha256": "a13eff5d2ce580760ec1b4ec146a98144ad23f44694983218eba010921657ed5"
+        },
+        "_save.lua": {
+          "bytes": 200413,
+          "sha256": "4d6d3b81e4ceda7754ce2ae4a9dc1f9c525a1490033833df34faaa78bb04c9f6"
+        }
+      },
+      "options_file_present": false,
+      "header": {
+        "format": 2,
+        "preview_format": 2,
+        "preview_size": [
+          512.0,
+          512.0
+        ],
+        "terrain_format": 60,
+        "cells": [
+          512,
+          512
+        ],
+        "height_scale": 0.0078125
+      },
+      "scenario": {
+        "format": 3,
+        "map_version_present": false,
+        "map_version": null,
+        "type": "skirmish",
+        "starts": true,
+        "size": [
+          512,
+          512
+        ],
+        "map": "/maps/X1MP_017/X1MP_017.scmap",
+        "save": "/maps/X1MP_017/X1MP_017_save.lua",
+        "script": "/maps/X1MP_017/X1MP_017_script.lua",
+        "norushradius": 70,
+        "configuration_count": 1,
+        "option_count": null,
+        "lowercase_option_count": null,
+        "water_body_count": null,
+        "standard": {
+          "team_count": 1,
+          "ffa_slots": 4,
+          "ffa_armies": [
+            "ARMY_1",
+            "ARMY_2",
+            "ARMY_3",
+            "ARMY_4"
+          ],
+          "extra_armies": [],
+          "customprop_count": 0
+        }
+      },
+      "builder": {
+        "accepted_prefix_counts": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "assigned_armies_match": true,
+        "last_slot_only_army": "ARMY_4",
+        "rejected_count": 5,
+        "rejection": "StartSpots",
+        "armies_at_capacity_with_civilians": 4
+      },
+      "headless_load": {
+        "cells": [
+          512,
+          512
+        ],
+        "props": 2080,
+        "terrain_y": [
+          10.140625,
+          42.1484375
+        ],
+        "water_enabled": true,
+        "water_y": [
+          17.5,
+          15,
+          2.5
+        ]
+      },
+      "save_metadata": {
+        "total": 340,
+        "matching_slots": 4,
+        "blank_slot_markers": 4,
+        "resources": [
+          {
+            "type": "Hydrocarbon",
+            "resource": true,
+            "size": 3,
+            "amount": 100,
+            "count": 4
+          },
+          {
+            "type": "Mass",
+            "resource": true,
+            "size": 1,
+            "amount": 100,
+            "count": 48
+          }
+        ]
+      },
+      "lobby_eligible": null,
+      "lobby_player_counts": null
+    }
+  ]
+}

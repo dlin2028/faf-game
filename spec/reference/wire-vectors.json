@@ -1,0 +1,553 @@
+{
+  "engine": "3478e1617c8d20e97d5ec1789c58b70ebf759406",
+  "scope": "Synthetic structural tests for adapter.md, peer.md and replay.md. No actual game, complete map, peer admission or outcome is asserted. All offsets are zero-based bytes. Hex strings decode without separators.",
+  "adapter": {
+    "frames": [
+      {
+        "id": "idle",
+        "direction": "out",
+        "command": "GameState",
+        "args": [
+          "Idle"
+        ],
+        "hex": "0900000047616d65537461746501000000010400000049646c65"
+      },
+      {
+        "id": "createHost",
+        "direction": "in",
+        "command": "CreateLobby",
+        "args": [
+          0,
+          19021,
+          "Pax",
+          413,
+          1
+        ],
+        "hex": "0b0000004372656174654c6f626279050000000000000000004d4a00000103000000506178009d0100000001000000"
+      },
+      {
+        "id": "createGuest",
+        "direction": "in",
+        "command": "CreateLobby",
+        "args": [
+          0,
+          19022,
+          "Jun",
+          419,
+          1
+        ],
+        "hex": "0b0000004372656174654c6f626279050000000000000000004e4a000001030000004a756e00a30100000001000000"
+      },
+      {
+        "id": "lobby",
+        "direction": "out",
+        "command": "GameState",
+        "args": [
+          "Lobby"
+        ],
+        "hex": "0900000047616d6553746174650100000001050000004c6f626279"
+      },
+      {
+        "id": "host",
+        "direction": "in",
+        "command": "HostGame",
+        "args": [
+          "larch"
+        ],
+        "hex": "08000000486f737447616d650100000001050000006c61726368"
+      },
+      {
+        "id": "join",
+        "direction": "in",
+        "command": "JoinGame",
+        "args": [
+          "127.0.0.1:19105",
+          "Pax",
+          413
+        ],
+        "hex": "080000004a6f696e47616d6503000000010f0000003132372e302e302e313a31393130350103000000506178009d010000"
+      },
+      {
+        "id": "peer",
+        "direction": "in",
+        "command": "ConnectToPeer",
+        "args": [
+          "127.0.0.1:19106",
+          "Jun",
+          419
+        ],
+        "hex": "0d000000436f6e6e656374546f5065657203000000010f0000003132372e302e302e313a313931303601030000004a756e00a3010000"
+      },
+      {
+        "id": "nat",
+        "direction": "in",
+        "command": "SendNatPacket",
+        "args": [
+          "127.0.0.1:19106",
+          {
+            "dataHex": "0001ff00"
+          }
+        ],
+        "hex": "0d00000053656e644e61745061636b657402000000010f0000003132372e302e302e313a313931303602040000000001ff00"
+      },
+      {
+        "id": "utf",
+        "direction": "out",
+        "command": "Chat",
+        "args": [
+          "café"
+        ],
+        "hex": "0400000043686174010000000105000000636166c3a9"
+      },
+      {
+        "id": "observer",
+        "direction": "out",
+        "command": "PlayerOption",
+        "args": [
+          "419",
+          "Army",
+          -1
+        ],
+        "hex": "0c000000506c617965724f7074696f6e030000000103000000343139010400000041726d7900ffffffff"
+      },
+      {
+        "id": "launch",
+        "direction": "out",
+        "command": "GameState",
+        "args": [
+          "Launching"
+        ],
+        "hex": "0900000047616d6553746174650100000001090000004c61756e6368696e67"
+      },
+      {
+        "id": "loss",
+        "direction": "out",
+        "command": "GameResult",
+        "args": [
+          2,
+          "defeat -10"
+        ],
+        "hex": "0a00000047616d65526573756c74020000000002000000010a000000646566656174202d3130"
+      },
+      {
+        "id": "end",
+        "direction": "out",
+        "command": "GameEnded",
+        "args": [],
+        "hex": "0900000047616d65456e64656400000000"
+      },
+      {
+        "id": "wrongTag",
+        "direction": "in",
+        "command": "DisconnectFromPeer",
+        "args": [
+          "419"
+        ],
+        "hex": "12000000446973636f6e6e65637446726f6d50656572010000000103000000343139",
+        "syntaxOnly": true
+      },
+      {
+        "id": "duplicate",
+        "direction": "in",
+        "command": "ConnectToPeer",
+        "args": [
+          "127.0.0.1:19107",
+          "Jun",
+          419
+        ],
+        "hex": "0d000000436f6e6e656374546f5065657203000000010f0000003132372e302e302e313a313931303701030000004a756e00a3010000",
+        "syntaxOnly": true
+      }
+    ],
+    "semantics": "Direction relative to the game. Text is tag 1, JSON integers tag 0, dataHex tag 2. Valid framing alone gives no action authority.",
+    "prefixes": {
+      "host": [
+        "idle",
+        "createHost",
+        "lobby",
+        "host",
+        "peer"
+      ],
+      "guest": [
+        "idle",
+        "createGuest",
+        "lobby",
+        "join"
+      ]
+    },
+    "fragment": {
+      "frame": "utf",
+      "cutBeforeLastBytes": 1,
+      "expect": "Hold until last byte, then emit one Chat."
+    },
+    "coalesce": {
+      "frames": [
+        "host",
+        "peer"
+      ],
+      "expect": "Dispatch HostGame then ConnectToPeer after CreateLobby and GameState Lobby."
+    },
+    "reject": [
+      {
+        "hex": "ffffffff",
+        "reason": "name length exceeds budget before allocation"
+      },
+      {
+        "hex": "040000005465737411000000",
+        "reason": "argument count 17 exceeds policy"
+      },
+      {
+        "hex": "04000000546573740100000003",
+        "reason": "unknown argument tag"
+      },
+      {
+        "hex": "0400000054657374010000000102000000c3",
+        "reason": "EOF while reading text bytes"
+      },
+      {
+        "hex": "0400000054657374010000000101000000ff",
+        "reason": "invalid UTF-8"
+      },
+      {
+        "frame": "wrongTag",
+        "reason": "numeric text where an integer is required"
+      },
+      {
+        "frame": "duplicate",
+        "afterPrefix": "host",
+        "reason": "uid 419 already has a different endpoint"
+      },
+      {
+        "frame": "host",
+        "afterPrefix": "guest",
+        "reason": "second role"
+      },
+      {
+        "frame": "launch",
+        "afterPrefix": "host",
+        "reason": "no established mesh or current readiness"
+      }
+    ]
+  },
+  "peer": {
+    "messages": [
+      {
+        "id": "join",
+        "hex": "640b004a756e00a3010000"
+      },
+      {
+        "id": "welcome",
+        "hex": "661700506178009d010000a30100004a756e00d9fcffff"
+      },
+      {
+        "id": "otherLink",
+        "hex": "660300"
+      },
+      {
+        "id": "links",
+        "hex": "690b009d010000ffffffff"
+      },
+      {
+        "id": "emptyTableOnly",
+        "hex": "6b05000405"
+      },
+      {
+        "id": "ready",
+        "hex": "350300"
+      }
+    ],
+    "expectations": {
+      "join": [
+        "Jun",
+        419
+      ],
+      "welcome": [
+        "Pax",
+        413,
+        419,
+        "Jun",
+        -807
+      ],
+      "otherLink": "empty welcome only off the host link",
+      "links": [
+        413
+      ],
+      "emptyTableOnly": "valid SCR syntax, insufficient for application admission",
+      "ready": "manager readiness only"
+    },
+    "ownership": {
+      "orderedStarts": [
+        "Ash",
+        "Bay",
+        "Clay",
+        "Dell"
+      ],
+      "slots": [
+        {
+          "slot": 1,
+          "human": false
+        },
+        {
+          "slot": 3,
+          "human": true,
+          "owner": "419"
+        },
+        {
+          "slot": 4,
+          "human": true,
+          "owner": "413"
+        }
+      ],
+      "observer": "421",
+      "local": "413",
+      "expect": {
+        "armies": [
+          "Ash",
+          "Clay",
+          "Dell"
+        ],
+        "armySources": [
+          [],
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ],
+        "ownersBySource": [
+          "419",
+          "413",
+          "421"
+        ],
+        "localClientIndex": 1,
+        "localSourceId": 1,
+        "originalSource": 2,
+        "clientCount": 3,
+        "reportArmy": 3
+      }
+    },
+    "reject": [
+      {
+        "hex": "640b004a756e00a3010000",
+        "reason": "Join outside WaitingJoin",
+        "state": "Established"
+      },
+      {
+        "hex": "6907009d010000",
+        "reason": "missing -1 terminator"
+      },
+      {
+        "hex": "6b040002",
+        "reason": "SCR root nil"
+      },
+      {
+        "hex": "6b05000402",
+        "reason": "nil table key and incomplete table"
+      }
+    ]
+  },
+  "replay": {
+    "header": [
+      {
+        "id": "version",
+        "offset": 0,
+        "hex": "53757072656d6520436f6d6d616e6465722076312e35302e3338343000"
+      },
+      {
+        "id": "separator",
+        "offset": 29,
+        "hex": "0d0a00"
+      },
+      {
+        "id": "signature",
+        "offset": 32,
+        "hex": "5265706c61792076312e390d0a"
+      },
+      {
+        "id": "terrain",
+        "offset": 45,
+        "hex": "2f6d6170732f6c617263682f6c617263682e73636d617000"
+      },
+      {
+        "id": "separator2",
+        "offset": 69,
+        "hex": "0d0a1a00"
+      },
+      {
+        "id": "mods",
+        "offset": 73,
+        "hex": "020000000405"
+      },
+      {
+        "id": "scenario",
+        "offset": 79,
+        "hex": "2b00000004016d617000012f6d6170732f6c617263682f6c617263682e73636d617000014f7074696f6e7300040505"
+      },
+      {
+        "id": "sources",
+        "offset": 126,
+        "hex": "0150617800ffffffff"
+      },
+      {
+        "id": "cheats",
+        "offset": 135,
+        "hex": "00"
+      },
+      {
+        "id": "armies",
+        "offset": 136,
+        "hex": "0119000000040148756d616e000301014f776e657249440001343133000500ff"
+      },
+      {
+        "id": "seed",
+        "offset": 168,
+        "hex": "d9fcffff"
+      }
+    ],
+    "firstRecordOffset": 172,
+    "records": [
+      {
+        "id": "select",
+        "hex": "01040000"
+      },
+      {
+        "id": "move",
+        "hex": "0c3900010000003000000003000000ffffffff02ffffffff0200000042000000000000184100ffffffff000000000001000000010000000201"
+      },
+      {
+        "id": "advance",
+        "hex": "00070001000000"
+      },
+      {
+        "id": "end",
+        "hex": "170300"
+      },
+      {
+        "id": "checksum",
+        "hex": "0317001032547698badcfe0123456789abcdef32000000"
+      },
+      {
+        "id": "pause",
+        "hex": "040300"
+      },
+      {
+        "id": "resume",
+        "hex": "050300"
+      },
+      {
+        "id": "leave",
+        "hex": "020300"
+      }
+    ],
+    "rawSequence": [
+      "select",
+      "move",
+      "advance",
+      "end"
+    ],
+    "rawBytes": 243,
+    "expect": "Header plus rawSequence is structurally decodable only. Launch must fail because options lack an approved scenario. Neither the checksum example nor a verified outcome belongs to this short sequence.",
+    "move": {
+      "entity": 48,
+      "commandId": 3,
+      "type": 2,
+      "ground": [
+        32,
+        0,
+        9.5
+      ],
+      "secondTarget": 0,
+      "blueprint": "",
+      "cells": [],
+      "object": null,
+      "clearQueue": 1
+    },
+    "checksum": {
+      "beat": 50,
+      "digestHex": "1032547698badcfe0123456789abcdef",
+      "use": "decode only, outside the sample sequence"
+    },
+    "containers": {
+      "expectedBytes": "the same header plus rawSequence",
+      "legacyHex": "7b7d0a414141413833696364597a4a43734a41454553727379414563335935655265796b416a6d36484c515530532f5949674443706c6b53497a4c702f6f767773684d764672516a36616f716c4d6e4779373462464d4c77616f7a623262334f46684551624a4d492f67656a6c7957374b584e7a506443775751626c7177704c6a32447468424d7776656d73414134376c79547445662f7770544c32375775576a69755377663268464a4b6753616d756573457132415435592b4b4e2f73744b493054754644766a314c6b414d4d4d4243414359414f6d61786b41574d4e6f764f6f6e74656833466d46676e70474e4c30326450776b3d",
+      "zstdHex": "7b22636f6d7072657373696f6e223a227a737464227d0a28b52ffd20f3e50500128a252e80a9690c980969864cc8844c0002f884f6ecb6ef036e7300025945064675a2b553cfd22c662d806016bb4b8dc8142b8c7f57bc49406381e4953ffaf76af1cbd63a2151774f12b5131850281fac5d65f9e256b08ebdd65a877807ebdcb22633868669ed2ec42d7ff283699e2f5edab370d18741da7c11629a2ae2611322cc344714c0f444914772702854902fc66cc08111d2b925040e00bb80a7025e0ee86c181714580411e2c2d7830cc11a5081dcdc0bac300595d19a4f"
+    },
+    "reject": [
+      {
+        "hex": "010200",
+        "reason": "size below three"
+      },
+      {
+        "hex": "0007000100",
+        "reason": "body truncated at EOF"
+      },
+      {
+        "hex": "01040001",
+        "reason": "source 1 is absent under the synthetic header"
+      },
+      {
+        "hex": "00070000000000",
+        "reason": "zero delta"
+      },
+      {
+        "hex": "17040000",
+        "reason": "trailing EndGame body"
+      },
+      {
+        "hex": "350300",
+        "reason": "live Ready has no place in a replay"
+      },
+      {
+        "hex": "1008000300000003",
+        "reason": "unknown target tag"
+      },
+      {
+        "record": "move",
+        "mutateOffset": 24,
+        "valueHex": "03",
+        "reason": "unknown first target"
+      },
+      {
+        "record": "move",
+        "mutateOffset": 56,
+        "valueHex": "02",
+        "reason": "invalid clearQueue"
+      },
+      {
+        "records": [
+          "select",
+          "advance"
+        ],
+        "reason": "EOF without recorded EndGame"
+      },
+      {
+        "records": [
+          "select",
+          "leave",
+          "select",
+          "advance",
+          "end"
+        ],
+        "reason": "reselection of terminated source"
+      },
+      {
+        "field": "mods",
+        "replaceHex": "ffffffff",
+        "reason": "negative blob length"
+      },
+      {
+        "field": "armies",
+        "mutateOffset": 30,
+        "valueHex": "01",
+        "reason": "army references absent source 1"
+      },
+      {
+        "field": "signature",
+        "mutateOffset": 10,
+        "valueHex": "38",
+        "reason": "unknown format banner"
+      }
+    ]
+  }
+}

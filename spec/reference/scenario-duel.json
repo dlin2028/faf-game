@@ -1,0 +1,73 @@
+{
+  "id": "relay_plain",
+  "release": 1,
+  "title": "Relay Plain",
+  "description": "Two bases face each other across open ground. Spare deposits lie north and south of the crossing.",
+  "cells": [256, 256],
+  "rawHeight": 2048,
+  "heightScale": 0.0078125,
+  "water": false,
+  "propCount": 0,
+  "noRushRadius": 36,
+  "starts": [
+    ["ARMY_1", 48, 16, 128],
+    ["ARMY_2", 208, 16, 128]
+  ],
+  "mass": [
+    ["Mass 00", 38.5, 16, 122.5],
+    ["Mass 01", 41.5, 16, 136.5],
+    ["Mass 02", 54.5, 16, 119.5],
+    ["Mass 03", 57.5, 16, 133.5],
+    ["Mass 04", 217.5, 16, 133.5],
+    ["Mass 05", 214.5, 16, 119.5],
+    ["Mass 06", 201.5, 16, 136.5],
+    ["Mass 07", 198.5, 16, 122.5],
+    ["Mass 08", 88.5, 16, 80.5],
+    ["Mass 09", 96.5, 16, 76.5],
+    ["Mass 10", 167.5, 16, 175.5],
+    ["Mass 11", 159.5, 16, 179.5]
+  ],
+  "hydrocarbon": [
+    ["Hydrocarbon 00", 34.5, 16, 108.5],
+    ["Hydrocarbon 01", 221.5, 16, 147.5]
+  ],
+  "launch": {
+    "localUid": 421,
+    "seed": 173,
+    "gameOptionOverrides": {
+      "CivilianAlliance": "enemy",
+      "NoRushOption": "Off",
+      "PrebuiltUnits": "Off"
+    },
+    "seats": [
+      {
+        "slot": 1,
+        "PlayerName": "West",
+        "OwnerID": "421",
+        "Human": true,
+        "Faction": 1,
+        "Team": 2,
+        "AIPersonality": ""
+      },
+      {
+        "slot": 2,
+        "PlayerName": "East",
+        "Human": false,
+        "Faction": 3,
+        "Team": 3,
+        "AIPersonality": "adaptive"
+      }
+    ]
+  },
+  "expected": {
+    "scenarioFile": "/maps/relay_plain.v0001/relay_plain_scenario.lua",
+    "mapName": "/maps/relay_plain.v0001/relay_plain.scmap",
+    "armies": ["ARMY_1", "ARMY_2"],
+    "markerCount": 16,
+    "resourceCounts": {"Mass": 12, "Hydrocarbon": 2},
+    "depositRectangles": {
+      "Mass 00": [38, 122, 39, 123],
+      "Hydrocarbon 00": [33, 107, 36, 110]
+    }
+  }
+}

@@ -1,0 +1,524 @@
+{
+  "revision": 3840,
+  "options": [
+    {
+      "group": "globalOpts",
+      "key": "Share",
+      "index": 2,
+      "default": "ShareUntilDeath",
+      "values": [
+        "FullShare",
+        "ShareUntilDeath",
+        "PartialShare",
+        "TransferToKiller",
+        "Defectors",
+        "CivilianDeserter"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "DisconnectShare",
+      "index": 1,
+      "default": "SameAsShare",
+      "values": [
+        "SameAsShare"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "DisconnectShareCommanders",
+      "index": 1,
+      "default": "Explode",
+      "values": [
+        "Explode"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "Unranked",
+      "index": 1,
+      "default": "No",
+      "values": [
+        "No",
+        "Yes"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "AllowObservers",
+      "index": 2,
+      "default": false,
+      "values": [
+        true,
+        false
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "UnitCap",
+      "index": 8,
+      "default": "1000",
+      "values": [
+        "125",
+        "250",
+        "375",
+        "500",
+        "625",
+        "750",
+        "875",
+        "1000",
+        "1250",
+        "1500"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "ShareUnitCap",
+      "index": 2,
+      "default": "allies",
+      "values": [
+        "none",
+        "allies",
+        "all"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "FogOfWar",
+      "index": 1,
+      "default": "explored",
+      "values": [
+        "explored",
+        "none"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "Victory",
+      "index": 1,
+      "default": "demoralization",
+      "values": [
+        "demoralization",
+        "decapitation",
+        "domination",
+        "eradication",
+        "sandbox"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "Timeouts",
+      "index": 2,
+      "default": "3",
+      "values": [
+        "0",
+        "3",
+        "-1"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "DisconnectionDelay02",
+      "index": 3,
+      "default": "90",
+      "values": [
+        "10",
+        "30",
+        "90"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "GameSpeed",
+      "index": 1,
+      "default": "normal",
+      "values": [
+        "normal",
+        "fast",
+        "adjustable"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "CheatsEnabled",
+      "index": 1,
+      "default": "false",
+      "values": [
+        "false",
+        "true"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "CivilianAlliance",
+      "index": 1,
+      "default": "enemy",
+      "values": [
+        "enemy",
+        "neutral",
+        "removed"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "RevealCivilians",
+      "index": 1,
+      "default": "Yes",
+      "values": [
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "PrebuiltUnits",
+      "index": 1,
+      "default": "Off",
+      "values": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "NoRushOption",
+      "index": 1,
+      "default": "Off",
+      "values": [
+        "Off",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "10",
+        "15",
+        "20",
+        "25",
+        "30",
+        "35",
+        "40",
+        "45",
+        "50",
+        "55",
+        "60"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "RandomMap",
+      "index": 1,
+      "default": "Off",
+      "values": [
+        "Off",
+        "Official",
+        "All"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "Score",
+      "index": 2,
+      "default": "no",
+      "values": [
+        "yes",
+        "no"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "ManualUnitShare",
+      "index": 1,
+      "default": "all",
+      "values": [
+        "all",
+        "no_builders",
+        "none"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "AIReplacement",
+      "index": 1,
+      "default": "Off",
+      "values": [
+        "Off"
+      ]
+    },
+    {
+      "group": "globalOpts",
+      "key": "FafInstantAssist",
+      "index": 1,
+      "default": "Off",
+      "values": [
+        "Off",
+        "On"
+      ]
+    },
+    {
+      "group": "teamOptions",
+      "key": "TeamSpawn",
+      "index": 1,
+      "default": "fixed",
+      "values": [
+        "fixed",
+        "penguin_autobalance",
+        "random",
+        "balanced",
+        "balanced_flex",
+        "random_reveal",
+        "balanced_reveal",
+        "balanced_reveal_mirrored",
+        "balanced_flex_reveal"
+      ]
+    },
+    {
+      "group": "teamOptions",
+      "key": "TeamLock",
+      "index": 1,
+      "default": "locked",
+      "values": [
+        "locked",
+        "unlocked"
+      ]
+    },
+    {
+      "group": "teamOptions",
+      "key": "AutoTeams",
+      "index": 1,
+      "default": "none",
+      "values": [
+        "none",
+        "tvsb",
+        "lvsr",
+        "pvsi",
+        "manual"
+      ]
+    },
+    {
+      "group": "teamOptions",
+      "key": "CommonArmy",
+      "index": 1,
+      "default": "Off",
+      "values": [
+        "Off",
+        "UnionWhenDisconnected",
+        "Union",
+        "Common"
+      ]
+    },
+    {
+      "group": "teamOptions",
+      "key": "TeamShareOverflow",
+      "index": 1,
+      "default": "enabled",
+      "values": [
+        "enabled",
+        "disabled"
+      ]
+    },
+    {
+      "group": "AIOpts",
+      "key": "CheatMult",
+      "index": 11,
+      "default": "1.5",
+      "values": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "1.9",
+        "2.0",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "2.8",
+        "2.9",
+        "3.0",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "3.9",
+        "4.0",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6",
+        "4.7",
+        "4.8",
+        "4.9",
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7",
+        "5.8",
+        "5.9"
+      ]
+    },
+    {
+      "group": "AIOpts",
+      "key": "BuildMult",
+      "index": 11,
+      "default": "1.5",
+      "values": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "1.0",
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8",
+        "1.9",
+        "2.0",
+        "2.1",
+        "2.2",
+        "2.3",
+        "2.4",
+        "2.5",
+        "2.6",
+        "2.7",
+        "2.8",
+        "2.9",
+        "3.0",
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "3.9",
+        "4.0",
+        "4.1",
+        "4.2",
+        "4.3",
+        "4.4",
+        "4.5",
+        "4.6",
+        "4.7",
+        "4.8",
+        "4.9",
+        "5.0",
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5",
+        "5.6",
+        "5.7",
+        "5.8",
+        "5.9"
+      ]
+    },
+    {
+      "group": "AIOpts",
+      "key": "TMLRandom",
+      "index": 1,
+      "default": "0",
+      "values": [
+        "0",
+        "2.5",
+        "5",
+        "7.5",
+        "10",
+        "12.5",
+        "15",
+        "17.5",
+        "20"
+      ]
+    },
+    {
+      "group": "AIOpts",
+      "key": "LandExpansionsAllowed",
+      "index": 6,
+      "default": "5",
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "99999"
+      ]
+    },
+    {
+      "group": "AIOpts",
+      "key": "NavalExpansionsAllowed",
+      "index": 5,
+      "default": "4",
+      "values": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "99999"
+      ]
+    },
+    {
+      "group": "AIOpts",
+      "key": "OmniCheat",
+      "index": 1,
+      "default": "on",
+      "values": [
+        "on",
+        "off"
+      ]
+    }
+  ],
+  "ai": [
+    "easy",
+    "medium",
+    "adaptive",
+    "rush",
+    "turtle",
+    "tech",
+    "random",
+    "adaptivecheat",
+    "rushcheat",
+    "turtlecheat",
+    "techcheat",
+    "randomcheat"
+  ]
+}

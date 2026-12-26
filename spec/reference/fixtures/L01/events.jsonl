@@ -1,0 +1,19 @@
+{"index":1,"ms":711,"role":"host","command":"started"}
+{"index":2,"ms":1649,"role":"host","command":"adapterConnected"}
+{"index":6,"ms":2466,"role":"host","command":"tcp"}
+{"index":7,"ms":2468,"role":"host","command":"udp"}
+{"index":66,"ms":3606,"role":"guest","command":"started"}
+{"index":67,"ms":4873,"role":"guest","command":"adapterConnected"}
+{"index":71,"ms":5780,"role":"guest","command":"tcp"}
+{"index":72,"ms":5782,"role":"guest","command":"udp"}
+{"index":94,"ms":17864,"role":"host","command":"windowComplete"}
+{"index":95,"ms":19216,"role":"guest","command":"stopping"}
+{"index":96,"ms":19225,"role":"guest","command":"closeRequested True"}
+{"index":97,"ms":27235,"role":"guest","command":"timedOutClosing"}
+{"index":98,"ms":27739,"role":"guest","command":"exit -1"}
+{"index":99,"ms":27791,"role":"guest","command":"helperExit","args":[0]}
+{"index":100,"ms":29025,"role":"host","command":"stopping"}
+{"index":101,"ms":29031,"role":"host","command":"closeRequested True"}
+{"index":116,"ms":37041,"role":"host","command":"timedOutClosing"}
+{"index":117,"ms":37212,"role":"host","command":"exit -1"}
+{"index":118,"ms":37275,"role":"host","command":"helperExit","args":[0]}

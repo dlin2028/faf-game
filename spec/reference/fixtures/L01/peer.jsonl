@@ -1,0 +1,16 @@
+{"role":"host","line":446,"event":"Disconnected"}
+{"role":"host","line":448,"event":"removeUnknown","remote":202}
+{"role":"host","line":450,"event":"addPeer","remote":202}
+{"role":"host","line":452,"event":"connection","remote":202,"status":"Pending"}
+{"role":"host","line":453,"event":"Join","remote":202}
+{"role":"host","line":456,"event":"DataReceived","sender":202,"type":"SetAvailableMods"}
+{"role":"host","line":459,"event":"DataReceived","sender":202,"type":"AddPlayer"}
+{"role":"host","line":465,"event":"EstablishedPeers","sender":202,"ids":[101]}
+{"role":"host","line":501,"event":"adapterInputEOF"}
+{"role":"guest","line":336,"event":"connection","remote":101,"status":"Connecting"}
+{"role":"guest","line":348,"event":"EstablishedPeers","sender":101,"ids":[202]}
+{"role":"guest","line":352,"event":"DataReceived","sender":101,"type":"GameInfo"}
+{"role":"guest","line":367,"event":"DataReceived","sender":101,"type":"CPUBenchmark"}
+{"role":"guest","line":368,"event":"DataReceived","sender":101,"type":"SlotAssigned"}
+{"role":"guest","line":377,"event":"DataReceived","sender":101,"type":"CPUBenchmark"}
+{"role":"guest","line":420,"event":"adapterInputEOF"}

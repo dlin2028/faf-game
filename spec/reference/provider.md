@@ -1,0 +1,57 @@
+# Replacement provider and runtime
+
+Revision 2 selects the existing scfa-re desktop, the pinned FAF 3840 packages and a new provider under their search paths. This supersedes revision 1's proposed custom executable and local ruleset. The original request concerns the layer currently supplied by `game`. The active trace shows that the rule definitions, most effects and the existing lobby already have other providers. Retain them without editing them. Use the engine's existing headless and server programs as test tools.
+
+## Dependencies and independence
+
+Apply the [evidence and rights controls](rights.md) before assembly. [The input manifest](runtime-inputs.tsv) is a positive list for the operator's private Windows x64 installation. The 182 engine files comprise the supplied executable, two runtime libraries, the engine override archive and its companion tree. The remaining nine files are the selected FAF archives in search order. Together they total 799,790,333 bytes at intake. `relative` is relative to the specified engine-binary folder or FAF data folder. `bytes` is the exact byte length and `sha256` the lowercase hexadecimal file digest. The manifest identifies dependencies and confers no right to distribute them.
+
+Build from an engine directory, a directory with the nine FAF packages and this repository. Read only the listed dependencies. No input may be fetched from the original installation, the trial folders, backup archives, previous builds or a profile. Reject missing, renamed, changed, duplicate and escaped inputs. Refuse symbolic links and junctions in declared inputs or generated subdirectories. Construct an independent directory by copying the operator's allowed runtime dependencies and generating the authored content. Hash each staged file, even those provided by the operator. A portable private copy still needs separate distribution review.
+
+Choose a new output directory. Generate in a fresh sibling and expose a complete build only after validation. Never remove a nonempty directory or rewrite an existing installation. Use a deterministic content generator with an explicit version. Store a file manifest with path, byte length, digest, source kind, source reference and revision. Keep recordings, caches and preferences outside generated content. Rebuild twice and compare provider manifests byte for byte. Reject a changed dependency even if it happens to launch.
+
+| Relative location | Role |
+| --- | --- |
+| `bin/` | Unmodified engine executable, libraries and engine companion files |
+| `packages/` | The nine pinned FAF NX2 files |
+| `content/` | Independent provider. No original archive, scenario, source excerpt, graphic, audio or recording. |
+| `init.lua` | Local-only mount specification relative to its own physical location |
+| `Play.ps1` | Native Windows launcher for private play and replay. No build tools or repository required at runtime. |
+| `manifest.json` | Source and file inventory for this assembly |
+| `NOTICE.md` | Independent identity, runtime dependencies, local testing limits, rights and service limitations |
+
+Node 24 and PowerShell are development tools. The desktop must start using the platform runtime and the private package alone. Avoid a custom installer, service, updater or registry association. Keep a source-only build path. A release cannot include the pinned input bytes merely because the operator has them on disk.
+
+## VFS and launch
+
+Compute each physical mount by joining `InitFileDir` to a package-owned relative path. Use the [nine ordered mounts](dependencies.md), followed by `content` at `/`. Set `hook` to a one-element array with `/schook` and `protocols` to an empty table. The engine adds its own hooks at `/scfa`. Do not read or recreate the original data-path script, its lookup variables, a user vault, environment-provided mod roots or embedded retail content. The staged package must move without regeneration.
+
+Use the supplied desktop for the local user, including its own camera, command submission, simulation, AI, playback, victory and network handling. Restrict map arguments to known installed local IDs. Resolve a recording with a literal local path and the correct extension. Pass arguments separately with proper Windows quoting. Reject embedded quotes, line breaks and conflicting launch modes. Route game logs, new recordings and cache data to the session's writable directory. Save a read-only command summary without user-specific data in test reports.
+
+Launch private play with `/init <absolute-package-init> /map <absolute-virtual-scenario-path> /savereplay <new-file> /profile West /prefs <unique-basename> /cachedir <cache> /log <log> /windowed 1280 800 /nosound /nomovie /notelemetry /nobugreport /nosteam`. Resolve the allowed ID to its installed scenario file. For example, `relay_plain` resolves to `/maps/relay_plain.v0001/relay_plain_scenario.lua`. A bare token expands with matching folder and stem and fails for this versioned folder. The direct-map path and the scripted seat test are different launch procedures. Inspect the native launch, roster, chosen seed and active opponents before claiming that either reproduced the other. For replay use the engine's `/replay <recording>` path with no live map or output recorder. The unmodified engine can display its own title and branding. Identify the independent provider in its own notice and start interface. Use a package-specific preferences basename to avoid `Game.prefs`. On Windows `USER_LoadPreferences` in `src/moho/misc/StartupHelpers.cpp` prefixes a per-user directory to the name. It may look for `Installed.Prefs` in the parent of the launch directory. Keep that fallback location inside the package, with no unrelated file there. Use [the route and isolation guidance](direct.md) for the client process. Follow the [assembly contract](assembly.md) for generated files.
+
+Use `/gpgnet` only with an approved local adapter and compatible staged inputs. Use [the native adapter](adapter.md), [peer contract](peer.md) and [the private two-client observation](fixtures/L01/adapter.md). No startup switch may disable an authorization check. An unverified profile must not be advertised as a stock match. Test staging on loopback, then identify the actual replacement and compare it with an authorized unaltered counterpart before enabling live service claims. Desktop D01 and private lobby L01 are different paths. In particular L01 does not establish that any generated map is available to an unchanged remote user.
+
+## Input generation
+
+Use the union of active residual paths in the [reference experiments](experiments.md), [the desktop trace](desktop.md), and explicitly approved further observations. A positive existence lookup and a payload read carry different obligations. The generator may supply a valid independently authored replacement at a metadata-only path if the normal engine later requests its contents. Count such coverage separately. Never generate files solely because an archive contains them. A path can be removed from the active set only when a recorded experiment and its dependent cases show why.
+
+1. Register the independent [wreckage prop](rules.md). No second definitions of units, factions, weapons, AI or victory conditions. No package edit or hook into checksum logic.
+2. Supply new, independently drawn [textures](textures.md) at the required names. Generate each cursor at its true 32 × 32 size with a readable 32-bit uncompressed color and alpha plane. Design independent pointer families for default selection, movement, attack, build, invalid placement and positive support. Preserve visible hotspots and animation frame order. Use original scalable controls, edge and corner pieces with appropriate alpha. A clickable control may use texture alpha for hit testing. An empty texture is insufficient.
+3. Generate original [SCM meshes and SCA motion](models.md). Use the [requested names](model-queries.md) at measured indices and [observed numeric limits](timings.md). Preserve missing lookup behavior. Respect bone range, root order and track durations. Use the [local extent envelope](rules.md) for scale planning. Differentiate mobile, stationary, air and naval silhouettes with independent geometry. Give repeatable placement and orientation to action anchors. Authored values without matching physical observations remain experimental.
+4. For an unmeasured animation or model referenced only by existence, document which file contract is used and what remains unmeasured. Do not treat a valid load as behavioral parity. Detect simultaneous conflicting name-to-index observations before packaging. Record coverage gaps and unavailable effects, commands and attachments visibly.
+5. For maps, use [the scenario contract](scenario.md) and [binary terrain and placement behavior](terrain.md). Give independently designed layouts their own identifiers. Use [Relay Plain](scenario-duel.json) for an initial reproducible duel. An additional original skirmish map may exercise water, land crossings and multiple starts. No renamed substitute for an absent stock map. Keep display names and flavor text original. Preserve the stock registry and exercise gameplay on these maps using the unchanged FAF simulation.
+6. Omit unobserved campaigns, cinematics, music, optional mods and sound assets. The D03 diagnostic exercised desktop startup without the movie and font folders. The provider is silent. The selected game should remain intelligible using visual cues alone.
+
+## Acceptance for the independently deliverable portion
+
+| ID | Positive measurement | Control |
+| --- | --- | --- |
+| P1 | A fresh assembly and relocated copy match the source manifest and pass checks with only the pinned dependencies available. | Reject a changed input, a bad relative path, an undeclared replacement, an absent provider and a changed generated file. |
+| P2 | The engine selects the pinned game version, loads the original-authored scenario, creates the expected playable armies and resources, and runs actual AI turns. | An unknown map, missing script or invalid start is a failed test. |
+| P3 | The engine renders a usable interactive view, colored units and pointer. A player issues an order that changes native state and can finish a match. | Missing artwork or broken bindings may not be treated as a successful view because the process stayed alive. |
+| P4 | The native simulation records an outcome. A separate process plays it through the game-ended event with the same scheduled checks, states under the same focus, and result evidence. | Detect early stop, checksum difference, missing sample or result, view mismatch and incorrect end beat. |
+| P5 | In a private lobby each direction reaches peer assignment with the correct setup. For play equivalence require actual launch, shared simulation and ordinary exit. | A staging-only experiment or a second copy of one engine cannot establish stock-client equivalence. |
+| P6 | A private assessor holds the stock map input fixed and substitutes only the authorized new provider for each non-map family. Publish the first difference in each comparable lane. | Any need for original bytes, divergent behavior, unknown geometry or omitted trial keeps the respective stock coverage open. |
+
+S1–S6 remain the overall release tests. A passing P test cannot waive an S requirement. When the actual requirements conflict with these local design choices, record and resolve the discrepancy before release.

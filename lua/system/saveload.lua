@@ -1,1 +1,0 @@
--- Switchyard runs live sessions and command replays without save files.

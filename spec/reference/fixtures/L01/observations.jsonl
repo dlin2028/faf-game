@@ -1,0 +1,2 @@
+{"role":"host","version":3840,"type":"FAF","declaredGameCommit":"d0f37b8a19aa1e6986edbe009a43652a25b37ab6","privateLogSha256":"c3545cf687e0996664006c6bab09bf7d2ce5a62fb9dedfe448cea54cf90d8c1f","exit":-1,"requestedReplayPathExists":false}
+{"role":"guest","version":3840,"type":"FAF","declaredGameCommit":"d0f37b8a19aa1e6986edbe009a43652a25b37ab6","privateLogSha256":"8365b857d28adfecfbf02ce2bd3feea51fd0f996a6c2e62a67a684debf54e647","exit":-1,"requestedReplayPathExists":false}

@@ -1,1 +1,0 @@
--- The map supplies ScenarioInfo directly.
