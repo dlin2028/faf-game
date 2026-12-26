@@ -2,7 +2,7 @@
 
 ## Question
 
-The [independent build](../../../reproduction/README.md) and the standard project build have already exchanged recordings. Can they actually host and join each other, issue orders, reach a result and read both recordings with the ordinary desktop engine? This local control involves no commercial client. It neither requires nor tests the blocked [vanilla admission experiment](../L03/negotiation.md).
+The [independent build](../../../reproduction/README.md) and the standard project build have already exchanged recordings. Can they actually host and join each other, issue orders, reach a result and read both recordings with the ordinary desktop engine? Only the two project builds participate. This local control cannot verify [FAF 3840 lobby access](../../../GOAL.md#acceptance-criteria).
 
 ## Two private sessions
 

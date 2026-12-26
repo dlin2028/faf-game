@@ -24,4 +24,4 @@ All eight [sim-11 playback attempts](history.tsv) reported mismatches and exited
 
 For the full Juniper Fault reader, an additional computed difference at 11,800 fell in its shutdown samples. The original report followed 11,806 advances and produced [no corresponding warning](notices.tsv). On Lacuna Basin with the six replacements only XAA0202 and UEB2304 had [positive reads](reads.tsv) among the six. One attachment error survived that configuration. [C09](../../T50/README.md) tests its identity.
 
-[Build identities](builds.tsv) and [warning counts](history-warnings.tsv) apply only to these runs. They cannot certify vanilla playback.
+[Build identities](builds.tsv) and [warning counts](history-warnings.tsv) apply only to these runs. They cannot certify playback by the installed FAF 3840 peer.

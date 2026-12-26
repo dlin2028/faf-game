@@ -21,6 +21,6 @@ The [fourth attempt](outer-beacon.md) began again at beat zero with a higher saf
 
 ## Scope and reproduction
 
-The [warnings](fresh-warnings.tsv) on each side include 19,601 missing model messages, 11,027 failed name lookups and 96 AI faults. A consistent simulation of those faults is still a fault. Later revisions test targeted fixes. A result applies to one build, a single seed, a specific lineup and an original field. No reader in this series was a vanilla client.
+The [warnings](fresh-warnings.tsv) on each side include 19,601 missing model messages, 11,027 failed name lookups and 96 AI faults. A consistent simulation of those faults is still a fault. Later revisions test targeted fixes. A result applies to one build, a single seed, a specific lineup and an original field. No reader in this series was an installed FAF 3840 client.
 
 Use the [original protocol](README.md) and [timing extensions](timeouts.md) with the [reporting procedure](reporting.md) to repeat the native experiment. Run `node --test spec/reference/fixtures/T33/long.test.mjs` from the project directory to check retained counts, field order, attempt history, cutoff relationships and rejection cases without a game installation.

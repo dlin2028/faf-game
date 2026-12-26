@@ -16,4 +16,4 @@ An ordinary manifest uses the source field `models` for mesh files. The independ
 
 The first test processes started with the original audit code. Preserve their program outputs and verdicts. If that code reports no generated model because it recognizes only the production source label, inspect the saved access operations directly, record the old result and apply the pinned reconstruction audit to the original capture. Keep a fresh run separate.
 
-These tests apply to the automatically controlled matches on our two provider builds only. Neither client is a commercial executable. A pass cannot establish mixed-game admission, access to the original service, correctness on other inputs or loading a vanilla recording.
+These tests apply to the automatically controlled matches on our two provider builds only. Neither client is a commercial executable. A pass cannot establish mixed-game admission, access to the original service, correctness on other inputs or loading a recording from an unmodified FAF 3840 peer.

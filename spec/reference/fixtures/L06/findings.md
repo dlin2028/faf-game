@@ -1,6 +1,6 @@
 # Two-way local play between implementations
 
-The ordinary installation and the [spec-only build](../../../reproduction/REPORT.md) both hosted and joined a completed match on Silence Ridge. Both clients ran the same pinned Windows x64 engine with the same nine packages. This was a private loopback test. It provides no evidence that an unmodified commercial peer can join. The [mixed-client trial](../L03/firewall.md) still stops at admission.
+The ordinary installation and the [spec-only build](../../../reproduction/REPORT.md) both hosted and joined a completed match on Silence Ridge. Both clients ran the same pinned Windows x64 engine with the same nine packages. This was a private loopback test. The [installed FAF 3840 peer trials](../L02/README.md) used a separate controller and different inputs. Neither exercise used the FAF service.
 
 | Case | Host | Moves by South and North | Self-destruct | South lost | North won | Reader end | Matching states | Advances | Strict result |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |

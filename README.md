@@ -1,6 +1,6 @@
 # faf-game
 
-A Windows x64 real-time strategy game built on scfa-re. Use the field atlas to set up a skirmish, host a private match or watch a recording.
+A Windows x64 real-time strategy game built on scfa-re. [FAF 3840 is the sole compatibility target](spec/GOAL.md). Use the field atlas to set up a skirmish, host a private match or watch a recording.
 
 ## Project status
 
@@ -8,14 +8,14 @@ A Windows x64 real-time strategy game built on scfa-re. Use the field atlas to s
 | --- | --- | --- |
 | Use scfa-re | **Working** | The [native engine](spec/reference/desktop.md) runs the simulation, renderer, lobby and replay system. |
 | Play without the original installation | **Working** | The [standalone build](spec/reference/assembly.md) uses the pinned engine and nine FAF packages. It runs without the original game or its files. |
-| Rebuild from the specification alone | **Partial** | An [isolated rebuild](spec/reproduction/current.md) matched all 6,276 sim-30 data files byte for byte. Play still needs 191 external files. The spec lacks some vanilla behavior. |
+| Rebuild from the specification alone | **Partial** | An [isolated rebuild](spec/reproduction/current.md) reproduced all 6,276 sim-30 data files. Play needs 191 declared dependencies. The spec still lacks enough detail to match all FAF 3840 behavior. |
 | Support all multiplayer maps | **Partial** | All 54 [Atlas maps](spec/atlas/trials/README.md) ran in duels and at capacity. They have different initial states from the originals. The launcher also includes seven Relay maps. |
 | Cover factions, AI, player counts and settings | **Tested locally** | [265 short tests](spec/reference/fixtures/T66/findings.md) passed across four factions, 12 AI personalities, one to eight seats and 33 settings. Late-game effects remain unverified. |
 | Host and join between faf-game clients | **Working on one PC** | [Two local installations](spec/reference/fixtures/L07/observations.md) finished a match and played each other’s recordings. A two-computer test is still open. |
-| Cross-play with unmodified vanilla clients | **Blocked** | [Both host directions connected](spec/reference/fixtures/L09/findings.md). Our [guest](spec/reference/fixtures/L15/findings.md) saw its seat but no host or map. Our [host](spec/reference/fixtures/L18/findings.md) rejected the vanilla guest. No mixed match started. Public matchmaking is unverified. |
-| Match every simulation outcome | **Diverges** | With [four reference recordings](spec/reference/fixtures/T71/attachments.md), sim-30 first differed in state at tick 5 and in checksum at tick 50. |
+| Host and join through the FAF 3840 lobby | **Service unverified** | [Two local matches](spec/reference/fixtures/L02/README.md) finished with an installed FAF 3840 peer, one in each role. Both required a test controller and an extra map. Neither proves play with an ordinary setup. |
+| Match every simulation outcome | **Diverges** | [Four reference recordings](spec/reference/fixtures/T71/attachments.md) first differed from sim-30 in state at tick 5 and checksum at tick 50. An earlier [mixed match](spec/reference/fixtures/L02/README.md#evidence-and-interpretation) desynced at tick 50. |
 | Replay a match on the same build | **Partial** | [All 54 sim-26 matches](spec/reference/fixtures/T52/findings.md) reproduced all 277 army outcomes. 45 had every expected report exactly once. An [experimental recorder](spec/reference/fixtures/T69/findings.md) passed seven short tests and one full match. |
-| Exchange replays with vanilla | **Blocked** | [Vanilla](spec/reference/fixtures/L05/findings.md) could not play the scfa-re recording. [Standard scfa-re](spec/reference/fixtures/L05/reverse.md) stopped before tick 0. An [experimental reader](spec/reference/fixtures/L23/findings.md) matched 12 of 12 checks in one recording using the original game data. |
+| Exchange replays with FAF 3840 | **Partial** | In the [two local matches](spec/reference/fixtures/L02/README.md#evidence-and-interpretation), the installed peer played both faf-game recordings to the results. A separate scfa-re reader matched both pairs. The peer’s exact terminal ticks and playback on an ordinary setup remain unverified. |
 | Distribute the assembled game | **Unresolved** | The [US and California rights checklist](spec/reference/rights.md) lists third-party permissions that still need review. |
 
 ![The field atlas showing Kestrel Reach with eight numbered starting positions](docs/field-atlas.png)

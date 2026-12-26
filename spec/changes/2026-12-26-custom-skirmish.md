@@ -126,4 +126,4 @@ in the planner. Prove actual execution on the native game, control by
 the right player and correct data in the recorded header, including an
 unusual ordering, typed settings and evidence of AI action. Check
 playback separately. A transmitted value and a bounded match do not
-establish all outcomes or retail compatibility.
+establish all outcomes or FAF 3840 interoperability.

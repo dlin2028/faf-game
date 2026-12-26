@@ -126,7 +126,7 @@
                     <StackPanel>
                         <TextBlock Text="BEFORE YOU JOIN" Style="{StaticResource Label}" Margin="0,4,0,23"/>
                         <TextBlock Text="01    Match the build" Foreground="#A8E9B8" FontSize="17" FontWeight="SemiBold"/>
-                        <TextBlock Text="Both computers need the same game build. A vanilla client cannot join this lobby." TextWrapping="Wrap" Margin="0,7,0,27"/>
+                        <TextBlock Text="Both players need the same faf-game build and map. This private match uses a direct LAN connection." TextWrapping="Wrap" Margin="0,7,0,27"/>
                         <TextBlock Text="02    Find the host" Foreground="#A8E9B8" FontSize="17" FontWeight="SemiBold"/>
                         <TextBlock Text="Wait for the host to open a game. Enter their address and game port. Your local address belongs to this computer." TextWrapping="Wrap" Margin="0,7,0,27"/>
                         <TextBlock Text="03    Choose your seat" Foreground="#A8E9B8" FontSize="17" FontWeight="SemiBold"/>
@@ -208,7 +208,7 @@
             </Grid>
             <DockPanel Grid.Row="2" Margin="18,0">
                 <TextBlock Text="ESC   Close" FontFamily="Consolas" DockPanel.Dock="Right" Foreground="#98ADAF"/>
-                <TextBlock Text="Private development build    /    LAN requires matching builds    /    Vanilla cross-play is unverified" FontSize="13" Foreground="#9DB2B3"/>
+                <TextBlock Text="Private development build    /    FAF 3840    /    Direct LAN requires matching builds" FontSize="13" Foreground="#9DB2B3"/>
             </DockPanel>
         </Grid>
     </Viewbox>

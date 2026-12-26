@@ -1,6 +1,6 @@
 # faf-game
 
-This is an independent, experimental data provider for a private scfa-re and FAF 3840 installation. It has no official affiliation or endorsement. The game window, rules and existing menus come from the supplied dependencies. The new local maps have their own identifiers. The standalone package includes 54 independent Atlas fields and seven Relay fields. The 54 alternatives differ from the original maps at initialization. A mixed test with an earlier FAF peer desynchronized. The unmodified vanilla LAN peer does not complete admission, even in a private same-map control. Public matchmaking and replay interchange are unverified. The generated provider has no audio.
+This is an independent, experimental data provider for a private scfa-re and FAF 3840 installation. It has no official affiliation or endorsement. The game window, rules and existing menus come from the supplied dependencies. The new local maps have their own identifiers. The standalone package includes 54 independent Atlas fields and seven Relay fields. The 54 alternatives differ from the original maps at initialization. FAF 3840 is the only compatibility target. An early local test desynchronized. Two later matches with an installed FAF 3840 peer finished using a test controller and an extra map. Host, join and replay exchange through the ordinary FAF lobby remain unverified. The generated provider has no audio.
 
 ## What the private build contains
 

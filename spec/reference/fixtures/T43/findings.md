@@ -21,4 +21,4 @@ The first 20 ms test of A02, l20c, stopped with exactly 13,203 advances at a res
 
 The [capture table](captures.tsv) records provider, match, replay, time parameter, receipt type and game results. [Intervals](intervals.tsv) separate original and current live streams, playback and shutdown rows. [Warnings](warnings.tsv) include all processes, including those that passed. Run `node --test spec/reference/fixtures/T43/facts.test.mjs` from the repository root. An independent recheck of the underlying private streams verified every stage identity and all mapped inputs.
 
-No change to the default timing is justified. [T49](../T49/README.md) adds a separate 25 ms experiment. These runs use the local AI server and the same engine for playback. They cannot establish retail replay interchangeability.
+No change to the default timing is justified. [T49](../T49/README.md) adds a separate 25 ms experiment. These runs use the local AI server and the same engine for playback. They cannot establish replay interchange with an ordinary FAF 3840 installation.

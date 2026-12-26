@@ -54,9 +54,13 @@ test('desktop game profile checks a sparse roster, the actual army names and two
   assert.deepEqual(readReplay(alternate,data).issues,[])
 })
 
+test('reject a skirmish from a different FAF revision before interpreting its settings',()=>{
+  assert.throws(()=>readReplay(record({version:3839}),data),{code:'VERSION'})
+})
+
 test('reject unrecognized authority, option types, safety settings and inconsistent army assignments',()=>{
   const invalid=[
-    {owner:1},{owner:255},{timeout:0},{name:'visitor'},{version:3839},{mods:{test:true}},
+    {owner:1},{owner:255},{timeout:0},{name:'visitor'},{mods:{test:true}},
     ...[
       s=>{s.Options.NoRushOption=1},s=>{s.Options.Victory='wrong'},s=>{s.Options.AutoTeams='manual'},
       s=>{s.Options.CheatsEnabled='true'},s=>{s.Options.AllowObservers=true},s=>{delete s.Options.Score},

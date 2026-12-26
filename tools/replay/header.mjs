@@ -5,15 +5,12 @@ function requireTable(value, offset) {
   if (!value || typeof value !== 'object') fail('TABLE', offset, 'expected SCR table')
 }
 
-function versionFixes(version) {
-  const fixes = []
-  if (version >= 3836) fixes.push('AimLeadOncePerTick', 'TargetPointCollisionCentre')
-  if (version >= 3840) fixes.push('ProjectileImpactBelowZero', 'RefuelUndockAboveMaxHealth', 'ShieldRepair')
-  if (version >= 3841) fixes.push('ProjectileMapEdgeCollision')
-  return fixes.join(',')
-}
+const faf3840Fixes = [
+  'AimLeadOncePerTick', 'TargetPointCollisionCentre', 'ProjectileImpactBelowZero',
+  'RefuelUndockAboveMaxHealth', 'ShieldRepair',
+].join(',')
 
-function checkScenario(scenario, terrain, offset, version, producer, unsupported) {
+function checkScenario(scenario, terrain, offset, producer, unsupported) {
   const network = producer === 'peer' || producer === 'lan'
   requireTable(scenario, offset)
   if (scenario.map !== terrain || !terrain) fail('TERRAIN', offset, 'terrain differs from scenario.map')
@@ -34,7 +31,7 @@ function checkScenario(scenario, terrain, offset, version, producer, unsupported
     if (producer === 'skirmish' && key === 'FafInstantAssist') continue
     if (key in options && !['Off', 'false', false].includes(options[key])) unsupported(offset, key)
   }
-  if ('ScfaSimFixes' in options && (network || options.ScfaSimFixes !== versionFixes(version))) {
+  if ('ScfaSimFixes' in options && (network || options.ScfaSimFixes !== faf3840Fixes)) {
     unsupported(offset, 'simulation fixes conflict with producer or version')
   }
 }
@@ -115,11 +112,8 @@ export function readHeader(r, producer, unsupported) {
   const prefix = 'Supreme Commander v1.50.'
   r.literal(prefix)
   const digits = r.z()
+  if (digits !== '3840') fail('VERSION', prefix.length, 'expected FAF 3840')
   const version = Number(digits)
-  if (!/^\d{4}$/.test(digits) || version < 3835 || version > 3841) {
-    fail('VERSION', prefix.length, 'unsupported game version')
-  }
-  if (producer === 'lan' && version !== 3840) unsupported(prefix.length, 'unknown LAN version')
   offsets.separator = r.pos
   r.literal('\r\n\0')
   offsets.signature = r.pos
@@ -136,7 +130,7 @@ export function readHeader(r, producer, unsupported) {
   }
   offsets.scenario = r.pos
   const scenario = r.blob()
-  checkScenario(scenario, terrain, offsets.scenario, version, producer, unsupported)
+  checkScenario(scenario, terrain, offsets.scenario, producer, unsupported)
   offsets.sources = r.pos
   const sources = readSources(r, unsupported)
   if (producer === 'lan' && sources.some(s => String(s.timeoutBudget) !== scenario.Options.Timeouts)) {
@@ -160,6 +154,6 @@ export function readHeader(r, producer, unsupported) {
     mods, scenario, sources, cheats, armies: roster.armies, seed, offsets,
     hex: r.bytes.toString('hex', 0, r.pos),
   }
-  if (producer === 'skirmish') checkSkirmish(header,versionFixes(version),unsupported)
+  if (producer === 'skirmish') checkSkirmish(header,faf3840Fixes,unsupported)
   return header
 }

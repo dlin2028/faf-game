@@ -62,7 +62,7 @@ local clients on the same PC. The caller may explicitly choose a LAN
 interface and a private peer. Never launch a peer, change firewall
 settings, connect to a service or select a scenario automatically on a
 joining computer. Mark both modes as requiring the same development build.
-There is no vanilla protocol mapping in this feature.
+The field picker opens a direct LAN lobby.
 
 1. A host uses `-HostPort P -Map ID` and the selected versioned folder
    with no filename. A guest uses `-JoinPort P -PeerAddress A` on UDP

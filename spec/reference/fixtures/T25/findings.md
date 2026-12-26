@@ -3,7 +3,7 @@
 These tests change the provider and hold the recordings and maps
 constant. T02, T03 and T04 use the stock maps as private reference
 inputs. T07 uses Relay Plain. All four run on the pinned scfa-re
-reader with the 3840 rules. None uses the vanilla desktop executable.
+reader with the 3840 rules. None uses the installed FAF desktop peer.
 
 | Build | T02 all states | T02 both checks | T02 differing states | T04 all states and checks | T04 differing states |
 | --- | ---: | ---: | ---: | ---: | ---: |

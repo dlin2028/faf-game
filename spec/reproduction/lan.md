@@ -1,6 +1,6 @@
 # Start and verify native LAN play from the handoff
 
-[The paired test](../reference/fixtures/L06/findings.md) required an assessor's launcher. Reproduce the two client launch operations from the [verified independent desktop](bootstrap.md) without that launcher. Require a base installation from the desktop catalog at each end. No additional installed file, network helper, downloaded content, service, patched engine, commercial executable or third-party lobby mod is part of this route. Use the ordinary built-in private LAN mode in the specified engine. This contract covers two consenting project players. It does not change or test the unmodified vanilla peer.
+[The paired test](../reference/fixtures/L06/findings.md) required an assessor's launcher. Reproduce the two client launch operations from the [verified independent desktop](bootstrap.md) without that launcher. Require a base installation from the desktop catalog at each end. No additional installed file, network helper, downloaded content, service, patched engine, commercial executable or third-party lobby mod is part of this route. Use the ordinary built-in private LAN mode in the specified engine. This contract covers two consenting project players. It does not change or test an unmodified FAF 3840 peer.
 
 ## Commands
 

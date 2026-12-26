@@ -1,6 +1,6 @@
 # Building and testing the provider without the commercial installation
 
-**The handoff was sufficient to regenerate all 6,276 specified provider files for sim-24.** Two independent assembly runs and a third using the published edition selector matched every path, length and byte digest. Both installations completed the same two native scenarios. Each played the other installation's recording, including all reported checks and both reader shutdown samples. These tests cover the two private builds of our own game. They do not demonstrate a vanilla lobby join, original map substitution or commercial replay interchange.
+**The handoff was sufficient to regenerate all 6,276 specified provider files for sim-24.** Two independent assembly runs and a third using the published edition selector matched every path, length and byte digest. Both installations completed the same two native scenarios. Each played the other installation's recording, including all reported checks and both reader shutdown samples. These tests cover the two private builds of our own game. They do not demonstrate an ordinary FAF 3840 lobby join, original map substitution or commercial replay interchange.
 
 The [sim-30 exercise](current.md) repeated the assembly with a restricted set of 34 inputs, compared every generated file and checked the specification's installer against the new edition. Select it explicitly in the independent desktop and LAN tools. The earlier native transfer tests still refer to sim-24.
 

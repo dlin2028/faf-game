@@ -21,4 +21,4 @@ The independent reader verified record lengths, titles, image references, height
 
 Read [the desktop contract](../desktop/terrain.md) first. Give each army key its own line in the save. Extra home routes on two-slot banks, wheel and fan layouts stay out of the resource junction list. Paint using the stored binary32 samples. Evening Locks writes ARMY_8 first and ARMY_1 last. The elevated dry fields A46 and A47 have water enabled without flooded ground.
 
-Run `node --test results.test.mjs` here to check the evidence against the specification. Run `node ../desktop/inspect.mjs MAP_ROOT` with a generated maps folder to verify another output. These checks cannot establish a match result, vanilla compatibility or the appearance of rendered frames.
+Run `node --test results.test.mjs` here to check the evidence against the specification. Run `node ../desktop/inspect.mjs MAP_ROOT` with a generated maps folder to verify another output. These checks cannot establish a match result, FAF 3840 interoperability or the appearance of rendered frames.

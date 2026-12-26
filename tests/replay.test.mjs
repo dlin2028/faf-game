@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
+import { deflateSync, zstdCompressSync } from 'node:zlib'
 import { readReplay, ReplayError, scrKeys } from '../tools/replay.mjs'
 
 const spec = process.env.REPLAY_SPEC ?? join(import.meta.dirname, '../spec')
@@ -51,6 +52,26 @@ function rejects(input, code, offset, options) {
     return true
   })
 }
+
+test('only the exact FAF 3840 revision enters any replay reader', () => {
+  const prefix = Buffer.from('Supreme Commander v1.50.')
+  const offset = prefix.length
+  assert.deepEqual(raw.subarray(0, offset + 5), bytes(prefix, z('3840')))
+  for (const digits of ['3835', '3836', '3837', '3838', '3839', '3841', '384', '03840', '3840 ', '3.84', '']) {
+    const input = bytes(prefix, z(digits), raw.subarray(offset + 5))
+    const size = Buffer.alloc(4)
+    size.writeUInt32BE(input.length)
+    const old = bytes(Buffer.from('{"version":3840}\n'), Buffer.from(bytes(size, deflateSync(input)).toString('base64')))
+    const modern = bytes(Buffer.from('{"compression":"zstd","version":3840}\n'), zstdCompressSync(input))
+    for (const producer of ['local', 'peer', 'lan', 'skirmish']) {
+      for (const diagnostic of [false, true]) {
+        for (const recording of [input, old, modern]) {
+          rejects(recording, 'VERSION', offset, { producer, diagnostic, expected: { version: 3840 } })
+        }
+      }
+    }
+  }
+})
 
 test('wire header, move, source and byte locations survive both wrappers', () => {
   const expected = readReplay(raw)
