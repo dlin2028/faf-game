@@ -1,0 +1,13 @@
+case	first_state	states	first_check	checks	first_sample	samples	first_inventory	first_action	first_credit	first_stores
+droot	-	0	-	0	-	0	-	-	-	-
+oroot	-	0	-	0	-	0	-	-	-	-
+dsingle	-	0	-	0	-	0	-	-	-	-
+osingle	-	0	-	0	-	0	-	-	-	-
+dquiet	100	1	100	1	-	0	-	-	-	-
+oquiet	100	1	100	1	-	0	-	-	-	-
+dsplit	100	233	100	6	132	90	134	132	135	-
+osplit	100	239	100	6	124	100	124	131	125	-
+dturn	100	233	100	6	132	100	134	132	135	-
+oturn	100	239	100	6	124	100	124	131	125	-
+dheld	100	102	100	3	264	45	264	274	265	-
+oheld	100	38	100	2	264	33	264	283	265	-
