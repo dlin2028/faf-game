@@ -9,9 +9,7 @@ import { basename, dirname, join, parse, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const spec = resolve(fileURLToPath(new URL('../', import.meta.url)))
-const revision = 'reproduction-sim-24'
 const engine = '3478e1617c8d20e97d5ec1789c58b70ebf759406'
-const expected = '064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806'
 const diagnostic = 'bin/scfa_diag.log'
 const json = value => JSON.stringify(value, null, 2) + '\n'
 const digest = bytes => hash('sha256', bytes)
@@ -110,15 +108,61 @@ function checkLayout(files) {
   }
 }
 
-export function catalog() {
-  const generated = table('reproduction/sim-24.tsv',
-    '3348566ec5a6547598a1c8c9f3d0daaef1e79b22760414df63c8907af9b8fdf5')
+const providers = new Map([
+  ['sim-24', {
+    bytes: 2664072457,
+    ledger: '3348566ec5a6547598a1c8c9f3d0daaef1e79b22760414df63c8907af9b8fdf5',
+    manifest: '064e36627c4e302c0c28b98a4c6db70bad08dca16dcfc03f1c3244dcefd13806',
+  }],
+  ['sim-30', {
+    bytes: 2664079949,
+    ledger: 'd465c658ed76cff9f71279c082a742e54ec7eda24a78f62d1313e01b4645fa4f',
+    manifest: '17bfb662ec78f72ffba6d44b456e3c2b1954a0d6bb11bcc6a7ba04c1d8defe06',
+    changes: '8aca40f48eb2abe21cbb8fbc252f6b4e7c7c8a329e15147284ee48d910e8ce00',
+  }],
+])
+
+export function desktopArguments(values) {
+  const override = values[0] === '--edition'
+  const edition = override ? values[1] : 'sim-24'
+  const [mode, ...args] = values.slice(override ? 2 : 0)
+  assert(providers.has(edition), 'Unknown installation edition')
+  assert(mode && mode !== '--edition' && !args.includes('--edition'), 'Expected a mode after the edition')
+  return { edition, mode, args }
+}
+
+export function applyChanges(base, changes) {
+  const index = new Map(base.map((row, i) => [row.path, i]))
+  const rows = base.slice()
+  let previous = -1
+  for (const row of changes) {
+    const i = index.get(row.path)
+    assert(i > previous && base[i].sha256 !== row.sha256, 'Invalid update to the provider inventory')
+    rows[i] = row
+    previous = i
+  }
+  return rows
+}
+
+export function catalog(edition = 'sim-24') {
+  const expected = providers.get(edition)
+  assert(expected, 'Unknown installation edition')
+  const revision = 'reproduction-' + edition
+  const base = table('reproduction/sim-24.tsv', providers.get('sim-24').ledger)
+  const changes = expected.changes ? table('reproduction/sim-30-changes.tsv', expected.changes) : []
+  const generated = applyChanges(base, changes)
+  const ledger = generated.map(row => [row.path, row.bytes, row.sha256].join('\t'))
+  assert.equal(digest(['path\tbytes\tsha256', ...ledger, ''].join('\n')), expected.ledger, 'Changed provider ledger')
   const runtime = table('reference/runtime-inputs.tsv',
     '8a2d6fec07f9a5cf35c7474ee1da33f4f5eea9e0d2bce13463d21ba284a3cd73')
   const fields = table('atlas/fields.tsv',
     '15a938195f598a1912784db25dbc0ead9542b696bb4c5a7ca92c9ede4b1c0876')
-  const files = generated.map(r => record(r, r.path, 'reproduction', 'spec/reproduction/sim-24.tsv', revision))
-  assert(files.length === 6276 && total(files) === 2664072457, 'Unexpected provider inventory')
+  const changed = new Set(changes.map(r => r.path))
+  const files = generated.map(row => {
+    const reference = changed.has(row.path) ? 'spec/reproduction/sim-30-changes.tsv' : 'spec/reproduction/sim-24.tsv'
+    return record(row, row.path, 'reproduction', reference, revision)
+  })
+  assert(files.length === 6276 && total(files) === expected.bytes, 'Unexpected provider inventory')
   const names = new Set(files.map(f => f.path))
   const scenarios = fields.map(({ id, title, scenario, slots }) => {
     assert(names.has('content' + scenario), 'Missing scenario ' + id)
@@ -131,10 +175,10 @@ export function catalog() {
     files.push(record(row, (binary ? 'bin/' : 'packages/') + relative, source, relative, binary ? engine : '3840'))
   }
   files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
-  assert(files.length === 6467 && total(files) === 3463862790, 'Unexpected installation size')
+  assert(files.length === 6467 && total(files) === expected.bytes + 799790333, 'Unexpected installation size')
   checkLayout(files)
   const manifest = { format: 1, revision, engine, faf: 3840, scenarios, files }
-  assert.equal(digest(json(manifest)), expected, 'Wrong installation manifest')
+  assert.equal(digest(json(manifest)), expected.manifest, 'Wrong installation manifest')
   return manifest
 }
 
@@ -380,8 +424,9 @@ function launch(manifest, plan) {
   return result
 }
 
-function main(mode, ...args) {
-  const manifest = catalog()
+function main(...values) {
+  const { edition, mode, args } = desktopArguments(values)
+  const manifest = catalog(edition)
   if (mode === 'install') {
     assert.equal(args.length, 4, 'Expected generated, engine, FAF and output folders')
     return install(manifest, ...args)

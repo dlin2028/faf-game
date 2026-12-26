@@ -2,6 +2,8 @@
 
 **The handoff was sufficient to regenerate all 6,276 specified provider files for sim-24.** Two independent assembly runs and a third using the published edition selector matched every path, length and byte digest. Both installations completed the same two native scenarios. Each played the other installation's recording, including all reported checks and both reader shutdown samples. These tests cover the two private builds of our own game. They do not demonstrate a vanilla lobby join, original map substitution or commercial replay interchange.
 
+The [sim-30 exercise](current.md) repeated the assembly with a restricted set of 34 inputs, compared every generated file and checked the specification's installer against the new edition. Select it explicitly in the independent desktop and LAN tools. The earlier native transfer tests still refer to sim-24.
+
 ## What the implementer had
 
 The assembler received a limited brief containing the [contract](contract.md), the handoff data and three separately written encoders for [maps](../atlas/reproduction/README.md), [model forms](../forms/reproduction/README.md) and [textures](../paint/reproduction/README.md). The assembler had no need for the production generators, installed output, original game or expected result digests. [The first report](REPORT.md) describes the assembly. This was a procedural separation on one computer. It tests whether the specified data can be built without consulting the source installation. It does not establish legal independence, clear redistribution, recreate external dependencies or prove someone could derive the original game from this brief.

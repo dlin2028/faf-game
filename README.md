@@ -8,7 +8,7 @@ A Windows x64 real-time strategy game built on scfa-re. Use the field atlas to s
 | --- | --- | --- |
 | Use scfa-re | **Working** | The [native engine](spec/reference/desktop.md) runs the simulation, renderer, lobby and replay system. |
 | Play without the original installation | **Working** | The [standalone build](spec/reference/assembly.md) uses the pinned engine and nine FAF packages. It runs without the original game or its files. |
-| Rebuild from the specification alone | **Partial** | A [separate implementation](spec/reproduction/README.md) reproduced all 6,276 sim-24 provider files byte for byte. The handoff still lacks some vanilla behavior. |
+| Rebuild from the specification alone | **Partial** | An [isolated rebuild](spec/reproduction/current.md) matched all 6,276 sim-30 data files byte for byte. Play still needs 191 external files. The spec lacks some vanilla behavior. |
 | Support all multiplayer maps | **Partial** | All 54 [Atlas maps](spec/atlas/trials/README.md) ran in duels and at capacity. They have different initial states from the originals. The launcher also includes seven Relay maps. |
 | Cover factions, AI, player counts and settings | **Tested locally** | [265 short tests](spec/reference/fixtures/T66/findings.md) passed across four factions, 12 AI personalities, one to eight seats and 33 settings. Late-game effects remain unverified. |
 | Host and join between faf-game clients | **Working on one PC** | [Two local installations](spec/reference/fixtures/L07/observations.md) finished a match and played each other’s recordings. A two-computer test is still open. |

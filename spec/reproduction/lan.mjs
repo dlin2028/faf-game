@@ -107,8 +107,8 @@ export function launchPlan(manifest, interfaces, mode, tree, session, ...values)
 
 if (import.meta.main) {
   try {
-    const [mode, ...args] = process.argv.slice(2)
-    const manifest = desktop.catalog()
+    const { edition, mode, args } = desktop.desktopArguments(process.argv.slice(2))
+    const manifest = desktop.catalog(edition)
     const interfaces = mode === 'host' || mode === 'join' ? networkInterfaces() : {}
     const plan = launchPlan(manifest, interfaces, mode, ...args)
     process.stdout.write(JSON.stringify(desktop.launch(manifest, plan), null, 2) + '\n')

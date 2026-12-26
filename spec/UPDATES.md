@@ -2,7 +2,7 @@
 
 This addendum records the playable private provider and the acceptance evidence as of 26 December 2026. Keep the [revision 2 baseline](SPEC.md) intact. Use the more specific instructions below for later observations. The original acceptance criteria still apply.
 
-**The data for the independent game can be reconstructed without the original installation. The full vanilla-compatible game cannot yet be built from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. This result is specific to the selected data and build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
+**The data for the independent game can be reconstructed without the original installation. The full vanilla-compatible game cannot yet be built from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. The [sim-30 rebuild](reproduction/current.md) reproduced all 6,276 files and verified an installation with the same 191 external inputs. Keep each result tied to its tested build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
 
 ## Build the independent provider
 
