@@ -1,0 +1,11 @@
+test	seq	unit	model	api	arg	rule	kind	selector	index	status	count
+final2	1	uab0101	/units/uab0101/uab0101_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Floatation	-	miss	baseline
+final2	79	uas0304	/units/uas0304/uas0304_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	Exhaust_01	4	hit	baseline
+final4	1	xsb0101	/units/xsb0101/xsb0101_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Floatation	-	miss	baseline
+final4	70	xss0302	/units/xss0302/xss0302_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Left_Turret_Muzzle01	22	hit	baseline
+final4	70	xss0302	/units/xss0302/xss0302_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Right_Turret_Muzzle01	27	hit	baseline
+final3	1	urb0101	/units/urb0101/urb0101_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Floatation	-	miss	1
+final3	43	ura0104	/units/ura0104/ura0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Front_Down_Turret_Muzzle	58	hit	1
+final3	48	urs0201	/units/urs0201/urs0201_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	CannonBarrel_R	31	hit	1
+final1	1	ueb0101	/units/ueb0101/ueb0101_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Floatation	-	miss	2
+final1	78	xea0306	/units/xea0306/xea0306_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	PlasmaGun02_Muzzle	119	hit	1

@@ -1,0 +1,13 @@
+source	trial	seed	query	probe	context	warning	writer_line	after_sample
+T110	A29	4165	5146295	1	PlayFxMuzzleSequence	140	-	-
+T110	A29	4165	6050555	4	CreateFlash	307	-	-
+T110	A29	4165	6529866	2	PlayFxMuzzleSequence	397	-	-
+T110	A29	4165	6529875	3	PlayFxMuzzleSequence	398	-	-
+T113	40-urs0201-air-auto-34	9821	2195	6	autonomous	-	837	82
+T113	44-xea0306-air-auto-34	9821	586	7	autonomous	-	254	16
+T113	44-xea0306-air-auto-34	9821	587	8	autonomous	-	259	16
+T113	44-xea0306-air-auto-34	9821	1176	9	autonomous	-	494	28
+T113	44-xea0306-air-auto-34	9821	1177	10	autonomous	-	499	28
+T113	50-death9821-34	9821	226	4	autonomous	-	256	47
+T113	52-death9822-34	9822	220	5	autonomous	-	208	35
+T113	54-death9823-34	9823	211	4	autonomous	-	200	33

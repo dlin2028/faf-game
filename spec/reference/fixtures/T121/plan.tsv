@@ -1,0 +1,11 @@
+order	test	seq	registration	unit	model	bound	calls	api	arg	rule	kind	selector	probe_api	probe_arg	probe_rule	probe_kind	sim34	reference
+1	final2	79	3863	uas0304	/units/uas0304/uas0304_lod0.scm	8	1	cfunc_CreateAttachedEmitterL	2	extended	string	Muzzle_02	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
+2	final4	70	4345	xss0302	/units/xss0302/xss0302_lod0.scm	28	1	cfunc_CreateAttachedEmitterL	2	extended	string	Left_Turret_Muzzle02	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
+3	final4	70	4345	xss0302	/units/xss0302/xss0302_lod0.scm	28	1	cfunc_CreateAttachedEmitterL	2	extended	string	Right_Turret_Muzzle02	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
+4	final3	43	3984	ura0104	/units/ura0104/ura0104_lod0.scm	59	3	cfunc_CreateLightParticleL	2	extended	string	Front_Left_Leg01_B02	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
+5	final3	43	3984	ura0104	/units/ura0104/ura0104_lod0.scm	59	1	cfunc_CreateLightParticleL	2	extended	string	Char04	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
+6	final3	48	4080	urs0201	/units/urs0201/urs0201_lod0.scm	45	1	cfunc_CreateAttachedEmitterL	2	extended	string	Torpedo_L	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
+7	final1	78	4112	xea0306	/units/xea0306/xea0306_lod0.scm	120	1	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret01_Muzzle02	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
+8	final1	78	4112	xea0306	/units/xea0306/xea0306_lod0.scm	120	1	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret02_Muzzle02	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
+9	final1	78	4112	xea0306	/units/xea0306/xea0306_lod0.scm	120	1	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret03_Muzzle02	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
+10	final1	78	4112	xea0306	/units/xea0306/xea0306_lod0.scm	120	1	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret04_Muzzle02	cfunc_EntityIsValidBoneL	2	test	string	miss	hit
