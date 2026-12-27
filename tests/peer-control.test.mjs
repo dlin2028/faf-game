@@ -1,0 +1,115 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { zstdCompressSync } from 'node:zlib'
+import { comparePeerControl } from '../tools/peer-control.mjs'
+import { concat, z, int, frame, blob, callback } from './helpers/encode.mjs'
+
+function sample({ reverse, revision = '3840', key = 1, seed = 11, actor = 0, message = 'example',
+  settings, setup, order, event, turns = 65, overflow, change = () => {} } = {}) {
+  const names = ['North', 'South']
+  const scene = {
+    map: '/maps/SCMP_012/SCMP_012.scmap', size: new Map([[key, 256]]),
+    Options: { ScenarioFile: '/maps/scmp_012/scmp_012_scenario.lua', Victory: 'demoralization',
+      TeamLock: 'locked', Share: 'FullShare', Timeouts: '3', CheatsEnabled: 'false', ...settings },
+  }
+  const parts = [
+    z('Supreme Commander v1.50.' + revision), z('\r\n'), z('Replay v1.9\r\n' + scene.map),
+    z('\r\n\x1a'), blob({}), blob(reverse ? Object.fromEntries(Object.entries(scene).reverse()) : scene),
+    Buffer.of(2), ...names.flatMap(n => [z(n), int(3)]), Buffer.of(0, 4),
+  ]
+  for (const i of [0, 1]) {
+    const player = { Human: true, Civilian: false, ArmyName: 'ARMY_' + (i + 1),
+      Team: i + 2, Faction: 1 + 2 * i, StartSpot: i + 1, OwnerID: String(101 * (1 + i)), PlayerName: names[i] }
+    setup?.(player, i)
+    parts.push(blob(player), Buffer.of(i, 255))
+  }
+  for (const ArmyName of ['ARMY_9', 'NEUTRAL_CIVILIAN']) {
+    parts.push(blob({ ArmyName, Human: false, Civilian: true }), Buffer.of(255))
+  }
+  parts.push(int(seed))
+  for (let turn = 0; turn < turns; turn++) {
+    for (const i of [0, 1]) {
+      const commands = [frame(1, Buffer.of(i))]
+      if (turn === 0) commands.push(check(0), frame(5), frame(11, int(i << 20), z('CustomName'), z(names[i])))
+      if (turn === 50 + i) commands.push(check(50))
+      if (turn === 4 && actor === i) {
+        commands.push(order ?? callback('ToggleSelfDestruct', { noDelay: false, owner: i + 1 }, [i << 20]))
+        commands.push(event ?? callback('ModeratorEvent', { From: i + 1, Message: message }))
+      }
+      change(commands, turn, i)
+      parts.push(...commands)
+    }
+    parts.push(frame(0, int(overflow === turn ? 2 : 1)))
+  }
+  return concat(...parts)
+}
+
+const check = (beat, fill = beat) => frame(3, Buffer.alloc(16, fill), int(beat))
+const both = (options, beat = 59) => comparePeerControl(sample(options), sample({ ...options, reverse: true }), beat)
+const at = (n, i, action) => (commands, turn, source) => { if (turn === n && source === i) action(commands) }
+
+test('both commander roles preserve actual report positions and keep message payloads private', () => {
+  for (const actor of [0, 1]) {
+    const result = both({ actor })
+    assert.deepEqual(result.order, { source: actor, priorAdvances: 4 })
+    assert.deepEqual(result.reports.map(r => [r.beat, r.positions]), [[0, [0, 0]], [50, [50, 51]]])
+    assert.equal(result.reorderedTables, 1)
+    assert.equal(result.advances, 65)
+    assert.equal(result.end, 59)
+    assert.equal(result.playbackAuthorized, false)
+    assert(!JSON.stringify(result).match(/example|North|South/))
+    assert.notEqual(result.host.sha256, result.guest.sha256)
+    assert.notEqual(result.host.headerSha256, result.guest.headerSha256)
+  }
+})
+
+test('require matching typed setup and exact command bytes in two raw files', () => {
+  const good = sample()
+  const wrapped = concat(Buffer.from('{"compression":"zstd"}\n'), zstdCompressSync(good))
+  assert.throws(() => comparePeerControl(wrapped, good, 59), /raw/)
+  for (const right of [sample({ key: '1' }), sample({ seed: 12 }), sample({ message: 'changed' }),
+    sample({ revision: '3841' }), good.subarray(0, -1), concat(good, frame(23))]) {
+    assert.throws(() => comparePeerControl(good, right, 59))
+  }
+  for (const end of [undefined, null, -1, 0, 4, 4.5, '59', NaN, Infinity, 66]) {
+    assert.throws(() => comparePeerControl(good, good, end))
+  }
+})
+
+test('reject matching but unexpected options, rosters, controls and inert callback shapes', () => {
+  for (const settings of [{ Timeouts: 3 }, { Share: 'ShareUntilDeath' }, { ScfaSimFixes: '' },
+    { CheatsEnabled: 'true' }, { ScenarioFile: '/other.lua' }]) assert.throws(() => both({ settings }))
+  for (const field of ['Faction', 'Team', 'OwnerID', 'StartSpot', 'PlayerName']) {
+    assert.throws(() => both({ setup: p => { p[field] = 'other' } }))
+  }
+  const toggle = (owner, entity, more = {}) => callback('ToggleSelfDestruct', { noDelay: false, owner, ...more }, [entity])
+  for (const order of [toggle(1, 1), toggle(2, 0), toggle(1, 0, { noDelay: true }), toggle(1, 0, { x: 1 }),
+    callback('Unknown', {}), frame(5)]) assert.throws(() => both({ order }))
+  for (const event of [callback('ModeratorEvent', { From: 2, Message: 'test' }),
+    callback('ModeratorEvent', { From: 1, Message: '' }), callback('ModeratorEvent', { From: 1, Message: 'test' }, [0]),
+    toggle(1, 0)]) assert.throws(() => both({ event }))
+  for (const change of [at(5, 0, c => c.splice(0, 1)), at(3, 1, c => c.push(frame(5))),
+    at(2, 1, c => c.push(frame(4))), at(0, 0, c => c.pop()), at(0, 0, c => c.reverse())]) {
+    assert.throws(() => both({ change }))
+  }
+  assert.throws(() => both({ overflow: 4 }))
+})
+
+test('report coverage cannot be supplied by two files with the same omissions or out-of-window reports', () => {
+  assert.throws(() => both({ turns: 158 }, 59))
+  assert.throws(() => both({ turns: 51 }, 50))
+  assert.throws(() => both({ turns: 101 }, 100))
+  for (const change of [at(50, 0, c => c.pop()), at(50, 0, c => c.push(check(50))),
+    at(50, 0, c => { c[1] = check(50, 1) }), at(10, 1, c => c.push(check(10))),
+    at(51, 1, c => c.push(check(100)))]) assert.throws(() => both({ change }))
+  for (const position of [49, 177, 178]) {
+    const change = (c, turn, source) => {
+      if (source !== 1) return
+      if (turn === 51) c.pop()
+      if (turn === position) c.push(check(50))
+    }
+    const trial = () => both({ turns: 180, change }, 90)
+    if (position === 177) assert.equal(trial().reports[1].positions[1], 177)
+    else assert.throws(trial)
+  }
+})

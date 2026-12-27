@@ -1,7 +1,8 @@
 import { join } from 'node:path'
 import { isDeepStrictEqual as equal, parseArgs } from 'node:util'
 import catalog from '../spec/reference/fixtures/T01/settings.json' with { type: 'json' }
-import { readLocalFile, readReplay, ReplayError, scrKeys } from './replay.mjs'
+import { readLocalFile, readReplay, ReplayError } from './replay.mjs'
+import { compareHeaders } from './replay/compare.mjs'
 import { sha256 } from './replay/binary.mjs'
 
 const roles = ['host', 'guest']
@@ -46,28 +47,6 @@ function checkSetup(header, base) {
       setup.Ready === true && setup.ArmyName === 'ARMY_' + (id + 1) && setup.StartSpot === id + 1 &&
       setup.Team === 1 && setup.Faction === 1 && setup.PlayerColor === id + 1, 'Incorrect LAN seat ' + (id + 1))
   }
-}
-
-function compareHeaders({ hex, offsets, ...a }, { hex: otherHex, offsets: otherOffsets, ...b }) {
-  check(equal(a, b), 'Decoded LAN headers differ')
-  let reorderedTables = 0
-  function compareKeys(x, y) {
-    if (!x || typeof x !== 'object') return
-    if (Object.getPrototypeOf(x) === null) {
-      const keys = scrKeys(x)
-      const other = scrKeys(y)
-      if (!equal(keys, other)) {
-        const byText = new Map(other.map(k => [String(k), k]))
-        check(keys.every(k => Object.is(k, byText.get(String(k)))), 'SCR key types differ')
-        reorderedTables++
-      }
-    }
-    for (const key of Object.keys(x)) compareKeys(x[key], y[key])
-  }
-  compareKeys(a, b)
-  check(equal(offsets, otherOffsets) && (hex === otherHex || reorderedTables > 0),
-    'Unexplained header layout difference')
-  return reorderedTables
 }
 
 function checkInputs(rows, steps, role, bounded) {
@@ -294,7 +273,7 @@ function comparePair({ run, map, controller, host, guest }, bounded, after) {
   const ports = parseController(controller)
   const a = inspectSide(host, 'host', ports.host, run, base, bounded, after)
   const b = inspectSide(guest, 'guest', ports.guest, run, base, bounded, after)
-  const reorderedTables = compareHeaders(a.header, b.header)
+  const reorderedTables = compareHeaders(a.header, b.header, check, 'LAN')
   check(a.content === b.content && equal(a.outcome, b.outcome), 'Reader content or live results differ')
   const end = a.outcome?.end ?? null
   const through = end ?? Math.min(a.details.advances, b.details.advances)

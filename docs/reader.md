@@ -49,6 +49,12 @@ The reader requires the exact [FAF 3840 revision](../spec/changes/2026-12-26-faf
 
 Before making a replay comparison, independently check the installed rules and data, launch agreement, authority changes, producer close status, native checksum and state coverage, replay event, terminal tick and result by army. The inspector cannot supply those facts or authorize playback.
 
+## Compare the two FAF 3840 reference recordings
+
+For the [two-seat SCMP_012 control](../spec/reference/fixtures/L27/README.md), run `node tools/peer-control.mjs HOST_FILE GUEST_FILE END_BEAT`. Use the two writers' raw files from one match and the independently observed reader end tick. The tool requires the [observed roster and command sequence](../spec/reference/fixtures/L27/compare.md), compares typed headers and command bytes, and checks both sources at each scheduled tick. It prints file identities, the order position and the report pairs. It leaves moderator text private and never launches a recording.
+
+Compare those results against the [observed controls](../spec/reference/fixtures/L27/findings.md). A structural comparison alone cannot establish that either client simulated a given outcome. The general reader still reports these peer callbacks as outside its strict subset.
+
 ## Compare a private AI match
 
 The [trial tool](../tools/trial.mjs) launches a server, records the file digest and byte size before playback, launches an independent native reader and checks identities again. Its [normal acceptance rules](../spec/changes/2026-12-24-trial.md) compare every live state and scheduled check, including the checksum commands carried in the recording. The native server and reader tools must be built separately for this diagnostic.
