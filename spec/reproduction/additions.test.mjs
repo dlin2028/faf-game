@@ -9,6 +9,7 @@ import { addImages, catalog } from './desktop.mjs'
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
 const additions = 'reproduction/sim-33-additions.tsv'
 const bindings = 'reproduction/sim-34-changes.tsv'
+const crossbar = 'reproduction/sim-36-changes.tsv'
 const beams = 'reproduction/sim-35-changes.tsv'
 
 test('sim-33 preserves every sim-32 record and adds precisely the D11 images in path order', () => {
@@ -94,28 +95,33 @@ test('a relocated catalog authenticates every input in the edition chain', async
   const local = file => join(temp.path, file)
   const parent = 'reproduction/sim-32-changes.tsv'
   for (const dir of ['reproduction', 'reference', 'atlas']) mkdirSync(local(dir))
-  for (const file of ['reproduction/desktop.mjs', 'reproduction/sim-24.tsv', parent, additions, bindings, beams,
+  for (const file of ['reproduction/desktop.mjs', 'reproduction/sim-24.tsv', parent, additions, bindings, beams, crossbar,
     'reference/runtime-inputs.tsv', 'atlas/fields.tsv'])
     copyFileSync(new URL('../' + file, import.meta.url), local(file))
   const staged = await import(pathToFileURL(local('reproduction/desktop.mjs')))
   const load = () => staged.catalog('sim-34')
   const earlier = () => staged.catalog('sim-33')
   const paired = () => staged.catalog('sim-35')
-  for (const file of [beams, bindings, additions, parent, 'reproduction/sim-24.tsv']) {
+  const latest = () => staged.catalog('sim-36')
+  for (const file of [crossbar, beams, bindings, additions, parent, 'reproduction/sim-24.tsv']) {
     const original = read('../' + file)
     renameSync(local(file), local(file + '.saved'))
-    assert.throws(paired, { code: 'ENOENT', path: local(file) })
-    if (file !== beams) assert.throws(load, { code: 'ENOENT', path: local(file) })
+    assert.throws(latest, { code: 'ENOENT', path: local(file) })
+    if (file !== crossbar) assert.throws(paired, { code: 'ENOENT', path: local(file) })
+    if (file !== beams && file !== crossbar) assert.throws(load, { code: 'ENOENT', path: local(file) })
     writeFileSync(local(file), original.replace(/[a-f0-9](?=\n$)/, digit => digit === '0' ? '1' : '0'))
-    assert.throws(paired, /Changed handoff input/)
-    if (file === beams) assert.equal(load().files.length, 6486)
+    assert.throws(latest, /Changed handoff input/)
+    if (file === crossbar) assert.equal(paired().files.length, 6486)
+    else assert.throws(paired, /Changed handoff input/)
+    if (file === beams || file === crossbar) assert.equal(load().files.length, 6486)
     else assert.throws(load, /Changed handoff input/)
-    if (file === bindings || file === beams) assert.equal(earlier().files.length, 6486)
+    if ([bindings, beams, crossbar].includes(file)) assert.equal(earlier().files.length, 6486)
     else assert.throws(earlier, /Changed handoff input/)
     writeFileSync(local(file), original.replaceAll('\n', '\r\n'))
   }
   assert.equal(load().files.length, 6486)
   assert.equal(paired().files.length, 6486)
+  assert.equal(latest().files.length, 6486)
   const malformed = 'path\tbytes\tsha256\ncontent/env/a.dds\t4\n'
   writeFileSync(local(additions), malformed)
   assert.throws(() => staged.table(additions, hash('sha256', malformed)), /Malformed row/)

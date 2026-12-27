@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+The [sim-36 crossbar](changes/2026-12-27-crossbar.md) places both aft
+firing points on one support. [Eight playbacks](reproduction/sim-36.md)
+confirmed eleven more live matches on the first ship recording with
+no lost matches. Only final4 agrees throughout the live comparison.
+
 The [paired ship controls](changes/2026-12-27-aft-aim.md) enter the
 [opt-in sim-35 build](reproduction/sim-35.md). They restore 54 live
 updates and preserve damage in the active broadside test. Three

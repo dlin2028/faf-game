@@ -27,6 +27,12 @@ const pairs = [
   },
 ]
 
+const center = [0.0533721037209034, 2.7198381423950195, 6.9627604484558105]
+const crossbar = [
+  [10, 17, center, [1.2190535068511963, 2.723586320877075, 6.96213960647583]],
+  [16, 18, center, [-1.2191436290740967, 2.7235751152038574, 6.962134838104248]],
+]
+
 function product([a,b,c,d], [e,x,y,z]) {
   return [a*e-b*x-c*y-d*z, a*x+b*e+c*z-d*y, a*y-b*z+c*e+d*x, a*z+b*y-c*x+d*e]
 }
@@ -40,7 +46,8 @@ function turn(rotation, vector) {
 const aft = [0, 0, -1, 0]
 const add = (a, b) => a.map((v, i) => v + b[i])
 
-export function beamControls(design, entry, tracks) {
+export function beamControls(design, entry, tracks, edition = 'sim-35') {
+  if (edition !== 'sim-35' && edition !== 'sim-36') throw Error('Unexpected beam edition')
   const { path, bones } = design
   if (path !== beamShip || entry.vpath !== path || bones.length !== 19 || +entry.bone_count !== 19)
     throw Error('Unexpected beam model')
@@ -55,12 +62,16 @@ export function beamControls(design, entry, tracks) {
       bones.some(b => (b.parent === 3 && b.i !== 6) || (b.parent === 6 && b.i !== 17 && b.i !== 18)))
     throw Error('Unexpected rear assembly')
   result[3] = { ...turret, aft: true, rotation: aft.slice() }
-  result[6] = { ...rear, aft: true, rest: add(turret.rest, turn(aft, rear.local)) }
+  const shared = edition === 'sim-36'
+  const local = rear.local.slice()
+  if (shared) local[2] = 1.9057565927505493
+  result[6] = { ...rear, local, aft: true, rest: add(turret.rest, turn(aft, local)) }
   for (const { barrel, supportRotation: a, tipRotation: b, sockets } of pairs) {
     const pivot = bones[barrel]
     if (pivot.i !== barrel || pivot.role !== 'barrel' || pivot.pitch || pivot.restRotation || pivot.rotation)
       throw Error('Unexpected beam barrel ' + barrel)
-    for (const [support, tip, u, v] of sockets) {
+    const mounts = shared && barrel === 6 ? crossbar : sockets
+    for (const [support, tip, u, v] of mounts) {
       const lug = bones[support], muzzle = bones[tip]
       if (lug.i !== support || lug.parent !== 0 || lug.name !== 'Lug' + support || lug.external ||
           lug.role !== 'panel' || !design.panels.includes(support) || reserved.has(support) ||

@@ -60,3 +60,7 @@ Use the same positions for `--edition sim-35` in the assembler
 and installer. Keep all earlier installer tables and apply the
 [single ship change](sim-35-changes.tsv) after checking sim-34.
 Use the [sim-35 brief](sim-35.md) for generation.
+
+For the shared support, use `--edition sim-36` in both places. Add the
+[ship replacement](sim-36-changes.tsv) after verifying sim-35. Use the
+[sim-36 brief](sim-36.md#install) for generation.

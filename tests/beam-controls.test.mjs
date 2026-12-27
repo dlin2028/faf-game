@@ -22,25 +22,27 @@ const old = encodeMesh(input('sim-34'))
 const form = input('sim-35')
 const mesh = encodeMesh(form)
 const entry = compile(reference, 'sim-35').files.find(r => r.vpath === beamShip)
+const crossbar = encodeMesh(input('sim-36'))
 const expected = 'ed36bedd9aad001038bc619163cec2dc3ee27776649592e3d74731032dfefa85'
 
-test('sim-35 replaces only the named ship in both complete model catalogs', () => {
-  const before = catalog('sim-34')
-  const after = catalog('sim-35')
-  const previous = models(reference, 'sim-34')
+function compareCatalog(parent, name, priorMesh, currentMesh, digest) {
+  const ship = compile(reference, name).files.find(r => r.vpath === beamShip)
+  const before = catalog(parent)
+  const after = catalog(name)
+  const previous = models(reference, parent)
   const changed = []
   let count = 0
-  for (const [path, bytes] of models(reference, 'sim-35')) {
+  for (const [path, bytes] of models(reference, name)) {
     const [prior, original] = previous.next().value
     assert.equal(path, prior)
     count++
     if (bytes.equals(original)) continue
     changed.push(path)
     assert.equal(path, beamShip)
-    assert(original.equals(old))
-    assert(bytes.equals(mesh))
-    checkScm(entry, bytes)
-    assert.equal(hash('sha256', bytes), expected)
+    assert(original.equals(priorMesh))
+    assert(bytes.equals(currentMesh))
+    checkScm(ship, bytes)
+    assert.equal(hash('sha256', bytes), digest)
   }
   assert(previous.next().done)
   assert.equal(count, 1702)
@@ -49,12 +51,40 @@ test('sim-35 replaces only the named ship in both complete model catalogs', () =
   for (const [i, row] of before.files.entries()) {
     const revision = row.source === 'reproduction' ? after.revision : row.revision
     const replacement = row.path === 'content' + beamShip ?
-      { sha256: expected, reference: 'spec/reproduction/sim-35-changes.tsv' } : {}
+      { sha256: digest, reference: 'spec/reproduction/' + name + '-changes.tsv' } : {}
     assert.deepEqual(after.files[i], { ...row, revision, ...replacement })
   }
+}
+
+test('sim-35 replaces only the named ship in both complete model catalogs', () => {
+  compareCatalog('sim-34', 'sim-35', old, mesh, expected)
   assert.deepEqual(launcher('d5fc965dd6404462744c21caef44f966769a6e1294da3b1427eca87174d20f65'), { build: 'sim-35', launcher: 'Historical' })
   assert.deepEqual(launcher('ee3f7457bcdd92ab793788164108252d8d37a944ee02da3f6c6cd277ddc545fa'), { build: 'sim-35', launcher: 'Local' })
   assert.throws(() => launcher('e5175fbacbc0dc1d184521224e64b4880832fac2204906bd122bf8525aeaccdc'))
+})
+
+test('sim-36 changes only the rear crossbar and its hinge on the same ship', () => {
+  compareCatalog('sim-35', 'sim-36', mesh, crossbar,
+    '4511f071443426f326bf63f91a1ae6d4b8ae9653d577c33d46a925bb364a4f6d')
+  assert.deepEqual(launcher('98a3b2b82907ffad850121b4d05e39531360a8433a77cabdcdf91e74faf47dd5'), { build: 'sim-36', launcher: 'Historical' })
+  assert.deepEqual(launcher('ba390be3fbdf19cea58eb95fe89cd7d72669bb3957ab083221f9ed396173a486'), { build: 'sim-36', launcher: 'Local' })
+
+  const expectedMesh = Buffer.from(mesh)
+  const start = mesh.readUInt32LE(8)
+  for (const slot of [6,10,16,17,18]) {
+    const offset = start + 108 * slot
+    for (const field of [48,64]) {
+      const p = offset + field
+      assert(!mesh.subarray(p, p + 12).equals(crossbar.subarray(p, p + 12)))
+      crossbar.copy(expectedMesh, p, p, p + 12)
+    }
+  }
+  assert(crossbar.equals(expectedMesh))
+  const left = controls(crossbar, 17), right = controls(crossbar, 18)
+  assert.deepEqual(left.slice(0,4), right.slice(0,4))
+  assert.equal(left[2].local[2], controls(mesh, 17)[2].local[2] - 1051 * 2**-23)
+  assert(left[4].local[0] > 0 && right[4].local[0] < 0)
+  for (const link of [left[3], left[4], right[4]]) assert(link.local[1] > 0 && link.local[2] > 0)
 })
 
 test('only the rear assembly turns and no former skin is reassigned to the new supports', () => {
@@ -87,6 +117,7 @@ test('only the rear assembly turns and no former skin is reassigned to the new s
 test('reject a used support, altered parent, independent marker or weighted compound frame', () => {
   const { design } = designs(reference, 'sim-34').find(row => row.path === beamShip)
   const build = (source, item = entry, tracks = []) => beamControls(source, item, tracks)
+  assert.throws(() => beamControls(design, entry, [], 'sim-37'), /edition/)
   const revised = build(design)
   assert.equal(design.bones[8].parent, 0)
   assert.throws(() => build(design, { ...entry, numeric: ['8'] }), /Occupied/)
@@ -116,7 +147,7 @@ test('reject a used support, altered parent, independent marker or weighted comp
   assert(writeSCM(build(design), skin, 19).equals(mesh))
 })
 
-test('reproduce the earlier idle observations and preserve measured near, east and west errors', () => {
+function idleReadings(model) {
   const file = new URL('../spec/reference/fixtures/T83/flight-observations.tsv', import.meta.url)
   const readings = records(readFileSync(file, 'utf8').replaceAll('\r',''), 'T83')
   const pose = (place, tick, id, model) => {
@@ -138,7 +169,7 @@ test('reproduce the earlier idle observations and preserve measured near, east a
       }
       assert.deepEqual(predict(old), pose(place, tick, id, 'S31'))
       const target = pose(place, tick, id, 'R')
-      const error = predict(mesh).map((x, j) => Math.abs(x - target[j]))
+      const error = predict(model).map((x, j) => Math.abs(x - target[j]))
       if (tick === 8 && place === 'fixed') assert(!error.some(Boolean))
       for (const [j, e] of error.entries()) if (!e) score[j < 3 ? 0 : 1]++
       if (!error.some(Boolean)) score[2]++
@@ -146,14 +177,25 @@ test('reproduce the earlier idle observations and preserve measured near, east a
       score[4] = Math.max(score[4], ...error.slice(3))
     }
   }
+  return stats
+}
+
+test('reproduce the earlier idle observations and preserve measured near, east and west errors', () => {
+  const stats = idleReadings(mesh)
   assert.deepEqual(stats.design, [105,142,31,2**-16,2**-35])
   assert.deepEqual(stats.west, [22,34,2,2**-16,2**-35])
 })
 
+test('sim-36 places all four tips at the measured locations at fixed, near and east', () => {
+  const stats = idleReadings(crossbar)
+  assert.deepEqual(stats.design, [108,142,34,0,2**-35])
+  assert.deepEqual(stats.west, [28,34,2,2**-16,2**-35])
+})
+
 test('port and starboard broadsides retain the same elevation on all four beams', () => {
-  for (const side of [-1, 1]) for (const angle of [-.05, .05]) {
+  for (const model of [mesh, crossbar]) for (const side of [-1, 1]) for (const angle of [-.05, .05]) {
     for (const slot of [14,15,17,18]) {
-      const chain = controls(mesh, slot)
+      const chain = controls(model, slot)
       const h = side * (slot < 17 ? 1 : -1) * Math.PI / 4
       const yaw = [Math.cos(h), 0, Math.sin(h), 0].map(Math.fround)
       chain[1].rotation = world([{ local: [0,0,0], rotation: yaw }],
