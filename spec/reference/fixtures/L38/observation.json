@@ -1,0 +1,117 @@
+{
+  "inputs": {
+    "method": "86d1869bfec0b732c53f718b7c8f42961e9cdda23efd30510ecc6c1bf4435bd3",
+    "runtime": "536160dab74c554ba297f36d914e0db15d901ae7cfbe029cc446ddf74ff265bf",
+    "recount": "0cf707492b078afd06b1ad725250f4d47069c258b0d13026c8c7785cc5c2136d",
+    "observer": "4c0590a7e34efcbaa350915e6a5b37fcb9b7fe51091d0bc3b7f9be538d4af6ce",
+    "ordinary": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+    "terrain": "7bfaa55d8e1c44780205e552f834a15a2190b4359d32c41daa67afb7c829743e",
+    "save": "9b737d7786c0b1d6361d985e677cb3f44c454884cf5701cbb630b1ebd35d0544",
+    "descriptor": "c446fe63826a073092e48e182afd7cdf30d17c9469ec934dbf2fd992d1f8bb1a",
+    "defaultLaunch": "1f68095a459c05b655a33770e612a99b337e62f158b12bd37ee5bfcc527f0add",
+    "sandboxLaunch": "2aef1200c3760a6aab574116d8721a31f5fbac2679f03ff83b8120fc8b0c9632",
+    "initialScript": "4bbdbc005aca41ca6d574a8235e1d9954af3869e05b8b2856d2dab1a22cd901f",
+    "idleScript": "b48248df464cbdcf6fff3866752ff58717c354dd247ebdf0a0c7446bc85c780f",
+    "shieldScript": "5b4966b24efc2a10225d9e5db9a255712cab73faba179e1933ac017ba31b0a21",
+    "init": {
+      "d001": "138904b1589a0271d4102c5559591931c8e6329c0c85594a5fad5fcd0badf392",
+      "d002": "d461d6a717605b4c9582157bcf17a47bebe8f797e90bdb086a392b957caeb5c1",
+      "d003": "e936de1305572a4416e1e97c3e74ffc0078578766470a898a73dcf188b0bd7a1",
+      "d004": "cee2a267d49f3814f2fb45e061cb8f09093029f6e3ce7437c6b69e5d33142967",
+      "d005": "040075403e2fcad6ccafc9c27f1f967534634c0b25ad51aaa7c890f498a4991f",
+      "d006": "40a2a5e531ab41c76418c945f661dc12118a6c37b031b386cb602c67f5eb5e6a",
+      "d007": "542866809c2b402b722b45e0eebefc77eade70aaf190f209f66fbf2586720f97",
+      "d008": "bc6b5d305a820ddc7450f357a8107246e79fe583789348541d39912be817393d",
+      "d009": "c35753a4878ba19d8ab2467875394d94a2277cee0b8a8eb2dc120aff15464714",
+      "d010": "61f96b6a776c0d31577a8ae846b6217a37e795944a081b611f5a2b60d5d98ed1"
+    }
+  },
+  "recording": {
+    "bytes": 7006,
+    "headerBytes": 1682,
+    "header": "2964762b512ae0d5687cb2a0b7f8fdd37f3c8f90384012576e8619fd1813b80a",
+    "advances": 707,
+    "reports": 15,
+    "sha256": {
+      "d001": "910e415ff9d344ab9976f36cca02bc89886c460b308fe5f17598040eb3d47bcf",
+      "d002": "cfa17dd029825d905dc802d2a1741f9443358796b4cb0aeac7d61c5f5fa0fbc9",
+      "d003": "cfa17dd029825d905dc802d2a1741f9443358796b4cb0aeac7d61c5f5fa0fbc9",
+      "d004": "3077ea83f32d235c03b69b060e4d55ae8d91af02d37306478ca50ef1911d1a66",
+      "d005": "cfa17dd029825d905dc802d2a1741f9443358796b4cb0aeac7d61c5f5fa0fbc9",
+      "d006": "3077ea83f32d235c03b69b060e4d55ae8d91af02d37306478ca50ef1911d1a66"
+    }
+  },
+  "trace": {
+    "d001": {
+      "sha256": "a95ba30474ac64644bcf8abdbd62e806e720a9051fab5f4f001a672af4dca8a7",
+      "partial": true,
+      "afterReceipt": false,
+      "inputs": 188,
+      "generated": "2035e38248c04e12a6d5f1810d52dada2ed8a81535393c9866e1c24d877fffa1"
+    },
+    "d002": {
+      "sha256": "2d58b3289cd3c62a7eb89207f25554994a9470ebee1190ea2a79140e7a57b814",
+      "partial": false,
+      "afterReceipt": true,
+      "inputs": 188,
+      "generated": "1d7362152784391e890ab8eabe97ec56a70266ab99bc6249c6db53c90b997233"
+    },
+    "d003": {
+      "sha256": "19979a67587fddd19ba7c952338e8b1fe18545215162412f8f35c2bd2e852c82",
+      "partial": false,
+      "afterReceipt": true,
+      "inputs": 188,
+      "generated": "5320da7b9a7edb07207f0279c4ba0101b0455a6b7e251ed1b24e01b0be5f7264",
+      "lines": 30349,
+      "stat": 11850,
+      "open": 1,
+      "read": 24,
+      "map": 12253,
+      "list": 29,
+      "listed": 6192,
+      "data": 12278,
+      "unassigned": 0,
+      "alerts": 0
+    },
+    "d004": {
+      "sha256": "0dbba5bf7832c29bdd45b244f94a124874a50bb529666344d45864b37a672da4",
+      "partial": false,
+      "afterReceipt": true,
+      "inputs": 188,
+      "generated": "62630ee431bee80791552ee5d0b0760649cee4a95d1bde3547a0c5eb419d6296",
+      "lines": 30426,
+      "stat": 11887,
+      "open": 1,
+      "read": 27,
+      "map": 12290,
+      "list": 29,
+      "listed": 6192,
+      "data": 12318,
+      "unassigned": 0,
+      "alerts": 0
+    }
+  },
+  "sharedControls": {
+    "init": [0, 0, 0, 1],
+    "launch": [1, 0, 0, 1],
+    "terrain": [1, 1, 0, 0],
+    "descriptor": [1, 0, 0, 1],
+    "save": [1, 0, 0, 1],
+    "script": [1, 0, 0, 1],
+    "panel": [2, 0, 0, 1],
+    "mass": [2, 0, 0, 1]
+  },
+  "liveFailures": "22ab42242e700fb1b3fab15f34b84b816e55272df9fc071ddbb8fa15f3af7d21",
+  "helpers": {
+    "families": 114,
+    "paths": 456,
+    "repeatedPaths": 372,
+    "maxMultiplicity": 87,
+    "rest": 614,
+    "selected": 614,
+    "over": 614,
+    "selectedOver": 614,
+    "sequence": "f605cb7cde0f216f460d0235adc983cef3a39b7b9b0e8a565cbf349461a8f1d6",
+    "queueTick": 708
+  }
+}
