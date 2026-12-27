@@ -1,0 +1,189 @@
+{
+  "planSHA256": "94b18e15ef76389899c97ca872702abf7a6bdff1bc48e0fa13bf58fae7694d1e",
+  "independentManifestSHA256": "6e304859ef4ce374b4ba01a4f26e0c00e0558e7952db73c45f62695e8d08ec3f",
+  "methodSHA256": "a42438fed9ff29723097d0ad0af9c83374fabe6805e7d0944ed6993ff3fd4cf6",
+  "generatorSHA256": "eebbc32b1666d24d7821120fee4ef25eafb5ce6ac83f1d5cd4c0419a0b900761",
+  "filesSHA256": "e357f38771844f28228dc4a6700583d0fc9f9a69095f082c6384bf59666299e5",
+  "installationSHA256": "fba9e657ec7fce9dea6090e2c0d5abfc583d66950f7cc65c2dc1132f5e619c8e",
+  "installedFiles": 6481,
+  "packages": 9,
+  "signatures": 119,
+  "refusals": {
+    "runner": 82,
+    "independent": [
+      57,
+      44
+    ]
+  },
+  "live": {
+    "states": 361,
+    "checks": 8,
+    "stateSHA256": "d170b5717ad75aedd5246fde241f152764b064cb693f52f242cd3ee8a938ab11",
+    "checkSHA256": "5f65c954413058af279f10593d9840dcef29a6cb848b741abee7ca8db38d226e",
+    "stoppedAt": 360,
+    "ended": false,
+    "warnings": 7,
+    "exit": 0
+  },
+  "recording": {
+    "bytes": 9290,
+    "sha256": "53f01b9f8adca8260a29f7f2be28381cc843c5de95d8d1c255b50d297c6a95c1",
+    "headerBytes": 2057,
+    "headerSHA256": "1bba925b8ec64164d1dcbe630ea37f3fa44b4b14dc46408afb5ca5a452f6d94c",
+    "commandsSHA256": "f558fb87d8140d4984acf04d156bf9b297d6e8d5e9bb86c4e0c56b98ff82c4c7",
+    "commands": 1492,
+    "sourceSelections": 1113,
+    "advances": 371,
+    "reports": 8,
+    "playerOrders": 0
+  },
+  "readers": {
+    "registrations": 5334,
+    "registrySHA256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+    "stateSHA256": "e089a491b536a353c48b7a913cd92667f66f15e08395df1a519b32005190a2c9",
+    "checkSHA256": "5f65c954413058af279f10593d9840dcef29a6cb848b741abee7ca8db38d226e",
+    "stateTailSHA256": "debe2fe1a7b77001d9fe64002458931f56c24be134c01d177ea0252333179d53",
+    "viewsToLastStateSHA256": "8ce73495caad7720e83e6b45f080a32ea3f676d030f5469484c88fc911a6c4c9",
+    "entriesToLastStateSHA256": "d07e6003f2077537ec5641adf2ba4895a2f14bd502351bf27a73ed6f3a1c8b01",
+    "entriesToLastState": 1483,
+    "entriesAt113": 33,
+    "statesThroughStop": 361,
+    "checkTail": 0
+  },
+  "access": {
+    "data": {
+      "rows": 9470,
+      "distinct": 4892,
+      "repeats": 4578,
+      "sha256": "9a581b70ca4afc9d94f2bea26382176c238f47ea41b5aead43c98a414b847450"
+    },
+    "scripts": {
+      "rows": 3,
+      "distinct": 3,
+      "repeats": 0,
+      "sha256": "52802c0f1952c3d735c995503e7b4a5546326032ff9c785c1aa101ce66efdc75"
+    },
+    "listing": {
+      "rows": 4756,
+      "distinct": 4754,
+      "repeats": 2,
+      "sha256": "580a5da137a94d254baf9aedc761be4ac0d15d041a0b1e14809c034664e642a1"
+    },
+    "readerLocal": {
+      "rows": 6,
+      "distinct": 6,
+      "repeats": 0,
+      "sha256": "a0165d4e3e071069afae549b4051f21e4461af354e7fe2e31fb51cb20a160479"
+    },
+    "statDistinct": 9105,
+    "read": 10,
+    "map": 9467,
+    "open": 2,
+    "list": 15,
+    "listed": 4741
+  },
+  "observed": {
+    "samples": 351,
+    "sampleSHA256": "533ae3e8e0189e3dfbed4f7998da66a6619cdb47376921eaacb78e064f084814",
+    "moving": [
+      134,
+      229
+    ],
+    "work": [
+      230,
+      271
+    ],
+    "splitOffer": [
+      20.0000019,
+      160.000015
+    ],
+    "finalStores": [
+      650,
+      4000
+    ],
+    "finalCredit": [
+      20.0000019,
+      160.000015
+    ]
+  },
+  "split": {
+    "M": {
+      "children": [
+        0,
+        0,
+        0
+      ],
+      "state": 0,
+      "view": 0,
+      "partial": 0,
+      "discordant": 0
+    },
+    "H": {
+      "children": [
+        0,
+        0,
+        0
+      ],
+      "state": 0,
+      "view": 0,
+      "partial": 0,
+      "discordant": 0
+    },
+    "I": {
+      "children": [
+        0,
+        0,
+        0
+      ],
+      "state": 0,
+      "view": 0,
+      "partial": 0,
+      "discordant": 0
+    }
+  },
+  "rules": {
+    "none": [
+      0,
+      0,
+      0
+    ],
+    "allEdits": [
+      1,
+      1,
+      1
+    ],
+    "labelOnly": [
+      1,
+      0,
+      0
+    ],
+    "bothPositionEdits": [
+      0,
+      1,
+      1
+    ],
+    "extent": [
+      0,
+      1,
+      0
+    ]
+  },
+  "held": {
+    "none": 0,
+    "allEdits": 1,
+    "labelOnly": 0,
+    "bothPositionEdits": 1,
+    "extent": 0
+  },
+  "scores": {
+    "split": [
+      "none"
+    ],
+    "positive": 0,
+    "checkCount": 24,
+    "misses": 0,
+    "anyMisses": 0,
+    "equalMisses": 0,
+    "membershipVsAny": 0
+  }
+}

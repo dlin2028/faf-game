@@ -1,0 +1,9 @@
+beat	prior	distance	inside	index	offset	stored_equal	readers_equal	ignored	mismatches	unconfirmed	unequal_unreported	predict_M	actual_M	predict_H	actual_H	predict_I	actual_I
+0	0	0	0	3	2069	1	10	0	0	10	0	0	0	0	0	0	0
+50	55	5	1	224	3137	1	10	0	0	10	0	0	0	0	0	0	0
+100	100	0	0	405	4015	1	10	0	0	10	0	0	0	0	0	0	0
+150	150	0	0	606	4988	1	10	0	0	10	0	0	0	0	0	0	0
+200	201	1	1	811	5980	1	10	0	0	10	0	0	0	0	0	0	0
+250	252	2	1	1016	6972	1	10	0	0	10	0	0	0	0	0	0	0
+300	303	3	1	1221	7964	1	10	0	0	10	0	0	0	0	0	0	0
+350	353	3	1	1422	8937	1	10	0	0	10	0	0	0	0	0	0	0
