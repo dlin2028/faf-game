@@ -4,7 +4,7 @@ import { compile } from '../spec/inventory/catalog.mjs'
 import { hasCreationBindings, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames } from './model/frames.mjs'
-import { attachmentMotion } from './model/openings.mjs'
+import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { beamControls, beamShip } from './model/beams.mjs'
 import { creationBindings } from './model/creation.mjs'
 import { rig } from './model/rig.mjs'
@@ -121,23 +121,26 @@ export function* designs(reference, edition = 'sim-32') {
     const target = actor.model.split('/')[2]
     if (!scale.has(target) && scale.has(id)) scale.set(target, scale.get(id))
   }
+  const firing = edition === 'sim-39'
   const families = new Map()
-  function family(path, n) {
-    if (!families.has(path)) {
-      const id = path.split('/').at(-1).split('_lod')[0]
+  function family(path, n, main = true) {
+    const id = path.split('/').at(-1).split('_lod')[0]
+    const articulated = firing && main && ['ura0104','urs0201','xea0306'].includes(id)
+    const key = articulated ? 'landing:' + path : path
+    if (!families.has(key)) {
       const obs = bindings.get(path)
       const count = files.has(path) ? +files.get(path).bone_count :
         Math.max(1, n, ...Array.from(obs?.names.keys() ?? [], i => i + 1))
-      const result = rig(path, id, count, scale.get(id), obs, +actors.get(id)?.choices_5 > 2)
-      families.set(path, result)
+      const result = rig(path, id, count, scale.get(id), obs, +actors.get(id)?.choices_5 > 2, articulated)
+      families.set(key, result)
     }
-    return families.get(path)
+    return families.get(key)
   }
   function clipModel(path) {
     const id = path.split('/')[2]
     return actors.get(id)?.model ?? '/units/' + id + '/' + id + '_lod0.scm'
   }
-  const linked = edition === 'sim-38'
+  const linked = firing || edition === 'sim-38'
   const replacements = new Map()
   if (hasCreationBindings(edition)) {
     const recordings = Map.groupBy(clips.keys(), clipModel)
@@ -155,9 +158,9 @@ export function* designs(reference, edition = 'sim-32') {
     const first = path.replace(/_lod[12]/, '_lod0')
     const lod = +path.at(-5)
     const count = +row.bone_count
-    const base = family(first, count)
+    const base = family(first, count, lod === 0)
     const design = replacements.get(path) ?? (lod === 0 ? launchControls(base) : base)
-    yield { path, design: linked && lod === 0 ? attachments(design) : design, lod, count }
+    yield { path, design: linked && lod === 0 ? attachments(design, edition) : design, lod, count }
   }
   for (const [path, row] of clips) {
     const first = clipModel(path)
@@ -165,8 +168,18 @@ export function* designs(reference, edition = 'sim-32') {
     const frames = +row.frame_count
     const torso = linked && path === '/units/uel0301/uel0301_awalk01.sca'
       ? controlFrames('uel0301').get(3) : undefined
-    const motion = (linked ? attachmentMotion(path, frames) : undefined)
+    let motion = (linked ? attachmentMotion(path, frames) : undefined)
       ?? animate(design, path, files.has(first), torso)
+    if (firing && path === '/units/xea0306/xea0306_aunfold.sca')
+      motion = [...motion, ...unfold(frames)]
+    if (firing && path === '/units/uea0107/uea0107_atakeoff01.sca')
+      motion = [heldOrigin('uea0107', frames), ...motion]
+    if (firing && path === '/units/uel0105/uel0105_aopen.sca')
+      motion = [heldOrigin('uel0105', frames), ...motion]
+    if (firing && path.startsWith('/units/ura0104/ura0104_')) {
+      const action = path.split('_').at(-1).slice(0,-4)
+      motion = [...motion, ...lightCarrierAction(action, frames)]
+    }
     yield { path, frames, duration:+row.duration_seconds, motion }
   }
 }

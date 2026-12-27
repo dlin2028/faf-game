@@ -1,5 +1,6 @@
 import factories from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
+import firing from '../../spec/inventory/firing-constraints.json' with { type: 'json' }
 import { controlFrames, pitch, product } from './frames.mjs'
 
 const ease = t => t*t*(3-2*t)
@@ -61,6 +62,70 @@ function lift() {
     },
     fixed('Attachpoint01', [...socket, w,-r, ...correction]),
   ]
+}
+
+export function heldOrigin(id, frames) {
+  if (frames !== ({ uea0107: 56, uel0105: 51 })[id]) throw RangeError('Unexpected opening length')
+  return anchor(controlFrames(id), 0)
+}
+
+export function unfold(frames) {
+  if (frames !== 41) throw RangeError('Unexpected gunship opening length')
+  const controls = controlFrames('xea0306')
+  const { across, aft, forward } = firing.xea0306.extension
+  const remaining = t => 1 - ease(Math.max(0, Math.min(1,t)))
+  const slide = (slot, width, reach = 0) => {
+    const { name, local: [x,y,z], rotation } = controls.get(slot)
+    return {
+      name,
+      sample(t) {
+        const u = reach < 0 ? (t-.35)/.5 : (t-.225)/.55
+        return [x - width*remaining(2*t), y, z - reach*remaining(u), ...rotation]
+      },
+    }
+  }
+  const moving = new Map([
+    [4,slide(4,across[0])], [5,slide(5,across[1])],
+    [6,slide(6,0,aft)], [9,slide(9,0,aft)],
+    [8,slide(8,0,forward)], [19,slide(19,0,forward)],
+  ])
+  return Array.from(controls.keys(), slot => moving.get(slot) ?? anchor(controls, slot))
+}
+
+const u = 2 ** -20
+const openingOffset = new Map([
+  [7,-4], [8,-4], [13,-.8125], [14,-.8125], [15,-1], [16,-1], [17,-.8125], [25,.25],
+  [47,.1796875], [48,.1796875], [49,.1806640625], [50,.1806640625],
+  [51,.0546875], [52,.0546875], [53,.1806640625], [54,.1806640625],
+  [55,.1806640625], [56,.1806640625],
+])
+
+function travel(slot,t) {
+  if (slot === 5) return 21.78463554*Math.max(0,1-t)
+  if (slot !== 3) return 0
+  const distance = 40.49657726, speed = distance/2, a = 12.59055
+  if (t <= 1) return distance-speed*t-a*t*(1-t/2)
+  const h = t-1
+  return (1-h)**2*((distance-a)*(1+2*h)/2-speed*h)
+}
+
+export function lightCarrierAction(action,frames) {
+  const count = { aopen:61, aland:146, atakeoff:141 }[action]
+  if (count !== frames) throw RangeError('Unexpected carrier action')
+  const controls = controlFrames('ura0104')
+  const start = controls.get(0).local
+  const root = anchor(controls,0,start.with(1,start[1]-230188*u))
+  if (action !== 'aopen') {
+    const { name,local } = controls.get(6)
+    return [root,fixed(name,[...local.with(1,local[1]+10*u),1,0,0,0])]
+  }
+  const tracks = [root]
+  for (const [slot,{ name,local:[x,y,z],rotation }] of controls) {
+    if (!((slot >= 3 && slot <= 17) || slot === 25 || (slot >= 41 && slot <= 57))) continue
+    const delta = (openingOffset.get(slot) ?? 0)*u
+    tracks.push({ name, sample: t => [x,y,z+delta+travel(slot,2*t),...rotation] })
+  }
+  return tracks
 }
 
 const land = factories.landFactory

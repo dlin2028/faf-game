@@ -15,6 +15,13 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-39](reproduction/sim-39.md) corrects [sustained fire](changes/2026-12-27-firing-points.md),
+[sinking](changes/2026-12-27-sinking.md), [XEA0306 cargo](changes/2026-12-27-cargo.md),
+[URA0104](changes/2026-12-27-second-carrier.md) and [split pine children](changes/2026-12-27-split-pine.md).
+The two carrier specifications take precedence over preliminary hook
+assignments. Nine of twelve active cases agree throughout. Early shots
+still differ in three. The four T114 results below are unchanged.
+
 [Sim-38](reproduction/sim-38.md) extends the [frame specification](changes/2026-12-27-attachment-frames.md)
 to [satellites and repair platforms](changes/2026-12-27-docking.md)
 and the [engineer pod](changes/2026-12-27-engineering-pod.md). Use the

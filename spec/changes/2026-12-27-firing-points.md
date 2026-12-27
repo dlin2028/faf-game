@@ -160,6 +160,18 @@ does not drive these weapons. Apply descent of the aircraft itself.
 This approximates the unfolding time profile and omits small residual
 motions. Check the first shot separately from later volleys.
 
+The first comparison with the six turret tracks recovered all but
+41 air and 42 land states on the two live trials. Even after the
+weapon positions settled the directions differed. Two specification
+checks confirmed that all 45 functional points participate in the
+action. The eight intermediate supports end at exact zero identity.
+[Relative playback](2026-12-27-relative-playback.md) through the pinned
+CAnimationManipulator can change an orientation even for a fixed channel.
+Drive all 37 deployed points on the independent design. Hold the hull,
+four barrels and 26 outlets at their specified local rest frames,
+with the six turret tracks above. Test air and land again. Reject a
+change that loses agreement after deployment.
+
 ## Acceptance
 
 1. Use [T113](../reference/fixtures/T113/method.md) clean recordings

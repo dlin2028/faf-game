@@ -1,5 +1,6 @@
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
+import { firingLayouts } from './firing.mjs'
 
 const round = Math.fround
 const identity = [1,0,0,0]
@@ -117,6 +118,7 @@ function engineer(set) {
 }
 
 const layouts = new Map([
+  ...firingLayouts,
   ['xes0307', [destroyer, [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]]],
   ['ual0401', [headBeam, [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]]],
   ['url0402', [centerBeam, [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]]],
@@ -140,9 +142,20 @@ export function controlFrames(id) {
 
 const modelPath = id => '/units/' + id + '/' + id + '_lod0.scm'
 
-export function attachments(design) {
+function splitPine(design) {
+  const [root] = design.bones
+  if (design.bones.length !== 1 || root.parent !== -1 || root.local.some(x => x !== 0))
+    throw Error('Unexpected split tree control')
+  const h = round(Math.SQRT1_2)
+  return { ...design, bones: [{ ...root, pitch: -Math.PI/2, rotation: [h,-h,0,0] }] }
+}
+
+export function attachments(design, edition = 'sim-38') {
   const { id, path } = design
+  if (edition === 'sim-39' && /^\/env\/tundra\/props\/trees\/tund_pine01_s[123]_lod0\.scm$/.test(path))
+    return splitPine(design)
   if (!layouts.has(id) || path !== modelPath(id)) return design
+  if (firingLayouts.has(id) && edition !== 'sim-39') return design
   const frames = controlFrames(id)
   const bones = []
   for (const original of design.bones) {
@@ -150,6 +163,10 @@ export function attachments(design) {
     if (placed && original.name !== placed.name && original.name !== 'Lug' + original.i)
       throw Error('Occupied attachment on ' + id + ' at ' + original.i)
     const bone = { ...original, ...placed }
+    if (id === 'urs0201' && bone.i === 28) {
+      bone.parent = 7
+      bone.local = bone.local.map((v,k) => round(v - bones[7].local[k]))
+    }
     bone.rotation ??= identity.slice()
     bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
   }

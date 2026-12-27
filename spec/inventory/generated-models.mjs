@@ -1,5 +1,5 @@
 import { requireFact as check } from './tables.mjs'
-import { creationSlots } from './creation.mjs'
+import { modelMarkers } from './creation.mjs'
 
 function readNames(b, start, end, count) {
   const data = b.subarray(start, end)
@@ -77,7 +77,7 @@ function bone(b, p, i, nameOffset, poses) {
   return { axes, pos }
 }
 
-export function checkScm(entry, b) {
+export function checkScm(entry, b, edition) {
   check(b.length >= 64 && b.toString('latin1', 0, 4) === 'MODL', 'SCM signature or short header')
   const u = p => b.readUInt32LE(p)
   check(u(4) === entry.version, 'SCM version')
@@ -97,7 +97,7 @@ export function checkScm(entry, b) {
   for (const { index, label } of entry.children) {
     check(names[index] === label, `expected split label ${label} at slot ${index}`)
   }
-  const markers = creationSlots(entry)
+  const markers = modelMarkers(entry, edition)
   const parentOf = i => b.readInt32LE(B + 108*i + 96)
   for (const { index, parent, ancestor } of markers) {
     check(parentOf(index) === parent && parentOf(parent) === ancestor, `creation parent at slot ${index}`)

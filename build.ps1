@@ -1,7 +1,7 @@
 [CmdletBinding(DefaultParameterSetName='Build')]
 param(
     [ValidateNotNullOrEmpty()][string]$Output,
-    [ValidateScript({ $_ -cin 'sim-32','sim-33','sim-34','sim-35','sim-36','sim-37','sim-38' })][string]$Edition = 'sim-32',
+    [ValidateScript({ $_ -cin 'sim-32','sim-33','sim-34','sim-35','sim-36','sim-37','sim-38','sim-39' })][string]$Edition = 'sim-32',
     [switch]$NativeLauncher,
     [switch]$LocalLauncher,
     [Parameter(ParameterSetName='Build')][ValidateNotNullOrEmpty()][string]$EngineBin,
@@ -16,7 +16,7 @@ $selection = @('--edition',$Edition)
 if ($LocalLauncher -and $NativeLauncher) { throw 'Select one launcher profile.' }
 if ($LocalLauncher) { $selection += '--local-launcher' }
 if ($NativeLauncher) {
-    if ($Edition -cnotin 'sim-34','sim-36','sim-37','sim-38') { throw 'The native launcher requires -Edition sim-34, sim-36, sim-37 or sim-38.' }
+    if ($Edition -cnotin 'sim-34','sim-36','sim-37','sim-38','sim-39') { throw 'The native launcher requires -Edition sim-34, sim-36, sim-37, sim-38 or sim-39.' }
     $selection += '--native-launcher'
 }
 $node = (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source

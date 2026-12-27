@@ -21,8 +21,8 @@ const describe = (path,buffer) => ({path,bytes:buffer.length,sha256:sha256(buffe
 const serialized = manifest => Buffer.from(JSON.stringify(manifest,null,2)+"\n")
 
 function checkLauncher(edition, nativeLauncher, localLauncher) {
-  requireFact(typeof nativeLauncher === "boolean" && (!nativeLauncher || ["sim-34", "sim-36", "sim-37", "sim-38"].includes(edition)),
-    "Use --native-launcher only with --edition sim-34, sim-36, sim-37 or sim-38")
+  requireFact(typeof nativeLauncher === "boolean" && (!nativeLauncher || ["sim-34", "sim-36", "sim-37", "sim-38", "sim-39"].includes(edition)),
+    "Use --native-launcher only with --edition sim-34, sim-36, sim-37, sim-38 or sim-39")
   requireFact(typeof localLauncher === "boolean" && !(localLauncher && nativeLauncher),
     "Select one launcher profile")
 }

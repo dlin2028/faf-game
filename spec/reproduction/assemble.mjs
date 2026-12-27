@@ -179,7 +179,20 @@ export function selectEdition(current, options) {
   return options[1]
 }
 
-const d11Sizes = new Map([['sim-33', 2667240233], ['sim-34', 2667240325], ['sim-35', 2667240325], ['sim-36', 2667240325], ['sim-37', 2667240325], ['sim-38', 2667360273]])
+const d11Sizes = new Map([
+  ['sim-33', 2667240233],
+  ['sim-34', 2667240325],
+  ['sim-35', 2667240325],
+  ['sim-36', 2667240325],
+  ['sim-37', 2667240325],
+  ['sim-38', 2667360273],
+  ['sim-39', 2667565853],
+])
+
+export function expectedProviderBytes(edition) {
+  return d11Sizes.get(edition)
+}
+
 const d11Source = 'fixtures/D11/textures-extra.tsv'
 const d11Promotions = 'fixtures/D11/textures-promotions.tsv'
 const d11 = new Map()
@@ -324,7 +337,7 @@ async function plan(root, options) {
   jobs.push(['content/props/defaultwreckage/defaultwreckage_prop.bp', () => wreckage])
   jobs.push(['init.lua', () => init])
   assert.equal(jobs.length, d11Sizes.has(edition) ? 6295 : 6276)
-  return { jobs, expectedBytes: d11Sizes.get(edition) }
+  return { jobs, expectedBytes: expectedProviderBytes(edition) }
 }
 
 export function validate(jobs) {

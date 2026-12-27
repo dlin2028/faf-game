@@ -18,6 +18,17 @@ export function creationSlots(entry) {
   return slotsInObservationOrder.filter(r => r.path === entry.vpath).sort((a, b) => a.index - b.index)
 }
 
+export function modelMarkers(entry, edition) {
+  const markers = creationSlots(entry)
+  if (edition !== 'sim-39') return markers
+  return markers.map(slot => {
+    if (slot.unit === 'ura0104') return { ...slot, parent: 18, ancestor: 6 }
+    if (slot.unit === 'urs0201')
+      return { ...slot, parent: slot.index === 32 ? 13 : 17, ancestor: slot.parent }
+    return slot
+  })
+}
+
 export function qualifyT104(table, actors, catalog, evidence, queries) {
   const results = table('fixtures/T104/results.tsv',
     'order test seq unit selector reference reference_index sim32 sim32_index', 7)

@@ -1,3 +1,6 @@
+import { cargoClamps, cargoPoints } from './cargo.mjs'
+import { lightCarrierHooks } from './light-carrier.mjs'
+
 const legs = {
   ual0001: [[3,9,21,13],[2,8,20,12]],
   uel0001: [[2,8,23,13],[3,9,24,14]],
@@ -69,7 +72,7 @@ function kindOf(path, id, motion, builder) {
   return 'field'
 }
 
-function supports(r) {
+function supports(r, articulated) {
   const { id, bones, set } = r
   const chains = legs[id] ?? []
   for (let i = 0; i < chains.length; ++i) {
@@ -119,7 +122,9 @@ function supports(r) {
     r.tips.push(bones[41])
   }
   if (id === 'urs0201') {
-    const legs = [[2,14,35],[3,15,42],[4,16,34],[6,18,41],[7,19,33],[8,20,40]]
+    const legs = articulated
+      ? [[4,16,35],[10,21,42],[3,15,34],[8,20,41],[2,14,33],[6,18,40]]
+      : [[2,14,35],[3,15,42],[4,16,34],[6,18,41],[7,19,33],[8,20,40]]
     for (const [j,[hip,knee,foot]] of legs.entries()) {
       const side = j%2 ? 1 : -1
       const z = .231*(1-Math.floor(j/2))
@@ -287,9 +292,20 @@ function compareHooks(a, b) {
   return (a.hookOrder ?? a.i) - (b.hookOrder ?? b.i)
 }
 
-function carriage(r) {
+function carriage(r, articulated) {
   const { bones, id } = r
   if (!/a010[47]$|xea0306/.test(id)) return
+  if (articulated && (id === 'xea0306' || id === 'ura0104')) {
+    const points = id === 'xea0306' ? cargoPoints : lightCarrierHooks
+    points((slot, _parent, name) => {
+      const b = bones[slot]
+      if (b?.external || b?.role || b?.name !== 'Lug'+slot)
+        throw Error('Occupied cargo position '+slot)
+      b.name = name
+    })
+    r.clamps = cargoClamps()
+    return
+  }
   const small = id.endsWith('0107')
   const free = bones.slice(1).filter(b => !b.external && !b.role)
   if (id === 'ura0104') {
@@ -506,7 +522,7 @@ function civicMount({ id, bones }) {
   if (id === 'urc1401') root.local[2] = root.rest[2] = Math.fround(3.172)
 }
 
-export function rig(path, id, count, scale, obs, builder) {
+export function rig(path, id, count, scale, obs, builder, articulated = false) {
   const motion = scale?.motion
   const kind = kindOf(path, id, motion, builder)
   let seed = 17
@@ -532,9 +548,9 @@ export function rig(path, id, count, scale, obs, builder) {
     rotators:new Set(slots('CreateRotator',2)), sliders:new Set(slots('CreateSlider',2)),
     pitch: controls(4), tip: controls(5), build: new Set(slots('BuilderArm', 3)) }
   set(0, 'base', [0,0,0], -1)
-  supports(result)
+  supports(result, articulated)
   weapons(result)
-  carriage(result)
+  carriage(result, articulated)
   anchors(result)
   result.hooks = bones.filter(b => b.role === 'hook').sort(compareHooks)
   if (id === 'uel0001') gunBracket(result)

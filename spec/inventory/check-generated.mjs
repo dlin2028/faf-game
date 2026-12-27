@@ -27,7 +27,7 @@ function reason(error) {
   return error.code ?? error.message
 }
 
-export function checkGenerated(root, { files, retained }, exclude = []) {
+export function checkGenerated(root, { files, retained }, exclude = [], edition) {
   const expected = new Map()
   const dirs = new Set()
   for (const entry of files) {
@@ -75,7 +75,7 @@ export function checkGenerated(root, { files, retained }, exclude = []) {
       const entry = expected.get(key)
       try {
         if (entry.family === 'dds') checkDds(entry, ddsHeader(path), size)
-        else readers[entry.family](entry, readFileSync(path))
+        else readers[entry.family](entry, readFileSync(path), edition)
         checked[entry.family]++
       } catch (error) {
         issues.push(`${key}  ${reason(error)}`)
@@ -88,14 +88,14 @@ export function checkGenerated(root, { files, retained }, exclude = []) {
 if (import.meta.main) {
   try {
     const { edition, args: [root, ...args] } = selection(process.argv.slice(2))
-    const usage = 'Usage: node check-generated.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38] CONTENT [--exclude-root NAME]...'
+    const usage = 'Usage: node check-generated.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38|sim-39] CONTENT [--exclude-root NAME]...'
     check(root && !root.startsWith('--') && args.length % 2 === 0, usage)
     const exclude = []
     for (let i = 0; i < args.length; i += 2) {
       check(args[i] === '--exclude-root', usage)
       exclude.push(args[i + 1])
     }
-    const result = checkGenerated(root, compile(undefined, edition), exclude)
+    const result = checkGenerated(root, compile(undefined, edition), exclude, edition)
     console.log(JSON.stringify(result, null, 2))
     if (result.issues.length) process.exitCode = 1
   } catch (error) {

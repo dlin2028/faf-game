@@ -24,6 +24,10 @@ remaining live differences are 80, 42, 95 and 0. The first differences
 occur during movement at beats 14, 13 and 12 respectively. Only the
 fourth case agrees throughout. Preserve the 20 confirmed absences in
 the [attachment table](inventory/attachments.md).
+[Sim-39](reproduction/sim-39.md) keeps that result and brings nine
+of twelve separate combat and cargo recordings into full agreement.
+Their differing live states fell from 2,990 to 35. Check each beat
+even when all scheduled reports agree.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

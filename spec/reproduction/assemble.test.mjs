@@ -7,7 +7,8 @@ import {
 } from 'node:fs'
 import { join, resolve } from 'node:path'
 import test from 'node:test'
-import { extendImages, imageJobs, inspect, mount, overlay, publish, selectEdition, validate } from './assemble.mjs'
+import { catalog } from './desktop.mjs'
+import { expectedProviderBytes, extendImages, imageJobs, inspect, mount, overlay, publish, selectEdition, validate } from './assemble.mjs'
 
 test('explicit edition selection keeps the historical handoff reproducible', () => {
   assert.equal(selectEdition('sim-26', []), 'sim-26')
@@ -21,15 +22,26 @@ test('explicit edition selection keeps the historical handoff reproducible', () 
   }
 })
 
+test('each D11 assembly size agrees with its independent desktop ledger', () => {
+  for (let n = 33; n <= 39; n++) {
+    const edition = 'sim-' + n
+    const files = catalog(edition).files.filter(f => f.source === 'reproduction')
+    assert.equal(files.length, 6295, edition)
+    assert.equal(expectedProviderBytes(edition), files.reduce((sum,f) => sum+f.bytes,0), edition)
+  }
+})
+
 test('D11 editions explicitly extend only the sim-32 brief', () => {
   assert.equal(selectEdition('sim-32', []), 'sim-32')
-  for (const n of [24, 30, 31, 32, 33, 34, 35, 36, 37, 38]) {
+  for (const n of [24, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39]) {
     assert.equal(selectEdition('sim-32', ['--edition', 'sim-' + n]), 'sim-' + n)
   }
   assert.throws(() => selectEdition('sim-33', []))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-33']))
   assert.throws(() => selectEdition('sim-34', []))
   assert.throws(() => selectEdition('sim-35', []))
+  assert.throws(() => selectEdition('sim-39', []))
+  assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-39']))
   assert.throws(() => selectEdition('sim-38', []))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-38']))
   assert.throws(() => selectEdition('sim-37', []))
@@ -38,7 +50,7 @@ test('D11 editions explicitly extend only the sim-32 brief', () => {
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-36']))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-35']))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-34']))
-  for (const options of [['--edition', 'sim-39'], ['--edition', 'sim-033'],
+  for (const options of [['--edition', 'sim-40'], ['--edition', 'sim-033'],
     ['--edition', 'sim-33', '--edition', 'sim-32']]) {
     assert.throws(() => selectEdition('sim-32', options))
   }

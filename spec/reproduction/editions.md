@@ -72,3 +72,7 @@ then apply the [ship replacement](sim-37-changes.tsv). See the
 For local weapon and docking frames use `--edition sim-38`. Apply the
 [16 changes](sim-38-changes.tsv) after sim-37 and use the
 [sim-38 installation procedure](sim-38.md#install).
+
+For sustained fire, cargo, sinking and split pine children use
+`--edition sim-39`. Apply [18 changes](sim-39-changes.tsv) after sim-38.
+Follow the [sim-39 installation procedure](sim-39.md#install).
