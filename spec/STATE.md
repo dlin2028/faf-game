@@ -15,7 +15,9 @@ The [independent rebuild](reproduction/sim-32.md) reproduced all
 6,276 generated files. The opt-in [sim-33 rebuild](reproduction/sim-33.md)
 adds 19 original images and preserves every earlier file. The opt-in
 [sim-34 rebuild](reproduction/sim-34.md) changes three models for seven
-observed names. Use the [declared inputs](reference/runtime-inputs.tsv)
+observed names. [Sim-35](reproduction/sim-35.md) corrects four XES0307
+beam controls. The remaining live totals are 917, 56, 103 and 0.
+Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
 identifier is an alias for a new map. Never add an original file

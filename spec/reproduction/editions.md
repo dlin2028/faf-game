@@ -53,3 +53,10 @@ the same defaults and exclusions. Read the sim-34 model changes in
 place of sim-32 and keep the three D11 inputs in the brief.
 Authenticate [all three replacements](sim-34-changes.tsv) after
 checking the complete sim-33 ledger. Use [these build instructions](sim-34.md).
+
+## Select the sim-35 ship
+
+Use the same positions for `--edition sim-35` in the assembler
+and installer. Keep all earlier installer tables and apply the
+[single ship change](sim-35-changes.tsv) after checking sim-34.
+Use the [sim-35 brief](sim-35.md) for generation.

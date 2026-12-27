@@ -15,7 +15,8 @@ function encodeNames(names) {
   return Buffer.from(names.join('\0') + '\0', 'ascii')
 }
 
-function inverseBind({ rest: [x,y,z], pitch, restRotation }) {
+function inverseBind({ rest: [x,y,z], pitch, restRotation, aft }) {
+  if (aft) restRotation = [0,0,-1,0]
   if (restRotation !== undefined) {
     if (!Array.isArray(restRotation) || restRotation.length !== 4 || !restRotation.every(Number.isFinite))
       throw RangeError('Invalid rest rotation')
@@ -35,7 +36,19 @@ function inverseBind({ rest: [x,y,z], pitch, restRotation }) {
   return [1,0,0,0, 0,c,-s,0, 0,s,c,0, -x,-c*y-s*z,s*y-c*z,1]
 }
 
-export function writeSCM({ bones }, { vertices, indices, skin }, count) {
+function rearPivot(path, bones, count) {
+  if (!bones.some(b => b.aft)) return
+  const turret = bones[3], barrel = bones[6]
+  if (path !== '/units/xes0307/xes0307_lod0.scm' || count !== 19 || bones.length !== 19 ||
+      !turret.aft || !barrel.aft || bones.some((b, i) => b.aft && (i !== 3 && i !== 6 || b.pitch || b.restRotation)) ||
+      turret.name !== 'Back_Turret' || turret.parent !== 0 || turret.rotation?.join() !== '0,0,-1,0' ||
+      barrel.name !== 'Back_Turret_Barrel' || barrel.parent !== 3 || barrel.rotation !== undefined)
+    throw Error('Invalid rear frame')
+  return turret.rest[2]
+}
+
+export function writeSCM({ bones, path }, { vertices, indices, skin }, count) {
+  const pivot = rearPivot(path, bones, count)
   const names = encodeNames(bones.slice(0, count).map(b => b.name))
   const B = align(64 + names.length)
   const V = B + count * 108
@@ -59,13 +72,21 @@ export function writeSCM({ bones }, { vertices, indices, skin }, count) {
     out.writeInt32LE(parent, start + 96)
     offset += name.length + 1
   }
+  let turned = 0
   for (let i = 0, at = V; i < vertices.length; i += 17, at += 68) {
-    floats(out, at, vertices.slice(i, i + 16))
     const bone = vertices[i + 16]
     if (!(bone >= 0 && bone < skin)) throw RangeError('Vertex outside bone palette')
     if (bones[bone].restRotation !== undefined) throw RangeError('Weighted compound control')
+    const values = vertices.slice(i, i + 16)
+    if (bones[bone].aft) {
+      for (const j of [0,2,3,5,6,8,9,11])
+        values[j] = (j === 2 ? 2 * pivot : 0) - Math.fround(values[j])
+      turned++
+    }
+    floats(out, at, values)
     out[at + 64] = bone
   }
+  if (pivot !== undefined && turned !== 684) throw Error('Changed rear geometry')
   let at = I
   for (const j of indices) {
     if (!(j >= 0 && j < N)) throw RangeError('Invalid triangle vertex')

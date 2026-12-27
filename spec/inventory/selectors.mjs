@@ -1,7 +1,7 @@
 import {fieldReads} from './field-reads.mjs'
 import { fields, qualify, qualifyT79 } from './selector-controls.mjs'
 import { qualifyT104 } from './creation.mjs'
-import { atlas, continuation, followups, sleeves, trials } from './edition.mjs'
+import { atlas, continuation, followups, hasCreationBindings, sleeves, trials } from './edition.mjs'
 import { byIndex, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const columns = 'model api arg rule kind selector index status'
@@ -483,7 +483,7 @@ export function selectors(table, { catalog, evidence, props }, edition) {
     attribute(actors, trial, series, failed, targets, established)
   }
   qualifyT79(table, actors, catalog, evidence, observe('T79', 'T79/a29-', 5))
-  if (edition === 'sim-34') qualifyT104(table, actors, catalog, evidence, observe('T104', 'T104/a29-', 7))
+  if (hasCreationBindings(edition)) qualifyT104(table, actors, catalog, evidence, observe('T104', 'T104/a29-', 7))
   observe('T07', 'T07/', 351)
   splitProps(table, catalog, props)
   for (const model of catalog.values()) {

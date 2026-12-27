@@ -255,7 +255,30 @@ function inverseBindFrame(position, orientation) {
 export function encodeMesh(mesh) {
   const { joints } = mesh
   const { offsets, end } = labelTable(joints, 64, 6)
+  const rear = joints.flatMap((r, i) => r[3] === 'aft' ? [i] : [])
+  if (rear.length) {
+    check(mesh.path === '/units/xes0307/xes0307_lod0.scm' && mesh.detail === 0 &&
+      joints.length === 19 && rear.join() === '3,6', 'Invalid aft pair')
+    const match = (i, name, parent, q) => {
+      const joint = joints[i]
+      check(joint[0] === name && joint[1] === parent &&
+        vector(joint[5], 4).every((x, j) => x === q[j]), 'Invalid aft joint')
+    }
+    match(3, 'Back_Turret', 0, [0,0,-1,0])
+    match(6, 'Back_Turret_Barrel', 3, [1,0,0,0])
+  }
   const { vertices, indices, palette } = tessellate(mesh)
+  if (rear.length) {
+    const affected = vertices.filter(r => rear.includes(r.joint))
+    check(affected.length === 684, 'Changed aft surface')
+    const pivot = vector(joints[3][2])[2]
+    for (const { values } of affected) {
+      for (let k = 0; k < 12; k += 3) {
+        values[k] = 0 - Math.fround(values[k])
+        values[k + 2] = (k === 0 ? pivot + pivot : 0) - Math.fround(values[k + 2])
+      }
+    }
+  }
   const v = end + 108 * joints.length
   const i = v + 68 * vertices.length
   const b = header(i + 2 * indices.length, 'MODL',
@@ -263,7 +286,7 @@ export function encodeMesh(mesh) {
 
   joints.forEach(([label, parent, rest, frame, local, rotation], j) => {
     check(Number.isInteger(parent) && (j === 0 ? parent === -1 : parent >= 0 && parent < j), 'Invalid parent')
-    const inverse = inverseBindFrame(vector(rest), frame)
+    const inverse = inverseBindFrame(vector(rest), frame === 'aft' ? [0,0,-1,0] : frame)
     const at = end + j * 108
     writeFloats(b, at, [...inverse, ...vector(local), ...vector(rotation, 4)])
     b.writeUInt32LE(offsets.get(label), at + 92)

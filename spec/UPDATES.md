@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+The [paired ship controls](changes/2026-12-27-aft-aim.md) enter the
+[opt-in sim-35 build](reproduction/sim-35.md). They restore 54 live
+updates and preserve damage in the active broadside test. Three
+short recordings still diverge at beat 5.
+
 The [seven creation bindings](changes/2026-12-27-creation-bindings.md)
 add an explicit [sim-34 edition](reproduction/sim-34.md).
 The [revision 3 contract](FAF3840.md) maintains the historical defaults

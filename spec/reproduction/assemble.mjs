@@ -179,7 +179,7 @@ export function selectEdition(current, options) {
   return options[1]
 }
 
-const d11Sizes = new Map([['sim-33', 2667240233], ['sim-34', 2667240325]])
+const d11Sizes = new Map([['sim-33', 2667240233], ['sim-34', 2667240325], ['sim-35', 2667240325]])
 const d11Source = 'fixtures/D11/textures-extra.tsv'
 const d11Promotions = 'fixtures/D11/textures-promotions.tsv'
 const d11 = new Map()

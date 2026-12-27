@@ -1,7 +1,7 @@
 [CmdletBinding(DefaultParameterSetName='Build')]
 param(
     [ValidateNotNullOrEmpty()][string]$Output,
-    [ValidateScript({ $_ -cin 'sim-32','sim-33','sim-34' })][string]$Edition = 'sim-32',
+    [ValidateScript({ $_ -cin 'sim-32','sim-33','sim-34','sim-35' })][string]$Edition = 'sim-32',
     [switch]$NativeLauncher,
     [switch]$LocalLauncher,
     [Parameter(ParameterSetName='Build')][ValidateNotNullOrEmpty()][string]$EngineBin,

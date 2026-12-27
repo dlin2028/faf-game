@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { profile } from '../spec/inventory/edition.mjs'
+import { hasCreationBindings, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
+import { beamControls, beamShip } from './model/beams.mjs'
 import { creationBindings } from './model/creation.mjs'
 import { rig } from './model/rig.mjs'
 import { launchControls } from './model/launch.mjs'
@@ -135,14 +136,16 @@ export function* designs(reference, edition = 'sim-32') {
     return actors.get(id)?.model ?? '/units/' + id + '/' + id + '_lod0.scm'
   }
   const replacements = new Map()
-  if (edition === 'sim-34') {
+  if (hasCreationBindings(edition)) {
     const recordings = Map.groupBy(clips.keys(), clipModel)
     for (const entry of compile(reference, edition).files) {
       const slots = creationSlots(entry)
-      if (!slots.length) continue
+      const paired = edition === 'sim-35' && entry.vpath === beamShip
+      if (!slots.length && !paired) continue
       const design = family(entry.vpath, entry.bone_count)
       const tracks = (recordings.get(entry.vpath) ?? []).flatMap(path => animate(design, path, true))
-      replacements.set(entry.vpath, creationBindings(launchControls(design), slots, tracks))
+      const base = launchControls(design)
+      replacements.set(entry.vpath, paired ? beamControls(base, entry, tracks) : creationBindings(base, slots, tracks))
     }
   }
   for (const [path, row] of files) {

@@ -57,6 +57,10 @@ export const expected = {
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
+export function hasCreationBindings(name) {
+  return name === 'sim-34' || name === 'sim-35'
+}
+
 export function profile(name = 'sim-32') {
   if (name === 'sim-32') return { name, desktop, expected, sha256 }
   if (name === 'sim-33') return {
@@ -65,7 +69,7 @@ export function profile(name = 'sim-32') {
     expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
     sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
   }
-  if (name === 'sim-34') {
+  if (hasCreationBindings(name)) {
     const parent = profile('sim-33')
     return {
       ...parent, name,
@@ -73,7 +77,7 @@ export function profile(name = 'sim-32') {
       sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
     }
   }
-  throw new Error('Expected sim-32, sim-33 or sim-34')
+  throw new Error('Expected sim-32, sim-33, sim-34 or sim-35')
 }
 
 export function selection(input) {

@@ -23,14 +23,16 @@ test('explicit edition selection keeps the historical handoff reproducible', () 
 
 test('sim-33 and sim-34 explicitly extend only the sim-32 brief', () => {
   assert.equal(selectEdition('sim-32', []), 'sim-32')
-  for (const n of [24, 30, 31, 32, 33, 34]) {
+  for (const n of [24, 30, 31, 32, 33, 34, 35]) {
     assert.equal(selectEdition('sim-32', ['--edition', 'sim-' + n]), 'sim-' + n)
   }
   assert.throws(() => selectEdition('sim-33', []))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-33']))
   assert.throws(() => selectEdition('sim-34', []))
+  assert.throws(() => selectEdition('sim-35', []))
+  assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-35']))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-34']))
-  for (const options of [['--edition', 'sim-35'], ['--edition', 'sim-033'],
+  for (const options of [['--edition', 'sim-36'], ['--edition', 'sim-033'],
     ['--edition', 'sim-33', '--edition', 'sim-32']]) {
     assert.throws(() => selectEdition('sim-32', options))
   }
