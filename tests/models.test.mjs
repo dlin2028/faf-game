@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { models } from '../generators/models.mjs'
 import { requiredContent } from '../tools/runtime.mjs'
+import { controls } from '../spec/reference/fixtures/T82/frame.mjs'
 
 const reference = process.env.FAF_REFERENCE || fileURLToPath(new URL('../spec/reference/',import.meta.url))
 const read = file => readFileSync(join(reference,file+'.tsv'),'utf8')
@@ -444,6 +445,14 @@ function verifyStationaryBeam(chain) {
   assert.equal(starts.length,27)
   assert.deepEqual(moves,[55,64,90,136].map(beat=>['t09',beat]))
 }
+
+test('the direct Cybran turret preserves every stationary beam measurement', () => {
+  const path='/units/url0001/url0001_lod0.scm'
+  const [,bytes]=models(reference,'sim-42').find(([name])=>name===path)
+  const chain=controls(bytes,7)
+  assert.equal(chain.length,3)
+  verifyStationaryBeam(chain)
+})
 
 function verifyConstruction({bones}) {
   const rows=read('fixtures/T30/primary')

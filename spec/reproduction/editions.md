@@ -84,3 +84,7 @@ after sim-39. Follow the [sim-40 installation procedure](sim-40.md#install).
 For carrier batteries, aircraft torpedo release and the submarine
 target use `--edition sim-41`. Apply [five model changes](sim-41-changes.tsv)
 after sim-40. Follow the [sim-41 installation procedure](sim-41.md#install).
+
+For commander weapons and gate launches use `--edition sim-42`.
+Apply [five model and four walk changes](sim-42-changes.tsv)
+after sim-41. Follow the [sim-42 installation procedure](sim-42.md#install).

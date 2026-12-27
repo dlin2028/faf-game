@@ -52,6 +52,7 @@ function rearPivot(path, bones, count) {
 export function writeSCM(design, { vertices, indices, skin }, count) {
   const { bones, path, linked } = design
   if (linked) checkFrames(design, count)
+  const socket = linked && (design.id === 'xsl0001' ? 19 : design.id === 'uel0001' ? 22 : -1)
   const pivot = linked && design.id === 'xes0307' ? -33.458824157714844 : rearPivot(path, bones, count)
   const names = encodeNames(bones.slice(0, count).map(b => b.name))
   const B = align(64 + names.length)
@@ -80,6 +81,7 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
   for (let i = 0, at = V; i < vertices.length; i += 17, at += 68) {
     const bone = vertices[i + 16]
     if (!(bone >= 0 && bone < skin)) throw RangeError('Vertex outside bone palette')
+    if (bone === socket) throw RangeError('Weighted missile socket')
     if (!linked && bones[bone].restRotation !== undefined) throw RangeError('Weighted compound control')
     const values = vertices.slice(i, i + 16)
     if (pivot !== undefined && (bone === 3 || bone === 6)) {

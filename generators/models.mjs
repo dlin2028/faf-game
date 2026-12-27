@@ -3,7 +3,7 @@ import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
 import { hasCreationBindings, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
-import { attachments, controlFrames } from './model/frames.mjs'
+import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { deployGunship, scoutDescent, surfaceGun } from './model/deployment.mjs'
 import { landing } from './model/shuttle.mjs'
@@ -123,7 +123,7 @@ export function* designs(reference, edition = 'sim-32') {
     const target = actor.model.split('/')[2]
     if (!scale.has(target) && scale.has(id)) scale.set(target, scale.get(id))
   }
-  const escorts = edition === 'sim-40' || edition === 'sim-41'
+  const escorts = usesEscorts(edition)
   const firing = escorts || edition === 'sim-39'
   const families = new Map()
   function family(path, n, main = true) {
@@ -168,10 +168,13 @@ export function* designs(reference, edition = 'sim-32') {
   }
   for (const [path, row] of clips) {
     const first = clipModel(path)
-    const design = family(first, 1)
+    const base = family(first, 1)
+    const commander = hasCommanderFrames(base.id,edition)
+    const design = commander ? attachments(base,edition) : base
     const frames = +row.frame_count
-    const torso = linked && path === '/units/uel0301/uel0301_awalk01.sca'
-      ? controlFrames('uel0301').get(3) : undefined
+    const torso = commander ? controlFrames(base.id,edition).get(base.torso)
+      : linked && path === '/units/uel0301/uel0301_awalk01.sca'
+        ? controlFrames('uel0301').get(3) : undefined
     let motion = (linked ? attachmentMotion(path, frames) : undefined)
       ?? animate(design, path, files.has(first), torso)
     if (escorts && path === '/units/ues0103/ues0103_a001.sca')

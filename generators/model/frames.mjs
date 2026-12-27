@@ -4,6 +4,8 @@ import { firingLayouts } from './firing.mjs'
 import { shuttle } from './shuttle.mjs'
 import { escorts } from './escorts.mjs'
 import { flightWeapons } from './flight.mjs'
+import { gateLaunch } from './gate.mjs'
+import { commanders } from './commanders.mjs'
 
 const round = Math.fround
 const identity = [1,0,0,0]
@@ -135,6 +137,8 @@ const layouts = new Map([
   ...firingLayouts,
   ...escorts,
   ...flightWeapons,
+  ...commanders,
+  ['urb0304',gateLaunch],
   ['xes0307', [destroyer, [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]]],
   ['ual0401', [headBeam, [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]]],
   ['url0402', [centerBeam, [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]]],
@@ -145,7 +149,9 @@ const layouts = new Map([
   ['xeb0204', [set => platform(set, true), [-1,0,1,1,1,1,1]]],
 ])
 
-const usesEscorts = edition => edition === 'sim-40' || edition === 'sim-41'
+const usesCommanderWeapons = edition => edition === 'sim-42'
+const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapons(edition)
+export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
   return id === 'uea0107' && usesEscorts(edition) ? shuttle : layouts.get(id)
@@ -164,6 +170,10 @@ export function controlFrames(id,edition) {
 
 const modelPath = id => '/units/' + id + '/' + id + '_lod0.scm'
 
+export function hasCommanderFrames(id,edition) {
+  return usesCommanderWeapons(edition) && commanders.has(id)
+}
+
 function splitPine(design) {
   const [root] = design.bones
   if (design.bones.length !== 1 || root.parent !== -1 || root.local.some(x => x !== 0))
@@ -180,9 +190,19 @@ export function attachments(design, edition = 'sim-38') {
   if (!layouts.has(id) || path !== modelPath(id)) return design
   if (firingLayouts.has(id) && !harbor) return design
   if (escorts.has(id) && !usesEscorts(edition)) return design
-  if (flightWeapons.has(id) && edition !== 'sim-41') return design
+  if (flightWeapons.has(id) && !usesFlightWeapons(edition)) return design
+  const commander = commanders.has(id)
+  if ((id === 'urb0304' || commander) && !usesCommanderWeapons(edition)) return design
   const frames = controlFrames(id,edition)
+  if (commander && design.bones.length !== layouts.get(id)[1].length)
+    throw Error('Invalid commander slot count on ' + id)
   const bones = []
+  const reserved = id === 'uel0001' ? [22] : id === 'xsl0001' ? [1,19] : []
+  for (const index of reserved) {
+    const point = design.bones[index]
+    if (point.name !== 'Lug'+index || point.parent !== 0 || design.bones.some(b => b.parent === index))
+      throw Error('Occupied mount on ' + id + ' at ' + index)
+  }
   for (const original of design.bones) {
     const placed = frames.get(original.i)
     if (placed && original.name !== placed.name && original.name !== 'Lug' + original.i)
@@ -190,6 +210,11 @@ export function attachments(design, edition = 'sim-38') {
     const bone = { ...original, ...placed }
     if (id === 'ues0302' && [7,9,38,39,40].includes(bone.i))
       reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
+    if (id === 'urb0304' && !placed) reparent(bone,bones[0])
+    if (commander && !placed && frames.has(bone.parent)) {
+      bone.rotation = pitch(original.pitch ?? 0)
+      reparent(bone,bones[bone.parent])
+    }
     if (id === 'uaa0310' && [13,14,15].includes(bone.i)) bone.parent = 0
     if (id === 'urs0201' && bone.i === 28) {
       bone.parent = 7

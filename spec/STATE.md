@@ -32,7 +32,11 @@ even when all scheduled reports agree.
 twelve more covering naval fire, sinking and aircraft pickup. All 133
 checks agree with the reference. [Sim-41](reproduction/sim-41.md)
 adds seven matching aircraft attacks and preserves 19 prior
-carrier cases. The 217 T114 differences remain.
+carrier cases. [Sim-42](reproduction/sim-42.md) brings the commander
+group from eight to thirteen exact recordings and fixes the oblique
+gate's 138 differing projectile updates. T114 retains 217 differing
+entries starting at beat 12. T03 and T07 still diverge at 62 and
+end early. The T04 techcheat input still diverges at 399.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

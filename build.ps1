@@ -1,7 +1,7 @@
 [CmdletBinding(DefaultParameterSetName='Build')]
 param(
     [ValidateNotNullOrEmpty()][string]$Output,
-    [ValidateScript({ $_ -cin 'sim-32','sim-33','sim-34','sim-35','sim-36','sim-37','sim-38','sim-39','sim-40','sim-41' })][string]$Edition = 'sim-32',
+    [ValidateScript({ $_ -cin 'sim-32','sim-33','sim-34','sim-35','sim-36','sim-37','sim-38','sim-39','sim-40','sim-41','sim-42' })][string]$Edition = 'sim-32',
     [switch]$NativeLauncher,
     [switch]$LocalLauncher,
     [Parameter(ParameterSetName='Build')][ValidateNotNullOrEmpty()][string]$EngineBin,
@@ -16,7 +16,7 @@ $selection = @('--edition',$Edition)
 if ($LocalLauncher -and $NativeLauncher) { throw 'Select one launcher profile.' }
 if ($LocalLauncher) { $selection += '--local-launcher' }
 if ($NativeLauncher) {
-    if ($Edition -cnotin 'sim-34','sim-36','sim-37','sim-38','sim-39','sim-40','sim-41') { throw 'The native launcher requires -Edition sim-34, sim-36, sim-37, sim-38, sim-39, sim-40 or sim-41.' }
+    if ($Edition -cnotin 'sim-34','sim-36','sim-37','sim-38','sim-39','sim-40','sim-41','sim-42') { throw 'The native launcher requires -Edition sim-34, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41 or sim-42.' }
     $selection += '--native-launcher'
 }
 $node = (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source

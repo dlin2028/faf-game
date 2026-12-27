@@ -253,6 +253,11 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['ual0001', [-1,0,0,0,1,1,1,1,2,3,0,6,8,9,5,11,5,15,6,0,12,13,14,17]],
+  ['uel0001', [-1,0,0,0,1,1,1,1,2,3,0,6,7,8,9,5,11,1,1,0,0,0,7,13,14,15,16,0,0]],
+  ['url0001', [-1,0,0,0,1,2,2,2,0,2,2,0,3,4,6,10,12,2,0,0,13,14,15,16]],
+  ['xsl0001', [-1,0,0,1,0,2,3,3,3,4,0,7,8,0,0,7,8,0,0,3,11,12,5,0,9]],
+  ['urb0304', [-1,0,0,0,0,0,2,2,0,0,3,3,0,0,4,4,0,0,0,0,0,0,0,0,0,6,7,10,11,14,15]],
   ['ues0203', [-1,0,0,2,3,3,0,0,0,0,0,0,3]],
   ['uaa0310', [-1,0,0,0,0,0,0,1,2,3,4,5,6,0,0,0,0,0,0,0,0,0,0,0,7,8,8,8,9,10,11,11,11,12]],
   ['ura0204', [-1,0,0,0,0,0,0,0,0,0,0]],
@@ -284,6 +289,28 @@ const linkedParents = new Map([
   ['xes0307', [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]],
 ])
 
+const linkedSelectors = new Map([
+  ['ual0001', {
+    1:'Torso', 6:'Right_Arm_B01', 11:'Right_Arm_B02', 15:'Right_Turret',
+    17:'Right_Turret_Barrel', 23:'Right_Turret_Muzzle',
+  }],
+  ['uel0001', {
+    1:'Torso', 2:'Right_Leg_B01', 3:'Left_Leg_B01', 4:'Head', 5:'Left_Arm_B01',
+    6:'Right_Arm_B01', 7:'Back_Upgrade_B01', 11:'Right_Arm_B02', 16:'Right_Arm_Barrel',
+    22:'Back_Upgrade_Muzzle', 26:'Right_Arm_Muzzle',
+  }],
+  ['url0001', {
+    2:'Torso', 7:'Center_Turret', 10:'Right_Arm_B01', 15:'Right_Turret', 22:'Turret_Muzzle_02',
+  }],
+  ['xsl0001', {
+    1:'Body', 3:'Torso', 8:'Right_Arm_B01', 12:'Right_Arm_B02', 19:'Back_Missle', 21:'Right_Turret_Muzzle',
+  }],
+  ['urb0304', {
+    25:'Gate01_Right_FX', 26:'Gate01_Left_FX', 27:'Gate02_Right_FX',
+    28:'Gate02_Left_FX', 29:'Gate03_Right_FX', 30:'Gate03_Left_FX',
+  }],
+])
+
 function linkedLayout({ path, detail, joints }) {
   const id = joints[0][0].toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
@@ -293,7 +320,9 @@ function linkedLayout({ path, detail, joints }) {
   if (!parents || !Array.isArray(joints[0][3])) return false
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
     joints[0][0] === (id === 'xss0302' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
-  for (const [index,[,parent,rest,frame,local,rotation]] of joints.entries()) {
+  const names = linkedSelectors.get(id)
+  for (const [index,[label,parent,rest,frame,local,rotation]] of joints.entries()) {
+    if (names?.[index]) check(label === names[index], 'Invalid linked selector')
     check(parent === parents[index], 'Invalid linked parent')
     const base = parent < 0 ? [0,0,0] : joints[parent][2]
     const q = parent < 0 ? [1,0,0,0] : joints[parent][3]
@@ -316,6 +345,7 @@ export function encodeMesh(mesh) {
   const { joints } = mesh
   const { offsets, end } = labelTable(joints, 64, 6)
   const linked = linkedLayout(mesh)
+  const missile = linked && ({ UEL0001: 22, XSL0001: 19 })[joints[0][0]]
   const linkedShip = linked && joints[0][0] === 'XES0307'
   const rear = joints.flatMap((r, i) => r[3] === 'aft' ? [i] : [])
   if (rear.length) {
@@ -356,6 +386,7 @@ export function encodeMesh(mesh) {
   })
   vertices.forEach(({ values, joint }, j) => {
     writeFloats(b, v + 68 * j, values)
+    check(joint !== missile, 'Weighted missile socket')
     check(linked || !Array.isArray(joints[joint][3]), 'Weighted compound control')
     b[v + 68 * j + 64] = joint
   })
