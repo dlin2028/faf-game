@@ -18,15 +18,17 @@ A Windows x64 real-time strategy game built on scfa-re. [FAF 3840 is the sole co
 | Exchange replays with FAF 3840 | **Partial** | [Both desktops played the other’s recordings](spec/reference/fixtures/L30/findings.md) in two mixed games. Eight headless playbacks agreed. As in the [earlier controls](spec/reference/fixtures/L29/findings.md), x64 still needed the original map. Standalone exchange remains unverified. |
 | Distribute the assembled game | **Unresolved** | The [US and California rights checklist](spec/reference/rights.md) lists third-party permissions that still need review. |
 
-![The field atlas showing Kestrel Reach with eight numbered starting positions](docs/field-atlas.png)
+![An Aeon commander lands on Solstice Spit at the start of a four-player skirmish](docs/commander-landing.png)
 
 ## Start a match
 
 If you have a private installation, open `Maps.cmd` in that folder. The default build places it in `out\faf-game`. Choose a field, leave **Local skirmish** selected and use **Quick play**. For a direct two-player start, open `Play.cmd` for Relay Plain.
 
-For more control, choose **Custom skirmish**. Pick **You** in a starting row, add one or more opponents, and check the colors and numbers against the preview. On Evening Locks the top row is start 8. The printed numbers identify positions on the field. Use the other tabs for victory, unit limits, sharing and AI settings. A blank seed lets the engine choose.
+![The field atlas showing Kestrel Reach with eight numbered starting positions](docs/field-atlas.png)
 
-![Custom skirmish with the player at start four on Evening Locks](docs/skirmish.png)
+For more control, choose **Custom skirmish**. Pick **You** in a starting row and add one or more opponents. Match the colored numbers to the map preview to see where each player starts. Use the other tabs for victory, unit limits, sharing and AI settings. A blank seed lets the engine choose.
+
+![Custom skirmish on Solstice Spit with the player at start 1 and three AI opponents](docs/skirmish.png)
 
 The field picker uses Windows desktop PowerShell or PowerShell 7 with WPF and requires that local scripts can run. The direct launcher uses the native client. The client uses Direct3D 12. This development build runs without audio.
 
