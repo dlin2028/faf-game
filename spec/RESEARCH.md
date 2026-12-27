@@ -8,33 +8,30 @@ Write the exact fixture and admission criteria before running it.
 
 ## 1. What do the original multiplayer maps supply?
 
-**M1 · Does private map-only playback predict a live session?** The
-[four L29 files](reference/fixtures/L29/findings.md) reproduce L27.
-Either the independent data suffice in both live roles or the desktop,
-live timing or another dependency changes the start. Use the
-[L30 desktop checks](reference/fixtures/L30/desktop.md) and the two
-[local roles](reference/fixtures/L30/README.md). Predict the same
-paired checks and both results at each seat through the actual end.
-Stop on invalid roles, undeclared reads, unsafe resource levels or a
-new fault. Falsify a live success by cross-reading the opposite
-writer in both configurations. Preserve the original map limitation.
+**M1 · Can a desktop replay qualify without the recorded warnings?**
+[Both local roles](reference/fixtures/L30/findings.md) reproduced
+the earlier [reader results](reference/fixtures/L29/findings.md)
+with one original field. One preflight missed a texture fault.
+Separate missing required textures, optional probes with a valid
+fallback and receiver timing. Confirm positive use in the reference
+before adding a path. Test each affected recording on an isolated
+candidate with unchanged simulation inputs. Predict the same results,
+no missing required texture and no new fault. Stop before a live game
+on an unresolved preflight. Check every log with a second parser.
 
-**M2 · Does the map-only result transfer?** T02 had 54 original
-launches and five distinct startup checks. L29 covers one map,
-two human seats and one stationary order. Other maps or rosters may
-introduce independent prop, unit, script or lookup effects. The [T89 protocol](reference/fixtures/T89/README.md) selects one
-case per class. All 54 recordings verified. SCMP_001 differed on
-55–63 with both checks equal. The [isolations](reference/fixtures/T89/isolate.md)
-reproduced every change on SCMP_001 with the T29 group and child models. Follow the [predeclared
-predictions](reference/fixtures/T89/transfer.md). Compare a reference reader with sim-32 and only the
-single original field using identical focus. Predict exact state
-and scheduled checks on simple cases if the map is sufficient there.
-A failure grouped by provider read or actor is an alternative.
-Keep the rest as independent observations. Stop at the first new
-class of failure and qualify the reference before attributing it.
-Test predictions on a held-out field or seed. No stock art, map
-scripts, arrangements, placements or terrain samples may enter the
-implementation.
+**M2 · Does the map-only result transfer?** The [T89 survey](reference/fixtures/T89/survey.md)
+reproduced the predicted onset and count for every start. The five
+[pilot substitutions](reference/fixtures/T89/findings.md) isolated
+the effect on this build. A new seed, roster or authored site is
+still an independent test. Start with M2a.
+
+**M2a · Does a split predict the onset?** The [T91 historical joins](reference/fixtures/T91/README.md)
+implicate a prop update before construction and payment. Move one
+authored quiet split from 100 to 113. A corresponding move of the
+first difference supports an event dependency. A fixed onset or
+an earlier actor change rejects it. Test the deletion and payment
+order separately with a reserved family. Stop at a failed control
+or the first contrary result. Never recover original arrangements.
 
 **M3 · Which independent map features can alter initialization?**
 The 54 Atlas maps ran and failed to reproduce stock initial states.
@@ -74,13 +71,15 @@ release. Never ship a stationary substitute for required motion.
 
 ## 3. Do the recording and settings results hold?
 
-**R1 · Producer timing.** T69 points to reports queued across a live
-boundary. A competing explanation is that a barrier changes gameplay.
-Reopen T73 against T71 through all shared live beats. Predict no
-earlier differences, every army outcome and exactly the scheduled
-reports. Stop promotion on any extra, missing, different or unverified
-sample. Use the second independent report scanner and compare
-ordinary T81 and T86 runs separately.
+**R1 · Producer timing.** [T73](reference/fixtures/T73/findings.md)
+placed 12,344 reports correctly in full-capacity games. The changed
+server executable and the option are confounded. A narrower falsifier
+uses the same private executable with the option off on an earlier
+missing and an earlier extra case. One late report would reject an
+unconditional build fix. An unchanged end and equal live streams
+are required even with complete reports. Stop on a gameplay change
+or failed admission. Keep the independent raw scanner as a second
+check. No release or peer protocol change follows from this test.
 
 **R2 · Version or nondeterminism.** Compare T81 with T71 and T86 with
 T81. Within one edition expect an unchanged state stream during

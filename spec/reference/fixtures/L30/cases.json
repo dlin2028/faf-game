@@ -1,0 +1,316 @@
+[
+  {
+    "x64": "host",
+    "paired": {
+      "version": 3840,
+      "seed": 52896526,
+      "end": 259,
+      "advances": 268,
+      "reorderedTables": 6,
+      "host": {
+        "bytes": 12462,
+        "sha256": "66ba7861b3c773c577b40fa995d839182db971192d165c0f8701c1681cfe53dd",
+        "headerSha256": "1759fac4f932cac6c6f5680e0ec835856a82bcd18aaabc9c92f4f5f15a58d435"
+      },
+      "guest": {
+        "bytes": 12462,
+        "sha256": "8e0d64a60f2f9caee01a7da2c3d0bc2658e03c8908307587c338dd787393e212",
+        "headerSha256": "d3af2db36cf5efae3619b85fecf849c9b3e9bd502b3ee6164d515c0fed474feb"
+      },
+      "commandsSha256": "82567f57df2cd5938c2f315db7dfc8f92561d61c8a16828c8314bbbcbda74df1",
+      "order": {
+        "source": 0,
+        "priorAdvances": 104
+      },
+      "reports": [
+        {
+          "beat": 0,
+          "digest": "ebbdf7577758ae7bc9a86cf15132d8fc",
+          "positions": [
+            0,
+            0
+          ]
+        },
+        {
+          "beat": 50,
+          "digest": "852efa0b42000400f123560a1be7305a",
+          "positions": [
+            50,
+            52
+          ]
+        },
+        {
+          "beat": 100,
+          "digest": "cbfa6b668c1866ef58267061c4edb570",
+          "positions": [
+            102,
+            104
+          ]
+        },
+        {
+          "beat": 150,
+          "digest": "bf01f315a32694c786d8cdc174beebea",
+          "positions": [
+            151,
+            154
+          ]
+        },
+        {
+          "beat": 200,
+          "digest": "6a81b51b998ba79866a6c9ab4c0ce1da",
+          "positions": [
+            200,
+            204
+          ]
+        },
+        {
+          "beat": 250,
+          "digest": "ecbda4ba7841d3497aba0d9510c27fc8",
+          "positions": [
+            250,
+            254
+          ]
+        }
+      ],
+      "playbackAuthorized": false
+    },
+    "live": {
+      "host": {
+        "udpAny": false,
+        "moveWarnings": 5
+      },
+      "guest": {
+        "udpAny": true,
+        "moveWarnings": 3
+      }
+    },
+    "reader": {
+      "host": {
+        "result": {
+          "lastBeat": 259,
+          "readerBeats": 262,
+          "frames": 262,
+          "syncBytes": 67244,
+          "players": [
+            {
+              "army": 1,
+              "result": "defeat -10",
+              "beat": 177
+            },
+            {
+              "army": 2,
+              "result": "victory 10",
+              "beat": 229
+            }
+          ]
+        },
+        "hashes": {
+          "state.txt": "91e2fbe2fa757978c05ef73d1e959755f7feaccf0f1cbaf12ccf0e38f62b15f4",
+          "ticks.txt": "e5b0d2c8856234fe55be2d38086d92f4bad4ee43646827a11bcd4cd3caa2dea5",
+          "sync.bin": "416fe4ffef54f2b57a15c7ca15a91b255a74ffacb3b9f7d5a1b27cc66dcc9c4f",
+          "lanes.csv": "c3a5dbf74b9ef160615ea3f79b461f5224c0bc224b010fb221d025965841d315"
+        }
+      },
+      "guest": {
+        "result": {
+          "lastBeat": 259,
+          "readerBeats": 262,
+          "frames": 262,
+          "syncBytes": 67244,
+          "players": [
+            {
+              "army": 1,
+              "result": "defeat -10",
+              "beat": 177
+            },
+            {
+              "army": 2,
+              "result": "victory 10",
+              "beat": 229
+            }
+          ]
+        },
+        "hashes": {
+          "state.txt": "91e2fbe2fa757978c05ef73d1e959755f7feaccf0f1cbaf12ccf0e38f62b15f4",
+          "ticks.txt": "e5b0d2c8856234fe55be2d38086d92f4bad4ee43646827a11bcd4cd3caa2dea5",
+          "sync.bin": "416fe4ffef54f2b57a15c7ca15a91b255a74ffacb3b9f7d5a1b27cc66dcc9c4f",
+          "lanes.csv": "c3a5dbf74b9ef160615ea3f79b461f5224c0bc224b010fb221d025965841d315"
+        }
+      }
+    },
+    "desktop": {
+      "installed": {
+        "source": "host",
+        "moveWarnings": 3,
+        "score": true,
+        "endEvents": 2,
+        "exit": 0,
+        "lastSeconds": 26
+      },
+      "x64": {
+        "source": "guest",
+        "moveWarnings": 5,
+        "score": true,
+        "endEvents": 2,
+        "exit": 0
+      }
+    }
+  },
+  {
+    "x64": "guest",
+    "paired": {
+      "version": 3840,
+      "seed": 161467644,
+      "end": 255,
+      "advances": 264,
+      "reorderedTables": 6,
+      "host": {
+        "bytes": 12402,
+        "sha256": "a3a06f140c18633439f1bd8ae8bd6e1aac7ffe7858bd6108089000e411644265",
+        "headerSha256": "bb205596e97aa1d74cafe1ef226f1ded65b2f4158a059ec9341f9dac01edf6ec"
+      },
+      "guest": {
+        "bytes": 12402,
+        "sha256": "0a2a552dfe7873b76b223d9aa7585fbf924ca72a4f4eefdf967dba80a17b4dec",
+        "headerSha256": "3db5e4143d44adcd5071648603c398c08b4f94639cfa3a101171c612ec1b7365"
+      },
+      "commandsSha256": "65ed31897354105a18eed13621a6a716482c297b640f745baf4c67d2778d98f9",
+      "order": {
+        "source": 1,
+        "priorAdvances": 98
+      },
+      "reports": [
+        {
+          "beat": 0,
+          "digest": "ebbdf7577758ae7bc9a86cf15132d8fc",
+          "positions": [
+            0,
+            0
+          ]
+        },
+        {
+          "beat": 50,
+          "digest": "18e7e25f6f7539e55fa4a246d776b0ab",
+          "positions": [
+            55,
+            50
+          ]
+        },
+        {
+          "beat": 100,
+          "digest": "9bd5d4178611422bf93c1a8d7ca18bf1",
+          "positions": [
+            104,
+            100
+          ]
+        },
+        {
+          "beat": 150,
+          "digest": "95b26bb01bb0d2041f49c7f5284e86e5",
+          "positions": [
+            154,
+            150
+          ]
+        },
+        {
+          "beat": 200,
+          "digest": "1abb638506ed66ce1c44f7a26f82324a",
+          "positions": [
+            202,
+            200
+          ]
+        },
+        {
+          "beat": 250,
+          "digest": "a0760b03fa36607ee0bb9a5c6c5d8279",
+          "positions": [
+            254,
+            250
+          ]
+        }
+      ],
+      "playbackAuthorized": false
+    },
+    "live": {
+      "host": {
+        "udpAny": true,
+        "moveWarnings": 3
+      },
+      "guest": {
+        "udpAny": false,
+        "moveWarnings": 5
+      }
+    },
+    "reader": {
+      "host": {
+        "result": {
+          "lastBeat": 255,
+          "readerBeats": 258,
+          "frames": 258,
+          "syncBytes": 67750,
+          "players": [
+            {
+              "army": 1,
+              "result": "victory 10",
+              "beat": 225
+            },
+            {
+              "army": 2,
+              "result": "defeat -10",
+              "beat": 173
+            }
+          ]
+        },
+        "hashes": {
+          "state.txt": "52d69bf282f9c8374c767dba7550b92f850b82a3d621919a00436f1d67be198f",
+          "ticks.txt": "bc2c259be809722ea56a97a201555cdd6337ae6699d8a2d3d8c93b443f38fa57",
+          "sync.bin": "6e8836d56b4fd7cf292a1f4c69da02c5c7e21aa07e563ff19f97f6836d0223f5",
+          "lanes.csv": "51a2353333020ec8aa80f62be1a548cb40401b3bf18ee9baf26e21d97208b4a1"
+        }
+      },
+      "guest": {
+        "result": {
+          "lastBeat": 255,
+          "readerBeats": 258,
+          "frames": 258,
+          "syncBytes": 67750,
+          "players": [
+            {
+              "army": 1,
+              "result": "victory 10",
+              "beat": 225
+            },
+            {
+              "army": 2,
+              "result": "defeat -10",
+              "beat": 173
+            }
+          ]
+        },
+        "hashes": {
+          "state.txt": "52d69bf282f9c8374c767dba7550b92f850b82a3d621919a00436f1d67be198f",
+          "ticks.txt": "bc2c259be809722ea56a97a201555cdd6337ae6699d8a2d3d8c93b443f38fa57",
+          "sync.bin": "6e8836d56b4fd7cf292a1f4c69da02c5c7e21aa07e563ff19f97f6836d0223f5",
+          "lanes.csv": "51a2353333020ec8aa80f62be1a548cb40401b3bf18ee9baf26e21d97208b4a1"
+        }
+      }
+    },
+    "desktop": {
+      "installed": {
+        "source": "guest",
+        "moveWarnings": 3,
+        "score": true,
+        "endEvents": 2,
+        "exit": 0,
+        "lastSeconds": 25
+      },
+      "x64": {
+        "source": "host",
+        "moveWarnings": 5,
+        "score": true,
+        "endEvents": 2,
+        "exit": 0
+      }
+    }
+  }
+]

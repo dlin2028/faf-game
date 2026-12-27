@@ -1,8 +1,10 @@
 # Implementation handoff after revision 2
 
-This addendum records the playable private provider and the acceptance evidence as of 26 December 2026. Keep the [revision 2 baseline](SPEC.md) intact. Use the more specific instructions below for later observations. Use the [current goal and acceptance criteria](GOAL.md). The [FAF 3840 scope change](changes/2026-12-26-faf-3840.md) retires experiments with the separate retail client.
+This addendum records the playable private provider and the acceptance evidence as of 27 December 2026. Keep the [revision 2 baseline](SPEC.md) intact. Use the more specific instructions below for later observations. Use the [current goal and acceptance criteria](GOAL.md). The [FAF 3840 scope change](changes/2026-12-26-faf-3840.md) retires experiments with the separate retail client.
 
 **The data for the independent game can be reconstructed without the original installation. A developer still cannot reproduce all FAF 3840 behavior from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. The [sim-30](reproduction/current.md), [sim-31](reproduction/sim-31.md) and [sim-32](reproduction/sim-32.md) rebuilds each reproduced all 6,276 files and verified an installation with the same 191 external inputs. Keep each result tied to its tested build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
+
+For the current research handoff see [STATE.md](STATE.md). The [T73 comparison](reference/fixtures/T73/findings.md) covers private producer timing on sim-30. [T89](reference/fixtures/T89/survey.md) covers all 54 short original-map starts, including five [isolation tests](reference/fixtures/T89/findings.md). [L30](reference/fixtures/L30/findings.md) records the two mixed local roles and the missed desktop fault. [T91](reference/fixtures/T91/README.md) distinguishes prop updates, inventory changes and payment. These observations do not change the installed provider.
 
 ## Build the independent provider
 
@@ -63,7 +65,7 @@ The [controller test](reference/fixtures/T90/README.md) separates held animation
 
 ### Lobby and recording corrections
 
-[L29](reference/fixtures/L29/findings.md) reproduced all four L27 recordings in sim-32 with the single original map folder. The [live follow-up](reference/fixtures/L30/README.md) keeps that dependency explicit. These tests use private profiles.
+[L29](reference/fixtures/L29/findings.md) reproduced all four L27 recordings in sim-32 with the single original map folder. The [live follow-up](reference/fixtures/L30/findings.md) finished both roles with the same dependency and unresolved desktop warnings. These tests use private profiles.
 
 * Target an unmodified FAF 3840 installation with original game data. The [private LAN procedure](reference/fixtures/L04/README.md) takes the scenario folder for hosting. Supply the full virtual scenario filename to the independent map shortcut. This corrects the older [direct launch note](reference/direct.md).
 * Use two matching installations for [the loopback control](reference/fixtures/L04/README.md). Require actual admission, ordinary commands, an agreed end, results and both unedited recordings. Follow [timing](reference/fixtures/L04/timing.md) for the terminal statistics sample. The sample can precede game end. It is neither a replacement for the end event nor a sufficient replay bound.

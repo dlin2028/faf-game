@@ -1,5 +1,8 @@
 # L30 · Private mixed games with one original map
 
+Read the [results and desktop qualification gaps](findings.md)
+alongside this protocol. Keep both original preflights.
+
 The [L29 reader comparison](../L29/README.md) reached both results
 with all four recordings. Test whether the same independent content
 works during both live roles. This is a controlled use of the original

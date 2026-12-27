@@ -1,5 +1,8 @@
 # T89 · Transfer across the five T02 startup classes
 
+See the [54 starts](survey.md), [pilot substitutions](findings.md),
+[shutdown comparisons](tails.md) and [read corrections](reads.md).
+
 The first miss has an [isolation protocol](isolate.md) and a
 [conditional expansion plan](transfer.md).
 

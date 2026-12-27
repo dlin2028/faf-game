@@ -33,29 +33,35 @@ FAF packages and independent content have distinct provenance.
   group is the [first recording](reference/fixtures/T87/README.md)
   with 971. None of the T83, T84 or T88 diagnostics qualified for a
   release. Do not promote reduced distance or an equal final digest.
-* Prioritize isolating the original-map dependency. The [L27](reference/fixtures/L27/findings.md)
-  matches used original data on both seats. The [L29 reader test](reference/fixtures/L29/findings.md)
-  uses sim-32 with the original SCMP_012 folder as its only additional
-  game data. Four files matched the reference reader. The question
-  behind [L30](reference/fixtures/L30/README.md) is whether that
-  narrower configuration also works live. Keep this separate from
-  standalone play and from service verification.
-* [T71](reference/fixtures/T71/findings.md) is the last reviewed
-  complete standard Atlas series. Preserve its missing and extra
-  reports. The [producer barrier](reference/fixtures/T69/findings.md)
-  is an experiment. Keep normal recording and verification unchanged.
+* [L30](reference/fixtures/L30/findings.md) reached both results
+  locally against a regular FAF 3840 peer in each role. As in the
+  [L29 playback](reference/fixtures/L29/findings.md), sim-32 required
+  original SCMP_012. One preflight missed a texture fault. Requalify
+  the desktop before further live trials. Keep service acceptance open.
+* [T71](reference/fixtures/T71/findings.md) remains the last reviewed
+  complete standard Atlas series. All 54 [private T73 recordings](reference/fixtures/T73/findings.md)
+  passed with the same results. Keep the ten T71 rejections visible.
+  The [producer option](reference/fixtures/T69/findings.md) still
+  requires a separate build and applies to local recording.
+* [T89](reference/fixtures/T89/survey.md) preserved all 108 scheduled
+  checks with the original maps. Only 19 starts matched all 76 live
+  states. The five [pilots](reference/fixtures/T89/findings.md)
+  isolate group and child model effects. Use [T91](reference/fixtures/T91/README.md)
+  to separate prop changes from later erasure, payment and gameplay.
 
 ## Active investigations at this checkpoint
 
 | ID | Scope and owner | Resume rule |
 | --- | --- | --- |
 | T67 | Private settings-pair assessor | Preserve all segments, held cases and controls. Reconcile the full 5,214-case plan before summarizing. |
-| T73 | Local producer comparison on sim-30 | Allow all eight groups to close. Reopen every recording against T71, including timing, state, outcome and report placement. |
+| [T73](reference/fixtures/T73/independent-check.md) | Closed producer comparison on sim-30 | All 108 recordings reopened. Preserve the ordinary arm. A within-build comparison remains open. |
 | [T81](reference/fixtures/T81/README.md) | Standard sim-31 series | Compare with T71. Keep every queued group under its existing worker. |
-| [T86](reference/fixtures/T86/README.md) | Standard sim-32 series | Compare each field only after its T81 predecessor closes. Schedule unowned groups once resources allow. |
-| [L29](reference/fixtures/L29/findings.md) and [L30](reference/fixtures/L30/README.md) | Map-dependent replays and local desktop pair | L29 evidence verified. Two x64 desktop playbacks qualified for L30. Check active desktop ownership and memory before either live role. |
-| [T89](reference/fixtures/T89/README.md) | sim-32 on each pinned T02 field | SCMP_001 confirmed the group and child effect. Check SCMP_033 before expanding. |
-| [T90](reference/fixtures/T90/README.md) | Controller binding | Offline predictions only. Coordinate a separate synthetic fixture before a native test. |
+| [T86](reference/fixtures/T86/README.md) | Standard sim-32 series | All groups have owners. Compare after T81 closes. |
+| [L30](reference/fixtures/L30/findings.md) | Closed mixed pair, desktop faults open | Verify actual use before specifying independent rendering inputs. Preserve the first preflight. |
+| [T89](reference/fixtures/T89/survey.md) | All pairs reviewed | Keep R and M separate, including historical path prefixes, repeated mappings and shutdown rows. |
+| [T90](reference/fixtures/T90/README.md) | Controller binding | Verify the revised clock and every first arm before opening the reserve. |
+| [T91](reference/fixtures/T91/README.md) | Authored split experiment | Verify intact controls before varying event time. Stop at the first failed prediction. |
+| M3 | Independent field features | Eighteen capped trials reviewed. Preserve the held comparison and test navigation separately. |
 
 This table names investigations. Current attempt ownership, paths,
 receipts, process handles and resource readings belong to the private
