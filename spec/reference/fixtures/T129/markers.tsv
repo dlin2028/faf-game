@@ -1,0 +1,5 @@
+base	changed	originalCalls	changedCalls	differentRows	liveDifferences	tailDifferences	firstTick	lastTick	changedField	bothResults
+EE18-00	EE18-33	4617	4617	216	216	0	55	199	position	true
+DD63-00	DD63-33	4566	4566	216	216	0	55	193	position	true
+U-00	U-33	4566	4566	216	216	0	55	189	position	true
+U-00	U-I16	4566	4566	432	432	0	55	189	position	true

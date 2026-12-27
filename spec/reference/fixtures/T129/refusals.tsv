@@ -1,0 +1,73 @@
+control	rejected
+wrong reporter	yes
+unrecognized command	yes
+replaced report digest	yes
+changed beat	yes
+false authority	yes
+swapped seed	yes
+changed player	yes
+wrong typed setting	yes
+truncated report	yes
+lost check report	yes
+duplicated report	yes
+misplaced startup check	yes
+late delivery	yes
+invented match result	yes
+lost tail	yes
+repeated live row	yes
+changed state 0	yes
+changed state 233	yes
+changed state 234	yes
+changed state 244	yes
+removed traceback	yes
+suppressed build warning	yes
+new engine warning	yes
+missing save data	yes
+extra field read	yes
+omitted commander model	yes
+silent observer	yes
+missing phases	yes
+unmeasured slot	yes
+duplicate installation	yes
+missing actual calls	yes
+round trip lost nil	yes
+changed actor	yes
+wrong method	yes
+wrong tick	yes
+malformed field	yes
+argument count	yes
+trailing nil loss	yes
+false return	yes
+return arity	yes
+invalid coordinate shape	yes
+out-of-order call	yes
+dropped return	yes
+caller refusal	yes
+over capacity	yes
+both rows changed army	yes
+legal tick changed	yes
+changed valid blueprint	yes
+changed valid location	yes
+changed boolean result	yes
+changed arity with valid shape	yes
+silent final pair loss	yes
+swapped slot	yes
+wrong receiver	yes
+missing phase	yes
+noncallable method	yes
+lost method	yes
+probe tick	yes
+receiver refusal	yes
+duplicate group	yes
+changed callable type	yes
+disappearing actor	yes
+actor real input	yes
+tick real input	yes
+invalid field real input	yes
+arity real input	yes
+order real input	yes
+incomplete real observer	yes
+silent real observer	yes
+changed receiver real observer	yes
+changed return real input	yes
+changed actor and return	yes
