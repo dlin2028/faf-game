@@ -23,7 +23,7 @@ unresolved preflight.
 reproduced the predicted onset and count for every start. The five
 [pilot substitutions](reference/fixtures/T89/findings.md) isolated
 the effect on this build. A new seed, roster or authored site is
-still an independent test. Start with M2a.
+still an independent test. Start with the family-wide experiment in M2a.
 
 **M2a · Which changed input reaches the check?**
 [T103](reference/fixtures/T103/findings.md) and [T105](reference/fixtures/T105/findings.md)
@@ -31,8 +31,12 @@ showed a reversal when removal 6 replaced 12. Hold the affected ID
 and schedule fixed. Vary one independent model property at a time
 on authored content. Does a metadata change alone affect the
 split and the removal, or must a model input affect simulation?
-Require the same lifetimes, action and inventory schedule. Stop
-on a clock change. Do not reconstruct a reference layout.
+[T108](reference/fixtures/T108/findings.md) rejected its timing prediction
+before testing an edit. Preserve that stop. [T134](reference/fixtures/T134/method.md)
+specifies a fresh recording and all 14 erasures. Require the same
+lifetimes, actions and inventory schedule in each arm. Keep every
+scheduled check blind until its prediction is sealed. Do not
+reconstruct a reference layout.
 
 **M3 · What does the initial state measure?**
 [T92](reference/fixtures/T92/findings.md) separates a remote water
@@ -81,16 +85,19 @@ check. No release or peer protocol change follows from this test.
 
 **R2 · Which UAA0203 change altered A29?**
 [T101](reference/fixtures/T101/findings.md) isolated the file and
-confirmed the reverse switch through 14,450. Separate the name
-from the authored rest point and parent. Verify the requesting
-actor and operation by 14,400 before inferring a mechanism.
+confirmed the reverse switch through 14,450. [T130](reference/fixtures/T130/findings.md)
+found five histories after varying the name, parent and point.
+[T133](reference/fixtures/T133/method.md) compares lookup timing to
+the check. Individual receiver, lifetime and actual effect or
+projectile creation need separate observations before inferring
+a mechanism.
 [T104](reference/fixtures/T104/findings.md) confirmed seven other
 names from [T100](reference/fixtures/T100/findings.md). Require both
 creation checks and actual consumer behavior for new bindings.
 [T113](reference/fixtures/T113/findings.md) and [T116](reference/fixtures/T116/findings.md)
 measured those actors. The later [ship split](reference/fixtures/T117/findings.md)
-is a different event on another background. Keep [T125](reference/fixtures/T125/method.md)
-separate from the earlier UAA0203 comparison.
+is a different event on another background. The [full ship games](reference/fixtures/T125/match-findings.md)
+confirmed that a name alone failed to reproduce the result.
 
 **R3 · Option interactions.** Let the T67 assessor finish the frozen
 pair schedule. Separate repeated setup or script failures from
@@ -100,11 +107,21 @@ another copy of this queue. [T118](reference/fixtures/T118/method.md)
 uses independent sim-34 starts on authored fields. Neither study can
 stand in for a full match at every setting.
 
+**R4 · Does the build fault interrupt useful work?** [T132](reference/fixtures/T132/findings.md)
+linked the reported operand type to a missing key. Preserve the
+original behavior. Use ordinary unit and construction observations
+to compare progress at the two affected homes with measured controls.
+Require owner, blueprint, site, tick and outcome. A missing structure
+alone cannot establish that an attempted order failed. A fabricated
+third coordinate would change the question.
+
 ## 4. What can establish real lobby interoperability?
 
 **P1 · Supported launch path.** [L28](reference/fixtures/L28/README.md) distinguishes automatic controller,
 ordinary custom mode and service pairing. [L39](reference/fixtures/L39/findings.md)
-compares recordings of local pairs offline. Verify a supported FAF 3840
+compares recordings of local pairs offline. [L43](reference/fixtures/L43/findings.md)
+compares a single recording across installations. Preserve its
+incomplete result on a forced stop. Verify a supported FAF 3840
 selection and eligible client path independently, with ordinary
 authorization intact. A signed-in approved service match has separate
 requirements under [S3 and S5](GOAL.md#acceptance-criteria). Until then
