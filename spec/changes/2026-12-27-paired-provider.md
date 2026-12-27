@@ -1,5 +1,8 @@
 # Build the paired beam controls as sim-35
 
+**Historical trial A failed the firing test.** Use the [corrected
+aft design](2026-12-27-aft-aim.md) for the public sim-35 build.
+
 The [single-mesh trial](2026-12-27-beam-pairs.md) restored 67 live
 updates on final1. Build that candidate as an experimental opt-in
 edition from sim-34. Keep the default at sim-32 and the existing
