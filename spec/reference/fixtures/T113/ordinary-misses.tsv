@@ -1,0 +1,12 @@
+trial	model	unit	api	arg	rule	type	selector	count
+05-birth-33	ura0104_lod0.scm	ura0104	cfunc_EntityIsValidBoneL	2	test	string	Front_Right_Leg03_B02	1
+05-birth-33	urs0201_lod0.scm	urs0201	cfunc_EntityIsValidBoneL	2	test	string	CannonBarrel_L	1
+05-birth-33	urs0201_lod0.scm	urs0201	cfunc_EntityIsValidBoneL	2	test	string	AA_Barrel_L02	1
+05-birth-33	xea0306_lod0.scm	xea0306	cfunc_EntityIsValidBoneL	2	test	string	AA_Turret03_Muzzle01	1
+05-birth-33	xea0306_lod0.scm	xea0306	cfunc_EntityIsValidBoneL	2	test	string	AA_Turret04_Muzzle01	1
+05-birth-33	xea0306_lod0.scm	xea0306	cfunc_EntityIsValidBoneL	2	test	string	AA_Turret01_Muzzle01	1
+05-birth-33	xea0306_lod0.scm	xea0306	cfunc_EntityIsValidBoneL	2	test	string	AA_Turret02_Muzzle01	1
+05-birth-33	urb0101_lod0.scm	urb0101	cfunc_EntityIsValidBoneL	2	test	string	Floatation	1
+05-birth-33	ueb0101_lod0.scm	ueb0101	cfunc_EntityIsValidBoneL	2	test	string	Floatation	2
+06-birth-34	urb0101_lod0.scm	urb0101	cfunc_EntityIsValidBoneL	2	test	string	Floatation	1
+06-birth-34	ueb0101_lod0.scm	ueb0101	cfunc_EntityIsValidBoneL	2	test	string	Floatation	2
