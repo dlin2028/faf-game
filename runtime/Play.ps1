@@ -6,8 +6,9 @@ param(
     [Parameter(ParameterSetName='Match')][ValidateNotNullOrEmpty()][string]$Rules,
     [Parameter(ParameterSetName='Match')][ValidateRange(1,2147483647)][int]$Seed,
     [Parameter(Mandatory,ParameterSetName='Replay')][string]$Replay,
-    [Parameter(Mandatory,ParameterSetName='Lobby')][ValidateRange(1,65535)][int]$AdapterPort,
-    [Parameter(ParameterSetName='Lobby')][ValidateRange(1,2)][int]$AutoSeat,
+    [Parameter(Mandatory,ParameterSetName='Lobby')][ValidateScript({ $_ -cmatch '^[1-9][0-9]{0,4}\z' -and [int]$_ -le 65535 })][string]$AdapterPort,
+    [Parameter(ParameterSetName='Lobby')][ValidateSet('1','2')][string]$AutoSeat,
+    [switch]$NativeNegotiation,
     [Parameter(Mandatory,ParameterSetName='LanHost')][ValidateRange(1024,65535)][int]$HostPort,
     [Parameter(Mandatory,ParameterSetName='LanJoin')][ValidateRange(1024,65535)][int]$JoinPort,
     [Parameter(ParameterSetName='LanJoin')][string]$PeerAddress = '127.0.0.1',
@@ -26,6 +27,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $mode = $PSCmdlet.ParameterSetName
+if ($PSBoundParameters.ContainsKey('NativeNegotiation') -and $mode -ne 'Lobby') { throw 'Native negotiation requires an adapter port.' }
 if ($Roster) {
     if ($Faction) { throw 'Use the roster to choose the human faction.' }
     $mode = 'Skirmish'
@@ -153,6 +155,7 @@ if ($CaptureFrames -and -not $TestTicks) { throw 'A capture requires a bounded t
 $launch = @()
 $bind = $null
 $features = @('/con','net_LobbyPeerFeatures=0;net_PeerFeatures=0')
+if ($NativeNegotiation) { $features = @() }
 if ($mode -eq 'Match') {
     $launch += @('/map',$scenario)
     if ($Faction) { $launch += @('/faction',"$Faction") }

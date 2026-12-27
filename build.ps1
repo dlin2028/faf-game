@@ -1,20 +1,33 @@
 [CmdletBinding(DefaultParameterSetName='Build')]
 param(
-    [string]$Output = (Join-Path $PSScriptRoot 'out\faf-game'),
-    [Parameter(ParameterSetName='Build')][string]$EngineBin = (Join-Path $PSScriptRoot '..\scfa-re\build\clang-x64-release\src'),
-    [Parameter(ParameterSetName='Build')][string]$FafData = (Join-Path $PSScriptRoot '..\faf\gamedata'),
+    [ValidateNotNullOrEmpty()][string]$Output,
+    [ValidateScript({ $_ -cin 'sim-32','sim-33','sim-34' })][string]$Edition = 'sim-32',
+    [switch]$NativeLauncher,
+    [Parameter(ParameterSetName='Build')][ValidateNotNullOrEmpty()][string]$EngineBin,
+    [Parameter(ParameterSetName='Build')][ValidateNotNullOrEmpty()][string]$FafData,
     [Parameter(Mandatory,ParameterSetName='Verify')][switch]$Verify
 )
 $ErrorActionPreference = 'Stop'
+if (!$Output) { $Output = Join-Path $PSScriptRoot 'out\faf-game' }
+if (!$EngineBin) { $EngineBin = Join-Path $PSScriptRoot '..\scfa-re\build\clang-x64-release\src' }
+if (!$FafData) { $FafData = Join-Path $PSScriptRoot '..\faf\gamedata' }
+$selection = @('--edition',$Edition)
+if ($NativeLauncher) {
+    if ($Edition -cne 'sim-34') { throw 'The native launcher requires -Edition sim-34.' }
+    $selection += '--native-launcher'
+}
 $node = (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source
-$major = & $node -p 'process.versions.node.split(".")[0]'
+$major = & $node -p 'parseInt(process.versions.node,10)'
 if ($LASTEXITCODE -ne 0 -or [int]$major -lt 24) { throw 'Use Node.js 24 or newer.' }
 & $node (Join-Path $PSScriptRoot 'spec\reference\audit.mjs')
 if ($LASTEXITCODE -ne 0) { throw 'Specification check failed.' }
 $tool = Join-Path $PSScriptRoot 'tools\package.mjs'
+$Output = $Output.Replace('\','/')
 if ($Verify) {
-    & $node $tool verify $Output
+    & $node $tool @selection verify $Output
 } else {
-    & $node $tool build $Output $EngineBin $FafData
+    $EngineBin = $EngineBin.Replace('\','/')
+    $FafData = $FafData.Replace('\','/')
+    & $node $tool @selection build $Output $EngineBin $FafData
 }
 if ($LASTEXITCODE -ne 0) { throw 'Package check failed.' }

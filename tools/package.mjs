@@ -19,7 +19,40 @@ const order = (a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0
 const describe = (path,buffer) => ({path,bytes:buffer.length,sha256:sha256(buffer)})
 const serialized = manifest => Buffer.from(JSON.stringify(manifest,null,2)+"\n")
 
-export async function generators(edition = "sim-32") {
+function checkLauncher(edition, enabled) {
+  requireFact(typeof enabled === "boolean" && (!enabled || edition === "sim-34"),
+    "Use --native-launcher only after --edition sim-34")
+}
+
+export function packageSelection(input) {
+  const { edition, args } = selection(input)
+  const nativeLauncher = args[0] === "--native-launcher"
+  if (nativeLauncher) args.shift()
+  requireFact(!args.includes("--native-launcher"), "Misplaced or repeated --native-launcher")
+  checkLauncher(edition, nativeLauncher)
+  return { edition, nativeLauncher, args }
+}
+
+export function playScript(source, nativeLauncher) {
+  requireFact(sha256(source) === "9c73bc09a85438df3939619b20a2741e54f09aa1979bbc6268edd45f253d51da",
+    "Changed native launcher source")
+  if (nativeLauncher) return source
+  const lines = source.toString("utf8").split("\n")
+  const previous = lines.filter(line => !line.includes("NativeNegotiation")).map(line => {
+    if (line.endsWith("]$AdapterPort,"))
+      return "    [Parameter(Mandatory,ParameterSetName='Lobby')][ValidateRange(1,65535)][int]$AdapterPort,"
+    if (line.endsWith("]$AutoSeat,"))
+      return "    [Parameter(ParameterSetName='Lobby')][ValidateRange(1,2)][int]$AutoSeat,"
+    return line
+  })
+  const historical = Buffer.from(previous.join("\n"))
+  requireFact(sha256(historical) === "7036014e323b9a102234be18b8c68af82e139b0637b60a0bb142004f588a96d0",
+    "Changed historical launcher")
+  return historical
+}
+
+export async function generators(edition = "sim-32", nativeLauncher = false) {
+  checkLauncher(edition, nativeLauncher)
   const ids = selectedTextures(edition)
   let supplement
   if (ids.includes("D11")) {
@@ -30,7 +63,8 @@ export async function generators(edition = "sim-32") {
   const { models } = await import("../generators/models.mjs")
   const { maps, scenarios, fieldDirectory } = await import("../generators/maps.mjs")
   const { skirmish } = await import("../generators/skirmish.mjs")
-  return { edition, textures:dir=>textures(dir,ids,supplement), models:dir=>models(dir,edition), maps, fieldDirectory, skirmish, scenarios:validateScenarios(scenarios) }
+  return { edition, nativeLauncher, textures:dir=>textures(dir,ids,supplement), models:dir=>models(dir,edition),
+    maps, fieldDirectory, skirmish, scenarios:validateScenarios(scenarios) }
 }
 
 function provider(recipe, write) {
@@ -59,7 +93,9 @@ function provider(recipe, write) {
   }
   requireFact(pending.size === 0,"Missing provider file " + pending.keys().next().value)
   for (const [path,file] of files) {
-    rows.push({...write(path,readFileSync(checkedFile(project,file))),source:"local",reference:file,revision})
+    const bytes = readFileSync(checkedFile(project,file))
+    const payload = path === "Play.ps1" ? playScript(bytes,recipe.nativeLauncher) : bytes
+    rows.push({...write(path,payload),source:"local",reference:file,revision})
   }
   rows.push({...write("init.lua",mountFile()),source:"local",reference:"tools/runtime.mjs",revision})
   return rows
@@ -111,11 +147,11 @@ export function assemble({output,engine,faf},recipe) {
 }
 
 if (import.meta.main) {
-  const { edition, args: [action,output,engine,faf,...extra] } = selection(process.argv.slice(2))
+  const { edition, nativeLauncher, args: [action,output,engine,faf,...extra] } = packageSelection(process.argv.slice(2))
   const install = action === "build" && engine && faf
   const recheck = action === "verify" && !engine && !faf
   requireFact((install || recheck) && output && !extra.length,"Use build <output> <engine-bin> <faf-data> or verify <installation>")
-  const recipe = await generators(edition)
+  const recipe = await generators(edition,nativeLauncher)
   const result = install ? assemble({output,engine,faf},recipe) : verify(output,recipe)
   console.log(install ? "Private installation created" : "Verified against the source specification")
   console.log(resolve(output))

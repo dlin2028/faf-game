@@ -31,7 +31,7 @@ if (Test-Path -LiteralPath $local) { throw 'Select a new synthetic test folder.'
 $runs=Join-Path $local 'faf-game\runs'
 $pin=(Get-FileHash -LiteralPath (Join-Path $folder 'manifest.json') -Algorithm SHA256).Hash.ToLowerInvariant()
 $moment=[DateTime]::new(2026,12,25,18,41,16,[DateTimeKind]::Local)
-function New-TestRecording($Id,$Map,$Age,$Mark,[string]$Version='3840',[string]$Revision='0001') {
+function New-TestRecording($Id,$Map,[int]$Age,$Mark,[string]$Version='3840',[string]$Revision='0001') {
     $dir=Join-Path $runs $Id
     $null=[IO.Directory]::CreateDirectory($dir)
     $file=Join-Path $dir 'game.scfareplay'
@@ -64,7 +64,8 @@ try {
     $null=New-TestRecording '20261225-180020-1234abcd' 'not_installed' 2 $pin
     $null=New-TestRecording '2-3-4-5' 'relay_plain' 3 $pin '3841'
     $null=New-TestRecording '2-3-4-6' 'relay_plain' 4 $pin '3840' '0002'
-    $null=New-TestRecording '2-3-4-7' 'relay_plain' -1 $pin
+    $headerOnly=New-TestRecording '2-3-4-7' 'relay_plain' -1 $pin
+    Confirm-Browser ((Get-Item -LiteralPath $headerOnly).Length -eq 91) 'header without commands'
     $null=New-TestRecording '2-3-4-8' '../relay_plain' 1 $pin
     $short=New-TestRecording '2-3-4-9' 'relay_plain' 1 $pin
     [IO.File]::WriteAllBytes($short,[byte[]]::new(12))
