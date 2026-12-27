@@ -1,0 +1,7 @@
+order	role	writer	consumer	live_states	live_checks	winner_team	builds	end	earlier_warnings	preferences	other_warnings	strict
+1	P-server	P	P	4124	83	2	184,69	4123	5	1	7	pass
+2	P-reader	P	P	4124	83	2	184,69	4123	7	1	7	pass
+3	I-server	I	I	4124	83	2	184,69	4123	5	1	7	pass
+4	I-reader	I	I	4124	83	2	184,69	4123	7	1	7	pass
+5	P-on-I	P	I	4124	83	2	184,69	4123	7	1	7	pass
+6	I-on-P	I	P	4124	83	2	184,69	4123	7	1	7	pass
