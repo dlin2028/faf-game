@@ -1,0 +1,6 @@
+test	unit	model	selector	reference_index	reference	generated_index	generated	classification
+final1	ues0202	/units/ues0202/ues0202_lod0.scm	Back_Turret02_Projectile03	24	hit	-	miss	measured
+final2	uaa0203	/units/uaa0203/uaa0203_lod0.scm	Turret_Muzzle04	10	hit	-	miss	measured
+final3	ura0104	/units/ura0104/ura0104_lod0.scm	Char02	4	hit	-	miss	measured
+final3	urs0201	/units/urs0201/urs0201_lod0.scm	AA_Barrel_L01	39	hit	-	miss	measured
+final4	xsl0303	/units/xsl0303/xsl0303_lod0.scm	Exhaust_Center	10	hit	-	miss	measured

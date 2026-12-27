@@ -1,0 +1,8 @@
+test	source	beat	prior_advances	digest
+final1	0	0	0	ebbdf7577758ae7bc9a86cf15132d8fc
+final1	0	50	64	0c1ea504f21085b5a63480e7a78a4fec
+final2	0	0	0	ebbdf7577758ae7bc9a86cf15132d8fc
+final2	0	50	64	cdd1e8eb1a5413bd6ce9f56495177ce4
+final3	0	0	0	ebbdf7577758ae7bc9a86cf15132d8fc
+final4	0	0	0	ebbdf7577758ae7bc9a86cf15132d8fc
+final4	0	50	64	75b3c7fc0319a4d4c06e2bee1372006d

@@ -1,0 +1,6 @@
+model	api	arg	rule	kind	selector	index	status	tests
+/units/ues0202/ues0202_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Back_Turret02_Projectile03	24	hit	final1
+/units/uaa0203/uaa0203_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Turret_Muzzle04	10	hit	final2
+/units/ura0104/ura0104_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Char02	4	hit	final3
+/units/urs0201/urs0201_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	AA_Barrel_L01	39	hit	final3
+/units/xsl0303/xsl0303_lod0.scm	cfunc_EntityIsValidBoneL	2	test	string	Exhaust_Center	10	hit	final4

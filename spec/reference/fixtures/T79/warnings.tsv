@@ -1,0 +1,10 @@
+first	last	selector	log_actor	method	caller
+1	6	Turret_Muzzle04	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+7	7	AA_Barrel_L01	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+8	13	Turret_Muzzle04	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+14	15	Back_Turret02_Projectile03	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+16	32	Turret_Muzzle04	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+33	33	Char02	-	CreateLightParticle	CreateFlash
+34	36	Turret_Muzzle04	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+37	38	Char02	-	CreateLightParticle	CreateFlash
+39	60	Exhaust_Center	xsl0303	CreateAttachedEmitter	CreateTerrainTypeEffects
