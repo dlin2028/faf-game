@@ -111,9 +111,10 @@ uses independent sim-34 starts on authored fields. Neither study can
 stand in for a full match at every setting.
 
 **R4 · Does the build fault interrupt useful work?** [T132](reference/fixtures/T132/findings.md)
-linked the reported operand type to a missing key. Preserve the
-original behavior. Use ordinary unit and construction observations
-to compare progress at the two affected homes with measured controls.
+linked the reported operand type to a missing key.
+[T135](reference/fixtures/T135/method.md) keeps the original
+behavior and compares order counts and construction progress
+at the two affected homes with measured controls.
 Require owner, blueprint, site, tick and outcome. A missing structure
 alone cannot establish that an attempted order failed. A fabricated
 third coordinate would change the question.
