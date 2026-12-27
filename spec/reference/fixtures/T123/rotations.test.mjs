@@ -93,6 +93,22 @@ test('a direct four-axis grid agrees on norm cutoffs and post-normalization equa
   }
 })
 
+test('both length limits keep their boundaries and discard the first out-of-range neighbors', () => {
+  for (const limit of [1e-4, 2**-22]) {
+    for (const center of [[1, f(Math.sqrt(limit)), 0, 0], [f(Math.sqrt(1 - limit)), 0, 0, 0]]) {
+      const box = center.map(x => interval(x, 1))
+      const literal = expand(box).filter(row => error(row.map(value)) <= limit)
+      assert(literal.length > 0 && literal.length < 81)
+      const accepted = [...lengths(box, limit)].flatMap(expand)
+      assert.deepEqual(accepted.map(String).sort(), literal.map(String).sort())
+      if (limit === 2**-22 && center[0] === 1) {
+        assert.equal(error(center), limit)
+        assert(accepted.some(row => same(row.map(value), center)))
+      }
+    }
+  }
+})
+
 test('a known synthetic pair survives every heading but fails after sign, order or arithmetic changes', () => {
   const j = 13700, a = helper(j, pitch), b = [f(Math.sqrt(1 - 21/256)), .25, -.0625, .125]
   const rows = distinct.map(({heading, key}) => ({heading, key, target: [predict(heading, pitch, a, b)]}))
