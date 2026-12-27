@@ -2,7 +2,7 @@
 
 This addendum records the playable private provider and the acceptance evidence as of 26 December 2026. Keep the [revision 2 baseline](SPEC.md) intact. Use the more specific instructions below for later observations. Use the [current goal and acceptance criteria](GOAL.md). The [FAF 3840 scope change](changes/2026-12-26-faf-3840.md) retires experiments with the separate retail client.
 
-**The data for the independent game can be reconstructed without the original installation. A developer still cannot reproduce all FAF 3840 behavior from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. The [sim-30](reproduction/current.md) and [sim-31](reproduction/sim-31.md) rebuilds each reproduced all 6,276 files and verified an installation with the same 191 external inputs. Keep each result tied to its tested build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
+**The data for the independent game can be reconstructed without the original installation. A developer still cannot reproduce all FAF 3840 behavior from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. The [sim-30](reproduction/current.md), [sim-31](reproduction/sim-31.md) and [sim-32](reproduction/sim-32.md) rebuilds each reproduced all 6,276 files and verified an installation with the same 191 external inputs. Keep each result tied to its tested build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
 
 ## Build the independent provider
 
@@ -50,6 +50,10 @@ The [two-model test](reference/fixtures/T74/findings.md) isolates the difference
 [Sim-31](changes/2026-12-26-launch-controls.md) changes six level-zero models. [T80](reference/fixtures/T80/findings.md) checks that installation against the original fixed scenarios. It restored 1,584 of 2,789 differing live updates. Final4 agreed in full twice. Three fields still diverge at beat 5. The [fresh Atlas plan](reference/fixtures/T81/README.md) compares full games on this build against the sim-30 series.
 
 [T82](reference/fixtures/T82/flight-findings.md) isolates the UAA0310 carrier. The selected K07 assembly restored 375 ordered updates across five placements and [all 3,508 earlier differences](reference/fixtures/T82/regression-findings.md) across 19 startup and attack cases. Use the [complete rest orientation rule](changes/2026-12-26-full-frame.md) for those two independent controls. Combined provider and ordinary peer checks remain separate.
+
+[Sim-32](reproduction/sim-32.md) combines those controls with the [five measured names](changes/2026-12-26-sim-32-inventory.md) and [transport hook relocation](changes/2026-12-26-effect-names.md). In [T85](reference/fixtures/T85/ordinary-findings.md) all earlier live matches stayed exact and 75 more matched. The remaining 1,130 live differences span three recordings. The [five runtime lookups](reference/fixtures/T85/lookup-findings.md) matched the measured slots. The [full-capacity plan](reference/fixtures/T86/README.md) checks the installation separately on the 54 independent fields.
+
+[T84](reference/fixtures/T84/rg-findings.md) isolates the effect of a walk on two delayed build orders. Changing only the walk reproduced all 630 short-delay helper differences. All 642 long-delay updates agreed. The primary beam differed on both schedules. Preserve order timing while investigating the remaining movement cases.
 
 ### Lobby and recording corrections
 

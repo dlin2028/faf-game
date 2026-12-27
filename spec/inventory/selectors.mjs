@@ -1,5 +1,5 @@
 import {fieldReads} from './field-reads.mjs'
-import { fields, qualify } from './selector-controls.mjs'
+import { fields, qualify, qualifyT79 } from './selector-controls.mjs'
 import { atlas, continuation, followups, sleeves, trials } from './edition.mjs'
 import { byIndex, requireFact, sameSet, uint, unique } from './tables.mjs'
 
@@ -403,7 +403,7 @@ export function selectors(table, { catalog, evidence, props }) {
             `${at} no matching case read`)
         }
       }
-      if (tag === 'T63' || tag === 'T59') {
+      if (tag === 'T63' || tag === 'T59' || tag === 'T79') {
         requireFact(api === 'cfunc_EntityIsValidBoneL' && status === 'hit' &&
           !model.bindings.has(selector) && !model.slots.has(+index), `${at} expected new positive slot`)
       }
@@ -481,6 +481,7 @@ export function selectors(table, { catalog, evidence, props }) {
     const failed = qualify(table, prefix, field, catalog, actors, established, targets)
     attribute(actors, trial, series, failed, targets, established)
   }
+  qualifyT79(table, actors, catalog, evidence, observe('T79', 'T79/a29-', 5))
   observe('T07', 'T07/', 351)
   splitProps(table, catalog, props)
   for (const model of catalog.values()) {

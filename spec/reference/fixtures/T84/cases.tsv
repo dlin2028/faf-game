@@ -1,0 +1,4 @@
+wave	unit	seq	owner	object	id_hex	birth	observed	model	walk	pair	beam_slot	selector	chain	aim_args	direct_parts	children	frames	walk_slots	animated_chain
+final2	ual0401	91	95	1342177287	50000007	5	5,50	01B	01D	01BD	5	Head	5,2,0	3,4	11	17,18	101	1,4,19,3,10,24,2	2
+final3	url0402	92	94	1342177294	5000000e	5	5,50	02C	02D	02CD	35	Center_Turret_Muzzle	35,10,0	5	0	-	135	15,22,40,16,23,41,14,21,39,17,24,42,13,20,38,18,25,43	-
+final3	url0001	0	0	1342177280	50000000	0	13,50	02E	02F	02EF	7	Center_Turret	7,5,2,0	3,4,5	9	-	21	1,4,13,3,12,16,2	2

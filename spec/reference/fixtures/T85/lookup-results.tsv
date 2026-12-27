@@ -1,0 +1,6 @@
+test	seq	unit	model	selector	api	arg	rule	kind	reference_index	index	status	logged	native_calls	plain_reads	observed_reads
+final1	48	ues0202	/units/ues0202/ues0202_lod0.scm	Back_Turret02_Projectile03	cfunc_EntityIsValidBoneL	2	test	string	24	24	hit	true	1	1	1
+final2	42	uaa0203	/units/uaa0203/uaa0203_lod0.scm	Turret_Muzzle04	cfunc_EntityIsValidBoneL	2	test	string	10	10	hit	true	1	1	1
+final3	43	ura0104	/units/ura0104/ura0104_lod0.scm	Char02	cfunc_EntityIsValidBoneL	2	test	string	4	4	hit	true	1	1	1
+final3	48	urs0201	/units/urs0201/urs0201_lod0.scm	AA_Barrel_L01	cfunc_EntityIsValidBoneL	2	test	string	39	39	hit	true	1	1	1
+final4	47	xsl0303	/units/xsl0303/xsl0303_lod0.scm	Exhaust_Center	cfunc_EntityIsValidBoneL	2	test	string	10	10	hit	true	1	1	1

@@ -126,6 +126,12 @@ const providers = new Map([
     manifest: 'ec18a944ed557454f5b4c589e00d1e7c9ef07fa31bc0ddb9cdd6841966da8b46',
     changes: '9356455071999d939119c392270ad604b27882ed7093c6f02c6c4d6b15dd8440',
   }],
+  ['sim-32', {
+    bytes: 2664079985,
+    ledger: 'ee3a3ff183234c62aff6988333ee17b6c5bfb42b92c4fea85611ade4433906cb',
+    manifest: '1984460835dacc00bc022dc7b51fec3155dfab8aac5c47401c6e7c784db2d728',
+    changes: '45b8771ea14ff5da4e5a4798cb2cabbc91a8ce989107ac5475fc57c571333040',
+  }],
 ])
 
 export function desktopArguments(values) {

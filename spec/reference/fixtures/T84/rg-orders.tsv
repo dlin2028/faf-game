@@ -1,0 +1,3 @@
+case	arm	order	first_move	last_move	first_build	first_focus	factory	helper_2	helper_3	accepted	prior_beams	prior_beam_fail	birth_fail	first_seen	first_fail	helper_rows	helper_fail
+short	RG	167	53	164	169	170	170	170	170	1	10	10	2	171	2	630	630
+long	RG	196	53	164	198	199	199	199	199	1	10	0	0	200	0	642	0

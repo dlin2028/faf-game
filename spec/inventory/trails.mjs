@@ -24,19 +24,29 @@ const reviewed = {
   'T59/a28': 'a51cca46d3dcc94816cd8e4e43955d8e3b9539acd5f32e068cd2eba23e2f3564',
 }
 
+const t79 = [
+  'a29-model-queries', 'access', 'access-differences', 'actors', 'error-order', 'notices', 'observed',
+  'prior', 'readers', 'reads', 'reports', 'requests', 'short-controls', 'short-lookups', 'short-notices',
+  'short-readers', 'short-reports', 'short-samples', 'statuses', 'unresolved', 'warnings',
+]
+
 export function reviewedTrails(read) {
   const checked = new Map()
+  function review(prefix, names, pin, label) {
+    const evidence = names.map(name => {
+      const file = 'fixtures/' + prefix + name + '.tsv'
+      const value = read(file).replaceAll('\r\n', '\n')
+      checked.set(file, value)
+      return [name, value]
+    })
+    const actual = createHash('sha256').update(JSON.stringify(evidence)).digest('hex')
+    requireFact(actual === pin, 'unreviewed ' + label)
+  }
   for (const [prefix, pin] of Object.entries(reviewed)) {
     const [series, field] = prefix.split('/')
     const files = [...tables, ...additional[series]].map(name => name + '.tsv').sort()
-    const evidence = files.map(suffix => {
-      const file = 'fixtures/' + prefix + '-' + suffix
-      const value = read(file).replaceAll('\r\n', '\n')
-      checked.set(file, value)
-      return [suffix.slice(0, -4), value]
-    })
-    const actual = createHash('sha256').update(JSON.stringify(evidence)).digest('hex')
-    requireFact(actual === pin, `unreviewed ${series} evidence for ${field}`)
+    review(prefix + '-', files.map(file => file.slice(0, -4)), pin, series + ' evidence for ' + field)
   }
+  review('T79/', t79, 'e450d0ee42c745521a398636accd15b07441851488b383079cea909622c42b53', 'T79 evidence for a29')
   return source => checked.get(source) ?? read(source)
 }

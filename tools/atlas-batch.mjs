@@ -5,15 +5,18 @@ import batches from '../spec/reference/fixtures/T52/batches.json' with {type:'js
 import baseline from '../spec/forms/sim-26/edition.json' with {type:'json'}
 import attachments from '../spec/forms/sim-30/edition.json' with {type:'json'}
 import controls from '../spec/forms/sim-31/edition.json' with {type:'json'}
+import effects from '../spec/forms/sim-32/edition.json' with {type:'json'}
 import {checkPlayback} from './evidence.mjs'
 import {checkedFile,fileMatches,hashFile,requireFact} from './files.mjs'
 import {verifyReplayOutcomes} from './replay/outcomes.mjs'
 
+const releases=new Map([attachments,controls,effects].map(receipt=>[receipt.name,receipt.manifest_sha256]))
+
 export function atlasManifest(label, edition='sim-26') {
   if (edition === 'sim-26') return baseline.manifest_sha256
-  requireFact(edition === 'sim-30' || edition === 'sim-31', 'Unknown Atlas edition')
+  requireFact(releases.has(edition), 'Unknown Atlas edition')
   requireFact(label !== 'lead1' && label !== 'lead2', 'The lead trials require sim-26')
-  return (edition === 'sim-31' ? controls : attachments).manifest_sha256
+  return releases.get(edition)
 }
 
 export function batchPlan(label,groups=batches) {

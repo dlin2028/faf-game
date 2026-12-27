@@ -141,7 +141,7 @@ function nearest(token, choices, index) {
 }
 
 const panelEffects = {
-  uaa0203: { 8: [0, .188, .152, 4], 9: [0, .188, .152, 4] },
+  uaa0203: { 8: [0, .188, .152, 4], 9: [0, .188, .152, 4], 10: [0, .188, .152, 4] },
   uaa0303: { 4: [-.48, 0, -.28], 5: [.48, 0, -.28] },
   uaa0304: { 1: [0, -.09, .46], 3: [.48, 0, -.28], 4: [-.48, 0, -.28] },
   uas0202: { 13: [.066, .338, .469, 5], 14: [-.066, .338, .469, 5] },
@@ -150,6 +150,7 @@ const panelEffects = {
   uea0302: { 1: [.48, 0, -.28], 2: [-.48, 0, -.28] },
   uea0304: { 7: [0, -.09, .46], 9: [.48, 0, -.28] },
   uea0305: { 4: [0, -.17, -.065], 19: [0, .188, .152, 8], 20: [0, .188, .152, 8] },
+  ues0202: { 24: [0, .31, -.04, 5] },
   ues0302: {
     45: [.297, .338, .333, 20],
     47: [-.297, .338, .333, 21],
@@ -163,7 +164,7 @@ const panelEffects = {
   ura0304: { 5: [0, -.09, .46], 10: [.297, .188, .152, 3], 11: [.297, .188, .152, 3] },
   url0208: { 6: [-.31, .002, .32], 7: [.31, .002, .32] },
   url0309: { 3: [.23, .59, .38], 4: [-.23, .59, .38], 5: [0, .59, .38], 7: [-.31, .002, .32], 8: [.31, .002, .32] },
-  urs0201: { 37: [0, .338, -.062, 5] },
+  urs0201: { 37: [0, .338, -.062, 5], 39: [0, .338, -.062, 5] },
   xaa0305: { 10: [0, .188, .152, 4] },
   xaa0306: { 2: [-.48, 0, -.28], 3: [.48, 0, -.28] },
   xea0002: { 6: [0, .16, .15] },
@@ -183,12 +184,12 @@ const panelEffects = {
   xsa0303: { 2: [.48, 0, -.28], 3: [-.48, 0, -.28] },
   xsa0304: { 1: [-.31, .005, -.41], 5: [.31, .005, -.41] },
   xsb2101: { 4: [0, .768, .482, 3] },
-  xsl0303: { 11: [0, .16, .44] },
+  xsl0303: { 10: [0, .49, -.41], 11: [0, .16, .44] },
   xsl0309: { 6: [0, .748, .457, 4] },
 }
 
 const effects = {
-  ura0104: { 5: [.234, -.175, .149], 6: [-.234, -.175, -.149] },
+  ura0104: { 4: [0, -.175, .149], 5: [.234, -.175, .149], 6: [-.234, -.175, -.149] },
   dra0202: { 2: [0, 0, -.41], 4: [0, 0, -.41] },
   drl0204: { 20: [0, .808, .457, 13], 21: [0, .808, .457, 13] },
   xsa0203: { 1: [.181, .024, -.456] },
@@ -292,7 +293,7 @@ function carriage(r) {
   const small = id.endsWith('0107')
   const free = bones.slice(1).filter(b => !b.external && !b.role)
   if (id === 'ura0104') {
-    for (const [slot, order] of [[22,5], [23,6]]) {
+    for (const [slot, order] of [[25,4], [22,5], [23,6]]) {
       if (!free.includes(bones[slot]) || bones[order]?.role !== 'emitter') throw Error('Invalid transport hook '+slot)
       bones[slot].hookOrder = order
     }
@@ -308,8 +309,8 @@ function carriage(r) {
 function anchors(r) {
   const { kind, bones, set, seed } = r
   const air = kind === 'air'
-  const hooks = bones.filter(b => b.name.includes('Attachpoint'))
-  const order = new Map()
+  const hookSize = b => /_Lrg/.test(b.name) ? 1 : /_Med/.test(b.name) ? 2 : 3
+  const hooks = Map.groupBy(bones.filter(b => b.name.includes('Attachpoint')).sort(compareHooks), hookSize)
   const panels = r.panels = []
   const rotors = bones.filter(b => !b.role && (r.rotators.has(b.i) || /Spin|dish|array|turbine|orb|sphere|blade|shaft/i.test(b.name)))
   for (const b of bones.slice(1)) {
@@ -322,10 +323,10 @@ function anchors(r) {
     const x = Math.sin(angle), z = Math.cos(angle)
     const rear = [side * .31, air ? .005 : .36, fore > 0 ? .113 : -.41]
     if (/Attachpoint/.test(name)) {
-      const group = /_Lrg/.test(name) ? 1 : /_Med/.test(name) ? 2 : 3
-      const n = order.get(group) ?? 0
-      order.set(group, n + 1)
-      const rows = Math.ceil(hooks.filter(h => (/_Lrg/.test(h.name) ? 1 : /_Med/.test(h.name) ? 2 : 3) === group).length / group)
+      const group = hookSize(b)
+      const sameSize = hooks.get(group)
+      const n = sameSize.indexOf(b)
+      const rows = Math.ceil(sameSize.length / group)
       set(i, 'hook', air ? [((n%group) - (group-1)/2)*.24,-.31, ((Math.floor(n/group)+.5)/rows-.5)*.72] : [0,.04,0])
     } else if (/AttachSpecial/.test(name)) {
       set(i, 'hook', [serial(name)%2 ? -.29 : .29, .72, -.26])

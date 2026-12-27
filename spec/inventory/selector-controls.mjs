@@ -79,6 +79,12 @@ function checkArms(expect, targets, recordings, provider) {
   if (provider === 'sim-29') expect('control-reads', 'test provider observer unit model reads', reads)
 }
 
+function recordingsFor(table) {
+  return new Map(table('fixtures/T06/runs.tsv',
+    'test last_beat live_checks server_warnings reader_beats reader_checks reader_warnings selector_calls no_model replay_sha256')
+    .map(r => [r.test, r.replay_sha256]))
+}
+
 export function qualify(table, prefix, field, catalog, actors, established, targets) {
   const { series, trial, groups, added, cited } = field
   const provider = series === 'T63' ? 'sim-29' : 'sim-26'
@@ -89,9 +95,7 @@ export function qualify(table, prefix, field, catalog, actors, established, targ
     compare(data, columns, rows, file(name))
   }
 
-  const recordings = new Map(table('fixtures/T06/runs.tsv',
-    'test last_beat live_checks server_warnings reader_beats reader_checks reader_warnings selector_calls no_model replay_sha256')
-    .map(r => [r.test, r.replay_sha256]))
+  const recordings = recordingsFor(table)
   const failed = read('requests', 'case unit reported model api arg rule kind selector status calls control log_actor log_api', groups)
   reconcileFailures(read, expect, field, failed)
   const sources = new Map()
@@ -138,4 +142,56 @@ export function qualify(table, prefix, field, catalog, actors, established, targ
   compare(targets, 'test unit model order selector', fresh, file('targets'))
   checkArms(expect, targets, recordings, provider)
   return failed
+}
+
+export function qualifyT79(table, actors, catalog, evidence, queries) {
+  const file = name => 'fixtures/T79/' + name + '.tsv'
+  function expect(name, columns, rows) {
+    compare(table(file(name), columns, rows.length), columns, rows, file(name))
+  }
+  const recordings = recordingsFor(table)
+  const requests = [], units = [], reads = [], lookups = []
+  // T06 creation order, with the A29 error group and its multiplicity.
+  const approved = [
+    ['ues0202', 'Back_Turret02_Projectile03', 24, 3, 2],
+    ['uaa0203', 'Turret_Muzzle04', 10, 1, 32],
+    ['ura0104', 'Char02', 4, 4, 3],
+    ['urs0201', 'AA_Barrel_L01', 39, 2, 1],
+    ['xsl0303', 'Exhaust_Center', 10, 5, 22],
+  ]
+  for (const [i, [unit, selector, index, group, count]] of approved.entries()) {
+    const q = queries[i]
+    const actor = actors.get(unit)
+    const model = `/units/${unit}/${unit}_lod0.scm`
+    const entry = catalog.get(model)
+    const read = evidence.get(model)?.events.get('T06')
+    requireFact(actor?.model === model && actor.test === q.tests && recordings.has(q.tests) &&
+      read?.data && read.cases === q.tests && entry?.provider === 'units.scd' &&
+      q.model === model && q.selector === selector && q.index === String(index) &&
+      q.kind === 'string' && q.rule === 'test' && entry.bindings.get(selector) === index,
+      `${q.at} unapproved T79 measurement`)
+    const api = unit === 'ura0104' ? 'cfunc_CreateLightParticleL' : 'cfunc_CreateAttachedEmitterL'
+    requests.push([group, unit, unit, model, api, 2, 'extended', 'string', selector, 'error', count,
+      q.tests, unit === 'xsl0303' ? unit : '-', 'new'])
+    units.push([unit, model, q.tests, entry.bone_count, recordings.get(q.tests)])
+    for (const role of ['reader', 'plain', 'observer']) reads.push([role, model, 'sim-30', unit === 'xsl0303' ? 2 : 1])
+    lookups.push([q.tests, unit, model, selector, index, 'hit', '-', 'miss', 'measured'])
+  }
+  expect('requests', 'group unit reported model api arg rule kind selector status calls control log_actor measurement', requests)
+  expect('actors', 'unit model test bound recording_sha256', units)
+  expect('reads', 'role model source reads', reads)
+  expect('short-lookups', 'test unit model selector reference_index reference generated_index generated classification', lookups)
+
+  const arms = []
+  for (const [test, group] of Map.groupBy(queries, q => q.tests)) {
+    const sparse = test === 'final3'
+    for (const provider of ['reference', 'sim-30']) {
+      const mismatch = Number(!sparse && provider === 'sim-30')
+      for (const role of ['plain', 'observed']) arms.push([test, provider, role, 61, sparse ? 3 : 12,
+        2, sparse ? 1 : 2, mismatch, mismatch, 8 + mismatch, role === 'observed' ? group.length * 2 : 0])
+    }
+  }
+  const keys = 'test provider role live later checks reports mismatches exit warnings'
+  const full = keys + ' operations events calls registry_sha256 states_sha256 digests_sha256 notice_order_sha256'
+  compare(table(file('short-readers'), full, 16), keys + ' events', arms, file('short-readers'))
 }

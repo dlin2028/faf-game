@@ -1,0 +1,4 @@
+role	source	source_role	passes	binary_sha256
+ordinary	T80/inputs.tsv	reader	8	4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284
+plain	T79/readers.tsv	plain	4	91ffbd9ec2d513c7672b6ccd32d9e44e148dd66b8fd70c0dfa4af4d383e3eb9a
+observed	T79/readers.tsv	observer	4	9aebfaa5fefe8607bf806097dc89823d3f0348cc7919638478407015a53da36e

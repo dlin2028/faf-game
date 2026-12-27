@@ -15,7 +15,21 @@ function encodeNames(names) {
   return Buffer.from(names.join('\0') + '\0', 'ascii')
 }
 
-function inverseBind({ rest: [x,y,z], pitch }) {
+function inverseBind({ rest: [x,y,z], pitch, restRotation }) {
+  if (restRotation !== undefined) {
+    if (!Array.isArray(restRotation) || restRotation.length !== 4 || !restRotation.every(Number.isFinite))
+      throw RangeError('Invalid rest rotation')
+    const length = Math.hypot(...restRotation)
+    if (!length || !Number.isFinite(length)) throw RangeError('Invalid rest rotation length')
+    const [w,i,j,k] = restRotation.map(v=>v/length)
+    const rows = [
+      [1-2*(j*j+k*k),2*(i*j-w*k),2*(i*k+w*j)],
+      [2*(i*j+w*k),1-2*(i*i+k*k),2*(j*k-w*i)],
+      [2*(i*k-w*j),2*(j*k+w*i),1-2*(i*i+j*j)]
+    ]
+    const shift = [0,1,2].map(t=>-(0+rows[0][t]*x+rows[1][t]*y+rows[2][t]*z))
+    return [...rows.flatMap(row=>[...row,0]),...shift,1]
+  }
   if (!pitch) return [1,0,0,0, 0,1,0,0, 0,0,1,0, -x,-y,-z,1]
   const c = Math.cos(pitch), s = Math.sin(pitch)
   return [1,0,0,0, 0,c,-s,0, 0,s,c,0, -x,-c*y-s*z,s*y-c*z,1]
@@ -49,6 +63,7 @@ export function writeSCM({ bones }, { vertices, indices, skin }, count) {
     floats(out, at, vertices.slice(i, i + 16))
     const bone = vertices[i + 16]
     if (!(bone >= 0 && bone < skin)) throw RangeError('Vertex outside bone palette')
+    if (bones[bone].restRotation !== undefined) throw RangeError('Weighted compound control')
     out[at + 64] = bone
   }
   let at = I

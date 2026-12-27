@@ -13,6 +13,35 @@ function bind(bones,b) {
   b.pitch = a+2*Math.atan2(q,w)
 }
 
+function compound(bones,slot,name,from,to,offset,rotation) {
+  const b = bones[slot], support = bones[to]
+  if (b.name!==name || b.parent!==from || bones.some(other=>other.parent===slot) ||
+      !support || support.restRotation || to>=slot)
+    throw Error('Unexpected terminal control '+name)
+  b.parent = to
+  b.local = offset.map(Math.fround)
+  b.rotation = rotation.map(Math.fround)
+  bind(bones,b)
+  const angle = (support.pitch??0)/2
+  const c = Math.cos(angle), s = Math.sin(angle)
+  const [w,x,y,z] = b.rotation
+  b.restRotation = [c*w-s*x,c*x+s*w,c*y-s*z,c*z+s*y]
+  delete b.pitch
+}
+
+function carrier(bones) {
+  const support = bones[4]
+  if (support.name!=='Lug4' || support.parent!==0 || support.rest.some(v=>v!==0) ||
+      bones[14].name!=='Attachpoint02' || bones[14].parent!==4)
+    throw Error('Unexpected UAA0310 support')
+  compound(bones,13,'Center_Muzzle',0,4,
+    [0,30.602514266967773,-.00000515919828103506],
+    [.7071070671081543,.7071065306663513,1.1520225484673574e-7,-1.1520234721729139e-7])
+  compound(bones,15,'Attachpoint01',0,4,
+    [0,5.130435943603516,-230.7019805908203],
+    [2.3841855067985307e-7,1.9470724055281607e-7,1,1.9470724055281607e-7])
+}
+
 function coupling(bones,rotation,offset) {
   const root = bones[0]
   root.rotation = rotation
@@ -72,6 +101,7 @@ const layouts = new Map([
   }],
   ['xsb2301',bearing],
   ['urb0304',rails],
+  ['uaa0310',carrier],
   ['ueb0304',bones=>coupling(bones,pitch(Math.SQRT1_2,-Math.SQRT1_2),local(.07,.000017,.17475,0))],
   ['xrb2308',bones=>coupling(bones,pitch(1-d,d))],
   ['urb4201',bones=>{

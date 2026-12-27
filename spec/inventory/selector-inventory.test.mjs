@@ -30,12 +30,16 @@ const pairs = [
   ['T59/a28', 'xsb2101', 4, 'Turret_Muzzle_02', 'final4'],
 ]
 
-test('twenty exact controlled additions account for the entire catalog change', () => {
-  const catalog = fromTables(read)
+const a29 = [
+  ['T79/a29', 'ues0202', 24, 'Back_Turret02_Projectile03', 'final1'],
+  ['T79/a29', 'uaa0203', 10, 'Turret_Muzzle04', 'final2'],
+  ['T79/a29', 'ura0104', 4, 'Char02', 'final3'],
+  ['T79/a29', 'urs0201', 39, 'AA_Barrel_L01', 'final3'],
+  ['T79/a29', 'xsl0303', 10, 'Exhaust_Center', 'final4'],
+]
+
+function removeMeasuredPairs(catalog, pairs) {
   const models = new Map(catalog.files.map(m => [m.vpath, m]))
-  assert.equal(catalog.summary.names, 1496)
-  assert.equal(catalog.summary.generatedQueries, 5497)
-  assert.equal(new Set(pairs.map(p => p[1])).size, 16)
   for (const [prefix, unit, slot, selector, profile] of pairs) {
     const model = models.get(`/units/${unit}/${unit}_lod0.scm`)
     assert.equal(model.names.filter(n => n.name === selector && n.index === slot).length, 1)
@@ -49,10 +53,23 @@ test('twenty exact controlled additions account for the entire catalog change', 
   }
   catalog.summary.names -= pairs.length
   catalog.summary.generatedQueries -= pairs.length
+}
+
+test('only the five T79 pairs and twenty earlier additions separate the three catalog editions', () => {
+  const catalog = fromTables(read)
+  assert.equal(catalog.summary.names, 1501)
+  assert.equal(catalog.summary.generatedQueries, 5502)
+  assert.equal(digest(catalog), '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62')
+  removeMeasuredPairs(catalog, a29)
+  assert.equal(digest(catalog), 'ed6d323130fd06cc1204db8c23fa92725ecac76d913d35f9f349766e5a8a0031')
+  assert.equal(catalog.summary.names, 1496)
+  assert.equal(catalog.summary.generatedQueries, 5497)
+  assert.equal(new Set(pairs.map(p => p[1])).size, 16)
+  removeMeasuredPairs(catalog, pairs)
   assert.equal(digest(catalog), '5e2172357edac306554596a2991525fdedc6428fdcc7b1b371c06d3769422802')
 })
 
-test('each of the 145 additional tables is pinned, normalized and read once', () => {
+test('each of the 166 additional tables is pinned, normalized and read once', () => {
   const inputs = new Map()
   const checked = reviewedTrails(source => {
     assert.ok(!inputs.has(source))
@@ -60,13 +77,13 @@ test('each of the 145 additional tables is pinned, normalized and read once', ()
     inputs.set(source, value)
     return value
   })
-  for (const [prefix, count] of [['T59/', 112], ['T63/', 33]]) {
+  for (const [prefix, count] of [['T59/', 112], ['T63/', 33], ['T79/', 21]]) {
     const files = [...inputs.keys()].filter(path => path.startsWith('fixtures/' + prefix))
     assert.equal(files.length, count)
     for (const file of files) {
       assert.equal(checked(file), inputs.get(file).replaceAll('\r\n', '\n'))
       assert.throws(() => reviewedTrails(source => inputs.get(source) + (file === source ? '\n' : '')),
-        /unreviewed T(59|63) evidence/, file)
+        /unreviewed T(59|63|79) evidence/, file)
     }
   }
 })
@@ -113,11 +130,26 @@ for (const [issue, path, before, after] of [
   ['overwritten measured slot', 'T59/a29-model-queries', 'Char03\t5', 'Char03\t29'],
   ['out of range index', 'T59/a29-model-queries', 'Front_Up_Muzzle02\t72', 'Front_Up_Muzzle02\t76'],
   ['wrong target order', 'T59/a29-targets', '\t1\tFront_Up_Muzzle02', '\t2\tFront_Up_Muzzle02'],
+  ['existing negative binding', 'T06/model-queries',
+    'ura0104_lod0.scm\tcfunc_CreateAimControllerL\t3\tactor\tstring\tBack_Up_Turret\t17\thit',
+    'ura0104_lod0.scm\tcfunc_EntityIsValidBoneL\t2\ttest\tstring\tChar02\t-\tmiss'],
+  ['prior T59 slot occupied', 'T79/a29-model-queries', 'Char02\t4', 'Char02\t5'],
+  ['previous positive name', 'T79/a29-model-queries', 'Char02\t4', 'Char03\t4'],
+  ['upper bound exceeded', 'T79/a29-model-queries', 'Turret_Muzzle04\t10', 'Turret_Muzzle04\t11'],
+  ['unmeasured free slot', 'T79/a29-model-queries', 'Char02\t4', 'Char02\t3'],
+  ['negative result as an addition', 'T79/a29-model-queries', 'Char02\t4\thit', 'Char02\t-\tmiss'],
+  ['wrong creation field', 'T79/a29-model-queries', 'Char02\t4\thit\tfinal3', 'Char02\t4\thit\tfinal2'],
+  ['wrong failed call count', 'T79/requests', 'error\t32', 'error\t31'],
+  ['unsupported origin', 'T79/reads', 'sim-30', 'sim-29'],
+  ['wrong actor bound', 'T79/actors', 'final3\t59', 'final3\t60'],
+  ['generated hit', 'T79/short-lookups', 'hit\t-\tmiss', 'hit\t24\thit'],
+  ['missing final3 report filled in', 'T79/short-readers', '61\t3\t2\t1', '61\t3\t2\t2'],
+  ['missing observed role', 'T79/short-readers', 'reference\tobserved', 'reference\tplain'],
 ]) {
   test('reject ' + issue + ' independently of the digest gate', () => {
     const file = 'fixtures/' + path + '.tsv'
     const replacement = original(file).replace(before, after)
     assert.notEqual(replacement, original(file))
-    assert.throws(() => qualifyWith(source => source === file ? replacement : original(source)), /T59|T63/)
+    assert.throws(() => qualifyWith(source => source === file ? replacement : original(source)), /T59|T63|T79/)
   })
 }

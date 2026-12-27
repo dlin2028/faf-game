@@ -6,13 +6,12 @@ import {encodeMesh} from '../spec/forms/reproduction/reproduce.mjs'
 import {proposals as pair} from '../spec/reference/fixtures/T75/proposals.mjs'
 import {proposals as launcher} from '../spec/reference/fixtures/T77/proposals.mjs'
 import {proposals as stationary} from '../spec/reference/fixtures/T78/proposals.mjs'
-import {recordsOfArt} from '../tools/forms.mjs'
 
 const sha=buf=>createHash('sha256').update(buf).digest('hex')
 
-test('only the six selected attachment designs change from sim-30',()=>{
+test('sim-31 changes only the six selected attachment designs from sim-30',()=>{
   const previous=edition('sim-30')
-  const current=recordsOfArt()
+  const current=edition('sim-31')
   assert.equal(sha(current.clips),sha(previous.clips))
   const models=stationary()
   const selected=[...Object.values(pair().get('C32')),launcher().P4,models.S02,models.S06,models.S09]

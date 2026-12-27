@@ -22,7 +22,7 @@ test('the package registers the complete model and animation inventory',()=>{
 
 const selectors = ['T01','T02','T03','T04','T06','T14','T15','T16','T23','T26','T32'].flatMap(id => read('fixtures/'+id+'/model-queries'))
 for(const source of ['T46/a30-','T46/a29-','T48/a11-','T50/c09-','T53/d09-','T56/e09-','T57/a30-','T57/a14-',
-    'T63/a30-','T59/a29-','T59/a52-','T59/a07-','T59/a28-']) selectors.push(...read('fixtures/'+source+'model-queries'))
+    'T63/a30-','T59/a29-','T59/a52-','T59/a07-','T59/a28-','T79/a29-']) selectors.push(...read('fixtures/'+source+'model-queries'))
 for(const prefix of ['a09-','b09-']) selectors.push(...read('fixtures/T45/'+prefix+'model-queries'))
 for(const prefix of ['a11-','b11-','c11-']) selectors.push(...read('fixtures/T42/'+prefix+'model-queries'))
 for(const prefix of ['','a06-','a09-','a10-']) selectors.push(...read('fixtures/T41/'+prefix+'model-queries'))
@@ -70,6 +70,12 @@ function launchPitch(path,i,parent) {
   }
 }
 
+function undoRotation(v,rotation) {
+  const [w,...u]=rotation.map(x=>x/Math.hypot(...rotation))
+  const first=cross(u,v), second=cross(u,first)
+  return v.map((x,i)=>x+2*(second[i]-w*first[i]))
+}
+
 function mesh(d,expected,path) {
   assert.equal(d.toString('ascii',0,4),'MODL')
   const [version,B,K,V,extra,N,I,M,info,items,T] = Array.from({length:11},(_,i)=>d.readUInt32LE(4+4*i))
@@ -91,6 +97,7 @@ function mesh(d,expected,path) {
     assert.equal(d.readFloatLE(p+60),1)
     const rotation = [d.readFloatLE(p+76),...triplet(d,p+80)]
     const cradle = tokens[0]==='UAA0310' && i===14
+    const compound=path==='/units/uaa0310/uaa0310_lod0.scm' && [13,15].includes(i)
     const launch=launchPitch(path,i,parent)
     if (launch) {
       assert.deepEqual(rotation,[...launch,0,0])
@@ -101,6 +108,10 @@ function mesh(d,expected,path) {
     } else if (tokens[0]==='UAA0310' && i===4) {
       assert.equal(rotation[0],1-2**-24)
       assert.ok(Math.abs(rotation[1])<1e-6)
+    } else if (compound) {
+      assert.equal(parent,4)
+      assert.equal(tokens[i],i===13?'Center_Muzzle':'Attachpoint01')
+      assert.ok(Math.abs(Math.hypot(...rotation)-1)<2e-7)
     } else if (tokens[0]==='UAA0310' && i===13) {
       assert.equal(tokens[i],'Center_Muzzle')
       assert.equal(rotation[0],Math.fround(Math.SQRT1_2))
@@ -113,19 +124,23 @@ function mesh(d,expected,path) {
       assert.equal(rotation[0],civic?1-2**-24:1)
       assert.ok(Math.abs(rotation[1])<1e-6)
     }
-    if (!cradle) assert.deepEqual(rotation.slice(2),[0,0])
+    if (!cradle && !compound) assert.deepEqual(rotation.slice(2),[0,0])
     const local = triplet(d,p+64)
     const tilt = bones[parent]?.pitch ?? 0
     const pitch = tilt+2*Math.atan2(rotation[1],rotation[0])
     const turn = ([x,y,z],r)=>[x,y*Math.cos(r)-z*Math.sin(r),y*Math.sin(r)+z*Math.cos(r)]
     const world = turn(local,tilt).map((c,k)=>c+(bones[parent]?.world[k]??0))
-    const shift = turn(world,-pitch)
+    const inverse = point=>compound ? undoRotation(turn(point,-tilt),rotation) : turn(point,-pitch)
+    const shift = inverse(world)
     for (let axis=0;axis<3;axis++) {
-      const vector = turn([0,1,2].map(k=>+(axis===k)),-pitch)
-      assert.deepEqual(triplet(d,p+axis*16),vector.map(v=>Math.fround(v)||0))
+      const vector = inverse([0,1,2].map(k=>+(axis===k)))
+      const actual = triplet(d,p+axis*16)
+      if(compound)assert.ok(actual.every((v,k)=>Math.abs(v-vector[k])<1e-7))
+      else assert.deepEqual(actual,vector.map(v=>Math.fround(v)||0))
       assert.equal(d.readFloatLE(p+axis*16+12),0)
     }
-    assert.ok(triplet(d,p+48).every((n,k)=>pitch ? n===Math.fround(-shift[k]) : close(n,-shift[k])))
+    assert.ok(triplet(d,p+48).every((n,k)=>compound ? Math.abs(n+shift[k])<.00004 :
+      pitch ? n===Math.fround(-shift[k]) : close(n,-shift[k])))
     bones.push({parent,local,world,rotation,pitch,name:tokens[i]})
   }
   const low = [Infinity,Infinity,Infinity], high = [-Infinity,-Infinity,-Infinity]
@@ -329,8 +344,14 @@ function verifyKeel({bones,tokens,skins}) {
   const slot=tokens.indexOf('Center_Muzzle')
   assert.equal(slot,13)
   const muzzle=bones[slot]
-  assert.equal(muzzle.parent,0)
-  assert.deepEqual(muzzle.local,[0,-20.25,0])
+  assert.equal(muzzle.parent,4)
+  assert.deepEqual(muzzle.local,[0,30.602514266967773,-.00000515919828103506])
+  assert.equal(tokens[15],'Attachpoint01')
+  assert.equal(bones[15].parent,4)
+  assert.deepEqual(bones[15].local,[0,5.130435943603516,-230.7019805908203])
+  assert.ok(!bones.some(b=>b.parent===15))
+  assert.ok(!skins.has(15))
+  assert.ok(rotatePoint([0,0,1],bones[15].rotation)[2]<-.99999)
   assert.ok(!bones.some(b=>b.parent===slot))
   assert.ok(!skins.has(slot))
   const direction=rotatePoint([0,0,1],muzzle.rotation)
@@ -554,6 +575,11 @@ function verifyBearing({bones,tokens,skins}) {
 function verifyAttachmentPoints(rigs) {
   for (const [id,slot,name,parent,point] of [
     ['uaa0203',9,'Turret_Muzzle03',4,[0,0.188,0.152]],
+    ['uaa0203',10,'Turret_Muzzle04',4,[0,0.188,0.152]],
+    ['ues0202',24,'Back_Turret02_Projectile03',5,[0,0.31,-0.04]],
+    ['ura0104',4,'Char02',0,[0,-0.175,0.149]],
+    ['urs0201',39,'AA_Barrel_L01',5,[0,0.338,-0.062]],
+    ['xsl0303',10,'Exhaust_Center',0,[0,0.49,-0.41]],
     ['uaa0303',5,'Contrail_Right',0,[0.48,0,-0.28]],
     ['uaa0304',1,'Muzzle',0,[0,-0.09,0.46]],
     ['uea0104',67,'Back_Up_Muzzle02',31,[0,0.188,-0.048]],
@@ -583,16 +609,19 @@ function verifyAttachmentPoints(rigs) {
   }
   const carrier=rigs.get('/units/ura0104/ura0104_lod0.scm')
   const hooks=carrier.tokens.flatMap((name,i)=>name.startsWith('Attachpoint') ? [[i,name]] : [])
-  const sizes=[['Lrg_', [1,2]], ['Med_', [3,4,22,23]], ['', [7,8,9,10,11,12,13,14,15,16,18,19]]]
+  const sizes=[['Lrg_', [1,2]], ['Med_', [3,25,22,23]], ['', [7,8,9,10,11,12,13,14,15,16,18,19]]]
   assert.deepEqual(hooks,sizes.flatMap(([size,slots])=>slots.map((i,j)=>[i,'Attachpoint_'+size+'Clamp'+j])).sort((a,b)=>a[0]-b[0]))
   const envelope=read('fixtures/T05/scale').find(([id])=>id==='ura0104').slice(2,5).map(Number)
-  for(const [slot,x] of [[22,-.12],[23,.12]]){
+  for(const [slot,x,z] of [[3,-.12,-.18],[25,.12,-.18],[22,-.12,.18],[23,.12,.18]]){
     assert.ok(carrier.skins.has(slot))
     assert.equal(carrier.bones[slot].parent,0)
-    assert.ok(carrier.bones[slot].world.every((v,k)=>close(v,[x,-.31,.18][k]*envelope[k])))
+    assert.ok(carrier.bones[slot].world.every((v,k)=>close(v,[x,-.31,z][k]*envelope[k])))
   }
   for(const lod of [0,1]){
     const child=rigs.get('/units/ura0104/ura0104_lod'+lod+'.scm')
+    assert.equal(child.tokens[4],'Char02')
+    assert.ok(!child.skins.has(4))
+    if(lod===1)assert.equal(child.tokens.length,13)
     assert.equal(child.tokens[5],'Char03')
     assert.equal(child.tokens[6],'Char01')
     assert.ok(!child.skins.has(5) && !child.skins.has(6))
@@ -811,7 +840,7 @@ test('the complete model provider is deterministic and preserves the measured in
       }
     }
   }
-  assert.deepEqual([hits,misses,callbacks],[4310,269,13])
+  assert.deepEqual([hits,misses,callbacks],[4315,269,13])
   let scaled=0
   for(const [id,,x,y,z] of read('fixtures/T05/scale')) {
     const model=rigs.get('/units/'+id+'/'+id+'_lod0.scm')

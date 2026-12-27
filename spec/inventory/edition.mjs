@@ -51,8 +51,8 @@ export const expected = {
   scm: { load: 549, stat: 887 },
   sca: { load: 123, stat: 143 },
   bp: { load: 1, stat: 0 },
-  generatedQueries: 5497, retainedQueries: 2241, corroboratingQueries: 351,
+  generatedQueries: 5502, retainedQueries: 2241, corroboratingQueries: 351,
   generatedModelsQueried: 428, retainedModelsQueried: 118,
-  names: 1496, misses: 155, childSlots: 655, childModels: 40, childTargets: 61,
+  names: 1501, misses: 155, childSlots: 655, childModels: 40, childTargets: 61,
 }
-export const sha256 = 'ed6d323130fd06cc1204db8c23fa92725ecac76d913d35f9f349766e5a8a0031'
+export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'

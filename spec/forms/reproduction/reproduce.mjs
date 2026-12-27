@@ -228,6 +228,30 @@ function tessellate({ joints, scale, detail, parts }) {
   return { vertices, indices, palette }
 }
 
+function inverseBindFrame(position, orientation) {
+  if (Array.isArray(orientation)) {
+    const q = vector(orientation, 4)
+    const norm = Math.hypot(...q)
+    check(norm > 0 && Number.isFinite(norm), 'Invalid rest orientation length')
+    const [w,x,y,z] = q.map(component => component / norm)
+    const matrix = [
+      1-2*(y*y+z*z), 2*(x*y-w*z), 2*(x*z+w*y), 0,
+      2*(x*y+w*z), 1-2*(x*x+z*z), 2*(y*z-w*x), 0,
+      2*(x*z-w*y), 2*(y*z+w*x), 1-2*(x*x+y*y), 0
+    ]
+    for (let axis = 0; axis < 3; axis++) {
+      matrix.push(-position.reduce((sum,n,i) => sum + n*matrix[4*i+axis], 0))
+    }
+    return [...matrix, 1]
+  }
+  check(Number.isFinite(orientation), 'Invalid pitch')
+  const [x,y,z] = position
+  const c = Math.cos(orientation), s = Math.sin(orientation)
+  return orientation === 0
+    ? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -x, -y, -z, 1]
+    : [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0, -x, -c * y - s * z, s * y - c * z, 1]
+}
+
 export function encodeMesh(mesh) {
   const { joints } = mesh
   const { offsets, end } = labelTable(joints, 64, 6)
@@ -237,14 +261,9 @@ export function encodeMesh(mesh) {
   const b = header(i + 2 * indices.length, 'MODL',
     [5, end, palette, v, 0, vertices.length, i, indices.length, 0, 0, joints.length], offsets)
 
-  joints.forEach(([label, parent, rest, pitch, local, rotation], j) => {
+  joints.forEach(([label, parent, rest, frame, local, rotation], j) => {
     check(Number.isInteger(parent) && (j === 0 ? parent === -1 : parent >= 0 && parent < j), 'Invalid parent')
-    check(Number.isFinite(pitch), 'Invalid pitch')
-    const [x, y, z] = vector(rest)
-    const c = Math.cos(pitch), s = Math.sin(pitch)
-    const inverse = pitch === 0
-      ? [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, -x, -y, -z, 1]
-      : [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0, -x, -c * y - s * z, s * y - c * z, 1]
+    const inverse = inverseBindFrame(vector(rest), frame)
     const at = end + j * 108
     writeFloats(b, at, [...inverse, ...vector(local), ...vector(rotation, 4)])
     b.writeUInt32LE(offsets.get(label), at + 92)
@@ -252,6 +271,7 @@ export function encodeMesh(mesh) {
   })
   vertices.forEach(({ values, joint }, j) => {
     writeFloats(b, v + 68 * j, values)
+    check(!Array.isArray(joints[joint][3]), 'Weighted compound control')
     b[v + 68 * j + 64] = joint
   })
   indices.forEach((index, j) => b.writeUInt16LE(index, i + 2 * j))

@@ -1,0 +1,9 @@
+wave	interval	first	last_state	last_view	entries	equal	restored	lost	unchanged_wrong	third	N_R_states	N_R_views	F_R_states	F_R_views	F_N_states	F_N_views
+final1	live	0	60	60	15530	14559	0	0	971	0	5-60	5-60	5-60	5-60	-	-
+final1	later	61	72	73	3938	3707	0	0	231	0	61-72	61-73	61-72	61-73	-	-
+final2	live	0	60	60	15036	14905	75	0	56	0	5-60	5-60	5-60	5-60	5-60	5-60
+final2	later	61	72	73	3830	3795	24	0	11	0	61-72	61-73	61-71	61-71	61-72	61-73
+final3	live	0	60	60	17102	16999	0	0	103	0	5-60	5-60	5-60	5-60	-	-
+final3	later	61	63	64	1278	1276	0	0	2	0	61-62	61-62	61-62	61-62	-	-
+final4	live	0	60	60	12424	12424	0	0	0	0	-	-	-	-	-	-
+final4	later	61	72	73	3079	3079	0	0	0	0	-	-	-	-	-	-

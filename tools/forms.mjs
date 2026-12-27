@@ -40,8 +40,8 @@ export function clipRecord(path,frames,duration,motion) {
 }
 
 function meshRecord(path,design,detail,count) {
-  const joints = design.bones.slice(0,count).map(({name,parent,rest,pitch,local,rotation})=>
-    [name,parent,rest,pitch??0,local,rotation??[1,0,0,0]])
+  const joints = design.bones.slice(0,count).map(({name,parent,rest,pitch,restRotation,local,rotation})=>
+    [name,parent,rest,restRotation??pitch??0,local,rotation??[1,0,0,0]])
   const parts = []
   surface(design,detail,count,part=>parts.push(part))
   return {path,scale:design.dims,detail,joints,parts}

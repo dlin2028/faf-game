@@ -57,18 +57,46 @@ test('sim-31 independently pins all 39 changed files and differs from sim-30 onl
     .map(id=>'content/units/'+id+'/'+id+'_lod0.scm'))
 })
 
+test('sim-32 pins all 41 changes from the baseline and seven meshes from sim-31',()=>{
+  const result=catalog('sim-32'), prior=catalog('sim-31')
+  assert.equal(result.revision,'reproduction-sim-32')
+  assert.equal(digest(JSON.stringify(result,null,2)+'\n'),'1984460835dacc00bc022dc7b51fec3155dfab8aac5c47401c6e7c784db2d728')
+  assert.deepEqual(result.scenarios,prior.scenarios)
+  assert.equal(result.files.length,6467)
+  const deltas=[]
+  const source='spec/reproduction/sim-32-changes.tsv'
+  assert.equal(result.files.filter(row=>row.reference===source).length,41)
+  for(const [i,row] of result.files.entries()){
+    const old=prior.files[i]
+    assert.equal(row.path,old.path)
+    if(row.source!=='reproduction')assert.deepEqual(row,old)
+    else{
+      assert.equal(row.revision,result.revision)
+      const changed=row.sha256!==old.sha256
+      if(changed)deltas.push([row.path,row.bytes-old.bytes])
+      else assert.equal(row.bytes,old.bytes)
+      assert.equal(row.reference,changed||old.reference==='spec/reproduction/sim-31-changes.tsv'?source:old.reference)
+    }
+  }
+  const expected=[
+    ['uaa0203',0,12],['uaa0310',0,0],['ues0202',0,20],['ura0104',0,4],
+    ['ura0104',1,-16],['urs0201',0,8],['xsl0303',0,8]
+  ]
+  assert.deepEqual(deltas,expected.map(([id,lod,change])=>['content/units/'+id+'/'+id+'_lod'+lod+'.scm',change]))
+})
+
 test('desktop and LAN take the edition only before the mode',()=>{
   for(const mode of ['list','install','check','play','watch','control','inspect','host','join']){
     const args=[mode,'folder']
     assert.deepEqual(desktopArguments(args),{edition:'sim-24',mode,args:['folder']})
-    for(const edition of ['sim-24','sim-30','sim-31']){
+    for(const edition of ['sim-24','sim-30','sim-31','sim-32']){
       assert.deepEqual(desktopArguments(['--edition',edition,...args]),{edition,mode,args:['folder']})
     }
     assert.throws(()=>desktopArguments([...args,'--edition','sim-30']))
   }
   for(const invalid of [[],['--edition'],['--edition','sim-30'],['--edition','sim-30','--edition','sim-24','play']])
     assert.throws(()=>desktopArguments(invalid))
-  for(const edition of [null,30,'30','sim-024','sim-25','sim-29','sim-32','latest','../../sim-30']){
+  for(const edition of [null,30,'30','sim-024','sim-25','sim-29','sim-33','latest','../../sim-30']){
     assert.throws(()=>desktopArguments(['--edition',edition,'play']))
     assert.throws(()=>catalog(edition))
   }

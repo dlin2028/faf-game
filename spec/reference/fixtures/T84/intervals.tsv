@@ -1,0 +1,9 @@
+unit	period	first	last	model	walk	pair
+ual0401	live	5	12	F	R	F
+ual0401	live	13	54	M	W	F
+ual0401	live	55	60	F	R	F
+ual0401	later	61	71	F	R	F
+url0402	live	5	12	F	R	F
+url0402	live	13	60	M	W	F
+url0402	later	61	62	M	W	F
+url0001	live	12	58	M	W	F
