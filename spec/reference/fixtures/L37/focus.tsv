@@ -1,0 +1,7 @@
+article	left	right	stateRows	laneFirst	laneKey	laneRows	syncFirst	syncKey	syncRows	laterLaneRows
+a016	-1	0	312	0	new_units	233	1	RecallRequest	17	0
+a016	-1	1	312	0	new_units	312	1	RecallRequest	19	2
+a016	0	1	312	112	command_new	104	11	Score	17	2
+a017	-1	0	316	0	new_units	236	1	RecallRequest	18	0
+a017	-1	1	316	0	new_units	316	1	RecallRequest	20	2
+a017	0	1	316	112	command_new	104	11	Score	17	2

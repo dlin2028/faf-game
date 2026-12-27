@@ -1,0 +1,5 @@
+article	profile	mode	processes	lobbies	established	launches	ends	forcedStops
+a001	custom	-	1	0	0	0	0	1
+a002	custom	0	1	1	0	0	0	0
+a003	automatic	1	2	2	2	2	2	0
+a004	automatic	1	2	2	2	2	2	0

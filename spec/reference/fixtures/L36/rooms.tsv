@@ -1,0 +1,4 @@
+article	waitFor	hostFrames	guestFrames	options	playerUpdates	ready	armies	launches	ends	moveAdded	moveReleased
+a010	EstablishedPeer	64	5	35	20	0	0	0	0	-	-
+a011	GameFull	85	11	35	35	1	2	2	2	110	147
+a012	GameFull	85	11	35	35	1	2	2	2	112	149
