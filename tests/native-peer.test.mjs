@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { zstdCompressSync } from 'node:zlib'
 import { readReplay, ReplayError } from '../tools/replay.mjs'
+import { readRecording } from '../tools/replay/selection.mjs'
 import { blob, callback, concat, frame, int, z } from './helpers/encode.mjs'
 
 const fixes = 'AimLeadOncePerTick,TargetPointCollisionCentre,ProjectileImpactBelowZero,RefuelUndockAboveMaxHealth,ShieldRepair'
@@ -107,6 +108,69 @@ test('native authority binds each human, source, name and callback independently
     const result = readReplay(raw, { ...mode, diagnostic: true })
     assert.equal(result.issues.length, 1)
     assert.equal(result.issues[0].message, 'LuaSimCallback')
+    assert.equal(result.playbackAuthorized, false)
+  }
+})
+
+const thirdToggle = callback('ToggleSelfDestruct', { owner: 3, noDelay: false }, [2097152])
+const thirdNote = callback('ModeratorEvent', { From: 3, Message: 'screen text' })
+
+function trio(change = () => {}) {
+  return recording(r => {
+    r.sources.push(['Three', 3])
+    r.seats.push({ setup: { PlayerName: 'Three', Human: true, OwnerID: '303' }, controllers: [2] })
+    r.action = [...selectAndAct, seat(2), thirdToggle, thirdNote]
+    change(r)
+  })
+}
+
+test('three native controllers can record distinct guest actions without playback permission', () => {
+  const data = trio()
+  const result = readReplay(data, mode)
+  assert.deepEqual(result.header.armies.map(a => a.sources), [[0], [1], [2]])
+  assert.deepEqual(result.records.filter(r => r.opcode === 22).map(r => r.source), [1, 1, 2, 2])
+  assert.equal(result.playbackAuthorized, false)
+  assert.deepEqual(result.issues, [])
+  assert.equal(readRecording(data, mode.producer).recording.sources, 3)
+  for (const producer of ['peer', 'lan', 'local', 'skirmish']) reject(data, 'UNSUPPORTED', { ...mode, producer })
+  reject(data, 'INCOMPLETE', { producer: mode.producer })
+  reject(trio(r => { r.action.push(frame(2), seat(2)) }), 'SOURCE')
+})
+
+test('a third native source must match one distinct human in the roster', () => {
+  for (const change of [
+    r => { r.sources[2][1] = 4 },
+    r => { r.seats.pop() },
+    r => { r.seats[2].setup.OwnerID = '101' },
+    r => { delete r.seats[2].setup.OwnerID },
+    r => {
+      r.sources.push(['Four', 3])
+      r.seats.push({ setup: { PlayerName: 'Four', Human: true, OwnerID: '404' }, controllers: [3] })
+    },
+  ]) reject(trio(change), 'UNSUPPORTED')
+  for (const change of [
+    s => { s.controllers = [] },
+    s => { s.controllers = [1] },
+    s => { s.setup.PlayerName = 'Other' },
+    s => { s.setup.Human = false },
+  ]) reject(trio(r => change(r.seats[2])), 'AUTHORITY')
+})
+
+test('the third native player cannot act for another source or extend either callback', () => {
+  for (const action of [
+    [seat(0), thirdToggle], [seat(1), thirdNote], [seat(2), destruct], [seat(2), note],
+    [seat(2), callback('ToggleSelfDestruct', { owner: 3, noDelay: false }, [1048576])],
+    [seat(2), callback('ToggleSelfDestruct', { owner: 2, noDelay: false }, [2097152])],
+    [seat(2), callback('ToggleSelfDestruct', { owner: 3, noDelay: true }, [2097152])],
+    [seat(2), callback('ToggleSelfDestruct', { owner: 3, noDelay: false }, [2097152, 2097153])],
+    [seat(2), callback('ModeratorEvent', { From: 3, Message: '' })],
+    [seat(2), callback('ModeratorEvent', { From: 3, Message: 'x', extra: false })],
+    [seat(2), callback('ModeratorEvent', { From: 3, Message: 'x' }, [2097152])],
+  ]) {
+    const data = trio(r => { r.action = action })
+    reject(data, 'UNSUPPORTED')
+    const result = readReplay(data, { ...mode, diagnostic: true })
+    assert.deepEqual(result.issues.map(e => e.message), ['LuaSimCallback'])
     assert.equal(result.playbackAuthorized, false)
   }
 })

@@ -80,3 +80,17 @@ test('strict admission binds both byte regions and complete unit advances', () =
   }
   assert.throws(()=>readRecording(data,'local'))
 })
+
+test('three sources require three native armies for cross-build playback', () => {
+  const {decoded,header,data}=fixture()
+  header.sources.push({id:1},{id:2})
+  decoded.producer='native-peer'
+  assert.throws(()=>recordingIdentity(decoded,data))
+  header.armies.push({id:2})
+  assert.equal(recordingIdentity(decoded,data).sources,3)
+  for(const producer of ['local','lan','skirmish']) {
+    assert.throws(()=>recordingIdentity({...decoded,producer},data))
+  }
+  header.sources.pop()
+  assert.throws(()=>recordingIdentity(decoded,data))
+})

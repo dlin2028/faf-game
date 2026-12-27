@@ -1,6 +1,7 @@
 import { win32 } from 'node:path'
 import { requireFact, sha256 } from '../files.mjs'
 import { readReplay } from '../replay.mjs'
+import { isNativeRoster } from './header.mjs'
 
 const approved = [
   ['fba9e657ec7fce9dea6090e2c0d5abfc583d66950f7cc65c2dc1132f5e619c8e', 'sim-32', 'Historical'],
@@ -83,8 +84,9 @@ export function recordingIdentity(decoded, data) {
   const file = identity(data)
   requireFact(producers.has(producer) && container.encoding==='raw' && !issues.length &&
     stream.size===file.bytes && stream.sha256===file.sha256,'Changed or unsupported recording')
+  const validSources = producer==='native-peer' ? isNativeRoster(armies.length,sources.length) : [1,2].includes(sources.length)
   requireFact(version===3840 && !Object.keys(mods ?? {}).length && armies.length>=2 && armies.length<=8 &&
-    armies.every((a,i)=>a.id===i) && [1,2].includes(sources.length), 'Expected a FAF 3840 recording with two to eight armies')
+    armies.every((a,i)=>a.id===i) && validSources, 'Expected a FAF 3840 recording with two to eight armies')
   requireFact(records.length===stream.commands && records.at(-1)?.offset + records.at(-1)?.size === data.length &&
     (closure.finalAdvance || closure.endGame), 'Incomplete commands')
   requireFact(stream.delta>0 && stream.advances[1]===stream.delta && Object.keys(stream.advances).length===1,

@@ -27,7 +27,7 @@ function move({ units = [0], id = 0, type = 2, index = -1, x = 22, blueprint = '
     target, second, int(-1), z(blueprint), cells, int(1), int(1), Buffer.of(2, queue))
 }
 
-function sample({ custom = false, reverse = false, revision = 3840, mods = {}, map = stem, options, setup,
+function sample({ players = names, custom = false, reverse = false, revision = 3840, mods = {}, map = stem, options, setup,
   seed = 42, key = 100, value = 200, turns = 65, moveAt = 8, toggleAt = 9, order = move(),
   change, last = advance } = {}) {
   const scene = {
@@ -41,9 +41,9 @@ function sample({ custom = false, reverse = false, revision = 3840, mods = {}, m
   const header = [
     z('Supreme Commander v1.50.' + revision), z('\r\n'), z('Replay v1.9\r\n' + scene.map), z('\r\n\x1a'),
     blob(mods), blob(reverse ? Object.fromEntries(Object.entries(scene).reverse()) : scene),
-    Buffer.of(2), ...names.flatMap(n => [z(n), int(3)]), Buffer.of(0, 2),
+    Buffer.of(players.length), ...players.flatMap(n => [z(n), int(3)]), Buffer.of(0, players.length),
   ]
-  for (const [i, PlayerName] of names.entries()) {
+  for (const [i, PlayerName] of players.entries()) {
     const player = {
       PlayerName, Human: true, Civilian: false, ArmyName: 'ARMY_' + (i + 1),
       StartSpot: i + 1, OwnerID: String(761234500 + i),
@@ -101,6 +101,11 @@ test('each mode compares typed headers and exact bytes and returns only screened
       reorderedTables: 0, byteIdentical: true })
     assert.throws(() => compareNativeControl(a, b, custom ? 'automatic' : 'custom', 59))
   }
+})
+
+test('Silence Ridge controls stay limited to two native seats', () => {
+  const data = sample({ players: [...names, 'Third'] })
+  assert.throws(() => compareNativeControl(data, data, 'automatic', 59), /Expected two native seats/)
 })
 
 test('only native raw recordings with matching typed headers and complete commands qualify', () => {

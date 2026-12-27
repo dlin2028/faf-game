@@ -122,13 +122,14 @@ function observedCallback({ source, callback, args, entities }, producer) {
   if (producer !== 'lan' && producer !== 'native-peer' && producer !== 'skirmish') return false
   if (producer === 'skirmish' && source !== 0) return false
   if (!args || typeof args !== 'object' || Object.keys(args).length !== 2) return false
+  const guest = source === 1 || (producer === 'native-peer' && source === 2)
   switch (callback) {
     case 'ToggleSelfDestruct':
       if (args.noDelay !== false || entities.length !== 1) return false
       if (producer === 'skirmish') return args.owner === 1 && entities[0] === 0
-      return source === 1 && args.owner === 2 && entities[0] === 1048576
+      return guest && args.owner === source + 1 && entities[0] === source * 1048576
     case 'ModeratorEvent':
-      return (source === 0 || source === 1) && args.From === source + 1 &&
+      return (source === 0 || guest) && args.From === source + 1 &&
         typeof args.Message === 'string' && !!args.Message && !entities.length
     default: return false
   }

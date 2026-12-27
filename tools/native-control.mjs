@@ -23,6 +23,7 @@ function inspect(bytes) {
 }
 
 function checkSetup({ terrain, scenario, armies }, mode) {
+  check(armies.length === 2, 'Expected two native seats')
   const stem = '/maps/silence_ridge.v0001/silence_ridge'
   const options = scenario.Options
   check(terrain === stem + '.scmap' && options.ScenarioFile === stem + '_scenario.lua', 'Unexpected map')

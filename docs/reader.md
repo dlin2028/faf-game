@@ -24,7 +24,7 @@ Local desktop and server data can carry numeric Timeouts, the version's named si
 
 Use `--lan` for the observed two-human local profile, where each army has a separate command source. Use `--skirmish` for the [custom match profile](../spec/changes/2026-12-26-custom-skirmish.md). The latter uses the 3840 option table and the order declared for the field. Choose only one producer mode. A recording from another version of this provider can parse correctly and still diverge. See the [historical comparisons](../spec/reference/fixtures/T35/shoals/history.tsv).
 
-Use `--native-peer --advance-eof` for the [two scfa-re adapter peers](../spec/reference/fixtures/L34/method.md). This profile checks a raw file, the five named fixes in their observed order, paired human controllers with distinct positive decimal owner IDs and the observed final Advance. It recognizes two specific callbacks for self-destruction and moderator events. Moderator text has no authority. A successful read cannot establish a live result, an unmodified peer or access to the FAF service. Keep `--peer` for the mixed profile.
+Use `--native-peer --advance-eof` for [two](../spec/reference/fixtures/L34/method.md) or [three](../spec/changes/2026-12-27-three-seat-reader.md) human players in the scfa-re adapter profile. This profile checks a raw file, the five named fixes in their observed order, one source per human with distinct positive decimal owner IDs and the observed final Advance. It recognizes two specific callbacks for self-destruction and moderator events. Moderator text has no authority. A successful read cannot establish a live result, an unmodified peer or access to the FAF service. Keep `--peer` for the mixed profile.
 
 ## Use the reader in a local check
 
@@ -58,6 +58,8 @@ Use this check when deciding which installation to keep for a
 trusted recording. It **runs the native simulation twice** and
 leaves the file intact. Use Windows x64 and Node 24 or later.
 Keep the repository and two distinct [supported installations](../spec/reference/fixtures/L43/method.md#command-and-scope).
+The [native negotiation builds](../spec/changes/2026-12-27-native-36.md)
+of sim-34 and sim-36 are both recognized.
 Put the [pinned](../spec/reproduction/pins.json) `headless_x64.exe`
 and `scfa-lua.nx2` in `.tools-build\src` in the checkout.
 Use only files you trust. The tool provides no network sandbox.
@@ -78,11 +80,12 @@ Choose the first argument by how the recording was made.
 | `skirmish` | Desktop skirmish |
 | `local` | Local server or local match |
 | `lan` | Two-player local network game |
-| `native-peer` | Two human players in the native controller profile |
+| `native-peer` | Two or three human players in the native controller profile |
 
 Use a closed, raw `.scfareplay` from FAF 3840 with two to eight
-armies, one or two command sources, no mods and one beat per
-Advance. Both installations need the exact scenario. Keep the
+armies, no mods and one beat per Advance. The native profile needs
+one command source per player. Other profiles support up to two
+sources. Both installations need the exact scenario. Keep the
 input outside both builds. Use separate local directories with
 ordinary files. Redirected paths, linked files, unknown manifests
 and existing output are refused. The command checks the chosen
@@ -111,6 +114,20 @@ later rows give unknown. See the [qualification](../spec/reference/fixtures/L43/
 for examples. Check warnings separately. Matching histories
 cannot establish correct AI behavior, identical statistics,
 the original live result or compatibility through the FAF service.
+
+### Three-player local check
+
+The [three-seat reader](../spec/changes/2026-12-27-three-seat-reader.md)
+read all nine earlier [Tufa Spurs](../spec/reference/fixtures/L44/method.md)
+files from sim-34 and all three from the first sim-36 room. The old
+reader rejected every file at the roster. For a cross-build check,
+use the command above with `native-peer` and both native builds.
+In the first host rotation the sim-34 host file and a sim-36 guest
+file each produced the same result on both builds. The host won at
+beat 403, both guests lost and all 27 reports matched per file on
+each reader. No measured state or check differed. Both rooms ran
+on one PC with local controllers. Service and original-client
+compatibility remain unverified.
 
 ## Compare two native Silence Ridge recordings
 
