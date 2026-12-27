@@ -4,7 +4,14 @@ This addendum records the playable private provider and the acceptance evidence 
 
 **The data for the independent game can be reconstructed without the original installation. A developer still cannot reproduce all FAF 3840 behavior from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. The [sim-30](reproduction/current.md), [sim-31](reproduction/sim-31.md) and [sim-32](reproduction/sim-32.md) rebuilds each reproduced all 6,276 files and verified an installation with the same 191 external inputs. Keep each result tied to its tested build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
 
-For the current research handoff see [STATE.md](STATE.md). The [T73 comparison](reference/fixtures/T73/findings.md) covers private producer timing on sim-30. [T89](reference/fixtures/T89/survey.md) covers all 54 short original-map starts, including five [isolation tests](reference/fixtures/T89/findings.md). [L30](reference/fixtures/L30/findings.md) records the two mixed local roles and the missed desktop fault. [T91](reference/fixtures/T91/README.md) distinguishes prop updates, inventory changes and payment. These observations do not change the installed provider.
+For the current research handoff see [STATE.md](STATE.md). The [T73 comparison](reference/fixtures/T73/findings.md) covers private producer timing on sim-30. [T89](reference/fixtures/T89/survey.md) covers all 54 short original-map starts, including five [isolation tests](reference/fixtures/T89/findings.md). [L30](reference/fixtures/L30/findings.md) records the two mixed local roles and the missed desktop fault. [T91](reference/fixtures/T91/timing.md) distinguishes prop updates, inventory changes and payment. These observations do not change the installed provider.
+
+The [independent fields](reference/fixtures/T92/findings.md) and
+[water study](reference/fixtures/T94/findings.md) separate effects
+on the initial state, published views, navigation and checks. Use
+[the binding results](reference/fixtures/T90/review.md) and
+[the frame study](reference/fixtures/T95/findings.md) to test new
+authored actors before changing the provider.
 
 ## Build the independent provider
 
@@ -61,7 +68,7 @@ The [two-model test](reference/fixtures/T74/findings.md) isolates the difference
 
 [T87](reference/fixtures/T87/README.md) partitions all 971 remaining live differences on final1. [T88](reference/fixtures/T88/findings.md) verifies the 288 open live comparisons directly. Changing the three authored animation tracks to identity values retained all 971 differences. Preserve the active project clips.
 
-The [controller test](reference/fixtures/T90/README.md) separates held animation samples from disabled bindings. Its offline predictions need native falsification. Use [T89](reference/fixtures/T89/README.md) to retest the [grouped-prop explanation](reference/fixtures/T29/findings.md) with one original map at a time.
+The [controller test](reference/fixtures/T90/README.md) separates held animation samples from disabled bindings. The [native trials](reference/fixtures/T90/review.md) tested those predictions after the first clock failed. Use [T89](reference/fixtures/T89/README.md) to retest the [grouped-prop explanation](reference/fixtures/T29/findings.md) with one original map at a time.
 
 ### Lobby and recording corrections
 

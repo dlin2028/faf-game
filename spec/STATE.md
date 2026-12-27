@@ -46,8 +46,9 @@ FAF packages and independent content have distinct provenance.
 * [T89](reference/fixtures/T89/survey.md) preserved all 108 scheduled
   checks with the original maps. Only 19 starts matched all 76 live
   states. The five [pilots](reference/fixtures/T89/findings.md)
-  isolate group and child model effects. Use [T91](reference/fixtures/T91/README.md)
-  to separate prop changes from later erasure, payment and gameplay.
+  isolate group and child model effects. [T91](reference/fixtures/T91/timing.md)
+  separated a one-beat change from a six-tick shift in reclaim work.
+  Preserve both effects when testing a new independent design.
 
 ## Active investigations at this checkpoint
 
@@ -59,9 +60,9 @@ FAF packages and independent content have distinct provenance.
 | [T86](reference/fixtures/T86/README.md) | Standard sim-32 series | All groups have owners. Compare after T81 closes. |
 | [L30](reference/fixtures/L30/findings.md) | Closed mixed pair, desktop faults open | Verify actual use before specifying independent rendering inputs. Preserve the first preflight. |
 | [T89](reference/fixtures/T89/survey.md) | All pairs reviewed | Keep R and M separate, including historical path prefixes, repeated mappings and shutdown rows. |
-| [T90](reference/fixtures/T90/README.md) | Controller binding | Verify the revised clock and every first arm before opening the reserve. |
-| [T91](reference/fixtures/T91/README.md) | Authored split experiment | Verify intact controls before varying event time. Stop at the first failed prediction. |
-| M3 | Independent field features | Eighteen capped trials reviewed. Preserve the held comparison and test navigation separately. |
+| [T90](reference/fixtures/T90/review.md) and [T95](reference/fixtures/T95/findings.md) | Clock, attachment and frame controls closed | Verify transfer on another moving actor. Keep the failed first clock separate. |
+| [T91](reference/fixtures/T91/timing.md) | Both headings and reserve closed | Compare the child-only check with the removal tick on a new queue. Do not rerun the rejected first comparison. |
+| [T92](reference/fixtures/T92/findings.md) and [T94](reference/fixtures/T94/findings.md) | Thirty independent field trials closed | The stronger translation prediction failed. Do not search additional positions or water levels. Use an independent mechanism to test causation. |
 
 This table names investigations. Current attempt ownership, paths,
 receipts, process handles and resource readings belong to the private

@@ -1,5 +1,6 @@
 # T91 · Separate prop updates from reclaim and construction
 
+The [timing results](timing.md) include the [first rejection and revised boundary](boundary.md).
 The [authored event test](method.md) specifies a new timing comparison.
 
 The first unequal **prop update** predicts where the tree-only test

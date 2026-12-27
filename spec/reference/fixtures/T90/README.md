@@ -1,5 +1,10 @@
 # T90 · Does a held key leave the slider in control?
 
+Read the [clock revision](clock/DESIGN.md) and the
+[measured results](review.md) with the original plan below.
+The first clock failed. Use [the revised procedure](clock/RUN.md)
+and its pinned [base inputs](clock/BASE.md) to reproduce the study.
+
 The [T88 experiments](../T88/findings.md) kept the binding and changed
 samples. None restored a live match. The [T06 queries](../T06/model-queries.tsv)
 on final1 identify a stronger test for E and F than for D. UES0401
@@ -110,5 +115,5 @@ playback, predict U and M at -1, H at -3 and A at -2 then -1.
 Run `node --test binding.test.mjs` here to verify the synthetic
 encoding and scalar predictions. The test uses the project's
 [independent encoder](../../../forms/reproduction/reproduce.mjs).
-It leaves native timing, controller behavior, attachment and release
-untested. No original data or production change is required.
+The separate [native study](review.md) tests the clock, controller,
+attachment and release. No original data or production change is required.

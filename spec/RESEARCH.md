@@ -25,49 +25,51 @@ reproduced the predicted onset and count for every start. The five
 the effect on this build. A new seed, roster or authored site is
 still an independent test. Start with M2a.
 
-**M2a · Does a split predict the onset?** The [T91 historical joins](reference/fixtures/T91/README.md)
-implicate a prop update before construction and payment. Move one
-authored quiet split from 100 to 113. A corresponding move of the
-first difference supports an event dependency. A fixed onset or
-an earlier actor change rejects it. Test the deletion and payment
-order separately with a reserved family. Stop at a failed control
-or the first contrary result. Never recover original arrangements.
+**M2a · Does a scheduled difference follow removal?**
+In [T91](reference/fixtures/T91/timing.md), moving a split moved
+the first unequal state. With the reserved queue, child substitution
+changed check 250 despite equal state and view on that beat. A
+removal coincided with that check. Move only the request time.
+Distinguish an erasure effect, a credit effect one tick later and
+a persistent consequence of the earlier split. Require a shifted
+queue with the same number of complete removals and a separate
+held timing. A new action change or failed control stops inference.
+Never recover original arrangements.
 
-**M3 · Which independent map features can alter initialization?**
-The 54 Atlas maps ran and failed to reproduce stock initial states.
-Equal dimensions and player capacity leave many inputs uncontrolled.
-On purely authored minimal fields vary one observable property at
-a time, keeping everything else fixed. Predict the first affected
-state, object group or check. Include a cosmetic negative control
-and held-out combinations. Stop when a measured dependency fails to
-generalize. Do not recover original layouts or choose data by checksum.
+**M3 · What does the initial state measure?**
+[T92](reference/fixtures/T92/findings.md) separates a remote water
+effect from a resource marker effect. [T94](reference/fixtures/T94/findings.md)
+found the same partitions for initial state and navigation. The
+stronger held prediction failed. Retire the water grid. A useful
+new test would compare the stages of navigation initialization and
+state publication on the already defined inputs with an independent
+observer. If counts are incidental, a different state might precede
+navigation. Require the ordinary unobserved stream to remain equal.
+Stop if that comparison needs new engine behavior or private map
+reconstruction.
 
 ## 2. Which shared mechanisms explain simulation differences?
 
-**D1 · Frame evaluation or active controller?** [T83](reference/fixtures/T83/findings.md)
-rejects constant terminal edits on its retained parents. In
-[T84](reference/fixtures/T84/head-findings.md) exact idle position
-was insufficient. A shared evaluation order, direction normalization,
-controller ownership or clip binding could explain the remaining
-effects. Use an original two-link fixture with known rest values
-and two different headings. Compare the public binary32 calculation
-with gameplay object readings from the independent fixture. Predict
-unchanged endpoints for identity supports in exact arithmetic and
-identify the inputs where repeated rounding distinguishes them.
-Stop if the proposed behavior disagrees on the independent control.
-Require an unmeasured orientation and unrelated actor before any
-correction. No reverse animation, pose or private helper measurements.
+**D1 · Does per-link evaluation transfer to a moving attachment?**
+The [T95 predictions](reference/fixtures/T95/findings.md) held
+through three headings on one stationary object. A zero step in the
+chain did nothing. Splitting an addition changed the result. Test
+an unrelated owner and moving cargo using an original asymmetric
+chain. Freeze the rounded and unrounded predictions, a control
+with an untouched endpoint, and a held change of one representable
+step. Distinguish the motion of the joint from the publication of
+the child. Reject early, missing or altered owner samples before
+inferring any change for an existing production object.
 
-**D2 · Why does binding matter?** The [T88 diagnostics](reference/fixtures/T88/findings.md)
-held names fixed. A constant track still writes. A missing track may
-leave control to another system. The [T90 controls](reference/fixtures/T90/README.md) separate a
-masked root, an unbound root and a held key. On an
-authored synthetic example compare one active binding with a held
-identity and a valid unbound alternative. Preserve timing. Predict a
-difference only when another controller or a non-neutral rest value
-is involved. Stop if an assignment is invalid, the animation is lost
-or an unintended input changes. Independently test both attachment and
-release. Never ship a stationary substitute for required motion.
+**D2 · When does a controller change become observable?**
+[T90](reference/fixtures/T90/review.md) distinguished an active key,
+a held identity, masking and omission with identical state and view
+streams on one fixture. Compare an unused active key to a key on
+the attachment path. Require the same inputs outside the authored
+motion. Predict a difference in the consumer only for the latter.
+A stale sample, changed registration or uncontrolled clip stops
+the comparison. Keep required motion active. [T88](reference/fixtures/T88/findings.md)
+rejected the earlier constant samples on the production paths.
 
 ## 3. Do the recording and settings results hold?
 

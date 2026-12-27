@@ -1,0 +1,16 @@
+revision	phase	variant	admission	events	warnings	fixture_ops	live_states	checks	advances	state_tail	view_tail	live_entries
+1	first	U	rejected	15	9	13	33	1	34	4	5	192
+2	clock	U	exception	33	7	11	33	1	33	3	4	135
+2	first	U	exception	15	7	13	33	1	40	10	11	192
+2	first	H	exception	15	7	13	33	1	33	3	4	192
+2	first	A	exception	15	7	13	33	1	33	3	4	192
+2	first	M	exception	15	7	13	33	1	33	3	7	192
+2	controls	U	exception	80	7	14	33	1	34	4	5	477
+2	controls	H	exception	80	7	14	33	1	35	5	5	477
+2	controls	A	exception	80	7	14	33	1	33	3	4	477
+2	controls	M	exception	80	7	14	33	1	33	3	3	477
+2	attach	H	exception	36	7	14	33	1	33	3	3	306
+2	reserve	U	exception	15	7	13	33	1	33	3	4	192
+2	reserve	H	exception	15	7	13	33	1	33	3	13	192
+2	reserve	A	exception	15	7	13	33	1	33	3	6	192
+2	reserve	M	exception	15	7	13	33	1	33	3	6	192
