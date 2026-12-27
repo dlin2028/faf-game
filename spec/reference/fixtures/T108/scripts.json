@@ -1,0 +1,10 @@
+{
+  "clean": {
+    "bytes": 4031,
+    "sha256": "8927da3ff72e7188fabb6e714fb2463309ab01d933c1d30f2a959d117d9fe0fe"
+  },
+  "observed": {
+    "bytes": 4030,
+    "sha256": "7871b42fc04cd78f3a7121bc1e7a30a068c296b9d36adeab36b2535060915138"
+  }
+}
