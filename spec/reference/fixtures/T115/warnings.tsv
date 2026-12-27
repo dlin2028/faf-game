@@ -1,0 +1,11 @@
+run	total	appData	preferences	installed	blueprints	discarded	selector	location	checksum	otherFault	otherWarning
+1	67	1	1	2	2	56	2	0	0	1	2
+2	65	1	1	2	2	56	0	0	0	1	2
+3	65	1	1	2	2	56	0	0	0	1	2
+4	67	1	1	2	2	56	2	0	0	1	2
+5	67	1	1	2	2	56	2	0	0	1	2
+6	65	1	1	2	2	56	0	0	0	1	2
+7	67	1	1	2	2	56	2	0	0	1	2
+8	65	1	1	2	2	56	0	0	0	1	2
+32	310	0	1	0	2	259	9	7	0	9	23
+34	441	1	1	2	2	392	4	4	0	4	31
