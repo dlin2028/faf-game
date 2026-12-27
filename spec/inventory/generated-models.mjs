@@ -1,4 +1,5 @@
 import { requireFact as check } from './tables.mjs'
+import { creationSlots } from './creation.mjs'
 
 function readNames(b, start, end, count) {
   const data = b.subarray(start, end)
@@ -96,11 +97,20 @@ export function checkScm(entry, b) {
   for (const { index, label } of entry.children) {
     check(names[index] === label, `expected split label ${label} at slot ${index}`)
   }
+  const markers = creationSlots(entry)
+  const parentOf = i => b.readInt32LE(B + 108*i + 96)
+  for (const { index, parent, ancestor } of markers) {
+    check(parentOf(index) === parent && parentOf(parent) === ancestor, `creation parent at slot ${index}`)
+  }
   const poses = []
-  for (let i = 0; i < T; i++) poses.push(bone(b, B + 108*i, i, offsets[i], poses))
+  for (let i = 0; i < T; i++) {
+    if (markers.length) check(!markers.some(m => m.index === parentOf(i)), `creation marker has child ${i}`)
+    poses.push(bone(b, B + 108*i, i, offsets[i], poses))
+  }
   for (let p = V; p < V + 68*N; p += 68) {
     finite(b, p, 16)
     if (b[p + 64] >= K) throw new Error(`skin index at byte ${p + 64}`)
+    if (markers.length) check(!markers.some(m => m.index === b[p + 64]), 'weighted creation marker')
     if (b.readUIntLE(p + 65, 3) !== 0) throw new Error('unsupported multiple skin bindings')
   }
   for (let p = I; p < I + 2*M; p += 2) {

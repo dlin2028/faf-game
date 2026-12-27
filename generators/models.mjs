@@ -1,5 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
+import { compile } from '../spec/inventory/catalog.mjs'
+import { profile } from '../spec/inventory/edition.mjs'
+import { creationSlots } from '../spec/inventory/creation.mjs'
+import { creationBindings } from './model/creation.mjs'
 import { rig } from './model/rig.mjs'
 import { launchControls } from './model/launch.mjs'
 import { surface } from './model/surface.mjs'
@@ -100,8 +104,9 @@ function observations(reference, files) {
   return result
 }
 
-export function* designs(reference) {
+export function* designs(reference, edition = 'sim-32') {
   if (!isAbsolute(reference)) throw TypeError('An absolute reference directory is required')
+  profile(edition)
   const files = limits(reference, '.scm', 'model-limits', 'model-presence',
     'fixtures/D07/models-extra', 'fixtures/D07/move-extra', 'fixtures/T23/models-extra', 'fixtures/T40/models-extra', 'fixtures/T47/models-extra')
   const clips = limits(reference, '.sca', 'animation-timing', 'animation-presence', 'fixtures/T23/animation-timing')
@@ -125,24 +130,39 @@ export function* designs(reference) {
     }
     return families.get(path)
   }
+  function clipModel(path) {
+    const id = path.split('/')[2]
+    return actors.get(id)?.model ?? '/units/' + id + '/' + id + '_lod0.scm'
+  }
+  const replacements = new Map()
+  if (edition === 'sim-34') {
+    const recordings = Map.groupBy(clips.keys(), clipModel)
+    for (const entry of compile(reference, edition).files) {
+      const slots = creationSlots(entry)
+      if (!slots.length) continue
+      const design = family(entry.vpath, entry.bone_count)
+      const tracks = (recordings.get(entry.vpath) ?? []).flatMap(path => animate(design, path, true))
+      replacements.set(entry.vpath, creationBindings(launchControls(design), slots, tracks))
+    }
+  }
   for (const [path, row] of files) {
     const first = path.replace(/_lod[12]/, '_lod0')
     const lod = +path.at(-5)
     const count = +row.bone_count
-    const design = family(first, count)
-    yield { path, design:lod===0 ? launchControls(design) : design, lod, count }
+    const base = family(first, count)
+    const design = replacements.get(path) ?? (lod === 0 ? launchControls(base) : base)
+    yield { path, design, lod, count }
   }
   for (const [path, row] of clips) {
-    const id = path.split('/')[2]
-    const first = actors.get(id)?.model ?? '/units/' + id + '/' + id + '_lod0.scm'
+    const first = clipModel(path)
     const design = family(first, 1)
     const motion = animate(design, path, files.has(first))
     yield { path, frames:+row.frame_count, duration:+row.duration_seconds, motion }
   }
 }
 
-export function* models(reference) {
-  for (const {path,design,lod,count,frames,duration,motion} of designs(reference)) {
+export function* models(reference, edition = 'sim-32') {
+  for (const {path,design,lod,count,frames,duration,motion} of designs(reference, edition)) {
     if (motion) yield [path,writeSCA(frames,duration,motion)]
     else yield [path,writeSCM(design,surface(design,lod,count),count)]
   }

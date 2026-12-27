@@ -21,14 +21,16 @@ test('explicit edition selection keeps the historical handoff reproducible', () 
   }
 })
 
-test('sim-33 is an explicit extension of the sim-32 brief only', () => {
+test('sim-33 and sim-34 explicitly extend only the sim-32 brief', () => {
   assert.equal(selectEdition('sim-32', []), 'sim-32')
-  for (const n of [24, 30, 31, 32, 33]) {
+  for (const n of [24, 30, 31, 32, 33, 34]) {
     assert.equal(selectEdition('sim-32', ['--edition', 'sim-' + n]), 'sim-' + n)
   }
   assert.throws(() => selectEdition('sim-33', []))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-33']))
-  for (const options of [['--edition', 'sim-34'], ['--edition', 'sim-033'],
+  assert.throws(() => selectEdition('sim-34', []))
+  assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-34']))
+  for (const options of [['--edition', 'sim-35'], ['--edition', 'sim-033'],
     ['--edition', 'sim-33', '--edition', 'sim-32']]) {
     assert.throws(() => selectEdition('sim-32', options))
   }
@@ -288,7 +290,8 @@ if (process.argv.length > 2) {
     const [header, ...rows] = text.split('\n')
     assert.equal(header, 'path\tbytes\tsha256')
     assert.equal(rows.pop(), '')
-    assert.equal(rows.length, edition === 'sim-33' ? 6295 : 6276)
+    const d11 = edition === 'sim-33' || edition === 'sim-34'
+    assert.equal(rows.length, d11 ? 6295 : 6276)
     const additions = new Set(extra.slice(1).map(line => 'content' + line.split('\t')[0]))
     let total = 0, added = 0
     let previous = ''
@@ -305,10 +308,10 @@ if (process.argv.length > 2) {
       assert(bytes.equals(readFileSync(join(b, name))), name)
     }
     assert.equal(previous, 'init.lua')
-    if (edition === 'sim-33') {
+    if (d11) {
       assert.equal(additions.size, 0)
       assert.equal(added, 3160248)
-      assert.equal(total, 2667240233)
+      assert.equal(total, edition === 'sim-34' ? 2667240325 : 2667240233)
     } else assert.equal(added, 0)
     console.log('Compared', rows.length, 'files. Ledger SHA-256', hash('sha256', text))
   })

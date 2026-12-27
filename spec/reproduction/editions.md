@@ -45,3 +45,11 @@ The historical reproduction trial is still pinned to sim-24.
 Reject **any** edition flag there, even an explicit sim-32.
 A caller must not receive a sim-24 receipt after asking to test
 another edition. Qualify a newer standalone pair separately.
+
+## Select the sim-34 bindings
+
+Allow `--edition sim-34` in the same positions as sim-33. Keep
+the same defaults and exclusions. Read the sim-34 model changes in
+place of sim-32 and keep the three D11 inputs in the brief.
+Authenticate [all three replacements](sim-34-changes.tsv) after
+checking the complete sim-33 ledger. Use [these build instructions](sim-34.md).

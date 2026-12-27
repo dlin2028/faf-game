@@ -65,7 +65,15 @@ export function profile(name = 'sim-32') {
     expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
     sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
   }
-  throw new Error('Expected sim-32 or sim-33')
+  if (name === 'sim-34') {
+    const parent = profile('sim-33')
+    return {
+      ...parent, name,
+      expected: { ...parent.expected, generatedQueries: 5509, names: 1508 },
+      sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
+    }
+  }
+  throw new Error('Expected sim-32, sim-33 or sim-34')
 }
 
 export function selection(input) {

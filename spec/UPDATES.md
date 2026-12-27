@@ -14,6 +14,11 @@ measures 54 sim-32 games. [T100](reference/fixtures/T100/findings.md)
 counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
+
+The [seven creation bindings](changes/2026-12-27-creation-bindings.md)
+add an explicit [sim-34 edition](reproduction/sim-34.md).
+The [revision 3 contract](FAF3840.md) maintains the historical defaults
+and distinguishes the native measurements needed for each goal.
 [T96](reference/fixtures/T96/findings.md) tests whether a moving joint
 can transmit a one-step difference to an attached entity and its recording.
 [T104](reference/fixtures/T104/findings.md) records seven missing creation lookups on sim-32. The [sim-34 design](changes/2026-12-27-creation-bindings.md) is an opt-in candidate pending verification.

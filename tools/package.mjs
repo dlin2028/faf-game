@@ -21,12 +21,16 @@ const serialized = manifest => Buffer.from(JSON.stringify(manifest,null,2)+"\n")
 
 export async function generators(edition = "sim-32") {
   const ids = selectedTextures(edition)
-  const supplement = edition === "sim-33" ? await import("./desktop-textures.mjs") : undefined
+  let supplement
+  if (ids.includes("D11")) {
+    const { check, draw } = await import("./desktop-textures.mjs")
+    supplement = { check:rows=>check(rows,edition), draw }
+  }
   const { textures } = await import("../generators/textures.mjs")
   const { models } = await import("../generators/models.mjs")
   const { maps, scenarios, fieldDirectory } = await import("../generators/maps.mjs")
   const { skirmish } = await import("../generators/skirmish.mjs")
-  return { edition, textures:dir=>textures(dir,ids,supplement), models, maps, fieldDirectory, skirmish, scenarios:validateScenarios(scenarios) }
+  return { edition, textures:dir=>textures(dir,ids,supplement), models:dir=>models(dir,edition), maps, fieldDirectory, skirmish, scenarios:validateScenarios(scenarios) }
 }
 
 function provider(recipe, write) {

@@ -48,9 +48,15 @@ export function reviewedTrails(read, edition) {
     review(prefix + '-', files.map(file => file.slice(0, -4)), pin, series + ' evidence for ' + field)
   }
   review('T79/', t79, 'e450d0ee42c745521a398636accd15b07441851488b383079cea909622c42b53', 'T79 evidence for a29')
-  if (edition === 'sim-33') {
+  if (edition === 'sim-33' || edition === 'sim-34') {
     review('D11/', ['captures','measurements','textures-extra','textures-promotions'],
       '8fab97aedcb9ed5c300badb769100916b785eb443f767e753cfd922e388bccb8', 'D11 desktop evidence')
+  }
+  if (edition === 'sim-34') {
+    review('T05/', ['scale'],
+      '0fc7b13f9c0dadbb2a5c583208b4caf77abc16889454ddaf8a40234cd6cf5e71', 'T05 placement scales')
+    review('T104/', ['a29-model-queries', 'controls', 'observed-controls', 'passes', 'plan', 'readers', 'reads', 'results'],
+      '11736fac78dfeed8aeac7d263399e02790d8a6a6e5a0d67988fe781cf8037f6d', 'T104 evidence for a29')
   }
   return source => checked.get(source) ?? read(source)
 }

@@ -139,6 +139,12 @@ const providers = new Map([
     manifest: '9816adf7ce8d3da7d6c6b746bf2fa8f4da079bfc1cf1c4f4137b6d7153e652c9',
     additions: 'd7c91bcfd46e73cdd1e820969466f35565a87ac5f29bdd7f587ed37723ca9770',
   }],
+  ['sim-34', {
+    parent: 'sim-33', bytes: 2667240325,
+    ledger: '50600f5c4166bbe7aa59ecbaccac0410854d669616c8fc3d6f6a6b67823f12b6',
+    manifest: 'a96086af287a8edefef27304c2aa253af0a2c41ce8810216970a0123fed15751',
+    changes: 'c5321c44530c4045fac3319fd034a0f60a5edf74ceac3ba1253841cb27b55a8e',
+  }],
 ])
 
 export function desktopArguments(values) {
@@ -192,13 +198,14 @@ export function catalog(edition = 'sim-24') {
   const expected = providers.get(edition)
   assert(expected, 'Unknown installation edition')
   const revision = 'reproduction-' + edition
-  const base = table('reproduction/sim-24.tsv', providers.get('sim-24').ledger)
+  const base = expected.parent
+    ? catalog(expected.parent).files.filter(f => f.source === 'reproduction')
+    : table('reproduction/sim-24.tsv', providers.get('sim-24').ledger)
   const changesFile = 'reproduction/' + edition + '-changes.tsv'
   const changes = expected.changes ? table(changesFile, expected.changes) : []
   const additionsFile = 'reproduction/' + edition + '-additions.tsv'
   const additions = expected.additions ? table(additionsFile, expected.additions) : []
-  const parent = expected.parent ? catalog(expected.parent).files.filter(f => f.source === 'reproduction') : null
-  const generated = parent ? addImages(parent, additions) : applyChanges(base, changes)
+  const generated = expected.additions ? addImages(base, additions) : applyChanges(base, changes)
   const ledger = generated.map(row => [row.path, row.bytes, row.sha256].join('\t'))
   assert.equal(digest(['path\tbytes\tsha256', ...ledger, ''].join('\n')), expected.ledger, 'Changed provider ledger')
   const runtime = table('reference/runtime-inputs.tsv',
@@ -207,11 +214,11 @@ export function catalog(edition = 'sim-24') {
     '15a938195f598a1912784db25dbc0ead9542b696bb4c5a7ca92c9ede4b1c0876')
   const changed = new Set(changes.map(r => r.path))
   const files = generated.map(row => {
-    const reference = parent ? (row.reference ?? 'spec/' + additionsFile)
-      : changed.has(row.path) ? 'spec/' + changesFile : 'spec/reproduction/sim-24.tsv'
+    const inherited = row.reference ?? (expected.additions ? 'spec/' + additionsFile : 'spec/reproduction/sim-24.tsv')
+    const reference = changed.has(row.path) ? 'spec/' + changesFile : inherited
     return record(row, row.path, 'reproduction', reference, revision)
   })
-  const generatedCount = parent ? 6295 : 6276
+  const generatedCount = expected.parent ? 6295 : 6276
   assert(files.length === generatedCount && total(files) === expected.bytes, 'Unexpected provider inventory')
   const names = new Set(files.map(f => f.path))
   const scenarios = fields.map(({ id, title, scenario, slots }) => {

@@ -51,7 +51,7 @@ export function parseArgs(input) {
   checkTimeout(timeoutSeconds)
   checkLead(leadMs)
   requireFact((args.length === 2 || args.length === 3) && args.every(x=>x && !x.startsWith('-')),
-    'Use node tools/trial.mjs [--edition sim-32|sim-33] <installation> <new-run-folder> [plan.json] [--lead-ms N] [--timeout-seconds N] [--outcomes]')
+    'Use node tools/trial.mjs [--edition sim-32|sim-33|sim-34] <installation> <new-run-folder> [plan.json] [--lead-ms N] [--timeout-seconds N] [--outcomes]')
   const [root,output,plan] = args
   return {root:resolve(root),output:resolve(output),plan:plan ? JSON.parse(readFileSync(plan,'utf8')) : [{}],
     leadMs, timeoutSeconds,...(input[0] === '--edition'?{edition}:{}),...(options.has('--outcomes')?{measure:true}:{})}

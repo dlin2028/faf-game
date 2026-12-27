@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { digest, fromTables, readReference } from './catalog.mjs'
+import { digest, fromTables, readReference, validate } from './catalog.mjs'
+import { selection } from './edition.mjs'
 import { resources } from './resources.mjs'
 import { selectors } from './selectors.mjs'
 import { tables } from './tables.mjs'
@@ -95,13 +96,75 @@ function original(source) {
 }
 const inputs = resources(tables(original))
 
-function qualifyWith(reader) {
+function qualifyWith(reader, edition) {
   const catalog = new Map([...inputs.catalog].map(([path, m]) => [path, { ...m }]))
-  selectors(tables(reader), { ...inputs, catalog })
+  selectors(tables(reader), { ...inputs, catalog }, edition)
 }
 
 test('the selector checks also accept the unmodified tables without the digest gate', () => {
   qualifyWith(original)
+})
+
+test('only the seven T104 pairs separate sim-34 from the D11 catalog', () => {
+  assert.deepEqual(selection(['--edition', 'sim-34', '--summary']), { edition: 'sim-34', args: ['--summary'] })
+  for (const name of ['sim-35', 'SIM-34', '', null, ['sim-34']]) {
+    assert.throws(() => selection(['--edition', name]))
+  }
+  const catalog = validate(fromTables(read, 'sim-34'), 'sim-34')
+  assert.throws(() => validate(catalog, 'sim-33'))
+  assert.deepEqual([catalog.summary.generatedQueries, catalog.summary.names, catalog.summary.misses],
+    [5509, 1508, 155])
+  removeMeasuredPairs(catalog, [
+    ['T104/a29', 'ura0104', 26, 'Front_Right_Leg03_B02', 'final3'],
+    ['T104/a29', 'urs0201', 32, 'CannonBarrel_L', 'final3'],
+    ['T104/a29', 'urs0201', 38, 'AA_Barrel_L02', 'final3'],
+    ['T104/a29', 'xea0306', 111, 'AA_Turret03_Muzzle01', 'final1'],
+    ['T104/a29', 'xea0306', 112, 'AA_Turret04_Muzzle01', 'final1'],
+    ['T104/a29', 'xea0306', 104, 'AA_Turret01_Muzzle01', 'final1'],
+    ['T104/a29', 'xea0306', 94, 'AA_Turret02_Muzzle01', 'final1'],
+  ])
+  assert.equal(digest(catalog), 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534')
+  validate(catalog, 'sim-33')
+  assert.throws(() => validate(catalog, 'sim-34'))
+})
+
+test('sim-34 pins T05 scales, all eight T104 tables and the D11 evidence', () => {
+  const changed = file => source => original(source) + (file === source ? '\n' : '')
+  const names = ['a29-model-queries', 'controls', 'observed-controls', 'passes', 'plan', 'readers', 'reads', 'results']
+  for (const name of names) {
+    const reader = changed('fixtures/T104/' + name + '.tsv')
+    assert.throws(() => reviewedTrails(reader, 'sim-34'), /unreviewed T104/)
+    reviewedTrails(reader, 'sim-33')
+  }
+  assert.throws(() => reviewedTrails(changed('fixtures/D11/captures.tsv'), 'sim-34'), /unreviewed D11/)
+  assert.throws(() => reviewedTrails(changed('fixtures/T05/scale.tsv'), 'sim-34'), /unreviewed T05/)
+})
+
+test('T104 enforces exact observations, paired outcomes and previously free slots before pinning', () => {
+  qualifyWith(original, 'sim-34')
+  const prior = 'ura0104_lod0.scm\tcfunc_CreateAimControllerL\t3\tactor\tstring\tBack_Up_Turret\t17\thit'
+  const probe = 'ura0104_lod0.scm\tcfunc_EntityIsValidBoneL\t2\ttest\tstring\tFront_Right_Leg03_B02\t'
+  for (const [name, before, after] of [
+    ['T06/model-queries', prior, probe + '-\tmiss'],
+    ['T06/model-queries', prior, probe + '26\thit'],
+    ['T104/results', 'hit\t26\tmiss\t-', 'hit\t26\thit\t26'],
+    ['T104/results', 'hit\t26\tmiss\t-', 'hit\t25\tmiss\t-'],
+    ['T104/a29-model-queries', 'Leg03_B02', 'Leg03_b02'],
+    ['T104/a29-model-queries', 'CannonBarrel_L\t32', 'CannonBarrel_R\t32'],
+    ['T104/a29-model-queries', 'AA_Barrel_L02\t38', 'CannonBarrel_L\t32'],
+    ['T104/a29-model-queries', 'AA_Barrel_L02\t38', 'AA_Barrel_L02\t37'],
+    ['T104/a29-model-queries', 'Leg03_B02\t26', 'Leg03_B02\t25'],
+    ['T104/a29-model-queries', 'Leg03_B02\t26', 'Leg03_B02\t26.5'],
+    ['T104/a29-model-queries', 'Leg03_B02\t26', 'Leg03_B02\t59'],
+    ['T104/a29-model-queries', '26\thit\tfinal3', '26\thit\tfinal1'],
+    ['T104/a29-model-queries', 'EntityIsValidBoneL\t2', 'EntityIsValidBoneL\t3'],
+    ['T104/a29-model-queries', 'EntityIsValidBoneL\t2\ttest', 'CreateAttachedEmitterL\t2\textended'],
+  ]) {
+    const file = 'fixtures/' + name + '.tsv'
+    const altered = original(file).replace(before, after)
+    assert.notEqual(altered, original(file))
+    assert.throws(() => qualifyWith(source => source === file ? altered : original(source), 'sim-34'), /T104/, after)
+  }
 })
 
 for (const [issue, path, before, after] of [

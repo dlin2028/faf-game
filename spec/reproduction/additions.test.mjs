@@ -8,6 +8,7 @@ import { addImages, catalog } from './desktop.mjs'
 
 const read = file => readFileSync(new URL(file, import.meta.url), 'utf8').replaceAll('\r\n', '\n')
 const additions = 'reproduction/sim-33-additions.tsv'
+const bindings = 'reproduction/sim-34-changes.tsv'
 
 test('sim-33 preserves every sim-32 record and adds precisely the D11 images in path order', () => {
   const parent = catalog('sim-32')
@@ -57,22 +58,55 @@ test('an addition size must be exactly representable as a safe integer', () => {
   assert.throws(() => addImages([], [image]))
 })
 
-test('a relocated catalog authenticates the parent and the additions separately', async () => {
+test('sim-34 replaces just the three bound model identities in the complete sim-33 ledger', () => {
+  const parent = catalog('sim-33')
+  const candidate = catalog('sim-34')
+  const revision = 'reproduction-sim-34'
+  assert.deepEqual({ ...candidate, files: [] }, { ...parent, revision, files: [] })
+  assert.equal(candidate.files.length, parent.files.length)
+  const updates = []
+  const differences = []
+  for (const [i, old] of parent.files.entries()) {
+    const next = candidate.files[i]
+    if (old.source !== 'reproduction') assert.deepEqual(next, old)
+    else if (old.sha256 === next.sha256) assert.deepEqual(next, { ...old, revision })
+    else {
+      assert.deepEqual(next, { ...old, revision, reference: 'spec/' + bindings,
+        sha256: next.sha256, bytes: next.bytes })
+      updates.push([old.path, next.bytes, next.sha256].join('\t'))
+      differences.push([old.path, next.bytes - old.bytes])
+    }
+  }
+  assert.deepEqual(differences, [
+    ['content/units/ura0104/ura0104_lod0.scm', 16],
+    ['content/units/urs0201/urs0201_lod0.scm', 20],
+    ['content/units/xea0306/xea0306_lod0.scm', 56],
+  ])
+  const models = read('../forms/sim-34/results.tsv').trimEnd().split('\n').slice(1)
+  for (const update of updates) assert(models.includes(update.slice('content'.length)))
+  assert.equal(read('sim-34-changes.tsv'), ['path\tbytes\tsha256', ...updates, ''].join('\n'))
+  assert.equal(candidate.files.reduce((n, f) => n + f.bytes, 0), 3467030658)
+})
+
+test('a relocated catalog authenticates every input in the edition chain', async () => {
   using temp = mkdtempDisposableSync(resolve('private additions test-'))
   const local = file => join(temp.path, file)
   const parent = 'reproduction/sim-32-changes.tsv'
   for (const dir of ['reproduction', 'reference', 'atlas']) mkdirSync(local(dir))
-  for (const file of ['reproduction/desktop.mjs', 'reproduction/sim-24.tsv', parent, additions,
+  for (const file of ['reproduction/desktop.mjs', 'reproduction/sim-24.tsv', parent, additions, bindings,
     'reference/runtime-inputs.tsv', 'atlas/fields.tsv'])
     copyFileSync(new URL('../' + file, import.meta.url), local(file))
   const staged = await import(pathToFileURL(local('reproduction/desktop.mjs')))
-  const load = () => staged.catalog('sim-33')
-  for (const file of [additions, parent]) {
+  const load = () => staged.catalog('sim-34')
+  const earlier = () => staged.catalog('sim-33')
+  for (const file of [bindings, additions, parent, 'reproduction/sim-24.tsv']) {
     const original = read('../' + file)
     renameSync(local(file), local(file + '.saved'))
     assert.throws(load, { code: 'ENOENT', path: local(file) })
     writeFileSync(local(file), original.replace(/[a-f0-9](?=\n$)/, digit => digit === '0' ? '1' : '0'))
     assert.throws(load, /Changed handoff input/)
+    if (file === bindings) assert.equal(earlier().files.length, 6486)
+    else assert.throws(earlier, /Changed handoff input/)
     writeFileSync(local(file), original.replaceAll('\n', '\r\n'))
   }
   assert.equal(load().files.length, 6486)

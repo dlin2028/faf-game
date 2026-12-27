@@ -13,7 +13,9 @@ The Windows x64 package uses scfa-re and nine pinned FAF 3840
 packages. The current edition is [sim-32](forms/sim-32/edition.json).
 The [independent rebuild](reproduction/sim-32.md) reproduced all
 6,276 generated files. The opt-in [sim-33 rebuild](reproduction/sim-33.md)
-adds 19 original images and preserves every earlier file. Use the [declared inputs](reference/runtime-inputs.tsv)
+adds 19 original images and preserves every earlier file. The opt-in
+[sim-34 rebuild](reproduction/sim-34.md) changes three models for seven
+observed names. Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
 identifier is an alias for a new map. Never add an original file
@@ -61,7 +63,8 @@ FAF packages and independent content have distinct provenance.
 | [T86](reference/fixtures/T86/findings.md) | Standard sim-32 series closed | Preserve six recording defects. Do not infer actor use from a model read. |
 | [T100](reference/fixtures/T100/findings.md) and [T101](reference/fixtures/T101/findings.md) | A29 attribution closed | UAA0203 switched the measured prefix both ways. Separate the name, transform and timing. |
 | [T102](reference/fixtures/T102/findings.md) | Local A16 exchange closed | Two sim-33 builds read both files. Preserve the earlier sim-24 exercise. |
-| [T104](reference/fixtures/T104/findings.md) | Seven creation pairs confirmed | Both blind reviews passed. Use the [sim-34 design](changes/2026-12-27-creation-bindings.md). Verify builds and live callers before promotion. |
+| [T104](reference/fixtures/T104/findings.md) | Seven creation pairs confirmed | Both blind reviews passed. [Sim-34](reproduction/sim-34.md) reproduced the predicted bytes. Verify live callers and simulation before promotion. |
+| [T110](reference/fixtures/T110/method.md), [T111](reference/fixtures/T111/method.md), [T112](reference/fixtures/T112/method.md) | Separate sim-34 tests | Compare fixed recordings, fresh games and an independent build exchange separately. Preserve the historical controls. |
 | [L31](reference/fixtures/L31/findings.md) and [L32](reference/fixtures/L32/findings.md) | M1 desktop controls closed | Preserve rejected attempts and [helper capture revision](reference/fixtures/L32/completion.md). No mixed game on sim-33 yet. |
 | [T93](reference/fixtures/T93/README.md) and [D11](reference/fixtures/D11/README.md) | Desktop captures closed | Keep [sim-33](paint/d11/edition.md) opt-in until separate qualification. |
 | [T89](reference/fixtures/T89/survey.md) | All pairs reviewed | Keep R and M separate, including historical path prefixes, repeated mappings and shutdown rows. |

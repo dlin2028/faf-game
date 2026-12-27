@@ -175,10 +175,11 @@ export function selectEdition(current, options) {
   if (!options.length) return current
   assert.equal(options.length, 2)
   assert.equal(options[0], '--edition')
-  assert.ok(number(options[1]) <= max || (current === 'sim-32' && options[1] === 'sim-33'))
+  assert.ok(number(options[1]) <= max || (current === 'sim-32' && d11Sizes.has(options[1])))
   return options[1]
 }
 
+const d11Sizes = new Map([['sim-33', 2667240233], ['sim-34', 2667240325]])
 const d11Source = 'fixtures/D11/textures-extra.tsv'
 const d11Promotions = 'fixtures/D11/textures-promotions.tsv'
 const d11 = new Map()
@@ -244,7 +245,7 @@ export async function imageJobs(root, edition) {
   let images = parseInventory(read(root, 'paint/images.tsv'))
   assert.equal(images.length, 3535)
   let tidewatch
-  if (edition === 'sim-33') {
+  if (d11Sizes.has(edition)) {
     images = extendImages(images, read(root, d11Source), read(root, d11Promotions))
     tidewatch = await load(root, 'paint/d11/tidewatch')
   }
@@ -322,8 +323,8 @@ async function plan(root, options) {
   const init = mount(read(root, 'reference/runtime-inputs.tsv'))
   jobs.push(['content/props/defaultwreckage/defaultwreckage_prop.bp', () => wreckage])
   jobs.push(['init.lua', () => init])
-  assert.equal(jobs.length, edition === 'sim-33' ? 6295 : 6276)
-  return { jobs, expectedBytes: edition === 'sim-33' ? 2667240233 : undefined }
+  assert.equal(jobs.length, d11Sizes.has(edition) ? 6295 : 6276)
+  return { jobs, expectedBytes: d11Sizes.get(edition) }
 }
 
 export function validate(jobs) {
