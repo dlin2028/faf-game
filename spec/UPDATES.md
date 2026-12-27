@@ -39,6 +39,8 @@ The [two-model test](reference/fixtures/T74/findings.md) isolates the difference
 
 [T75](reference/fixtures/T75/findings.md) tests two [independent attachment recipes](reference/fixtures/T75/recipes.md). C32 restores all five streams on final4. On eight previously untested placements it still misses three beam positions. Check every measured state, including intervals between scheduled checks.
 
+[T76](reference/fixtures/T76/README.md) compares C12 with the same four recordings. It restores 620 updates through beat 60. For the remaining 2,169 updates the [substitution tests](reference/fixtures/T76/interventions.md) identify sufficient sets of model and motion inputs. A missing report on final3 concealed a computed difference at beat 50.
+
 ### Lobby and recording corrections
 
 * Target an unmodified FAF 3840 installation with original game data. The [private LAN procedure](reference/fixtures/L04/README.md) takes the scenario folder for hosting. Supply the full virtual scenario filename to the independent map shortcut. This corrects the older [direct launch note](reference/direct.md).

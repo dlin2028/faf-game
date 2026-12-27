@@ -1,0 +1,17 @@
+wave	series	provider	exit	ended	mismatches	crash	warnings	spawns	package_ops	residual_ops	residual_names	C12_models
+final1	1	R	0	False	0	False	8	108	9705	102	101	-
+final1	1	C	1	False	1	False	9	108	9705	102	101	uea0001
+final1	2	R	0	False	0	False	8	108	9705	102	101	-
+final1	2	S	1	False	1	False	9	108	9705	102	101	-
+final2	1	R	0	False	0	False	8	106	9659	104	103	-
+final2	1	C	1	False	1	False	9	106	9659	104	103	uea0001
+final2	2	R	0	False	0	False	8	106	9659	104	103	-
+final2	2	S	1	False	1	False	9	106	9659	104	103	-
+final3	1	R	0	False	0	False	8	117	9746	111	110	-
+final3	1	C	0	False	0	False	8	117	9746	111	110	uea0001
+final3	2	R	0	False	0	False	8	117	9746	111	110	-
+final3	2	S	0	False	0	False	8	117	9746	111	110	-
+final4	1	R	0	False	0	False	8	94	9686	88	87	-
+final4	1	C	0	False	0	False	8	94	9686	88	87	uea0001,xsb2301
+final4	2	R	0	False	0	False	8	94	9686	88	87	-
+final4	2	S	1	False	1	False	9	94	9686	88	87	-

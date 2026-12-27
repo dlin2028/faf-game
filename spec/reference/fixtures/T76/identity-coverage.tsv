@@ -1,0 +1,9 @@
+wave	interval	first	last_state	last_view	entries	S_differences	C_differences	restored	lost	changed_again	C_unit_updates
+final1	live	0	60	60	15530	1031	1027	4	0	288	11
+final1	later	61	72	73	3938	242	242	0	0	78	0
+final2	live	0	60	60	15036	467	131	336	0	0	0
+final2	later	61	72	73	3830	113	35	78	0	0	0
+final3	live	0	60	60	17102	1123	1011	112	0	0	0
+final3	later	61	63	64	1278	90	82	8	0	0	0
+final4	live	0	60	60	12424	168	0	168	0	0	0
+final4	later	61	72	73	3079	37	0	37	0	0	0
