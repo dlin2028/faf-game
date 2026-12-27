@@ -119,7 +119,7 @@ function readRecord(r, source, priorAdvances) {
 }
 
 function observedCallback({ source, callback, args, entities }, producer) {
-  if (producer !== 'lan' && producer !== 'skirmish') return false
+  if (producer !== 'lan' && producer !== 'native-peer' && producer !== 'skirmish') return false
   if (producer === 'skirmish' && source !== 0) return false
   if (!args || typeof args !== 'object' || Object.keys(args).length !== 2) return false
   switch (callback) {

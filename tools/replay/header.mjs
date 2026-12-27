@@ -10,8 +10,13 @@ const faf3840Fixes = [
   'RefuelUndockAboveMaxHealth', 'ShieldRepair',
 ].join(',')
 
+function pairLabel(producer) {
+  if (producer === 'lan') return 'LAN'
+  if (producer === 'native-peer') return 'native'
+}
+
 function checkScenario(scenario, terrain, offset, producer, unsupported) {
-  const network = producer === 'peer' || producer === 'lan'
+  const network = producer === 'peer' || !!pairLabel(producer)
   requireTable(scenario, offset)
   if (scenario.map !== terrain || !terrain) fail('TERRAIN', offset, 'terrain differs from scenario.map')
   const options = scenario.Options
@@ -31,7 +36,9 @@ function checkScenario(scenario, terrain, offset, producer, unsupported) {
     if (producer === 'skirmish' && key === 'FafInstantAssist') continue
     if (key in options && !['Off', 'false', false].includes(options[key])) unsupported(offset, key)
   }
-  if ('ScfaSimFixes' in options && (network || options.ScfaSimFixes !== faf3840Fixes)) {
+  if (producer === 'native-peer') {
+    if (options.ScfaSimFixes !== faf3840Fixes) unsupported(offset, 'expected native FAF 3840 fixes')
+  } else if ('ScfaSimFixes' in options && (network || options.ScfaSimFixes !== faf3840Fixes)) {
     unsupported(offset, 'simulation fixes conflict with producer or version')
   }
 }
@@ -59,8 +66,9 @@ function readArmies(r, commandSources, producer, unsupported) {
   const owners = new Set()
   let humanIndex = 0
   if (!count) fail('ARMY', r.pos - 1, 'empty army roster')
-  if (producer === 'lan' && (count !== 2 || sourceCount !== 2)) {
-    unsupported(r.pos - 1, 'expected two LAN armies and sources')
+  const pair = pairLabel(producer)
+  if (pair && (count !== 2 || sourceCount !== 2)) {
+    unsupported(r.pos - 1, `expected two ${pair} armies and sources`)
   }
   for (let id = 0; id < count; id++) {
     const offset = r.pos
@@ -77,11 +85,12 @@ function readArmies(r, commandSources, producer, unsupported) {
     if (sources.length > 1) unsupported(authority, 'multiple controllers for one army')
     if ('Human' in setup && typeof setup.Human !== 'boolean') fail('ARMY', offset, 'invalid Human')
     if (setup.Human && !sources.length) fail('AUTHORITY', authority, 'human has no command source')
-    if (producer === 'lan') {
+    if (pair) {
       if (!setup.Human || sources[0] !== id || setup.PlayerName !== commandSources[id]?.name) {
-        fail('AUTHORITY', authority, 'LAN army and command source differ')
+        fail('AUTHORITY', authority, `${pair} army and command source differ`)
       }
-      if (setup.OwnerID !== String(id)) unsupported(offset, 'invalid LAN OwnerID')
+      if (producer === 'lan' && setup.OwnerID !== String(id)) unsupported(offset, 'invalid LAN OwnerID')
+      if (producer === 'native-peer' && !('OwnerID' in setup)) unsupported(offset, 'missing native OwnerID')
     }
     if (producer === 'peer') {
       if (setup.Human) {
@@ -133,8 +142,9 @@ export function readHeader(r, producer, unsupported) {
   checkScenario(scenario, terrain, offsets.scenario, producer, unsupported)
   offsets.sources = r.pos
   const sources = readSources(r, unsupported)
-  if (producer === 'lan' && sources.some(s => String(s.timeoutBudget) !== scenario.Options.Timeouts)) {
-    unsupported(offsets.sources, 'LAN timeout budget differs from options')
+  const pair = pairLabel(producer)
+  if (pair && sources.some(s => String(s.timeoutBudget) !== scenario.Options.Timeouts)) {
+    unsupported(offsets.sources, `${pair} timeout budget differs from options`)
   }
   offsets.cheats = r.pos
   const cheats = r.flag()

@@ -23,12 +23,15 @@ function compare(expected, header, stream, container) {
   }
 }
 
+const producerFlags = ['--peer', '--native-peer', '--lan', '--skirmish']
+const producers = new Set(['local', ...producerFlags.map(flag => flag.slice(2))])
+
 export function readReplay(buffer, {
   profile = 'canonical', producer = 'local', expected = {}, diagnostic = false, blueprints,
 } = {}) {
   if (!(buffer instanceof Uint8Array)) throw new TypeError('Expected Buffer or Uint8Array')
   if (!['canonical', 'advance-eof'].includes(profile)) throw new TypeError('Unknown closing profile')
-  if (!['local', 'peer', 'lan', 'skirmish'].includes(producer)) throw new TypeError('Unknown producer')
+  if (!producers.has(producer)) throw new TypeError('Unknown producer')
   if (blueprints !== undefined && !(blueprints instanceof Set)) throw new TypeError('Expected blueprint ID Set')
   if (typeof diagnostic !== 'boolean') throw new TypeError('Expected boolean diagnostic')
   const bytes = Buffer.from(buffer.buffer, buffer.byteOffset, buffer.byteLength)
@@ -41,9 +44,13 @@ export function readReplay(buffer, {
 
   const r = new Reader(raw)
   const header = readHeader(r, producer, unsupported)
+  if (producer === 'native-peer' && container.encoding !== 'raw') unsupported(0, 'expected raw native peer recording')
   if (producer === 'lan' && container.encoding !== 'raw') unsupported(0, 'expected raw LAN recording')
   if (producer === 'skirmish' && container.encoding !== 'raw') unsupported(0, 'expected raw skirmish recording')
   const { summary, ...commands } = readCommands(r, header, { profile, producer, blueprints }, unsupported)
+  if (producer === 'native-peer' && !commands.closure.finalAdvance) {
+    unsupported(commands.closure.lastOffset, 'expected final Advance for native peer')
+  }
   const { offsets } = header
   const stream = {
     size: raw.length, sha256: sha256(raw), header: offsets.commands,
@@ -80,12 +87,12 @@ export function readLocalFile(path) {
 }
 
 function inspect(args) {
-  const usage = 'node tools/replay.mjs [--advance-eof] [--peer | --lan | --skirmish] [--diagnostic] [--json] FILE'
+  const usage = 'node tools/replay.mjs [--advance-eof] [' + producerFlags.join(' | ') + '] [--diagnostic] [--json] FILE'
   if (args.length === 1 && args[0] === '--help') return console.log(usage)
   const path = args.pop()
-  const modes = args.filter(a => ['--peer', '--lan', '--skirmish'].includes(a))
+  const modes = args.filter(a => producerFlags.includes(a))
   if (!path || path.startsWith('-') || modes.length > 1 ||
-    args.some(a => !['--advance-eof', '--peer', '--lan', '--skirmish', '--diagnostic', '--json'].includes(a))) {
+    args.some(a => !['--advance-eof', ...producerFlags, '--diagnostic', '--json'].includes(a))) {
     throw new Error(usage)
   }
   const data = readReplay(readLocalFile(path), {

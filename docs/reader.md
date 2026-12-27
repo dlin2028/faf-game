@@ -6,9 +6,10 @@ Use Node 24 with a closed, operator-approved local file. The inspector reads Rep
 node tools/replay.mjs .\trial.scfareplay
 node tools/replay.mjs --advance-eof --diagnostic --json .\desktop.scfareplay
 node tools/replay.mjs --peer .\peer.fafreplay
+node tools/replay.mjs --native-peer --advance-eof .\adapter.scfareplay
 node tools/replay.mjs --lan --advance-eof .\lan.scfareplay
 node tools/replay.mjs --skirmish --advance-eof .\custom.scfareplay
-node --test tests/replay.test.mjs tests/skirmish-replay.test.mjs tests/evidence.test.mjs tests/trial.test.mjs
+node --test tests/replay.test.mjs tests/native-peer.test.mjs tests/skirmish-replay.test.mjs tests/evidence.test.mjs tests/trial.test.mjs
 ```
 
 The last command reads synthetic vectors and reference tables under `spec/reference`. If they live elsewhere, set `REPLAY_SPEC` to the directory containing `reference`. The source inspector also loads the skirmish settings contract from the repository. Keep the tools with their source tree. The installed recordings browser uses the installed launcher.
@@ -22,6 +23,8 @@ The default `canonical` profile requires a terminal EndGame and no following byt
 Local desktop and server data can carry numeric Timeouts, the version's named simulation fixes, or a missing ScenarioFile. The desktop can also give source 0 authority over both armies. A discrepancy between CheatsEnabled and the header flag remains a diagnostic issue. `--peer` requires a scenario path, peer timeout representation, human owner IDs and source order. It rejects explicit simulation fixes and nonhuman army controllers. Neither mode establishes identity or runtime ownership.
 
 Use `--lan` for the observed two-human local profile, where each army has a separate command source. Use `--skirmish` for the [custom match profile](../spec/changes/2026-12-26-custom-skirmish.md). The latter uses the 3840 option table and the order declared for the field. Choose only one producer mode. A recording from another version of this provider can parse correctly and still diverge. See the [historical comparisons](../spec/reference/fixtures/T35/shoals/history.tsv).
+
+Use `--native-peer --advance-eof` for the [two scfa-re adapter peers](../spec/reference/fixtures/L34/method.md). This profile checks a raw file, the five named fixes in their observed order, paired human controllers with distinct positive decimal owner IDs and the observed final Advance. It recognizes two specific callbacks for self-destruction and moderator events. Moderator text has no authority. A successful read cannot establish a live result, an unmodified peer or access to the FAF service. Keep `--peer` for the mixed profile.
 
 ## Use the reader in a local check
 
