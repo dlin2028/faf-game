@@ -108,3 +108,22 @@ motion, with no reference to the victim's fate.
   The older build only took S and N. Recover all 412 unequal states
   per run including approach and release and all eight unequal checks.
   Keep the separate T114 comparisons and prior firing tests.
+
+## Place the exhausts on the generated outlets
+
+The first gunship build put every exhaust on the same point. On
+r01 it corrected the first water decision but slot 18 remained
+0.0036 world units below the surface at 122. The reference uses
+the above-water branch there. A reviewer verified the rear engine
+supports 6, 7 and 11–14. The forward one supports 15–18.
+
+Use the [independent drawn engine layout](../../generators/model/fleet.mjs).
+The dimensions are 10, 5 and 12 model units. Put the two stations
+at Y = 0.024 height and Z = −0.261 or 0.217 length in the drawing.
+Subtract the root Z when converting to local coordinates. Under the
+rear station put 6 and 7 at X = ±0.181 width. At each station use
+two outlets per side, separated by 0.04 width and centered on the
+same axes. Set Z relative to the station at −0.206 length.
+Use exhaust numbers 05–08 in order on the back, then 02,01,04,03
+on the front. Preserve the independent engine drawing and ordinary
+jet controllers. Repeat r01, s01 and h01 as well as the T114 comparison.

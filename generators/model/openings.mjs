@@ -2,6 +2,7 @@ import factories from '../../spec/inventory/attachment-constraints.json' with { 
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import firing from '../../spec/inventory/firing-constraints.json' with { type: 'json' }
 import { controlFrames, pitch, product } from './frames.mjs'
+import { projectTurret } from './deployment.mjs'
 
 const ease = t => t*t*(3-2*t)
 const fixed = (name, pose) => ({ name, sample: () => pose })
@@ -109,7 +110,7 @@ function travel(slot,t) {
   return (1-h)**2*((distance-a)*(1+2*h)/2-speed*h)
 }
 
-export function lightCarrierAction(action,frames) {
+export function lightCarrierAction(action,frames,project = false) {
   const count = { aopen:61, aland:146, atakeoff:141 }[action]
   if (count !== frames) throw RangeError('Unexpected carrier action')
   const controls = controlFrames('ura0104')
@@ -125,7 +126,7 @@ export function lightCarrierAction(action,frames) {
     const delta = (openingOffset.get(slot) ?? 0)*u
     tracks.push({ name, sample: t => [x,y,z+delta+travel(slot,2*t),...rotation] })
   }
-  return tracks
+  return project ? projectTurret(tracks,controls) : tracks
 }
 
 const land = factories.landFactory

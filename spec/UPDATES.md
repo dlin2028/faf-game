@@ -15,6 +15,14 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-40](reproduction/sim-40.md) applies [two deployment speeds](changes/2026-12-27-two-speed.md)
+and [turret projection](changes/2026-12-27-turret-projection.md) to
+the last three cases below. Add [escort guns](changes/2026-12-27-escorts.md),
+[battleship pivots](changes/2026-12-27-target-pivots.md),
+[scout descent](changes/2026-12-27-scout.md) and the [aircraft controls](changes/2026-12-27-air-transport.md).
+Both installed passes matched all 24 active recordings through their
+caps. The separate creation test still differs from beat 12.
+
 [Sim-39](reproduction/sim-39.md) corrects [sustained fire](changes/2026-12-27-firing-points.md),
 [sinking](changes/2026-12-27-sinking.md), [XEA0306 cargo](changes/2026-12-27-cargo.md),
 [URA0104](changes/2026-12-27-second-carrier.md) and [split pine children](changes/2026-12-27-split-pine.md).

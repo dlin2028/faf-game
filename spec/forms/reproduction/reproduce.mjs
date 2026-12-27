@@ -253,6 +253,12 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['uea0305', [-1,0,0,0,0,0,1,1,2,3,4,1,1,1,1,5,5,5,5,8,8,9,10]],
+  ['ues0302', [-1,0,0,1,1,1,1,1,2,2,2,2,2,2,3,3,3,4,4,4,5,6,8,8,8,10,11,12,13,14,15,16,17,18,19,22,23,24,1,1,2,0,0,0,20,20,21,21,25,25,26,26,27,28]],
+  ['uas0201', [-1,0,1,2,0,0,0,0,0,0,0,0,0,0,0,3]],
+  ['uas0202', [-1,0,0,0,0,2,3,4,0,0,0,5,5,6,7]],
+  ['ues0202', [-1,0,0,0,0,0,0,0,6,7,0,8,0,0,0,0,0,0,0,0,0,0,0,0,5,5,5,5,9]],
+  ['xss0203', [-1,0,1,0,0,0,0,0,2,2]],
   ['uas0304', [-1,0,0,0,0,0,0,0]],
   ['ura0104', [-1,0,0,0,0,0,0,3,3,4,4,5,5,5,5,5,5,5,6,0,0,6,0,6,6,17,18,0,0,21,0,23,24,
     0,0,0,0,0,0,0,0,6,6,6,6,6,6,7,8,9,10,11,12,13,14,15,16,25,32]],
@@ -275,7 +281,9 @@ const linkedParents = new Map([
 
 function linkedLayout({ path, detail, joints }) {
   const id = joints[0][0].toLowerCase()
-  const parents = linkedParents.get(id)
+  const parents = id === 'uea0107' && joints[24]?.[0] === 'Attachpoint_Lrg_02'
+    ? [-1,0,0,1,1,1,1,2,2,2,2,3,4,5,6,7,8,9,10,0,0,1,1,1,1,1,2,2,11,12,15,18]
+    : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
     joints[0][0] === (id === 'xss0302' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')

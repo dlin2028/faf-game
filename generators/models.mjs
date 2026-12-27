@@ -5,6 +5,8 @@ import { hasCreationBindings, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
+import { deployGunship, scoutDescent, surfaceGun } from './model/deployment.mjs'
+import { landing } from './model/shuttle.mjs'
 import { beamControls, beamShip } from './model/beams.mjs'
 import { creationBindings } from './model/creation.mjs'
 import { rig } from './model/rig.mjs'
@@ -121,11 +123,13 @@ export function* designs(reference, edition = 'sim-32') {
     const target = actor.model.split('/')[2]
     if (!scale.has(target) && scale.has(id)) scale.set(target, scale.get(id))
   }
-  const firing = edition === 'sim-39'
+  const escorts = edition === 'sim-40'
+  const firing = escorts || edition === 'sim-39'
   const families = new Map()
   function family(path, n, main = true) {
     const id = path.split('/').at(-1).split('_lod')[0]
-    const articulated = firing && main && ['ura0104','urs0201','xea0306'].includes(id)
+    const articulated = firing && main && (['ura0104','urs0201','xea0306'].includes(id) ||
+      (escorts && id === 'uea0107'))
     const key = articulated ? 'landing:' + path : path
     if (!families.has(key)) {
       const obs = bindings.get(path)
@@ -170,15 +174,20 @@ export function* designs(reference, edition = 'sim-32') {
       ? controlFrames('uel0301').get(3) : undefined
     let motion = (linked ? attachmentMotion(path, frames) : undefined)
       ?? animate(design, path, files.has(first), torso)
+    if (escorts && path === '/units/ues0103/ues0103_a001.sca')
+      motion = scoutDescent(frames)
+    if (escorts && path === '/units/xss0203/xss0203_aopen.sca')
+      motion = surfaceGun(attachments(launchControls(design), edition), frames)
     if (firing && path === '/units/xea0306/xea0306_aunfold.sca')
-      motion = [...motion, ...unfold(frames)]
+      motion = [...motion, ...(escorts ? deployGunship(frames) : unfold(frames))]
     if (firing && path === '/units/uea0107/uea0107_atakeoff01.sca')
-      motion = [heldOrigin('uea0107', frames), ...motion]
+      motion = escorts ? landing(attachments(launchControls(design), edition), frames)
+        : [heldOrigin('uea0107', frames), ...motion]
     if (firing && path === '/units/uel0105/uel0105_aopen.sca')
       motion = [heldOrigin('uel0105', frames), ...motion]
     if (firing && path.startsWith('/units/ura0104/ura0104_')) {
       const action = path.split('_').at(-1).slice(0,-4)
-      motion = [...motion, ...lightCarrierAction(action, frames)]
+      motion = [...motion, ...lightCarrierAction(action, frames, escorts)]
     }
     yield { path, frames, duration:+row.duration_seconds, motion }
   }

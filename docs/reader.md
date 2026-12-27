@@ -60,8 +60,9 @@ leaves the file intact. Use Windows x64 and Node 24 or later.
 Keep the repository and two distinct [supported installations](../spec/reference/fixtures/L43/method.md#command-and-scope).
 The [native negotiation builds](../spec/changes/2026-12-27-native-36.md)
 of sim-34, sim-36, [sim-37](../spec/reproduction/sim-37.md),
-[sim-38](../spec/reproduction/sim-38.md) and
-[sim-39](../spec/reproduction/sim-39.md) are recognized.
+[sim-38](../spec/reproduction/sim-38.md),
+[sim-39](../spec/reproduction/sim-39.md) and
+[sim-40](../spec/reproduction/sim-40.md) are recognized.
 Put the [pinned](../spec/reproduction/pins.json) `headless_x64.exe`
 and `scfa-lua.nx2` in `.tools-build\src` in the checkout.
 Use only files you trust. The tool provides no network sandbox.

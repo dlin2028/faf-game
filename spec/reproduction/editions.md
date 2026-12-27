@@ -76,3 +76,7 @@ For local weapon and docking frames use `--edition sim-38`. Apply the
 For sustained fire, cargo, sinking and split pine children use
 `--edition sim-39`. Apply [18 changes](sim-39-changes.tsv) after sim-38.
 Follow the [sim-39 installation procedure](sim-39.md#install).
+
+For naval volleys, moving weapon supports, sink timing and shuttle
+pickup use `--edition sim-40`. Apply [12 changes](sim-40-changes.tsv)
+after sim-39. Follow the [sim-40 installation procedure](sim-40.md#install).

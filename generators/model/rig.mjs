@@ -1,4 +1,5 @@
 import { cargoClamps, cargoPoints } from './cargo.mjs'
+import { shuttlePoints } from './shuttle.mjs'
 import { lightCarrierHooks } from './light-carrier.mjs'
 
 const legs = {
@@ -295,6 +296,15 @@ function compareHooks(a, b) {
 function carriage(r, articulated) {
   const { bones, id } = r
   if (!/a010[47]$|xea0306/.test(id)) return
+  if (articulated && id === 'uea0107') {
+    shuttlePoints((slot, _parent, name) => {
+      const b = bones[slot]
+      if (b.role || (b.name !== name && b.name !== 'Lug'+slot))
+        throw Error('Occupied shuttle hook '+slot)
+      b.name = name
+    })
+    return
+  }
   if (articulated && (id === 'xea0306' || id === 'ura0104')) {
     const points = id === 'xea0306' ? cargoPoints : lightCarrierHooks
     points((slot, _parent, name) => {

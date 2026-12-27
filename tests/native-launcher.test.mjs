@@ -11,15 +11,15 @@ const flag = '--native-launcher'
 const install = ['build', 'target', 'engine', 'packages']
 const verify = ['verify', 'target']
 
-test('only explicit sim-34, sim-36, sim-37, sim-38 and sim-39 builds can use native negotiation', async () => {
+test('only explicit sim-34, sim-36, sim-37, sim-38, sim-39 and sim-40 builds can use native negotiation', async () => {
   for (const args of [install, verify]) {
     assert.deepEqual(packageSelection(args), { edition: 'sim-32', nativeLauncher: false, localLauncher: false, args })
-    for (const edition of ['sim-32', 'sim-33', 'sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39']) {
+    for (const edition of ['sim-32', 'sim-33', 'sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40']) {
       const select = ['--edition', edition]
       assert.deepEqual(packageSelection([...select, ...args]),
         { edition, nativeLauncher: false, localLauncher: false, args })
       const source = Object.freeze([...select, flag, ...args])
-      if (['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39'].includes(edition)) {
+      if (['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40'].includes(edition)) {
         assert.deepEqual(packageSelection(source), { edition, nativeLauncher: true, localLauncher: false, args })
       } else {
         assert.throws(() => packageSelection(source))
@@ -34,7 +34,7 @@ test('only explicit sim-34, sim-36, sim-37, sim-38 and sim-39 builds can use nat
   }
   assert.throws(() => packageSelection([...base, 'build', flag, 'a', 'b']))
   for (const edition of ['sim-32', 'sim-33', 'sim-35', undefined]) await assert.rejects(generators(edition, true))
-  for (const edition of ['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39']) {
+  for (const edition of ['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40']) {
     for (const value of [null, 1, [], 'false']) await assert.rejects(generators(edition, value))
     await assert.rejects(generators(edition, true, true))
     assert.equal((await generators(edition, true)).nativeLauncher, true)
@@ -43,7 +43,7 @@ test('only explicit sim-34, sim-36, sim-37, sim-38 and sim-39 builds can use nat
   }
 })
 
-test('the native recording comparator distinguishes the five installation identities', () => {
+test('the native recording comparator distinguishes the six installation identities', () => {
   const prior = '26fd00a99de5f0761ea61b5fb1ee3f777e4636a1019184e6a7d2129ad6c8b791'
   const current = '742a8e7ed09c4f41cc271dba2e8b526a9ef99f4ca265deb2dd5e9bf6e45f66ad'
   assert.deepEqual(replayEdition(prior), { build: 'sim-34', launcher: 'Native negotiation' })
@@ -51,6 +51,7 @@ test('the native recording comparator distinguishes the five installation identi
   assert.deepEqual(replayEdition('1aba6a648ca1a2579af08304deb02e79b7365ece8e6138bcb4bcd681e6e78596'), { build: 'sim-37', launcher: 'Native negotiation' })
   assert.deepEqual(replayEdition('08ab8257c89a8f02534ed2b25ab557da86463b3880f3a4e03f32a08188c486a4'), { build: 'sim-38', launcher: 'Native negotiation' })
   assert.deepEqual(replayEdition('cfd32601fd7c5e9300f893927619d6601c3dc2e3e7da52849adefb05f12614f7'), { build: 'sim-39', launcher: 'Native negotiation' })
+  assert.deepEqual(replayEdition('c94e6d7d9a6106b0dfb5f09d826ccb99943715df7ed64084db4b9906208294c7'), { build: 'sim-40', launcher: 'Native negotiation' })
   assert.throws(() => replayEdition(current.slice(0, -1) + '0'))
 })
 

@@ -1,6 +1,8 @@
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
+import { shuttle } from './shuttle.mjs'
+import { escorts } from './escorts.mjs'
 
 const round = Math.fround
 const identity = [1,0,0,0]
@@ -24,6 +26,17 @@ function frame(parent, local, rotation) {
   const [w,x,y,z] = unit
   const offset = product(product(unit, [0,...local]), [w,-x,-y,-z]).slice(1)
   return { rest: add(parent?.rest ?? origin, offset), restRotation: product(q, rotation) }
+}
+
+function reparent(bone,parent) {
+  const [w,x,y,z] = parent.restRotation
+  const length = Math.hypot(w,x,y,z)
+  const inverse = [w,-x,-y,-z].map(v => v/length)
+  const forward = parent.restRotation.map(v => v/length)
+  const offset = bone.rest.map((v,i) => v-parent.rest[i])
+  bone.parent = parent.i
+  bone.local = product(product(inverse,[0,...offset]),forward).slice(1).map(round)
+  bone.rotation = product(inverse,bone.rotation ?? identity).map(round)
 }
 
 function destroyer(set) {
@@ -119,6 +132,7 @@ function engineer(set) {
 
 const layouts = new Map([
   ...firingLayouts,
+  ...escorts,
   ['xes0307', [destroyer, [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]]],
   ['ual0401', [headBeam, [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]]],
   ['url0402', [centerBeam, [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]]],
@@ -129,8 +143,12 @@ const layouts = new Map([
   ['xeb0204', [set => platform(set, true), [-1,0,1,1,1,1,1]]],
 ])
 
-export function controlFrames(id) {
-  const [configure, parents] = layouts.get(id)
+function definition(id,edition) {
+  return id === 'uea0107' && edition === 'sim-40' ? shuttle : layouts.get(id)
+}
+
+export function controlFrames(id,edition) {
+  const [configure, parents] = definition(id,edition)
   const frames = new Map()
   configure((slot, parent, name, local = origin, rotation = identity) => {
     if (frames.has(slot) || parents[slot] !== parent || (slot !== 0 && !frames.has(parent)))
@@ -152,17 +170,21 @@ function splitPine(design) {
 
 export function attachments(design, edition = 'sim-38') {
   const { id, path } = design
-  if (edition === 'sim-39' && /^\/env\/tundra\/props\/trees\/tund_pine01_s[123]_lod0\.scm$/.test(path))
+  const harbor = edition === 'sim-39' || edition === 'sim-40'
+  if (harbor && /^\/env\/tundra\/props\/trees\/tund_pine01_s[123]_lod0\.scm$/.test(path))
     return splitPine(design)
   if (!layouts.has(id) || path !== modelPath(id)) return design
-  if (firingLayouts.has(id) && edition !== 'sim-39') return design
-  const frames = controlFrames(id)
+  if (firingLayouts.has(id) && !harbor) return design
+  if (escorts.has(id) && edition !== 'sim-40') return design
+  const frames = controlFrames(id,edition)
   const bones = []
   for (const original of design.bones) {
     const placed = frames.get(original.i)
     if (placed && original.name !== placed.name && original.name !== 'Lug' + original.i)
       throw Error('Occupied attachment on ' + id + ' at ' + original.i)
     const bone = { ...original, ...placed }
+    if (id === 'ues0302' && [7,9,38,39,40].includes(bone.i))
+      reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
     if (id === 'urs0201' && bone.i === 28) {
       bone.parent = 7
       bone.local = bone.local.map((v,k) => round(v - bones[7].local[k]))
@@ -170,16 +192,16 @@ export function attachments(design, edition = 'sim-38') {
     bone.rotation ??= identity.slice()
     bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
   }
-  return { ...design, bones, linked: true }
+  return { ...design, bones, linked: true, edition }
 }
 
 const same = (a,b) => Array.isArray(a) && a.length === b.length && b.every((v,i) => a[i] === v)
 
-export function checkFrames({ id, path, bones }, count) {
-  const parents = layouts.get(id)?.[1]
+export function checkFrames({ id, path, bones, edition }, count) {
+  const parents = definition(id,edition)?.[1]
   if (!parents || path !== modelPath(id) || count !== parents.length || bones.length !== count)
     throw Error('Unapproved attachment layout')
-  const slots = controlFrames(id)
+  const slots = controlFrames(id,edition)
   for (const [i,b] of bones.entries()) {
     const spec = slots.get(i)
     if (b.i !== i || b.aft || b.parent !== parents[i] ||

@@ -20,7 +20,7 @@ export function creationSlots(entry) {
 
 export function modelMarkers(entry, edition) {
   const markers = creationSlots(entry)
-  if (edition !== 'sim-39') return markers
+  if (edition !== 'sim-39' && edition !== 'sim-40') return markers
   return markers.map(slot => {
     if (slot.unit === 'ura0104') return { ...slot, parent: 18, ancestor: 6 }
     if (slot.unit === 'urs0201')
