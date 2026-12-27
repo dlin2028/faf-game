@@ -129,3 +129,9 @@ use only offline or private local tests, with no contact with players or
 public services. Reject selection by an override or a different revision.
 Any later success needs a separate opposite-role result and intact
 cross-replays. No local success can stand in for that observation.
+
+**P2 · Do the guests connect to one another?** [L44](reference/fixtures/L44/method.md)
+adds a second guest to the custom room on a three-seat field.
+Verify the actual links, three owners, report order and complete
+logged histories before moving to another host. Preserve any stopped
+rotation and distinguish the live controller from recorded echoes.
