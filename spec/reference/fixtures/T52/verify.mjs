@@ -9,6 +9,7 @@ const flag=value=>String(Boolean(value))
 const id=n=>'A'+String(n).padStart(2,'0')
 const identity=(n)=>JSON.parse(readFileSync(new URL('../../../forms/sim-'+n+'/edition.json',import.meta.url))).manifest_sha256
 const rowKey=r=>[r.case,r.group,r.label]
+const comparisons=new Map([[26,11],[27,26],[28,27],[29,26],[30,26],[31,30],[32,31],[34,32]])
 
 function count(token,min=0,max=Number.MAX_SAFE_INTEGER) {
   assert.match(token,/^(?:0|[1-9]\d*)$/)
@@ -18,9 +19,9 @@ function count(token,min=0,max=Number.MAX_SAFE_INTEGER) {
 }
 
 export function seriesPlan(series) {
-  assert.ok([26,27,28,29,30,31,32].includes(series))
+  const prior=comparisons.get(series)
+  assert.ok(prior)
   const full=series===26||series>=30
-  const prior=series>=31?series-1:series===26?11:series===28?27:26
   const groups=full?batches:series===29?[[30,14]]:[[9]]
   const all=groups.flat().sort((a,b)=>a-b)
   assert.deepEqual(all,full?Array.from({length:54},(_,i)=>i+1):series===29?[14,30]:[9])

@@ -1,0 +1,9 @@
+case	role	selector	occurrences	first
+A29	server	Muzzle_02	1	1
+A29	server	Front_Left_Leg01_B02	1	2
+A29	server	Left_Turret_Muzzle02	1	3
+A29	server	Right_Turret_Muzzle02	1	4
+A29	reader	Muzzle_02	1	1
+A29	reader	Front_Left_Leg01_B02	1	2
+A29	reader	Left_Turret_Muzzle02	1	3
+A29	reader	Right_Turret_Muzzle02	1	4
