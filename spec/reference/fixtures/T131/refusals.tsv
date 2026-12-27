@@ -1,0 +1,37 @@
+test	rejected
+wrong home	yes
+wrong coordinate	yes
+wrong moved marker	yes
+reused save	yes
+unrelated edit	yes
+changed height	yes
+wrong deposit class	yes
+wrong center	yes
+wrong distance	yes
+missing entry	yes
+duplicate entry	yes
+early sample	yes
+late sample	yes
+failed query	yes
+absent method	yes
+lost phase	yes
+false caller	yes
+wrong method	yes
+argument count	yes
+broken sequence	yes
+altered return shape	yes
+altered valid return	yes
+changed warning	yes
+report payload	yes
+altered native command	yes
+report beat	yes
+changed authority	yes
+partial report	yes
+terminal server result	yes
+changed live state	yes
+altered registration	yes
+truncated reader tail	yes
+changed reader tail	yes
+crossed mount	yes
+extra map	yes
+reversed original ordinals	yes
