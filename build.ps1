@@ -3,6 +3,7 @@ param(
     [ValidateNotNullOrEmpty()][string]$Output,
     [ValidateScript({ $_ -cin 'sim-32','sim-33','sim-34' })][string]$Edition = 'sim-32',
     [switch]$NativeLauncher,
+    [switch]$LocalLauncher,
     [Parameter(ParameterSetName='Build')][ValidateNotNullOrEmpty()][string]$EngineBin,
     [Parameter(ParameterSetName='Build')][ValidateNotNullOrEmpty()][string]$FafData,
     [Parameter(Mandatory,ParameterSetName='Verify')][switch]$Verify
@@ -12,6 +13,8 @@ if (!$Output) { $Output = Join-Path $PSScriptRoot 'out\faf-game' }
 if (!$EngineBin) { $EngineBin = Join-Path $PSScriptRoot '..\scfa-re\build\clang-x64-release\src' }
 if (!$FafData) { $FafData = Join-Path $PSScriptRoot '..\faf\gamedata' }
 $selection = @('--edition',$Edition)
+if ($LocalLauncher -and $NativeLauncher) { throw 'Select one launcher profile.' }
+if ($LocalLauncher) { $selection += '--local-launcher' }
 if ($NativeLauncher) {
     if ($Edition -cne 'sim-34') { throw 'The native launcher requires -Edition sim-34.' }
     $selection += '--native-launcher'

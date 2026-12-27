@@ -13,11 +13,11 @@ const verify = ['verify', 'target']
 test('native launcher selection belongs only to the sim-34 package', async () => {
   for (const args of [install, verify]) {
     const source = Object.freeze([...base, flag, ...args])
-    assert.deepEqual(packageSelection(source), { edition: 'sim-34', nativeLauncher: true, args })
-    assert.deepEqual(packageSelection(args), { edition: 'sim-32', nativeLauncher: false, args })
+    assert.deepEqual(packageSelection(source), { edition: 'sim-34', nativeLauncher: true, localLauncher: false, args })
+    assert.deepEqual(packageSelection(args), { edition: 'sim-32', nativeLauncher: false, localLauncher: false, args })
     for (const edition of ['sim-32', 'sim-33', 'sim-34']) {
       assert.deepEqual(packageSelection(['--edition', edition, ...args]),
-        { edition, nativeLauncher: false, args })
+        { edition, nativeLauncher: false, localLauncher: false, args })
     }
     for (const bad of [
       [flag, ...args], ['--edition', 'sim-33', flag, ...args],

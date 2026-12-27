@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { selection } from "../spec/inventory/edition.mjs"
+import { localLauncher as localScript } from "./local-launcher.mjs"
 import {
   checkedFile, distinct, fileMatches, normalized, publish, requireFact, sha256, treeFiles
 } from "./files.mjs"
@@ -19,18 +20,22 @@ const order = (a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0
 const describe = (path,buffer) => ({path,bytes:buffer.length,sha256:sha256(buffer)})
 const serialized = manifest => Buffer.from(JSON.stringify(manifest,null,2)+"\n")
 
-function checkLauncher(edition, enabled) {
-  requireFact(typeof enabled === "boolean" && (!enabled || edition === "sim-34"),
+function checkLauncher(edition, nativeLauncher, localLauncher) {
+  requireFact(typeof nativeLauncher === "boolean" && (!nativeLauncher || edition === "sim-34"),
     "Use --native-launcher only after --edition sim-34")
+  requireFact(typeof localLauncher === "boolean" && !(localLauncher && nativeLauncher),
+    "Select one launcher profile")
 }
 
 export function packageSelection(input) {
   const { edition, args } = selection(input)
   const nativeLauncher = args[0] === "--native-launcher"
-  if (nativeLauncher) args.shift()
-  requireFact(!args.includes("--native-launcher"), "Misplaced or repeated --native-launcher")
-  checkLauncher(edition, nativeLauncher)
-  return { edition, nativeLauncher, args }
+  const localLauncher = args[0] === "--local-launcher"
+  if (nativeLauncher || localLauncher) args.shift()
+  requireFact(!args.includes("--native-launcher") && !args.includes("--local-launcher"),
+    "Misplaced or repeated launcher selection")
+  checkLauncher(edition, nativeLauncher, localLauncher)
+  return { edition, nativeLauncher, localLauncher, args }
 }
 
 export function playScript(source, nativeLauncher) {
@@ -51,8 +56,8 @@ export function playScript(source, nativeLauncher) {
   return historical
 }
 
-export async function generators(edition = "sim-32", nativeLauncher = false) {
-  checkLauncher(edition, nativeLauncher)
+export async function generators(edition = "sim-32", nativeLauncher = false, localLauncher = false) {
+  checkLauncher(edition, nativeLauncher, localLauncher)
   const ids = selectedTextures(edition)
   let supplement
   if (ids.includes("D11")) {
@@ -63,7 +68,7 @@ export async function generators(edition = "sim-32", nativeLauncher = false) {
   const { models } = await import("../generators/models.mjs")
   const { maps, scenarios, fieldDirectory } = await import("../generators/maps.mjs")
   const { skirmish } = await import("../generators/skirmish.mjs")
-  return { edition, nativeLauncher, textures:dir=>textures(dir,ids,supplement), models:dir=>models(dir,edition),
+  return { edition, nativeLauncher, localLauncher, textures:dir=>textures(dir,ids,supplement), models:dir=>models(dir,edition),
     maps, fieldDirectory, skirmish, scenarios:validateScenarios(scenarios) }
 }
 
@@ -94,7 +99,8 @@ function provider(recipe, write) {
   requireFact(pending.size === 0,"Missing provider file " + pending.keys().next().value)
   for (const [path,file] of files) {
     const bytes = readFileSync(checkedFile(project,file))
-    const payload = path === "Play.ps1" ? playScript(bytes,recipe.nativeLauncher) : bytes
+    let payload = path === "Play.ps1" ? playScript(bytes,recipe.nativeLauncher) : bytes
+    if (recipe.localLauncher && (path === "Play.ps1" || path === "Play.cmd")) payload = localScript(path,payload)
     rows.push({...write(path,payload),source:"local",reference:file,revision})
   }
   rows.push({...write("init.lua",mountFile()),source:"local",reference:"tools/runtime.mjs",revision})
@@ -147,11 +153,12 @@ export function assemble({output,engine,faf},recipe) {
 }
 
 if (import.meta.main) {
-  const { edition, nativeLauncher, args: [action,output,engine,faf,...extra] } = packageSelection(process.argv.slice(2))
+  const { edition, nativeLauncher, localLauncher, args } = packageSelection(process.argv.slice(2))
+  const [action,output,engine,faf,...extra] = args
   const install = action === "build" && engine && faf
   const recheck = action === "verify" && !engine && !faf
   requireFact((install || recheck) && output && !extra.length,"Use build <output> <engine-bin> <faf-data> or verify <installation>")
-  const recipe = await generators(edition,nativeLauncher)
+  const recipe = await generators(edition,nativeLauncher,localLauncher)
   const result = install ? assemble({output,engine,faf},recipe) : verify(output,recipe)
   console.log(install ? "Private installation created" : "Verified against the source specification")
   console.log(resolve(output))

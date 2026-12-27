@@ -14,7 +14,7 @@ A Windows x64 real-time strategy game built on scfa-re. [FAF 3840 is the sole co
 | Host and join between faf-game clients | **Working on one PC** | [Two local installations](spec/reference/fixtures/L07/observations.md) finished a match and played each other’s recordings. A two-computer test is still open. |
 | Host and join through the FAF 3840 lobby | **Service unverified** | [Both local roles finished SCMP_012](spec/reference/fixtures/L30/findings.md) against an unmodified FAF 3840 peer using a local controller and the original map. [Sim-33 playback](spec/reference/fixtures/L31/findings.md) cleared the main texture misses. The live alert remains unverified. |
 | Match every simulation outcome | **Diverges** | [Sim-32 matched one of four short FAF 3840 recordings](spec/reference/fixtures/T85/ordinary-findings.md). The other three still differ on 1,130 updates through beat 60. An earlier [mixed match](spec/reference/fixtures/L02/README.md#evidence-and-interpretation) desynced at tick 50. |
-| Replay a match on the same build | **Partial** | [48 of 54 sim-32 recordings passed](spec/reference/fixtures/T86/findings.md). All live states and checks replayed. Five recordings missed a report and one added one. A [private recorder test on sim-30](spec/reference/fixtures/T73/findings.md) passed all 54. |
+| Replay a match on the same build | **Partial** | [46 of 54 sim-34 recordings](spec/reference/fixtures/T111/findings.md) and [48 of 54 sim-32 recordings](spec/reference/fixtures/T86/findings.md) passed. Both series reproduced every live state, check and result within each build. Sim-34 missed three reports and added five. Outer Beacon changed winner between editions. |
 | Exchange replays with FAF 3840 | **Partial** | [Both desktops played the other’s recordings](spec/reference/fixtures/L30/findings.md) in two mixed games. Eight headless playbacks agreed. As in the [earlier controls](spec/reference/fixtures/L29/findings.md), x64 still needed the original map. Standalone exchange remains unverified. |
 | Distribute the assembled game | **Unresolved** | The [US and California rights checklist](spec/reference/rights.md) lists third-party permissions that still need review. |
 
@@ -22,7 +22,9 @@ A Windows x64 real-time strategy game built on scfa-re. [FAF 3840 is the sole co
 
 ## Start a match
 
-If you have a private installation, open `Maps.cmd` in that folder. The default build places it in `out\faf-game`. Choose a field, leave **Local skirmish** selected and use **Quick play**. For a direct two-player start, open `Play.cmd` for Relay Plain.
+For a local game, use the [local launcher build](#build-from-source) below. Open `Maps.cmd` in that folder. Choose a field, leave **Local skirmish** selected and use **Quick play**. For a direct two-player start, open `Play.cmd` for Relay Plain.
+
+The local launcher skips the online front end and creates a private profile for each session. It does not block network access. The [earlier launcher](spec/reference/fixtures/L35/method.md) opened the online page during skirmish startup even with telemetry and automatic sign-in disabled.
 
 ![The field atlas showing Kestrel Reach with eight numbered starting positions](docs/field-atlas.png)
 
@@ -71,14 +73,16 @@ Keep the original build for important recordings. Find session logs and native f
 The commands below run from the directory containing this README. Use Node.js 24 or newer and PowerShell on Windows. The [dependency list](spec/reference/runtime-inputs.tsv) identifies the exact permitted inputs for the recipe. It expects the pinned x64 engine output in `..\scfa-re\build\clang-x64-release\src` and nine pinned FAF 3840 packages in `..\faf\gamedata`. Override those locations with `-EngineBin` and `-FafData` as needed. Use the dependencies only where authorized.
 
 ```powershell
-.\build.ps1
-.\build.ps1 -Verify
-.\out\faf-game\Maps.cmd
+.\build.ps1 -LocalLauncher -Output '.\out\Local Play'
+.\build.ps1 -LocalLauncher -Output '.\out\Local Play' -Verify
+& '.\out\Local Play\Maps.cmd'
 ```
 
 The build creates a new folder and includes the dependencies. Keep the installation together. To keep an existing build, pass the same fresh `-Output` path to build and verification. Verification against the current source is deliberately strict. Use the installed `Play.ps1 -Check` for an older folder.
 
-The default is sim-32. The [sim-34 candidate](spec/reproduction/sim-34.md) adds seven measured attachment names to the [sim-33 desktop build](spec/reproduction/sim-33.md). Use the same pinned inputs and a fresh destination.
+The default simulation edition is sim-32. To reproduce the historical package in `out\faf-game`, omit both `-LocalLauncher` and `-Output`. Use the same edition and launcher choices when verifying a build. The local profile changes only `Play.ps1` and `Play.cmd`. The [native negotiation profile](spec/changes/2026-12-27-launcher.md) is a separate sim-34 option for private adapter tests.
+
+The [sim-34 candidate](spec/reproduction/sim-34.md) adds seven measured attachment names to the [sim-33 desktop build](spec/reproduction/sim-33.md). Its [full-capacity tests](spec/reference/fixtures/T111/findings.md) found a winner change. Keep the build that created each recording. For a historical-launcher sim-34 build use the same pinned inputs and a fresh destination.
 
 ```powershell
 node tools/package.mjs --edition sim-34 build out/sim-34 ../scfa-re/build/clang-x64-release/src ../faf/gamedata
