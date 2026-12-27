@@ -1,0 +1,13 @@
+pair	interval	states	first_state	last_state	checks	first_check	last_check	views	first_view	last_view	entries	first_entry	last_entry
+RA	live	56	5	60	1	50	50	56	5	60	56	5	60
+RA	later	11	61	71	0	-	-	11	61	71	11	61	71
+RB	live	56	5	60	1	50	50	56	5	60	112	5	60
+RB	later	12	61	72	0	-	-	13	61	73	26	61	73
+RF	live	56	5	60	1	50	50	56	5	60	168	5	60
+RF	later	12	61	72	0	-	-	13	61	73	37	61	73
+AB	live	56	5	60	1	50	50	56	5	60	168	5	60
+AB	later	12	61	72	0	-	-	13	61	73	37	61	73
+AF	live	56	5	60	1	50	50	56	5	60	112	5	60
+AF	later	12	61	72	0	-	-	13	61	73	26	61	73
+BF	live	56	5	60	1	50	50	56	5	60	56	5	60
+BF	later	11	61	71	0	-	-	11	61	71	11	61	71

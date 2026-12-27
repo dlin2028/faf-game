@@ -35,6 +35,8 @@ The inventory fixes observed interfaces and header requirements. The separate de
 
 The [sim-29 comparisons](reference/fixtures/T57/matches/findings.md) separate a change to A30 from an unchanged A14. [T59](reference/fixtures/T59/findings.md) and [T63](reference/fixtures/T63/findings.md) measure additional selectors. The [sim-30 design](changes/2026-12-26-attachment-points.md) assigns 20 names to 16 models. [T71](reference/fixtures/T71/attachments.md) resolves all 20 names while retaining the state and checksum differences.
 
+The [two-model test](reference/fixtures/T74/findings.md) isolates the differences on the fourth T06 creation recording. Replacing only XSB2301 and UEA0001 reproduces sim-30’s changes to one disabled beam and two attached units. Restoring just those two inputs restores all five measured streams. The [procedure](reference/fixtures/T74/README.md) separates a model dependency from the identity of the affected entity. Repeat it when an entity’s own data appears unchanged.
+
 ### Lobby and recording corrections
 
 * Target an unmodified FAF 3840 installation with original game data. The [private LAN procedure](reference/fixtures/L04/README.md) takes the scenario folder for hosting. Supply the full virtual scenario filename to the independent map shortcut. This corrects the older [direct launch note](reference/direct.md).

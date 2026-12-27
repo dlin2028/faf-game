@@ -1,0 +1,14 @@
+series	arm	equivalent	xsb2301	uea0001	sphere01	others	access_rows	package_ops	original_ops	generated_ops	auxiliary_ops	exit	ended	mismatches	crash	warnings	mismatch_warnings	errors	tracebacks	observations
+1	R	R	R	R	R	R	24002	9686	88	0	5	0	False	0	False	8	0	0	1	0
+1	A	A	G	R	R	R	24001	9686	87	1	5	1	False	1	False	9	1	0	1	0
+1	B	B	R	G	G	G	24001	9686	1	87	5	1	False	1	False	9	1	0	1	0
+1	F	F	G	G	G	G	24002	9686	0	88	5	1	False	1	False	9	1	0	1	0
+2	R	R	R	R	R	R	24002	9686	88	0	5	0	False	0	False	8	0	0	1	6
+2	A	A	G	R	R	R	24001	9686	87	1	5	1	False	1	False	9	1	0	1	6
+2	B	B	R	G	G	G	24001	9686	1	87	5	1	False	1	False	9	1	0	1	6
+2	F	F	G	G	G	G	24001	9686	0	88	5	1	False	1	False	9	1	0	1	6
+3	C	B	R	G	R	R	24002	9686	87	1	5	1	False	1	False	9	1	0	1	0
+3	D	R	R	R	G	R	24002	9686	87	1	5	0	False	0	False	8	0	0	1	0
+3	E	B	R	G	G	R	24002	9686	86	2	5	1	False	1	False	9	1	0	1	0
+4	G	F	G	G	R	R	24002	9686	86	2	5	1	False	1	False	9	1	0	1	0
+4	H	R	R	R	G	G	24001	9686	2	86	5	0	False	0	False	8	0	0	1	0
