@@ -13,6 +13,7 @@ const approved = [
   ['fc50dc96d2aaa53d794b0bc8c60685e90bd62764679ae4cca226f7d320ecb989', 'sim-38', 'Historical'],
   ['67ed445d45723c93c39ea582963baa3b470d1a911b329315e36eefbf3d44cc09', 'sim-39', 'Historical'],
   ['9b0e9c5f1a5515482ce20d11aa7577f73acf7d086c05518cf48839e153ddddff', 'sim-40', 'Historical'],
+  ['31b1c039aa4cf4d68b70e7914170a361454a6a87574604aba4dfc565ce61345a', 'sim-41', 'Historical'],
   ['dea6fd767e272f7f65cb24bf8c42b22d7e9b0a4cfa9e8a8a417168e47b66f762', 'sim-32', 'Local'],
   ['536160dab74c554ba297f36d914e0db15d901ae7cfbe029cc446ddf74ff265bf', 'sim-33', 'Local'],
   ['b1036838e225d6d5c368956e1911e45e4a8a16685f17d6db368839a54b120d97', 'sim-34', 'Local'],
@@ -22,12 +23,14 @@ const approved = [
   ['74876841d633747d3abb34845adaf9a1d2d8dcc0910cf7864d1bb1df02e468ed', 'sim-38', 'Local'],
   ['4cda46463b9823a41d856b5f8a2278ab08a22aad85db31a85b9c1f29f398c245', 'sim-39', 'Local'],
   ['4a00e7236b132f292765b961a45df8ce3e214f069088cc7d3fff812d4fa2a60a', 'sim-40', 'Local'],
+  ['7951bf5b7986abe86bd788bf576c029144be03a0b469895cc8db0001824efb40', 'sim-41', 'Local'],
   ['26fd00a99de5f0761ea61b5fb1ee3f777e4636a1019184e6a7d2129ad6c8b791', 'sim-34', 'Native negotiation'],
   ['742a8e7ed09c4f41cc271dba2e8b526a9ef99f4ca265deb2dd5e9bf6e45f66ad', 'sim-36', 'Native negotiation'],
   ['1aba6a648ca1a2579af08304deb02e79b7365ece8e6138bcb4bcd681e6e78596', 'sim-37', 'Native negotiation'],
   ['08ab8257c89a8f02534ed2b25ab557da86463b3880f3a4e03f32a08188c486a4', 'sim-38', 'Native negotiation'],
   ['cfd32601fd7c5e9300f893927619d6601c3dc2e3e7da52849adefb05f12614f7', 'sim-39', 'Native negotiation'],
-  ['c94e6d7d9a6106b0dfb5f09d826ccb99943715df7ed64084db4b9906208294c7', 'sim-40', 'Native negotiation']
+  ['c94e6d7d9a6106b0dfb5f09d826ccb99943715df7ed64084db4b9906208294c7', 'sim-40', 'Native negotiation'],
+  ['62e6db631175a3b3e628da93f14f286e88291e00edee9f3c6e9b5504cc5ab768', 'sim-41', 'Native negotiation']
 ]
 const producers = new Set(['local','skirmish','lan','native-peer'])
 export const usage = 'Usage  node tools/compare-replay.mjs local|skirmish|lan|native-peer GAME.scfareplay FIRST SECOND NEW_FOLDER'

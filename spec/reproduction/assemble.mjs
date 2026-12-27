@@ -188,6 +188,7 @@ const d11Sizes = new Map([
   ['sim-38', 2667360273],
   ['sim-39', 2667565853],
   ['sim-40', 2667616009],
+  ['sim-41', 2667616273],
 ])
 
 export function expectedProviderBytes(edition) {

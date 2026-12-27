@@ -118,3 +118,20 @@ Compare every live state, view and ordered entry through the cap.
 Separate all later data. Preserve the 19 [T82 regression cases](../reference/fixtures/T82/regression-cases.tsv),
 the earlier active tests and [T114](../reference/fixtures/T114/method.md).
 Reject a lost live match or a changed confirmed absence.
+
+## Submerged target
+
+The carrier changes alone leave 108 unequal states in d01.
+The first two projectiles agree through 79. Both start differing
+at 80, for 18 beats. The next two pairs repeat at 120 and 160.
+A separate difference begins on a victim effect at 182. Keep
+these tests separate from the carrier's other three trials.
+
+A specification reviewer verified that UES0203 has only one
+target point, its root, and no declared animation. At slot 0
+use `UES0203` with parent −1, model XYZ (−0.000248184428,
+1.99100006, 0) and the carrier root rotation above. Its scale
+is 0.05, so the target rises 0.09955 gameplay units. Keep the
+other local frames for the first test. Require both chase paths
+to agree from acquisition to impact with no earlier regression.
+Check the last 59 beats independently.

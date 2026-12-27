@@ -80,3 +80,7 @@ Follow the [sim-39 installation procedure](sim-39.md#install).
 For naval volleys, moving weapon supports, sink timing and shuttle
 pickup use `--edition sim-40`. Apply [12 changes](sim-40-changes.tsv)
 after sim-39. Follow the [sim-40 installation procedure](sim-40.md#install).
+
+For carrier batteries, aircraft torpedo release and the submarine
+target use `--edition sim-41`. Apply [five model changes](sim-41-changes.tsv)
+after sim-40. Follow the [sim-41 installation procedure](sim-41.md#install).

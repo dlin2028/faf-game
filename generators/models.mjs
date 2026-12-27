@@ -123,7 +123,7 @@ export function* designs(reference, edition = 'sim-32') {
     const target = actor.model.split('/')[2]
     if (!scale.has(target) && scale.has(id)) scale.set(target, scale.get(id))
   }
-  const escorts = edition === 'sim-40'
+  const escorts = edition === 'sim-40' || edition === 'sim-41'
   const firing = escorts || edition === 'sim-39'
   const families = new Map()
   function family(path, n, main = true) {

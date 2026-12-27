@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-41](reproduction/sim-41.md) restores [carrier fire, torpedo drops and the submarine target](changes/2026-12-27-flight-weapons.md).
+The installed reader recovered 1,402 states in seven attacks. The
+prior 24 active cases and 19 carrier regressions still match.
+
 [Sim-40](reproduction/sim-40.md) applies [two deployment speeds](changes/2026-12-27-two-speed.md)
 and [turret projection](changes/2026-12-27-turret-projection.md) to
 the last three cases below. Add [escort guns](changes/2026-12-27-escorts.md),

@@ -3,6 +3,7 @@ import docking from '../../spec/inventory/docking-constraints.json' with { type:
 import { firingLayouts } from './firing.mjs'
 import { shuttle } from './shuttle.mjs'
 import { escorts } from './escorts.mjs'
+import { flightWeapons } from './flight.mjs'
 
 const round = Math.fround
 const identity = [1,0,0,0]
@@ -133,6 +134,7 @@ function engineer(set) {
 const layouts = new Map([
   ...firingLayouts,
   ...escorts,
+  ...flightWeapons,
   ['xes0307', [destroyer, [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]]],
   ['ual0401', [headBeam, [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]]],
   ['url0402', [centerBeam, [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]]],
@@ -143,8 +145,10 @@ const layouts = new Map([
   ['xeb0204', [set => platform(set, true), [-1,0,1,1,1,1,1]]],
 ])
 
+const usesEscorts = edition => edition === 'sim-40' || edition === 'sim-41'
+
 function definition(id,edition) {
-  return id === 'uea0107' && edition === 'sim-40' ? shuttle : layouts.get(id)
+  return id === 'uea0107' && usesEscorts(edition) ? shuttle : layouts.get(id)
 }
 
 export function controlFrames(id,edition) {
@@ -154,7 +158,7 @@ export function controlFrames(id,edition) {
     if (frames.has(slot) || parents[slot] !== parent || (slot !== 0 && !frames.has(parent)))
       throw Error('Invalid attachment chain on ' + id)
     frames.set(slot, { name, parent, local: local.map(round), rotation: rotation.map(round) })
-  })
+  }, product)
   return frames
 }
 
@@ -170,12 +174,13 @@ function splitPine(design) {
 
 export function attachments(design, edition = 'sim-38') {
   const { id, path } = design
-  const harbor = edition === 'sim-39' || edition === 'sim-40'
+  const harbor = edition === 'sim-39' || usesEscorts(edition)
   if (harbor && /^\/env\/tundra\/props\/trees\/tund_pine01_s[123]_lod0\.scm$/.test(path))
     return splitPine(design)
   if (!layouts.has(id) || path !== modelPath(id)) return design
   if (firingLayouts.has(id) && !harbor) return design
-  if (escorts.has(id) && edition !== 'sim-40') return design
+  if (escorts.has(id) && !usesEscorts(edition)) return design
+  if (flightWeapons.has(id) && edition !== 'sim-41') return design
   const frames = controlFrames(id,edition)
   const bones = []
   for (const original of design.bones) {
@@ -185,6 +190,7 @@ export function attachments(design, edition = 'sim-38') {
     const bone = { ...original, ...placed }
     if (id === 'ues0302' && [7,9,38,39,40].includes(bone.i))
       reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
+    if (id === 'uaa0310' && [13,14,15].includes(bone.i)) bone.parent = 0
     if (id === 'urs0201' && bone.i === 28) {
       bone.parent = 7
       bone.local = bone.local.map((v,k) => round(v - bones[7].local[k]))

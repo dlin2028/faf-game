@@ -30,7 +30,9 @@ Their differing live states fell from 2,990 to 35. Check each beat
 even when all scheduled reports agree.
 [Sim-40](reproduction/sim-40.md) matches those twelve recordings and
 twelve more covering naval fire, sinking and aircraft pickup. All 133
-checks agree with the reference. The 217 T114 differences remain.
+checks agree with the reference. [Sim-41](reproduction/sim-41.md)
+adds seven matching aircraft attacks and preserves 19 prior
+carrier cases. The 217 T114 differences remain.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
