@@ -2,9 +2,12 @@
 
 Read [GOAL.md](GOAL.md), [STATE.md](STATE.md) and the scoped
 [evidence index](KNOWLEDGE.md) first. This page orders open questions.
-Leave owned and queued trials running. Work on independent questions
-while a trial is pending. A proposal below is a research direction.
-Write the exact fixture and admission criteria before running it.
+Leave owned and queued trials running. These questions are optional
+directions. For units, [check existing evidence first](FAF3840.md#units-and-orders).
+Choose a trial only if its result changes a pending decision. Reuse the
+existing fixture and admission criteria when they apply. For a new trial,
+state the inputs, the outcomes that distinguish the alternatives and
+when to stop. Link the result once, including a rejection or missing fact.
 
 ## 1. What do the original multiplayer maps supply?
 
