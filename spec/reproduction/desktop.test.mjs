@@ -308,7 +308,7 @@ test('run a relocated CLI from a sibling with only the public handoff text input
   const { path, tree, build } = sample(temp.path)
   build()
   const stage = path('brief')
-  for (const file of ['reproduction/desktop.mjs', 'reproduction/sim-24.tsv', 'reproduction/sim-30-changes.tsv', 'reference/runtime-inputs.tsv',
+  for (const file of ['reproduction/desktop.mjs', 'reproduction/sim-24.tsv', 'reproduction/sim-30-changes.tsv', 'reproduction/sim-31-changes.tsv', 'reference/runtime-inputs.tsv',
     'atlas/fields.tsv', 'reference/fixtures/D07/train.steps']) {
     const dst = join(stage, file)
     mkdirSync(join(dst, '..'), { recursive: true })
@@ -331,8 +331,12 @@ test('run a relocated CLI from a sibling with only the public handoff text input
   refuse(/mismatch|Unexpected file|Missing file/, 'check', relative)
   refuse(/mismatch|Unexpected file|Missing file/, '--edition', 'sim-30', 'check', relative)
   refuse(/mismatch|Unexpected file|Missing file/, '--edition', 'sim-24', 'check', relative)
-  refuse(/Unknown installation edition/, '--edition', 'sim-31', 'check', relative)
+  refuse(/mismatch|Unexpected file|Missing file/, '--edition', 'sim-31', 'check', relative)
+  refuse(/Unknown installation edition/, '--edition', 'sim-32', 'check', relative)
   refuse(/Expected a mode/, '--edition', 'sim-24', '--edition', 'sim-30', 'check', relative)
+  writeFileSync(join(stage, 'reproduction/sim-31-changes.tsv'), 'tampered\n')
+  refuse(/Changed handoff input.*sim-31-changes.tsv/, '--edition', 'sim-31', 'check', relative)
+  refuse(/mismatch|Unexpected file|Missing file/, '--edition', 'sim-30', 'check', relative)
   writeFileSync(join(stage, 'reproduction/sim-30-changes.tsv'), 'tampered\n')
   refuse(/Changed handoff input.*sim-30-changes.tsv/, '--edition', 'sim-30', 'check', relative)
   refuse(/mismatch|Unexpected file|Missing file/, 'check', relative)

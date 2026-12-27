@@ -120,6 +120,12 @@ const providers = new Map([
     manifest: '17bfb662ec78f72ffba6d44b456e3c2b1954a0d6bb11bcc6a7ba04c1d8defe06',
     changes: '8aca40f48eb2abe21cbb8fbc252f6b4e7c7c8a329e15147284ee48d910e8ce00',
   }],
+  ['sim-31', {
+    bytes: 2664079949,
+    ledger: '0c146157483b9fb5c09da81671a32d7a9cf61e4429b4889dcf33fe4264ef4d2d',
+    manifest: 'ec18a944ed557454f5b4c589e00d1e7c9ef07fa31bc0ddb9cdd6841966da8b46',
+    changes: '9356455071999d939119c392270ad604b27882ed7093c6f02c6c4d6b15dd8440',
+  }],
 ])
 
 export function desktopArguments(values) {
@@ -149,7 +155,8 @@ export function catalog(edition = 'sim-24') {
   assert(expected, 'Unknown installation edition')
   const revision = 'reproduction-' + edition
   const base = table('reproduction/sim-24.tsv', providers.get('sim-24').ledger)
-  const changes = expected.changes ? table('reproduction/sim-30-changes.tsv', expected.changes) : []
+  const changesFile = 'reproduction/' + edition + '-changes.tsv'
+  const changes = expected.changes ? table(changesFile, expected.changes) : []
   const generated = applyChanges(base, changes)
   const ledger = generated.map(row => [row.path, row.bytes, row.sha256].join('\t'))
   assert.equal(digest(['path\tbytes\tsha256', ...ledger, ''].join('\n')), expected.ledger, 'Changed provider ledger')
@@ -159,7 +166,7 @@ export function catalog(edition = 'sim-24') {
     '15a938195f598a1912784db25dbc0ead9542b696bb4c5a7ca92c9ede4b1c0876')
   const changed = new Set(changes.map(r => r.path))
   const files = generated.map(row => {
-    const reference = changed.has(row.path) ? 'spec/reproduction/sim-30-changes.tsv' : 'spec/reproduction/sim-24.tsv'
+    const reference = changed.has(row.path) ? 'spec/' + changesFile : 'spec/reproduction/sim-24.tsv'
     return record(row, row.path, 'reproduction', reference, revision)
   })
   assert(files.length === 6276 && total(files) === expected.bytes, 'Unexpected provider inventory')

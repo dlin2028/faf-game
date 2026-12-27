@@ -48,7 +48,29 @@ function names(d,start,end,count) {
   return out
 }
 
-function mesh(d,expected) {
+function launchPitch(path,i,parent) {
+  const d=2**-24
+  const q=Math.fround(Math.SQRT1_2)
+  switch(path) {
+    case '/units/uea0001/uea0001_lod0.scm':
+      if (i===0) return [1-d,Math.fround(Math.SQRT2*d)]
+      break
+    case '/units/ueb0304/ueb0304_lod0.scm':
+      if (i===0 || parent===0) return [q,i ? q : -q]
+      break
+    case '/units/xrb2308/xrb2308_lod0.scm':
+      if (i===0 || parent===0) return [1-d,i ? -d : d]
+      break
+    case '/units/urb4201/urb4201_lod0.scm':
+      if (i===1) return [1-d,d]
+      break
+    case '/units/xsb2301/xsb2301_lod0.scm':
+      if (i===1) return [1-d,0]
+      if (i===3 || i===4) return [1,i===3 ? -d : d]
+  }
+}
+
+function mesh(d,expected,path) {
   assert.equal(d.toString('ascii',0,4),'MODL')
   const [version,B,K,V,extra,N,I,M,info,items,T] = Array.from({length:11},(_,i)=>d.readUInt32LE(4+4*i))
   assert.equal(version,5)
@@ -69,7 +91,10 @@ function mesh(d,expected) {
     assert.equal(d.readFloatLE(p+60),1)
     const rotation = [d.readFloatLE(p+76),...triplet(d,p+80)]
     const cradle = tokens[0]==='UAA0310' && i===14
-    if (cradle) {
+    const launch=launchPitch(path,i,parent)
+    if (launch) {
+      assert.deepEqual(rotation,[...launch,0,0])
+    } else if (cradle) {
       assert.equal(tokens[i],'Attachpoint02')
       assert.ok(Math.abs(Math.hypot(...rotation)-1)<2e-7)
       assert.ok(Math.hypot(...rotation.slice(2))<1e-14)
@@ -591,9 +616,15 @@ test('the complete model provider is deterministic and preserves the measured in
     assert.match(provider,/\.scd$/)
     assert.equal(+version,5)
     try {
-      if(path.endsWith('.scm')) rigs.set(path,mesh(d,+count))
+      if(path.endsWith('.scm')) rigs.set(path,mesh(d,+count,path))
       else animations.set(path,clip(d,+count,+duration))
       if(markers.has(path)) verifyMarker(path,d)
+      if(path==='/units/uea0001/uea0001_lod0.scm') {
+        const reset=Buffer.from(d)
+        reset.writeFloatLE(1,reset.readUInt32LE(8)+76)
+        assert.throws(()=>mesh(reset,+count,path),assert.AssertionError)
+        assert.throws(()=>mesh(d,+count,'/units/uea0001/uea0001_lod1.scm'),assert.AssertionError)
+      }
     } catch (e) { throw new Error('Invalid resource '+path,{cause:e}) }
   }
   assert.ok(second.next().done)

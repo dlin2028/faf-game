@@ -2,7 +2,7 @@
 
 This addendum records the playable private provider and the acceptance evidence as of 26 December 2026. Keep the [revision 2 baseline](SPEC.md) intact. Use the more specific instructions below for later observations. Use the [current goal and acceptance criteria](GOAL.md). The [FAF 3840 scope change](changes/2026-12-26-faf-3840.md) retires experiments with the separate retail client.
 
-**The data for the independent game can be reconstructed without the original installation. A developer still cannot reproduce all FAF 3840 behavior from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. The [sim-30 rebuild](reproduction/current.md) reproduced all 6,276 files and verified an installation with the same 191 external inputs. Keep each result tied to its tested build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
+**The data for the independent game can be reconstructed without the original installation. A developer still cannot reproduce all FAF 3840 behavior from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. The [sim-30](reproduction/current.md) and [sim-31](reproduction/sim-31.md) rebuilds each reproduced all 6,276 files and verified an installation with the same 191 external inputs. Keep each result tied to its tested build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
 
 ## Build the independent provider
 
@@ -44,6 +44,8 @@ The [two-model test](reference/fixtures/T74/findings.md) isolates the difference
 [T77](reference/fixtures/T77/findings.md) isolates the URB0304 launcher. The [three supports](reference/fixtures/T77/alternative.md) restore all 740 affected live projectile updates on the fixed field. Three projectiles still differ on an oblique placement. The [encoder check](reference/fixtures/T77/design.test.mjs) verifies all four trial designs and the unchanged visible geometry.
 
 [T78](reference/fixtures/T78/stationary-findings.md) isolates controls on UEB0304, URB4201 and XRB2308. The three selected inputs matched the reference at the original positions and in [two new arrangements](reference/fixtures/T78/reserve-findings.md). Each test replaces one model. Keep those results separate from the combined provider.
+
+[Sim-31](changes/2026-12-26-launch-controls.md) changes six level-zero models. [T80](reference/fixtures/T80/findings.md) checks that installation against the original fixed scenarios. It restored 1,584 of 2,789 differing live updates. Final4 agreed in full twice. Three fields still diverge at beat 5. The [fresh Atlas plan](reference/fixtures/T81/README.md) compares full games on this build against the sim-30 series.
 
 ### Lobby and recording corrections
 

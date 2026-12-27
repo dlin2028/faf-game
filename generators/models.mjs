@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { rig } from './model/rig.mjs'
+import { launchControls } from './model/launch.mjs'
 import { surface } from './model/surface.mjs'
 import { animate } from './model/motion.mjs'
 import { writeSCM, writeSCA } from './model/format.mjs'
@@ -129,7 +130,7 @@ export function* designs(reference) {
     const lod = +path.at(-5)
     const count = +row.bone_count
     const design = family(first, count)
-    yield { path, design, lod, count }
+    yield { path, design:lod===0 ? launchControls(design) : design, lod, count }
   }
   for (const [path, row] of clips) {
     const id = path.split('/')[2]

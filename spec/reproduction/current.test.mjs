@@ -4,7 +4,7 @@ import {hash} from 'node:crypto'
 import {catalog, desktopArguments, applyChanges} from './desktop.mjs'
 
 const digest=bytes=>hash('sha256',bytes)
-test('the desktop selects the two reviewed installation catalogs without changing the default',()=>{
+test('the desktop retains the two earlier installation catalogs and the original default',()=>{
   const old=catalog()
   assert.deepEqual(catalog('sim-24'),old)
   const current=catalog('sim-30')
@@ -31,18 +31,44 @@ test('the desktop selects the two reviewed installation catalogs without changin
   assert.equal(digest(JSON.stringify(current,null,2)+'\n'),'17bfb662ec78f72ffba6d44b456e3c2b1954a0d6bb11bcc6a7ba04c1d8defe06')
 })
 
+test('sim-31 independently pins all 39 changed files and differs from sim-30 only on the six controls',()=>{
+  const current=catalog('sim-31')
+  assert.equal(current.revision,'reproduction-sim-31')
+  assert.equal(digest(JSON.stringify(current,null,2)+'\n'),'ec18a944ed557454f5b4c589e00d1e7c9ef07fa31bc0ddb9cdd6841966da8b46')
+  const earlier=catalog('sim-30')
+  const changed=[]
+  assert.deepEqual(current.scenarios,earlier.scenarios)
+  assert.equal(current.files.length,6467)
+  assert.equal(current.files.filter(r=>r.reference==='spec/reproduction/sim-31-changes.tsv').length,39)
+  for(const [i,row] of current.files.entries()){
+    const old=earlier.files[i]
+    assert.equal(row.path,old.path)
+    if(row.source!=='reproduction')assert.deepEqual(row,old)
+    else {
+      assert.equal(row.revision,'reproduction-sim-31')
+      assert.equal(row.bytes,old.bytes)
+      if(row.sha256!==old.sha256)changed.push(row.path)
+      if(row.sha256!==old.sha256 || old.reference==='spec/reproduction/sim-30-changes.tsv')
+        assert.equal(row.reference,'spec/reproduction/sim-31-changes.tsv')
+      else assert.equal(row.reference,old.reference)
+    }
+  }
+  assert.deepEqual(changed,['uea0001','ueb0304','urb0304','urb4201','xrb2308','xsb2301']
+    .map(id=>'content/units/'+id+'/'+id+'_lod0.scm'))
+})
+
 test('desktop and LAN take the edition only before the mode',()=>{
   for(const mode of ['list','install','check','play','watch','control','inspect','host','join']){
     const args=[mode,'folder']
     assert.deepEqual(desktopArguments(args),{edition:'sim-24',mode,args:['folder']})
-    for(const edition of ['sim-24','sim-30']){
+    for(const edition of ['sim-24','sim-30','sim-31']){
       assert.deepEqual(desktopArguments(['--edition',edition,...args]),{edition,mode,args:['folder']})
     }
     assert.throws(()=>desktopArguments([...args,'--edition','sim-30']))
   }
   for(const invalid of [[],['--edition'],['--edition','sim-30'],['--edition','sim-30','--edition','sim-24','play']])
     assert.throws(()=>desktopArguments(invalid))
-  for(const edition of [null,30,'30','sim-024','sim-25','sim-29','latest','../../sim-30']){
+  for(const edition of [null,30,'30','sim-024','sim-25','sim-29','sim-32','latest','../../sim-30']){
     assert.throws(()=>desktopArguments(['--edition',edition,'play']))
     assert.throws(()=>catalog(edition))
   }
