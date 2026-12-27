@@ -15,6 +15,15 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-38](reproduction/sim-38.md) extends the [frame specification](changes/2026-12-27-attachment-frames.md)
+to [satellites and repair platforms](changes/2026-12-27-docking.md)
+and the [engineer pod](changes/2026-12-27-engineering-pod.md). Use the
+[relative playback correction](changes/2026-12-27-relative-playback.md)
+for the lift interval and torso origin. Across the four short recordings
+the installation restored 837 live entries relative to sim-37 and lost
+none. Five moving objects still differ. The reference ship alone agreed
+on the capped active test, including 140 hits and 14,260 damage.
+
 The [sim-37 fourth beam](changes/2026-12-27-steady-tip.md) holds its
 relative position under a one-step hull translation. [Two full passes](reproduction/sim-37.md)
 restored 11 more live entries. At the reserved west heading, two

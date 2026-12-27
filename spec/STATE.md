@@ -18,7 +18,12 @@ adds 19 original images and preserves every earlier file. The opt-in
 observed names. [Sim-35](reproduction/sim-35.md) corrects four XES0307
 beam controls. [Sim-36](reproduction/sim-36.md) mounts the aft pair on a
 shared support. [Sim-37](reproduction/sim-37.md) stabilizes the fourth
-point as the hull coasts. The remaining live totals are 895, 56, 103 and 0.
+point as the hull coasts. [Sim-38](reproduction/sim-38.md) corrects
+weapon frames, factory actions, satellite deployment and pods. The
+remaining live differences are 80, 42, 95 and 0. The first differences
+occur during movement at beats 14, 13 and 12 respectively. Only the
+fourth case agrees throughout. Preserve the 20 confirmed absences in
+the [attachment table](inventory/attachments.md).
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

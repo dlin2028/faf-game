@@ -68,3 +68,7 @@ For the shared support, use `--edition sim-36` in both places. Add the
 For the fourth beam use `--edition sim-37`. Verify sim-36 first,
 then apply the [ship replacement](sim-37-changes.tsv). See the
 [sim-37 installation procedure](sim-37.md#install).
+
+For local weapon and docking frames use `--edition sim-38`. Apply the
+[16 changes](sim-38-changes.tsv) after sim-37 and use the
+[sim-38 installation procedure](sim-38.md#install).

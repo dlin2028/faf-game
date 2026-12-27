@@ -1,0 +1,176 @@
+import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
+import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
+
+const round = Math.fround
+const identity = [1,0,0,0]
+const origin = [0,0,0]
+const epsilon = 2 ** -22
+const add = (a,b) => a.map((x,i) => x + b[i])
+const up = [docking.down[0], -docking.down[1], 0, 0]
+
+export function product([w,x,y,z], [a,b,c,d]) {
+  return [w*a-x*b-y*c-z*d, w*b+x*a+y*d-z*c, w*c+y*a+z*b-x*d, w*d+z*a+x*c-y*b]
+}
+
+export function pitch(angle) {
+  return [Math.cos(angle/2), Math.sin(angle/2), 0, 0]
+}
+
+function frame(parent, local, rotation) {
+  const q = parent?.restRotation ?? identity
+  const length = Math.hypot(...q)
+  const unit = q.map(x => x / length)
+  const [w,x,y,z] = unit
+  const offset = product(product(unit, [0,...local]), [w,-x,-y,-z]).slice(1)
+  return { rest: add(parent?.rest ?? origin, offset), restRotation: product(q, rotation) }
+}
+
+function destroyer(set) {
+  const e = epsilon
+  const { hullX, fore, phalanx, aft, ports } = weapons.xes0307
+  set(0, -1, 'XES0307', [hullX,0,0], [1-e/4,e/4,0,0])
+  set(1, 0, 'Front_Turret02', fore.yaw)
+  set(2, 0, 'Front_Turret01', phalanx.yaw)
+  set(3, 0, 'Back_Turret', aft.yaw, [6.11217891e-14,1.94707184e-7,-1,3.13916473e-7])
+  set(4, 1, 'Front_Turret02_Barrel01', fore.pitch, [1,e,-e+e*e,-e*e+e**3])
+  set(5, 2, 'Front_Turret01_Barrel01', phalanx.pitch)
+  set(6, 3, 'Back_Turret_Barrel', aft.pitch, [1,e,-2.04402603e-16,-1.97646664e-22])
+
+  const starboard = [.707106709,0,.707106829,0]
+  const port = [.707106888,-5.76011665e-8,-.70710665,5.76011665e-8]
+  for (const [index, slots] of [[10,8],[9,7]].entries()) {
+    const { x,y,z } = ports[index]
+    set(slots[0], 0, 'Projectile0'+(index+1), [x[0],y,z], starboard)
+    set(slots[1], 0, 'Projectile0'+(4-index), [x[1],y,z], port)
+  }
+
+  function pair(start, parent, prefix, { first, separation }, q) {
+    set(start, parent, prefix+'01', first, q)
+    set(start+1, parent, prefix+'02', add(first.map(round), separation), q)
+  }
+  pair(14, 4, 'Front_Turret02_Muzzle', fore, [1,-e,e,-e*e])
+  set(16, 5, 'Front_Turret01_Muzzle01', phalanx.fire)
+  pair(17, 6, 'Back_Turret_Muzzle', aft, [1,0,0,-7.91278985e-23])
+}
+
+function headBeam(set) {
+  const w = weapons.ual0401
+  const chain = [
+    [0,-1,'UAL0401',w.lift], [2,0,'Torso',w.torso],
+    [5,2,'Head',w.head], [18,5,'Head_Muzzle',w.aim],
+  ]
+  for (const [i,[slot,parent,name,point]] of chain.entries()) {
+    const q = pitch(w.pitchDegrees[i] * Math.PI / 180)
+    set(slot, parent, name, point.map(x => x * 10), q.map(x => x * w.norm[i]))
+  }
+}
+
+function centerBeam(set) {
+  const w = weapons.url0402
+  const chain = [
+    [0,-1,'URL0402',w.lift], [1,0,'Center_Turret_B01',w.support],
+    [10,1,'Center_Turret',w.center], [35,10,'Center_Turret_Muzzle',w.fire],
+  ]
+  for (const [i,[slot,parent,name,point]] of chain.entries()) {
+    const axis = w.microradians[i].map(n => n / 1e6)
+    const angle = Math.hypot(...axis)
+    const q = [Math.cos(angle/2), ...axis.map(x => x / angle * Math.sin(angle/2))]
+    set(slot, parent, name, point.map(x => x / round(.0725)), q.map(x => x * (1+w.normCorrection[i])))
+  }
+}
+
+function satellite(set) {
+  const s = docking.satellite
+  set(0, -1, 'XEA0002', [s.offset,0,0], [1,s.tilt,0,0])
+  set(1, 0, 'Turret_Pivot', s.pivot, s.pivotRotation)
+  for (const [index,slot] of [6,3,5,4].entries()) set(slot, 1, 'Shell0'+(index+1))
+  set(7, 1, 'Turret_Barrel01', s.base, [1,s.tilt*2,0,0])
+  set(11, 7, 'Turret_Barrel02', s.stem)
+  set(17, 11, 'Turret_Barrel_Muzzle', s.tip, [1,s.tipTilt,0,0])
+}
+
+function platform(set, high) {
+  const p = docking.platform
+  set(0, -1, high ? 'XEB0204' : 'XEB0104', origin, docking.level)
+  set(1, 0, 'B01', high ? p.high : p.low, docking.down)
+  set(2, 1, 'B04_Tower', p.tower)
+  set(3, 1, 'B03_Door')
+  set(4, 1, 'B02_Door')
+  set(5, 1, 'AttachSpecial01', high ? p.first.with(2,p.upperZ) : p.first, up)
+  set(6, 1, 'AttachSpecial02', p.second, up)
+}
+
+function drone(set) {
+  const d = docking.drone
+  set(0, -1, 'XEA3204', origin, docking.level)
+  set(2, 0, 'Arm', d.arm, [d.cos,d.sines[0],0,0])
+  set(4, 2, 'Arm_Nozzle', d.nozzle, [d.cos,d.sines[1],0,0])
+  set(7, 4, 'Arm_Muzzle', d.muzzle, [1,0,d.tipYaw,0])
+}
+
+function engineer(set) {
+  const e = epsilon
+  set(0, -1, 'UEL0301', [-.269158244,6.01499987,-1.72718787], [1-e/4,-1.68587391e-7,0,0])
+  set(3, 0, 'Torso', [7*e/8,.044675868,.0793408081], [1,-e,0,0])
+  set(18, 0, 'AttachPoint', [-e/8,4.80732489,-2.2923367], [1,e,0,0])
+  set(19, 3, 'AttachSpecial01', [1.83030283,3.57286119,-.230156913], [1,e,0,0])
+}
+
+const layouts = new Map([
+  ['xes0307', [destroyer, [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]]],
+  ['ual0401', [headBeam, [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]]],
+  ['url0402', [centerBeam, [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]]],
+  ['xea0002', [satellite, [-1,0,0,1,1,1,1,1,0,0,0,7,0,0,0,0,0,11]]],
+  ['xea3204', [drone, [-1,0,0,0,2,0,0,4]]],
+  ['uel0301', [engineer, [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]]],
+  ['xeb0104', [set => platform(set, false), [-1,0,1,1,1,1,1]]],
+  ['xeb0204', [set => platform(set, true), [-1,0,1,1,1,1,1]]],
+])
+
+export function controlFrames(id) {
+  const [configure, parents] = layouts.get(id)
+  const frames = new Map()
+  configure((slot, parent, name, local = origin, rotation = identity) => {
+    if (frames.has(slot) || parents[slot] !== parent || (slot !== 0 && !frames.has(parent)))
+      throw Error('Invalid attachment chain on ' + id)
+    frames.set(slot, { name, parent, local: local.map(round), rotation: rotation.map(round) })
+  })
+  return frames
+}
+
+const modelPath = id => '/units/' + id + '/' + id + '_lod0.scm'
+
+export function attachments(design) {
+  const { id, path } = design
+  if (!layouts.has(id) || path !== modelPath(id)) return design
+  const frames = controlFrames(id)
+  const bones = []
+  for (const original of design.bones) {
+    const placed = frames.get(original.i)
+    if (placed && original.name !== placed.name && original.name !== 'Lug' + original.i)
+      throw Error('Occupied attachment on ' + id + ' at ' + original.i)
+    const bone = { ...original, ...placed }
+    bone.rotation ??= identity.slice()
+    bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
+  }
+  return { ...design, bones, linked: true }
+}
+
+const same = (a,b) => Array.isArray(a) && a.length === b.length && b.every((v,i) => a[i] === v)
+
+export function checkFrames({ id, path, bones }, count) {
+  const parents = layouts.get(id)?.[1]
+  if (!parents || path !== modelPath(id) || count !== parents.length || bones.length !== count)
+    throw Error('Unapproved attachment layout')
+  const slots = controlFrames(id)
+  for (const [i,b] of bones.entries()) {
+    const spec = slots.get(i)
+    if (b.i !== i || b.aft || b.parent !== parents[i] ||
+        spec && (b.name !== spec.name ||
+          !same(b.local, spec.local) || !same(b.rotation, spec.rotation)))
+      throw Error('Invalid attachment on ' + id + ' at ' + i)
+    const expected = frame(bones[b.parent], b.local, b.rotation)
+    if (!same(b.rest, expected.rest) || !same(b.restRotation, expected.restRotation))
+      throw Error('Inconsistent bind on ' + id + ' at ' + i)
+  }
+}

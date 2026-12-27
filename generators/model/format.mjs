@@ -1,3 +1,5 @@
+import { checkFrames } from './frames.mjs'
+
 const align = x => 4 * Math.ceil(x / 4)
 const floats = (buf, pos, values) => {
   for (const v of values) {
@@ -47,8 +49,10 @@ function rearPivot(path, bones, count) {
   return turret.rest[2]
 }
 
-export function writeSCM({ bones, path }, { vertices, indices, skin }, count) {
-  const pivot = rearPivot(path, bones, count)
+export function writeSCM(design, { vertices, indices, skin }, count) {
+  const { bones, path, linked } = design
+  if (linked) checkFrames(design, count)
+  const pivot = linked && design.id === 'xes0307' ? -33.458824157714844 : rearPivot(path, bones, count)
   const names = encodeNames(bones.slice(0, count).map(b => b.name))
   const B = align(64 + names.length)
   const V = B + count * 108
@@ -76,9 +80,9 @@ export function writeSCM({ bones, path }, { vertices, indices, skin }, count) {
   for (let i = 0, at = V; i < vertices.length; i += 17, at += 68) {
     const bone = vertices[i + 16]
     if (!(bone >= 0 && bone < skin)) throw RangeError('Vertex outside bone palette')
-    if (bones[bone].restRotation !== undefined) throw RangeError('Weighted compound control')
+    if (!linked && bones[bone].restRotation !== undefined) throw RangeError('Weighted compound control')
     const values = vertices.slice(i, i + 16)
-    if (bones[bone].aft) {
+    if (pivot !== undefined && (bone === 3 || bone === 6)) {
       for (const j of [0,2,3,5,6,8,9,11])
         values[j] = (j === 2 ? 2 * pivot : 0) - Math.fround(values[j])
       turned++

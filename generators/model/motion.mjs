@@ -1,3 +1,5 @@
+import { product } from './frames.mjs'
+
 const cycle = 2 * Math.PI
 const ease = t => t*t*(3-2*t)
 
@@ -33,7 +35,7 @@ function step(upper, lower, height, length, phase) {
   }
 }
 
-function gait(r) {
+function gait(r, torsoFrame) {
   const {bones,dims:[,height,length]} = r
   const tracks = []
   for (const {hip,knee,shoe,lower,phase} of r.legs) {
@@ -43,7 +45,18 @@ function gait(r) {
       if (slot) tracks.push(track(bones[slot],t=>[0,0,0,solve(t)[i]]))
     }
   }
-  if (r.torso) tracks.push(track(bones[r.torso],t=>[0,height*.009*(1-Math.cos(2*cycle*t)),0,.036*Math.sin(t*cycle),1]))
+  if (r.torso) {
+    const shift = t => [0,height*.009*(1-Math.cos(2*cycle*t)),0,.036*Math.sin(t*cycle),1]
+    const torso = track(torsoFrame ?? bones[r.torso], shift)
+    if (torsoFrame) {
+      const sample = torso.sample
+      torso.sample = t => {
+        const pose = sample(t)
+        return [...pose.slice(0,3), ...product(torsoFrame.rotation, pose.slice(3))]
+      }
+    }
+    tracks.push(torso)
+  }
   return tracks
 }
 
@@ -64,14 +77,14 @@ function landingGear(r) {
   return tracks
 }
 
-export function animate(r, path, generated) {
+export function animate(r, path, generated, torsoFrame) {
   const { bones, dims:[width,height,length], kind, id } = r
   const eligible = generated ? bones : bones.filter(b => b.external)
   const root = eligible[0]
   const focus = !generated && root.i === 0 ? root :
     eligible.find(b => b.role === 'rotor') ?? eligible.find(b => b.role === 'panel') ?? root
   const clip = path.split('_').at(-1).slice(0,-4)
-  if ((/walk/.test(clip) || /a00[15]/.test(clip)) && r.legs.length) return gait(r)
+  if ((/walk/.test(clip) || /a00[15]/.test(clip)) && r.legs.length) return gait(r, torsoFrame)
   if (clip==='atransform02' && r.struts.length) return landingGear(r)
   if (/^afold(01)?$/.test(clip) && r.legs.length) {
     return r.legs.flatMap(({hip,knee,shoe}) => [hip,knee,shoe].filter(Boolean).map(slot =>

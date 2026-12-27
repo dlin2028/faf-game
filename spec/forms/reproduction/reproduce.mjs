@@ -252,9 +252,47 @@ function inverseBindFrame(position, orientation) {
     : [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0, -x, -c * y - s * z, s * y - c * z, 1]
 }
 
+const linkedParents = new Map([
+  ['ual0401', [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]],
+  ['uel0301', [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]],
+  ['url0402', [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]],
+  ['xea0002', [-1,0,0,1,1,1,1,1,0,0,0,7,0,0,0,0,0,11]],
+  ['xea3204', [-1,0,0,0,2,0,0,4]],
+  ['xeb0104', [-1,0,1,1,1,1,1]],
+  ['xeb0204', [-1,0,1,1,1,1,1]],
+  ['xes0307', [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]],
+])
+
+function linkedLayout({ path, detail, joints }) {
+  const id = joints[0][0].toLowerCase()
+  const parents = linkedParents.get(id)
+  if (!parents || !Array.isArray(joints[0][3])) return false
+  check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
+    joints[0][0] === id.toUpperCase() && joints.length === parents.length, 'Invalid linked model')
+  for (const [index,[,parent,rest,frame,local,rotation]] of joints.entries()) {
+    check(parent === parents[index], 'Invalid linked parent')
+    const base = parent < 0 ? [0,0,0] : joints[parent][2]
+    const q = parent < 0 ? [1,0,0,0] : joints[parent][3]
+    const matrix = inverseBindFrame(base, q)
+    const [w,x,y,z] = q
+    const [a,b,c,d] = vector(rotation, 4)
+    const world = [w*a-x*b-y*c-z*d,w*b+x*a+y*d-z*c,w*c+y*a+z*b-x*d,w*d+z*a+x*c-y*b]
+    check(vector(frame, 4).every((v,i) => v === world[i]), 'Inconsistent joint orientation')
+    const offset = vector(local)
+    const tolerance = 32 * Number.EPSILON * Math.max(1,Math.hypot(...base),Math.hypot(...offset))
+    for (const [i,value] of vector(rest).entries()) {
+      const expected = offset.reduce((sum,v,j) => sum + v * matrix[i*4+j], base[i])
+      check(Math.abs(value-expected) <= tolerance, 'Inconsistent joint position')
+    }
+  }
+  return true
+}
+
 export function encodeMesh(mesh) {
   const { joints } = mesh
   const { offsets, end } = labelTable(joints, 64, 6)
+  const linked = linkedLayout(mesh)
+  const linkedShip = linked && joints[0][0] === 'XES0307'
   const rear = joints.flatMap((r, i) => r[3] === 'aft' ? [i] : [])
   if (rear.length) {
     check(mesh.path === '/units/xes0307/xes0307_lod0.scm' && mesh.detail === 0 &&
@@ -268,10 +306,10 @@ export function encodeMesh(mesh) {
     match(6, 'Back_Turret_Barrel', 3, [1,0,0,0])
   }
   const { vertices, indices, palette } = tessellate(mesh)
-  if (rear.length) {
-    const affected = vertices.filter(r => rear.includes(r.joint))
+  if (rear.length || linkedShip) {
+    const affected = vertices.filter(r => r.joint === 3 || r.joint === 6)
     check(affected.length === 684, 'Changed aft surface')
-    const pivot = vector(joints[3][2])[2]
+    const pivot = linkedShip ? -33.458824157714844 : vector(joints[3][2])[2]
     for (const { values } of affected) {
       for (let k = 0; k < 12; k += 3) {
         values[k] = 0 - Math.fround(values[k])
@@ -294,7 +332,7 @@ export function encodeMesh(mesh) {
   })
   vertices.forEach(({ values, joint }, j) => {
     writeFloats(b, v + 68 * j, values)
-    check(!Array.isArray(joints[joint][3]), 'Weighted compound control')
+    check(linked || !Array.isArray(joints[joint][3]), 'Weighted compound control')
     b[v + 68 * j + 64] = joint
   })
   indices.forEach((index, j) => b.writeUInt16LE(index, i + 2 * j))
