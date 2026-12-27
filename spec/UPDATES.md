@@ -37,6 +37,8 @@ The [sim-29 comparisons](reference/fixtures/T57/matches/findings.md) separate a 
 
 The [two-model test](reference/fixtures/T74/findings.md) isolates the differences on the fourth T06 creation recording. Replacing only XSB2301 and UEA0001 reproduces sim-30’s changes to one disabled beam and two attached units. Restoring just those two inputs restores all five measured streams. The [procedure](reference/fixtures/T74/README.md) separates a model dependency from the identity of the affected entity. Repeat it when an entity’s own data appears unchanged.
 
+[T75](reference/fixtures/T75/findings.md) tests two [independent attachment recipes](reference/fixtures/T75/recipes.md). C32 restores all five streams on final4. On eight previously untested placements it still misses three beam positions. Check every measured state, including intervals between scheduled checks.
+
 ### Lobby and recording corrections
 
 * Target an unmodified FAF 3840 installation with original game data. The [private LAN procedure](reference/fixtures/L04/README.md) takes the scenario folder for hosting. Supply the full virtual scenario filename to the independent map shortcut. This corrects the older [direct launch note](reference/direct.md).
