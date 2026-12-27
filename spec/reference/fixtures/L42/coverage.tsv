@@ -1,0 +1,10 @@
+category	rows	files	direct	leaves	fractional	belowOne	zeroAlready	bits	paths	pathBitPairs	distinguishing	distinctBits	distinctPaths
+L40	2	1	1	306	36	4	0	17	18	18	0	0	0
+L41	2	1	1	306	36	4	0	17	18	18	0	0	0
+L35	2	2	2	300	20	4	6	15	10	17	2	1	1
+L34	4	4	2	600	28	4	12	8	7	10	0	0	0
+L36	4	4	2	600	28	4	12	7	7	9	0	0	0
+L37	4	4	2	600	28	4	12	8	7	10	0	0	0
+sockets	12	12	5	1800	84	12	36	15	7	19	0	0	0
+holdouts	14	14	7	2100	104	16	42	26	11	34	2	1	1
+all	18	15	8	2712	176	24	42	43	18	52	2	1	1
