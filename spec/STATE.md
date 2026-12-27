@@ -74,7 +74,7 @@ FAF packages and independent content have distinct provenance.
 | [T73](reference/fixtures/T73/independent-check.md) | Closed producer comparison on sim-30 | All 108 recordings reopened. Preserve the ordinary arm. A within-build comparison remains open. |
 | [T81](reference/fixtures/T81/findings.md) | Closed standard sim-31 series | Preserve all eleven rejections. Check timing separately from changes in play. |
 | [T86](reference/fixtures/T86/findings.md) | Standard sim-32 series closed | Preserve six recording defects. Do not infer actor use from a model read. |
-| [T100](reference/fixtures/T100/findings.md), [T101](reference/fixtures/T101/findings.md), [T130](reference/fixtures/T130/findings.md) | Five UAA0203 histories | Keep the earlier background separate. [T133](reference/fixtures/T133/method.md) tests when the model requests ran. Do not infer an individual receiver from a marker. |
+| [T100](reference/fixtures/T100/findings.md), [T101](reference/fixtures/T101/findings.md), [T130](reference/fixtures/T130/findings.md) | Five UAA0203 histories | Keep the earlier background separate. [T133](reference/fixtures/T133/findings.md) dated the first fourth-muzzle lookups to 14,400 before the check. Do not infer an individual receiver from a marker. |
 | [T102](reference/fixtures/T102/findings.md) | Local A16 exchange closed | Two sim-33 builds read both files. Preserve the earlier sim-24 exercise. |
 | [T104](reference/fixtures/T104/findings.md), [T113](reference/fixtures/T113/findings.md) and [T116](reference/fixtures/T116/findings.md) | Creation and actor trials closed | Seven names resolved. Four changed actor histories tracked model donors. Preserve later misses. |
 | [T110](reference/fixtures/T110/method.md), [T114](reference/fixtures/T114/findings.md) | Fixed inputs closed | T110 stopped on extra views. Preserve that rejection alongside the independent T114 series. |
@@ -94,7 +94,7 @@ FAF packages and independent content have distinct provenance.
 | [T90](reference/fixtures/T90/review.md) and [T95](reference/fixtures/T95/findings.md) | Clock, attachment and frame controls closed | Keep the failed first clock separate from its replacement. |
 | [T96](reference/fixtures/T96/findings.md) and [T98](reference/fixtures/T98/findings.md) | D1 stopped at held prediction | Preserve the rejection at 9 and both earlier parser rejections. No further runs in this series. |
 | [T91](reference/fixtures/T91/timing.md) through [T103](reference/fixtures/T103/findings.md) | Queue timings closed | [T105](reference/fixtures/T105/findings.md) confirmed the subset reversal. Preserve all three review stages. |
-| [T108](reference/fixtures/T108/findings.md), [T134](reference/fixtures/T134/method.md) | Erasure schedule rejected, family experiment specified | Preserve the signed-zero rejection and the later six-beat shift. Use all 14 keys on a fresh recording. Never substitute another target into T108. |
+| [T108](reference/fixtures/T108/findings.md), [T134](reference/fixtures/T134/findings.md) | All 14 later erasures measured | Preserve the earlier rejection. Three mesh edits changed no updates. All 24 forecasts predicted equality. Transfer to a changed check remains open. |
 | [T92](reference/fixtures/T92/findings.md) and [T94](reference/fixtures/T94/findings.md) | Thirty independent field trials closed | The stronger translation prediction failed. Do not search additional positions or water levels. Use an independent mechanism to test causation. |
 
 This table names investigations. Current attempt ownership, paths,

@@ -32,11 +32,12 @@ and schedule fixed. Vary one independent model property at a time
 on authored content. Does a metadata change alone affect the
 split and the removal, or must a model input affect simulation?
 [T108](reference/fixtures/T108/findings.md) rejected its timing prediction
-before testing an edit. Preserve that stop. [T134](reference/fixtures/T134/method.md)
-specifies a fresh recording and all 14 erasures. Require the same
-lifetimes, actions and inventory schedule in each arm. Keep every
-scheduled check blind until its prediction is sealed. Do not
-reconstruct a reference layout.
+before testing an edit. Preserve that stop. [T134](reference/fixtures/T134/findings.md)
+joined all 14 erasures. None of the three edits changed the child
+updates. Seek an independently authored positive control before
+testing which changed update predicts a check. Retain the blind
+forecast and lifetime controls. Do not reconstruct a reference
+layout.
 
 **M3 · What does the initial state measure?**
 [T92](reference/fixtures/T92/findings.md) separates a remote water
@@ -87,10 +88,12 @@ check. No release or peer protocol change follows from this test.
 [T101](reference/fixtures/T101/findings.md) isolated the file and
 confirmed the reverse switch through 14,450. [T130](reference/fixtures/T130/findings.md)
 found five histories after varying the name, parent and point.
-[T133](reference/fixtures/T133/method.md) compares lookup timing to
-the check. Individual receiver, lifetime and actual effect or
-projectile creation need separate observations before inferring
-a mechanism.
+[T133](reference/fixtures/T133/findings.md) placed the first
+fourth-muzzle requests before the check on 14,400. The measured
+intervals did not separate J, R and H. Look for the first changed
+creation or update in the engine's output. Individual receiver,
+lifetime and actual effect or projectile creation need separate
+observations before inferring a mechanism.
 [T104](reference/fixtures/T104/findings.md) confirmed seven other
 names from [T100](reference/fixtures/T100/findings.md). Require both
 creation checks and actual consumer behavior for new bindings.
