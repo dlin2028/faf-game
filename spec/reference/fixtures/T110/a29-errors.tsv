@@ -1,0 +1,14 @@
+edition	ordinal	query	unit	api	arg	rule	kind	selector	index	status	warning	caller	reads	registration	field	seq	preceding_check	following_check
+sim-33	1	4558744	urs0201	cfunc_CreateAttachedEmitterL	2	extended	string	CannonBarrel_L	-	error	65	PlayFxMuzzleSequence	1	4080	final3	48	-	-
+sim-33	2	4558750	urs0201	cfunc_CreateAttachedEmitterL	2	extended	string	CannonBarrel_L	-	error	66	PlayFxMuzzleSequence	1	4080	final3	48	-	-
+sim-33	3	5868223	urs0201	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Barrel_L02	-	error	174	PlayFxMuzzleSequence	1	4080	final3	48	-	-
+sim-33	4	5868239	urs0201	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Barrel_L02	-	error	175	PlayFxMuzzleSequence	1	4080	final3	48	-	-
+sim-33	5	6959190	ura0104	cfunc_CreateLightParticleL	2	extended	string	Front_Right_Leg03_B02	-	error	221	CreateFlash	7	3984	final3	43	-	-
+sim-33	6	7567714	xea0306	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret03_Muzzle01	-	error	253	PlayFxMuzzleSequence	1	4112	final1	78	-	-
+sim-33	7	7567715	xea0306	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret04_Muzzle01	-	error	254	PlayFxMuzzleSequence	1	4112	final1	78	-	-
+sim-33	8	7569687	xea0306	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret01_Muzzle01	-	error	257	PlayFxMuzzleSequence	1	4112	final1	78	-	-
+sim-33	9	7569688	xea0306	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret02_Muzzle01	-	error	258	PlayFxMuzzleSequence	1	4112	final1	78	-	-
+sim-34	1	5146295	uas0304	cfunc_CreateAttachedEmitterL	2	extended	string	Muzzle_02	-	error	140	PlayFxMuzzleSequence	1	3863	final2	79	23200	23250
+sim-34	2	6050555	ura0104	cfunc_CreateLightParticleL	2	extended	string	Front_Left_Leg01_B02	-	error	307	CreateFlash	12	3984	final3	43	25850	25900
+sim-34	3	6529866	xss0302	cfunc_CreateAttachedEmitterL	2	extended	string	Left_Turret_Muzzle02	-	error	397	PlayFxMuzzleSequence	1	4345	final4	70	27350	27400
+sim-34	4	6529875	xss0302	cfunc_CreateAttachedEmitterL	2	extended	string	Right_Turret_Muzzle02	-	error	398	PlayFxMuzzleSequence	1	4345	final4	70	27350	27400

@@ -1,0 +1,7 @@
+stream	common	different	first	parent_value	candidate_value	last	parent_only	candidate_only	first_only	parent_unpaired	candidate_unpaired
+live	36032	14514	21518	bb7e4e1717f8011b	17e633b071459736	36031	13396	0	36032	7a12f38da300a983	-
+all	36034	14516	21518	bb7e4e1717f8011b	17e633b071459736	36033	13396	0	36034	bb25168f9c36bcef	-
+checks	721	290	21550	091f93539a393df9c0ec82f66fda80f9	d55747fbf76ab20ce1295fb7854b8420	36000	268	0	36050	7d2a1d49dc054cbbf4c1383f2f599135	-
+warnings	312	134	65	selector	checksum	312	0	417	313	-	discardedObject
+withoutSelectors	303	128	65	otherWarning	checksum	303	0	422	304	-	discardedObject
+withoutChecks	303	42	87	otherWarning	discardedObject	303	0	132	304	-	discardedObject

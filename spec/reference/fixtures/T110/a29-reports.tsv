@@ -1,0 +1,5 @@
+edition	role	stored	eligible	last_compared	first_later	native_warnings	native_stdout	first_different	last_different	native_sha256
+sim-33	ordinary	989	989	49400	-	0	0	-	-	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sim-33	observer	989	989	49400	-	0	0	-	-	e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+sim-34	ordinary	989	721	36000	36050	290	290	21550	36000	ce40309a373f749adcf48278bc6c6e9d7bc639c9aa3e7837bddd6256e6f695de
+sim-34	observer	989	721	36000	36050	290	290	21550	36000	ce40309a373f749adcf48278bc6c6e9d7bc639c9aa3e7837bddd6256e6f695de

@@ -1,0 +1,17 @@
+arm	army	team	result	beat
+forward	1	2	victory 10	36001
+forward	2	3	defeat -10	25777
+forward	3	2	victory 10	36001
+forward	4	3	defeat -10	35949
+forward	5	2	victory 10	36001
+forward	6	3	defeat -10	29345
+forward	7	2	victory 10	36001
+forward	8	3	defeat -10	27349
+reverse	1	2	defeat -10	26097
+reverse	2	3	defeat -10	24533
+reverse	3	2	-	-
+reverse	4	3	-	-
+reverse	5	2	-	-
+reverse	6	3	defeat -10	31521
+reverse	7	2	defeat -10	34829
+reverse	8	3	defeat -10	28305

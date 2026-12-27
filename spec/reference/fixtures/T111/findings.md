@@ -104,7 +104,8 @@ a missing mesh or checksum mismatch.
 Only A29 emitted [selector errors](selectors.tsv), four per role
 compared with nine before. A successful model read cannot establish
 the selector, instance, position or actual effect. The separate
-[observed replay](../T110/method.md) addresses the call sequence.
+[observed replay](../T110/a29.md) isolates the first changed call
+and tests both versions of the ship model.
 
 The [series tests](series.test.mjs) and [command tests](commands.test.mjs)
 check the published relationships and rejection cases. Reproduction of

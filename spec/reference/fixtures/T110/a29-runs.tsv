@@ -1,0 +1,5 @@
+edition	role	attempt	exit	elapsed_ms	end	last_state	states	checks	registrations	stored	matching	different	later	desyncs	mismatches	crash
+sim-33	ordinary	01	0	739318	49427	49429	49430	989	5334	989	989	0	0	0	0	False
+sim-33	observer	01	0	720346	49427	49429	49430	989	5334	989	989	0	0	0	0	False
+sim-34	ordinary	01	1	973959	36031	36033	36034	721	5334	989	431	290	268	290	290	False
+sim-34	observer	01	1	777136	36031	36033	36034	721	5334	989	431	290	268	290	290	False

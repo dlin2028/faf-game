@@ -1,0 +1,14 @@
+arm	ordinal	warning	selector	log_actor	log_method	caller
+forward	1	140	Muzzle_02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+forward	2	307	Front_Left_Leg01_B02	-	CreateLightParticle	CreateFlash
+forward	3	397	Left_Turret_Muzzle02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+forward	4	398	Right_Turret_Muzzle02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+reverse	1	65	CannonBarrel_L	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+reverse	2	66	CannonBarrel_L	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+reverse	3	174	AA_Barrel_L02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+reverse	4	175	AA_Barrel_L02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+reverse	5	462	AA_Turret03_Muzzle02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+reverse	6	463	AA_Turret04_Muzzle02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+reverse	7	465	AA_Turret01_Muzzle02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+reverse	8	466	AA_Turret02_Muzzle02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+reverse	9	711	Reclaim_Point	-	-	CreateAeonCommanderBuildingEffects
