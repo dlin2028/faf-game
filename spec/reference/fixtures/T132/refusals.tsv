@@ -1,0 +1,78 @@
+test	first	second
+wrong army	refused	refused
+wrong tick	refused	refused
+wrong call	refused	refused
+changed building type	refused	refused
+arity mismatch	refused	refused
+wrong original method	refused	refused
+changed blueprint	refused	refused
+wrong coordinate	refused	refused
+missing field	refused	refused
+added field	refused	refused
+missing original key	refused	refused
+numeric third key	refused	refused
+unexpected metatable	refused	refused
+wrong visible default	-	refused
+stale attempt one probe	-	refused
+stale attempt one shape	-	refused
+stale attempt one pass	-	refused
+missing original after binding	-	refused
+changed default after binding	-	refused
+wrong handler confirmation	-	refused
+different default on copy	-	refused
+same identity literals	-	refused
+visible index present	-	refused
+ordinary miss changed	-	refused
+probe handler not bound	-	refused
+peer changed	-	refused
+two probe confirmations	-	refused
+two handoff confirmations	-	refused
+two shape confirmations	-	refused
+separate marker	-	refused
+handler on plain C	-	refused
+handler on original S	-	refused
+wrong original after plain S	-	refused
+confirmation on negative C	-	refused
+lost probe	refused	refused
+probe before arity	refused	refused
+probe count	refused	refused
+probe raw access	refused	refused
+probe extra key read	refused	refused
+missing target shape	refused	refused
+changed object	refused	refused
+changed mode	refused	refused
+false trigger	refused	refused
+other arm marker	refused	refused
+miss on unassigned slot	refused	refused
+crossed target	refused	refused
+lookup before handoff	refused	refused
+backward clock	refused	refused
+invalid key type	refused	refused
+undeclared key token	refused	refused
+handler wrong nil	refused	refused
+handler wrong boolean	refused	refused
+skipped ordinal	refused	refused
+invented lookup	refused	refused
+overflow copy	refused	refused
+changed warning frame	refused	refused
+unexpected changed operand	refused	refused
+lost warning	refused	refused
+missing phase	refused	refused
+observer failure	refused	refused
+missing state	refused	refused
+changed live state	refused	refused
+unequal tail	refused	refused
+bad check	refused	refused
+report position	refused	refused
+bad checksum payload	refused	refused
+altered registration	refused	refused
+mount	refused	refused
+changed input	refused	refused
+extra data operation	refused	refused
+changed stat membership	refused	refused
+valid N with no lookup	distinguished	distinguished
+valid N with another numeric key	distinguished	distinguished
+valid N lookup after arithmetic warning	distinguished	distinguished
+F lookup followed by unchanged nil warning	distinguished	distinguished
+additional valid F lookup after original	distinguished	distinguished
+F diverged before lookup	distinguished	distinguished

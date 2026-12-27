@@ -1,0 +1,4 @@
+left	right	common_ordinals	unequal_ordinals	first	last	left_tail	right_tail	left_keys	right_keys	lost_keys	lost_calls	added_keys	added_calls	changed_counts	changed_left_calls	changed_right_calls
+BPUV	JH	2314657	11565	2299100	2314657	0	9	2762	2763	1	1	2	3	17	793114	793121
+BPUV	NR	2314657	10830	2299100	2314657	0	9	2762	2763	1	1	2	3	21	582298	582305
+JH	NR	2314666	8001	2301459	2314666	0	0	2763	2763	1	1	1	1	20	788466	788466

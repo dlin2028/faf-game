@@ -1,0 +1,7 @@
+stream	first	last	step	rows	equal_groups
+state	0	14399	1	14400	BJPNRHUV
+state	14400	14416	1	17	BPUV,J,N,R,H
+state	14417	14450	1	34	BPUV,JH,NR
+check	0	14350	50	288	BJPNRHUV
+check	14400	14400	50	1	BPUV,J,N,R,H
+check	14450	14450	50	1	BPUV,JH,NR

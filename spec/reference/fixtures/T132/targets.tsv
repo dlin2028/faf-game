@@ -1,0 +1,6 @@
+case	ordinal	army	home	tick	call	unit	tFaultLine	plainFaultLine	returnLine	shapeLine	passLine	missLine	faultLine	keyType	key	missOrdinal	nReplyType	fReplyType	nOperand	fOperand
+EE02-00	1	2	2	131	2108	urb1101	4387	4390	4387	4388	4389	4390	4391	number	3	1	nil	boolean	nil	boolean
+R-S	1	6	2	131	2108	urb1101	4387	4390	4387	4388	4389	4390	4391	number	3	1	nil	boolean	nil	boolean
+EE16-00	1	5	5	127	2108	ueb1101	4387	4390	4387	4388	4389	4390	4391	number	3	1	nil	boolean	nil	boolean
+U-00	1	5	5	127	3051	ueb1101	6275	6278	6275	6276	6277	6278	6279	number	3	1	nil	boolean	nil	boolean
+U-00	2	2	2	131	3054	urb1101	6285	6290	6288	6289	6290	6291	6292	number	3	1	nil	boolean	nil	boolean

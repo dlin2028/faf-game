@@ -1,0 +1,3 @@
+attempt	planSha256	protocolSha256	planned	launched	admitted	refused	unopened	inputFiles	plannedMutations	independentRefusals	scoredCases
+1	152eaa68d7b575faedbee2743ab271648bea81df1e046536505329ca8a85ba03	0c2da54ef2857efbdc40a208a13e39e6e71d635f491790a184278526ae26666b	36	5	4	1	31	25	28	50	0
+2	054247f9e966ce47610972a1ccf975def199b966ba0a32410a5310dccb46ebb4	2594cb307330f3e74da39962d1fc5f09e30e0a36587667070ffd8bd5a49edc43	36	36	36	0	0	180	44	71	6
