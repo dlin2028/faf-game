@@ -1,0 +1,10 @@
+name	op	source	offset	prior	bytes
+source	1	0	1861	0	4
+resume	5	0	1888	0	3
+name	11	0	1891	0	23
+rating	22	0	18916	2281	97
+defeat	22	0	19225	2308	107
+victory	22	0	19719	2360	107
+statistics	22	0	20001	2385	2703
+end	22	0	22704	2385	93
+focus	22	0	22804	2386	79
