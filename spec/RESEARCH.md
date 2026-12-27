@@ -11,11 +11,12 @@ Write the exact fixture and admission criteria before running it.
 **M1 · Does the live alert require a separate image?**
 [L31](reference/fixtures/L31/findings.md) qualified the observed menu
 and two recordings on sim-33. [L32](reference/fixtures/L32/findings.md)
-isolates a shared helper symptom. Neither measures the live energy
-alert. Distinguish a successful fallback, missing image and absence
-of a request on a private local control. Require a visible alert or
-specific positive operation before interpreting silence. Check
-receiver timing separately. Stop before a new mixed game on an
+isolated a shared helper symptom. [L38](reference/fixtures/L38/findings.md)
+tested a full energy drain. Both live pairs, all four playbacks and
+their helpers lacked the alert. Do not repeat depletion alone.
+Seek a specific request on a controlled host. Retain a receiver
+as a comparison. Distinguish a successful fallback, a missing image
+and absence of a request. Stop before a new mixed game on an
 unresolved preflight.
 
 **M2 · Does the map-only result transfer?** The [T89 survey](reference/fixtures/T89/survey.md)
@@ -86,17 +87,24 @@ actor and operation by 14,400 before inferring a mechanism.
 [T104](reference/fixtures/T104/findings.md) confirmed seven other
 names from [T100](reference/fixtures/T100/findings.md). Require both
 creation checks and actual consumer behavior for new bindings.
+[T113](reference/fixtures/T113/findings.md) and [T116](reference/fixtures/T116/findings.md)
+measured those actors. The later [ship split](reference/fixtures/T117/findings.md)
+is a different event on another background. Keep [T125](reference/fixtures/T125/method.md)
+separate from the earlier UAA0203 comparison.
 
 **R3 · Option interactions.** Let the T67 assessor finish the frozen
 pair schedule. Separate repeated setup or script failures from
 time limits and genuine state divergence. Reopen both single-factor
 controls and a held-out combination before generalizing. Do not start
-another copy of this queue.
+another copy of this queue. [T118](reference/fixtures/T118/method.md)
+uses independent sim-34 starts on authored fields. Neither study can
+stand in for a full match at every setting.
 
 ## 4. What can establish real lobby interoperability?
 
-**P1 · Supported launch path.** L28 distinguishes automatic controller,
-ordinary custom mode and service pairing. Verify a supported FAF 3840
+**P1 · Supported launch path.** [L28](reference/fixtures/L28/README.md) distinguishes automatic controller,
+ordinary custom mode and service pairing. [L39](reference/fixtures/L39/findings.md)
+compares recordings of local pairs offline. Verify a supported FAF 3840
 selection and eligible client path independently, with ordinary
 authorization intact. A signed-in approved service match has separate
 requirements under [S3 and S5](GOAL.md#acceptance-criteria). Until then

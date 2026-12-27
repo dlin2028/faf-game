@@ -30,22 +30,28 @@ FAF packages and independent content have distinct provenance.
 
 ## Latest decisions
 
-* Keep the [carrier and five name changes](reference/fixtures/T85/README.md).
-  [T85](reference/fixtures/T85/ordinary-findings.md) measures 1,130 live
-  differences on the four short recordings. The largest remaining
-  group is the [first recording](reference/fixtures/T87/README.md)
-  with 971. None of the T83, T84 or T88 diagnostics qualified for a
-  release. Do not promote reduced distance or an equal final digest.
-* [L30](reference/fixtures/L30/findings.md) reached both results
-  locally against a regular FAF 3840 peer in each role. Like the
-  [L31 desktop reads](reference/fixtures/L31/findings.md) on sim-33,
-  these required original SCMP_012. Main playback texture misses
-  cleared. Keep the live alert, receiver timing and service tests open.
-* [T86](reference/fixtures/T86/findings.md) finished all 54 Atlas
-  games on sim-32, with 48 strict replays. Only A29 changed live
-  states since [T81](reference/fixtures/T81/findings.md). All 277
-  result strings agreed. Keep the [private producer](reference/fixtures/T73/findings.md)
-  separate. Its 54 passes used another build on sim-30.
+* Follow the [FAF 3840 specification](FAF3840.md). Keep the three
+  provider editions separate. Both sim-34 builds [played both A16 recordings](reference/fixtures/T112/findings.md).
+  The [local launcher](reference/fixtures/L35/findings.md) gives each
+  session a private profile and skips the online front end. It does
+  not isolate the network. Keep the [review boundary](changes/2026-12-27-review-boundary.md).
+* [T114](reference/fixtures/T114/findings.md) confirmed seven names on
+  sim-34 and the same 1,130 differing live entries on the four short
+  cases. [Ten more probes](reference/fixtures/T121/findings.md) failed
+  on sim-34. Their reference results are unknown. Do not infer new
+  bindings or physical poses from a miss.
+* [T111](reference/fixtures/T111/findings.md) reproduced all 54 full
+  live histories on playback. Eight recordings failed the report
+  check. Against sim-32, [Outer Beacon changed winner](reference/fixtures/T110/a29.md).
+  [T117](reference/fixtures/T117/findings.md) isolated the first
+  split on sim-33, then disproved a whole-game prediction. Keep the
+  [private producer](reference/fixtures/T73/findings.md) separate.
+* [L30](reference/fixtures/L30/findings.md) finished both mixed roles
+  locally with the original SCMP_012. [L38](reference/fixtures/L38/findings.md)
+  failed to reproduce the live host alert in a solo test. The
+  [native recording comparison](reference/fixtures/L39/findings.md)
+  covers only local same-provider pairs. A supported service route,
+  ordinary peer data and observations between checks remain open.
 * [T89](reference/fixtures/T89/survey.md) preserved all 108 scheduled
   checks with the original maps. Only 19 starts matched all 76 live
   states. The five [pilots](reference/fixtures/T89/findings.md)
@@ -63,8 +69,17 @@ FAF packages and independent content have distinct provenance.
 | [T86](reference/fixtures/T86/findings.md) | Standard sim-32 series closed | Preserve six recording defects. Do not infer actor use from a model read. |
 | [T100](reference/fixtures/T100/findings.md) and [T101](reference/fixtures/T101/findings.md) | A29 attribution closed | UAA0203 switched the measured prefix both ways. Separate the name, transform and timing. |
 | [T102](reference/fixtures/T102/findings.md) | Local A16 exchange closed | Two sim-33 builds read both files. Preserve the earlier sim-24 exercise. |
-| [T104](reference/fixtures/T104/findings.md) | Seven creation pairs confirmed | Both blind reviews passed. [Sim-34](reproduction/sim-34.md) reproduced the predicted bytes. Verify live callers and simulation before promotion. |
-| [T110](reference/fixtures/T110/method.md), [T111](reference/fixtures/T111/method.md), [T112](reference/fixtures/T112/method.md) | Separate sim-34 tests | Compare fixed recordings, fresh games and an independent build exchange separately. Preserve the historical controls. |
+| [T104](reference/fixtures/T104/findings.md), [T113](reference/fixtures/T113/findings.md) and [T116](reference/fixtures/T116/findings.md) | Creation and actor trials closed | Seven names resolved. Four changed actor histories tracked model donors. Preserve later misses. |
+| [T110](reference/fixtures/T110/method.md), [T114](reference/fixtures/T114/findings.md) | Fixed inputs closed | T110 stopped on extra views. Preserve that rejection alongside the independent T114 series. |
+| [T111](reference/fixtures/T111/findings.md), [T112](reference/fixtures/T112/findings.md) | Fresh games and independent A16 exchange closed | Recheck all reports separately from each outcome. |
+| [T115](reference/fixtures/T115/findings.md), [T117](reference/fixtures/T117/findings.md) | A29 history closed | Retain the 112,000 stop and the separate 224,000 run. The two aircraft changed later comparisons. |
+| [T118](reference/fixtures/T118/method.md) | Separate sim-34 start study | Use the sealed groups and verifier. Require all groups, exact planned header rejections and independent accounting before summarizing. |
+| [T121](reference/fixtures/T121/findings.md) | Provider side closed | Require a separate authorized assessor for the other side. Keep the blind comparison unopened. |
+| [T122](reference/fixtures/T122/actor-findings.md), [T125](reference/fixtures/T125/method.md) | Ship controls closed, name and record study separate | Check both joints in short and full trials. Reuse exactly the four sealed controls. |
+| [T123](reference/fixtures/T123/findings.md), [T124](reference/fixtures/T124/findings.md) | Direction tests closed | No full fit on these grids. Require another functional observation before changing the provider. |
+| [T126](reference/fixtures/T126/method.md) | Ferryman Steps AI fault | Separate the short live game and reader tail before attributing any effect to an option. |
+| [L40](reference/fixtures/L40/method.md) | Packaged skirmish | Check native results and opposite-build playback. Preserve timed exits and any missing evidence. |
+| [L33](reference/fixtures/L33/method.md) through [L39](reference/fixtures/L39/findings.md) | Local and service checks | Keep automatic, custom, controlled and ordinary service results separate. A valid pair file alone cannot certify either player. |
 | [L31](reference/fixtures/L31/findings.md) and [L32](reference/fixtures/L32/findings.md) | M1 desktop controls closed | Preserve rejected attempts and [helper capture revision](reference/fixtures/L32/completion.md). No mixed game on sim-33 yet. |
 | [T93](reference/fixtures/T93/README.md) and [D11](reference/fixtures/D11/README.md) | Desktop captures closed | Keep [sim-33](paint/d11/edition.md) opt-in until separate qualification. |
 | [T89](reference/fixtures/T89/survey.md) | All pairs reviewed | Keep R and M separate, including historical path prefixes, repeated mappings and shutdown rows. |
