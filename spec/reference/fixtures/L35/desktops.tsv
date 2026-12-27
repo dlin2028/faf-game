@@ -1,0 +1,10 @@
+id	edition	shell	kind	ticks	exit	stopped	restored	warnings	traces	discard	sends	echoes	score	source	advances	checks
+desktop01	sim-34	pwsh	custom	125	0	0	0	8	2	1	0	0	absent	-	132	3
+desktop02	sim-32	powershell	direct	115	0	0	0	8	1	0	0	0	absent	-	122	3
+desktop03	sim-32	powershell	custom	151	0	0	0	8	2	1	0	0	absent	-	158	4
+desktop04	sim-34	pwsh	recording	221	0	0	0	7	1	0	0	2	absent	early	-	-
+desktop05	sim-32	pwsh	custom	169	0	0	0	8	2	1	0	0	absent	-	176	4
+desktop06	sim-33	pwsh	direct	103	0	0	0	8	1	0	0	0	absent	-	110	3
+desktop07	sim-34	powershell	recording	271	0	0	0	7	1	0	0	6	after	early	-	-
+desktop08	sim-34	pwsh	recording	275	0	0	0	7	1	0	0	6	before	early	-	-
+desktop09	sim-32	pwsh	recording	323	0	0	0	7	1	0	0	6	before	local	-	-

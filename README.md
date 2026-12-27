@@ -24,7 +24,7 @@ A Windows x64 real-time strategy game built on scfa-re. [FAF 3840 is the sole co
 
 For a local game, use the [local launcher build](#build-from-source) below. Open `Maps.cmd` in that folder. Choose a field, leave **Local skirmish** selected and use **Quick play**. For a direct two-player start, open `Play.cmd` for Relay Plain.
 
-The local launcher skips the online front end and creates a private profile for each session. It does not block network access. The [earlier launcher](spec/reference/fixtures/L35/method.md) opened the online page during skirmish startup even with telemetry and automatic sign-in disabled.
+The local launcher skips the online front end and creates a private profile for each session. It does not block network access. In the [local skirmish test](spec/reference/fixtures/L35/findings.md), the native reader reproduced both results and all seven scheduled checks. The earlier launcher opened the online page during skirmish startup even with telemetry and automatic sign-in disabled.
 
 ![The field atlas showing Kestrel Reach with eight numbered starting positions](docs/field-atlas.png)
 

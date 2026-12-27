@@ -52,6 +52,18 @@ The reader requires the exact [FAF 3840 revision](../spec/changes/2026-12-26-faf
 
 Before making a replay comparison, independently check the installed rules and data, launch agreement, authority changes, producer close status, native checksum and state coverage, replay event, terminal tick and result by army. The inspector cannot supply those facts or authorize playback.
 
+## Compare two native Silence Ridge recordings
+
+Use this check for the two-player [automatic](../spec/reference/fixtures/L33/method.md) and [custom](../spec/reference/fixtures/L36/method.md) controls only. Take the end beat from the native Sync result. For example, for an automatic control that ended at beat 275, run the following command from the repository root.
+
+```powershell
+node tools/native-control.mjs automatic host.scfareplay guest.scfareplay 275
+```
+
+Use `custom` for the private custom lobby. The [comparison](../spec/reference/fixtures/L39/method.md) requires both raw files, a matching typed setup, identical command bytes, one Move and one delayed self-destruct. A successful JSON receipt includes the two file identities, header byte differences and separate report positions for each source. Positions count preceding Advances. Reordering a setup table can change the header bytes without changing the typed values.
+
+See the [six checked pairs](../spec/reference/fixtures/L39/findings.md) for delivery differences. Keep the receipt private until reviewed. Two copies of one file can pass, with `byteIdentical` true. Check the writers independently. The result leaves `playbackAuthorized` false. It cannot verify the supplied end beat or the outcome. The tool never launches a game.
+
 ## Compare the two FAF 3840 reference recordings
 
 For the [two-seat SCMP_012 control](../spec/reference/fixtures/L27/README.md), run `node tools/peer-control.mjs HOST_FILE GUEST_FILE END_BEAT`. Use the two writers' raw files from one match and the independently observed reader end tick. The tool requires the [observed roster and command sequence](../spec/reference/fixtures/L27/compare.md), compares typed headers and command bytes, and checks both sources at each scheduled tick. It prints file identities, the order position and the report pairs. It leaves moderator text private and never launches a recording.

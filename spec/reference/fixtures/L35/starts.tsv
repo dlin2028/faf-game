@@ -1,0 +1,5 @@
+id	launcher	appExit	watchExit	steps	warnings	traces	sends	bytes	advances	checks	move	toggle
+guard-1	online	-1	1	2	7	1	0	2516	83	2	-	-
+guard-2	online	-1	1	1	7	1	0	0	-	-	-	-
+early	skipped	0	0	20	8	2	4	7017	279	6	-	116
+local	skipped	0	unknown	24	8	2	4	7450	327	7	119	163
