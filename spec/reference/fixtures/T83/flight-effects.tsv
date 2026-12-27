@@ -1,0 +1,12 @@
+place	model	live_states	first_state	last_state	live_checks	live_views	first_view	last_view	live_entries	first_entry	last_entry	later_states	later_views	later_entries	restored	retained	third	introduced
+fixed	R	0	-	-	0	0	-	-	0	-	-	0	0	0	0	0	0	0
+fixed	S31	56	5	60	1	56	5	60	224	5	60	11	11	44	0	224	0	0
+fixed	Q01	56	5	60	1	56	5	60	224	5	60	11	11	44	0	112	112	0
+fixed	Q02	56	5	60	1	56	5	60	224	5	60	11	11	44	0	112	112	0
+fixed	Q03	56	5	60	1	56	5	60	224	5	60	11	11	44	0	0	224	0
+near	R	0	-	-	0	0	-	-	0	-	-	0	0	0	0	0	0	0
+near	S31	56	5	60	1	56	5	60	224	5	60	11	11	44	0	224	0	0
+east	R	0	-	-	0	0	-	-	0	-	-	0	0	0	0	0	0	0
+east	S31	56	5	60	1	56	5	60	224	5	60	11	11	44	0	224	0	0
+west	R	0	-	-	0	0	-	-	0	-	-	0	0	0	0	0	0	0
+west	S31	56	5	60	1	56	5	60	224	5	60	11	11	44	0	224	0	0

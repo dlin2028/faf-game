@@ -18,9 +18,9 @@ function count(token,min=0,max=Number.MAX_SAFE_INTEGER) {
 }
 
 export function seriesPlan(series) {
-  assert.ok([26,27,28,29,30].includes(series))
-  const full=series===26||series===30
-  const prior=series===26?11:series===28?27:26
+  assert.ok([26,27,28,29,30,31,32].includes(series))
+  const full=series===26||series>=30
+  const prior=series>=31?series-1:series===26?11:series===28?27:26
   const groups=full?batches:series===29?[[30,14]]:[[9]]
   const all=groups.flat().sort((a,b)=>a-b)
   assert.deepEqual(all,full?Array.from({length:54},(_,i)=>i+1):series===29?[14,30]:[9])

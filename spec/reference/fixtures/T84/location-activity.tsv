@@ -1,0 +1,4 @@
+pass	mode	owner	object	gate	ticks	events_equal	accepted	moving	end_order	distance	angle	position	orientation
+02C	scale	94	1342177294	8	56	1	9	10-60	pending	large	tiny	different	different
+L01	observed	94	1342177294	8	56	1	9	10-60	pending	small	tiny	different	different
+L01D	observed	94	1342177294	8	56	1	9	10-60	pending	small	tiny	different	different

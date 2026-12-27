@@ -1,0 +1,14 @@
+unit	tick	who	what	enabled	moving	attack	build	idle	done
+ual0401	5	ok	ok	0	0	0	0	1	-
+ual0401	9	ok	ok	0	0	0	0	0	0
+ual0401	10	ok	ok	0	1	0	0	0	0
+ual0401	49	ok	ok	0	0	0	0	1	0
+ual0401	50	ok	ok	0	0	0	0	1	1
+url0402	5	ok	ok	0	0	0	0	1	-
+url0402	9	ok	ok	0	0	0	0	0	0
+url0402	10	ok	ok	0	1	0	0	0	0
+url0001	5	ok	ok	0	0	0	0	1	-
+url0001	9	ok	ok	0	0	0	0	0	0
+url0001	10	ok	ok	0	1	0	0	0	0
+url0001	53	ok	ok	0	0	0	0	1	0
+url0001	54	ok	ok	0	0	0	0	1	1

@@ -7,6 +7,11 @@ encode to all six [T76 file identities](../T76/interventions-files.tsv).
 The same three keys account for 159 live differences and 13 later
 differences in the [sim-31 comparison](../T80/keys.tsv).
 
+The [first idle checks](idle-findings.md), [two heading controls](turn-findings.md)
+and [settled interval](settled-findings.md) qualified one location change
+on [URL0402](location-findings.md) and three alternatives on
+[UAL0401](head-findings.md) for testing. None restored a live update.
+
 ## Which control to test
 
 | Field and owner ID | Gameplay object | Beam selector in the authored model | Walk channels on its parent chain |

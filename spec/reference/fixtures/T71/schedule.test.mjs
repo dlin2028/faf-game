@@ -27,5 +27,5 @@ test('the smaller comparison sets retain their own scope and unknown editions fa
     assert.equal(plan.prior,prior)
     assert.deepEqual(plan.schedule.map(r=>r.case),cases)
   }
-  for(const invalid of [25,31,'30',null,undefined,29.5])assert.throws(()=>seriesPlan(invalid))
+  for(const invalid of [25,33,'30',null,undefined,29.5])assert.throws(()=>seriesPlan(invalid))
 })

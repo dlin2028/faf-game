@@ -1,0 +1,5 @@
+base	pass	interval	entries	equal	restored	lost	unchanged_wrong	third	prior_states	current_states	direct_states	prior_views	current_views	direct_views	prior_checks	current_checks	direct_checks
+02C	L01	live	17102	17046	0	0	43	13	5-60	5-60	5-13,27-28,41-42	5-60	5-60	5-13,27-28,41-42	50	50	-
+02C	L01	later	1278	1276	0	0	2	0	61-62	61-62	-	61-62	61-62	-	-	-	-
+02CD	L01D	live	17102	17046	0	0	0	56	5-60	5-60	5-60	5-60	5-60	5-60	50	50	50
+02CD	L01D	later	1278	1276	0	0	0	2	61-62	61-62	61-62	61-62	61-62	61-62	-	-	-

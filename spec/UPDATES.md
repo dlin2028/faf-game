@@ -55,7 +55,15 @@ The [two-model test](reference/fixtures/T74/findings.md) isolates the difference
 
 [T84](reference/fixtures/T84/rg-findings.md) isolates the effect of a walk on two delayed build orders. Changing only the walk reproduced all 630 short-delay helper differences. All 642 long-delay updates agreed. The primary beam differed on both schedules. Preserve order timing while investigating the remaining movement cases.
 
+[T83](reference/fixtures/T83/findings.md) rules out a single translation on one existing ship control and [constant rotations](reference/fixtures/T83/direction.md) on all four under the measured pitch. The [T84 stationary tests](reference/fixtures/T84/settled-findings.md) separate the idle and moving phases for two walkers. The [URL0402](reference/fixtures/T84/location-findings.md) and [UAL0401](reference/fixtures/T84/head-findings.md) changes improved position agreement without restoring a single update. Keep the earlier designs.
+
+[T87](reference/fixtures/T87/README.md) partitions all 971 remaining live differences on final1. [T88](reference/fixtures/T88/findings.md) verifies the 288 open live comparisons directly. Changing the three authored animation tracks to identity values retained all 971 differences. Preserve the active project clips.
+
+The [controller test](reference/fixtures/T90/README.md) separates held animation samples from disabled bindings. Its offline predictions need native falsification. Use [T89](reference/fixtures/T89/README.md) to retest the [grouped-prop explanation](reference/fixtures/T29/findings.md) with one original map at a time.
+
 ### Lobby and recording corrections
+
+[L29](reference/fixtures/L29/findings.md) reproduced all four L27 recordings in sim-32 with the single original map folder. The [live follow-up](reference/fixtures/L30/README.md) keeps that dependency explicit. These tests use private profiles.
 
 * Target an unmodified FAF 3840 installation with original game data. The [private LAN procedure](reference/fixtures/L04/README.md) takes the scenario folder for hosting. Supply the full virtual scenario filename to the independent map shortcut. This corrects the older [direct launch note](reference/direct.md).
 * Use two matching installations for [the loopback control](reference/fixtures/L04/README.md). Require actual admission, ordinary commands, an agreed end, results and both unedited recordings. Follow [timing](reference/fixtures/L04/timing.md) for the terminal statistics sample. The sample can precede game end. It is neither a replacement for the end event nor a sufficient replay bound.

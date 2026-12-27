@@ -15,7 +15,7 @@ A Windows x64 real-time strategy game built on scfa-re. [FAF 3840 is the sole co
 | Host and join through the FAF 3840 lobby | **Service unverified** | [Both roles finished SCMP_012](spec/reference/fixtures/L27/findings.md) with original data on both sides. The [local controller used automatic mode](spec/reference/fixtures/L28/transcripts.md). Earlier [provider tests](spec/reference/fixtures/L02/README.md) required an extra map. |
 | Match every simulation outcome | **Diverges** | [Sim-32 matched one of four short FAF 3840 recordings](spec/reference/fixtures/T85/ordinary-findings.md). The other three still differ on 1,130 updates through beat 60. An earlier [mixed match](spec/reference/fixtures/L02/README.md#evidence-and-interpretation) desynced at tick 50. |
 | Replay a match on the same build | **Partial** | [44 of 54 sim-30 recordings passed](spec/reference/fixtures/T71/findings.md). All 277 army outcomes matched. Eight recordings missed a report and two added one. An [experimental recorder](spec/reference/fixtures/T69/findings.md) passed seven short tests and one full match. |
-| Exchange replays with FAF 3840 | **Partial** | [Each desktop played the other’s recordings](spec/reference/fixtures/L27/findings.md#what-the-recordings-establish) in both original-data matches. Four independent reads agreed within each pair. Standalone exchange with an ordinary peer remains unverified. |
+| Exchange replays with FAF 3840 | **Partial** | [Each desktop played the other’s recordings](spec/reference/fixtures/L27/findings.md#what-the-recordings-establish) in both original-data matches. Four independent reads agreed within each pair. [All four recordings matched in sim-32](spec/reference/fixtures/L29/findings.md) with the original map. Standalone exchange remains unverified. |
 | Distribute the assembled game | **Unresolved** | The [US and California rights checklist](spec/reference/rights.md) lists third-party permissions that still need review. |
 
 ![The field atlas showing Kestrel Reach with eight numbered starting positions](docs/field-atlas.png)
@@ -76,7 +76,7 @@ The commands below run from the directory containing this README. Use Node.js 24
 
 The build creates a new folder and includes the dependencies. Keep the installation together. To keep an existing build, pass the same fresh `-Output` path to build and verification. Verification against the current source is deliberately strict. Use the installed `Play.ps1 -Check` for an older folder.
 
-See the [base specification](spec/SPEC.md), [supplements](spec/UPDATES.md) and [private build notice](NOTICE.md) for the implementation contracts, evidence and limitations.
+For ongoing work, start with the [project handoff](spec/STATE.md). See the [base specification](spec/SPEC.md), [supplements](spec/UPDATES.md) and [private build notice](NOTICE.md) for the implementation contracts, evidence and limitations.
 
 ## License
 

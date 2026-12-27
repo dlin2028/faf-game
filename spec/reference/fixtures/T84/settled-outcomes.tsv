@@ -1,0 +1,4 @@
+test	unit	owner	object	ticks	reference	candidate	world_tick	site	quarter_turn	raw_rounding	normalized	near_unit	owner_frame	position	orientation	events_equal	creation_events_equal	first_idle_done
+final2	ual0401	95	1342177287	56	ok	ok	9	1	1	0	1	1	equal	different	different	1	1	41
+final3	url0402	94	1342177294	56	ok	ok	9	1	1	0	1	1	equal	different	different	1	1	40
+final3	url0001	0	1342177280	56	excluded	excluded	-	-	-	-	-	-	-	-	-	1	1	54

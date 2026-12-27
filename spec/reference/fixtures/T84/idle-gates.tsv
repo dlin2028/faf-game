@@ -1,0 +1,4 @@
+test	control	unit	owner	object	from	to	ticks	accepted	events_equal	reference	candidate	world_tick	owner_frame	position	orientation	first_idle_done	order_at_60
+final2	01B	ual0401	95	1342177287	5	60	56	9	1	ok	ok	8	equal	different	different	50	complete
+final3	02C	url0402	94	1342177294	5	60	56	9	1	ok	ok	8	equal	different	different	-	pending
+final3	02C	url0001	0	1342177280	5	60	56	9	1	excluded	excluded	-	-	-	-	54	complete
