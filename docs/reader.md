@@ -52,6 +52,66 @@ The reader requires the exact [FAF 3840 revision](../spec/changes/2026-12-26-faf
 
 Before making a replay comparison, independently check the installed rules and data, launch agreement, authority changes, producer close status, native checksum and state coverage, replay event, terminal tick and result by army. The inspector cannot supply those facts or authorize playback.
 
+## Compare one recording across builds
+
+Use this check when deciding which installation to keep for a
+trusted recording. It **runs the native simulation twice** and
+leaves the file intact. Use Windows x64 and Node 24 or later.
+Keep the repository and two distinct [supported installations](../spec/reference/fixtures/L43/method.md#command-and-scope).
+Put the [pinned](../spec/reproduction/pins.json) `headless_x64.exe`
+and `scfa-lua.nx2` in `.tools-build\src` in the checkout.
+Use only files you trust. The tool provides no network sandbox.
+
+From the repository root, substitute your recording and two
+existing build folders. Choose a new output folder on a local
+drive outside both installations, the recording and the tools.
+
+```powershell
+node tools/compare-replay.mjs skirmish '.\game.scfareplay' '.\out\Local Play' '.\out\sim-34' '.\check-01'
+$LASTEXITCODE
+```
+
+Choose the first argument by how the recording was made.
+
+| Argument | Recording |
+| --- | --- |
+| `skirmish` | Desktop skirmish |
+| `local` | Local server or local match |
+| `lan` | Two-player local network game |
+| `native-peer` | Two human players in the native controller profile |
+
+Use a closed, raw `.scfareplay` from FAF 3840 with two to eight
+armies, one or two command sources, no mods and one beat per
+Advance. Both installations need the exact scenario. Keep the
+input outside both builds. Use separate local directories with
+ordinary files. Redirected paths, linked files, unknown manifests
+and existing output are refused. The command checks the chosen
+producer once. A rejected recording is left unchanged.
+
+| Exit | What to do with the result |
+| ---: | --- |
+| 0 | The local replays matched. The measured states, checks, reports, end and outcomes agree. Keep the original recording. |
+| 1 | The comparison is incomplete. Check input and reader errors. A stopped game may have equal samples and no verified outcome. |
+| 2 | A value or report failed comparison. Check the first unequal beat and which source supplied the report. A measured difference takes precedence over missing evidence. |
+
+Each reader has a two-hour limit and a private profile. Keep the
+entire output private. When present, `comparison.json` records
+both launches, identities, results, warnings, errors, ordered
+report details and the first unequal values. A side's first
+report failure can occur even when both computed histories
+agree. The report refers to a beat. Its position counts earlier
+Advances. A missing report beyond a forced stop cannot establish
+a live mismatch.
+
+Use `comparison.exit` for the verdict. `comparison.complete`
+requires complete readings and successful coverage on both
+sides. It can be false with two known ends if reports fail.
+Later samples count as different only at shared beats. Disjoint
+later rows give unknown. See the [qualification](../spec/reference/fixtures/L43/findings.md)
+for examples. Check warnings separately. Matching histories
+cannot establish correct AI behavior, identical statistics,
+the original live result or compatibility through the FAF service.
+
 ## Compare two native Silence Ridge recordings
 
 Use this check for the two-player [automatic](../spec/reference/fixtures/L33/method.md) and [custom](../spec/reference/fixtures/L36/method.md) controls only. Take the end beat from the native Sync result. For example, for an automatic control that ended at beat 275, run the following command from the repository root.

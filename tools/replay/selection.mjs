@@ -1,0 +1,95 @@
+import { win32 } from 'node:path'
+import { requireFact, sha256 } from '../files.mjs'
+import { readReplay } from '../replay.mjs'
+
+const approved = [
+  ['fba9e657ec7fce9dea6090e2c0d5abfc583d66950f7cc65c2dc1132f5e619c8e', 'sim-32', 'Historical'],
+  ['a56f195d79239493f98f2236e9361e042ef0113fa59a91908524ecfab7aeb68f', 'sim-33', 'Historical'],
+  ['b21f2fe8c12d53546b6a5a8f216618597ef0c1bba0d741a352b502eae5cbb78a', 'sim-34', 'Historical'],
+  ['dea6fd767e272f7f65cb24bf8c42b22d7e9b0a4cfa9e8a8a417168e47b66f762', 'sim-32', 'Local'],
+  ['536160dab74c554ba297f36d914e0db15d901ae7cfbe029cc446ddf74ff265bf', 'sim-33', 'Local'],
+  ['b1036838e225d6d5c368956e1911e45e4a8a16685f17d6db368839a54b120d97', 'sim-34', 'Local'],
+  ['26fd00a99de5f0761ea61b5fb1ee3f777e4636a1019184e6a7d2129ad6c8b791', 'sim-34', 'Native negotiation']
+]
+const producers = new Set(['local','skirmish','lan','native-peer'])
+export const usage = 'Usage  node tools/compare-replay.mjs local|skirmish|lan|native-peer GAME.scfareplay FIRST SECOND NEW_FOLDER'
+
+export function edition(manifest) {
+  const entry = approved.find(([hash])=>hash===manifest)
+  requireFact(entry,'Unrecognized production manifest')
+  return {build:entry[1], launcher:entry[2]}
+}
+
+function inside(root, path) {
+  const rel = win32.relative(root,path)
+  return !rel || (rel !== '..' && !rel.startsWith('..\\') && !win32.isAbsolute(rel))
+}
+
+function local(value, cwd, drives) {
+  requireFact(typeof value==='string' && value.trim() && !/^[\\/]|^[a-z]:(?![\\/])/i.test(value),usage)
+  for (const part of value.replace(/^[a-z]:/i,'').split(/[\\/]/)) {
+    if (!part || part==='.' || part==='..') continue
+    requireFact(!/[<>:"|?*\x00-\x1f]|[. ]$/.test(part) &&
+      !/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:[ .]|$)/i.test(part),'Invalid local path')
+  }
+  const full = win32.resolve(cwd,value)
+  requireFact(/^[a-z]:\\./i.test(full) && drives.includes(full.slice(0,2).toUpperCase()),'Expected a local drive')
+  return full
+}
+
+export function resolvePaths(args, tools, cwd, drives) {
+  const [producer,...paths] = args
+  requireFact(producers.has(producer) && paths.length===4,usage)
+  const [replay,first,second,output,bin] = [...paths,tools].map(p=>local(p,cwd,drives))
+  requireFact(/\.scfareplay$/i.test(replay),usage)
+  const roots = [first,second,bin]
+  for (const [index,root] of roots.entries()) {
+    requireFact(!inside(root,output) && !inside(root,replay) && !inside(output,root) &&
+      !roots.some((other,i)=>i!==index && inside(root,other)), 'Overlapping inputs or output')
+  }
+  requireFact(!inside(replay,output) && !inside(output,replay), 'Output overlaps recording')
+  return {producer,replay,first,second,output,tools:bin}
+}
+
+export function fieldIdentity(manifest, header) {
+  const {terrain,scenario,armies} = header
+  const field = manifest.scenarios.find(s=>s.scenarioFile === scenario.Options.ScenarioFile)
+  requireFact(field && field.title === scenario.name,'Scenario is not installed')
+  const stem = field.scenarioFile.slice(0,-'_scenario.lua'.length)
+  const paths = [stem+'.scmap',field.scenarioFile,stem+'_save.lua',stem+'_script.lua']
+  requireFact(terrain === paths[0] && scenario.map === terrain && scenario.save === paths[2] &&
+    scenario.script === paths[3], 'Recording names a different terrain, save or script')
+  const starts = armies.map(a=>a.setup.StartSpot)
+  requireFact(new Set(starts).size === starts.length && starts.every(s=>Number.isInteger(s) && s>0 && s<=field.slots),
+    'Invalid roster for installed scenario')
+  const files = paths.map(name=>{
+    const row = manifest.files.find(f=>f.path==='content'+name)
+    requireFact(row,'Missing installed scenario input')
+    return {path:row.path,bytes:row.bytes,sha256:row.sha256}
+  })
+  return {id:field.id,slots:field.slots,starts,files}
+}
+
+const identity = buffer => ({bytes:buffer.length,sha256:sha256(buffer)})
+
+export function recordingIdentity(decoded, data) {
+  const {container,header,stream,records,closure,orders,producer,issues} = decoded
+  const {version,terrain,seed,mods,sources,armies} = header
+  const file = identity(data)
+  requireFact(producers.has(producer) && container.encoding==='raw' && !issues.length &&
+    stream.size===file.bytes && stream.sha256===file.sha256,'Changed or unsupported recording')
+  requireFact(version===3840 && !Object.keys(mods ?? {}).length && armies.length>=2 && armies.length<=8 &&
+    armies.every((a,i)=>a.id===i) && [1,2].includes(sources.length), 'Expected a FAF 3840 recording with two to eight armies')
+  requireFact(records.length===stream.commands && records.at(-1)?.offset + records.at(-1)?.size === data.length &&
+    (closure.finalAdvance || closure.endGame), 'Incomplete commands')
+  requireFact(stream.delta>0 && stream.advances[1]===stream.delta && Object.keys(stream.advances).length===1,
+    'Expected unit advances')
+  return {producer,file,version,terrain,seed,sources:sources.length,armies:armies.length,
+    header:identity(data.subarray(0,stream.header)),commands:identity(data.subarray(stream.header)),
+    records:records.length,advances:stream.delta,orders:orders.length,closure:closure.endGame?'EndGame':'Advance'}
+}
+
+export function readRecording(data, producer) {
+  const decoded = readReplay(data,{producer,profile:'advance-eof'})
+  return {recording:recordingIdentity(decoded,data),header:decoded.header,reports:decoded.reports}
+}

@@ -40,12 +40,12 @@ async function* laneSizes(path, count) {
       } else {
         const fields = row.split(',')
         if (beat >= count || row.length > 1024 || fields.length !== columns.length ||
-            fields[0] !== String(beat) || !fields.every(decimal) || fields[desyncs] !== '0') {
+            fields[0] !== String(beat) || !fields.every(decimal)) {
           throw new Error('Invalid lane row at beat ' + beat)
         }
         const bytes = Number(fields.at(-1))
         if (bytes > maxPayload) throw new Error('Oversized Sync payload at beat ' + beat)
-        yield bytes
+        yield {bytes, count:Number(fields[desyncs])}
       }
       beat++
     }
@@ -82,7 +82,7 @@ function readFrame(fd, beat, length) {
   }
 }
 
-function recordResults(list, beat, end, expected, seen) {
+function recordResults(list, beat, end, expected, seen, events) {
   if (!table(list)) throw new Error('Invalid GameResult at beat ' + beat)
   const updated = new Set()
   for (const key of scrKeys(list)) {
@@ -95,40 +95,66 @@ function recordResults(list, beat, end, expected, seen) {
     const result = entry[2]
     if (!expected.has(army) || updated.has(army)) throw new Error('Invalid or repeated army at beat ' + beat)
     updated.add(army)
-    if (beat <= end) seen.set(army, {army, result, beat})
+    const event = {army, result, beat}
+    events.push(event)
+    if (end === null) continue
+    if (beat <= end) seen.set(army, event)
     else if (seen.get(army)?.result !== result) throw new Error('Late change for army ' + army)
   }
 }
 
-export async function verifyReplayOutcomes(syncPath, lanesPath, liveResult) {
-  const expected = expectedResults(liveResult)
-  const end = liveResult.lastBeat
+export async function readReplayResults(syncPath, lanesPath, {armies, readerBeats, end}) {
+  if (!Array.isArray(armies) || armies.length < 2 || new Set(armies).size !== armies.length ||
+      !armies.every(a=>Number.isSafeInteger(a) && a>0)) throw Error('Invalid replay roster')
+  if (!Number.isInteger(readerBeats) || readerBeats <= 0 || readerBeats > 2147483647 ||
+      (end !== null && (!Number.isInteger(end) || end < 0 || readerBeats !== end+3))) {
+    throw Error('Invalid replay length')
+  }
+  const roster = new Set(armies)
   const seen = new Map()
-  let lastBeat
-  let readerBeats = 0
+  const events = []
+  const desyncs = []
+  let lastBeat = null
+  let totalDesyncs = 0
+  let next = 0
   let frames = 0
   let syncBytes = 0
   const fd = openSync(syncPath, 'r')
   try {
-    for await (const length of laneSizes(lanesPath, end + 3)) {
-      const beat = readerBeats++
-      if (!length) continue
-      const sync = readFrame(fd, beat, length)
+    for await (const {bytes, count} of laneSizes(lanesPath, readerBeats)) {
+      const beat = next++
+      if (count) {
+        desyncs.push({beat,count})
+        totalDesyncs += count
+        if (!Number.isSafeInteger(totalDesyncs)) throw Error('Unsafe lane desync count')
+      }
+      if (!bytes) continue
+      const sync = readFrame(fd, beat, bytes)
       frames++
-      syncBytes += length
+      syncBytes += bytes
       if (!Number.isSafeInteger(syncBytes)) throw new Error('Sync byte count exceeds safe range')
       const marker = sync?.GameEnded
       if (marker !== undefined && marker !== null && marker !== false) lastBeat ??= beat
-      if (sync?.GameResult !== undefined) recordResults(sync.GameResult, beat, end, expected, seen)
+      if (sync?.GameResult !== undefined) recordResults(sync.GameResult, beat, end, roster, seen, events)
     }
     if (readSync(fd, Buffer.alloc(1))) throw new Error('Trailing Sync dump bytes')
   } finally {
     closeSync(fd)
   }
   if (lastBeat !== end) throw new Error('Expected GameEnded at ' + end + ', saw ' + (lastBeat ?? 'none'))
-  for (const [army, result] of expected) {
-    if (seen.get(army)?.result !== result) throw new Error('Missing or differing result for army ' + army)
-  }
   const players = [...seen.values()].sort((a,b) => a.army - b.army)
+  const missing = armies.filter(army=>!seen.has(army))
+  return {lastBeat, readerBeats, frames, syncBytes, players, events, missing, desyncs, totalDesyncs}
+}
+
+export async function verifyReplayOutcomes(syncPath, lanesPath, liveResult) {
+  const expected = expectedResults(liveResult)
+  const end = liveResult.lastBeat
+  const data = await readReplayResults(syncPath,lanesPath,{armies:[...expected.keys()], readerBeats:end+3, end})
+  if (data.totalDesyncs) throw Error('Invalid lane row at beat ' + data.desyncs[0].beat)
+  for (const [army,result] of expected) {
+    if (data.players.find(p=>p.army===army)?.result !== result) throw Error('Missing or differing result for army ' + army)
+  }
+  const {lastBeat, readerBeats, frames, syncBytes, players} = data
   return {lastBeat, readerBeats, frames, syncBytes, players}
 }

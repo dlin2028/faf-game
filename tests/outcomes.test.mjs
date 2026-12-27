@@ -2,7 +2,7 @@ import { after, test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmdirSync, unlinkSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { verifyReplayOutcomes } from '../tools/replay/outcomes.mjs'
+import { readReplayResults, verifyReplayOutcomes } from '../tools/replay/outcomes.mjs'
 
 const folder = mkdtempSync(join(import.meta.dirname, 'outcomes-test-'))
 const sync = join(folder, 'sync.bin')
@@ -153,3 +153,35 @@ for (const [name, corrupt] of [
   ['truncated body', b => b.dump=b.dump.subarray(0,-1)],
   ['trailing data', b => b.dump=Buffer.concat([b.dump,Buffer.of(0)])]
 ]) test('rejects ' + name, async () => assert.rejects(run(undefined, corrupt), /lane|sync|dump/i))
+
+const measure = end => readReplayResults(sync,lanes,{armies:[1,2],readerBeats:6,end})
+
+test('keeps wire order and per-lane counts even when the strict verifier refuses a desync', async () => {
+  await assert.rejects(run(undefined, b => {
+    b.csv=b.csv.replace(/,0,0,0,0,(\d+)\r\n/, ',2,0,0,0,$1\r\n')
+  }),/desync|lane/i)
+  const facts = await measure(3)
+  assert.deepEqual(facts.desyncs,[{beat:0,count:2}])
+  assert.equal(facts.totalDesyncs,2)
+  assert.deepEqual(facts.events,[
+    {beat:1,army:2,result:defeat}, {beat:1,army:1,result:'draw 0'}, {beat:3,army:1,result:victory}
+  ])
+  assert.deepEqual(facts.players,[facts.events[2],facts.events[0]])
+  assert.deepEqual(facts.missing,[])
+  await assert.rejects(measure(null),/GameEnded/)
+})
+
+test('partial outcome data never implies a complete result', async () => {
+  await assert.rejects(run(({packets})=>{ packets[1]={} }),/army/i)
+  const partial = await measure(3)
+  assert.deepEqual(partial.missing,[2])
+  await assert.rejects(run(({packets})=>{ delete packets[3].GameEnded }),/GameEnded/)
+  const stop = await measure(null)
+  assert.equal(stop.lastBeat,null)
+  assert.deepEqual(stop.players,[])
+  assert.deepEqual(stop.missing,[1,2])
+  assert.equal(stop.events.length,3)
+  for (const armies of [[1,1],[0,1],[1.5,2],[1]]) {
+    await assert.rejects(readReplayResults(sync,lanes,{armies,readerBeats:6,end:null}),/roster/i)
+  }
+})

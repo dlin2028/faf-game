@@ -26,7 +26,7 @@ For a local game, use the [local launcher build](#build-from-source) below. Open
 
 The local launcher skips the online front end and creates a private profile for each session. It leaves network access unchanged. The [earlier launcher](spec/reference/fixtures/L35/findings.md) opened the online page during skirmish startup even with telemetry and automatic sign-in disabled.
 
-If the window stays open after the final score, try minimizing it and closing it from the taskbar. In [two completed local games](spec/reference/fixtures/L41/findings.md), a close request while minimized let both the game and launcher exit cleanly. Earlier close requests at the score screen [left both sessions running](spec/reference/fixtures/L40/findings.md). The native replays reproduced the results and all 48 checks. In each comparison, 18 of 153 statistics differed from the live game.
+If the window stays open after the final score, try minimizing it and closing it from the taskbar. In [two completed local games](spec/reference/fixtures/L41/findings.md), a close request while minimized let both the game and launcher exit cleanly. Earlier close requests at the score screen [left both sessions running](spec/reference/fixtures/L40/findings.md). The native replays reproduced the results and all 48 checks. In each comparison, 18 of 153 statistics differed from the live game. A [separate check](spec/reference/fixtures/L42/findings.md) found the same pattern in the desktop’s outgoing statistics.
 
 ![The field atlas showing Kestrel Reach with eight numbered starting positions](docs/field-atlas.png)
 
@@ -69,6 +69,8 @@ Choose **Recordings** in the atlas. The list reads local session headers when op
 ![Local recordings browser with a map preview and a confirmation checkbox](docs/recordings.png)
 
 Keep the original build for important recordings. Find session logs and native files under `%LOCALAPPDATA%\faf-game\runs`. Use `.\Play.ps1 -Replay 'C:\path\to\game.scfareplay'` for a trusted local file. See [recording inspection](docs/reader.md) for offline diagnostics.
+
+If you have two installations, you can [compare a trusted recording across builds](docs/reader.md#compare-one-recording-across-builds) before choosing which one to keep. The command runs both simulations headlessly. It reports the first differing state and check, any missing reports, and the result for each army. A stopped recording can leave the outcome unknown.
 
 ## Build from source
 

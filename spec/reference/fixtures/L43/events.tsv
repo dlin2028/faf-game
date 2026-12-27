@@ -1,0 +1,23 @@
+case	scope	ordinal	beat	army	result
+W32	both	1	2301	1	defeat -10
+W32	both	2	2353	2	victory 10
+a016	both	1	229	2	defeat -10
+a016	both	2	281	1	victory 10
+A16	both	1	4041	2	defeat -10
+A16	both	2	4093	1	victory 10
+A29	first	1	24533	2	defeat -10
+A29	first	2	26097	1	defeat -10
+A29	first	3	28305	8	defeat -10
+A29	first	4	31521	6	defeat -10
+A29	first	5	33657	7	defeat -10
+A29	first	6	43137	5	defeat -10
+A29	first	7	49345	3	defeat -10
+A29	first	8	49397	4	victory 10
+A29	second	1	25777	2	defeat -10
+A29	second	2	27349	8	defeat -10
+A29	second	3	29345	6	defeat -10
+A29	second	4	35949	4	defeat -10
+A29	second	5	36001	1	victory 10
+A29	second	6	36001	3	victory 10
+A29	second	7	36001	5	victory 10
+A29	second	8	36001	7	victory 10

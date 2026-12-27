@@ -1,0 +1,14 @@
+series	case	exit	complete	bound1	bound2	states	stateDiff	firstState	lastState	statesOnly1	statesOnly2	checks	checkDiff	firstCheck	lastCheck	checksOnly1	checksOnly2	endsEqual	eventsEqual	outcomesEqual	stateTailClaim	checkTailClaim	tailEvidence
+A	W32	0	yes	2383	2383	2384	0	-	-	0	0	48	0	-	-	0	0	yes	yes	yes	yes	yes	yes
+A	a016	0	yes	311	311	312	0	-	-	0	0	7	0	-	-	0	0	yes	yes	yes	yes	yes	yes
+A	A16	0	yes	4123	4123	4124	0	-	-	0	0	83	0	-	-	0	0	yes	yes	yes	yes	yes	yes
+B	W32	0	yes	2383	2383	2384	0	-	-	0	0	48	0	-	-	0	0	yes	yes	yes	yes	yes	yes
+B	a016	0	yes	311	311	312	0	-	-	0	0	7	0	-	-	0	0	yes	yes	yes	yes	yes	yes
+B	A16	0	yes	4123	4123	4124	0	-	-	0	0	83	0	-	-	0	0	yes	yes	yes	yes	yes	yes
+B	A29	2	no	49427	36031	36032	14514	21518	36031	13396	0	721	290	21550	36000	268	0	no	no	no	no	yes	unknown
+B	A01-8-00	1	no	84	84	85	0	-	-	0	0	2	0	-	-	0	0	unknown	unknown	unknown	yes	yes	yes
+C	W32	0	yes	2383	2383	2384	0	-	-	0	0	48	0	-	-	0	0	yes	yes	yes	yes	yes	yes
+C	a016	0	yes	311	311	312	0	-	-	0	0	7	0	-	-	0	0	yes	yes	yes	yes	yes	yes
+C	A16	0	yes	4123	4123	4124	0	-	-	0	0	83	0	-	-	0	0	yes	yes	yes	yes	yes	yes
+C	A29	2	no	49427	36031	36032	14514	21518	36031	13396	0	721	290	21550	36000	268	0	no	no	no	unknown	unknown	unknown
+C	A01-8-00	1	no	84	84	85	0	-	-	0	0	2	0	-	-	0	0	unknown	unknown	unknown	yes	yes	yes
