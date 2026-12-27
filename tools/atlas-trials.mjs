@@ -7,6 +7,7 @@ import { auditRegistry } from './access.mjs'
 import { plan, serverResult, recording, compare, warnings, access, roles, t02 } from './atlas-evidence.mjs'
 import { checkedFile, fileMatches, freshDirectory, hashFile } from './files.mjs'
 import { matrixPlan, matrixSize } from './matrix.mjs'
+import { readReplay, ReplayError } from './replay.mjs'
 import pins from '../spec/reproduction/pins.json' with { type:'json' }
 import { recheck } from './package.mjs'
 import { engineCommit, gameRevision, inputList, mountFile, project, readTable, validateScenarios } from './runtime.mjs'
@@ -14,11 +15,15 @@ import { engineCommit, gameRevision, inputList, mountFile, project, readTable, v
 const source = join(project,'.tools-build/src')
 const names = ['server_x64.exe','headless_x64.exe','scfa-lua.nx2']
 const save = (path,value) => writeFileSync(path,value,{flag:'wx'})
-const report = (path,value) => save(path,JSON.stringify(value,null,2)+'\n')
+function report(path, value) {
+  const serialized = JSON.stringify(value,null,2)+'\n'
+  save(path,serialized)
+  return serialized
+}
 const text = (dir,name) => readFileSync(checkedFile(dir,name),'utf8')
 const usage = 'node tools/atlas-trials.mjs [--duel | --matrix] INSTALLATION NEW_RUN_DIRECTORY MANIFEST_SHA256 [case ...]'
 
-function prepare(root, output, sha256, trials, mode) {
+function prepare(root, output, sha256, trials, mode, plan) {
   const manifest = recheck(root,sha256)
   assert.equal(manifest.engine,engineCommit)
   assert.equal(manifest.faf,gameRevision)
@@ -33,14 +38,14 @@ function prepare(root, output, sha256, trials, mode) {
     assert.equal(pin.sha256, builds.find(p => p.program === name)?.sha256, 'Unapproved tool ' + name)
     return {name,...pin}
   })
-  if (mode==='matrix') assert.deepEqual(tools,pins.tools,'Atlas tool pins changed')
+  if (mode==='matrix' || mode==='starts') assert.deepEqual(tools,pins.tools,'Atlas tool pins changed')
   const identity = {node:process.version, engine:manifest.engine, faf:manifest.faf, manifestSha256:sha256,
-    tools, root, mode, cases:trials.map(t => t.label ?? t.profile.case)}
+    tools, root, mode, cases:trials.map(t => t.label ?? t.profile.case), ...(plan ? {plan} : {})}
   report(join(out,'profile.json'),identity)
   return {root, out, manifest, files, identity}
 }
 
-async function launch(dir, exe, init, args) {
+async function launch(dir, exe, init, args, timed) {
   const {SystemRoot,windir} = process.env
   const env = {SystemRoot,windir,USERPROFILE:dir,TEMP:dir,TMP:dir,
     LOCALAPPDATA:freshDirectory(join(dir,'local')), APPDATA:freshDirectory(join(dir,'app')),
@@ -49,11 +54,13 @@ async function launch(dir, exe, init, args) {
     '/nobugreport','--digests',join(dir,'checks.txt'),'--state-digests',join(dir,'states.txt')]
   report(join(dir,'launch.json'),{exe,command,env})
   const options = {cwd:dir,env,windowsHide:true,timeout:180000,maxBuffer:32 * 1024 * 1024}
+  const start = performance.now()
   const {error,stdout,stderr} = await new Promise(done => {
     const child = execFile(exe,command,options,(error,stdout,stderr) => done({error,stdout,stderr}))
     child.stdin.end()
   })
-  report(join(dir,'process.json'),{status:error ? error.code : 0,signal:error?.signal,error:error?.message})
+  const timing = timed ? {elapsedMs: Math.round(performance.now() - start)} : {}
+  report(join(dir,'process.json'),{status:error ? error.code : 0,signal:error?.signal,error:error?.message,...timing})
   save(join(dir,'stdout.txt'),stdout)
   save(join(dir,'stderr.txt'),stderr)
   if (error) throw error
@@ -62,6 +69,7 @@ async function launch(dir, exe, init, args) {
 
 async function runPair(context, toolDir, trial, base, row) {
   const {root,manifest,files,identity} = context
+  const starts = identity.mode === 'starts'
   const {profile,request,match} = trial
   const init = checkedFile(root,'init.lua')
   const input = join(base,'match.lua')
@@ -84,7 +92,7 @@ async function runPair(context, toolDir, trial, base, row) {
   verify()
   const live = await launch(server,join(toolDir,names[0]),init,[
     '--match',input,'--out',result,'--speed','10','--stop-beat',String(request.limit)
-  ])
+  ],starts)
   verify()
   const serverLog = text(result,'server.log')
   row.warnings.server = warnings([serverLog,live.stdout,live.stderr].join('\n'))
@@ -92,15 +100,23 @@ async function runPair(context, toolDir, trial, base, row) {
   row.archetypes = roles(serverLog,trial)
   const replay = checkedFile(result,'game.scfareplay')
   row.recording = hashFile(replay)
-  if (identity.mode==='matrix') report(join(base,'capture.json'),row.recording)
-  const stream = recording(trial,readFileSync(replay),row.recording)
+  if (trial.mode==='matrix') report(join(base,'capture.json'),row.recording)
+  const bytes = readFileSync(replay)
+  const stream = recording(trial,bytes,row.recording)
+  if (starts && stream.issues) {
+    const issue = stream.issues[0]
+    assert.throws(() => readReplay(bytes,{profile:'advance-eof'}), error =>
+      error instanceof ReplayError && error.code === issue.code && error.offset === issue.offset &&
+      error.message === 'raw byte ' + issue.offset + ' (' + issue.code + ') ' + issue.message)
+    row.ordinaryRejection = {code:issue.code,offset:issue.offset}
+  }
   fileMatches(replay,row.recording)
   row.stream = stream
   const reader = freshDirectory(join(base,'reader'))
   const playback = await launch(reader,join(toolDir,names[1]),init,[
     '--replay',replay,'--focus','-1','--disk-trace',join(reader,'access.txt'),
     '--blueprint-order',join(reader,'registry.txt'),'/log',join(reader,'reader.log')
-  ])
+  ],starts)
   fileMatches(checkedFile(result,'game.scfareplay'),row.recording)
   verify()
   const readerLog = text(reader,'reader.log')
@@ -131,6 +147,7 @@ function comparison(rows) {
 }
 
 export function summarize(rows, duel = false, size = 54) {
+  assert(rows.length > 0 && rows.every(r => typeof r.passed === 'boolean'), 'Missing or invalid trial verdict')
   const passed = rows.filter(r => r.passed)
   const total = (records,count) => records.reduce((sum,r) => sum + count(r),0)
   const warnings = {server:{}, reader:{}}
@@ -158,17 +175,22 @@ export function parseArgs(args) {
   return {mode,installation,output,digest:digest.toLowerCase(),trials}
 }
 
-async function run(args) {
-  const {mode,installation,output,digest,trials} = parseArgs(args)
+export async function runStartGroup(args) {
+  const { startRequest } = await import('./start-plan.mjs')
+  return runAtlas(startRequest(args))
+}
+
+async function runAtlas({mode,installation,output,digest,trials,plan}) {
   const duel = mode==='duel'
   assert.equal(process.platform,'win32')
   assert.equal(process.versions.node.split('.')[0],'24')
   const paths = [installation,output].map(p=>resolve(p))
   for (const path of paths) assert.match(path,/^[a-z]:\\[\x20-\x7e]+$/i,'Expected a local ASCII path')
-  const context = prepare(...paths,digest,trials,mode)
+  const context = prepare(...paths,digest,trials,mode,plan)
   const {root,out,identity} = context
   const rows = []
   const queue = trials.entries()
+  const started = performance.now()
   async function worker(index) {
     const toolDir = freshDirectory(join(out,'tools'+index))
     for (const pin of identity.tools) {
@@ -189,12 +211,18 @@ async function run(args) {
         row.error = error.message
         console.error(label,p.id,row.error)
       }
-      rows[i] = row
-      report(join(base,'verdict.json'),row)
+      const serialized = report(join(base,'verdict.json'),row)
+      rows[i] = mode === 'starts' ? JSON.parse(serialized) : row
     }
   }
-  await Promise.all(Array.from({length:Math.min(2,trials.length)},(_,i)=>worker(i+1)))
+  const workers = Math.min(2,trials.length)
+  await Promise.all(Array.from({length:workers},(_,i)=>worker(i+1)))
   const summary = summarize(rows,duel,mode==='matrix' ? matrixSize : 54)
+  if (mode === 'starts') {
+    summary.elapsedMs = Math.round(performance.now() - started)
+    summary.workers = workers
+    summary.scope = plan.group === 'pilot' ? 'pilot' : 'group'
+  }
   try {
     recheck(root,identity.manifestSha256)
   } catch (error) {
@@ -216,7 +244,7 @@ if (import.meta.main) {
   }
   else {
     try {
-      process.exitCode = await run(args)
+      process.exitCode = await runAtlas(parseArgs(args))
     } catch (error) {
       console.error(error.message)
       process.exitCode = 1
