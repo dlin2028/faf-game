@@ -43,6 +43,8 @@ The [two-model test](reference/fixtures/T74/findings.md) isolates the difference
 
 [T77](reference/fixtures/T77/findings.md) isolates the URB0304 launcher. The [three supports](reference/fixtures/T77/alternative.md) restore all 740 affected live projectile updates on the fixed field. Three projectiles still differ on an oblique placement. The [encoder check](reference/fixtures/T77/design.test.mjs) verifies all four trial designs and the unchanged visible geometry.
 
+[T78](reference/fixtures/T78/stationary-findings.md) isolates controls on UEB0304, URB4201 and XRB2308. The three selected inputs matched the reference at the original positions and in [two new arrangements](reference/fixtures/T78/reserve-findings.md). Each test replaces one model. Keep those results separate from the combined provider.
+
 ### Lobby and recording corrections
 
 * Target an unmodified FAF 3840 installation with original game data. The [private LAN procedure](reference/fixtures/L04/README.md) takes the scenario folder for hosting. Supply the full virtual scenario filename to the independent map shortcut. This corrects the older [direct launch note](reference/direct.md).
