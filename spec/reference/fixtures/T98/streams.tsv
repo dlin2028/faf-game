@@ -1,0 +1,5 @@
+case	recording_sha256	advances	beat	source	prior_advances	check	shared_packets	clean_first	clean_packets	clean_entries	sampled_first	sampled_packets	sampled_entries
+DB	40a5256a61e403252a5dc69b198742e8b69415a848794fd4926e4628dc09b515	33	0	0	0	d764a59cb5ec257ed4bf8eed1a48f7e9	37	-	0	0	-	0	0
+PB	40a5256a61e403252a5dc69b198742e8b69415a848794fd4926e4628dc09b515	33	0	0	0	d764a59cb5ec257ed4bf8eed1a48f7e9	37	-	0	0	-	0	0
+DF	40a5256a61e403252a5dc69b198742e8b69415a848794fd4926e4628dc09b515	33	0	0	0	d764a59cb5ec257ed4bf8eed1a48f7e9	37	-	0	0	-	0	0
+PF	4a118a2058a18b6d1e765fcf0e8b989f6e5309b9073178e3515bfee85ba22c75	45	0	0	0	d764a59cb5ec257ed4bf8eed1a48f7e9	49	-	0	0	-	0	0

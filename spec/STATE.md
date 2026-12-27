@@ -59,14 +59,15 @@ FAF packages and independent content have distinct provenance.
 | [T73](reference/fixtures/T73/independent-check.md) | Closed producer comparison on sim-30 | All 108 recordings reopened. Preserve the ordinary arm. A within-build comparison remains open. |
 | [T81](reference/fixtures/T81/findings.md) | Closed standard sim-31 series | Preserve all eleven rejections. Check timing separately from changes in play. |
 | [T86](reference/fixtures/T86/findings.md) | Standard sim-32 series closed | Preserve six recording defects. Do not infer actor use from a model read. |
-| [T100](reference/fixtures/T100/method.md) and [T101](reference/fixtures/T101/method.md) | A29 requests and first divergence, coordinator owns native runs | Check requests separately. Both historical prefixes repeated. Continue the staged split only after each held comparison passes. |
-| [T102](reference/fixtures/T102/method.md) | Separate sim-33 native pair | Six local processes planned. Keep the sim-24 exercise frozen. |
+| [T100](reference/fixtures/T100/findings.md) and [T101](reference/fixtures/T101/findings.md) | A29 attribution closed | UAA0203 switched the measured prefix both ways. Separate the name, transform and timing. |
+| [T102](reference/fixtures/T102/findings.md) | Local A16 exchange closed | Two sim-33 builds read both files. Preserve the earlier sim-24 exercise. |
+| [T104](reference/fixtures/T104/findings.md) | Seven creation pairs confirmed | Both blind reviews passed. Use the [sim-34 design](changes/2026-12-27-creation-bindings.md). Verify builds and live callers before promotion. |
 | [L31](reference/fixtures/L31/findings.md) and [L32](reference/fixtures/L32/findings.md) | M1 desktop controls closed | Preserve rejected attempts and [helper capture revision](reference/fixtures/L32/completion.md). No mixed game on sim-33 yet. |
 | [T93](reference/fixtures/T93/README.md) and [D11](reference/fixtures/D11/README.md) | Desktop captures closed | Keep [sim-33](paint/d11/edition.md) opt-in until separate qualification. |
 | [T89](reference/fixtures/T89/survey.md) | All pairs reviewed | Keep R and M separate, including historical path prefixes, repeated mappings and shutdown rows. |
 | [T90](reference/fixtures/T90/review.md) and [T95](reference/fixtures/T95/findings.md) | Clock, attachment and frame controls closed | Keep the failed first clock separate from its replacement. |
-| [T96](reference/fixtures/T96/findings.md) and [T98](reference/fixtures/T98/METHOD.md) | D1 selector test, coordinator owns native trials | Preserve the rejected lane reader. Keep the clean query control. |
-| [T91](reference/fixtures/T91/timing.md), [T97](reference/fixtures/T97/findings.md), [T99](reference/fixtures/T99/findings.md) | Queue timings closed | The unequal check moved to 300 on removal. Do not extend the frozen schedule. |
+| [T96](reference/fixtures/T96/findings.md) and [T98](reference/fixtures/T98/findings.md) | D1 stopped at held prediction | Preserve the rejection at 9 and both earlier parser rejections. No further runs in this series. |
+| [T91](reference/fixtures/T91/timing.md) through [T103](reference/fixtures/T103/findings.md) | Queue timings closed | [T105](reference/fixtures/T105/findings.md) confirmed the subset reversal. Preserve all three review stages. |
 | [T92](reference/fixtures/T92/findings.md) and [T94](reference/fixtures/T94/findings.md) | Thirty independent field trials closed | The stronger translation prediction failed. Do not search additional positions or water levels. Use an independent mechanism to test causation. |
 
 This table names investigations. Current attempt ownership, paths,

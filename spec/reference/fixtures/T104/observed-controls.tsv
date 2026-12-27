@@ -1,0 +1,11 @@
+order	unit	selector	index	status	count
+2	urb0101	Floatation	-	miss	1
+2	ura0104	Front_Down_Turret_Muzzle	58	hit	1
+2	urs0201	CannonBarrel_R	31	hit	1
+4	urb0101	Floatation	-	miss	1
+4	ura0104	Front_Down_Turret_Muzzle	58	hit	1
+4	urs0201	CannonBarrel_R	31	hit	1
+6	ueb0101	Floatation	-	miss	2
+6	xea0306	PlasmaGun02_Muzzle	119	hit	1
+8	ueb0101	Floatation	-	miss	2
+8	xea0306	PlasmaGun02_Muzzle	119	hit	1

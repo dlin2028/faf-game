@@ -1,0 +1,8 @@
+order	test	seq	unit	selector	reference	reference_index	sim32	sim32_index
+1	final3	43	ura0104	Front_Right_Leg03_B02	hit	26	miss	-
+2	final3	48	urs0201	CannonBarrel_L	hit	32	miss	-
+3	final3	48	urs0201	AA_Barrel_L02	hit	38	miss	-
+4	final1	78	xea0306	AA_Turret03_Muzzle01	hit	111	miss	-
+5	final1	78	xea0306	AA_Turret04_Muzzle01	hit	112	miss	-
+6	final1	78	xea0306	AA_Turret01_Muzzle01	hit	104	miss	-
+7	final1	78	xea0306	AA_Turret02_Muzzle01	hit	94	miss	-

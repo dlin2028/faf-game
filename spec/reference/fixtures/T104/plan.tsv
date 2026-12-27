@@ -1,0 +1,8 @@
+order	stage	test	seq	unit	model	bound	group	calls	api	arg	rule	kind	selector	probe_api	probe_arg	probe_rule	probe_kind	reference	sim32
+1	first	final3	43	ura0104	/units/ura0104/ura0104_lod0.scm	59	3	1	cfunc_CreateLightParticleL	2	extended	string	Front_Right_Leg03_B02	cfunc_EntityIsValidBoneL	2	test	string	hit	miss
+2	first	final3	48	urs0201	/units/urs0201/urs0201_lod0.scm	45	1	2	cfunc_CreateAttachedEmitterL	2	extended	string	CannonBarrel_L	cfunc_EntityIsValidBoneL	2	test	string	hit	miss
+3	first	final3	48	urs0201	/units/urs0201/urs0201_lod0.scm	45	2	2	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Barrel_L02	cfunc_EntityIsValidBoneL	2	test	string	hit	miss
+4	held	final1	78	xea0306	/units/xea0306/xea0306_lod0.scm	120	4	1	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret03_Muzzle01	cfunc_EntityIsValidBoneL	2	test	string	hit	miss
+5	held	final1	78	xea0306	/units/xea0306/xea0306_lod0.scm	120	5	1	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret04_Muzzle01	cfunc_EntityIsValidBoneL	2	test	string	hit	miss
+6	held	final1	78	xea0306	/units/xea0306/xea0306_lod0.scm	120	6	1	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret01_Muzzle01	cfunc_EntityIsValidBoneL	2	test	string	hit	miss
+7	held	final1	78	xea0306	/units/xea0306/xea0306_lod0.scm	120	7	1	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret02_Muzzle01	cfunc_EntityIsValidBoneL	2	test	string	hit	miss

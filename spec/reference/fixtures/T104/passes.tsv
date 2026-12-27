@@ -1,0 +1,9 @@
+order	test	provider	role	profile	probes	live	later	checks	reports	mismatches	exit	warnings
+1	final3	sim-32	plain	N3	0	61	3	2	1	0	0	8
+2	final3	sim-32	observed	N3	3	61	3	2	1	0	0	8
+3	final3	reference	plain	R3	0	61	3	2	1	0	0	8
+4	final3	reference	observed	R3	3	61	3	2	1	0	0	8
+5	final1	sim-32	plain	N1	0	61	12	2	2	1	1	9
+6	final1	sim-32	observed	N1	4	61	12	2	2	1	1	9
+7	final1	reference	plain	R1	0	61	12	2	2	0	0	8
+8	final1	reference	observed	R1	4	61	12	2	2	0	0	8

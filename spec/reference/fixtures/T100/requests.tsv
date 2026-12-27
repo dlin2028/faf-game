@@ -1,0 +1,8 @@
+group	unit	reported	model	api	arg	rule	kind	selector	status	calls	control	log_actor	measurement
+1	urs0201	urs0201	/units/urs0201/urs0201_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	CannonBarrel_L	error	2	final3	-	new
+2	urs0201	urs0201	/units/urs0201/urs0201_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Barrel_L02	error	2	final3	-	new
+3	ura0104	ura0104	/units/ura0104/ura0104_lod0.scm	cfunc_CreateLightParticleL	2	extended	string	Front_Right_Leg03_B02	error	1	final3	-	new
+4	xea0306	xea0306	/units/xea0306/xea0306_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret03_Muzzle01	error	1	final1	-	new
+5	xea0306	xea0306	/units/xea0306/xea0306_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret04_Muzzle01	error	1	final1	-	new
+6	xea0306	xea0306	/units/xea0306/xea0306_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret01_Muzzle01	error	1	final1	-	new
+7	xea0306	xea0306	/units/xea0306/xea0306_lod0.scm	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Turret02_Muzzle01	error	1	final1	-	new

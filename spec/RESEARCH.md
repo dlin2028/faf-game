@@ -24,14 +24,14 @@ reproduced the predicted onset and count for every start. The five
 the effect on this build. A new seed, roster or authored site is
 still an independent test. Start with M2a.
 
-**M2a · Is the removal rule specific to two ordinals?**
-[T99](reference/fixtures/T99/findings.md) moved the unequal check
-to 300. Both payment readers agreed. In a separate protocol an
-order at 180 would sample removal 12 at 300. Predict one mismatch
-there under the general rule and none under a rule limited to
-removals 10 and 11. Require equal stores, actions and child keys
-aligned to the order. Stop on a failed control or extra difference.
-Never recover original arrangements.
+**M2a · Which changed input reaches the check?**
+[T103](reference/fixtures/T103/findings.md) and [T105](reference/fixtures/T105/findings.md)
+showed a reversal when removal 6 replaced 12. Hold the affected ID
+and schedule fixed. Vary one independent model property at a time
+on authored content. Does a metadata change alone affect the
+split and the removal, or must a model input affect simulation?
+Require the same lifetimes, action and inventory schedule. Stop
+on a clock change. Do not reconstruct a reference layout.
 
 **M3 · What does the initial state measure?**
 [T92](reference/fixtures/T92/findings.md) separates a remote water
@@ -47,15 +47,14 @@ reconstruction.
 
 ## 2. Which shared mechanisms explain simulation differences?
 
-**D1 · Does the consumer select which rounding reaches play?**
-[T96](reference/fixtures/T96/findings.md) confirmed transfer on a
-moving fork, including the held change. Use [T98](reference/fixtures/T98/METHOD.md) to switch only the consumer
-to the plain path. Predict one additional
-negative step at the attachment and after release. A changed owner,
-mixed timing or altered recording keys invalidates the comparison.
-Check every published entry against the observed ID using
-[the corrected reader](reference/fixtures/T96/reader.md). Confirm
-the effect on an unrelated actor before applying it more broadly.
+**D1 · What survives attachment and release?**
+[T98](reference/fixtures/T98/findings.md) confirmed a negative
+one-step transfer. Challenge a universal sign with the new pair
+at X 56 in the [separate falsifier](reference/fixtures/T98/METHOD.md#separate-held-falsifier).
+Test publication separately. At a new convergence tick, does a
+previous position still affect the cargo update after sampled X
+agrees? Require the same owner path across selectors and distinguish
+the reading stage from the publication stage.
 
 **D2 · When does a controller change become observable?**
 [T90](reference/fixtures/T90/review.md) distinguished an active key,
@@ -79,15 +78,14 @@ are required even with complete reports. Stop on a gameplay change
 or failed admission. Keep the independent raw scanner as a second
 check. No release or peer protocol change follows from this test.
 
-**R2 · What changed A29?** [T86](reference/fixtures/T86/findings.md)
-confirmed the size prediction and one first difference at 14,400.
-[T100](reference/fixtures/T100/method.md) tests whether earlier
-requests ran. [T101](reference/fixtures/T101/method.md) separates
-carrier and effect files on the same input. Predict the final 50
-states and check before opening them. Stop on drift, a third path
-or a missed prediction. Test any isolated file in reverse.
-Keep [T102](reference/fixtures/T102/method.md) separate. Its A16
-recordings compare two forms of sim-33 on a different field.
+**R2 · Which UAA0203 change altered A29?**
+[T101](reference/fixtures/T101/findings.md) isolated the file and
+confirmed the reverse switch through 14,450. Separate the name
+from the authored rest point and parent. Verify the requesting
+actor and operation by 14,400 before inferring a mechanism.
+[T104](reference/fixtures/T104/findings.md) confirmed seven other
+names from [T100](reference/fixtures/T100/findings.md). Require both
+creation checks and actual consumer behavior for new bindings.
 
 **R3 · Option interactions.** Let the T67 assessor finish the frozen
 pair schedule. Separate repeated setup or script failures from

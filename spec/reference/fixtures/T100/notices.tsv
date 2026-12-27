@@ -1,0 +1,5 @@
+role	total	startup	selectors	category_order_sha256
+server	310	0	9	25dc9ae320a3a01fd04fe98f7b6f17bc52dc932923457d752da30aa8a1e92a20
+reader	312	0	9	ffbccdf2877a4d36297900ab2f8e6e07dee45bf4f21c1aa43ae97a749aadf2c6
+plain	313	1	9	ffbccdf2877a4d36297900ab2f8e6e07dee45bf4f21c1aa43ae97a749aadf2c6
+observer	313	1	9	ffbccdf2877a4d36297900ab2f8e6e07dee45bf4f21c1aa43ae97a749aadf2c6

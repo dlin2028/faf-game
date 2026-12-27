@@ -1,0 +1,50 @@
+{
+  "id": "T103",
+  "target": "FAF 3840",
+  "question": "M2a",
+  "reference": "T91 pqueue v2",
+  "inherit": {
+    "file": "../T97/plan.json",
+    "fields": ["scfaRe", "manifest", "base", "arms", "origins"]
+  },
+  "timingControl": {
+    "file": "../T99/plan.json",
+    "publishedOnly": true,
+    "relativeTo": "q183",
+    "requestDelta": -3,
+    "paymentControl": "q182"
+  },
+  "liveChecks": [0,50,100,150,200,250,300,350],
+  "probe": 300,
+  "serverStates": 361,
+  "samples": 351,
+  "readersPerArm": ["clean","observed"],
+  "childOnly": {"states":[113], "views":[113], "army":[], "entries":{"e2":14}, "viewField":9},
+  "cases": [
+    {
+      "id":"q180", "held":false, "shift":47, "request":180,
+      "move":181, "work":265, "phase":"erasure", "ordinal":12,
+      "erase":[267,270,273,276,279,282,285,288,291,294,297,300,303,306],
+      "credit":[268,271,274,277,280,283,286,289,292,295,298,301,304,307]
+    }
+  ],
+  "predictedUnequalChecks": {
+    "erasure": {"q180":[300]},
+    "erasure10or11Only": {"q180":[]}
+  },
+  "partition": {
+    "held": true,
+    "sameRecording": "q180",
+    "releaseIf": {"admitted":true, "childClean":[300], "childObserved":[300], "uniqueLifetimes":14},
+    "arms": ["first","rest"],
+    "origins": {"first":"RGRR", "rest":"RRGG"},
+    "changedE2At113": {"first":4, "rest":10, "intersection":0, "union":"child"},
+    "join": {"lane":"x2", "beat":300, "by":"prop ID", "against":"changed e2 IDs at 113"},
+    "predictedUnequalChecks": {
+      "erasedInFirst": {"first":[300], "rest":[]},
+      "erasedInRest": {"first":[], "rest":[300]},
+      "anySubstitution": {"first":[300], "rest":[300]},
+      "allRequired": {"first":[], "rest":[]}
+    }
+  }
+}

@@ -1,0 +1,6 @@
+group	reported	api	arg	rule	kind	selector	index	status	exact	calls	first	last
+1	uaa0203	cfunc_CreateAttachedEmitterL	2	extended	string	Turret_Muzzle04	10	hit	true	333	2299100	8565284
+1	uaa0203	cfunc_UnitWeaponCreateProjectileL	2	extended	string	Turret_Muzzle04	10	hit	false	333	2299102	8565286
+2	urs0201	cfunc_CreateAttachedEmitterL	2	extended	string	AA_Barrel_L01	39	hit	true	4	5868218	5868235
+2	urs0201	cfunc_UnitWeaponCreateProjectileL	2	extended	string	AA_Barrel_L01	39	hit	false	2	5868220	5868236
+5	xsl0303	cfunc_CreateAttachedEmitterL	2	extended	string	Exhaust_Center	10	hit	true	46	6040717	8770194

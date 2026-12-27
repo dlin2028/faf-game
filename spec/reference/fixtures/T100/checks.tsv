@@ -1,0 +1,6 @@
+group	unit	model	selector	expected	earlier	reader	plain	observer	calls	hits	errors	other
+1	uaa0203	/units/uaa0203/uaa0203_lod0.scm	Turret_Muzzle04	10	32	1	1	1	333	333	0	333
+2	urs0201	/units/urs0201/urs0201_lod0.scm	AA_Barrel_L01	39	1	1	1	1	4	4	0	2
+3	ues0202	/units/ues0202/ues0202_lod0.scm	Back_Turret02_Projectile03	24	2	1	1	1	0	0	0	0
+4	ura0104	/units/ura0104/ura0104_lod0.scm	Char02	4	3	7	7	7	0	0	0	0
+5	xsl0303	/units/xsl0303/xsl0303_lod0.scm	Exhaust_Center	10	22	2	2	2	46	46	0	0

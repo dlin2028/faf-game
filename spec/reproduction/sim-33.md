@@ -89,6 +89,10 @@ runtime directories. Both checked successfully. Listing returned
 rejected the sim-33 installation under the earlier selector and
 the earlier installation under the sim-33 selector.
 
+[T102](../reference/fixtures/T102/findings.md) separately verified two
+offline Arsenic Ford games. Both installations played both recordings
+to completion and agreed with the earlier simulation controls.
+
 The [desktop tests](../reference/fixtures/L31/findings.md) used this
 independent build. Their recordings require one original field.
 They cannot demonstrate standalone play on that field or service

@@ -1,0 +1,12 @@
+role	exit	states	checks	packets	entries	samples
+live	0	361	8	-	-	0
+reference	0	375	8	378	1491	0
+reference-observed	0	375	8	378	1491	351
+empty	0	375	8	379	1493	0
+empty-observed	0	375	8	380	1495	351
+child	1	375	8	378	1491	0
+child-observed	1	375	8	378	1491	351
+first	1	375	8	378	1491	0
+first-observed	1	375	8	378	1491	351
+rest	0	375	8	379	1493	0
+rest-observed	0	375	8	377	1489	351

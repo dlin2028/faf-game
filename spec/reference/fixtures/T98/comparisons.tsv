@@ -1,0 +1,13 @@
+pair	mode	expected_start	expected_last	first	last	changed	entries	packets	first_miss	prediction
+DB-PB	clean	8	32	8	32	25	25	25	-	pass
+DB-PB	sampled	8	32	8	32	25	25	25	-	pass
+DB-DF	clean	9	32	9	32	24	24	24	-	pass
+DB-DF	sampled	9	32	9	32	24	24	24	-	pass
+DF-PF	clean	8	32	8	32	25	25	25	-	pass
+DF-PF	sampled	8	32	8	32	25	25	25	-	pass
+PB-PF	clean	9	32	9	32	24	24	24	-	pass
+PB-PF	sampled	9	32	9	32	24	24	24	-	pass
+DB-PF	clean	8	32	8	32	25	25	25	-	pass
+DB-PF	sampled	8	32	8	32	25	25	25	-	pass
+PB-DF	clean	8	8	8	9	2	2	2	9	reject
+PB-DF	sampled	8	8	8	9	2	2	2	9	reject

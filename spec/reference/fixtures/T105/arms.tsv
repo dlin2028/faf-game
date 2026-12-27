@@ -1,0 +1,6 @@
+arm	origins	changed	removed_in_set	unequal
+reference	RRRR	0	false	-
+empty	RRRR	0	false	-
+child	RGGG	14	true	300
+first	RGRR	4	true	300
+rest	RRGG	10	false	-

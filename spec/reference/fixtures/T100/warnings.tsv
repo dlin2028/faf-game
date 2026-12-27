@@ -1,0 +1,8 @@
+first	last	selector	log_actor	method	caller
+1	2	CannonBarrel_L	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+3	4	AA_Barrel_L02	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+5	5	Front_Right_Leg03_B02	-	CreateLightParticle	CreateFlash
+6	6	AA_Turret03_Muzzle01	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+7	7	AA_Turret04_Muzzle01	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+8	8	AA_Turret01_Muzzle01	-	CreateAttachedEmitter	PlayFxMuzzleSequence
+9	9	AA_Turret02_Muzzle01	-	CreateAttachedEmitter	PlayFxMuzzleSequence
