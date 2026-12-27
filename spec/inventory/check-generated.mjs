@@ -88,7 +88,7 @@ export function checkGenerated(root, { files, retained }, exclude = []) {
 if (import.meta.main) {
   try {
     const { edition, args: [root, ...args] } = selection(process.argv.slice(2))
-    const usage = 'Usage: node check-generated.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36] CONTENT [--exclude-root NAME]...'
+    const usage = 'Usage: node check-generated.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37] CONTENT [--exclude-root NAME]...'
     check(root && !root.startsWith('--') && args.length % 2 === 0, usage)
     const exclude = []
     for (let i = 0; i < args.length; i += 2) {

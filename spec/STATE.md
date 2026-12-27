@@ -17,7 +17,8 @@ adds 19 original images and preserves every earlier file. The opt-in
 [sim-34 rebuild](reproduction/sim-34.md) changes three models for seven
 observed names. [Sim-35](reproduction/sim-35.md) corrects four XES0307
 beam controls. [Sim-36](reproduction/sim-36.md) mounts the aft pair on a
-shared support. The remaining live totals are 906, 56, 103 and 0.
+shared support. [Sim-37](reproduction/sim-37.md) stabilizes the fourth
+point as the hull coasts. The remaining live totals are 895, 56, 103 and 0.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
@@ -33,8 +34,8 @@ FAF packages and independent content have distinct provenance.
 
 ## Latest decisions
 
-* Follow the [FAF 3840 specification](FAF3840.md). Keep the three
-  provider editions separate. Both sim-34 builds [played both A16 recordings](reference/fixtures/T112/findings.md).
+* Follow the [FAF 3840 specification](FAF3840.md). Keep each
+  provider edition separate. Both sim-34 builds [played both A16 recordings](reference/fixtures/T112/findings.md).
   The [local launcher](reference/fixtures/L35/findings.md) gives each
   session a private profile and skips the online front end. It does
   not isolate the network. Keep the [review boundary](changes/2026-12-27-review-boundary.md).

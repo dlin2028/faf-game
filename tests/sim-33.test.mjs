@@ -27,9 +27,9 @@ const prior = selectedTextures('sim-32')
 test('both opt-in editions retain D11 and preserve the production default',async()=>{
   assert.deepEqual(selection([]),{edition:'sim-32',args:[]})
   assert.deepEqual(selection(['--edition','sim-33','verify','test']),{edition:'sim-33',args:['verify','test']})
-  for(const args of [['--edition'],['--edition','sim-37'],['verify','--edition','sim-33'],
+  for(const args of [['--edition'],['--edition','sim-38'],['verify','--edition','sim-33'],
     ['--edition','sim-33','--edition','sim-33']]) assert.throws(()=>selection(args))
-  await assert.rejects(generators('sim-37'))
+  await assert.rejects(generators('sim-38'))
   assert.deepEqual(ids,[...prior,'D11'])
   assert.deepEqual(selectedTextures('sim-34'),ids)
   assert.deepEqual(selection(['--edition','sim-34','build','test']),{edition:'sim-34',args:['build','test']})
@@ -123,7 +123,7 @@ test('a production selection cannot silently request a historical reconstruction
   const defaults=parseArgs(base)
   assert.deepEqual(reproductionArgs(base),defaults)
   assert(!('edition' in defaults))
-  for(const edition of ['sim-32','sim-33','sim-34','sim-35','sim-36']) {
+  for(const edition of ['sim-32','sim-33','sim-34','sim-35','sim-36','sim-37']) {
     const args=['--edition',edition,...base]
     const selected=parseArgs(args)
     assert.deepEqual(selected,{...defaults,edition})
@@ -132,6 +132,6 @@ test('a production selection cannot silently request a historical reconstruction
     assert.throws(()=>parseArgs([...base,'--edition',edition]))
     assert.throws(()=>parseArgs(['--edition',edition,...args]))
   }
-  assert.throws(()=>parseArgs(['--edition','sim-37',...base]))
+  assert.throws(()=>parseArgs(['--edition','sim-38',...base]))
   assert.throws(()=>reproductionArgs(['--edition','sim-24',...base]),/sim-24/)
 })

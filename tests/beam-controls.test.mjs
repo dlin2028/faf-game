@@ -23,6 +23,7 @@ const form = input('sim-35')
 const mesh = encodeMesh(form)
 const entry = compile(reference, 'sim-35').files.find(r => r.vpath === beamShip)
 const crossbar = encodeMesh(input('sim-36'))
+const steady = encodeMesh(input('sim-37'))
 const expected = 'ed36bedd9aad001038bc619163cec2dc3ee27776649592e3d74731032dfefa85'
 
 function compareCatalog(parent, name, priorMesh, currentMesh, digest) {
@@ -117,7 +118,7 @@ test('only the rear assembly turns and no former skin is reassigned to the new s
 test('reject a used support, altered parent, independent marker or weighted compound frame', () => {
   const { design } = designs(reference, 'sim-34').find(row => row.path === beamShip)
   const build = (source, item = entry, tracks = []) => beamControls(source, item, tracks)
-  assert.throws(() => beamControls(design, entry, [], 'sim-37'), /edition/)
+  assert.throws(() => beamControls(design, entry, [], 'sim-38'), /edition/)
   const revised = build(design)
   assert.equal(design.bones[8].parent, 0)
   assert.throws(() => build(design, { ...entry, numeric: ['8'] }), /Occupied/)
@@ -147,13 +148,28 @@ test('reject a used support, altered parent, independent marker or weighted comp
   assert(writeSCM(build(design), skin, 19).equals(mesh))
 })
 
+test('sim-37 changes only the fourth point and its inverse bind', () => {
+  compareCatalog('sim-36', 'sim-37', crossbar, steady,
+    '9e4eec5cb337e0a9a1305fdc3a04c9fc2bd73a03dd72cf230d339afdf9d8d5e6')
+  assert.deepEqual(launcher('6bbf01dca21b47e9eb730b3423bd7d3ca3797f3d212666bddc0a5d141bd52c05'), { build: 'sim-37', launcher: 'Historical' })
+  assert.deepEqual(launcher('2189ea272682bee184131064c77cb6ce24add60a02e87fec25025c55e0caae88'), { build: 'sim-37', launcher: 'Local' })
+  const copy = Buffer.from(crossbar)
+  const offset = copy.readUInt32LE(8) + 18 * 108
+  for (const field of [48, 64]) steady.copy(copy, offset + field, offset + field, offset + field + 12)
+  assert(copy.equals(steady))
+  const local = bytes => controls(bytes, 18).at(-1).local
+  const before = local(crossbar)
+  assert.deepEqual(local(steady).map((x, i) => (x - before[i]) * 2**23), [-33, 0, -4])
+})
+
+const file = new URL('../spec/reference/fixtures/T83/flight-observations.tsv', import.meta.url)
+const readings = records(readFileSync(file, 'utf8').replaceAll('\r',''), 'T83')
+const pose = (place, tick, id, model) => {
+  const row = readings.find(r => r.place === place && +r.tick === tick && +r.id === id && r.model === model)
+  return ['x','y','z','qw','qx','qy','qz'].map(field => Math.fround(row[field]))
+}
+
 function idleReadings(model) {
-  const file = new URL('../spec/reference/fixtures/T83/flight-observations.tsv', import.meta.url)
-  const readings = records(readFileSync(file, 'utf8').replaceAll('\r',''), 'T83')
-  const pose = (place, tick, id, model) => {
-    const row = readings.find(r => r.place === place && +r.tick === tick && +r.id === id && r.model === model)
-    return ['x','y','z','qw','qx','qy','qz'].map(field => Math.fround(row[field]))
-  }
   const pitch = pose('fixed', 8, 1342177281, 'S31').slice(3)
   const stats = { design: [0,0,0,0,0], west: [0,0,0,0,0] }
   for (const place of ['fixed','near','east','west']) for (const tick of [8,43,50]) {
@@ -192,8 +208,30 @@ test('sim-36 places all four tips at the measured locations at fixed, near and e
   assert.deepEqual(stats.west, [28,34,2,2**-16,2**-35])
 })
 
+test('the fourth firing point keeps its X offset when the hull moves by one step', () => {
+  const stats = idleReadings(steady)
+  assert.deepEqual(stats.design, [108,142,34,0,2**-35])
+  assert.deepEqual(stats.west, [26,34,2,2**-16,2**-35])
+  const hull = pose('fixed', 50, 81, 'R')
+  const pitch = pose('fixed', 8, 1342177281, 'S31').slice(3)
+  const step = 2**-18
+  function offsets(bytes, slot) {
+    const chain = controls(bytes, slot)
+    chain[2].rotation = pitch
+    return [-1, 0, 1].map(d => {
+      const location = hull.slice()
+      location[0] += d * step
+      return (world(chain, location, .085)[0] - location[0]) / step
+    })
+  }
+  assert.deepEqual(offsets(crossbar, 18), [-1037155, -1037156, -1037155])
+  for (const [slot, distance] of [[14,463867],[15,444975],[17,-1018053],[18,-1037156]]) {
+    assert.deepEqual(offsets(steady, slot), [distance, distance, distance])
+  }
+})
+
 test('port and starboard broadsides retain the same elevation on all four beams', () => {
-  for (const model of [mesh, crossbar]) for (const side of [-1, 1]) for (const angle of [-.05, .05]) {
+  for (const model of [mesh, crossbar, steady]) for (const side of [-1, 1]) for (const angle of [-.05, .05]) {
     for (const slot of [14,15,17,18]) {
       const chain = controls(model, slot)
       const h = side * (slot < 17 ? 1 : -1) * Math.PI / 4

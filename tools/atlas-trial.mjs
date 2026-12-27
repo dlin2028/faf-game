@@ -5,7 +5,7 @@ if(import.meta.main){
   try {
     const [root,output,batch,...rest]=process.argv.slice(2)
     if(!root||!output||!batch||(rest.length && (rest.length!==2||rest[0]!=='--edition')))
-      throw Error('Use node tools/atlas-trial.mjs <installation> <new directory> <batch 1–8, lead1 or lead2> [--edition sim-26|sim-30|sim-31|sim-32|sim-33|sim-34|sim-35|sim-36]')
+      throw Error('Use node tools/atlas-trial.mjs <installation> <new directory> <batch 1–8, lead1 or lead2> [--edition sim-26|sim-30|sim-31|sim-32|sim-33|sim-34|sim-35|sim-36|sim-37]')
     const summary=await runAtlasBatch(resolve(root),resolve(output),batch,rest[1])
     if(!summary.passed) process.exitCode=1
   } catch (error) {

@@ -43,11 +43,16 @@ function turn(rotation, vector) {
   return product(product([w,x,y,z], [0,...vector]), [w,-x,-y,-z]).slice(1)
 }
 
+const steady = [
+  crossbar[0],
+  [16, 18, center, [-1.2191475629806519, 2.7235751152038574, 6.96213436126709]],
+]
+
 const aft = [0, 0, -1, 0]
 const add = (a, b) => a.map((v, i) => v + b[i])
 
 export function beamControls(design, entry, tracks, edition = 'sim-35') {
-  if (edition !== 'sim-35' && edition !== 'sim-36') throw Error('Unexpected beam edition')
+  if (!['sim-35', 'sim-36', 'sim-37'].includes(edition)) throw Error('Unexpected beam edition')
   const { path, bones } = design
   if (path !== beamShip || entry.vpath !== path || bones.length !== 19 || +entry.bone_count !== 19)
     throw Error('Unexpected beam model')
@@ -62,7 +67,8 @@ export function beamControls(design, entry, tracks, edition = 'sim-35') {
       bones.some(b => (b.parent === 3 && b.i !== 6) || (b.parent === 6 && b.i !== 17 && b.i !== 18)))
     throw Error('Unexpected rear assembly')
   result[3] = { ...turret, aft: true, rotation: aft.slice() }
-  const shared = edition === 'sim-36'
+  const shared = edition !== 'sim-35'
+  const rearMounts = edition === 'sim-37' ? steady : crossbar
   const local = rear.local.slice()
   if (shared) local[2] = 1.9057565927505493
   result[6] = { ...rear, local, aft: true, rest: add(turret.rest, turn(aft, local)) }
@@ -70,7 +76,7 @@ export function beamControls(design, entry, tracks, edition = 'sim-35') {
     const pivot = bones[barrel]
     if (pivot.i !== barrel || pivot.role !== 'barrel' || pivot.pitch || pivot.restRotation || pivot.rotation)
       throw Error('Unexpected beam barrel ' + barrel)
-    const mounts = shared && barrel === 6 ? crossbar : sockets
+    const mounts = shared && barrel === 6 ? rearMounts : sockets
     for (const [support, tip, u, v] of mounts) {
       const lug = bones[support], muzzle = bones[tip]
       if (lug.i !== support || lug.parent !== 0 || lug.name !== 'Lug' + support || lug.external ||

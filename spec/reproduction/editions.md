@@ -64,3 +64,7 @@ Use the [sim-35 brief](sim-35.md) for generation.
 For the shared support, use `--edition sim-36` in both places. Add the
 [ship replacement](sim-36-changes.tsv) after verifying sim-35. Use the
 [sim-36 brief](sim-36.md#install) for generation.
+
+For the fourth beam use `--edition sim-37`. Verify sim-36 first,
+then apply the [ship replacement](sim-37-changes.tsv). See the
+[sim-37 installation procedure](sim-37.md#install).

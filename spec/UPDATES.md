@@ -15,6 +15,12 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+The [sim-37 fourth beam](changes/2026-12-27-steady-tip.md) holds its
+relative position under a one-step hull translation. [Two full passes](reproduction/sim-37.md)
+restored 11 more live entries. At the reserved west heading, two
+additional X components missed by 2⁻¹⁹. One of four recordings
+matches throughout. The first divergence remains at beat 5.
+
 The [sim-36 crossbar](changes/2026-12-27-crossbar.md) places both aft
 firing points on one support. [Eight playbacks](reproduction/sim-36.md)
 confirmed eleven more live matches on the first ship recording with

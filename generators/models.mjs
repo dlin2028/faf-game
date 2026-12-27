@@ -140,7 +140,7 @@ export function* designs(reference, edition = 'sim-32') {
     const recordings = Map.groupBy(clips.keys(), clipModel)
     for (const entry of compile(reference, edition).files) {
       const slots = creationSlots(entry)
-      const paired = (edition === 'sim-35' || edition === 'sim-36') && entry.vpath === beamShip
+      const paired = ['sim-35', 'sim-36', 'sim-37'].includes(edition) && entry.vpath === beamShip
       if (!slots.length && !paired) continue
       const design = family(entry.vpath, entry.bone_count)
       const tracks = (recordings.get(entry.vpath) ?? []).flatMap(path => animate(design, path, true))

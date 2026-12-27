@@ -59,7 +59,8 @@ trusted recording. It **runs the native simulation twice** and
 leaves the file intact. Use Windows x64 and Node 24 or later.
 Keep the repository and two distinct [supported installations](../spec/reference/fixtures/L43/method.md#command-and-scope).
 The [native negotiation builds](../spec/changes/2026-12-27-native-36.md)
-of sim-34 and sim-36 are both recognized.
+of sim-34 and sim-36 and the [sim-37 build](../spec/reproduction/sim-37.md)
+are recognized.
 Put the [pinned](../spec/reproduction/pins.json) `headless_x64.exe`
 and `scfa-lua.nx2` in `.tools-build\src` in the checkout.
 Use only files you trust. The tool provides no network sandbox.
@@ -119,13 +120,15 @@ the original live result or compatibility through the FAF service.
 
 The [three-seat reader](../spec/changes/2026-12-27-three-seat-reader.md)
 read all nine earlier [Tufa Spurs](../spec/reference/fixtures/L44/method.md)
-files from sim-34 and all three from the first sim-36 room. The old
+files from sim-34 and all nine from sim-36. Each of three sim-36
+installations hosted once. All nine recordings played on the next
+installation in desktop and headless mode. Each game ended at 403. The old
 reader rejected every file at the roster. For a cross-build check,
 use the command above with `native-peer` and both native builds.
 In the first host rotation the sim-34 host file and a sim-36 guest
 file each produced the same result on both builds. The host won at
 beat 403, both guests lost and all 27 reports matched per file on
-each reader. No measured state or check differed. Both rooms ran
+each reader. No measured state or check differed. All rooms ran
 on one PC with local controllers. Service and original-client
 compatibility remain unverified.
 
