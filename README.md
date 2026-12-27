@@ -8,13 +8,13 @@ A Windows x64 real-time strategy game built on scfa-re. [FAF 3840 is the sole co
 | --- | --- | --- |
 | Use scfa-re | **Working** | The [native engine](spec/reference/desktop.md) runs the simulation, renderer, lobby and replay system. |
 | Play without the original installation | **Working** | The [standalone build](spec/reference/assembly.md) uses the pinned engine and nine FAF packages. It runs without the original game or its files. |
-| Rebuild from the specification alone | **Partial** | An [isolated rebuild](spec/reproduction/sim-32.md) reproduced all 6,276 sim-32 data files. Play needs 191 declared dependencies. The spec still lacks enough detail to match all FAF 3840 behavior. |
+| Rebuild from the specification alone | **Partial** | [Two isolated sim-33 rebuilds](spec/reproduction/sim-33.md) reproduced all 6,295 generated files. Play needs 191 declared dependencies. The specification still lacks enough detail for complete FAF 3840 compatibility. |
 | Support all multiplayer maps | **Partial** | All 54 [Atlas maps](spec/atlas/trials/README.md) ran in duels and at capacity. Their initial states differ from the originals. Even with the original maps, [only 19 of 54 short starts](spec/reference/fixtures/T89/survey.md) matched every live state. |
 | Cover factions, AI, player counts and settings | **Tested locally** | [265 short tests](spec/reference/fixtures/T66/findings.md) passed across four factions, 12 AI personalities, one to eight seats and 33 settings. Late-game effects remain unverified. |
 | Host and join between faf-game clients | **Working on one PC** | [Two local installations](spec/reference/fixtures/L07/observations.md) finished a match and played each other’s recordings. A two-computer test is still open. |
-| Host and join through the FAF 3840 lobby | **Service unverified** | [Both local roles finished SCMP_012](spec/reference/fixtures/L30/findings.md) against an unmodified FAF 3840 peer. Sim-32 required the original map. These games used a [local controller](spec/reference/fixtures/L27/README.md). Desktop warnings remain open. |
+| Host and join through the FAF 3840 lobby | **Service unverified** | [Both local roles finished SCMP_012](spec/reference/fixtures/L30/findings.md) against an unmodified FAF 3840 peer using a local controller and the original map. [Sim-33 playback](spec/reference/fixtures/L31/findings.md) cleared the main texture misses. The live alert remains unverified. |
 | Match every simulation outcome | **Diverges** | [Sim-32 matched one of four short FAF 3840 recordings](spec/reference/fixtures/T85/ordinary-findings.md). The other three still differ on 1,130 updates through beat 60. An earlier [mixed match](spec/reference/fixtures/L02/README.md#evidence-and-interpretation) desynced at tick 50. |
-| Replay a match on the same build | **Partial** | [43 of 54 sim-31 recordings passed](spec/reference/fixtures/T81/findings.md). All 277 army outcomes matched. Ten recordings missed a report and one added one. A [private recorder test on sim-30](spec/reference/fixtures/T73/findings.md) passed all 54. |
+| Replay a match on the same build | **Partial** | [48 of 54 sim-32 recordings passed](spec/reference/fixtures/T86/findings.md). All live states and checks replayed. Five recordings missed a report and one added one. A [private recorder test on sim-30](spec/reference/fixtures/T73/findings.md) passed all 54. |
 | Exchange replays with FAF 3840 | **Partial** | [Both desktops played the other’s recordings](spec/reference/fixtures/L30/findings.md) in two mixed games. Eight headless playbacks agreed. As in the [earlier controls](spec/reference/fixtures/L29/findings.md), x64 still needed the original map. Standalone exchange remains unverified. |
 | Distribute the assembled game | **Unresolved** | The [US and California rights checklist](spec/reference/rights.md) lists third-party permissions that still need review. |
 
@@ -77,6 +77,13 @@ The commands below run from the directory containing this README. Use Node.js 24
 ```
 
 The build creates a new folder and includes the dependencies. Keep the installation together. To keep an existing build, pass the same fresh `-Output` path to build and verification. Verification against the current source is deliberately strict. Use the installed `Play.ps1 -Check` for an older folder.
+
+The default is sim-32. To build the [sim-33 desktop candidate](spec/reproduction/sim-33.md) separately, use the same pinned inputs and a new destination.
+
+```powershell
+node tools/package.mjs --edition sim-33 build out/sim-33 ../scfa-re/build/clang-x64-release/src ../faf/gamedata
+node tools/package.mjs --edition sim-33 verify out/sim-33
+```
 
 For ongoing work, start with the [project handoff](spec/STATE.md). See the [base specification](spec/SPEC.md), [supplements](spec/UPDATES.md) and [private build notice](NOTICE.md) for the implementation contracts, evidence and limitations.
 

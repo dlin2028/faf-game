@@ -6,10 +6,18 @@ This addendum records the playable private provider and the acceptance evidence 
 
 [T93](reference/fixtures/T93/README.md) and [D11](reference/fixtures/D11/README.md)
 supply the [optional sim-33 specification](paint/d11/edition.md).
+The [independent rebuild](reproduction/sim-33.md) reproduces
+6,295 generated files. [L31](reference/fixtures/L31/findings.md)
+checks both desktop replays and the menu. [L32](reference/fixtures/L32/findings.md)
+isolates a shared helper symptom. [T86](reference/fixtures/T86/findings.md)
+measures 54 sim-32 games, [T100](reference/fixtures/T100/method.md)
+and [T101](reference/fixtures/T101/method.md) separate A29 calls from
+file effects, and [T102](reference/fixtures/T102/method.md) specifies
+a separate native pair on sim-33.
 [T96](reference/fixtures/T96/findings.md) tests whether a moving joint
 can transmit a one-step difference to an attached entity and its recording.
 
-For the current research handoff see [STATE.md](STATE.md). The [T73 comparison](reference/fixtures/T73/findings.md) covers private producer timing on sim-30. [T89](reference/fixtures/T89/survey.md) covers all 54 short original-map starts, including five [isolation tests](reference/fixtures/T89/findings.md). [L30](reference/fixtures/L30/findings.md) records the two mixed local roles and the missed desktop fault. [T91](reference/fixtures/T91/timing.md) distinguishes prop updates, inventory changes and payment. [T97](reference/fixtures/T97/findings.md) separates scheduled removal from credit at check 250. These observations do not change the installed provider.
+For the current research handoff see [STATE.md](STATE.md). The [T73 comparison](reference/fixtures/T73/findings.md) covers private producer timing on sim-30. [T89](reference/fixtures/T89/survey.md) covers all 54 short original-map starts, including five [isolation tests](reference/fixtures/T89/findings.md). [L30](reference/fixtures/L30/findings.md) records the two mixed local roles and the missed desktop fault. [T91](reference/fixtures/T91/timing.md) distinguishes prop updates, inventory changes and payment. [T97](reference/fixtures/T97/findings.md) separates scheduled removal from credit at check 250. [T99](reference/fixtures/T99/findings.md) tests the same distinction at 300. These observations do not change the installed provider.
 
 The [independent fields](reference/fixtures/T92/findings.md) and
 [water study](reference/fixtures/T94/findings.md) separate effects

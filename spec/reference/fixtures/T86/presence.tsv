@@ -1,0 +1,15 @@
+edition	model	level	reader_loads	selector	server_errors	reader_errors
+sim-31	UAA0203	0	1	Turret_Muzzle04	32	32
+sim-31	UAA0310	0	0	-	-	-
+sim-31	UES0202	0	1	Back_Turret02_Projectile03	2	2
+sim-31	URA0104	0	1	Char02	3	3
+sim-31	URA0104	1	0	-	-	-
+sim-31	URS0201	0	1	AA_Barrel_L01	1	1
+sim-31	XSL0303	0	2	Exhaust_Center	22	22
+sim-32	UAA0203	0	1	Turret_Muzzle04	0	0
+sim-32	UAA0310	0	0	-	-	-
+sim-32	UES0202	0	1	Back_Turret02_Projectile03	0	0
+sim-32	URA0104	0	7	Char02	0	0
+sim-32	URA0104	1	0	-	-	-
+sim-32	URS0201	0	1	AA_Barrel_L01	0	0
+sim-32	XSL0303	0	2	Exhaust_Center	0	0

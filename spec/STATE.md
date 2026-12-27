@@ -12,7 +12,8 @@ changes what players can do.
 The Windows x64 package uses scfa-re and nine pinned FAF 3840
 packages. The current edition is [sim-32](forms/sim-32/edition.json).
 The [independent rebuild](reproduction/sim-32.md) reproduced all
-6,276 generated files. Use the [declared inputs](reference/runtime-inputs.tsv)
+6,276 generated files. The opt-in [sim-33 rebuild](reproduction/sim-33.md)
+adds 19 original images and preserves every earlier file. Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
 identifier is an alias for a new map. Never add an original file
@@ -34,14 +35,14 @@ FAF packages and independent content have distinct provenance.
   with 971. None of the T83, T84 or T88 diagnostics qualified for a
   release. Do not promote reduced distance or an equal final digest.
 * [L30](reference/fixtures/L30/findings.md) reached both results
-  locally against a regular FAF 3840 peer in each role. As in the
-  [L29 playback](reference/fixtures/L29/findings.md), sim-32 required
-  original SCMP_012. One preflight missed a texture fault. Requalify
-  the desktop before further live trials. Keep service acceptance open.
-* [T81](reference/fixtures/T81/findings.md) finished all 54 fields on
-  sim-31. Only 43 recordings passed. All army results matched
-  [T71](reference/fixtures/T71/findings.md) despite changed server
-  states on 30 fields. Keep the [private producer](reference/fixtures/T73/findings.md)
+  locally against a regular FAF 3840 peer in each role. Like the
+  [L31 desktop reads](reference/fixtures/L31/findings.md) on sim-33,
+  these required original SCMP_012. Main playback texture misses
+  cleared. Keep the live alert, receiver timing and service tests open.
+* [T86](reference/fixtures/T86/findings.md) finished all 54 Atlas
+  games on sim-32, with 48 strict replays. Only A29 changed live
+  states since [T81](reference/fixtures/T81/findings.md). All 277
+  result strings agreed. Keep the [private producer](reference/fixtures/T73/findings.md)
   separate. Its 54 passes used another build on sim-30.
 * [T89](reference/fixtures/T89/survey.md) preserved all 108 scheduled
   checks with the original maps. Only 19 starts matched all 76 live
@@ -57,13 +58,15 @@ FAF packages and independent content have distinct provenance.
 | T67 | Private settings-pair assessor | Preserve all segments, held cases and controls. Reconcile the full 5,214-case plan before summarizing. |
 | [T73](reference/fixtures/T73/independent-check.md) | Closed producer comparison on sim-30 | All 108 recordings reopened. Preserve the ordinary arm. A within-build comparison remains open. |
 | [T81](reference/fixtures/T81/findings.md) | Closed standard sim-31 series | Preserve all eleven rejections. Check timing separately from changes in play. |
-| [T86](reference/fixtures/T86/README.md) | Standard sim-32 series | All groups have owners. Compare with T81 once every group closes. |
-| [L30](reference/fixtures/L30/findings.md) | Closed mixed pair, desktop faults open | Keep the missed preflight and the live host alert. |
-| [T93](reference/fixtures/T93/README.md) and [D11](reference/fixtures/D11/README.md) | Desktop captures closed | Check [sim-33](paint/d11/edition.md) as a separate candidate before any live trial. |
+| [T86](reference/fixtures/T86/findings.md) | Standard sim-32 series closed | Preserve six recording defects. Do not infer actor use from a model read. |
+| [T100](reference/fixtures/T100/method.md) and [T101](reference/fixtures/T101/method.md) | A29 requests and first divergence, coordinator owns native runs | Check requests separately. Both historical prefixes repeated. Continue the staged split only after each held comparison passes. |
+| [T102](reference/fixtures/T102/method.md) | Separate sim-33 native pair | Six local processes planned. Keep the sim-24 exercise frozen. |
+| [L31](reference/fixtures/L31/findings.md) and [L32](reference/fixtures/L32/findings.md) | M1 desktop controls closed | Preserve rejected attempts and [helper capture revision](reference/fixtures/L32/completion.md). No mixed game on sim-33 yet. |
+| [T93](reference/fixtures/T93/README.md) and [D11](reference/fixtures/D11/README.md) | Desktop captures closed | Keep [sim-33](paint/d11/edition.md) opt-in until separate qualification. |
 | [T89](reference/fixtures/T89/survey.md) | All pairs reviewed | Keep R and M separate, including historical path prefixes, repeated mappings and shutdown rows. |
 | [T90](reference/fixtures/T90/review.md) and [T95](reference/fixtures/T95/findings.md) | Clock, attachment and frame controls closed | Keep the failed first clock separate from its replacement. |
-| [T96](reference/fixtures/T96/findings.md) | Transfer to moving cargo confirmed | Preserve the rejected lane reader. Change only the consumer for a counterexample. |
-| [T91](reference/fixtures/T91/timing.md) and [T97](reference/fixtures/T97/findings.md) | Queue timings closed | At 250 the mismatch followed a removal in two timings. Test another sampled beat. |
+| [T96](reference/fixtures/T96/findings.md) and [T98](reference/fixtures/T98/METHOD.md) | D1 selector test, coordinator owns native trials | Preserve the rejected lane reader. Keep the clean query control. |
+| [T91](reference/fixtures/T91/timing.md), [T97](reference/fixtures/T97/findings.md), [T99](reference/fixtures/T99/findings.md) | Queue timings closed | The unequal check moved to 300 on removal. Do not extend the frozen schedule. |
 | [T92](reference/fixtures/T92/findings.md) and [T94](reference/fixtures/T94/findings.md) | Thirty independent field trials closed | The stronger translation prediction failed. Do not search additional positions or water levels. Use an independent mechanism to test causation. |
 
 This table names investigations. Current attempt ownership, paths,

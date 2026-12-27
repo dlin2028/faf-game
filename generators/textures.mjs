@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { dds } from './texture/dds.mjs'
-import { paint } from './texture/paint.mjs'
+import { paint, Raster } from './texture/paint.mjs'
 
 function records(reference, source, header) {
   const [first, ...lines] = readFileSync(join(reference, source), 'utf8').trimEnd().split(/\r?\n/)
@@ -52,9 +52,14 @@ export function textureInventory(reference, ids = []) {
   return rows
 }
 
-export function* textures(reference, ids = []) {
-  for (const [path, row] of textureInventory(reference, ids)) {
-    const image = paint(row)
+export function* textures(reference, ids = [], supplement) {
+  const rows = textureInventory(reference, ids)
+  if (ids.includes('D11')) {
+    if (!supplement) throw new Error('D11 requires a checked drawing program')
+    supplement.check(rows)
+  }
+  for (const [path, row] of rows) {
+    const image = row.source === 'fixtures/D11/textures-extra.tsv' ? supplement.draw(row,Raster) : paint(row)
     yield [path, dds(row, image)]
   }
 }

@@ -3,7 +3,7 @@ import { lstatSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
-import { expected, sha256 } from './edition.mjs'
+import { profile, selection } from './edition.mjs'
 import { resources } from './resources.mjs'
 import { reviewedTrails } from './trails.mjs'
 import { selectors } from './selectors.mjs'
@@ -38,9 +38,10 @@ function summarize(files, retained) {
   }
 }
 
-export function fromTables(read) {
-  const table = tables(reviewedTrails(read))
-  const inputs = resources(table)
+export function fromTables(read, edition) {
+  const { desktop, name } = profile(edition)
+  const table = tables(reviewedTrails(read, name))
+  const inputs = resources(table, desktop)
   selectors(table, inputs)
   const files = []
   const retained = []
@@ -67,23 +68,25 @@ export function readReference(root = referenceDir) {
 export const canonical = catalog => JSON.stringify(catalog) + '\n'
 export const digest = catalog => createHash('sha256').update(canonical(catalog)).digest('hex')
 
-export function validate(catalog) {
+export function validate(catalog, edition) {
+  const { expected, sha256 } = profile(edition)
   requireFact(isDeepStrictEqual(catalog.summary, expected), 'catalog totals differ from edition')
   requireFact(digest(catalog) === sha256, 'catalog differs from edition')
   return catalog
 }
 
-export function compile(reference = referenceDir) {
-  return validate(fromTables(readReference(reference)))
+export function compile(reference = referenceDir, edition) {
+  return validate(fromTables(readReference(reference), edition), edition)
 }
 
-function main(args) {
+function main(input) {
+  const { edition, args } = selection(input)
   const reference = args[0] === '--reference' ? args.splice(0, 2)[1] : referenceDir
   const mode = args.shift() ?? '--summary'
   requireFact(reference && !args.length && ['--summary', '--json', '--check', '--propose'].includes(mode),
-    'Usage: node catalog.mjs [--reference DIR] [--summary|--json|--check|--propose]')
-  const catalog = fromTables(readReference(resolve(reference)))
-  if (mode !== '--propose') validate(catalog)
+    'Usage: node catalog.mjs [--edition sim-32|sim-33] [--reference DIR] [--summary|--json|--check|--propose]')
+  const catalog = fromTables(readReference(resolve(reference)), edition)
+  if (mode !== '--propose') validate(catalog, edition)
   if (mode === '--check') {
     requireFact(Buffer.from(canonical(catalog)).equals(readFileSync(0)), 'input differs from canonical catalog')
   }

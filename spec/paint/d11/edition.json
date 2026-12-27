@@ -1,0 +1,16 @@
+{
+  "name": "sim-33",
+  "manifest_sha256": "a56f195d79239493f98f2236e9361e042ef0113fa59a91908524ecfab7aeb68f",
+  "models": "sim-32",
+  "parent_manifest_sha256": "fba9e657ec7fce9dea6090e2c0d5abfc583d66950f7cc65c2dc1132f5e619c8e",
+  "textures": {
+    "fixture": "D11",
+    "added": 19,
+    "promoted": 2,
+    "bytes": 3160248,
+    "evidence_sha256": "8fab97aedcb9ed5c300badb769100916b785eb443f767e753cfd922e388bccb8"
+  },
+  "catalog_sha256": "d826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534",
+  "ledger_sha256": "3a8a591811d9a0e476cc018c82a804e287f8e95eb56dd67d4d5fb373b3791a27",
+  "independent_manifest_sha256": "9816adf7ce8d3da7d6c6b746bf2fa8f4da079bfc1cf1c4f4137b6d7153e652c9"
+}

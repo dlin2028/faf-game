@@ -1,11 +1,12 @@
 import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
+import { selection } from "../spec/inventory/edition.mjs"
 import {
   checkedFile, distinct, fileMatches, normalized, publish, requireFact, sha256, treeFiles
 } from "./files.mjs"
 import {
   engineCommit, gameRevision, inputList, mapAsset, mountFile, prepareInputs,
-  project, prop, reference, requiredContent, textureSets, validateScenarios
+  project, prop, reference, requiredContent, selectedTextures, validateScenarios
 } from "./runtime.mjs"
 
 const revision = "2.0.0"
@@ -18,17 +19,19 @@ const order = (a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0
 const describe = (path,buffer) => ({path,bytes:buffer.length,sha256:sha256(buffer)})
 const serialized = manifest => Buffer.from(JSON.stringify(manifest,null,2)+"\n")
 
-export async function generators() {
+export async function generators(edition = "sim-32") {
+  const ids = selectedTextures(edition)
+  const supplement = edition === "sim-33" ? await import("./desktop-textures.mjs") : undefined
   const { textures } = await import("../generators/textures.mjs")
   const { models } = await import("../generators/models.mjs")
   const { maps, scenarios, fieldDirectory } = await import("../generators/maps.mjs")
   const { skirmish } = await import("../generators/skirmish.mjs")
-  return { textures:dir=>textures(dir,textureSets), models, maps, fieldDirectory, skirmish, scenarios:validateScenarios(scenarios) }
+  return { edition, textures:dir=>textures(dir,ids,supplement), models, maps, fieldDirectory, skirmish, scenarios:validateScenarios(scenarios) }
 }
 
 function provider(recipe, write) {
   const rows = []
-  const pending = requiredContent(recipe.scenarios)
+  const pending = requiredContent(recipe.scenarios, recipe.edition)
   function accept(source, virtual, buffer) {
     requireFact(typeof virtual === "string" && virtual.startsWith("/"), "Unrooted generated path " + virtual)
     const name = "content"+virtual
@@ -104,11 +107,11 @@ export function assemble({output,engine,faf},recipe) {
 }
 
 if (import.meta.main) {
-  const [action,output,engine,faf,...extra] = process.argv.slice(2)
+  const { edition, args: [action,output,engine,faf,...extra] } = selection(process.argv.slice(2))
   const install = action === "build" && engine && faf
   const recheck = action === "verify" && !engine && !faf
   requireFact((install || recheck) && output && !extra.length,"Use build <output> <engine-bin> <faf-data> or verify <installation>")
-  const recipe = await generators()
+  const recipe = await generators(edition)
   const result = install ? assemble({output,engine,faf},recipe) : verify(output,recipe)
   console.log(install ? "Private installation created" : "Verified against the source specification")
   console.log(resolve(output))

@@ -1,0 +1,41 @@
+{
+  "id": "T99",
+  "target": "FAF 3840",
+  "question": "M2a",
+  "reference": "T91 pqueue v2",
+  "inherit": {
+    "file": "../T97/plan.json",
+    "fields": ["scfaRe", "manifest", "base", "arms", "origins"]
+  },
+  "liveChecks": [0,50,100,150,200,250,300,350],
+  "probe": 300,
+  "serverStates": 361,
+  "samples": 351,
+  "childOnly": {"states":[113], "views":[113], "army":[], "entries":{"e2":14}},
+  "cases": [
+    {
+      "id": "q183", "held": false, "shift": 50, "request": 183,
+      "move": 184, "work": 268, "phase": "erasure", "ordinal": 11,
+      "erase": [270,273,276,279,282,285,288,291,294,297,300,303,306,309],
+      "credit": [271,274,277,280,283,286,289,292,295,298,301,304,307,310]
+    },
+    {
+      "id": "q182", "held": true, "shift": 49, "request": 182,
+      "move": 183, "work": 267, "phase": "credit", "ordinal": 11,
+      "erase": [269,272,275,278,281,284,287,290,293,296,299,302,305,308],
+      "credit": [270,273,276,279,282,285,288,291,294,297,300,303,306,309]
+    }
+  ],
+  "predictedUnequalChecks": {
+    "erasure": {"q183":[300], "q182":[]},
+    "erasureAt250Only": {"q183":[], "q182":[]},
+    "activeAt300": {"q183":[300], "q182":[300]}
+  },
+  "historicallyRejected": {
+    "fixed250": {"q183":[250], "q182":[250]},
+    "credit": {"q183":[], "q182":[300]},
+    "either": {"q183":[300], "q182":[300]}
+  },
+  "releaseHeldIf": {"case":"q183", "admitted":true, "unequal":[300]},
+  "relativeComparison": {"beforeEither":[10,181], "requestOffsets":[0,177], "extra":{"q183":[182], "q182":[360]}}
+}

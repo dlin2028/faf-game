@@ -6,11 +6,12 @@ import baseline from '../spec/forms/sim-26/edition.json' with {type:'json'}
 import attachments from '../spec/forms/sim-30/edition.json' with {type:'json'}
 import controls from '../spec/forms/sim-31/edition.json' with {type:'json'}
 import effects from '../spec/forms/sim-32/edition.json' with {type:'json'}
+import desktop from '../spec/paint/d11/edition.json' with {type:'json'}
 import {checkPlayback} from './evidence.mjs'
 import {checkedFile,fileMatches,hashFile,requireFact} from './files.mjs'
 import {verifyReplayOutcomes} from './replay/outcomes.mjs'
 
-const releases=new Map([attachments,controls,effects].map(receipt=>[receipt.name,receipt.manifest_sha256]))
+const releases=new Map([attachments,controls,effects,desktop].map(receipt=>[receipt.name,receipt.manifest_sha256]))
 
 export function atlasManifest(label, edition='sim-26') {
   if (edition === 'sim-26') return baseline.manifest_sha256

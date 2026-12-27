@@ -88,7 +88,8 @@ function table(name, sha256) {
 }
 
 function record(row, path, source, reference, version) {
-  assert(/^[1-9]\d*$/.test(row.bytes) && /^[a-f0-9]{64}$/.test(row.sha256), 'Invalid file identity')
+  assert(/^[1-9]\d*$/.test(row.bytes) && Number.isSafeInteger(Number(row.bytes))
+    && /^[a-f0-9]{64}$/.test(row.sha256), 'Invalid file identity')
   return { path, bytes: Number(row.bytes), sha256: row.sha256, source, reference, revision: version }
 }
 
@@ -132,6 +133,12 @@ const providers = new Map([
     manifest: '1984460835dacc00bc022dc7b51fec3155dfab8aac5c47401c6e7c784db2d728',
     changes: '45b8771ea14ff5da4e5a4798cb2cabbc91a8ce989107ac5475fc57c571333040',
   }],
+  ['sim-33', {
+    parent: 'sim-32', bytes: 2667240233,
+    ledger: '3a8a591811d9a0e476cc018c82a804e287f8e95eb56dd67d4d5fb373b3791a27',
+    manifest: '9816adf7ce8d3da7d6c6b746bf2fa8f4da079bfc1cf1c4f4137b6d7153e652c9',
+    additions: 'd7c91bcfd46e73cdd1e820969466f35565a87ac5f29bdd7f587ed37723ca9770',
+  }],
 ])
 
 export function desktopArguments(values) {
@@ -156,6 +163,31 @@ export function applyChanges(base, changes) {
   return rows
 }
 
+function directories(paths) {
+  const dirs = new Set()
+  for (const file of paths) {
+    for (let i = file.indexOf('/'); i >= 0; i = file.indexOf('/', i + 1)) dirs.add(file.slice(0, i))
+  }
+  return dirs
+}
+
+export function addImages(base, additions) {
+  const known = new Set(base.map(r => r.path.toLowerCase()))
+  const dirs = directories(known)
+  let previous = ''
+  for (const row of additions) {
+    assert(/^content\/(textures|env|units)\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.dds$/.test(row.path),
+      'Expected non-map DDS addition')
+    for (const part of row.path.split('/')) component(part)
+    assert(row.path > previous && !known.has(row.path) && !dirs.has(row.path),
+      'Reordered or conflicting image addition')
+    for (const dir of directories([row.path])) assert(!known.has(dir), 'Image below file ' + dir)
+    record(row, row.path, 'reproduction', '', '')
+    previous = row.path
+  }
+  return base.concat(additions).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
+}
+
 export function catalog(edition = 'sim-24') {
   const expected = providers.get(edition)
   assert(expected, 'Unknown installation edition')
@@ -163,7 +195,10 @@ export function catalog(edition = 'sim-24') {
   const base = table('reproduction/sim-24.tsv', providers.get('sim-24').ledger)
   const changesFile = 'reproduction/' + edition + '-changes.tsv'
   const changes = expected.changes ? table(changesFile, expected.changes) : []
-  const generated = applyChanges(base, changes)
+  const additionsFile = 'reproduction/' + edition + '-additions.tsv'
+  const additions = expected.additions ? table(additionsFile, expected.additions) : []
+  const parent = expected.parent ? catalog(expected.parent).files.filter(f => f.source === 'reproduction') : null
+  const generated = parent ? addImages(parent, additions) : applyChanges(base, changes)
   const ledger = generated.map(row => [row.path, row.bytes, row.sha256].join('\t'))
   assert.equal(digest(['path\tbytes\tsha256', ...ledger, ''].join('\n')), expected.ledger, 'Changed provider ledger')
   const runtime = table('reference/runtime-inputs.tsv',
@@ -172,10 +207,12 @@ export function catalog(edition = 'sim-24') {
     '15a938195f598a1912784db25dbc0ead9542b696bb4c5a7ca92c9ede4b1c0876')
   const changed = new Set(changes.map(r => r.path))
   const files = generated.map(row => {
-    const reference = changed.has(row.path) ? 'spec/' + changesFile : 'spec/reproduction/sim-24.tsv'
+    const reference = parent ? (row.reference ?? 'spec/' + additionsFile)
+      : changed.has(row.path) ? 'spec/' + changesFile : 'spec/reproduction/sim-24.tsv'
     return record(row, row.path, 'reproduction', reference, revision)
   })
-  assert(files.length === 6276 && total(files) === expected.bytes, 'Unexpected provider inventory')
+  const generatedCount = parent ? 6295 : 6276
+  assert(files.length === generatedCount && total(files) === expected.bytes, 'Unexpected provider inventory')
   const names = new Set(files.map(f => f.path))
   const scenarios = fields.map(({ id, title, scenario, slots }) => {
     assert(names.has('content' + scenario), 'Missing scenario ' + id)
@@ -188,7 +225,7 @@ export function catalog(edition = 'sim-24') {
     files.push(record(row, (binary ? 'bin/' : 'packages/') + relative, source, relative, binary ? engine : '3840'))
   }
   files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
-  assert(files.length === 6467 && total(files) === expected.bytes + 799790333, 'Unexpected installation size')
+  assert(files.length === generatedCount + 191 && total(files) === expected.bytes + 799790333, 'Unexpected installation size')
   checkLayout(files)
   const manifest = { format: 1, revision, engine, faf: 3840, scenarios, files }
   assert.equal(digest(json(manifest)), expected.manifest, 'Wrong installation manifest')
@@ -222,10 +259,7 @@ function match(path, entry) {
 
 function inspect(root, entries, used) {
   const files = new Map(entries.map(f => [f.path, f]))
-  const dirs = new Set()
-  for (const file of files.keys()) {
-    for (let i = file.indexOf('/'); i >= 0; i = file.indexOf('/', i + 1)) dirs.add(file.slice(0, i))
-  }
+  const dirs = directories(files.keys())
   let log = false
   function visit(dir, prefix) {
     plain(dir, 'directory')

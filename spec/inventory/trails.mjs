@@ -30,7 +30,7 @@ const t79 = [
   'short-readers', 'short-reports', 'short-samples', 'statuses', 'unresolved', 'warnings',
 ]
 
-export function reviewedTrails(read) {
+export function reviewedTrails(read, edition) {
   const checked = new Map()
   function review(prefix, names, pin, label) {
     const evidence = names.map(name => {
@@ -48,5 +48,9 @@ export function reviewedTrails(read) {
     review(prefix + '-', files.map(file => file.slice(0, -4)), pin, series + ' evidence for ' + field)
   }
   review('T79/', t79, 'e450d0ee42c745521a398636accd15b07441851488b383079cea909622c42b53', 'T79 evidence for a29')
+  if (edition === 'sim-33') {
+    review('D11/', ['captures','measurements','textures-extra','textures-promotions'],
+      '8fab97aedcb9ed5c300badb769100916b785eb443f767e753cfd922e388bccb8', 'D11 desktop evidence')
+  }
   return source => checked.get(source) ?? read(source)
 }

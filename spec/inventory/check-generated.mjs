@@ -1,6 +1,7 @@
 import { closeSync, lstatSync, openSync, readFileSync, readSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { compile } from './catalog.mjs'
+import { selection } from './edition.mjs'
 import { checkedPath, requireFact as check } from './tables.mjs'
 import { checkDds } from './generated-dds.mjs'
 import { checkSca, checkScm } from './generated-models.mjs'
@@ -86,15 +87,15 @@ export function checkGenerated(root, { files, retained }, exclude = []) {
 
 if (import.meta.main) {
   try {
-    const [root, ...args] = process.argv.slice(2)
-    const usage = 'Usage: node check-generated.mjs CONTENT [--exclude-root NAME]...'
+    const { edition, args: [root, ...args] } = selection(process.argv.slice(2))
+    const usage = 'Usage: node check-generated.mjs [--edition sim-32|sim-33] CONTENT [--exclude-root NAME]...'
     check(root && !root.startsWith('--') && args.length % 2 === 0, usage)
     const exclude = []
     for (let i = 0; i < args.length; i += 2) {
       check(args[i] === '--exclude-root', usage)
       exclude.push(args[i + 1])
     }
-    const result = checkGenerated(root, compile(), exclude)
+    const result = checkGenerated(root, compile(undefined, edition), exclude)
     console.log(JSON.stringify(result, null, 2))
     if (result.issues.length) process.exitCode = 1
   } catch (error) {

@@ -5,3 +5,43 @@ The first combined reconstruction received a brief with `forms/current.txt` set 
 For later checks support the original three arguments, followed optionally by `--edition sim-24`. With no override take the current design edition declared in the brief. An override must be a canonical `sim-N` label from 24 through the current edition inclusive. Read the selected cumulative table only. Reject traversal, unknown options, trailing arguments, empty values, noncanonical numbers, a missing change table or a change of family counts. Preserve every other input, including the map and paint programs. Apply the same [assembly rules](contract.md), exact staged checks and publication conditions to either selection.
 
 The assessor's [native pair test](native.md) is pinned to sim-24. Only output from that exact design set may be used for it. A change accepted by the independent encoder is different from an independently reviewed design or another native test. Compare the current generated files to the corresponding release manifest separately. Never update an earlier result table in place.
+
+## Select the sim-33 supplement
+
+The [D11 edition](../paint/d11/edition.md) is an explicit exception to
+the model range. The independent writer accepts a trailing
+`--edition sim-33` on the sim-32 brief with its three extra paint
+inputs. It must still select the sim-32 model changes. The desktop
+and LAN commands take the edition **before** the mode. Only that
+selection needs the [additional table](sim-33-additions.tsv).
+
+Start with the pinned sim-32 generated rows in their original
+spelling. Keep their references. Add exactly 19 strictly increasing
+lowercase DDS paths under `content/textures`, `content/env` or
+`content/units`. Allow ASCII letters, digits, hyphens and underscores
+in directory names and filename stems. Keep the desktop's component
+rules. Compare paths case insensitively. A file cannot replace an
+existing file or directory, or appear below a file. Require canonical
+positive decimal byte counts that fit in a JavaScript safe integer,
+and 64 lowercase hexadecimal digits for each SHA-256. Reject missing
+or modified inputs before admitting a candidate. Use the additions
+table as the source reference for the new rows only. Sort by path.
+Assign `reproduction-sim-33` to generated entries. Preserve all
+external entries and scenarios. Pin the table, complete ledger and
+installation manifest separately.
+
+## Trial selection
+
+Accept one optional leading `--edition sim-32` or
+`--edition sim-33` on the production package and single-plan
+trial commands. With no edition, retain sim-32. Preserve the
+Atlas batch command's existing trailing option and add sim-33
+for batches 1 through 8 only. Keep the default and both lead
+controls on sim-26. Use the [sim-33 production manifest](../paint/d11/edition.json)
+only for that selection. Reject unknown, duplicate and misplaced
+selectors before any output or native process.
+
+The historical reproduction trial is still pinned to sim-24.
+Reject **any** edition flag there, even an explicit sim-32.
+A caller must not receive a sim-24 receipt after asking to test
+another edition. Qualify a newer standalone pair separately.

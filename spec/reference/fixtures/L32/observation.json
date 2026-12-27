@@ -1,0 +1,186 @@
+{
+  "trial": "L32",
+  "recording": "67ff734192446157b04d24e7a3b5fb884a16c71d140889c272477b16849dff29",
+  "roles": [
+    {
+      "profile": "reference",
+      "files": {
+        "log": "4815facb544ff4c28ded5acfc4f3c8ac3c96c27fa75b7edad78dd1ef07500cf6",
+        "trace": "91ecf7d6e21a5b1e8351b77750de7c4be678bf6ecef73ec8c79a40d9e8382fda",
+        "helper": "a2e63866de0366f141382176fd7f17e1970ee5cd2b98a1a4ce45e162ab0a0fb3",
+        "secondary": "ea8c756ae1a8a1978d7f710642a511569a9176151b012c73a66ea9008c81ed19"
+      },
+      "exit": 0,
+      "helperBytes": 615723,
+      "identicalReads": 2,
+      "parentAlive": true,
+      "events": 6,
+      "sequence": "f605cb7cde0f216f460d0235adc983cef3a39b7b9b0e8a565cbf349461a8f1d6",
+      "log": {
+        "warnings": 13,
+        "tracebacks": 1,
+        "receiverInterrupt": 0,
+        "faults": 0,
+        "results": 6
+      },
+      "helper": {
+        "groups": 614,
+        "stems": 114,
+        "failed": 2456,
+        "paths": 456,
+        "repeated": 2000,
+        "repeatedPaths": 372,
+        "max": 87,
+        "states": {
+          "rest": 614,
+          "selected": 614,
+          "over": 614,
+          "selected over": 614
+        },
+        "warnings": 8,
+        "terminal": 1
+      },
+      "traces": {
+        "unmatched": 0,
+        "partial": false,
+        "primary": {
+          "counts": {
+            "stat": 456,
+            "map": 456,
+            "read": 0,
+            "open": 0
+          },
+          "additional": 6,
+          "extraStat": 0,
+          "paths": 11785,
+          "operations": 31688,
+          "recording": 1,
+          "fields": 3,
+          "data": 12517,
+          "stats": 12907,
+          "listed": 6264,
+          "mark": "010"
+        },
+        "secondary": {
+          "counts": {
+            "stat": 456,
+            "map": 0,
+            "read": 0,
+            "open": 0
+          },
+          "additional": 0,
+          "extraStat": 0,
+          "paths": 9735,
+          "operations": 25085,
+          "recording": 1,
+          "fields": 3,
+          "data": 9692,
+          "stats": 10613,
+          "listed": 4780
+        }
+      }
+    },
+    {
+      "profile": "candidate",
+      "files": {
+        "log": "da59de2c424ad28e4fcfdb12178bc188a507aa3d66e421dc8a3d90ec5040eaea",
+        "trace": "b9f3cf8b6be2993d15a58d3218fc02cf0fce66997c13ffaf7fedcc821868e22b",
+        "helper": "5e77fe82338878a1e7a85782c8f468b6c79181f534a27339849b3427c65ad45b",
+        "secondary": "bddfb02c73b9d20f0581f0c172895fc07799757ab09dc083edd6c3026eb0dd79"
+      },
+      "exit": 0,
+      "helperBytes": 614759,
+      "identicalReads": 2,
+      "parentAlive": true,
+      "events": 6,
+      "sequence": "f605cb7cde0f216f460d0235adc983cef3a39b7b9b0e8a565cbf349461a8f1d6",
+      "log": {
+        "warnings": 13,
+        "tracebacks": 1,
+        "receiverInterrupt": 0,
+        "faults": 0,
+        "results": 6
+      },
+      "helper": {
+        "groups": 614,
+        "stems": 114,
+        "failed": 2456,
+        "paths": 456,
+        "repeated": 2000,
+        "repeatedPaths": 372,
+        "max": 87,
+        "states": {
+          "rest": 614,
+          "selected": 614,
+          "over": 614,
+          "selected over": 614
+        },
+        "warnings": 8,
+        "terminal": 1
+      },
+      "traces": {
+        "unmatched": 0,
+        "partial": false,
+        "primary": {
+          "counts": {
+            "stat": 456,
+            "map": 456,
+            "read": 0,
+            "open": 0
+          },
+          "additional": 6,
+          "extraStat": 0,
+          "paths": 11767,
+          "operations": 31594,
+          "recording": 1,
+          "fields": 3,
+          "data": 12484,
+          "stats": 12889,
+          "listed": 6221,
+          "mark": "010"
+        },
+        "secondary": {
+          "counts": {
+            "stat": 456,
+            "map": 0,
+            "read": 0,
+            "open": 0
+          },
+          "additional": 0,
+          "extraStat": 0,
+          "paths": 9730,
+          "operations": 25054,
+          "recording": 1,
+          "fields": 3,
+          "data": 9677,
+          "stats": 10607,
+          "listed": 4770
+        }
+      }
+    }
+  ],
+  "comparison": {
+    "parent": {
+      "icons": 462,
+      "full": {
+        "equal": 7531,
+        "leftOnly": 19,
+        "rightOnly": 1,
+        "providerOnly": 4235,
+        "operationsOnly": 0,
+        "both": 0
+      }
+    },
+    "helper": {
+      "icons": 456,
+      "full": {
+        "equal": 6429,
+        "leftOnly": 5,
+        "rightOnly": 0,
+        "providerOnly": 3298,
+        "operationsOnly": 2,
+        "both": 1
+      }
+    }
+  }
+}

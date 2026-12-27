@@ -1,0 +1,15 @@
+case	role	exit	states	checks	packets	entries	samples	preference	version	ready
+q183	live	0	361	8	-	-	-	59	65	70
+q183	reference	0	377	8	379	1493	0	54	60	63
+q183	reference-observed	0	377	8	379	1493	351	54	60	63
+q183	empty	0	377	8	379	1493	0	55	61	64
+q183	empty-observed	0	377	8	380	1495	351	55	61	64
+q183	child	1	377	8	380	1495	0	55	61	64
+q183	child-observed	1	377	8	380	1495	351	55	61	64
+q182	live	0	361	8	-	-	-	59	65	70
+q182	reference	0	375	8	377	1489	0	54	60	63
+q182	reference-observed	0	375	8	378	1491	351	54	60	63
+q182	empty	0	375	8	378	1491	0	55	61	64
+q182	empty-observed	0	375	8	378	1491	351	55	61	64
+q182	child	0	375	8	377	1489	0	55	61	64
+q182	child-observed	0	375	8	378	1491	351	55	61	64

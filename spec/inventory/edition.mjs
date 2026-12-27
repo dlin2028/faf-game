@@ -56,3 +56,26 @@ export const expected = {
   names: 1501, misses: 155, childSlots: 655, childModels: 40, childTargets: 61,
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
+
+export function profile(name = 'sim-32') {
+  if (name === 'sim-32') return { name, desktop, expected, sha256 }
+  if (name === 'sim-33') return {
+    name,
+    desktop: [...desktop, ['D11', 5, 19, 2]],
+    expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
+    sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
+  }
+  throw new Error('Expected sim-32 or sim-33')
+}
+
+export function selection(input) {
+  const args = input.slice()
+  let name = 'sim-32'
+  if (args[0] === '--edition') {
+    args.shift()
+    if (!args.length) throw new Error('Missing edition')
+    name = args.shift()
+  }
+  if (args.includes('--edition')) throw new Error('Expected a single leading edition')
+  return { edition: profile(name).name, args }
+}

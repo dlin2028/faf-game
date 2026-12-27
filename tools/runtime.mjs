@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
+import { profile } from "../spec/inventory/edition.mjs"
 import { records } from "../spec/reference/audit.mjs"
 import { checkedFile, distinct, fileMatches, requireFact } from "./files.mjs"
 
@@ -7,7 +8,8 @@ export const project = resolve(import.meta.dirname,"..")
 export const reference = join(project,"spec/reference")
 export const engineCommit = "3478e1617c8d20e97d5ec1789c58b70ebf759406"
 export const gameRevision = 3840
-export const textureSets = ["D04","D05","D06","D07","D08","D09","D10"]
+export const selectedTextures = edition => profile(edition).desktop.map(([tag])=>tag)
+export const textureSets = selectedTextures()
 const order = ["effects","env","etc","loc","lua","meshes","projectiles","textures","units"]
 
 export const readTable = file => records(readFileSync(checkedFile(reference,file + ".tsv"),"utf8"),file)
@@ -67,10 +69,11 @@ export function validateScenarios(scenarios) {
 
 export const prop = "props/defaultwreckage/defaultwreckage_prop.bp"
 
-export function requiredContent(scenarios) {
+export function requiredContent(scenarios, edition) {
+  const sets = selectedTextures(edition)
   const entries = [{path:"content/"+prop,source:"prop",reference:"content/"+prop}]
   for (const [key,tables] of [
-    ["textures",["texture-dimensions",...textureSets.map(id=>"fixtures/"+id+"/textures-extra")]],
+    ["textures",["texture-dimensions",...sets.map(id=>"fixtures/"+id+"/textures-extra")]],
     ["models",["model-limits","model-presence","fixtures/D07/models-extra","fixtures/D07/move-extra",
       "fixtures/T23/models-extra","fixtures/T40/models-extra","fixtures/T47/models-extra","animation-timing","animation-presence","fixtures/T23/animation-timing"]]
   ]) {

@@ -1,0 +1,70 @@
+{
+  "study": "T98",
+  "status": "predictions-only",
+  "prior": {
+    "method": "../T96/METHOD.md",
+    "sha256LF": "fe5138c49b4dbdd1350ba67391ce6257bf4a3be94be459ad017aad340169c3cc",
+    "faf": 3840,
+    "edition": "sim-32",
+    "scfaRe": "3478e1617c8d20e97d5ec1789c58b70ebf759406"
+  },
+  "rolesInOrder": ["sampled-server", "clean-reader", "sampled-reader"],
+  "liveBeatsInclusive": [0, 32],
+  "checkBeats": [0],
+  "readerFocus": -1,
+  "army": 0,
+  "speed": 10,
+  "stepWorld": 0.00000762939453125,
+  "ticks": [8, 9, 10, 11, 12, 13, 14, 15],
+  "parent": ["self", "owner", "owner", "owner", "owner", "self", "self", "self"],
+  "railBaseX": [103, 99, 97, 97, 97, 97, 101, 101],
+  "cargoBaseX": [120, 95, 93, 93, 93, 93, 93, 93],
+  "cargoY": 16,
+  "cargoZ": [80, 76, 76, 76, 76, 76, 76, 76],
+  "spurLastX": 7,
+  "casesInOrder": [
+    {
+      "id": "DB", "target": "dock", "slot": 5, "railLastX": 7,
+      "railStepsFromBase": [0, 0, 0, 0, 0, 0, 0, 0],
+      "cargoStepsFromBase": [0, 0, 0, 0, 0, 0, 0, 0]
+    },
+    {
+      "id": "PB", "target": "plain", "slot": 6, "railLastX": 7,
+      "railStepsFromBase": [0, 0, 0, 0, 0, 0, 0, 0],
+      "cargoStepsFromBase": [0, -1, -1, -1, -1, -1, -1, -1]
+    },
+    {
+      "id": "DF", "target": "dock", "slot": 5, "railLastX": 7.00000762939453125,
+      "railStepsFromBase": [0, 0, -1, -1, -1, -1, 0, 0],
+      "cargoStepsFromBase": [0, 0, -1, -1, -1, -1, -1, -1]
+    },
+    {
+      "id": "PF", "target": "plain", "slot": 6, "railLastX": 7.00000762939453125,
+      "railStepsFromBase": [0, 0, -1, -1, -1, -1, 0, 0],
+      "cargoStepsFromBase": [0, -1, -2, -2, -2, -2, -2, -2]
+    }
+  ],
+  "holdUntilBasePairPasses": ["DF", "PF"],
+  "predictedChangedBeatsInclusiveByPair": {
+    "DB-PB": [8, 32],
+    "DB-DF": [9, 32],
+    "DF-PF": [8, 32],
+    "PB-PF": [9, 32],
+    "DB-PF": [8, 32],
+    "PB-DF": [8, 8]
+  },
+  "scoreLastSeparately": "PB-DF",
+  "lanes": ["state", "packet", "ordered-entry"],
+  "separateFalsifier": {
+    "status": "outside-primary-series",
+    "motion": "base",
+    "owner": ["zkt9801", 56, 16, 80],
+    "parcel": ["zkt9802", 72, 16, 80],
+    "stepWorld": 0.000003814697265625,
+    "localEWorld": 0.00000286102294921875,
+    "cargoBaseX": [72, 47, 45, 45, 45, 45, 45, 45],
+    "dockStepsFromBase": [0, -3, -3, -3, -3, -3, -3, -3],
+    "plainStepsFromBase": [0, -2, -2, -2, -2, -2, -2, -2],
+    "plainMinusDockStepsAfterAttachment": 1
+  }
+}

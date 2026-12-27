@@ -1,4 +1,4 @@
-import { base, desktop, measurements } from './edition.mjs'
+import { base, desktop as original, measurements } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -6,7 +6,7 @@ const cursor = '/textures/ui/common/game/cursors/'
 const counts = 'vpath provider stat map read open'
 const aggregate = 'vpath provider operations seen_on data_on'
 
-function traceAccess(table) {
+function traceAccess(table, desktop) {
   const evidence = new Map()
   function record(row, tag, data, seat = '') {
     const { vpath, provider, at } = row
@@ -45,17 +45,19 @@ function traceAccess(table) {
   }
 
   for (const [tag, seats] of desktop) {
-    if (tag === 'D10') {
-      const captures = table('fixtures/D10/captures.tsv',
-        'seat mode capture side operations paths data_paths delta_paths recording_sha256', seats)
-      const deltas = table('fixtures/D10/measurements.tsv', 'seat ' + counts)
+    if (tag === 'D10' || tag === 'D11') {
+      const fields = tag === 'D10'
+        ? 'seat mode capture side operations paths data_paths delta_paths recording_sha256'
+        : 'seat mode side recording_sha256 operations paths data_paths delta_paths trace_rows trace_positive warnings trace_sha256 log_sha256'
+      const captures = table(`fixtures/${tag}/captures.tsv`, fields, seats)
+      const deltas = table(`fixtures/${tag}/measurements.tsv`, 'seat ' + counts)
       for (const row of deltas) {
         uint(row.seat, row.at, 1, seats)
         trace(row, tag, row.seat)
       }
       for (const [i, row] of captures.entries()) {
         requireFact(+row.seat === i + 1 && uint(row.delta_paths, row.at) === deltas.filter(d => d.seat === row.seat).length,
-          `${row.at} inconsistent D10 capture`)
+          `${row.at} inconsistent ${tag} capture`)
       }
     } else {
       for (let seat = 1; seat <= seats; seat++) {
@@ -116,7 +118,7 @@ function projectileReads(table, recording, tag, provider, suffixes, previous) {
   return cases.values()
 }
 
-function textures(table, evidence) {
+function textures(table, evidence, desktop) {
   const files = new Map()
   for (const [tag, , added, promoted] of [['base', 0, 3046, 0], ...desktop]) {
     const source = tag === 'base' ? 'texture-dimensions.tsv' : `fixtures/${tag}/textures-extra.tsv`
@@ -203,9 +205,9 @@ function models(table, files, evidence) {
   }
 }
 
-export function resources(table) {
-  const evidence = traceAccess(table)
-  const files = textures(table, evidence)
+export function resources(table, desktop = original) {
+  const evidence = traceAccess(table, desktop)
+  const files = textures(table, evidence, desktop)
   models(table, files, evidence)
   const source = 'fixtures/T02/registry.tsv'
   const registry = table(source, 'ordinal class identifier', 5334)

@@ -8,16 +8,15 @@ Write the exact fixture and admission criteria before running it.
 
 ## 1. What do the original multiplayer maps supply?
 
-**M1 · Can a desktop replay qualify without the recorded warnings?**
-[Both local roles](reference/fixtures/L30/findings.md) reproduced
-the earlier [reader results](reference/fixtures/L29/findings.md)
-with one original field. One preflight missed a texture fault.
-Separate missing required textures, optional probes with a valid
-fallback and receiver timing. [T93](reference/fixtures/T93/README.md) established positive use
-for [D11](reference/fixtures/D11/README.md). Test the affected recordings on an isolated
-candidate with unchanged simulation inputs. Predict the same results,
-no missing required texture and no new fault. Stop before a live game
-on an unresolved preflight. Check every log with a second parser.
+**M1 · Does the live alert require a separate image?**
+[L31](reference/fixtures/L31/findings.md) qualified the observed menu
+and two recordings on sim-33. [L32](reference/fixtures/L32/findings.md)
+isolates a shared helper symptom. Neither measures the live energy
+alert. Distinguish a successful fallback, missing image and absence
+of a request on a private local control. Require a visible alert or
+specific positive operation before interpreting silence. Check
+receiver timing separately. Stop before a new mixed game on an
+unresolved preflight.
 
 **M2 · Does the map-only result transfer?** The [T89 survey](reference/fixtures/T89/survey.md)
 reproduced the predicted onset and count for every start. The five
@@ -25,14 +24,14 @@ reproduced the predicted onset and count for every start. The five
 the effect on this build. A new seed, roster or authored site is
 still an independent test. Start with M2a.
 
-**M2a · Does the removal effect transfer to another beat?**
-[T97](reference/fixtures/T97/findings.md) separated a removal at 250
-from a credit or idle beat. Shift the queue by 50 ticks while keeping
-the split fixed. Predict a single changed check at 300 if sampling the
-removal matters, at 250 if the earlier timing is special. Reserve an
-adjacent credit phase. Check for equality of work, stores, child
-lifetimes and commands relative to the order. Stop on any changed
-control or extra difference. Never recover original arrangements.
+**M2a · Is the removal rule specific to two ordinals?**
+[T99](reference/fixtures/T99/findings.md) moved the unequal check
+to 300. Both payment readers agreed. In a separate protocol an
+order at 180 would sample removal 12 at 300. Predict one mismatch
+there under the general rule and none under a rule limited to
+removals 10 and 11. Require equal stores, actions and child keys
+aligned to the order. Stop on a failed control or extra difference.
+Never recover original arrangements.
 
 **M3 · What does the initial state measure?**
 [T92](reference/fixtures/T92/findings.md) separates a remote water
@@ -50,8 +49,8 @@ reconstruction.
 
 **D1 · Does the consumer select which rounding reaches play?**
 [T96](reference/fixtures/T96/findings.md) confirmed transfer on a
-moving fork, including the held change. Take a fresh control and
-switch only the consumer to the plain path. Predict one additional
+moving fork, including the held change. Use [T98](reference/fixtures/T98/METHOD.md) to switch only the consumer
+to the plain path. Predict one additional
 negative step at the attachment and after release. A changed owner,
 mixed timing or altered recording keys invalidates the comparison.
 Check every published entry against the observed ID using
@@ -80,12 +79,15 @@ are required even with complete reports. Stop on a gameplay change
 or failed admission. Keep the independent raw scanner as a second
 check. No release or peer protocol change follows from this test.
 
-**R2 · Version or nondeterminism.** [T81](reference/fixtures/T81/findings.md)
-separated equality during playback from sensitivity to the edition.
-Compare T86 with T81. Check the first changed scheduled beat and the
-size prediction independently. Preserve every exception. Stop on
-an unequal setup or absent outcome. Repeat the earliest case in
-isolation on both editions to distinguish scheduling from content.
+**R2 · What changed A29?** [T86](reference/fixtures/T86/findings.md)
+confirmed the size prediction and one first difference at 14,400.
+[T100](reference/fixtures/T100/method.md) tests whether earlier
+requests ran. [T101](reference/fixtures/T101/method.md) separates
+carrier and effect files on the same input. Predict the final 50
+states and check before opening them. Stop on drift, a third path
+or a missed prediction. Test any isolated file in reverse.
+Keep [T102](reference/fixtures/T102/method.md) separate. Its A16
+recordings compare two forms of sim-33 on a different field.
 
 **R3 · Option interactions.** Let the T67 assessor finish the frozen
 pair schedule. Separate repeated setup or script failures from

@@ -71,6 +71,10 @@ function source(root, name) {
   return path
 }
 
+function load(root, name) {
+  return import(pathToFileURL(source(root, name + '.mjs')))
+}
+
 function read(root, name) {
   const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true })
     .decode(readFileSync(source(root, name))).replaceAll('\r\n', '\n')
@@ -167,15 +171,97 @@ export function selectEdition(current, options) {
     return n
   }
   const max = number(current)
+  assert.ok(max <= 32, 'Expected a model edition through sim-32')
   if (!options.length) return current
   assert.equal(options.length, 2)
   assert.equal(options[0], '--edition')
-  assert.ok(number(options[1]) <= max)
+  assert.ok(number(options[1]) <= max || (current === 'sim-32' && options[1] === 'sim-33'))
   return options[1]
 }
 
+const d11Source = 'fixtures/D11/textures-extra.tsv'
+const d11Promotions = 'fixtures/D11/textures-promotions.tsv'
+const d11 = new Map()
+function design(stem, w, h, levels, format, bytes) {
+  d11.set(stem + '.dds', { w, h, levels, format, bytes })
+}
+const ui = '/textures/ui/common/'
+const menu = ui + 'scx_menu/'
+const unit = '/units/urb5101/urb5101_'
+design('/env/common/splats/scorch_010_albedo', 128, 128, 8, 'DXT5', 22000)
+design(ui + 'faction_icon-lg/cybran_ico', 60, 60, 1, 'DXT5', 3728)
+for (const n of ['02', '04', '05']) {
+  design(ui + 'menus02/background-paint' + n + '_bmp', 1024, 768,
+    n === '02' ? 11 : 1, 'DXT5', n === '02' ? 1048752 : 786560)
+}
+design(menu + 'gameselect/map-panel-glow_bmp', 260, 260, 1, 'DXT5', 67728)
+for (const glow of ['glow-', '']) {
+  for (const corner of ['ll', 'lr', 'ul', 'ur']) {
+    design(menu + 'panel-brackets/bracket-' + glow + corner + '_bmp', 120, 180, 1, 'DXT5', 21728)
+  }
+}
+design(unit + 'lod1_albedo', 64, 64, 7, 'DXT1', 2872)
+design(unit + 'lod1_specteam', 64, 64, 7, 'DXT3', 5616)
+for (const id of ['urc1101', 'urc1301', 'urc1401']) {
+  design('/units/' + id + '/' + id + '_lod1_specteam', 256, 256, 9, 'DXT3', 87536)
+}
+
+export function extendImages(images, extra, promotions) {
+  const rows = new Map(images.map(row => [row.path, row]))
+  assert.equal(rows.size, images.length, 'Duplicate parent image')
+  const changes = [
+    [unit + 'albedo.dds', 256, 9, 'DXT1'],
+    [unit + 'normalsts.dds', 512, 10, 'DXT5'],
+  ]
+  assert.equal(promotions, ['vpath\tprevious_role\trole\tseats',
+    ...changes.map(([path]) => path + '\tstat\tload\t1,2')].join('\n'), 'Invalid D11 promotions')
+  for (const [path, side, levels, format] of changes) {
+    const row = rows.get(path)
+    assert(row && row.role === 'stat' && row.source === 'texture-dimensions.tsv' &&
+      row.w === side && row.h === side && row.levels === levels && row.format === format,
+      'Invalid D11 parent ' + path)
+    rows.set(path, { ...row, role: 'load' })
+  }
+
+  const lines = extra.split('\n')
+  assert.equal(lines[0], 'vpath\trole\twidth\theight\tmip_count\tformat')
+  assert.equal(lines.length, 20, 'Expected 19 D11 additions')
+  let index = 1
+  for (const [path, { w, h, levels, format }] of d11) {
+    assert.equal(lines[index++], [path, 'load', w, h, levels, format].join('\t'),
+      'Invalid D11 row for ' + path)
+    assert(!rows.has(path), 'D11 overwrites ' + path)
+    const name = path.slice(path.lastIndexOf('/') + 1, -4)
+    rows.set(path, { path, name, role: 'load', w, h, levels, format, source: d11Source })
+  }
+  assert.equal(rows.size, images.length + 19)
+  return [...rows.keys()].sort().map(path => rows.get(path))
+}
+
+export async function imageJobs(root, edition) {
+  const { parseInventory, Raster, encodeDDS } = await load(root, 'paint/reproduction/reproduce')
+  const { draw } = await load(root, 'paint/art/illustrations')
+  let images = parseInventory(read(root, 'paint/images.tsv'))
+  assert.equal(images.length, 3535)
+  let tidewatch
+  if (edition === 'sim-33') {
+    images = extendImages(images, read(root, d11Source), read(root, d11Promotions))
+    tidewatch = await load(root, 'paint/d11/tidewatch')
+  }
+  return images.map(row => {
+    assert(/^\/(effects|env|meshes|projectiles|textures|units)\//.test(row.path), 'Invalid picture path')
+    checkName(row.source)
+    const addition = tidewatch && d11.get(row.path)
+    const render = addition ? tidewatch.draw : draw
+    return ['content' + row.path, () => {
+      const bytes = encodeDDS(row, render(row, Raster))
+      if (addition) assert.equal(bytes.length, addition.bytes, row.path)
+      return bytes
+    }]
+  })
+}
+
 async function plan(root, options) {
-  const load = name => import(pathToFileURL(source(root, name + '.mjs')))
   for (const name of ['atlas/catalog.tsv', 'atlas/palettes.tsv', 'atlas/desktop/relay.tsv',
     'atlas/desktop/terrain.json', 'reference/scenario-duel.json']) source(root, name)
   for (const name of ['atlas/reproduction/common.mjs', 'paint/art/illustrations.mjs']) {
@@ -184,7 +270,7 @@ async function plan(root, options) {
       if (file.endsWith('.mjs')) requirePlain(join(dir, file), false)
     }
   }
-  const atlas = name => load('atlas/reproduction/' + name)
+  const atlas = name => load(root, 'atlas/reproduction/' + name)
   const { fields, constants, duelLayout } = await atlas('common')
   const { relayLayout } = await atlas('relay')
   const { atlasLayout } = await atlas('atlas')
@@ -217,10 +303,11 @@ async function plan(root, options) {
   }
   assert.equal(jobs.length, 1037)
 
-  const { encodeMesh, encodeClip } = await load('forms/reproduction/reproduce')
+  const { encodeMesh, encodeClip } = await load(root, 'forms/reproduction/reproduce')
   const edition = selectEdition(read(root, 'forms/current.txt'), options)
+  const models = edition === 'sim-33' ? 'sim-32' : edition
   const [meshes, clips] = overlay(read(root, 'forms/meshes.jsonl'), read(root, 'forms/clips.jsonl'),
-    read(root, 'forms/' + edition + '/changes.jsonl'))
+    read(root, 'forms/' + models + '/changes.jsonl'))
   assert.equal(meshes.length, 1436)
   assert.equal(clips.length, 266)
   for (const [lines, encode, type] of [[meshes, encodeMesh, 'meshes'], [clips, encodeClip, 'clips']]) {
@@ -231,20 +318,12 @@ async function plan(root, options) {
     }
   }
 
-  const { parseInventory, Raster, encodeDDS } = await load('paint/reproduction/reproduce')
-  const { draw } = await load('paint/art/illustrations')
-  const images = parseInventory(read(root, 'paint/images.tsv'))
-  assert.equal(images.length, 3535)
-  for (const row of images) {
-    assert(/^\/(effects|env|meshes|projectiles|textures|units)\//.test(row.path), 'Invalid picture path')
-    checkName(row.source)
-    jobs.push(['content' + row.path, () => encodeDDS(row, draw(row, Raster))])
-  }
+  jobs.push(...await imageJobs(root, edition))
   const init = mount(read(root, 'reference/runtime-inputs.tsv'))
   jobs.push(['content/props/defaultwreckage/defaultwreckage_prop.bp', () => wreckage])
   jobs.push(['init.lua', () => init])
-  assert.equal(jobs.length, 6276)
-  return jobs
+  assert.equal(jobs.length, edition === 'sim-33' ? 6295 : 6276)
+  return { jobs, expectedBytes: edition === 'sim-33' ? 2667240233 : undefined }
 }
 
 export function validate(jobs) {
@@ -297,18 +376,21 @@ export function inspect(root) {
   return ledgerText(records)
 }
 
-export function publish(jobs, output, ledger) {
+export function publish(jobs, output, ledger, expectedBytes) {
   const dirs = validate(jobs)
   using stage = mkdtempDisposableSync(join(dirname(output), '.provider-'))
   for (const dir of dirs) mkdirSync(join(stage.path, dir))
   const records = new Map()
+  let total = 0
   jobs.reverse()
   while (jobs.length) {
     const [name, render] = jobs.pop()
     const bytes = render()
+    total += Buffer.byteLength(bytes)
     records.set(name, record(bytes))
     writeFileSync(join(stage.path, name), bytes, { flag: 'wx' })
   }
+  if (expectedBytes !== undefined) assert.equal(total, expectedBytes, 'Unexpected provider size')
   const text = ledgerText(records)
   assert(inspect(stage.path) === text, 'Staged files differ from generated bytes')
   absent(ledger)
@@ -320,7 +402,8 @@ export function publish(jobs, output, ledger) {
 
 if (import.meta.main) {
   assert([5, 7].includes(process.argv.length),
-    'Usage node assemble.mjs <brief> <new folder> <new external TSV> [--edition sim-24]')
+    'Usage node assemble.mjs <brief> <new folder> <new external TSV> [--edition sim-N]')
   const [root, output, ledger] = destinations(...process.argv.slice(2, 5))
-  publish(await plan(root, process.argv.slice(5)), output, ledger)
+  const { jobs, expectedBytes } = await plan(root, process.argv.slice(5))
+  publish(jobs, output, ledger, expectedBytes)
 }

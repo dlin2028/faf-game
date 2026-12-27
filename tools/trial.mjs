@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path'
 import { checkedFile, fileMatches, freshDirectory, hashFile, requireFact } from './files.mjs'
 import { generators, recheck, verify } from './package.mjs'
 import { project } from './runtime.mjs'
+import { selection } from '../spec/inventory/edition.mjs'
 import { auditAccess, auditRegistry } from './access.mjs'
 import { diagnosePlayback, validateTrial, verifyResultBoundary } from './evidence.mjs'
 import { matchPlan } from './match.mjs'
@@ -32,7 +33,7 @@ function checkTimeout(timeoutSeconds) {
 }
 
 export function parseArgs(input) {
-  const args = input.slice()
+  const { edition, args } = selection(input)
   const options = new Map()
   while (args.at(-1)==='--outcomes' || ['--lead-ms','--timeout-seconds'].includes(args.at(-2))) {
     if (args.at(-1)==='--outcomes') {
@@ -50,10 +51,10 @@ export function parseArgs(input) {
   checkTimeout(timeoutSeconds)
   checkLead(leadMs)
   requireFact((args.length === 2 || args.length === 3) && args.every(x=>x && !x.startsWith('-')),
-    'Use node tools/trial.mjs <installation> <new-run-folder> [plan.json] [--lead-ms N] [--timeout-seconds N] [--outcomes]')
+    'Use node tools/trial.mjs [--edition sim-32|sim-33] <installation> <new-run-folder> [plan.json] [--lead-ms N] [--timeout-seconds N] [--outcomes]')
   const [root,output,plan] = args
   return {root:resolve(root),output:resolve(output),plan:plan ? JSON.parse(readFileSync(plan,'utf8')) : [{}],
-    leadMs, timeoutSeconds,...(options.has('--outcomes')?{measure:true}:{})}
+    leadMs, timeoutSeconds,...(input[0] === '--edition'?{edition}:{}),...(options.has('--outcomes')?{measure:true}:{})}
 }
 
 export function childEnv(dir,parents=process.env) {
@@ -198,11 +199,11 @@ function runPair(base,{request,match},{root,manifest,manifestSha256,toolDir,tool
   }
 }
 
-export async function runPlan({root,output,plan,leadMs,timeoutSeconds=defaultTimeout,measure=false}) {
+export async function runPlan({root,output,plan,leadMs,timeoutSeconds=defaultTimeout,measure=false,edition}) {
   requireFact(typeof measure==='boolean','Expected boolean measure option')
   checkTimeout(timeoutSeconds)
   checkLead(leadMs)
-  const recipe = await generators()
+  const recipe = await generators(edition)
   const cases = matchPlan(plan,recipe.scenarios)
   const run = prepareRun(root,output,plan,leadMs,timeoutSeconds)
   const {manifest:manifestSha256} = verify(root,recipe)
@@ -210,7 +211,8 @@ export async function runPlan({root,output,plan,leadMs,timeoutSeconds=defaultTim
   return executeTrials(run,cases,{root,manifest,manifestSha256,leadMs,timeoutSeconds,measure})
 }
 
-export async function runReproductionPlan({root,output,plan,leadMs,timeoutSeconds=defaultTimeout}) {
+export async function runReproductionPlan({root,output,plan,leadMs,timeoutSeconds=defaultTimeout,edition}) {
+  requireFact(edition === undefined, 'The historical reproduction trial is pinned to sim-24')
   checkTimeout(timeoutSeconds)
   checkLead(leadMs)
   const {verifyReconstruction} = await import('./reconstruction.mjs')
