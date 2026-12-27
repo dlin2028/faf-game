@@ -84,7 +84,7 @@ The commands below run from the directory containing this README. Use Node.js 24
 
 The build creates a new folder and includes the dependencies. Keep the installation together. To keep an existing build, pass the same fresh `-Output` path to build and verification. Verification against the current source is deliberately strict. Use the installed `Play.ps1 -Check` for an older folder.
 
-The default simulation edition is sim-32. To reproduce the historical package in `out\faf-game`, omit both `-LocalLauncher` and `-Output`. Use the same edition and launcher choices when verifying a build. The local profile changes only `Play.ps1` and `Play.cmd`. The [native negotiation profile](spec/changes/2026-12-27-launcher.md) is a separate sim-34 option for private adapter tests.
+The default simulation edition is sim-32. To reproduce the historical package in `out\faf-game`, omit both `-LocalLauncher` and `-Output`. Use the same edition and launcher choices when verifying a build. The local profile changes only `Play.ps1` and `Play.cmd`. For private adapter tests, use `-NativeLauncher` with either `-Edition sim-34` or `-Edition sim-36` for both build and verification. See [native negotiation](spec/changes/2026-12-27-launcher.md) and the [sim-36 profile](spec/changes/2026-12-27-native-36.md).
 
 The [sim-36 candidate](spec/reproduction/sim-36.md) gives the two aft XES0307 beams a shared support. It builds on [sim-35](spec/reproduction/sim-35.md), which separated all four firing points and turned the rear turret aft. To try sim-36, add `-Edition sim-36` to both build and verification commands and choose a fresh output folder. Keep earlier installations for their own recordings.
 

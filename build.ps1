@@ -16,7 +16,7 @@ $selection = @('--edition',$Edition)
 if ($LocalLauncher -and $NativeLauncher) { throw 'Select one launcher profile.' }
 if ($LocalLauncher) { $selection += '--local-launcher' }
 if ($NativeLauncher) {
-    if ($Edition -cne 'sim-34') { throw 'The native launcher requires -Edition sim-34.' }
+    if ($Edition -cnotin 'sim-34','sim-36') { throw 'The native launcher requires -Edition sim-34 or sim-36.' }
     $selection += '--native-launcher'
 }
 $node = (Get-Command node.exe -CommandType Application | Select-Object -First 1).Source

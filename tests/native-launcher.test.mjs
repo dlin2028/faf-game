@@ -3,6 +3,7 @@ import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { generators, packageSelection, playScript } from '../tools/package.mjs'
+import { edition as replayEdition } from '../tools/replay/selection.mjs'
 import { parseArgs } from '../tools/trial.mjs'
 
 const base = ['--edition', 'sim-34']
@@ -10,27 +11,44 @@ const flag = '--native-launcher'
 const install = ['build', 'target', 'engine', 'packages']
 const verify = ['verify', 'target']
 
-test('native launcher selection belongs only to the sim-34 package', async () => {
+test('only explicit sim-34 and sim-36 builds can use native negotiation', async () => {
   for (const args of [install, verify]) {
-    const source = Object.freeze([...base, flag, ...args])
-    assert.deepEqual(packageSelection(source), { edition: 'sim-34', nativeLauncher: true, localLauncher: false, args })
     assert.deepEqual(packageSelection(args), { edition: 'sim-32', nativeLauncher: false, localLauncher: false, args })
-    for (const edition of ['sim-32', 'sim-33', 'sim-34']) {
-      assert.deepEqual(packageSelection(['--edition', edition, ...args]),
+    for (const edition of ['sim-32', 'sim-33', 'sim-34', 'sim-35', 'sim-36']) {
+      const select = ['--edition', edition]
+      assert.deepEqual(packageSelection([...select, ...args]),
         { edition, nativeLauncher: false, localLauncher: false, args })
+      const source = Object.freeze([...select, flag, ...args])
+      if (edition === 'sim-34' || edition === 'sim-36') {
+        assert.deepEqual(packageSelection(source), { edition, nativeLauncher: true, localLauncher: false, args })
+      } else {
+        assert.throws(() => packageSelection(source))
+      }
+      for (const bad of [
+        [flag, ...select, ...args], [...select, flag, flag, ...args], [...select, ...args, flag],
+        [...select, flag, '--local-launcher', ...args], [...select, '--local-launcher', flag, ...args],
+      ]) assert.throws(() => packageSelection(bad))
     }
-    for (const bad of [
-      [flag, ...args], ['--edition', 'sim-33', flag, ...args],
-      ['--edition', 'sim-32', flag, ...args], [flag, ...base, ...args],
-      [...base, flag, flag, ...args], [...base, ...args, flag], [...base, 'build', flag, 'a', 'b'],
-    ]) assert.throws(() => packageSelection(bad))
+    assert.throws(() => packageSelection([flag, ...args]))
+    assert.throws(() => packageSelection(['--edition', 'SIM-36', flag, ...args]))
   }
-  for (const edition of ['sim-32', 'sim-33', undefined])
-    await assert.rejects(generators(edition, true))
-  for (const value of [null, 1, [], 'false']) await assert.rejects(generators('sim-34', value))
-  assert.equal((await generators('sim-34', true)).nativeLauncher, true)
-  assert.equal((await generators('sim-34')).nativeLauncher, false)
-  assert.throws(() => parseArgs([...base, flag, 'path', 'output']))
+  assert.throws(() => packageSelection([...base, 'build', flag, 'a', 'b']))
+  for (const edition of ['sim-32', 'sim-33', 'sim-35', undefined]) await assert.rejects(generators(edition, true))
+  for (const edition of ['sim-34', 'sim-36']) {
+    for (const value of [null, 1, [], 'false']) await assert.rejects(generators(edition, value))
+    await assert.rejects(generators(edition, true, true))
+    assert.equal((await generators(edition, true)).nativeLauncher, true)
+    assert.equal((await generators(edition)).nativeLauncher, false)
+    assert.throws(() => parseArgs(['--edition', edition, flag, 'path', 'output']))
+  }
+})
+
+test('the native recording comparator distinguishes both installation identities', () => {
+  const prior = '26fd00a99de5f0761ea61b5fb1ee3f777e4636a1019184e6a7d2129ad6c8b791'
+  const current = '742a8e7ed09c4f41cc271dba2e8b526a9ef99f4ca265deb2dd5e9bf6e45f66ad'
+  assert.deepEqual(replayEdition(prior), { build: 'sim-34', launcher: 'Native negotiation' })
+  assert.deepEqual(replayEdition(current), { build: 'sim-36', launcher: 'Native negotiation' })
+  assert.throws(() => replayEdition(current.slice(0, -1) + '0'))
 })
 
 test('historical packages keep the original launcher and reject source drift', () => {
