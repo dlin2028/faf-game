@@ -17,20 +17,23 @@ function count(token,min=0,max=Number.MAX_SAFE_INTEGER) {
   return n
 }
 
-function plan(series) {
-  assert.ok([26,27,28,29].includes(series))
-  const groups=series===26?batches:series===29?[[30,14]]:[[9]]
+export function seriesPlan(series) {
+  assert.ok([26,27,28,29,30].includes(series))
+  const full=series===26||series===30
+  const prior=series===26?11:series===28?27:26
+  const groups=full?batches:series===29?[[30,14]]:[[9]]
   const all=groups.flat().sort((a,b)=>a-b)
-  assert.deepEqual(all,series===26?Array.from({length:54},(_,i)=>i+1):series===29?[14,30]:[9])
-  if(series===26) {
+  assert.deepEqual(all,full?Array.from({length:54},(_,i)=>i+1):series===29?[14,30]:[9])
+  if(full) {
     assert.equal(groups.length,8)
     assert.deepEqual(groups[0],[29])
     assert.ok(groups.every(g=>g.length>0))
   }
-  return groups.flatMap((group,i)=>group.map((n,j)=>({
+  const schedule=groups.flatMap((group,i)=>group.map((n,j)=>({
     case:id(n),group:String(i+1),label:String(j+1).padStart(3,'0'),
     limit:n===29?'112000':'28000',watchdog:n===29?'21600':'7200'
   })))
+  return {prior,schedule}
 }
 
 export function checkMatch(run,outcome,r,expected,manifest) {
@@ -114,10 +117,9 @@ export function loadSeries(url) {
 }
 
 export function verifySeries(data,series,previous) {
-  const schedule=plan(series)
+  const {schedule,prior}=seriesPlan(series)
   const ids=schedule.map(s=>s.case)
   const manifest=identity(series)
-  const prior=series===26?11:series===29?26:series-1
   const earlier=prior===11?'4cb87cddcb3e6f1214da1055f7a09e013417ebeba7d13599068307748c7db1d7':identity(prior)
   const {fresh,outcome,runs,armies,compare}=data
   for(const table of [outcome,runs,compare])assert.deepEqual(table.map(r=>r.case),ids)
