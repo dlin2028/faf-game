@@ -1,0 +1,13 @@
+trial	stop	live_states	checks	live_entries	unchanged	restored	newly_different	still_different	third_values	first_state	different_states	first_check	different_checks	different_views	different_entries	other_entries	control4_states	control4_checks	control4_views	control4_entries
+empty	60	61	2	213	213	0	0	0	0	-	0	-	0	0	0	0	0	0	0	0
+plain	60	61	2	836	780	56	0	0	0	-	0	-	0	0	0	0	56	1	56	56
+turn	60	61	2	836	780	0	0	56	56	5	56	50	1	56	56	0	56	1	56	56
+settle	260	261	6	3491	3235	256	0	0	0	-	0	-	0	0	0	0	256	5	256	256
+settleturn	260	261	6	3491	3235	0	0	256	256	5	256	50	5	256	256	0	256	5	256	256
+shift	60	61	2	836	780	56	0	0	0	-	0	-	0	0	0	0	56	1	56	56
+slant	60	61	2	836	780	0	0	56	56	5	56	50	1	56	56	0	56	1	56	56
+low	60	61	2	725	669	56	0	0	0	-	0	-	0	0	0	0	56	1	56	56
+east	60	61	2	725	669	0	0	56	56	5	56	50	1	56	56	0	56	1	56	56
+back	60	61	2	725	669	56	0	0	0	-	0	-	0	0	0	0	56	1	56	56
+smallshift	60	61	2	836	780	56	0	0	0	-	0	-	0	0	0	0	56	1	56	56
+smallslant	60	61	2	836	780	0	0	56	56	5	56	50	1	56	56	0	56	1	56	56

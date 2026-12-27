@@ -1,0 +1,15 @@
+trial	baseline	first_state	states	first_check	checks	first_view	views	first_entry	entries	e_50000000	public_rows
+clear	reference	-	0	-	0	-	0	-	0	0	0
+clear	control4	5	356	50	7	5	356	5	356	356	0
+center	reference	-	0	-	0	-	0	-	0	0	0
+center	control4	5	356	50	7	5	356	5	356	356	0
+ahead	reference	-	0	-	0	-	0	-	0	0	0
+ahead	control4	5	356	50	7	5	356	5	356	356	0
+west	reference	-	0	-	0	-	0	-	0	0	0
+west	control4	5	356	50	7	5	356	5	356	356	0
+centerorder	reference	-	0	-	0	-	0	-	0	0	0
+centerorder	control4	5	356	50	7	5	356	5	356	356	0
+aheadorder	reference	-	0	-	0	-	0	-	0	0	0
+aheadorder	control4	5	356	50	7	5	356	5	356	356	0
+westorder	reference	282	78	300	2	282	78	282	78	78	0
+westorder	control4	5	356	50	7	5	356	5	356	356	0

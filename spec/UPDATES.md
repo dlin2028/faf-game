@@ -47,6 +47,8 @@ The [two-model test](reference/fixtures/T74/findings.md) isolates the difference
 
 [Sim-31](changes/2026-12-26-launch-controls.md) changes six level-zero models. [T80](reference/fixtures/T80/findings.md) checks that installation against the original fixed scenarios. It restored 1,584 of 2,789 differing live updates. Final4 agreed in full twice. Three fields still diverge at beat 5. The [fresh Atlas plan](reference/fixtures/T81/README.md) compares full games on this build against the sim-30 series.
 
+[T82](reference/fixtures/T82/flight-findings.md) isolates the UAA0310 carrier. The selected K07 assembly restored 375 ordered updates across five placements and [all 3,508 earlier differences](reference/fixtures/T82/regression-findings.md) across 19 startup and attack cases. Use the [complete rest orientation rule](changes/2026-12-26-full-frame.md) for those two independent controls. Combined provider and ordinary peer checks remain separate.
+
 ### Lobby and recording corrections
 
 * Target an unmodified FAF 3840 installation with original game data. The [private LAN procedure](reference/fixtures/L04/README.md) takes the scenario folder for hosting. Supply the full virtual scenario filename to the independent map shortcut. This corrects the older [direct launch note](reference/direct.md).
