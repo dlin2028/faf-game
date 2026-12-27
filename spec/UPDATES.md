@@ -4,6 +4,11 @@ This addendum records the playable private provider and the acceptance evidence 
 
 **The data for the independent game can be reconstructed without the original installation. A developer still cannot reproduce all FAF 3840 behavior from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. The [sim-30](reproduction/current.md), [sim-31](reproduction/sim-31.md) and [sim-32](reproduction/sim-32.md) rebuilds each reproduced all 6,276 files and verified an installation with the same 191 external inputs. Keep each result tied to its tested build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
 
+[T93](reference/fixtures/T93/README.md) and [D11](reference/fixtures/D11/README.md)
+supply the [optional sim-33 specification](paint/d11/edition.md).
+[T96](reference/fixtures/T96/findings.md) tests whether a moving joint
+can transmit a one-step difference to an attached entity and its recording.
+
 For the current research handoff see [STATE.md](STATE.md). The [T73 comparison](reference/fixtures/T73/findings.md) covers private producer timing on sim-30. [T89](reference/fixtures/T89/survey.md) covers all 54 short original-map starts, including five [isolation tests](reference/fixtures/T89/findings.md). [L30](reference/fixtures/L30/findings.md) records the two mixed local roles and the missed desktop fault. [T91](reference/fixtures/T91/timing.md) distinguishes prop updates, inventory changes and payment. These observations do not change the installed provider.
 
 The [independent fields](reference/fixtures/T92/findings.md) and

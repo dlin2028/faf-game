@@ -13,8 +13,8 @@ Write the exact fixture and admission criteria before running it.
 the earlier [reader results](reference/fixtures/L29/findings.md)
 with one original field. One preflight missed a texture fault.
 Separate missing required textures, optional probes with a valid
-fallback and receiver timing. Confirm positive use in the reference
-before adding a path. Test each affected recording on an isolated
+fallback and receiver timing. [T93](reference/fixtures/T93/README.md) established positive use
+for [D11](reference/fixtures/D11/README.md). Test the affected recordings on an isolated
 candidate with unchanged simulation inputs. Predict the same results,
 no missing required texture and no new fault. Stop before a live game
 on an unresolved preflight. Check every log with a second parser.
@@ -50,16 +50,15 @@ reconstruction.
 
 ## 2. Which shared mechanisms explain simulation differences?
 
-**D1 · Does per-link evaluation transfer to a moving attachment?**
-The [T95 predictions](reference/fixtures/T95/findings.md) held
-through three headings on one stationary object. A zero step in the
-chain did nothing. Splitting an addition changed the result. Test
-an unrelated owner and moving cargo using an original asymmetric
-chain. Freeze the rounded and unrounded predictions, a control
-with an untouched endpoint, and a held change of one representable
-step. Distinguish the motion of the joint from the publication of
-the child. Reject early, missing or altered owner samples before
-inferring any change for an existing production object.
+**D1 · Does the consumer select which rounding reaches play?**
+[T96](reference/fixtures/T96/findings.md) confirmed transfer on a
+moving fork, including the held change. Take a fresh control and
+switch only the consumer to the plain path. Predict one additional
+negative step at the attachment and after release. A changed owner,
+mixed timing or altered recording keys invalidates the comparison.
+Check every published entry against the observed ID using
+[the corrected reader](reference/fixtures/T96/reader.md). Confirm
+the effect on an unrelated actor before applying it more broadly.
 
 **D2 · When does a controller change become observable?**
 [T90](reference/fixtures/T90/review.md) distinguished an active key,
