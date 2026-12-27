@@ -6,7 +6,7 @@ Build an independent Windows x64 provider for only the installation inputs that 
 
 ## Work from the specification
 
-1. Read this goal, [revision 2](SPEC.md) and its [supplements](UPDATES.md) in that order. Use the newer, narrower rule where requirements differ. Preserve the [frozen file list](BASE.sha256) and earlier measurements.
+1. Read this goal, [revision 2](SPEC.md), its [supplements](UPDATES.md) and the [FAF 3840 specification](FAF3840.md) in that order. Use the newer, narrower rule where requirements differ. Preserve the [frozen file list](BASE.sha256) and earlier measurements.
 2. Specify each new behavior before implementing it. Include inputs, output types and units, ordering, boundary cases, rejection conditions, independent reconstruction steps and a test that would expose a wrong implementation. Record unknowns explicitly. A reference hash can check a recipe but cannot replace one.
 3. Keep the neighboring `game` tree untouched. Only an authorized assessor may use original data read-only in separate reference tests. Keep logs, profiles, caches and generated files outside that tree. Preserve the neighboring `faf` and `scfa-re` trees. Keep original data out of the build, distribution, repository and implementer handoff.
 4. Use the [pinned runtime inputs](reference/runtime-inputs.tsv). The current reference uses scfa-re commit `3478e1617c8d20e97d5ec1789c58b70ebf759406` and the FAF 3840 game packages identified in [revision 2](SPEC.md). Record identities for the actual reader, writer, peer, ordered mounts and variant used in every comparison.

@@ -85,7 +85,7 @@ node tools/package.mjs --edition sim-33 build out/sim-33 ../scfa-re/build/clang-
 node tools/package.mjs --edition sim-33 verify out/sim-33
 ```
 
-For ongoing work, start with the [project handoff](spec/STATE.md). See the [base specification](spec/SPEC.md), [supplements](spec/UPDATES.md) and [private build notice](NOTICE.md) for the implementation contracts, evidence and limitations.
+For ongoing work, start with the [project handoff](spec/STATE.md). See the [FAF 3840 specification](spec/FAF3840.md), [base contracts](spec/SPEC.md), [supplements](spec/UPDATES.md) and [private build notice](NOTICE.md) for the implementation contracts, evidence and limitations.
 
 ## License
 
