@@ -1,0 +1,365 @@
+{
+  "totals": {
+    "packets": 6809,
+    "entries": 26848,
+    "states": 6738,
+    "checks": 144,
+    "shared": 16962,
+    "sharedEntries": 66999,
+    "extra": 121,
+    "extraEntries": 242
+  },
+  "rs": [
+    {
+      "id": "q134",
+      "advances": 370,
+      "readerStates": 373,
+      "positions": [
+        0,
+        52,
+        106,
+        155,
+        205,
+        255,
+        305,
+        356
+      ],
+      "metrics": [
+        {
+          "arm": "reference",
+          "packets": [
+            376,
+            383
+          ],
+          "entries": [
+            1487,
+            1501
+          ],
+          "observer": [
+            376,
+            1487,
+            0,
+            0,
+            7,
+            14
+          ],
+          "control": [
+            376,
+            1487,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "empty",
+          "packets": [
+            376,
+            375
+          ],
+          "entries": [
+            1487,
+            1485
+          ],
+          "observer": [
+            375,
+            1485,
+            1,
+            2,
+            0,
+            0
+          ],
+          "control": [
+            376,
+            1487,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "child",
+          "packets": [
+            382,
+            376
+          ],
+          "entries": [
+            1499,
+            1487
+          ],
+          "observer": [
+            376,
+            1487,
+            6,
+            12,
+            0,
+            0
+          ],
+          "control": [
+            376,
+            1487,
+            0,
+            0,
+            6,
+            12
+          ]
+        }
+      ],
+      "phase": "neither",
+      "move": 135,
+      "work": 219,
+      "first": 221,
+      "last": 260,
+      "ordinal": 10,
+      "preceding": 248,
+      "unequal": [],
+      "remaining": [
+        "erasure",
+        "either"
+      ],
+      "all": {
+        "pairs": 15,
+        "shared": 5641,
+        "entries": 22307,
+        "extraPackets": 58,
+        "extraEntries": 116
+      }
+    },
+    {
+      "id": "q135",
+      "advances": 370,
+      "readerStates": 373,
+      "positions": [
+        0,
+        52,
+        104,
+        154,
+        204,
+        254,
+        300,
+        357
+      ],
+      "metrics": [
+        {
+          "arm": "reference",
+          "packets": [
+            378,
+            375
+          ],
+          "entries": [
+            1491,
+            1485
+          ],
+          "observer": [
+            375,
+            1485,
+            3,
+            6,
+            0,
+            0
+          ],
+          "control": [
+            378,
+            1491,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "empty",
+          "packets": [
+            375,
+            376
+          ],
+          "entries": [
+            1485,
+            1487
+          ],
+          "observer": [
+            375,
+            1485,
+            0,
+            0,
+            1,
+            2
+          ],
+          "control": [
+            375,
+            1485,
+            3,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "child",
+          "packets": [
+            376,
+            375
+          ],
+          "entries": [
+            1487,
+            1485
+          ],
+          "observer": [
+            375,
+            1485,
+            1,
+            2,
+            0,
+            0
+          ],
+          "control": [
+            376,
+            1487,
+            2,
+            4,
+            0,
+            0
+          ]
+        }
+      ],
+      "phase": "credit",
+      "move": 136,
+      "work": 220,
+      "first": 222,
+      "last": 261,
+      "ordinal": 10,
+      "preceding": 249,
+      "unequal": [],
+      "remaining": [
+        "erasure"
+      ],
+      "all": {
+        "pairs": 15,
+        "shared": 5628,
+        "entries": 22281,
+        "extraPackets": 19,
+        "extraEntries": 38
+      }
+    },
+    {
+      "id": "q136",
+      "advances": 374,
+      "readerStates": 377,
+      "positions": [
+        0,
+        51,
+        104,
+        154,
+        205,
+        254,
+        305,
+        355
+      ],
+      "metrics": [
+        {
+          "arm": "reference",
+          "packets": [
+            382,
+            386
+          ],
+          "entries": [
+            1499,
+            1507
+          ],
+          "observer": [
+            382,
+            1499,
+            0,
+            0,
+            4,
+            8
+          ],
+          "control": [
+            382,
+            1499,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "empty",
+          "packets": [
+            379,
+            380
+          ],
+          "entries": [
+            1493,
+            1495
+          ],
+          "observer": [
+            379,
+            1493,
+            0,
+            0,
+            1,
+            2
+          ],
+          "control": [
+            379,
+            1493,
+            3,
+            6,
+            0,
+            0
+          ]
+        },
+        {
+          "arm": "child",
+          "packets": [
+            380,
+            379
+          ],
+          "entries": [
+            1495,
+            1493
+          ],
+          "observer": [
+            379,
+            1493,
+            1,
+            2,
+            0,
+            0
+          ],
+          "control": [
+            380,
+            1495,
+            2,
+            4,
+            0,
+            0
+          ]
+        }
+      ],
+      "phase": "erasure",
+      "move": 137,
+      "work": 221,
+      "first": 223,
+      "last": 262,
+      "ordinal": 10,
+      "preceding": 250,
+      "unequal": [
+        250
+      ],
+      "remaining": [
+        "erasure"
+      ],
+      "all": {
+        "pairs": 15,
+        "shared": 5693,
+        "entries": 22411,
+        "extraPackets": 44,
+        "extraEntries": 88
+      }
+    }
+  ]
+}

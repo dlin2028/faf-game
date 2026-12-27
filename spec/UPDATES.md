@@ -9,7 +9,7 @@ supply the [optional sim-33 specification](paint/d11/edition.md).
 [T96](reference/fixtures/T96/findings.md) tests whether a moving joint
 can transmit a one-step difference to an attached entity and its recording.
 
-For the current research handoff see [STATE.md](STATE.md). The [T73 comparison](reference/fixtures/T73/findings.md) covers private producer timing on sim-30. [T89](reference/fixtures/T89/survey.md) covers all 54 short original-map starts, including five [isolation tests](reference/fixtures/T89/findings.md). [L30](reference/fixtures/L30/findings.md) records the two mixed local roles and the missed desktop fault. [T91](reference/fixtures/T91/timing.md) distinguishes prop updates, inventory changes and payment. These observations do not change the installed provider.
+For the current research handoff see [STATE.md](STATE.md). The [T73 comparison](reference/fixtures/T73/findings.md) covers private producer timing on sim-30. [T89](reference/fixtures/T89/survey.md) covers all 54 short original-map starts, including five [isolation tests](reference/fixtures/T89/findings.md). [L30](reference/fixtures/L30/findings.md) records the two mixed local roles and the missed desktop fault. [T91](reference/fixtures/T91/timing.md) distinguishes prop updates, inventory changes and payment. [T97](reference/fixtures/T97/findings.md) separates scheduled removal from credit at check 250. These observations do not change the installed provider.
 
 The [independent fields](reference/fixtures/T92/findings.md) and
 [water study](reference/fixtures/T94/findings.md) separate effects
@@ -61,7 +61,7 @@ The [two-model test](reference/fixtures/T74/findings.md) isolates the difference
 
 [T79](reference/fixtures/T79/attribution.md) traced 60 effect errors in one full sim-30 match to five model and name pairs. [Sixteen control runs](reference/fixtures/T79/short.md) verified each requested name and slot on the FAF 3840 reference. Sim-30 missed each one. No original art or position enters the five measurements.
 
-[Sim-31](changes/2026-12-26-launch-controls.md) changes six level-zero models. [T80](reference/fixtures/T80/findings.md) checks that installation against the original fixed scenarios. It restored 1,584 of 2,789 differing live updates. Final4 agreed in full twice. Three fields still diverge at beat 5. The [fresh Atlas plan](reference/fixtures/T81/README.md) compares full games on this build against the sim-30 series.
+[Sim-31](changes/2026-12-26-launch-controls.md) changes six level-zero models. [T80](reference/fixtures/T80/findings.md) checks that installation against the original fixed scenarios. It restored 1,584 of 2,789 differing live updates. Final4 agreed in full twice. Three fields still diverge at beat 5. [T81](reference/fixtures/T81/findings.md) finished all 54 Atlas games on sim-31. Only 43 recordings passed. Army outcomes matched sim-30 despite different server states on 30 fields.
 
 [T82](reference/fixtures/T82/flight-findings.md) isolates the UAA0310 carrier. The selected K07 assembly restored 375 ordered updates across five placements and [all 3,508 earlier differences](reference/fixtures/T82/regression-findings.md) across 19 startup and attack cases. Use the [complete rest orientation rule](changes/2026-12-26-full-frame.md) for those two independent controls. Combined provider and ordinary peer checks remain separate.
 

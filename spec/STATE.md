@@ -38,11 +38,11 @@ FAF packages and independent content have distinct provenance.
   [L29 playback](reference/fixtures/L29/findings.md), sim-32 required
   original SCMP_012. One preflight missed a texture fault. Requalify
   the desktop before further live trials. Keep service acceptance open.
-* [T71](reference/fixtures/T71/findings.md) remains the last reviewed
-  complete standard Atlas series. All 54 [private T73 recordings](reference/fixtures/T73/findings.md)
-  passed with the same results. Keep the ten T71 rejections visible.
-  The [producer option](reference/fixtures/T69/findings.md) still
-  requires a separate build and applies to local recording.
+* [T81](reference/fixtures/T81/findings.md) finished all 54 fields on
+  sim-31. Only 43 recordings passed. All army results matched
+  [T71](reference/fixtures/T71/findings.md) despite changed server
+  states on 30 fields. Keep the [private producer](reference/fixtures/T73/findings.md)
+  separate. Its 54 passes used another build on sim-30.
 * [T89](reference/fixtures/T89/survey.md) preserved all 108 scheduled
   checks with the original maps. Only 19 starts matched all 76 live
   states. The five [pilots](reference/fixtures/T89/findings.md)
@@ -56,14 +56,14 @@ FAF packages and independent content have distinct provenance.
 | --- | --- | --- |
 | T67 | Private settings-pair assessor | Preserve all segments, held cases and controls. Reconcile the full 5,214-case plan before summarizing. |
 | [T73](reference/fixtures/T73/independent-check.md) | Closed producer comparison on sim-30 | All 108 recordings reopened. Preserve the ordinary arm. A within-build comparison remains open. |
-| [T81](reference/fixtures/T81/README.md) | Standard sim-31 series | Compare with T71. Keep every queued group under its existing worker. |
-| [T86](reference/fixtures/T86/README.md) | Standard sim-32 series | All groups have owners. Compare after T81 closes. |
+| [T81](reference/fixtures/T81/findings.md) | Closed standard sim-31 series | Preserve all eleven rejections. Check timing separately from changes in play. |
+| [T86](reference/fixtures/T86/README.md) | Standard sim-32 series | All groups have owners. Compare with T81 once every group closes. |
 | [L30](reference/fixtures/L30/findings.md) | Closed mixed pair, desktop faults open | Keep the missed preflight and the live host alert. |
 | [T93](reference/fixtures/T93/README.md) and [D11](reference/fixtures/D11/README.md) | Desktop captures closed | Check [sim-33](paint/d11/edition.md) as a separate candidate before any live trial. |
 | [T89](reference/fixtures/T89/survey.md) | All pairs reviewed | Keep R and M separate, including historical path prefixes, repeated mappings and shutdown rows. |
 | [T90](reference/fixtures/T90/review.md) and [T95](reference/fixtures/T95/findings.md) | Clock, attachment and frame controls closed | Keep the failed first clock separate from its replacement. |
 | [T96](reference/fixtures/T96/findings.md) | Transfer to moving cargo confirmed | Preserve the rejected lane reader. Change only the consumer for a counterexample. |
-| [T91](reference/fixtures/T91/timing.md) | Both headings and reserve closed | Compare the child-only check with the removal tick on a new queue. Do not rerun the rejected first comparison. |
+| [T91](reference/fixtures/T91/timing.md) and [T97](reference/fixtures/T97/findings.md) | Queue timings closed | At 250 the mismatch followed a removal in two timings. Test another sampled beat. |
 | [T92](reference/fixtures/T92/findings.md) and [T94](reference/fixtures/T94/findings.md) | Thirty independent field trials closed | The stronger translation prediction failed. Do not search additional positions or water levels. Use an independent mechanism to test causation. |
 
 This table names investigations. Current attempt ownership, paths,

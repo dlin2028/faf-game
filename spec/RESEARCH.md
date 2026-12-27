@@ -25,16 +25,14 @@ reproduced the predicted onset and count for every start. The five
 the effect on this build. A new seed, roster or authored site is
 still an independent test. Start with M2a.
 
-**M2a · Does a scheduled difference follow removal?**
-In [T91](reference/fixtures/T91/timing.md), moving a split moved
-the first unequal state. With the reserved queue, child substitution
-changed check 250 despite equal state and view on that beat. A
-removal coincided with that check. Move only the request time.
-Distinguish an erasure effect, a credit effect one tick later and
-a persistent consequence of the earlier split. Require a shifted
-queue with the same number of complete removals and a separate
-held timing. A new action change or failed control stops inference.
-Never recover original arrangements.
+**M2a · Does the removal effect transfer to another beat?**
+[T97](reference/fixtures/T97/findings.md) separated a removal at 250
+from a credit or idle beat. Shift the queue by 50 ticks while keeping
+the split fixed. Predict a single changed check at 300 if sampling the
+removal matters, at 250 if the earlier timing is special. Reserve an
+adjacent credit phase. Check for equality of work, stores, child
+lifetimes and commands relative to the order. Stop on any changed
+control or extra difference. Never recover original arrangements.
 
 **M3 · What does the initial state measure?**
 [T92](reference/fixtures/T92/findings.md) separates a remote water
@@ -82,13 +80,12 @@ are required even with complete reports. Stop on a gameplay change
 or failed admission. Keep the independent raw scanner as a second
 check. No release or peer protocol change follows from this test.
 
-**R2 · Version or nondeterminism.** Compare T81 with T71 and T86 with
-T81. Within one edition expect an unchanged state stream during
-playback. Across editions, identify the earliest changed state and
-check before claiming input sensitivity. A changed result alone is
-insufficient. Stop on an unequal setup or absent outcome. Repeat a
-representative isolated case under both editions to distinguish
-scheduling from a content change.
+**R2 · Version or nondeterminism.** [T81](reference/fixtures/T81/findings.md)
+separated equality during playback from sensitivity to the edition.
+Compare T86 with T81. Check the first changed scheduled beat and the
+size prediction independently. Preserve every exception. Stop on
+an unequal setup or absent outcome. Repeat the earliest case in
+isolation on both editions to distinguish scheduling from content.
 
 **R3 · Option interactions.** Let the T67 assessor finish the frozen
 pair schedule. Separate repeated setup or script failures from

@@ -1,0 +1,578 @@
+{
+  "held": {
+    "erasure": [
+      250
+    ]
+  },
+  "rows": [
+    {
+      "id": "q134",
+      "admitted": true,
+      "phase": "neither",
+      "move": 135,
+      "work": 219,
+      "inventory": [
+        221,
+        224,
+        227,
+        230,
+        233,
+        236,
+        239,
+        242,
+        245,
+        248,
+        251,
+        254,
+        257,
+        260
+      ],
+      "offer": [
+        221,
+        224,
+        227,
+        230,
+        233,
+        236,
+        239,
+        242,
+        245,
+        248,
+        251,
+        254,
+        257,
+        260
+      ],
+      "mass": [
+        222,
+        225,
+        228,
+        231,
+        234,
+        237,
+        240,
+        243,
+        246,
+        249,
+        252,
+        255,
+        258,
+        261
+      ],
+      "energy": [
+        222,
+        225,
+        228,
+        231,
+        234,
+        237,
+        240,
+        243,
+        246,
+        249,
+        252,
+        255,
+        258,
+        261
+      ],
+      "erase": [
+        221,
+        224,
+        227,
+        230,
+        233,
+        236,
+        239,
+        242,
+        245,
+        248,
+        251,
+        254,
+        257,
+        260
+      ],
+      "checks": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350
+      ],
+      "unequal": [],
+      "arms": {
+        "reference": {
+          "code": 0,
+          "markers": "RRRR",
+          "order": 113,
+          "mismatches": 0,
+          "initialFaults": 1
+        },
+        "empty": {
+          "code": 0,
+          "markers": "RRRR",
+          "order": 113,
+          "mismatches": 0,
+          "initialFaults": 1
+        },
+        "child": {
+          "code": 0,
+          "markers": "RGGG",
+          "order": 113,
+          "mismatches": 0,
+          "initialFaults": 1
+        }
+      },
+      "changed": {
+        "lanes": {
+          "e2": {
+            "first": 113,
+            "count": 14
+          }
+        },
+        "state": {
+          "first": 113,
+          "count": 1
+        },
+        "stateTail": {
+          "first": null,
+          "count": 0
+        },
+        "checks": {
+          "first": null,
+          "count": 0
+        },
+        "checksTail": {
+          "first": null,
+          "count": 0
+        },
+        "views": {
+          "first": 113,
+          "count": 1
+        },
+        "viewsTail": {
+          "first": null,
+          "count": 0
+        },
+        "army": {
+          "first": null,
+          "count": 0
+        },
+        "counts": {
+          "first": null,
+          "count": 0
+        },
+        "offer": {
+          "first": null,
+          "count": 0
+        },
+        "action": {
+          "first": null,
+          "count": 0
+        },
+        "paid": {
+          "first": null,
+          "count": 0
+        },
+        "stored": {
+          "first": null,
+          "count": 0
+        }
+      },
+      "paid": [
+        "20.0000019",
+        "160.000015"
+      ],
+      "stored": [
+        "650",
+        "4000"
+      ],
+      "samples": 351,
+      "serverStates": 361,
+      "replay": "b9600c8b2bd2dc8f697c6906b5ed83af873a225447cd1f962556080ae9e40eab",
+      "firstReport": 0
+    },
+    {
+      "id": "q135",
+      "admitted": true,
+      "phase": "credit",
+      "move": 136,
+      "work": 220,
+      "inventory": [
+        222,
+        225,
+        228,
+        231,
+        234,
+        237,
+        240,
+        243,
+        246,
+        249,
+        252,
+        255,
+        258,
+        261
+      ],
+      "offer": [
+        222,
+        225,
+        228,
+        231,
+        234,
+        237,
+        240,
+        243,
+        246,
+        249,
+        252,
+        255,
+        258,
+        261
+      ],
+      "mass": [
+        223,
+        226,
+        229,
+        232,
+        235,
+        238,
+        241,
+        244,
+        247,
+        250,
+        253,
+        256,
+        259,
+        262
+      ],
+      "energy": [
+        223,
+        226,
+        229,
+        232,
+        235,
+        238,
+        241,
+        244,
+        247,
+        250,
+        253,
+        256,
+        259,
+        262
+      ],
+      "erase": [
+        222,
+        225,
+        228,
+        231,
+        234,
+        237,
+        240,
+        243,
+        246,
+        249,
+        252,
+        255,
+        258,
+        261
+      ],
+      "checks": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350
+      ],
+      "unequal": [],
+      "arms": {
+        "reference": {
+          "code": 0,
+          "markers": "RRRR",
+          "order": 113,
+          "mismatches": 0,
+          "initialFaults": 1
+        },
+        "empty": {
+          "code": 0,
+          "markers": "RRRR",
+          "order": 113,
+          "mismatches": 0,
+          "initialFaults": 1
+        },
+        "child": {
+          "code": 0,
+          "markers": "RGGG",
+          "order": 113,
+          "mismatches": 0,
+          "initialFaults": 1
+        }
+      },
+      "changed": {
+        "lanes": {
+          "e2": {
+            "first": 113,
+            "count": 14
+          }
+        },
+        "state": {
+          "first": 113,
+          "count": 1
+        },
+        "stateTail": {
+          "first": null,
+          "count": 0
+        },
+        "checks": {
+          "first": null,
+          "count": 0
+        },
+        "checksTail": {
+          "first": null,
+          "count": 0
+        },
+        "views": {
+          "first": 113,
+          "count": 1
+        },
+        "viewsTail": {
+          "first": null,
+          "count": 0
+        },
+        "army": {
+          "first": null,
+          "count": 0
+        },
+        "counts": {
+          "first": null,
+          "count": 0
+        },
+        "offer": {
+          "first": null,
+          "count": 0
+        },
+        "action": {
+          "first": null,
+          "count": 0
+        },
+        "paid": {
+          "first": null,
+          "count": 0
+        },
+        "stored": {
+          "first": null,
+          "count": 0
+        }
+      },
+      "paid": [
+        "20.0000019",
+        "160.000015"
+      ],
+      "stored": [
+        "650",
+        "4000"
+      ],
+      "samples": 351,
+      "serverStates": 361,
+      "replay": "41b8adb4541940ee96e6ece5411299d3b062dbd59516679d40952bffe24ed054",
+      "firstReport": 0
+    },
+    {
+      "id": "q136",
+      "admitted": true,
+      "phase": "erasure",
+      "move": 137,
+      "work": 221,
+      "inventory": [
+        223,
+        226,
+        229,
+        232,
+        235,
+        238,
+        241,
+        244,
+        247,
+        250,
+        253,
+        256,
+        259,
+        262
+      ],
+      "offer": [
+        223,
+        226,
+        229,
+        232,
+        235,
+        238,
+        241,
+        244,
+        247,
+        250,
+        253,
+        256,
+        259,
+        262
+      ],
+      "mass": [
+        224,
+        227,
+        230,
+        233,
+        236,
+        239,
+        242,
+        245,
+        248,
+        251,
+        254,
+        257,
+        260,
+        263
+      ],
+      "energy": [
+        224,
+        227,
+        230,
+        233,
+        236,
+        239,
+        242,
+        245,
+        248,
+        251,
+        254,
+        257,
+        260,
+        263
+      ],
+      "erase": [
+        223,
+        226,
+        229,
+        232,
+        235,
+        238,
+        241,
+        244,
+        247,
+        250,
+        253,
+        256,
+        259,
+        262
+      ],
+      "checks": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300,
+        350
+      ],
+      "unequal": [
+        250
+      ],
+      "arms": {
+        "reference": {
+          "code": 0,
+          "markers": "RRRR",
+          "order": 113,
+          "mismatches": 0,
+          "initialFaults": 1
+        },
+        "empty": {
+          "code": 0,
+          "markers": "RRRR",
+          "order": 113,
+          "mismatches": 0,
+          "initialFaults": 1
+        },
+        "child": {
+          "code": 1,
+          "markers": "RGGG",
+          "order": 113,
+          "mismatches": 1,
+          "initialFaults": 1
+        }
+      },
+      "changed": {
+        "lanes": {
+          "e2": {
+            "first": 113,
+            "count": 14
+          }
+        },
+        "state": {
+          "first": 113,
+          "count": 1
+        },
+        "stateTail": {
+          "first": null,
+          "count": 0
+        },
+        "checks": {
+          "first": 250,
+          "count": 1
+        },
+        "checksTail": {
+          "first": null,
+          "count": 0
+        },
+        "views": {
+          "first": 113,
+          "count": 1
+        },
+        "viewsTail": {
+          "first": null,
+          "count": 0
+        },
+        "army": {
+          "first": null,
+          "count": 0
+        },
+        "counts": {
+          "first": null,
+          "count": 0
+        },
+        "offer": {
+          "first": null,
+          "count": 0
+        },
+        "action": {
+          "first": null,
+          "count": 0
+        },
+        "paid": {
+          "first": null,
+          "count": 0
+        },
+        "stored": {
+          "first": null,
+          "count": 0
+        }
+      },
+      "paid": [
+        "20.0000019",
+        "160.000015"
+      ],
+      "stored": [
+        "650",
+        "4000"
+      ],
+      "samples": 351,
+      "serverStates": 361,
+      "replay": "1cbfd1d302d01244cf9f1200408c7475ecc01620436babf7a01f2ecc0aa60ebc",
+      "firstReport": 0
+    }
+  ]
+}
