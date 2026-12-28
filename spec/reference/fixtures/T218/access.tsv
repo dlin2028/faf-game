@@ -1,0 +1,4 @@
+trial	vpath	provider	recording_sha256	loaded
+url0402	/units/url0402/url0402_aactivate.sca	units.scd	e54ee54161ddeeefb300a9213e2693188991ea4980c67722dc2a69e444dacb1e	yes
+xrl0403	/units/xrl0403/xrl0403_awake.sca	units.scd	7756827833ad45d4a97fae0cac70885fe9f391d774557034031fd71171cc2d90	yes
+ual0401	/units/ual0401/ual0401_aactivate.sca	units.scd	90c32af9808d5f8cc1d6d78752e93b5890a3ddd6bb60ee0724401b88be242f7e	yes

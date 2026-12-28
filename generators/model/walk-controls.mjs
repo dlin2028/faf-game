@@ -157,6 +157,11 @@ export function walkControls(design,path,frames,duration,scale) {
     }
   }
   if (!branches.length) return
+  return sampleControls(design,path,frames,duration,scale,branches)
+}
+
+export function sampleControls(design,path,frames,duration,scale,branches) {
+  const {id} = design
   const active = new Map(), parents = new Map()
   for (const branch of branches) addPath(active,parents,design,path,frames,duration,scale,branch)
   const samples = Array.from({length:frames},(_,i) => {

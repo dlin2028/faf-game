@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries } from './edition.mjs'
+import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -121,6 +121,40 @@ function traceAccess(table, desktop, edition) {
         row.provider === 'units.scd' && row.loaded === 'yes' && /^[0-9a-f]{64}$/.test(row.recording_sha256),
         row.at + ' wrong artillery action')
       record(row, 'T162', true, row.trial)
+    }
+  }
+  if (hasStrategicLaunches(edition)) {
+    const activations = [['url0402','aactivate'],['xrl0403','awake'],['ual0401','aactivate']]
+    const launches = [
+      ['uab2305','alaunchsequence','aifquantumwarhead01'],
+      ['ueb2305','aopen','tifmissilenuke01'],
+      ['urb2305','aactivate','cifempfluxwarhead01'],
+      ['xsb2305','aopen','sifexperimentalstrategicmissile01'],
+    ]
+    const fields = 'trial vpath provider recording_sha256 loaded'
+    const seen = table('fixtures/T218/access.tsv',fields,activations.length)
+    for (const [i,[id,action]] of activations.entries()) {
+      const row = seen[i]
+      requireFact(row.trial === id && row.vpath === '/units/'+id+'/'+id+'_'+action+'.sca' &&
+        row.provider === 'units.scd' && row.loaded === 'yes' && !evidence.has(row.vpath) &&
+        /^[0-9a-f]{64}$/.test(row.recording_sha256),row.at+' invalid activation')
+      record(row,'T218',true,id)
+    }
+    const rows = table('fixtures/T217/access.tsv',fields,launches.length*2)
+    for (const [i,[id,action,projectile]] of launches.entries()) {
+      const model = '/projectiles/'+projectile+'/'+projectile+'_lod0.scm'
+      const clip = '/units/'+id+'/'+id+'_'+action+'.sca'
+      const events = evidence.get(model)?.events
+      requireFact(events && ![...events.values()].some(e => e.data) && !evidence.has(clip),
+        'Unexpected prior launch data on '+id)
+      for (const [j,path] of [model,clip].entries()) {
+        const row = rows[i*2+j]
+        requireFact(row.trial === id && row.vpath === path && row.loaded === 'yes' &&
+          row.provider === (j ? 'units.scd' : 'projectiles.scd') &&
+          /^[0-9a-f]{64}$/.test(row.recording_sha256) && row.recording_sha256 === rows[i*2].recording_sha256,
+          row.at+' invalid strategic launch')
+        record(row,'T217',true,id)
+      }
     }
   }
   if (hasBatteries(edition)) {
@@ -264,6 +298,10 @@ function models(table, files, evidence, edition) {
     ['fixtures/T188/animation-timing.tsv','T188',1],
     ['fixtures/T188/models-extra.tsv','T188',1],
   )
+  if (hasStrategicLaunches(edition)) sources.push(
+    ['fixtures/T217/animation-timing.tsv','T217',4],
+    ['fixtures/T218/animation-timing.tsv','T218',3],
+  )
   for (const [source, stage, count] of sources) {
     const presence = source.includes('-presence.')
     const clip = source.includes('animation-')
@@ -279,7 +317,7 @@ function models(table, files, evidence, edition) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {

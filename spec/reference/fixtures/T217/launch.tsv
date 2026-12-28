@@ -1,0 +1,5 @@
+trial	first_advance_tick	clamp_tick	advances	launch_beat	first_observed_tick	reverse_tick	zero_tick	samples	muzzle_x	muzzle_y	muzzle_z	forward_x	forward_y	forward_z	projectile
+ueb2305	9	35	27	35	36	206	-	212	111.99724578857422	15.575456619262695	48	-8.742273394091171e-8	0.999999463558197	7.152557373046875e-7	/projectiles/tifmissilenuke01/tifmissilenuke01_proj.bp
+uab2305	186	285	100	285	286	314	413	235	112	14.645195960998535	47.99977493286133	-8.429366715745346e-8	0.9999992251396179	8.940696716308594e-7	/projectiles/aifquantumwarhead01/aifquantumwarhead01_proj.bp
+urb2305	9	75	67	75	76	167	-	212	112	16	48	0	0.9999996423721313	3.5762786865234375e-7	/projectiles/cifempfluxwarhead01/cifempfluxwarhead01_proj.bp
+xsb2305	9	92	84	92	93	143	-	212	111.9630126953125	16.129772186279297	47.9876823425293	-1.7881393432617188e-7	0.9999997019767761	4.172325134277344e-7	/projectiles/sifinainostrategicmissile01/sifinainostrategicmissile01_proj.bp

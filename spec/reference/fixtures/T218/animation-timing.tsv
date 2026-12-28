@@ -1,0 +1,4 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/url0402/url0402_aactivate.sca	units.scd	url0402	5	131	4.333333492279052734375
+/units/xrl0403/xrl0403_awake.sca	units.scd	xrl0403	5	151	5
+/units/ual0401/ual0401_aactivate.sca	units.scd	ual0401	5	132	4.3666667938232421875

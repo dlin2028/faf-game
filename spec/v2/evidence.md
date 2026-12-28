@@ -98,10 +98,12 @@ coverage. Use the candidate field only to plan a load check.
   quoted actions. FAF provides 130. Of the remaining 337,
   [47 headers](data/extra-clip-headers.tsv) lacked catalog
   coverage at sim-67. [Crown](../reproduction/sim-70.md#firing-trials)
-  confirmed a load for the UEB2401 opening. Sim-72 includes it.
-  Confirm reads for the other 46 before adding anything. The
-  UAB2305 launch and XRL0403 wake need trigger and completion
-  checks. Separately trace names constructed at runtime.
+  confirmed a load for the UEB2401 opening. [T217](../reference/fixtures/T217/method.md)
+  adds four strategic launch reads. [T218](../reference/fixtures/T218/method.md)
+  adds three construction reads. The XSL0401 activation was absent
+  during that build and walk. This gives eight confirmed reads,
+  one negative case and 38 headers still to investigate. Trace names
+  constructed at runtime separately.
 
 ## Map coverage
 

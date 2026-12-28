@@ -1,0 +1,17 @@
+{
+  "unit": "urb2305",
+  "model": "/units/urb2305/urb2305_lod0.scm",
+  "clip": "/units/urb2305/urb2305_aactivate.sca",
+  "frames": 201,
+  "duration": 6.666666507720947,
+  "scale": 0.1899999976158142,
+  "selector": "Projectile",
+  "slot": 7,
+  "order": ["X","Y","Z","QW","QX","QY","QZ"],
+  "mode": "relative",
+  "outlets": [7],
+  "controls": [
+    {"slot":0,"parent":-1,"name":"URB2305","rest":[0,0,0,0.9999999403953552,8.429369557916289e-8,0,0],"channels":[0,0,0,0.9999999403953552,8.429369557916289e-8,0,0]},
+    {"slot":7,"parent":0,"name":"Projectile","rest":[0,0,0,0.7071067094802856,-0.7071068286895752,0,0],"channels":[0,0,0,0.7071067094802856,-0.7071068286895752,0,0]}
+  ]
+}

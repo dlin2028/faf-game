@@ -336,7 +336,7 @@ test('run a relocated CLI from a sibling with only the public handoff text input
   refuse(/mismatch|Unexpected file|Missing file/, '--edition', 'sim-32', 'check', relative)
   refuse(/mismatch|Unexpected file|Missing file/, '--edition', 'sim-33', 'check', relative)
   refuse(/mismatch|Unexpected file|Missing file/, '--edition', 'sim-34', 'check', relative)
-  refuse(/Unknown installation edition/, '--edition', 'sim-77', 'check', relative)
+  refuse(/Unknown installation edition/, '--edition', 'sim-78', 'check', relative)
   writeFileSync(join(stage, 'reproduction/sim-32-changes.tsv'), 'tampered\n')
   refuse(/Changed handoff input.*sim-32-changes.tsv/, '--edition', 'sim-32', 'check', relative)
   refuse(/Expected a mode/, '--edition', 'sim-24', '--edition', 'sim-30', 'check', relative)

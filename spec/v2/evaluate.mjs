@@ -143,3 +143,4 @@ export function verifyMotion(point,mesh,walk) {
   }
   return {active,aimed,rows:next}
 }
+export { model, clip, chain, inv }

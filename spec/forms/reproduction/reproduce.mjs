@@ -253,6 +253,10 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['uab2305', [-1,...Array(11).fill(0),4]],
+  ['ueb2305', [-1,...Array(5).fill(0)]],
+  ['urb2305', [-1,...Array(7).fill(0)]],
+  ['xsb2305', [-1,...Array(10).fill(0)]],
   ['uel0203',[-1,0,1,0,0,0,0,0,2,2]],
   ['ueb2101',[-1,0,1,2]],
   ['ueb2104',[-1,0,0,1,3,3]],
@@ -357,6 +361,8 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uab2305', {4:'B04',12:'Turret_Muzzle01'}],
+  ['ueb2305', {5:'Muzzle'}], ['urb2305', {7:'Projectile'}], ['xsb2305', {10:'Projectile01'}],
   ['uel0203',{1:'Turret',2:'Turret_Barrel',3:'Exhaust_Left',4:'Exhaust_Right',5:'AttachPoint',
     6:'Wake_Right',7:'Wake_Left',8:'Turret_Muzzle_01',9:'Turret_Muzzle_02'}],
   ['uel0202',{1:'Turret',2:'Turret_Barrel',3:'Exhaust_Left',4:'Exhaust_Right',5:'AttachPoint',6:'Turret_Muzzle_01',7:'Turret_Muzzle_02'}],
@@ -821,7 +827,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
-    joints[0][0] === (id === 'xss0302' || id === 'xrb2308' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
+    joints[0][0] === (id === 'xss0302' || id === 'xrb2308' || id === 'xsb2305' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
   if (id === 'url0101' || id === 'xrl0302') {
     const factor = id === 'url0101' ? .027 : .054
     check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')
@@ -901,6 +907,7 @@ export function encodeMesh(mesh) {
     UAB2301:[14], URB2301:[7,8,9], UAB2303:[11], UEB2303:[4,5,6],
     URB2303:[4], UEB2302:[5], URB2302:[4,5,6], UEB2401:[6,7,8,9,10],
     xrb2308:[6,7,8,9,10,11],
+    UAB2305:[12], UEB2305:[5], URB2305:[7], xsb2305:[10],
   }[joints[0][0]]
   if (reserved) check(!vertices.some(v => reserved.includes(v.joint)), 'Weighted gun selector')
   if (rear.length || linkedShip) {

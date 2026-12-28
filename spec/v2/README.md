@@ -48,6 +48,8 @@ controller inputs. Never key behavior by a replay tick. Check
 fractional travel, reverse, wrap and environmental constraints.
 Include random draws and effect branches in observed order when
 they affect the simulation, including [sinking](../changes/2026-12-28-waterline.md).
+Observe construction, wake and [launch](../changes/2026-12-28-activation.md)
+through the first permitted order, shot and return to rest.
 
 ## Maps
 

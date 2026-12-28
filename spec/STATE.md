@@ -145,6 +145,9 @@ differs at 7,702 on a private stock map. The other scores hold.
 and 217 checks through game end on a private SCMP_012, plus
 the full T07. Combat reaches 94 of 94 and transport 42 of 42.
 Four additional silo and three construction cases differ.
+[Sim-77](reproduction/sim-77.md) restores 800 states and 15 checks
+in four silo launches and three experimental construction cases.
+All previous scores hold. Split tree children still differ.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

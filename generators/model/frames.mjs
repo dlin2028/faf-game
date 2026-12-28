@@ -10,6 +10,7 @@ import { hasNavalTargets, hasActiveMounts, hasEngineerArm } from '../../spec/inv
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
+import { siloLayout } from './activation.mjs'
 import { bayLayout } from './transport-bay.mjs'
 import { shuttle } from './shuttle.mjs'
 import { escorts, submarines, checkSubmarine } from './escorts.mjs'
@@ -194,6 +195,8 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
+  const silo = siloLayout(id,edition)
+  if (silo) return silo
   if (Object.hasOwn(heavyTank,id) && hasTargetMotion(edition))
     return [vehicleMount(id),firingLayouts.get(id)[1]]
   const gun = gunLayout(id,edition)
@@ -256,7 +259,8 @@ export function attachments(design, edition = 'sim-38') {
   const armed = mounted(id,edition)
   const walking = walkingControls(id,edition)
   const bay = bayLayout(id,edition)
-  if ((!layouts.has(id) && !armed && !walking && !bay && !gun) || path !== modelPath(id)) return design
+  const silo = siloLayout(id,edition)
+  if ((!layouts.has(id) && !armed && !walking && !bay && !gun && !silo) || path !== modelPath(id)) return design
   if (Object.hasOwn(riotGun,id) && !hasExtendedWalk(edition)) return design
   if ((Object.hasOwn(launches,id) || Object.hasOwn(emplacements,id)) && !hasTargetMotion(edition)) return design
   if (Object.hasOwn(vehicles,id) && !hasVehicleMounts(edition)) return design
@@ -298,7 +302,8 @@ export function attachments(design, edition = 'sim-38') {
   }
   for (const original of design.bones) {
     const placed = frames.get(original.i)
-    if (placed && original.name !== placed.name && original.name !== 'Lug' + original.i)
+    const lowerRoot = silo && id === 'xsb2305' && original.i === 0 && original.name === 'XSB2305'
+    if (placed && !lowerRoot && original.name !== placed.name && original.name !== 'Lug' + original.i)
       throw Error('Occupied attachment on ' + id + ' at ' + original.i)
     const bone = { ...original, ...placed }
     if (id === 'ues0302' && [7,9,38,39,40].includes(bone.i))

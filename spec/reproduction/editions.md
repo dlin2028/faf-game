@@ -210,3 +210,6 @@ after sim-74. Replace two walks and eight detail-zero models.
 
 For [sim-76](sim-76.md#install) apply the [33 changes](sim-76-changes.tsv)
 after sim-75. Replace two detail-zero models and 31 actions.
+
+For [sim-77](sim-77.md#install) apply the [12 changes](sim-77-changes.tsv)
+after sim-76. Replace four models and an opening. Add seven actions.
