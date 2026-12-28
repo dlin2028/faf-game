@@ -1,7 +1,9 @@
+import { hasGroundGuns } from '../../spec/inventory/edition.mjs'
 import factories from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import firing from '../../spec/inventory/firing-constraints.json' with { type: 'json' }
 import { controlFrames, pitch, product } from './frames.mjs'
+import { cradleTravel } from './defense.mjs'
 import { projectTurret } from './deployment.mjs'
 
 const ease = t => t*t*(3-2*t)
@@ -141,7 +143,35 @@ const openings = new Map([
   ['/units/xeb2402/xeb2402_aopen01.sca', [51, lift]],
 ])
 
-export function attachmentMotion(path, frames) {
+function openBattery(edition) {
+  const controls = controlFrames('uab2304',edition)
+  function arm(index) {
+    const { begin, rise, travel, pitch:degrees } = cradleTravel.get(index)
+    const { name, local:[x,y,z], rotation } = controls.get(index)
+    return {
+      name,
+      sample(t) {
+        const u = ease(Math.min(1,Math.max(0,(t-begin)/.75)))
+        const turn = pitch(degrees*u*Math.PI/180)
+        return [x,y+rise*u,z+travel*u,...product(rotation,turn)]
+      },
+    }
+  }
+  return [
+    anchor(controls,0),
+    anchor(controls,1),
+    arm(8),
+    arm(9),
+    anchor(controls,13),
+    anchor(controls,14),
+  ]
+}
+
+export function attachmentMotion(path, frames, edition, duration) {
+  if (hasGroundGuns(edition) && path === '/units/uab2304/uab2304_aopen.sca') {
+    if (frames !== 81 || duration !== Math.fround(80/30)) throw RangeError('Unexpected anti-air opening duration')
+    return openBattery(edition)
+  }
   const opening = openings.get(path)
   if (!opening) return
   if (frames !== opening[0]) throw RangeError('Unexpected opening duration on ' + path)

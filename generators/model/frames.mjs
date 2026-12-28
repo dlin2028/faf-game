@@ -10,7 +10,7 @@ import { flightWeapons, targetedCarrier } from './flight.mjs'
 import { gateLaunch } from './gate.mjs'
 import { walkingControls, walkingLayout } from './walking-layout.mjs'
 import { commanders } from './commanders.mjs'
-import { defenses, sites, prepareDefense, checkDefense } from './defense.mjs'
+import { defenses, sites, prepareDefense, checkDefense, gunLayout } from './defense.mjs'
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import { mounts, mountLayout, checkMounts, mounted, walkRig } from './mounts.mjs'
@@ -170,6 +170,8 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
+  const gun = gunLayout(id,edition)
+  if (gun) return gun
   const controls = walkingControls(id,edition)
   if (controls) return walkingLayout(id,layouts.get(id),controls)
   if (mounted(id,edition)) return mountLayout(id,edition)
@@ -214,10 +216,11 @@ export function attachments(design, edition = 'sim-38') {
   const harbor = edition === 'sim-39' || usesEscorts(edition)
   if (harbor && /^\/env\/tundra\/props\/trees\/tund_pine01_s[123]_lod0\.scm$/.test(path))
     return splitPine(design)
+  const gun = gunLayout(id,edition)
   const armed = mounted(id,edition)
   const walking = walkingControls(id,edition)
   const bay = bayLayout(id,edition)
-  if ((!layouts.has(id) && !armed && !walking && !bay) || path !== modelPath(id)) return design
+  if ((!layouts.has(id) && !armed && !walking && !bay && !gun) || path !== modelPath(id)) return design
   if (id === 'uel0208' && !hasEngineerArm(edition)) return design
   if (firingLayouts.has(id) && !harbor) return design
   if (escorts.has(id) && !usesEscorts(edition)) return design
@@ -235,6 +238,8 @@ export function attachments(design, edition = 'sim-38') {
   const frames = controlFrames(id,edition)
   if (submarine) checkSubmarine(design,frames)
   if (armed) checkMounts(design,frames,false,edition)
+  if (gun && design.bones.length !== gun[1].length)
+    throw Error('Invalid anti-air mount count on ' + id)
   if (id === 'uaa0310' && hasNavalTargets(edition)) {
     checkBerths(design.bones)
     for (let i=18; i<=23; ++i) {
@@ -261,7 +266,7 @@ export function attachments(design, edition = 'sim-38') {
       reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
     if (walker?.support && original.role === 'hip') {
       reparent(bone,bones[mounts.get(id)[1][bone.i]])
-    } else if ((id === 'urb0304' || submarine || defense || armed) && !placed &&
+    } else if ((id === 'urb0304' || submarine || defense || armed || gun) && !placed &&
         (!walker || original.parent === 0)) reparent(bone,bones[0])
     if ((commander || (walker && bone.parent !== 0)) && !placed && frames.has(bone.parent)) {
       bone.rotation = pitch(original.pitch ?? 0)

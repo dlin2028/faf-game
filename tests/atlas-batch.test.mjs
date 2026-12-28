@@ -46,13 +46,14 @@ test('each full batch requires its independently pinned edition',()=>{
     assert.equal(atlasManifest(label,'sim-66'),'332cb013cd085751982b8d4180282f67735a8ffa3aa80c666826d66f7b2b0c29')
     assert.equal(atlasManifest(label,'sim-67'),'5544f0cf197687c4d501384a273ac141843e02c6a57c9fc140d92c820cadb4f0')
     assert.equal(atlasManifest(label,'sim-68'),'b2b6f8ce75ec0fdc61e74b39d95f0c303deaf288f34b71d452ae774afbd2a5b7')
+    assert.equal(atlasManifest(label,'sim-69'),'4f99a2fada70f203be728e053d5627a30bf2741a666892b36451330b43eb3445')
     assert.equal(atlasManifest(label,'sim-33'),'a56f195d79239493f98f2236e9361e042ef0113fa59a91908524ecfab7aeb68f')
   }
   for(const label of ['lead1','lead2']){
     assert.equal(atlasManifest(label),atlasManifest('1'))
-    for(const edition of ['sim-30','sim-31','sim-32','sim-33','sim-34','sim-35','sim-36','sim-37','sim-38','sim-39','sim-40','sim-41','sim-42','sim-43','sim-44','sim-45','sim-46','sim-47','sim-48','sim-49','sim-50','sim-51','sim-52','sim-53','sim-54','sim-55','sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68'])assert.throws(()=>atlasManifest(label,edition),/lead/)
+    for(const edition of ['sim-30','sim-31','sim-32','sim-33','sim-34','sim-35','sim-36','sim-37','sim-38','sim-39','sim-40','sim-41','sim-42','sim-43','sim-44','sim-45','sim-46','sim-47','sim-48','sim-49','sim-50','sim-51','sim-52','sim-53','sim-54','sim-55','sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69'])assert.throws(()=>atlasManifest(label,edition),/lead/)
   }
-  for(const invalid of [null,0,'','latest','sim-29','sim-69','sim-31 ','SIM-30','sim-30 ','../sim-30',{},['sim-30']]){
+  for(const invalid of [null,0,'','latest','sim-29','sim-70','sim-31 ','SIM-30','sim-30 ','../sim-30',{},['sim-30']]){
     assert.throws(()=>atlasManifest('1',invalid),/edition/)
   }
 })

@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-69](reproduction/sim-69.md) restores 19 missing [anti-air selectors](changes/2026-12-28-ground-anti-air.md).
+All 30 checks agree across the six new recordings. Differing
+states fall from 1,223 to four. The independent surfaces
+include two guided hinges on UAB2304.
+
 [Sim-68](reproduction/sim-68.md) changes [URL0402's fall](changes/2026-12-28-plume-origins.md).
 A forward skid moves the four later plume launches. The last
 differing state moves from 101 to 97 and check 100 agrees.

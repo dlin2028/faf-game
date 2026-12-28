@@ -238,13 +238,13 @@ export function* designs(reference, edition = 'sim-32') {
     const commander = hasCommanderFrames(base.id,edition)
     const walking = walkRig(base.id,edition) && /_a(walk01|001|fold01|fold)\.sca$/.test(path)
     const design = commander || walking ? attachments(base,edition) : base
-    const frames = +row.frame_count
+    const frames = +row.frame_count, duration = +row.duration_seconds
     const torso = commander || (walking && base.torso) ? controlFrames(base.id,edition).get(base.torso)
       : linked && path === '/units/uel0301/uel0301_awalk01.sca'
         ? controlFrames('uel0301').get(3) : undefined
     const retainedRoot = hasCybranLegs(edition) && path === '/units/xrl0403/xrl0403_adeath.sca' ?
       controlPoints(base)[0] : undefined
-    let motion = (linked ? attachmentMotion(path, frames) : undefined)
+    let motion = (linked ? attachmentMotion(path, frames, edition, duration) : undefined)
       ?? animate(design, path, files.has(first), torso, retainedRoot)
     if (escorts && path === '/units/ues0103/ues0103_a001.sca')
       motion = scoutDescent(frames)
@@ -271,7 +271,6 @@ export function* designs(reference, edition = 'sim-32') {
       const action = path.split('_').at(-1).slice(0,-4)
       motion = [...motion, ...lightCarrierAction(action, frames, escorts)]
     }
-    const duration = +row.duration_seconds
     if (base.id === 'uel0208' && hasEngineerArm(edition))
       motion = engineerAction(attachments(base,edition),path,frames,duration,motion)
     if (hasWalkingSupports(edition)) motion = walkingSupports(path,frames,duration,motion,edition)

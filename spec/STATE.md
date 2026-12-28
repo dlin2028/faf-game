@@ -116,6 +116,9 @@ exact. The ten boarding tests regain 1,681 ordered entries.
 [Sim-68](reproduction/sim-68.md) moves URL0402 through its
 collapse. The destruction test regains four states and
 check 100. All four late plumes still differ.
+[Sim-69](reproduction/sim-69.md) binds six ground anti-air
+weapons and opens the Aeon launcher. Five new recordings
+match completely. Only four missile states differ in the sixth.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

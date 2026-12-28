@@ -382,6 +382,12 @@ const providers = new Map([
     manifest: '158ef350a886d43e2391edf520836cb1595b4a512bfc0571ae4e45227d5ff4c2',
     changes: '37bbb0f468cfafe3a5b7d1e985b5d3758af127f202f32a8e2f954f2f32d83067',
   }],
+  ['sim-69', {
+    parent: 'sim-68', bytes: 2669381029,
+    ledger: 'bc3adcdcd73008cdfb23f00a7750643fff56ef6eb1132fb5ddbcace22bc47bc1',
+    manifest: 'a2b96494cf3e926a24643fe2f9bcd271940ab350a0885ced59c040ee1c65ca1c',
+    changes: 'b3e20bd6e514f983e6fc4784bb12c4cf4c188cc655abab6e617f19c80a9493dc',
+  }],
 ])
 
 export function desktopArguments(values) {

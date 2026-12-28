@@ -14,6 +14,8 @@ import { heavySurface } from './heavy.mjs'
 import { mech, armor } from './mobile.mjs'
 import { aircraft, ship, turrets } from './fleet.mjs'
 import { works } from './works.mjs'
+import { gunLayout } from './defense.mjs'
+import { batteryHull } from './battery-hull.mjs'
 
 function effect(g) {
   const { id, cylinder, detail } = g
@@ -227,6 +229,10 @@ function fittings(g) {
 
 export function surface(rig, lod, count, record) {
   const g = forge(rig,lod,count,record)
+  if (g.linked && gunLayout(g.id,g.edition)) {
+    if (g.id === 'url0205') armor(g)
+    return batteryHull(g)
+  }
   const walker = walkingControls(g.id,g.edition)
   const platform = platforms[g.id] ?? cybran[g.id] ?? walker
   if (g.linked && platform) {

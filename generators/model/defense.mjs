@@ -1,3 +1,25 @@
+import batteries from '../../spec/inventory/air-defense.json' with { type: 'json' }
+import { hasGroundGuns } from '../../spec/inventory/edition.mjs'
+
+export const cradleTravel = new Map([
+  [8, { begin:.25, rise:.554711, travel:-.554691, pitch:35 }],
+  [9, { begin:.125, rise:.36588, travel:-.398286, pitch:-35 }],
+])
+
+const groundGuns = new Map()
+for (const [id,{slots,frames}] of Object.entries(batteries)) {
+  const parents = Array(slots).fill(0)
+  for (const [index,parent] of frames) parents[index] = parent
+  const configure = set => {
+    for (const frame of frames) set(...frame)
+  }
+  groundGuns.set(id,[configure,parents])
+}
+
+export function gunLayout(id,edition) {
+  if (hasGroundGuns(edition)) return groundGuns.get(id)
+}
+
 const h = 2 ** -24
 const level = [1-h,h,0,0]
 

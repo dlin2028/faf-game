@@ -253,6 +253,12 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['urb2204', [-1,0,0,1,3,3,4,4,5,5]],
+  ['urb2304', [-1,0,0,1,3,3,3,3,3,3,3,3]],
+  ['url0205', [-1,0,1,0,0,0,2,2,2,2]],
+  ['uab2304', [-1,0,0,0,0,0,0,0,1,8,0,0,0,9,9]],
+  ['xsb2204', [-1,0,0,1,3,3,3]],
+  ['xsb2304', [-1,0,1,0,0,2,2]],
   ['uel0208', [-1,0,0,0,2,4,5,0,0,0,0,0,0,6,6]],
   ['uaa0107', [-1,...Array(10).fill(0)]],
   ['xsa0107', [-1,...Array(15).fill(0)]],
@@ -334,6 +340,20 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['urb2204', { 1:'Turret', 2:'Floatation', 3:'Turret_Barrel', 4:'Turret_Recoil01',
+    5:'Turret_Recoil02', 6:'Turret_Recoil01_Muzzle01', 7:'Turret_Recoil01_Muzzle02',
+    8:'Turret_Recoil02_Muzzle02', 9:'Turret_Recoil02_Muzzle01' }],
+  ['urb2304', { 1:'Turret', 2:'Floatation', 3:'Turret_Barrel', 4:'Turret_Left_Muzzle01',
+    5:'Turret_Left_Muzzle02', 6:'Turret_Left_Muzzle03', 7:'Turret_Left_Muzzle04',
+    8:'Turret_Right_Muzzle01', 9:'Turret_Right_Muzzle02', 10:'Turret_Right_Muzzle03',
+    11:'Turret_Right_Muzzle04' }],
+  ['url0205', { 1:'Turret', 2:'Barrel', 6:'Right_Muzzle01', 7:'Right_Muzzle02', 8:'Left_Muzzle02',
+    9:'Left_Muzzle01' }],
+  ['uab2304', { 1:'Turret', 2:'Floatation', 8:'B05', 9:'Turret_Barrel', 13:'Turret_Muzzle02',
+    14:'Turret_Muzzle01' }],
+  ['xsb2204', { 1:'Turret', 3:'Barrel_Right', 4:'WepFocus', 5:'Turret_Left_Muzzle',
+    6:'Turret_Right_Muzzle' }],
+  ['xsb2304', { 1:'Turret', 2:'Turret_Barrel', 5:'Muzzle01', 6:'Muzzle02' }],
   ['uel0208', {
     2:'Turret', 4:'Pivot', 5:'Turret_Barrel', 6:'Muzzle_Pivot', 9:'AttachPoint',
     13:'Turret_Muzzle_01', 14:'Turret_Muzzle_02',
