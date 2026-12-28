@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds } from './edition.mjs'
+import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -132,12 +132,16 @@ function traceAccess(table, desktop, edition) {
     record(row, 'T166', true, row.trial)
   }
   if (hasPassengerFolds(edition)) {
-    for (const [stage,count] of [['T167',2],['T168',6]]) {
+    const pickups = [['T167',2],['T168',6]]
+    if (hasMovingPassengers(edition)) pickups.push(['T169',9],['T170',8])
+    for (const [stage,count] of pickups) {
       const rows = table('fixtures/'+stage+'/access.tsv','trial vpath provider recording_sha256 loaded',count)
       for (const row of rows) {
         const unit = row.trial.slice(4)
-        const suffix = unit === 'xsl0202' ? 'afold' : 'afold01'
-        requireFact(/^ride[ux][a-z]l\d{4}$/.test(row.trial) && !evidence.has(row.vpath) &&
+        const moving = stage === 'T169' || stage === 'T170'
+        const suffix = moving && row.vpath.endsWith('_aunfold.sca') ? 'aunfold'
+          : moving || unit === 'xsl0202' ? 'afold' : 'afold01'
+        requireFact(/^ride[dux][a-z]l\d{4}$/.test(row.trial) && !evidence.has(row.vpath) &&
           row.vpath === '/units/'+unit+'/'+unit+'_'+suffix+'.sca' && row.provider === 'units.scd' &&
           row.loaded === 'yes' && /^[0-9a-f]{64}$/.test(row.recording_sha256),
           row.at + ' wrong passenger action')
@@ -238,6 +242,10 @@ function models(table, files, evidence, edition) {
     ['fixtures/T167/animation-timing.tsv','T167',2],
     ['fixtures/T168/animation-timing.tsv','T168',6],
   )
+  if (hasMovingPassengers(edition)) sources.push(
+    ['fixtures/T169/animation-timing.tsv','T169',9],
+    ['fixtures/T170/animation-timing.tsv','T170',8],
+  )
   for (const [source, stage, count] of sources) {
     const presence = source.includes('-presence.')
     const clip = source.includes('animation-')
@@ -253,7 +261,7 @@ function models(table, files, evidence, edition) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {

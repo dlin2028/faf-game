@@ -285,6 +285,31 @@ const providers = new Map([
     manifest: 'cac36f7d4f77013abc701a02e82460d5d65477a63d12d03a708688549a18ed6c',
     changes: '9195b69e012159943f9ac6b15712101051a404271dc8c21e5d5747ccecedd1f3',
   }],
+  ['sim-56', {
+    parent: 'sim-55', bytes: 2669321121,
+    actions: [
+      'content/units/drl0204/drl0204_afold.sca',
+      'content/units/drl0204/drl0204_aunfold.sca',
+      'content/units/ual0001/ual0001_afold.sca',
+      'content/units/ual0001/ual0001_aunfold.sca',
+      'content/units/ual0301/ual0301_afold.sca',
+      'content/units/ual0301/ual0301_aunfold.sca',
+      'content/units/uel0001/uel0001_afold.sca',
+      'content/units/uel0001/uel0001_aunfold.sca',
+      'content/units/uel0301/uel0301_afold.sca',
+      'content/units/uel0303/uel0303_afold.sca',
+      'content/units/url0001/url0001_afold.sca',
+      'content/units/url0001/url0001_aunfold.sca',
+      'content/units/xsl0001/xsl0001_afold.sca',
+      'content/units/xsl0001/xsl0001_aunfold.sca',
+      'content/units/xsl0301/xsl0301_afold.sca',
+      'content/units/xsl0301/xsl0301_aunfold.sca',
+      'content/units/xsl0304/xsl0304_afold.sca',
+    ],
+    ledger: '1e3dbc4742e8f7f1f982974d5e4100403c692fba929f2da6fa2d0a9cc431e2c2',
+    manifest: '69791bee70720dfff81fc10abb646559e2641f9e8063e57ede7e262971a59a8a',
+    changes: 'd3b00da47270a5861e48ab37b3bfb9aa5e1313a5d387f20861149170b7ba987f',
+  }],
 ])
 
 export function desktopArguments(values) {

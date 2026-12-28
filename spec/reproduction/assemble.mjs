@@ -203,6 +203,7 @@ const d11Sizes = new Map([
   ['sim-53', 2669063521],
   ['sim-54', 2668874181],
   ['sim-55', 2669000729],
+  ['sim-56', 2669321121],
 ])
 
 export function expectedProviderBytes(edition) {
@@ -353,8 +354,25 @@ async function plan(root, options) {
     '/units/xel0305/xel0305_afold01.sca',
     '/units/xsl0104/xsl0104_afold01.sca',
     '/units/xsl0202/xsl0202_afold.sca',
+    '/units/drl0204/drl0204_afold.sca',
+    '/units/drl0204/drl0204_aunfold.sca',
+    '/units/ual0001/ual0001_afold.sca',
+    '/units/ual0001/ual0001_aunfold.sca',
+    '/units/ual0301/ual0301_afold.sca',
+    '/units/ual0301/ual0301_aunfold.sca',
+    '/units/uel0001/uel0001_afold.sca',
+    '/units/uel0001/uel0001_aunfold.sca',
+    '/units/uel0301/uel0301_afold.sca',
+    '/units/uel0303/uel0303_afold.sca',
+    '/units/url0001/url0001_afold.sca',
+    '/units/url0001/url0001_aunfold.sca',
+    '/units/xsl0001/xsl0001_afold.sca',
+    '/units/xsl0001/xsl0001_aunfold.sca',
+    '/units/xsl0301/xsl0301_afold.sca',
+    '/units/xsl0301/xsl0301_aunfold.sca',
+    '/units/xsl0304/xsl0304_afold.sca',
   ]
-  const count = edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
+  const count = edition === 'sim-56' ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
   assert.equal(clips.length, 266 + count)
   const paths = new Set(clips.map(line => JSON.parse(line).path))
   for (const [index, path] of extra.entries()) assert.equal(paths.has(path), index < count, path)

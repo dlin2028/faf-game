@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-56](reproduction/sim-56.md) supplies [moving passenger controls](changes/2026-12-28-moving-passengers.md)
+for ten folds and seven release actions. A shared carrying height
+recovers the last three differing release updates. Passenger
+positions still differ in all ten recordings.
+
 [Sim-55](reproduction/sim-55.md) applies the [passenger controls](changes/2026-12-28-passengers.md)
 to eleven folds. The eight new sockets or corrections and the
 constant parent controls recover 3,795 matching entries across

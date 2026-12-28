@@ -1,0 +1,10 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/drl0204/drl0204_afold.sca	units.scd	ridedrl0204	5	76	2.5
+/units/drl0204/drl0204_aunfold.sca	units.scd	ridedrl0204	5	91	3
+/units/ual0301/ual0301_afold.sca	units.scd	rideual0301	5	81	2.6666667461395263671875
+/units/ual0301/ual0301_aunfold.sca	units.scd	rideual0301	5	17	0.533333361148834228515625
+/units/uel0301/uel0301_afold.sca	units.scd	rideuel0301	5	51	1.66666662693023681640625
+/units/uel0303/uel0303_afold.sca	units.scd	rideuel0303	5	56	1.83333337306976318359375
+/units/xsl0301/xsl0301_afold.sca	units.scd	ridexsl0301	5	76	2.5
+/units/xsl0301/xsl0301_aunfold.sca	units.scd	ridexsl0301	5	11	0.3333333432674407958984375
+/units/xsl0304/xsl0304_afold.sca	units.scd	ridexsl0304	5	76	2.5

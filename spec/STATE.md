@@ -78,6 +78,9 @@ ride now agree. The scout keeps its fallback and still matches.
 [Sim-55](reproduction/sim-55.md) matches 10 of 12 further rides.
 Differing entries fell from 4,541 to 746, all on UEL0106 and
 XSL0202. The earlier pair still agrees.
+[Sim-56](reproduction/sim-56.md) recovers 14 unit updates on ten
+more rides. The moving passengers still differ on 3,815 states.
+All twelve earlier matches hold.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

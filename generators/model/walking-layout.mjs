@@ -1,9 +1,18 @@
+import passengers from '../../spec/inventory/transport-motion.json' with { type: 'json' }
 import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
 import experimental from '../../spec/inventory/experimental-frames.json' with { type: 'json' }
 import light from '../../spec/inventory/light-walkers.json' with { type: 'json' }
-import { hasCommanderMovement, hasExperimentalWalkers, hasLightWalkers } from '../../spec/inventory/edition.mjs'
+import { hasCommanderMovement, hasExperimentalWalkers, hasLightWalkers, hasMovingPassengers } from '../../spec/inventory/edition.mjs'
+
+const transport = new Map(Object.entries(movement).map(([id,rig]) => {
+  const { slots,scale,point } = passengers[id]
+  if (slots !== rig.slots || scale !== rig.scale || rig.frames.some(([i]) => i === point[0]))
+    throw Error('Conflicting commander attachment on '+id)
+  return [id,{ ...rig,frames:[...rig.frames,point].sort(([a],[b]) => a-b) }]
+}))
 
 export function walkingControls(id,edition) {
+  if (transport.has(id) && hasMovingPassengers(edition)) return transport.get(id)
   if (light[id] && hasLightWalkers(edition)) return light[id]
   if (experimental[id] && hasExperimentalWalkers(edition)) return experimental[id]
   if (movement[id] && hasCommanderMovement(edition)) return movement[id]

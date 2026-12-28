@@ -1,4 +1,5 @@
-import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds } from '../../spec/inventory/edition.mjs'
+import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers } from '../../spec/inventory/edition.mjs'
+import moving from '../../spec/inventory/transport-motion.json' with { type: 'json' }
 import passengers from '../../spec/inventory/passengers.json' with { type: 'json' }
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
@@ -178,7 +179,8 @@ function layout(id,point) {
 
 export const mounts = new Map([...Object.keys(sources),...Object.keys(walkingRigs)].map(id => [id,layout(id)]))
 
-const occupied = new Map(Object.entries(passengers).filter(([,r]) => r.point)
+const occupied = new Map(Object.entries({ ...passengers,...moving })
+  .filter(([id,r]) => r.point && mounts.has(id))
   .map(([id,{ point, slots, scale }]) => {
     const source = walking[id] ?? supports[id] ?? line[id]
     if (source.slots !== slots || source.scale !== scale ||
@@ -186,14 +188,19 @@ const occupied = new Map(Object.entries(passengers).filter(([,r]) => r.point)
     return [id,layout(id,point)]
   }))
 
+function passenger(id,edition) {
+  if (hasMovingPassengers(edition) && moving[id]) return moving[id]
+  if (hasPassengerFolds(edition)) return passengers[id]
+}
+
 export function mountLayout(id,edition) {
-  return (hasPassengerFolds(edition) && occupied.has(id)) ? occupied.get(id) : mounts.get(id)
+  return passenger(id,edition)?.point ? occupied.get(id) : mounts.get(id)
 }
 
 export function checkMounts({ id,bones },points,linked = false,edition) {
   const { vacant,previous,other } = sources[id] ?? walkingRigs[id]
   const parents = linked ? mountLayout(id,edition)[1] : mounts.get(id)[1]
-  const socket = hasPassengerFolds(edition) && occupied.has(id) ? passengers[id].attachment : -1
+  const socket = passenger(id,edition)?.point?.[0] ?? -1
   if (bones.length !== parents.length) throw Error('Wrong mount count on ' + id)
   for (const [i,bone] of bones.entries()) {
     const empty = !linked && (vacant.includes(i) || (i === socket && !other?.[i]))

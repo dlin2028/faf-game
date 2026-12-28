@@ -57,8 +57,12 @@ export const expected = {
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
+export function hasMovingPassengers(name) {
+  return name === 'sim-56'
+}
+
 export function hasPassengerFolds(name) {
-  return name === 'sim-55'
+  return name === 'sim-55' || hasMovingPassengers(name)
 }
 
 export function hasLightWalkers(name) {
@@ -112,11 +116,12 @@ export function clipTables(name) {
   if (hasLineMounts(name)) files.push('fixtures/T162/animation-timing')
   if (hasLightWalkers(name)) files.push('fixtures/T166/animation-timing')
   if (hasPassengerFolds(name)) files.push('fixtures/T167/animation-timing','fixtures/T168/animation-timing')
+  if (hasMovingPassengers(name)) files.push('fixtures/T169/animation-timing','fixtures/T170/animation-timing')
   return files
 }
 
 export function hasCreationBindings(name) {
-  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55'].includes(name)
+  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56'].includes(name)
 }
 
 export function profile(name = 'sim-32') {
@@ -126,6 +131,14 @@ export function profile(name = 'sim-32') {
     desktop: [...desktop, ['D11', 5, 19, 2]],
     expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
     sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
+  }
+  if (hasMovingPassengers(name)) {
+    const parent = profile('sim-55')
+    return {
+      ...parent, name,
+      expected: { ...parent.expected, files: 5287, sca: { load: 153, stat: 143 } },
+      sha256: '34ba08a6c4785cfdb023fca5b16eb9f0ed3612a8c050c5614943d9a7fa730729',
+    }
   }
   if (hasPassengerFolds(name)) {
     const parent = profile('sim-54')
@@ -175,7 +188,7 @@ export function profile(name = 'sim-32') {
       sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
     }
   }
-  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53, sim-54 or sim-55')
+  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53, sim-54, sim-55 or sim-56')
 }
 
 export function selection(input) {

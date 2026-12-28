@@ -444,18 +444,18 @@ const linkedSelectors = new Map([
   }],
   ['ual0001', {
     1:'Torso', 6:'Right_Arm_B01', 11:'Right_Arm_B02', 15:'Right_Turret',
-    17:'Right_Turret_Barrel', 23:'Right_Turret_Muzzle',
+    17:'Right_Turret_Barrel', 19:'Lug19', 23:'Right_Turret_Muzzle',
   }],
   ['uel0001', {
     1:'Torso', 2:'Right_Leg_B01', 3:'Left_Leg_B01', 4:'Head', 5:'Left_Arm_B01',
     6:'Right_Arm_B01', 7:'Back_Upgrade_B01', 11:'Right_Arm_B02', 16:'Right_Arm_Barrel',
-    22:'Back_Upgrade_Muzzle', 26:'Right_Arm_Muzzle',
+    19:'Lug19', 22:'Back_Upgrade_Muzzle', 26:'Right_Arm_Muzzle',
   }],
   ['url0001', {
-    2:'Torso', 7:'Center_Turret', 10:'Right_Arm_B01', 15:'Right_Turret', 22:'Turret_Muzzle_02',
+    2:'Torso', 7:'Center_Turret', 10:'Right_Arm_B01', 15:'Right_Turret', 18:'Lug18', 22:'Turret_Muzzle_02',
   }],
   ['xsl0001', {
-    1:'Body', 3:'Torso', 8:'Right_Arm_B01', 12:'Right_Arm_B02', 19:'Back_Missle', 21:'Right_Turret_Muzzle',
+    1:'Body', 3:'Torso', 8:'Right_Arm_B01', 12:'Right_Arm_B02', 18:'Lug18', 19:'Back_Missle', 21:'Right_Turret_Muzzle',
   }],
   ['uaa0310', {
     14:'Attachpoint02', 15:'Attachpoint01', 18:'Attachpoint03', 19:'Attachpoint04', 20:'Attachpoint05',
@@ -687,6 +687,8 @@ const walkingLinks = new Map([
 const passengerSockets = new Map([
   ['ual0303',[16,0]], ['url0301',[30,0]], ['url0303',[18,0]],
   ['xal0305',[16,0]], ['xsl0104',[12,1]], ['xsl0202',[12,2]],
+  ['uel0303',[22,0]], ['xsl0301',[12,2]], ['xsl0304',[12,1]],
+  ['ual0001',[19,0]], ['uel0001',[19,0]], ['url0001',[18,0]], ['xsl0001',[18,3]],
 ])
 
 function linkedLayout({ path, detail, joints, scale }) {
