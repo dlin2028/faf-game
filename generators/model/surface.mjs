@@ -1,4 +1,8 @@
 import { forge, sides, turn, paint, alloy, light, iron, mast, finial } from './forge.mjs'
+import platforms from '../../spec/inventory/line-mounts.json' with { type: 'json' }
+import { paired } from './paired.mjs'
+import { siege } from './siege.mjs'
+import { twin, mortar } from './brace.mjs'
 import { heavySurface } from './heavy.mjs'
 import { mech, armor } from './mobile.mjs'
 import { aircraft, ship, turrets } from './fleet.mjs'
@@ -216,6 +220,15 @@ function fittings(g) {
 
 export function surface(rig, lod, count, record) {
   const g = forge(rig,lod,count,record)
+  if (g.linked && platforms[g.id]) {
+    const { scale } = platforms[g.id]
+    g.at = slot => g.bones[slot].rest.map(x => x*scale)
+    if (g.id === 'xsl0202') twin(g)
+    else if (g.id === 'xsl0304') mortar(g)
+    else if (g.id === 'uel0303' || g.id === 'url0303') paired(g)
+    else siege(g)
+    return g.finish()
+  }
   if (g.linked && (g.id === 'xrl0305' || g.id === 'xsl0401')) return heavySurface(g)
   switch (g.kind) {
     case 'effect': effect(g); break

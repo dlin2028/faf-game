@@ -1,4 +1,4 @@
-import { product } from './frames.mjs'
+import { product, pitch } from './frames.mjs'
 
 export const add = (a,b) => a.map((v,i) => v+b[i])
 export const sub = (a,b) => a.map((v,i) => v-b[i])
@@ -18,4 +18,58 @@ export function swing(from,to) {
   const [x,y,z] = unit(from)
   const [a,b,c] = unit(to)
   return unit([1+x*a+y*b+z*c,y*c-z*b,z*a-x*c,x*b-y*a])
+}
+
+const radians = Math.PI/180
+const yaw = a => [Math.cos(a/2),0,Math.sin(a/2),0]
+const roll = a => [Math.cos(a/2),0,0,Math.sin(a/2)]
+
+export function turn(y,p,r) {
+  return product(product(yaw(y*radians),pitch(p*radians)),roll(r*radians))
+}
+
+export function bend(start,end,a,b,pole) {
+  const ray = sub(end,start)
+  const d = length(ray)
+  if (!(Math.abs(a-b) < d && d < a+b)) throw Error('Unreachable joint')
+  const axis = unit(ray)
+  const along = (a*a-b*b+d*d)/(2*d)
+  const offset = unit(sub(pole,mul(axis,dot(axis,pole))))
+  return add(start,add(mul(axis,along),mul(offset,Math.sqrt(Math.max(0,a*a-along*along)))))
+}
+
+export function skeleton(bones,scale) {
+  const world = new Map()
+  const keys = new Map()
+  const rest = i => mul(bones[i].rest,scale)
+  const bind = i => unit(bones[i].restRotation)
+  const span = i => length(bones[i].local)*scale
+
+  function place(i,orientation,local=bones[i].local) {
+    const bone = bones[i]
+    if (keys.has(i)) throw Error('Repeated joint')
+    const parent = current(bone.parent)
+    let rotation = bone.rotation
+    if (orientation) {
+      rotation = unit(product(inverse(parent.q),orientation))
+      if (dot(rotation,bone.rotation) < 0) rotation = mul(rotation,-1)
+      keys.set(i,[...local,...rotation])
+    }
+    const p = add(parent.p,rotate(parent.q,mul(local,scale)))
+    const pose = {p,q:unit(product(parent.q,rotation))}
+    world.set(i,pose)
+    return pose
+  }
+
+  function current(i) {
+    if (i === -1) return {p:[0,0,0],q:[1,0,0,0]}
+    return world.get(i) ?? place(i)
+  }
+
+  function aim(i,next,from,to) {
+    const turn = swing(sub(rest(next),rest(i)),sub(to,from))
+    place(i,product(turn,bind(i)))
+  }
+
+  return { keys, rest, bind, span, place, current, aim }
 }

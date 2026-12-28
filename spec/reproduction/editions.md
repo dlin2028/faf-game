@@ -116,3 +116,9 @@ other inputs. Follow the [sim-48 installation procedure](sim-48.md#install).
 For the heavy walkers use `--edition sim-49`. Apply [two models
 and a walk](sim-49-changes.tsv) after sim-48. Keep all other
 inputs. Follow the [sim-49 installation procedure](sim-49.md#install).
+
+For the seven mobile guns use `--edition sim-50`. Apply
+[31 replacements and one additional action](sim-50-changes.tsv)
+after sim-49. Insert `content/units/xsl0304/xsl0304_attack01.sca`
+in path order. Keep all other inputs. Follow the
+[sim-50 installation procedure](sim-50.md#install).

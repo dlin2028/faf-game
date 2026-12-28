@@ -1,11 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { walkRig } from './model/mounts.mjs'
+import line from '../spec/inventory/line-mounts.json' with { type: 'json' }
+import { lineAction } from './model/line-walk.mjs'
 import { striderWalk } from './model/strider.mjs'
 import { supportSteps } from './model/contact.mjs'
 import { walkingSupports } from './model/stride.mjs'
@@ -174,6 +176,12 @@ export function* designs(reference, edition = 'sim-32') {
   for (const [path, row] of clips) {
     const first = clipModel(path)
     const base = family(first, 1)
+    if (hasLineMounts(edition) && line[base.id] && /_(awalk|awalk01|attack01)\.sca$/.test(path)) {
+      const frames = +row.frame_count, duration = +row.duration_seconds
+      const deploy = path.endsWith('_attack01.sca')
+      yield { path, frames, duration, motion:lineAction(attachments(base,edition),frames,duration,deploy) }
+      continue
+    }
     if (hasHeavyMounts(edition) && path === '/units/xsl0401/xsl0401_awalk.sca') {
       const frames = +row.frame_count, duration = +row.duration_seconds
       yield { path, frames, duration, motion:striderWalk(attachments(base,edition),frames,duration) }

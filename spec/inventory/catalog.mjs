@@ -84,7 +84,7 @@ function main(input) {
   const reference = args[0] === '--reference' ? args.splice(0, 2)[1] : referenceDir
   const mode = args.shift() ?? '--summary'
   requireFact(reference && !args.length && ['--summary', '--json', '--check', '--propose'].includes(mode),
-    'Usage: node catalog.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38|sim-39|sim-40|sim-41|sim-42|sim-43|sim-44|sim-45|sim-46|sim-47|sim-48|sim-49] [--reference DIR] [--summary|--json|--check|--propose]')
+    'Usage: node catalog.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38|sim-39|sim-40|sim-41|sim-42|sim-43|sim-44|sim-45|sim-46|sim-47|sim-48|sim-49|sim-50] [--reference DIR] [--summary|--json|--check|--propose]')
   const catalog = fromTables(readReference(resolve(reference)), edition)
   if (mode !== '--propose') validate(catalog, edition)
   if (mode === '--check') {

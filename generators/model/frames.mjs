@@ -8,6 +8,7 @@ import { flightWeapons, targetedCarrier } from './flight.mjs'
 import { gateLaunch } from './gate.mjs'
 import { commanders } from './commanders.mjs'
 import { defenses, sites, prepareDefense, checkDefense } from './defense.mjs'
+import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import { mounts, checkMounts, mounted, walkRig } from './mounts.mjs'
 
 const round = Math.fround
@@ -257,7 +258,8 @@ export function attachments(design, edition = 'sim-38') {
     bone.rotation ??= identity.slice()
     bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
   }
-  return { ...design, bones, linked: true, edition }
+  const dims = line[id] ? Array(3).fill(1/line[id].scale) : design.dims
+  return { ...design, bones, dims, linked: true, edition }
 }
 
 const same = (a,b) => Array.isArray(a) && a.length === b.length && b.every((v,i) => a[i] === v)

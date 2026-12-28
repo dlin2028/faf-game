@@ -237,6 +237,13 @@ const providers = new Map([
     manifest: '53c02f7568385d392197d733ff11fda74835acd34ee79d2925b364e172f80a9e',
     changes: 'faf64bc86c544cc134eddc28ef4d43e462763608cd54ba1cf4ab6ea3d780770e',
   }],
+  ['sim-50', {
+    parent: 'sim-49', bytes: 2667584493,
+    actions: ['content/units/xsl0304/xsl0304_attack01.sca'],
+    ledger: 'e5fa4289cc2e9da7eb59811dbc6cfe59827b2bcfdfbab1428748dd2a9dcde65f',
+    manifest: 'b05f2d7ef361e910ca0f2d64335c3cc9e186a5758d1fd8f3267386181c40b7ad',
+    changes: 'd8354ee61ce22959dd8a7e145b23b92e1c7b049e69fc60fc62dee9a421d1a4b9',
+  }],
 ])
 
 export function desktopArguments(values) {

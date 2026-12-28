@@ -57,6 +57,10 @@ projectiles on approach. T114 and the longer runs are unchanged.
 attacks. Differing states fell from 932 to 87. XSL0401 still misses
 check 100 on approach and against aircraft. T114 retained 217
 differing entries. Only final4 matched throughout.
+[Sim-50](reproduction/sim-50.md) matches eight of fifteen attacks
+on seven mobile gun platforms. It restores 2,675 live entries
+without losing an earlier match. Both XSL0304 volleys now start
+on time. UAL0303 still fires two beats early on approach.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

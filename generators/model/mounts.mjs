@@ -1,8 +1,50 @@
-import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts } from '../../spec/inventory/edition.mjs'
+import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts } from '../../spec/inventory/edition.mjs'
+import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import heavy from '../../spec/inventory/heavy-mounts.json' with { type: 'json' }
 import supports from '../../spec/inventory/support-arms.json' with { type: 'json' }
 import constraints from '../../spec/inventory/active-mounts.json' with { type: 'json' }
 import walking from '../../spec/inventory/walking-weapons.json' with { type: 'json' }
+
+const lineRigs = {
+  ual0303: {
+    vacant:[15], previous:{4:2,5:3,7:4,8:5},
+    supports:[[2,4,7],[3,5,8]], deck:0, width:.234, drop:.798,
+  },
+  uel0303: {
+    vacant:[1,2,4,5,6,7,8,9,10,11,12,13,14,15,16,17],
+    previous:{4:1,5:2,11:5,12:4,18:3,19:3,21:3,26:19},
+  },
+  url0303: {
+    vacant:[2,3,4,5,7,8,9,10,11,12,13,16,17],
+    previous:{4:2,5:3,7:4,8:5,14:1,15:1,19:6},
+  },
+  xal0305: {
+    vacant:[1], previous:{2:0,3:0,4:1,5:3,6:0,8:4,9:5},
+    supports:[[3,4,8],[5,6,9]], deck:1, width:.293, drop:1.001,
+  },
+  xel0305: {
+    vacant:[2,3,5,6,8,9,10,11], previous:{5:2,6:3,8:5,9:6}, other:{12:'AttachPoint'},
+  },
+  xsl0202: {
+    vacant:[1,8,9], previous:{2:0,3:0,4:0,10:3,11:4},
+  },
+  xsl0304: {
+    vacant:[1,2,3,5,6,7,8,10,11], previous:{3:1,4:0,5:2,6:3,7:5},
+  },
+}
+
+function outriggers({ supports, deck, width, drop }) {
+  if (!supports) return []
+  return supports.flatMap(([hip,knee,sole],index) => {
+    const s = index ? -1 : 1
+    const make = (i,parent,...point) => [i,parent,'Lug'+i,point]
+    return [
+      make(hip,deck,s*width,-.052,0),
+      make(knee,hip,s*.088,-.47*(drop-.052),-.207),
+      make(sole,knee,0,-.53*(drop-.052),.222),
+    ]
+  })
+}
 
 const heavyRigs = {
   xrl0305: {
@@ -41,6 +83,7 @@ const supportRigs = {
 }
 
 export function walkRig(id,edition) {
+  if (lineRigs[id]) return hasLineMounts(edition) ? lineRigs[id] : undefined
   if (heavyRigs[id]) return hasHeavyMounts(edition) ? heavyRigs[id] : undefined
   if (supportRigs[id]) return hasSupportArms(edition) ? supportRigs[id] : undefined
   if (hasWalkingWeapons(edition)) return walkingRigs[id]
@@ -51,6 +94,7 @@ export function mounted(id,edition) {
 }
 
 const walkingRigs = {
+  ...lineRigs,
   ...heavyRigs,
   ...supportRigs,
   uel0106: {
@@ -78,7 +122,8 @@ const sources = {
 }
 
 function layout(id) {
-  const { frames, slots, scale } = constraints[id] ?? walking[id] ?? supports[id] ?? heavy[id]
+  const { frames:rest, slots, scale } = constraints[id] ?? walking[id] ?? supports[id] ?? heavy[id] ?? line[id]
+  const frames = lineRigs[id] ? rest.concat(outriggers(lineRigs[id])) : rest
   const unit = id === 'xsl0303' ? Math.fround(scale) : scale
   const parents = Array(slots).fill(0)
   const rig = walkingRigs[id]

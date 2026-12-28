@@ -1,16 +1,11 @@
 import heavy from '../../spec/inventory/heavy-mounts.json' with { type: 'json' }
-import { product, checkFrames, pitch } from './frames.mjs'
-import { add, sub, mul, dot, length, unit, inverse, rotate, swing } from './joints.mjs'
+import { product, checkFrames } from './frames.mjs'
+import { add, sub, mul, length, rotate, swing, turn, bend, skeleton } from './joints.mjs'
 
 const { scale, slots } = heavy.xsl0401
 const moving = [1,3,4,9,10,11,12,13,14,15,16,17,18,19,20]
 const radians = Math.PI/180
 const yaw = a => [Math.cos(a/2),0,Math.sin(a/2),0]
-const roll = a => [Math.cos(a/2),0,0,Math.sin(a/2)]
-
-function turn(y,p,r) {
-  return product(product(yaw(y*radians),pitch(p*radians)),roll(r*radians))
-}
 
 const posture = new Map([
   [11,turn(5.54,-8.36,-1.85)], [12,turn(6.55,-16,-7.55)],
@@ -18,52 +13,10 @@ const posture = new Map([
   [17,turn(-.48,2.98,-.15)], [18,turn(2.07,.87,-17.26)],
 ])
 
-function bend(start,end,a,b,pole) {
-  const ray = sub(end,start)
-  const d = length(ray)
-  if (!(Math.abs(a-b) < d && d < a+b)) throw Error('Unreachable strider joint')
-  const axis = unit(ray)
-  const along = (a*a-b*b+d*d)/(2*d)
-  const offset = unit(sub(pole,mul(axis,dot(axis,pole))))
-  return add(start,add(mul(axis,along),mul(offset,Math.sqrt(Math.max(0,a*a-along*along)))))
-}
-
 function step(bones,angle) {
-  const world = new Map()
-  const keys = new Map()
-  const rest = i => mul(bones[i].rest,scale)
-  const bind = i => unit(bones[i].restRotation)
-  const span = i => length(bones[i].local)*scale
-
-  function place(i,orientation,local=bones[i].local) {
-    const bone = bones[i]
-    if (keys.has(i)) throw Error('Repeated strider joint')
-    const parent = current(bone.parent)
-    let rotation = bone.rotation
-    if (orientation) {
-      rotation = unit(product(inverse(parent.q),orientation))
-      if (dot(rotation,bone.rotation) < 0) rotation = mul(rotation,-1)
-      keys.set(i,[...local,...rotation])
-    }
-    const p = add(parent.p,rotate(parent.q,mul(local,scale)))
-    const pose = {p,q:unit(product(parent.q,rotation))}
-    world.set(i,pose)
-    return pose
-  }
-
-  function current(i) {
-    if (i === -1) return {p:[0,0,0],q:[1,0,0,0]}
-    return world.get(i) ?? place(i)
-  }
-
-  function aim(i,next,from,to) {
-    const turn = swing(sub(rest(next),rest(i)),sub(to,from))
-    place(i,product(turn,bind(i)))
-  }
-
+  const { keys, rest, bind, span, place, current, aim } = skeleton(bones,scale)
   const shift = Math.sin(angle), rise = Math.cos(2*angle)
-  const lean = product(yaw((-.6+4.9*shift)*radians),pitch(.31*rise*radians))
-  const facing = product(lean,roll((-2.9+3*Math.cos(angle))*radians))
+  const facing = turn(-.6+4.9*shift,.31*rise,-2.9+3*Math.cos(angle))
   const delta = [0,.123+.072*rise,.078+.04*Math.sin(2*angle)]
   place(1,product(bind(1),facing),add(bones[1].local,mul(delta,1/scale)))
 

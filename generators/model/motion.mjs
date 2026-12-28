@@ -1,3 +1,4 @@
+import { hasLineMounts } from '../../spec/inventory/edition.mjs'
 import { controlFrames, product } from './frames.mjs'
 
 const cycle = 2 * Math.PI
@@ -23,8 +24,23 @@ const falls = new Map([
   ['/units/url0106/url0106_adeath02.sca',[15,14/30]],
 ])
 
+const platformFalls = new Map()
+for (const [id,variants] of [
+  ['ual0303', [['01',34,1.1],['02',34,1.1]]],
+  ['uel0303', [['01',35,3.4],['02',20,1.9]]],
+  ['url0303', [['01',31,1],['02',31,1]]],
+  ['xal0305', [['01',91,3],['02',91,3],['03',121,4]]],
+  ['xel0305', [['',61,2],['02',71,70/30],['03',61,2]]],
+  ['xsl0202', [['',61,2],['02',61,2],['03',49,1.6]]],
+  ['xsl0304', [['01',61,2],['02',61,2],['03',81,80/30]]],
+]) {
+  for (const [suffix,count,seconds] of variants)
+    platformFalls.set('/units/'+id+'/'+id+'_adeath'+suffix+'.sca',[count,seconds])
+}
+
 export function alignFall(path,frames,duration,motion,edition) {
-  const timing = falls.get(path)
+  const platform = hasLineMounts(edition) && platformFalls.has(path)
+  const timing = platform ? platformFalls.get(path) : falls.get(path)
   if (!timing) return motion
   const root = controlFrames(path.split('/')[2],edition).get(0)
   const [fall] = motion
@@ -37,7 +53,9 @@ export function alignFall(path,frames,duration,motion,edition) {
     name:fall.name,
     sample(t) {
       const pose = fall.sample(t)
-      return [...root.local.map((v,i) => v+pose[i]),...product(root.rotation,pose.slice(3))]
+      const q = pose.slice(3)
+      const turn = platform ? product(q,root.rotation) : product(root.rotation,q)
+      return [...root.local.map((v,i) => v+pose[i]),...turn]
     },
   }]
 }

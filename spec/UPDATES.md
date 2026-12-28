@@ -15,6 +15,12 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-50](reproduction/sim-50.md) changes [seven mobile gun platforms](changes/2026-12-28-line-walkers.md).
+Keep the FAF UEL0303 walk and bind its piston and recoil joints.
+Build the other six walks independently. Add the XSL0304 deployment
+on its own clock, and apply the 18 existing fall displacements
+and world rotations to the revised starting poses.
+
 [Sim-49](reproduction/sim-49.md) replaces [two heavy walker models](changes/2026-12-28-heavy-walkers.md)
 and one walk. Keep the FAF walk for XRL0305 and both launch
 points. Give XSL0401 separate anti-air barrels and charge points.

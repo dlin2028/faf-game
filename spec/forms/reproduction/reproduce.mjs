@@ -253,6 +253,13 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['ual0303', [-1,0,0,0,2,3,1,4,5,0,0,0,0,0,0,0,0,6]],
+  ['uel0303', [-1,0,0,0,1,1,2,2,3,3,4,6,8,9,10,10,11,11,12,13,18,19,0,0,0,20,21]],
+  ['url0303', [-1,0,0,0,1,1,1,2,3,4,5,6,7,8,9,10,12,13,0,11,0,0,14,15]],
+  ['xal0305', [-1,0,1,1,3,1,5,2,4,6,0,0,0,0,0,0,0,7]],
+  ['xel0305', [-1,0,1,1,1,2,3,4,5,6,8,9,0,7]],
+  ['xsl0202', [-1,0,1,1,1,2,2,0,3,4,8,9,0,5,6,10,11]],
+  ['xsl0304', [-1,0,1,1,1,1,1,2,3,4,5,6,0,9]],
   ['xrl0305', [-1,0,1,1,1,1,1,3,4,5,6,7,8,9,10,0,0,2,2]],
   ['xsl0401', [-1,0,1,1,1,1,1,0,1,3,4,5,6,9,10,11,11,12,12,13,14,16,17,17,18,15,17,19,20,21,24]],
   ['ual0106', [-1,0,0,0,1,3,0,4,0,5,0]],
@@ -317,6 +324,43 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['ual0303', {
+    1:'Turret', 2:'Lug2', 3:'Lug3', 4:'Lug4', 5:'Lug5', 6:'Turret_Barrel', 7:'Lug7', 8:'Lug8', 9:'Lug9',
+    10:'Lug10', 11:'Lug11', 12:'Lug12', 13:'Lug13', 14:'Lug14', 15:'Reclaim_Point', 16:'Lug16',
+    17:'Turret_Muzzle',
+  }],
+  ['uel0303', {
+    1:'LegR_B01', 2:'LegL_B01', 3:'Torso', 4:'LegR_B02', 5:'PisR_01', 6:'LegL_B02', 7:'PisL_01',
+    8:'ArmL_B02', 9:'ArmR_B02', 10:'LegR_B03', 11:'LegL_B03', 12:'ArmL_B03', 13:'ArmR_B03',
+    14:'LegR_B04', 15:'PisR_02', 16:'LegL_B04', 17:'PisL_02', 18:'ArmL_B04', 19:'ArmR_B04',
+    20:'Barrel_L', 21:'Barrel_R', 22:'Lug22', 23:'Lug23', 24:'Lug24', 25:'Muzzle_L', 26:'Muzzle_R',
+  }],
+  ['url0303', {
+    1:'Torso', 2:'LegL_B01', 3:'LegR_B01', 4:'ArmR_B01', 5:'ArmL_B01', 6:'Turret', 7:'LegL_B02',
+    8:'LegR_B02', 9:'ArmR_B02', 10:'ArmL_B02', 11:'Turret_Barrel', 12:'LegL_B03', 13:'LegR_B03',
+    14:'Barrel_R', 15:'Barrel_L', 16:'LegL_B04', 17:'LegR_B04', 18:'Lug18', 19:'Turret_Muzzle',
+    20:'Lug20', 21:'Lug21', 22:'Muzzle_Right', 23:'Muzzle_Left',
+  }],
+  ['xal0305', {
+    1:'Torso', 2:'Turret', 3:'Lug3', 4:'Lug4', 5:'Lug5', 6:'Lug6', 7:'Turret_Barrel', 8:'Lug8',
+    9:'Lug9', 10:'Lug10', 11:'Lug11', 12:'Lug12', 13:'Lug13', 14:'Lug14', 15:'Lug15', 16:'Lug16',
+    17:'Turret_Muzzle',
+  }],
+  ['xel0305', {
+    1:'Torso', 2:'B04_L_Leg', 3:'B04_R_Leg', 4:'Turret', 5:'B03_L_Leg', 6:'B03_R_Leg',
+    7:'Turret_Barrel', 8:'B02_L_Leg', 9:'B02_R_Leg', 10:'B01_L_Leg', 11:'B01_R_Leg', 12:'AttachPoint',
+    13:'Muzzle',
+  }],
+  ['xsl0202', {
+    1:'Body', 2:'Torso', 3:'Left_Leg_B01', 4:'Right_Leg_B01', 5:'Left_Arm', 6:'Right_Arm', 7:'Lug7',
+    8:'Left_Leg_B02', 9:'Left_Leg_B04', 10:'Left_Leg_B03', 11:'Right_Leg_B03', 12:'Lug12',
+    13:'Left_Muzzle', 14:'Right_Muzzle', 15:'Left_Exhaust', 16:'Right_Exhaust',
+  }],
+  ['xsl0304', {
+    1:'Torso', 2:'Back_Left_Leg_B01', 3:'Front_Left_Leg_B01', 4:'Turret', 5:'Front_Right_Leg_B01',
+    6:'Back_Right_Leg_B01', 7:'Back_Left_Leg_B02', 8:'Front_Left_Leg_B02', 9:'Turret_Barrel',
+    10:'Front_Right_Leg_B02', 11:'Back_Right_Leg_B02', 12:'Lug12', 13:'Turret_Barrel_Muzzle',
+  }],
   ['xrl0305', {
     1:'Torso', 2:'Turret', 3:'Right_Leg02_B01', 4:'Right_Leg01_B01', 5:'Left_Leg02_B01', 6:'Left_Leg01_B01',
     7:'Right_Leg02_B02', 8:'Right_Leg01_B02', 9:'Left_Leg02_B02', 10:'Left_Leg01_B02', 11:'Right_Leg02_B03',
