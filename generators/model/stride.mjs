@@ -1,4 +1,5 @@
-import { hasSupportArms, hasWalkingWeapons } from '../../spec/inventory/edition.mjs'
+import { hasSupportArms, hasSupportBalance, hasWalkingWeapons } from '../../spec/inventory/edition.mjs'
+import { add, inverse, rotate, sub } from './joints.mjs'
 import { sixLegged } from './assault-walk.mjs'
 import { commanderTransfer } from './commanders.mjs'
 import { walkRig } from './mounts.mjs'
@@ -41,6 +42,31 @@ function engineer(a) {
     [.044+.036*Math.sin(a),-.048-.023*h,.322+.032*h],
     [0,0,0,2.65+2.9*h,5*Math.cos(a)],
   ]
+}
+
+function balance(controls,joint,scale,a,slot,drive) {
+  const load = Math.cos(2*a)
+  if (slot === 0) {
+    const travel = Math.cos(2*a-3*Math.PI/8)
+    return adjust(joint,scale,[
+      .04466+.036*Math.sin(a),-.04488-.02396*load,.32276+.03384*travel,
+    ])
+  }
+  const torso = controls.get(3)
+  const socket = controls.get(19).local
+  const lean = pitch((5.74-1.35*Math.cos(2*a-Math.PI/4))*radians)
+  const yaw = 5*Math.cos(a-Math.PI/16)
+  const upper = adjust(torso,scale,[0,0,0,2.52+2.97*load,yaw])
+  const target = product(lean,upper.slice(3))
+  const stable = adjust(torso,scale,engineer(a)[1]).slice(3)
+  if (slot === 3) {
+    const center = add(rotate(lean,torso.local),rotate(target,socket))
+    return [...sub(center,rotate(stable,socket)),...stable]
+  }
+  const delta = product(inverse(stable),target)
+  const limb = adjust(joint,scale,drive)
+  const point = add(socket,rotate(delta,sub(limb.slice(0,3),socket)))
+  return [...point,...product(delta,limb.slice(3))]
 }
 
 function light(a) {
@@ -178,6 +204,7 @@ export function walkingSupports(path,frames,duration,motion,edition) {
     if (bindings.some((slot,i) => legs[i].name !== (other[slot] ?? 'Lug'+slot)))
       throw Error('Unexpected leg tracks on '+path)
   }
+  const balanced = id === 'uel0301' && hasSupportBalance(edition)
   const body = slots.map(([slot,parent],i) => {
     const joint = controls.get(slot)
     if (!joint || joint.parent !== parent || names.has(joint.name))
@@ -187,7 +214,10 @@ export function walkingSupports(path,frames,duration,motion,edition) {
       name:joint.name,
       sample(t) {
         const angle = t === 1 ? 0 : t * 2 * Math.PI
-        return adjust(joint,scale,pose(angle)[i])
+        const drive = pose(angle)[i]
+        if (balanced && (slot === 0 || slot === 3 || parent === 3))
+          return balance(controls,joint,scale,angle,slot,drive)
+        return adjust(joint,scale,drive)
       },
     }
   })

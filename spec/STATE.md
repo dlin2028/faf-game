@@ -89,6 +89,9 @@ Three models and two actions recover 3,725 entries.
 [Sim-59](reproduction/sim-59.md) restores both UEL0208 rides.
 The other engineer still matches on both aircraft. Two build
 orders agree through completion on Land and Water.
+[Sim-60](reproduction/sim-60.md) reduces moving UEL0301 pod
+position error from 0.09918 to 0.06488 world units RMS on
+final1. All 39 moving samples still differ.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

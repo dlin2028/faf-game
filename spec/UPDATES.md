@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-60](reproduction/sim-60.md) uses a [stabilized dock](changes/2026-12-28-support-balance.md)
+on UEL0301. Moving pod error fell by 35% RMS. The same 217
+entries still differ across the four ordinary recordings.
+
 [Sim-59](reproduction/sim-59.md) separates the [engineer socket and arm](changes/2026-12-28-engineer-controls.md).
 The model and build action recover 762 states and 16 checks on
 two carriers. The water action also ran during construction.
