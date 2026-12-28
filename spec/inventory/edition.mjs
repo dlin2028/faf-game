@@ -57,8 +57,18 @@ export const expected = {
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
+export function hasNavalTargets(name) {
+  return name === 'sim-43'
+}
+
+export function clipTables(name) {
+  const files = ['animation-timing','animation-presence','fixtures/T23/animation-timing']
+  if (hasNavalTargets(name)) files.push('fixtures/T136/animation-timing')
+  return files
+}
+
 export function hasCreationBindings(name) {
-  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42'].includes(name)
+  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43'].includes(name)
 }
 
 export function profile(name = 'sim-32') {
@@ -69,6 +79,14 @@ export function profile(name = 'sim-32') {
     expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
     sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
   }
+  if (hasNavalTargets(name)) {
+    const parent = profile('sim-42')
+    return {
+      ...parent, name,
+      expected: { ...parent.expected, files: 5258, sca: { load: 124, stat: 143 } },
+      sha256: '2ec9546bce6f58f3cd8918981bbe469d96083d63df77dc8b08109dbf15d9d921',
+    }
+  }
   if (hasCreationBindings(name)) {
     const parent = profile('sim-33')
     return {
@@ -77,7 +95,7 @@ export function profile(name = 'sim-32') {
       sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
     }
   }
-  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41 or sim-42')
+  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42 or sim-43')
 }
 
 export function selection(input) {

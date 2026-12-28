@@ -15,6 +15,14 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-43](reproduction/sim-43.md) restores both layers of
+[cruise fire](changes/2026-12-27-cruise-rack.md) and the
+[attack submarine](changes/2026-12-28-submarine.md). Include the
+[newly exercised action](reference/fixtures/T136/animation-timing.tsv)
+and [six carrier targets](changes/2026-12-28-carrier-targets.md).
+Keep the current forest. The [child correction](changes/2026-12-27-child-roots.md)
+reproduced isolated control behavior but did not improve map starts.
+
 [Sim-42](reproduction/sim-42.md) restores [oblique gate fire](changes/2026-12-27-gate-launch.md),
 [counted missile launches](changes/2026-12-27-counted-launch.md)
 and [commander gun placement](changes/2026-12-27-commander-frames.md).

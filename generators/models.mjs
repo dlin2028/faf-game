@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { hasCreationBindings, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
-import { deployGunship, scoutDescent, surfaceGun } from './model/deployment.mjs'
+import { deployGunship, scoutDescent, surfaceGun, submarineCannon } from './model/deployment.mjs'
 import { landing } from './model/shuttle.mjs'
 import { beamControls, beamShip } from './model/beams.mjs'
 import { creationBindings } from './model/creation.mjs'
@@ -114,7 +114,7 @@ export function* designs(reference, edition = 'sim-32') {
   profile(edition)
   const files = limits(reference, '.scm', 'model-limits', 'model-presence',
     'fixtures/D07/models-extra', 'fixtures/D07/move-extra', 'fixtures/T23/models-extra', 'fixtures/T40/models-extra', 'fixtures/T47/models-extra')
-  const clips = limits(reference, '.sca', 'animation-timing', 'animation-presence', 'fixtures/T23/animation-timing')
+  const clips = limits(reference, '.sca', ...clipTables(edition))
   const bindings = observations(reference, files)
   const actors = new Map(table(reference, 'fixtures/T06/actors').map(r => [r.unit, r]))
   const scale = new Map(table(reference, 'fixtures/T05/scale').map(row =>
@@ -179,6 +179,8 @@ export function* designs(reference, edition = 'sim-32') {
       ?? animate(design, path, files.has(first), torso)
     if (escorts && path === '/units/ues0103/ues0103_a001.sca')
       motion = scoutDescent(frames)
+    if (path === '/units/xss0304/xss0304_aopen.sca')
+      motion = submarineCannon(attachments(launchControls(design), edition), frames)
     if (escorts && path === '/units/xss0203/xss0203_aopen.sca')
       motion = surfaceGun(attachments(launchControls(design), edition), frames)
     if (firing && path === '/units/xea0306/xea0306_aunfold.sca')

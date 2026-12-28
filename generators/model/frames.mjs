@@ -1,9 +1,10 @@
+import { hasNavalTargets } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
 import { shuttle } from './shuttle.mjs'
-import { escorts } from './escorts.mjs'
-import { flightWeapons } from './flight.mjs'
+import { escorts, submarines, checkSubmarine } from './escorts.mjs'
+import { flightWeapons, targetedCarrier } from './flight.mjs'
 import { gateLaunch } from './gate.mjs'
 import { commanders } from './commanders.mjs'
 
@@ -139,6 +140,7 @@ const layouts = new Map([
   ...flightWeapons,
   ...commanders,
   ['urb0304',gateLaunch],
+  ...submarines,
   ['xes0307', [destroyer, [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]]],
   ['ual0401', [headBeam, [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]]],
   ['url0402', [centerBeam, [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]]],
@@ -149,11 +151,12 @@ const layouts = new Map([
   ['xeb0204', [set => platform(set, true), [-1,0,1,1,1,1,1]]],
 ])
 
-const usesCommanderWeapons = edition => edition === 'sim-42'
+const usesCommanderWeapons = edition => edition === 'sim-42' || hasNavalTargets(edition)
 const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapons(edition)
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
+  if (id === 'uaa0310' && hasNavalTargets(edition)) return targetedCarrier
   return id === 'uea0107' && usesEscorts(edition) ? shuttle : layouts.get(id)
 }
 
@@ -172,6 +175,11 @@ const modelPath = id => '/units/' + id + '/' + id + '_lod0.scm'
 
 export function hasCommanderFrames(id,edition) {
   return usesCommanderWeapons(edition) && commanders.has(id)
+}
+
+function checkBerths(bones) {
+  if (bones[14]?.name !== 'Attachpoint02' || bones[15]?.name !== 'Attachpoint01')
+    throw Error('Invalid carrier berths')
 }
 
 function splitPine(design) {
@@ -193,7 +201,18 @@ export function attachments(design, edition = 'sim-38') {
   if (flightWeapons.has(id) && !usesFlightWeapons(edition)) return design
   const commander = commanders.has(id)
   if ((id === 'urb0304' || commander) && !usesCommanderWeapons(edition)) return design
+  const submarine = submarines.has(id)
+  if (submarine && !hasNavalTargets(edition)) return design
   const frames = controlFrames(id,edition)
+  if (submarine) checkSubmarine(design,frames)
+  if (id === 'uaa0310' && hasNavalTargets(edition)) {
+    checkBerths(design.bones)
+    for (let i=18; i<=23; ++i) {
+      const bone = design.bones[i]
+      if (bone?.i !== i || bone.parent !== 0 || bone.name !== frames.get(i).name)
+        throw Error('Invalid carrier target at ' + i)
+    }
+  }
   if (commander && design.bones.length !== layouts.get(id)[1].length)
     throw Error('Invalid commander slot count on ' + id)
   const bones = []
@@ -210,7 +229,7 @@ export function attachments(design, edition = 'sim-38') {
     const bone = { ...original, ...placed }
     if (id === 'ues0302' && [7,9,38,39,40].includes(bone.i))
       reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
-    if (id === 'urb0304' && !placed) reparent(bone,bones[0])
+    if ((id === 'urb0304' || submarine) && !placed) reparent(bone,bones[0])
     if (commander && !placed && frames.has(bone.parent)) {
       bone.rotation = pitch(original.pitch ?? 0)
       reparent(bone,bones[bone.parent])
@@ -233,6 +252,8 @@ export function checkFrames({ id, path, bones, edition }, count) {
   if (!parents || path !== modelPath(id) || count !== parents.length || bones.length !== count)
     throw Error('Unapproved attachment layout')
   const slots = controlFrames(id,edition)
+  if (submarines.has(id)) checkSubmarine({id,bones},slots,true)
+  if (id === 'uaa0310') checkBerths(bones)
   for (const [i,b] of bones.entries()) {
     const spec = slots.get(i)
     if (b.i !== i || b.aft || b.parent !== parents[i] ||

@@ -1,6 +1,6 @@
 # Resume faf-game
 
-Checkpoint on 27 December 2026. **[GOAL.md](GOAL.md) controls scope and
+Checkpoint on 28 December 2026. **[GOAL.md](GOAL.md) controls scope and
 acceptance.** Read this page, [KNOWLEDGE.md](KNOWLEDGE.md) and
 [RESEARCH.md](RESEARCH.md) after it. These pages are for orientation. For implementation, follow the
 reading order in GOAL.md and use the relevant domain references. The [README table](../README.md#project-status)
@@ -34,7 +34,10 @@ checks agree with the reference. [Sim-41](reproduction/sim-41.md)
 adds seven matching aircraft attacks and preserves 19 prior
 carrier cases. [Sim-42](reproduction/sim-42.md) brings the commander
 group from eight to thirteen exact recordings and fixes the oblique
-gate's 138 differing projectile updates. T114 retains 217 differing
+gate's 138 differing projectile updates. [Sim-43](reproduction/sim-43.md)
+corrects six submarine replays, including the first shot against an
+airborne carrier. All 19 carrier controls still agree. Keep the
+sim-42 trees. T114 retains 217 differing
 entries starting at beat 12. T03 and T07 still diverge at 62 and
 end early. The T04 techcheat input still diverges at 399.
 Use the [declared inputs](reference/runtime-inputs.tsv)

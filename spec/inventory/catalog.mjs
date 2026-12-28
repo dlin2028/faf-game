@@ -41,7 +41,7 @@ function summarize(files, retained) {
 export function fromTables(read, edition) {
   const { desktop, name } = profile(edition)
   const table = tables(reviewedTrails(read, name))
-  const inputs = resources(table, desktop)
+  const inputs = resources(table, desktop, name)
   selectors(table, inputs, name)
   const files = []
   const retained = []
@@ -84,7 +84,7 @@ function main(input) {
   const reference = args[0] === '--reference' ? args.splice(0, 2)[1] : referenceDir
   const mode = args.shift() ?? '--summary'
   requireFact(reference && !args.length && ['--summary', '--json', '--check', '--propose'].includes(mode),
-    'Usage: node catalog.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38|sim-39|sim-40|sim-41|sim-42] [--reference DIR] [--summary|--json|--check|--propose]')
+    'Usage: node catalog.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38|sim-39|sim-40|sim-41|sim-42|sim-43] [--reference DIR] [--summary|--json|--check|--propose]')
   const catalog = fromTables(readReference(resolve(reference)), edition)
   if (mode !== '--propose') validate(catalog, edition)
   if (mode === '--check') {

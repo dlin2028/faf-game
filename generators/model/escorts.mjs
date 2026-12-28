@@ -85,6 +85,55 @@ function submersible(set) {
   set(7,0,'AntiTorpedo',underwater.intercept,[b,a,-0,0])
 }
 
+function ballisticSub(set) {
+  const point = (x,y,z) => [x/.05,y/.05,z/.05]
+  const forward = [1,-e/4,-6.145698e-16,3.6631214e-23]
+  const vertical = [b,-a,-3.6454084e-9,3.6454075e-9]
+  set(0,-1,'URS0304',point(0,-.15,0),raised)
+  for (const [i,side] of ['Left','Right'].entries()) {
+    const sign = i ? 1 : -1
+    set(1+i,0,'Projectile_Front_'+side,point(sign*.575,.1000001,i ? 2.25 : 2.2500002),forward)
+    set(3+i,0,'Projectile_'+side,point(sign*.4375,.35,.03749999),vertical)
+  }
+  set(5,0,'Projectile_Center',point(4.371139e-9,.409913,-.28505726),vertical)
+}
+
+function attackSub(set) {
+  const point = (x,y,z) => [x/.04,y/.04,z/.04]
+  const h = f(Math.SQRT1_2)
+  const tilt = 5.760117e-8
+  set(0,-1,'XSS0304',point(0,.16791138,0),hull)
+  set(1,0,'Right_Turret_Barrel',point(-.46965916,-.1734189,-.17581415),[h,-tilt,-h,tilt])
+  set(2,0,'Left_Turret_Barrel',point(.46674717,-.17341885,-.34151703),[b,0,a,0])
+  set(3,0,'Front_Turret',point(-.15092939,-.06681017,-.050892196))
+  set(4,3,'Front_Turret_Barrel01',point(.036405983,.08167156,-.0015910721))
+  set(6,0,'Projectile01',point(-.11640439,-.28049423,.9843319))
+  set(7,0,'Projectile02',point(-.29119698,-.15423752,.9752192))
+  set(8,0,'Projectile03',point(.035535946,-.15423752,.9768937))
+  set(11,1,'Right_Turret_Muzzle',point(.00055877686,.0010960579,.11706448))
+  set(12,2,'Left_Turret_Muzzle',point(.00016807556,.00045188904,.12466106),[1,0,0,-4.776713e-16])
+  set(13,4,'Front_Turret_Muzzle01',point(.014624023,.00123363495,.15769747))
+  set(14,4,'Front_Turret_Muzzle02',point(-.20092579,.001233654,.15769747))
+}
+
+export const submarines = new Map([
+  ['urs0304',[ballisticSub,[-1,0,0,0,0,0,0,0]]],
+  ['xss0304',[attackSub,[-1,0,0,0,3,0,0,0,0,0,0,1,2,4,4]]],
+])
+
+export function checkSubmarine({ id,bones },frames,linked = false) {
+  const parents = submarines.get(id)[1]
+  if (bones.length !== parents.length) throw Error('Invalid submarine slot count')
+  const vacant = id === 'urs0304' ? [3,4] : [6,7,8,14]
+  const effects = id === 'urs0304' ? {6:'Exhaust_Right',7:'Exhaust_Left'} : {5:'Lug5',9:'Exhaust01',10:'Exhaust02'}
+  for (const [i,bone] of bones.entries()) {
+    const free = !linked && vacant.includes(i)
+    const expected = free ? 'Lug'+i : frames.get(i)?.name ?? effects[i]
+    if (bone.i !== i || bone.parent !== (free ? 0 : parents[i]) || bone.name !== expected)
+      throw Error('Invalid submarine attachment on ' + id + ' at ' + i)
+  }
+}
+
 export const escorts = new Map([
   ['uea0305',gunshipLayout],
   ['uas0201',[single,[-1,0,1,2,0,0,0,0,0,0,0,0,0,0,0,3]]],

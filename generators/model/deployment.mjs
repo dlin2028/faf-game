@@ -110,3 +110,22 @@ export function surfaceGun({ id,bones },frames) {
     }
   })
 }
+
+export function submarineCannon({ id,bones },frames) {
+  if (id !== 'xss0304' || frames !== 16) throw RangeError('Unexpected submarine deployment')
+  const height = f(.049475937/.04)
+  const slide = f(.09492434/.04)
+  return [0,1,2,3,4,6,7,8,11,12,13,14].map(index => {
+    const { name, local, rotation } = bones[index]
+    return {
+      name,
+      sample(t) {
+        const u = t*t*(3-2*t)
+        const point = local.slice()
+        if (index === 3) point[1] += (height-point[1])*u
+        if (index === 4) point[0] += (slide-point[0])*u
+        return [...point,...rotation]
+      },
+    }
+  })
+}

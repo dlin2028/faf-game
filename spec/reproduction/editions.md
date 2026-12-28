@@ -88,3 +88,7 @@ after sim-40. Follow the [sim-41 installation procedure](sim-41.md#install).
 For commander weapons and gate launches use `--edition sim-42`.
 Apply [five model and four walk changes](sim-42-changes.tsv)
 after sim-41. Follow the [sim-42 installation procedure](sim-42.md#install).
+
+For submarine weapons and carrier targeting use `--edition sim-43`.
+Apply [three replacements and one new action](sim-43-changes.tsv)
+after sim-42. Follow the [sim-43 installation procedure](sim-43.md#install).

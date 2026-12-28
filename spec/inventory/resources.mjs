@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements } from './edition.mjs'
+import { base, desktop as original, measurements, hasNavalTargets } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -6,7 +6,7 @@ const cursor = '/textures/ui/common/game/cursors/'
 const counts = 'vpath provider stat map read open'
 const aggregate = 'vpath provider operations seen_on data_on'
 
-function traceAccess(table, desktop) {
+function traceAccess(table, desktop, naval) {
   const evidence = new Map()
   function record(row, tag, data, seat = '') {
     const { vpath, provider, at } = row
@@ -85,6 +85,18 @@ function traceAccess(table, desktop) {
     const previous = new Set(evidence.keys())
     for (const request of projectileReads(table, positive.recording_sha256, tag, provider, seats, previous)) {
       record(request, tag, true, request.case)
+    }
+  }
+  if (naval) {
+    const fields = 'trial vpath provider recording_sha256 loaded'
+    const rows = table('fixtures/T136/access.tsv', fields, 3)
+    const clip = '/units/xss0304/xss0304_aopen.sca'
+    requireFact(!evidence.has(clip), 'Duplicate submarine deployment')
+    for (const [i,row] of rows.entries()) {
+      requireFact(row.trial === ['shoal','surge','flak'][i] && row.vpath === clip &&
+        row.provider === 'units.scd' && /^[0-9a-f]{64}$/.test(row.recording_sha256) &&
+        row.loaded === (i ? 'yes' : 'no'), row.at + ' wrong deployment control')
+      if (row.loaded === 'yes') record(row, 'T136', true, row.trial)
     }
   }
   return evidence
@@ -170,8 +182,9 @@ function exactDuration(decimal, at) {
   return decimal
 }
 
-function models(table, files, evidence) {
-  for (const [source, stage, count] of measurements) {
+function models(table, files, evidence, naval) {
+  const sources = naval ? [...measurements, ['fixtures/T136/animation-timing.tsv','T136',1]] : measurements
+  for (const [source, stage, count] of sources) {
     const presence = source.includes('-presence.')
     const clip = source.includes('animation-')
     const list = presence ? 'stat_in' : 'read_in'
@@ -186,7 +199,7 @@ function models(table, files, evidence) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {
@@ -205,10 +218,11 @@ function models(table, files, evidence) {
   }
 }
 
-export function resources(table, desktop = original) {
-  const evidence = traceAccess(table, desktop)
+export function resources(table, desktop = original, edition) {
+  const naval = hasNavalTargets(edition)
+  const evidence = traceAccess(table, desktop, naval)
   const files = textures(table, evidence, desktop)
-  models(table, files, evidence)
+  models(table, files, evidence, naval)
   const source = 'fixtures/T02/registry.tsv'
   const registry = table(source, 'ordinal class identifier', 5334)
   const props = new Set()

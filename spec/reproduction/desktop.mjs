@@ -193,6 +193,13 @@ const providers = new Map([
     manifest: '4666a4de88a6c88db58f18c5d1213b7452f5e8c02c509367aa1f22778ab176d0',
     changes: 'e7b94d53b303b503a3ca6003425d7905bef88770c0709ce776bf5c75d9d7c665',
   }],
+  ['sim-43', {
+    parent: 'sim-42', bytes: 2667622125,
+    action: 'content/units/xss0304/xss0304_aopen.sca',
+    ledger: '8ca71552accdb9e641e127e5ae943373bf750db23f59c1405a7b22674e13287f',
+    manifest: '148d7ff7362a2faea2ff433b43ad81d0614eefc84c3d3877a1ad1691b3504b6f',
+    changes: '179be4eee05a940a4a6c098736224ca8a991c0afbe42c43d54f0823ce2bf0286',
+  }],
 ])
 
 export function desktopArguments(values) {
@@ -242,6 +249,15 @@ export function addImages(base, additions) {
   return base.concat(additions).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
 }
 
+function updateModels(base, changes, action) {
+  if (!action) return applyChanges(base, changes)
+  const additions = changes.filter(row => row.path === action)
+  assert(additions.length === 1 && !base.some(row => row.path === action), 'Invalid action addition')
+  assert(changes.every((row,i) => !i || row.path > changes[i-1].path), 'Unordered model changes')
+  const replacements = applyChanges(base, changes.filter(row => row.path !== action))
+  return replacements.concat(additions).sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
+}
+
 export function catalog(edition = 'sim-24') {
   const expected = providers.get(edition)
   assert(expected, 'Unknown installation edition')
@@ -253,7 +269,7 @@ export function catalog(edition = 'sim-24') {
   const changes = expected.changes ? table(changesFile, expected.changes) : []
   const additionsFile = 'reproduction/' + edition + '-additions.tsv'
   const additions = expected.additions ? table(additionsFile, expected.additions) : []
-  const generated = expected.additions ? addImages(base, additions) : applyChanges(base, changes)
+  const generated = expected.additions ? addImages(base, additions) : updateModels(base, changes, expected.action)
   const ledger = generated.map(row => [row.path, row.bytes, row.sha256].join('\t'))
   assert.equal(digest(['path\tbytes\tsha256', ...ledger, ''].join('\n')), expected.ledger, 'Changed provider ledger')
   const runtime = table('reference/runtime-inputs.tsv',
@@ -266,7 +282,7 @@ export function catalog(edition = 'sim-24') {
     const reference = changed.has(row.path) ? 'spec/' + changesFile : inherited
     return record(row, row.path, 'reproduction', reference, revision)
   })
-  const generatedCount = expected.parent ? 6295 : 6276
+  const generatedCount = base.length + additions.length + Number(Boolean(expected.action))
   assert(files.length === generatedCount && total(files) === expected.bytes, 'Unexpected provider inventory')
   const names = new Set(files.map(f => f.path))
   const scenarios = fields.map(({ id, title, scenario, slots }) => {

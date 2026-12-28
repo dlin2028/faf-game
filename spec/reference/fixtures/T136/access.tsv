@@ -1,0 +1,4 @@
+trial	vpath	provider	recording_sha256	loaded
+shoal	/units/xss0304/xss0304_aopen.sca	units.scd	09ec2ab7b283ea704c61f4ed9a1a57b2f151df162d9fe27ce6630eedbc89b69c	no
+surge	/units/xss0304/xss0304_aopen.sca	units.scd	8875b98ec9208b5c850d6f30bbb7d0459a07915f9213a5401b4b28cf03098a18	yes
+flak	/units/xss0304/xss0304_aopen.sca	units.scd	494d266ca0d653192603b286804c009440dcedc200e4e69614da3b5ac7c5799b	yes
