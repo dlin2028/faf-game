@@ -85,6 +85,7 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
   for (let i = 0, at = V; i < vertices.length; i += 17, at += 68) {
     const bone = vertices[i + 16]
     if (!(Number.isInteger(bone) && bone >= 0 && bone < skin)) throw RangeError('Vertex outside bone palette')
+    if (linked && (design.id === 'uel0101' || design.id === 'uel0201') && bone > 2) throw RangeError('Weighted vehicle selector')
     if (reserved && reserved[bone]) throw RangeError('Weighted gun selector')
     if (bone === socket) throw RangeError('Weighted missile socket')
     if (linked && design.id === 'xrl0302' && bone === 10) throw RangeError('Weighted passenger socket')

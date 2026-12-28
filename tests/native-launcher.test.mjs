@@ -14,12 +14,12 @@ const verify = ['verify', 'target']
 test('only explicitly supported builds can use native negotiation', async () => {
   for (const args of [install, verify]) {
     assert.deepEqual(packageSelection(args), { edition: 'sim-32', nativeLauncher: false, localLauncher: false, args })
-    for (const edition of ['sim-32', 'sim-33', 'sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72']) {
+    for (const edition of ['sim-32', 'sim-33', 'sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72', 'sim-73']) {
       const select = ['--edition', edition]
       assert.deepEqual(packageSelection([...select, ...args]),
         { edition, nativeLauncher: false, localLauncher: false, args })
       const source = Object.freeze([...select, flag, ...args])
-      if (['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72'].includes(edition)) {
+      if (['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72', 'sim-73'].includes(edition)) {
         assert.deepEqual(packageSelection(source), { edition, nativeLauncher: true, localLauncher: false, args })
       } else {
         assert.throws(() => packageSelection(source))
@@ -34,7 +34,7 @@ test('only explicitly supported builds can use native negotiation', async () => 
   }
   assert.throws(() => packageSelection([...base, 'build', flag, 'a', 'b']))
   for (const edition of ['sim-32', 'sim-33', 'sim-35', undefined]) await assert.rejects(generators(edition, true))
-  for (const edition of ['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72']) {
+  for (const edition of ['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72', 'sim-73']) {
     for (const value of [null, 1, [], 'false']) await assert.rejects(generators(edition, value))
     await assert.rejects(generators(edition, true, true))
     assert.equal((await generators(edition, true)).nativeLauncher, true)
@@ -84,6 +84,7 @@ test('the native recording comparator distinguishes native installation identiti
   assert.deepEqual(replayEdition('62757c032afa8a5b9d7143d2fc44e9dbc151575c8eddf764f45d1ea3242376aa'), { build: 'sim-70', launcher: 'Native negotiation' })
   assert.deepEqual(replayEdition('dcd9bf0137f14c66a9daff72524745651357751b81bd5cee48af7de1a81982f7'), { build: 'sim-71', launcher: 'Native negotiation' })
   assert.deepEqual(replayEdition('d7401eb9df1005da2915c1dbab0799c5779e60e5528b86b885eb8ee223e4d8e5'), { build: 'sim-72', launcher: 'Native negotiation' })
+  assert.deepEqual(replayEdition('7b366a1d0bebbb9813cfcbcce26b2a02945561d55335fcc816bdbd97a59482a8'), { build: 'sim-73', launcher: 'Native negotiation' })
   assert.throws(() => replayEdition(current.slice(0, -1) + '0'))
 })
 

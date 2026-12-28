@@ -253,6 +253,8 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['uel0101',[-1,0,1,0,0,2]],
+  ['uel0201',[-1,0,1,0,0,0,2]],
   ['uab2301', [-1,0,0,0,0,0,0,3,0,7,9,0,10,0,12]],
   ['urb2301', [-1,0,0,1,3,3,3,4,5,6]],
   ['uab2303', [-1,0,0,0,1,4,5,6,0,0,0,6]],
@@ -349,6 +351,8 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uel0101',{1:'Turret',2:'Turret_Barrel',3:'AttachPoint',4:'Exhaust',5:'Turret_Muzzle'}],
+  ['uel0201',{1:'Turret',2:'Turret_Barrel',3:'Exhaust_Left',4:'Exhaust_Right',5:'AttachPoint',6:'Turret_Muzzle'}],
   ['uab2301', { 1:'Floatation', 3:'Turret', 7:'Turret_Pivot', 9:'Turret_Barrel',
     10:'Turret_Barrel_Recoil', 12:'Barrel', 14:'Turret_Muzzle' }],
   ['urb2301', { 1:'Turret_B01', 2:'Floatation', 3:'Turret_B02', 4:'Turret_Barrel01',
@@ -859,6 +863,7 @@ export function encodeMesh(mesh) {
   }
   const { vertices, indices, palette } = tessellate(mesh)
   const reserved = linked && {
+    UEL0101:[3,4,5], UEL0201:[3,4,5,6],
     UAB2301:[14], URB2301:[7,8,9], UAB2303:[11], UEB2303:[4,5,6],
     URB2303:[4], UEB2302:[5], URB2302:[4,5,6], UEB2401:[6,7,8,9,10],
     xrb2308:[6,7,8,9,10,11],

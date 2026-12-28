@@ -1,5 +1,6 @@
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
-import { hasWaterline } from '../../spec/inventory/edition.mjs'
+import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
+import { hasVehicleMounts, hasWaterline } from '../../spec/inventory/edition.mjs'
 import builder from '../../spec/inventory/uel0208-engineer.json' with { type: 'json' }
 import { hasNavalTargets, hasActiveMounts, hasEngineerArm } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
@@ -148,7 +149,15 @@ function buildArm(set) {
     set(slot,parent,name,point.map(x => x/builder.scale),rotation)
 }
 
+function vehicleMount(id) {
+  return set => {
+    for (const row of vehicles[id]) set(...row)
+  }
+}
+
 const layouts = new Map([
+  ['uel0101',[vehicleMount('uel0101'),[-1,0,1,0,0,2]]],
+  ['uel0201',[vehicleMount('uel0201'),[-1,0,1,0,0,0,2]]],
   ['uel0208', [buildArm, [-1,0,0,0,2,4,5,0,0,0,0,0,0,6,6]]],
   ...firingLayouts,
   ...escorts,
@@ -233,6 +242,7 @@ export function attachments(design, edition = 'sim-38') {
   const walking = walkingControls(id,edition)
   const bay = bayLayout(id,edition)
   if ((!layouts.has(id) && !armed && !walking && !bay && !gun) || path !== modelPath(id)) return design
+  if (Object.hasOwn(vehicles,id) && !hasVehicleMounts(edition)) return design
   if (id === 'uel0208' && !hasEngineerArm(edition)) return design
   if (firingLayouts.has(id) && !harbor) return design
   if (escorts.has(id) && !usesEscorts(edition)) return design
@@ -293,7 +303,8 @@ export function attachments(design, edition = 'sim-38') {
     bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
   }
   const platform = line[id] ?? cybran[id] ?? walking
-  const dims = platform ? Array(3).fill(1/platform.scale) : design.dims
+  const dims = Object.hasOwn(vehicles,id) ? [design.dims[0],id === 'uel0101' ? 4.2 : 5.1,design.dims[2]] :
+    platform ? Array(3).fill(1/platform.scale) : design.dims
   return { ...design, bones, dims, linked: true, edition }
 }
 

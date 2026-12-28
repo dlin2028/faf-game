@@ -15,7 +15,7 @@ export const points=inputs('test-points.tsv','9ed71a831e56e499d436c3724c05cb5698
 const samples=inputs('observations.tsv','ed4dc3d2921ce44f4b1d666e6361a6c1c18ac8f111c3a1b7f92f0074149011a0')
 const controls=inputs('motion-controls.tsv','cc0371d63a2ed667721197085be42016bd46af6bdd6dba54bcb3ce00fa6090e0')
 const float=Math.fround
-function rotate(v,[w,x,y,z]){
+export function rotate(v,[w,x,y,z]){
   const twice=(a,b)=>float(a*float(2*b))
   const dot=(a,b,c)=>float(float(float(a*v[0])+float(b*v[1]))+float(c*v[2]))
   const cross=(a,b,c,sign)=>float(twice(a,b)+sign*twice(c,w))
@@ -26,7 +26,7 @@ function rotate(v,[w,x,y,z]){
     dot(cross(x,z,y,-1),cross(y,z,x,1),diag(y,x))
   ]
 }
-function compose([w,x,y,z],[a,b,c,d]){
+export function compose([w,x,y,z],[a,b,c,d]){
   const row=(p,q,r,s)=>float(float(float(float(p)+float(q))+float(r))+float(s))
   return [row(w*a,-x*b,-y*c,-z*d),row(z*c,w*b,x*a,-y*d),
           row(x*d,w*c,y*a,-z*b),row(y*b,w*d,z*a,-x*c)]
@@ -63,7 +63,7 @@ const chain=(m,i)=>{
  return up
 }
 function inv(a){const q=[a[3],-a[4],-a[5],-a[6]];return [...rotate(a.slice(0,3).map(x=>-x),q),...q]}
-function join(a,b){
+export function join(a,b){
  const d=rotate(a.slice(0,3),b.slice(3))
  return [...d.map((x,i)=>float(x+b[i])),...compose(a.slice(3),b.slice(3))]
 }

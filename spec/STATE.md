@@ -132,6 +132,9 @@ suite now has 65 full matches in 94 recordings.
 [V2 simulation contract](v2/README.md). All four short recordings
 and 229 AI and settings recordings match their live windows.
 T03 and T07 first diverge at 1,378 and 1,108. Both finish early.
+[Sim-73](reproduction/sim-73.md) updates two UEF vehicle models.
+T03 and T07 first diverge at 2,499 and 1,958. T03 runs longer
+than on sim-72 and T07 ends earlier. Short scores hold.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

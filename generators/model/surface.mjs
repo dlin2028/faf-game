@@ -19,6 +19,38 @@ import { batteryHull } from './battery-hull.mjs'
 import ground from '../../spec/inventory/ground-batteries.json' with { type:'json' }
 import { gunHull } from './gun-hull.mjs'
 
+function armedVehicle(g) {
+  const tank = g.id === 'uel0201'
+  armor(g)
+  const at = slot => g.bones[slot].rest.map((v,i) => v/g.dims[i])
+  const pivot = at(1), [x,y,z] = at(2), tip = at(tank ? 6 : 5)
+  const [cx,cy,cz] = pivot
+  const offset = d => [cx,cy+d,cz]
+  g.cylinder(offset(tank ? -.284 : -.171),offset(-.044),.126,iron,0,.93,alloy,12)
+  g.cylinder(offset(-.057),offset(.053),.141,paint,1,.92,alloy,12)
+  if (tank) {
+    g.block([cx,cy+.017,cz+.035],[.309,.178,.192],paint,1,.83,.2)
+    g.block([cx,cy+.123,cz+.021],[.153,.058,.111],alloy,1,.71,.18)
+  } else g.block([cx,cy+.063,cz-.043],[.232,.139,.104],paint,1,.76,.22)
+  for (const side of sides) {
+    const a = x+side*.087
+    if (tank) {
+      g.beam([a,cy+.046,cz],[a,y,z+.018],.071,.111,alloy,1,.88,.18)
+      g.block([a,y+.061,z-.014],[.036,.016,.043],light,1,.92,.1)
+      continue
+    }
+    g.block([a,cy+.083,z-.021],[.064,.153,.126],alloy,1,.79,.16)
+    g.block([a,cy+.161,z-.029],[.035,.018,.048],light,1,.87,.12)
+  }
+  g.cylinder([x-.071,y,z],[x+.071,y,z],.041,iron,2,1,alloy,10)
+  const bore = t => [x+t*(tip[0]-x),y+t*(tip[1]-y),z+t*(tip[2]-z)]
+  g.beam(bore(-.12),bore(.43),.098,.103,paint,2,.76,.19,alloy)
+  g.cylinder(bore(.34),bore(1),.029,iron,2,.93,alloy,10)
+  g.cylinder(bore(.79),bore(.97),.038,alloy,2,.89,iron,10)
+  g.cylinder(bore(.98),tip,.016,light,2,1,light,8)
+  return g.finish()
+}
+
 function effect(g) {
   const { id, cylinder, detail } = g
   if (/adjacency|buildeffect|window/.test(id)) {
@@ -231,6 +263,7 @@ function fittings(g) {
 
 export function surface(rig, lod, count, record) {
   const g = forge(rig,lod,count,record)
+  if (g.linked && (g.id === 'uel0101' || g.id === 'uel0201')) return armedVehicle(g)
   if (g.linked && Object.hasOwn(ground,g.id)) return gunHull(g)
   if (g.linked && Object.hasOwn(batteries,g.id)) {
     if (g.id === 'url0205') armor(g)

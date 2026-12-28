@@ -198,3 +198,6 @@ Follow the [sim-71 installation procedure](sim-71.md#install).
 For [V2 movement](../v2/README.md) apply the [four changed walks](sim-72-changes.tsv)
 after sim-71. Keep the models and the registration order.
 Follow the [sim-72 installation procedure](sim-72.md#install).
+
+For [sim-73](sim-73.md#install) apply the [two model changes](sim-73-changes.tsv)
+after sim-72. Keep the actions and registration order.

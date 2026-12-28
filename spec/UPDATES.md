@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-73](reproduction/sim-73.md) applies the [vehicle measurements](changes/2026-12-28-vehicle-mounts.md)
+to the UEF scout and tank. Check both aim paths against the
+[launch samples](v2/data/vehicle-launches.tsv).
+
 [Sim-72](reproduction/sim-72.md) applies [V2](v2/README.md) to
 [four moving attachments](changes/2026-12-28-moving-attachments.md).
 See the [measurement index](v2/evidence.md) for exact control
