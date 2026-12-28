@@ -1,4 +1,5 @@
-import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers } from '../../spec/inventory/edition.mjs'
+import { walkingControls, walkingLayout } from './walking-layout.mjs'
+import { hasPairedWalk, hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers } from '../../spec/inventory/edition.mjs'
 import moving from '../../spec/inventory/transport-motion.json' with { type: 'json' }
 import passengers from '../../spec/inventory/passengers.json' with { type: 'json' }
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
@@ -194,6 +195,8 @@ function passenger(id,edition) {
 }
 
 export function mountLayout(id,edition) {
+  if (id === 'url0107' && hasPairedWalk(edition))
+    return walkingLayout(id,undefined,walkingControls(id,edition))
   return passenger(id,edition)?.point ? occupied.get(id) : mounts.get(id)
 }
 

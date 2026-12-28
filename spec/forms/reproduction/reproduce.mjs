@@ -577,6 +577,7 @@ const linkedSelectors = new Map([
 ])
 
 const walkingDimensions = new Map([
+  ['url0107', [.1475,[4.745763,4.745763,7.118644]]],
   ['ual0401', [.1,[30,70,19]]],
   ['url0402', [.0725,[38.62069,38.62069,55.172417]]],
   ['ual0001', [.018,[66.66667,105.55556,66.66667]]],
@@ -592,11 +593,15 @@ function walkingLayout(id,scale,joints) {
   if (id === 'url0402') check(!joints.some(([name]) => name === 'Exhaust04'), 'Unexpected exhaust selector')
   if (id === 'xsl0001') check(!joints.some(([name]) => name === 'Head'), 'Unexpected commander head')
   if (vector(scale).every((v,i) => v === older[i])) return false
-  check(scale.every(v => v === 1/factor),id === 'ual0401' || id === 'url0402' ? 'Invalid walker scale' : 'Invalid commander scale')
+  check(scale.every(v => v === 1/factor),id === 'url0107' || id === 'ual0401' || id === 'url0402' ? 'Invalid walker scale' : 'Invalid commander scale')
   return true
 }
 
 const walkingLinks = new Map([
+  ['url0107', [
+    [1,0,'Lug1'], [2,0,'Lug2'], [3,0,'Lug3'], [4,0,'Lug4'],
+    [6,1,'Lug6'], [7,2,'Lug7'], [8,3,'Lug8'], [9,4,'Lug9'],
+  ]],
   ['ual0401', [
     [0,-1,'UAL0401'],
     [1,0,'Left_Leg_B01'],

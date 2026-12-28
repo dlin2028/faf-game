@@ -2,6 +2,8 @@ import passengers from '../../spec/inventory/passengers.json' with { type: 'json
 import { checkFrames, pitch, product } from './frames.mjs'
 import { turn } from './joints.mjs'
 import { walkRig } from './mounts.mjs'
+import { hasPairedWalk } from '../../spec/inventory/edition.mjs'
+import { foldedLegs } from './light-walk.mjs'
 
 const smooth = t => t*t*(3-2*t)
 const fixed = (v,d) => d ? Math.fround(v+d) : v
@@ -34,6 +36,7 @@ const chains = new Map([
 ])
 
 function tuck({ id,bones,legs,edition }) {
+  if (id === 'url0107' && hasPairedWalk(edition)) return foldedLegs({ id,bones,edition })
   const rig = walkRig(id,edition)
   const links = chains.get(id) ?? rig.supports ?? legs.map(({ hip,knee,shoe }) => [hip,knee,shoe])
   return links.flatMap(chain => {

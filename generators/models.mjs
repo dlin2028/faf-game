@@ -200,7 +200,7 @@ export function* designs(reference, edition = 'sim-32') {
       continue
     }
     const controls = walkingControls(base.id,edition)
-    if (controls?.feet) {
+    if (controls?.feet && (base.id !== 'url0107' || path.endsWith('_'+controls.walk+'.sca'))) {
       const frames = +row.frame_count, duration = +row.duration_seconds
       const motion = lightAction(attachments(base,edition),path,frames,duration)
       yield { path, frames, duration, motion }

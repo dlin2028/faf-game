@@ -158,3 +158,6 @@ after sim-58. Follow the [sim-59 installation procedure](sim-59.md#install).
 
 For the UEL0301 walk apply [one replacement](sim-60-changes.tsv)
 after sim-59. Follow the [sim-60 installation procedure](sim-60.md#install).
+
+For the URL0107 supports apply [three replacements](sim-61-changes.tsv)
+after sim-60. Follow the [sim-61 installation procedure](sim-61.md#install).

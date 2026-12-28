@@ -1,4 +1,4 @@
-import rigs from '../../spec/inventory/light-walkers.json' with { type: 'json' }
+import { walkingControls } from './walking-layout.mjs'
 import { checkFrames, product } from './frames.mjs'
 import { add, bend, footTravel, length, sampleJoints, skeleton, sub, swing, turn } from './joints.mjs'
 
@@ -37,6 +37,21 @@ function travel(j,rig,t) {
   }
 }
 
+function diagonal(j,rig,t) {
+  const a = t*2*Math.PI
+  const r = -Math.cos(a), s = Math.sin(a)
+  j.offset(0,[1.64+.19*s,.65+.98*r,.09+1.26*r],[0,-.01223+.00778*Math.cos(2*a),.02555])
+  j.offset(5,[.02+5.41*r,-8.79+.32*r,-1.59-.22*s])
+  for (const [i,pair] of rig.legs.entries()) {
+    const angle = a + (i === 1 || i === 2 ? Math.PI : 0)
+    const lift = .09*Math.max(0,Math.cos(angle))**2
+    const rest = rig.feet[i]
+    const goal = add(rest,[0,lift,footTravel(angle,3.7*2/8)])
+    const pole = add(j.rest(pair[1]),[0,lift/2,.04*Math.sin(angle)])
+    leg(j,pair,rest,goal,pole)
+  }
+}
+
 function collapse(j,rig,t) {
   j.offset(0,[0,4*t,-3*t],[0,-.061*t,.021*t])
   for (const [i,pair] of rig.legs.entries()) {
@@ -57,19 +72,30 @@ function fold(j,rig,t) {
   }
 }
 
+export function foldedLegs({ id,edition,bones }) {
+  const rig = walkingControls(id,edition)
+  return sampleJoints(bones,t => {
+    const j = skeleton(bones,rig.scale)
+    fold(j,rig,t*t*(3-2*t))
+    return j.keys
+  },false)
+}
+
 export function lightAction(design,path,frames,duration) {
   const { id,bones } = design
-  const rig = rigs[id]
+  const rig = walkingControls(id,design.edition)
+  const paired = id === 'url0107'
   const { scale,slots,bindings,walk,fall,fold:packing } = rig
   const loop = path.endsWith('_'+walk+'.sca')
   const action = loop ? walk : fall ?? packing
   const intervals = loop ? rig.intervals : rig.fallIntervals ?? rig.foldIntervals
-  if (path !== '/units/'+id+'/'+id+'_'+action+'.sca' ||
-      frames !== intervals+1 || duration !== Math.fround(intervals/30))
+  const fps = paired ? 10 : 30
+  if (!action || path !== '/units/'+id+'/'+id+'_'+action+'.sca' ||
+      frames !== intervals+1 || duration !== Math.fround(intervals/fps))
     throw Error('Invalid light walker action on '+id)
   checkFrames(design,slots)
   const active = !loop && packing ? [...bindings,10] : bindings
-  const pose = loop ? travel : fall ? collapse : fold
+  const pose = paired ? diagonal : loop ? travel : fall ? collapse : fold
   return sampleJoints(bones,t => {
     const j = skeleton(bones,scale)
     pose(j,rig,loop ? t : t*t*(3-2*t))

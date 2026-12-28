@@ -1,4 +1,4 @@
-import walkers from '../../spec/inventory/light-walkers.json' with { type: 'json' }
+import { walkingControls } from './walking-layout.mjs'
 import { alloy, iron, light, paint, sides } from './forge.mjs'
 
 const offset = ([x,y,z],dx,dy,dz) => [x+dx,y+dy,z+dz]
@@ -52,8 +52,38 @@ function charge({ at, block, cylinder, beam }) {
   }
 }
 
+function pairedGun({ at, block, cylinder, beam }) {
+  const waist = at(5)
+  const breech = at(10)
+  for (const s of sides) {
+    const rail = (y,z) => [.098*s,y,z]
+    beam(rail(.218,-.193),rail(.218,.193),.067,.064,iron,0,.78,.2,alloy)
+    beam(rail(.228,-.168),rail(.257,.154),.052,.033,paint,0,.96,0,alloy)
+    beam(rail(.201,-.108),offset(waist,.037*s,-.042,0),.047,.051,alloy,0,.89,.1,iron)
+  }
+  cylinder(offset(waist,0,-.105,0),offset(waist,0,-.029,0),.095,iron,0,.83,alloy,10)
+  cylinder(offset(waist,0,-.032,0),offset(waist,0,.012,0),.104,paint,5,1,alloy,10)
+  block(offset(waist,0,.048,-.049),[.185,.109,.173],paint,5,.76,.24,[0,.029],alloy)
+  block(offset(waist,0,.093,-.024),[.085,.024,.094],iron,5,.77,.18,[0,-.011])
+  block(offset(waist,0,.093,.019),[.054,.012,.012],light,5)
+  block(offset(breech,0,.015,.056),[.215,.087,.104],alloy,10,.83,.21,[0,.012],iron)
+  for (const i of [12,13]) {
+    const tip = at(i)
+    const point = z => offset(tip,0,0,z)
+    cylinder(point(-.34),point(-.032),.024,iron,10,.83,alloy,8)
+    beam(point(-.343),point(-.129),.071,.072,paint,10,.74,.2,alloy)
+    cylinder(point(-.065),point(-.004),.033,alloy,10,.74,iron,8)
+    cylinder(point(-.011),tip,.014,light,10,.92,light,8)
+  }
+}
+
 export function lightHull(g) {
-  const { torso, legs, feet } = walkers[g.id]
+  const { torso, legs, feet } = walkingControls(g.id,g.edition)
+  if (g.id === 'url0107') {
+    pairedGun(g)
+    legs.forEach((pair,i) => leg(g,0,pair,feet[i],.024))
+    return
+  }
   const tracker = g.id === 'url0101'
   if (tracker) scout(g)
   else charge(g)
