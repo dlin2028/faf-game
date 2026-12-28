@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { readFileSync } from 'node:fs'
-import { audit, groups } from './weapons.mjs'
+import { audit, firingCoverage, groups } from './weapons.mjs'
 
 const {results,later,calls} = audit()
 const totals = rows => Object.fromEntries([...Map.groupBy(rows,r=>r.current)].map(([k,g])=>[k,g.length]))
@@ -37,4 +37,20 @@ test('creation queries retain the weapon order and keep beams and entity helpers
   assert.equal(rows.filter(r=>r[3]==='0').length,124)
   assert.equal(rows.reduce((n,r)=>n+Number(r[3]),0),661)
   assert.equal(rows.reduce((n,r)=>n+Number(r[4]),0),876)
+})
+
+test('ordered firing observations stay distinct from declarations and setup queries', () => {
+  const samples = firingCoverage(results)
+  const events = k=>samples.filter(s=>s.kind===k && Number(s.test.slice(1))<=240)
+  const shots = events('launch')
+  assert.equal(shots.length,1177)
+  assert.equal(new Set(shots.map(s=>s.pair)).size,135)
+  const beams = events('impacts')
+  assert.equal(beams.length,170)
+  assert.equal(new Set(beams.map(s=>s.pair)).size,3)
+  const rows = groups(results,samples).trimEnd().split('\n')
+  assert.equal(rows[0].split('\t').at(-1),'observedFirings')
+  assert.ok(rows.some(s=>s.startsWith('ura0203/') && s.endsWith('T239')))
+  const wrong = results.map(p=>p.declarations.includes('uea0203/1/1/1') ? {...p,refSlot:'99'} : p)
+  assert.throws(()=>firingCoverage(wrong),/uea0203/)
 })

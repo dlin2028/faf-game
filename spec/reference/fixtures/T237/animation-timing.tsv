@@ -1,0 +1,4 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/uel0111/uel0111_aopen01.sca	units.scd	uel0111	5	101	3.3333332538604736328125
+/units/xsl0111/xsl0111_areload.sca	units.scd	xsl0111	5	71	2.3333332538604736328125
+/units/uel0304/uel0304_aactivate.sca	units.scd	uel0304	5	61	2

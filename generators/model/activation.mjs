@@ -1,4 +1,4 @@
-import { hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasBeamOrigins } from '../../spec/inventory/edition.mjs'
+import { hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasBeamOrigins, hasSorties } from '../../spec/inventory/edition.mjs'
 import { sampleControls } from './walk-controls.mjs'
 import { siloCovers } from './silo-hull.mjs'
 import { tacticalCovers } from './tactical-hull.mjs'
@@ -19,8 +19,17 @@ import middle from '../../spec/v2/actions/urb4204-aopen.json' with { type:'json'
 import high from '../../spec/v2/actions/urb4205-aopen.json' with { type:'json' }
 import top from '../../spec/v2/actions/urb4206-aopen.json' with { type:'json' }
 
+import truck from '../../spec/v2/actions/uel0111-aopen01.json' with { type:'json' }
+import reload from '../../spec/v2/actions/xsl0111-areload.json' with { type:'json' }
+import gun from '../../spec/v2/actions/uel0304-aactivate.json' with { type:'json' }
 import landing from '../../spec/v2/actions/ura0401-aland.json' with { type:'json' }
 import dome from '../../spec/v2/actions/uab4201-aopen.json' with { type:'json' }
+
+const mobile = new Map([
+  [truck.clip, {action:truck, target:[7], scale:.1}],
+  [reload.clip, {action:reload, target:[2], scale:.057}],
+  [gun.clip, {action:gun, target:[10], scale:.035}],
+])
 
 const defense = new Map([
   [landing.clip, {action:landing, target:[33,34,35,36,37,38,39,40], scale:.2}],
@@ -80,13 +89,15 @@ export function activates(path,edition) {
   return (hasStrategicLaunches(edition) && actions.has(path)) ||
     (hasStructureUpgrades(edition) && upgrades.has(path)) ||
     (hasFiringPaths(edition) && tactical.has(path)) ||
-    (hasBeamOrigins(edition) && defense.has(path))
+    (hasBeamOrigins(edition) && defense.has(path)) ||
+    (hasSorties(edition) && mobile.has(path))
 }
 
 export function activationMotion(design,path,frames,duration) {
   const {id,bones,edition} = design
   if (!activates(path,edition)) throw Error('Unknown activation '+path)
-  const branch = actions.get(path) ?? upgrades.get(path) ?? tactical.get(path) ?? defense.get(path)
+  const branch = actions.get(path) ?? upgrades.get(path) ?? tactical.get(path) ??
+    defense.get(path) ?? mobile.get(path)
   const {action,scale,target} = branch
   if (action.model !== design.path || action.slot !== (action === landing ? 38 : target[0]) ||
       action.selector !== bones[action.slot]?.name || action.mode !== 'relative' ||

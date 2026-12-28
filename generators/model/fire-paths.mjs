@@ -1,5 +1,31 @@
 import { readFileSync } from 'node:fs'
-import { hasFiringPaths, hasAirSeaFire, hasBeamOrigins } from '../../spec/inventory/edition.mjs'
+import { hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties } from '../../spec/inventory/edition.mjs'
+
+const sorties = new Map([
+  ['daa0206', [4, [0]]],
+  ['dra0202', [9, [0,5,6,8]]],
+  ['uaa0203', [11, [0,3,4,7,8,9,10]]],
+  ['uaa0303', [6, [0,3]]],
+  ['uaa0304', [5, [0,1]]],
+  ['ual0111', [10, [0,7,8], {7:'B07'}]],
+  ['ual0304', [7, [0,1,2,6]]],
+  ['uea0203', [9, [0,3]]],
+  ['uea0304', [16, [0,4,5,7,10,11]]],
+  ['uel0111', [8, [0,1,7], {1:'Turret_Barrel'}]],
+  ['uel0304', [11, [0,3,6,10]]],
+  ['ura0203', [6, [0,2,3]]],
+  ['ura0304', [13, [0,2,3,5,9,10,11,12]]],
+  ['url0111', [7, [0,1,2]]],
+  ['xaa0202', [17, [0,16]]],
+  ['xaa0305', [13, [0,1,2,3,4,5,6,9,10,11,12]]],
+  ['xra0305', [13, [0,1,2,3,4,5,6,9,10,11,12], {3:'Turret_Down_02'}]],
+  ['xsa0104', [42, [0,2,3,4,5,6,7,37,38,39,40,41], {4:'Center_Turret',7:'Center_Turret_Barrel'}]],
+  ['xsa0202', [6, [0,1,2,3]]],
+  ['xsa0203', [11, [0,3,4,5,6,7,8,9,10]]],
+  ['xsa0303', [7, [0,1]]],
+  ['xsa0304', [6, [0,3]]],
+  ['xsl0111', [4, [0,1,2], {1:'Turret'}]],
+])
 
 const beamOrigins = new Map([
   ['dal0310', [5, [0,1,2,4], {0:'DAL311'}]],
@@ -38,6 +64,7 @@ const airSea = new Map([
 ])
 
 const routes = new Map([
+  ...sorties,
   ...beamOrigins,
   ...airSea,
   ['uab2108', [9, [0,1,6], {1:'Slider'}]],
@@ -96,6 +123,7 @@ let bindings
 export function firingPath(id,edition) {
   if (!hasFiringPaths(edition) || !routes.has(id)) return
   if (airSea.has(id) && !hasAirSeaFire(edition)) return
+  if (sorties.has(id) && !hasSorties(edition)) return
   if (beamOrigins.has(id) && !hasBeamOrigins(edition)) return
   if (id==='uaa0310' || id==='xes0307') return
   bindings ??= layouts()

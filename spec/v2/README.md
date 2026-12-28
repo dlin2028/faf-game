@@ -51,6 +51,16 @@ before changing a model. Repeat affected firings and ordinary
 replays including T03 and T07. Track unobserved behavior and
 reproduced failures separately in the [evidence index](evidence.md).
 
+The [installed audit](weapons.mjs) also joins the screened
+launch and beam impact tables by ordered declaration, case
+and resolved slot. For T224 require a unique unit and selector
+match. For beam impacts require a single matching weapon at
+the measured slot. A repeated call counts once toward selector
+coverage and once per event toward sample counts. Keep T223's
+historical signatures and group export unchanged. Report a
+missing or ambiguous measured selector as an error. Do not
+treat an equal path as evidence that a controller fired.
+
 ## Actions
 
 Link [actions](data/declared-actions.tsv) to [affected controls](data/action-paths.tsv)

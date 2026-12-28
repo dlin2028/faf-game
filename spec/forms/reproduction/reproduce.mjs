@@ -254,6 +254,28 @@ function inverseBindFrame(position, orientation) {
 
 const shieldIds = ['urb4202','urb4204','urb4205','urb4206','urb4207']
 const linkedParents = new Map([
+  ['daa0206', [-1,0,0,0]],
+  ['dra0202', [-1,0,0,0,0,0,0,0,0]],
+  ['uaa0203', [-1,0,0,0,3,0,0,4,4,4,4]],
+  ['uaa0303', [-1,0,0,0,0,0]],
+  ['uaa0304', [-1,0,0,0,0]],
+  ['ual0111', [-1,0,0,0,0,0,0,0,7,0]],
+  ['ual0304', [-1,0,1,0,0,0,2]],
+  ['uea0203', [-1,0,0,0,0,0,0,0,0]],
+  ['uea0304', [-1,0,0,0,0,0,0,0,0,0,4,5,0,0,0,0]],
+  ['uel0111', [-1,0,0,0,0,0,0,1]],
+  ['uel0304', [-1,0,0,0,0,0,3,0,0,0,6]],
+  ['ura0203', [-1,0,0,0,0,0]],
+  ['ura0304', [-1,0,0,0,0,0,0,0,0,2,2,3,3]],
+  ['url0111', [-1,0,1,0,0,0,0]],
+  ['xaa0202', [-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]],
+  ['xaa0305', [-1,0,0,0,1,2,3,0,0,4,4,5,6]],
+  ['xra0305', [-1,0,0,0,1,2,3,0,0,4,4,5,6]],
+  ['xsa0202', [-1,0,0,0,0,0]],
+  ['xsa0203', [-1,0,0,0,0,3,4,5,5,6,6]],
+  ['xsa0303', [-1,0,0,0,0,0,0]],
+  ['xsa0304', [-1,0,0,0,0,0]],
+  ['xsl0111', [-1,0,1,0]],
   ['dal0310', [-1,0,1,0,2]],
   ['uab4201', [-1,0,0,0,1,0,0]],
   ['ual0202', [-1,0,0,0,0,0,0,0,0,0,0,7,0]],
@@ -394,6 +416,27 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['dra0202', {5:'Projectile',6:'Projectile01',8:'Projectile_Aim'}],
+  ['uaa0203', {3:'C_Turret',4:'C_Barrel',7:'Turret_Muzzle01',8:'Turret_Muzzle02',9:'Turret_Muzzle03',10:'Turret_Muzzle04'}],
+  ['uaa0303', {3:'Muzzle'}],
+  ['uaa0304', {1:'Muzzle'}],
+  ['ual0111', {7:'B07',8:'Missile'}],
+  ['ual0304', {1:'Turret',2:'Turret_Barrel',6:'Turret_Muzzle'}],
+  ['uea0203', {3:'Muzzle'}],
+  ['uea0304', {4:'Right_Barrel_AA',5:'Left_Barrel_AA',7:'Projectile02',10:'Right_Muzzle_AA',11:'Left_Muzzle_AA'}],
+  ['uel0111', {1:'Turret_Barrel',7:'Missile'}],
+  ['uel0304', {3:'Turret',6:'Turret_Barrel',10:'Turret_Muzzle'}],
+  ['ura0203', {2:'Right_Projectile',3:'Left_Projectile'}],
+  ['ura0304', {2:'Right_Barrel_AA',3:'Left_Barrel_AA',5:'Projectile01',9:'Right_Muzzle_AA_01',10:'Right_Muzzle_AA_02',11:'Left_Muzzle_AA_02',12:'Left_Muzzle_AA_01'}],
+  ['url0111', {1:'Launcher',2:'Missile'}],
+  ['xaa0202', {16:'Muzzle'}],
+  ['xaa0305', {1:'C_Turret',2:'R_Turret',3:'L_Turret',4:'C_Barrel',5:'R_Barrel',6:'L_Barrel',9:'Turret_Muzzle03',10:'Turret_Muzzle04',11:'Turret_Muzzle01',12:'Turret_Muzzle02'}],
+  ['xra0305', {1:'Turret_Up',2:'Turret_Down_01',3:'Turret_Down_02',4:'Turret_Up_Barrel',5:'Turret_Down_Barrel_01',6:'Turret_Down_Barrel_02',9:'Turret_Up_Muzzle_01',10:'Turret_Up_Muzzle_02',11:'Turret_Down_Muzzle_01',12:'Turret_Down_Muzzle_02'}],
+  ['xsa0202', {1:'Bomb_Muzzle',2:'Turret_Muzzle_Right',3:'Turret_Muzzle_Left'}],
+  ['xsa0203', {3:'Left_Turret',4:'Right_Turret',5:'Left_Turret_Barrel',6:'Right_Turret_Barrel',7:'Left_Muzzle01',8:'Left_Muzzle02',9:'Right_Muzzle01',10:'Right_Muzzle02'}],
+  ['xsa0303', {1:'Muzzle'}],
+  ['xsa0304', {3:'Center_Projectile'}],
+  ['xsl0111', {1:'Turret',2:'missile'}],
   ['dal0310', {1:'Turret',2:'Turret_Barrel',4:'Turret_Barrel_Muzzle'}],
   ['uab4201', {1:'Dome',4:'Barrel'}],
   ['ual0202', {7:'Turret',11:'Turret_Muzzle'}],
@@ -896,6 +939,8 @@ function linkedLayout({ path, detail, joints, scale }) {
     ? [-1,0,0,1,1,1,1,2,2,2,2,3,4,5,6,7,8,9,10,0,0,1,1,1,1,1,2,2,11,12,15,18]
     : id === 'ues0203' && joints[4]?.[1] === 0
     ? [-1,0,0,2,0,0,0,0,0,0,0,0,3]
+    : id === 'xsa0104' && joints[41]?.[1] === 7
+    ? [-1,0,0,0,0,2,3,4,...Array(29).fill(0),5,5,6,6,7]
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
   const expectedRoot = id === 'dal0310' ? 'DAL311' : id === 'xsb4201' ? 'xsb4202'
@@ -906,7 +951,15 @@ function linkedLayout({ path, detail, joints, scale }) {
     const factor = id === 'url0101' ? .027 : .054
     check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')
   }
-  const names = oldPod ? undefined : linkedSelectors.get(id)
+  const names = oldPod ? undefined
+    : id === 'xsa0104' && joints[41]?.[1] === 7
+    ? { ...linkedSelectors.get(id),
+        2:'Left_Turret',3:'Right_Turret',4:'Center_Turret',
+        5:'Left_Turret_Barrel',6:'Right_Turret_Barrel',7:'Center_Turret_Barrel',
+        37:'Left_Turret_Barrel_Muzzle01',38:'Left_Turret_Barrel_Muzzle02',
+        39:'Right_Turret_Barrel_Muzzle01',40:'Right_Turret_Barrel_Muzzle02',
+        41:'Center_Turret_Barrel_Muzzle' }
+    : linkedSelectors.get(id)
   const [socket,socketParent] = passengerSockets.get(id) ?? []
   const supports = new Map()
   if (id === 'uea0104' && joints[34][0] === 'Back_Left_Engine_P01') {

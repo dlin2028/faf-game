@@ -23,7 +23,7 @@ export function weaponModels(edition, cases, allowed = {}) {
     const {path,lod,design,count,motion,duration,frames} = record
     const unit = path.split('/')[2]
     if (!cases.includes(unit)) continue
-    if (motion && (path.endsWith('_aopen.sca') || path.endsWith('_aland.sca'))) {
+    if (motion && /_a(?:open(?:01)?|land|reload|activate)\.sca$/.test(path)) {
       const buffer = writeSCA(frames,duration,motion)
       assert.deepEqual(buffer,encodeClip(clipRecord(path,frames,duration,motion)))
       clips.set(unit,clip(buffer))
@@ -49,7 +49,7 @@ export function weaponModels(edition, cases, allowed = {}) {
     for (const i of chain(bones,slot)) {
       const {name,rest} = bones[i]
       let local = scaled(rest)
-      const {time,heading,pitch,yaw,elevation,recoil} = controllers
+      const {time,recoil} = controllers
       if (time!==undefined) {
         const clip = clips.get(unit)
         const k = clip.tracks.indexOf(name)
@@ -59,8 +59,11 @@ export function weaponModels(edition, cases, allowed = {}) {
         local = join(scaled(relative),local)
       }
       const spin = q => { local = [...local.slice(0,3),...compose(q,local.slice(3))] }
-      if (i===yaw) spin([f(Math.cos(heading/2)),0,f(Math.sin(heading/2)),0])
-      if (i===elevation) spin([f(Math.cos(-pitch/2)),f(Math.sin(-pitch/2)),0,0])
+      for (const {yaw,elevation,heading,pitch} of controllers.axes ?? [controllers]) {
+        if (i===yaw) spin([f(Math.cos(heading/2)),0,f(Math.sin(heading/2)),0])
+        if (i===elevation) spin([f(Math.cos(-pitch/2)),f(Math.sin(-pitch/2)),0,0])
+      }
+      if (controllers.slave && i===slot) spin(controllers.slave)
       if (controllers.slider===i && recoil) {
         const delta = rotate([0,0,recoil],local.slice(3))
         for (let j=0;j<3;j++) local[j] = f(local[j]+delta[j])

@@ -136,7 +136,17 @@ export function publish(output, forbidden, build) {
     return {path:name,bytes:identity.bytes,sha256:identity.sha256}
   }
   const result = build({draft,write,copy})
-  requireFact(!lstatSync(target,{throwIfNoEntry:false}), "Output appeared during build " + target)
-  renameSync(draft,target)
-  return result
+  const delays = [40,80,160,320,640,640]
+  for (let i=0; ; i++) {
+    assertDirectory(draft)
+    requireFact(!lstatSync(target,{throwIfNoEntry:false}), "Output appeared during build " + target)
+    try {
+      renameSync(draft,target)
+      return result
+    } catch (error) {
+      if (process.platform !== 'win32' || i === delays.length ||
+          !['EPERM','EBUSY'].includes(error.code)) throw error
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)),0,0,delays[i])
+    }
+  }
 }

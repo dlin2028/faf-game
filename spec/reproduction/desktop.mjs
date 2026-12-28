@@ -500,6 +500,17 @@ const providers = new Map([
       'content/units/ura0401/ura0401_aland.sca',
     ],
   }],
+  ['sim-84', {
+    parent: 'sim-83', bytes: 2670485977,
+    ledger: 'd3f831a0d01a2b83743c74c7c918388e0ddaebf75697ef075666fac2673ba9e2',
+    manifest: '4e4e0082639b3b4d610f0106de284857da4ffc05758960ab7f1b631c0a3b5387',
+    changes: 'fff00f5c5f3eb88a5eec043300294eff9825fb4aa30e6fce8eed1f309554d058',
+    actions: [
+      'content/units/uel0111/uel0111_aopen01.sca',
+      'content/units/uel0304/uel0304_aactivate.sca',
+      'content/units/xsl0111/xsl0111_areload.sca',
+    ],
+  }],
 ])
 
 export function desktopArguments(values) {
@@ -714,8 +725,19 @@ export function install(manifest, generated, engineDir, packages, output) {
   }
   writeFileSync(join(tree, 'manifest.json'), json(manifest), { flag: 'wx' })
   const summary = verify(manifest, tree, false)
-  absent(target)
-  renameSync(tree, target)
+  for (let attempt = 0; ; ++attempt) {
+    if (attempt) physical(tree)
+    absent(target)
+    try {
+      renameSync(tree, target)
+      break
+    } catch (error) {
+      const busy = error.code === 'EPERM' || error.code === 'EBUSY'
+      if (!busy || process.platform !== 'win32' || attempt === 6) throw error
+      const delay = Math.min(40 * 2 ** attempt, 640)
+      Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, delay)
+    }
+  }
   return summary
 }
 

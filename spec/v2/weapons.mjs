@@ -114,16 +114,50 @@ export function audit(readModel) {
   return {results,later,calls}
 }
 
+const launches = [224,225,226,228,229,230,231,232,233,234,235,237,238,239,240]
+const impacts = [233,236]
+
+export function firingCoverage(results) {
+  const ordered = new Map()
+  for (const pair of results)
+    for (const key of pair.declarations.split(',')) ordered.set(key,pair)
+  const samples = []
+  for (const [kind,trials] of [['launch',launches],['impacts',impacts]]) {
+    for (const n of trials) {
+      const test = 'T'+n
+      for (const row of table('../../reference/fixtures/'+test+'/'+kind)) {
+        let key = row.declaration
+        if (key===undefined) {
+          const unit = row.trial==='uaa0310edge' ? 'uaa0310' : row.trial
+          const matches = [...ordered].filter(([k,p])=>k.startsWith(unit+'/') &&
+            p.refSlot===row.slot && (kind==='impacts' || p.selector===row.selector))
+          assert.equal(matches.length,1,test+' '+row.trial+'#'+row.slot)
+          key = matches[0][0]
+        }
+        const pair = ordered.get(key)
+        assert.ok(pair,test+' '+key)
+        assert.equal(row.slot,pair.refSlot,key)
+        if (kind==='launch') assert.equal(row.selector,pair.selector,key)
+        samples.push({kind,test,trial:row.trial,tick:row.tick,key,pair,current:pair.current})
+      }
+    }
+  }
+  return samples
+}
+
 const differs = r => ['binding','parent','local'].includes(r.current)
-export function groups(results) {
+export function groups(results,samples) {
   const paths = Map.groupBy(results.filter(differs),r=>r.group==='-' ? r.model : r.group)
   const fields = ['path','selectors','difference','weaponCalls','beamSetup','declarations']
+  if (samples) fields.push('observedFirings')
   const lines = [...paths].map(([path,rows])=>{
     const calls = rows.flatMap(r=>r.queries)
     const unique = a => [...new Set(a)].join(',') || '-'
     const tests = op => unique(calls.filter(q=>q.op===op).map(q=>q.test))
-    return [path,rows.map(r=>r.selector).join(','),unique(rows.map(r=>r.current)),
+    const group = [path,rows.map(r=>r.selector).join(','),unique(rows.map(r=>r.current)),
       tests('weapon_projectile'),tests('beam_setup'),rows.map(r=>r.declarations).join(',')]
+    if (samples) group.push(unique(samples.filter(s=>rows.includes(s.pair)).map(s=>s.test)))
+    return group
   })
   lines.sort((a,b)=>Number(a[3]==='-')-Number(b[3]==='-'))
   return [fields,...lines].map(cells=>cells.join('\t')+'\n').join('')
@@ -138,5 +172,13 @@ if (process.argv[1]===fileURLToPath(import.meta.url)) {
     console.error(kind,counts(results.filter(p=>p.kind===kind)))
   console.error('supplemental declarations',counts(later))
   console.error('projectile queries',counts(calls.filter(q=>q.op==='weapon_projectile')))
-  process.stdout.write(groups(results))
+  const samples = firingCoverage(results)
+  const covered = new Set(samples.map(s=>s.pair))
+  const primary = p=>p.kind==='name' && p.refSlot!=='-'
+  const observed = p=>covered.has(p) || p.queries.some(q=>q.op==='weapon_projectile')
+  for (const [kind,rows] of Map.groupBy(samples,s=>s.kind))
+    console.error(kind,counts(rows),'selectors',new Set(rows.map(s=>s.pair)).size)
+  console.error('confirmed named selectors without a firing observation',
+    counts(results.filter(p=>primary(p) && !observed(p))))
+  process.stdout.write(groups(results,samples))
 }

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasCreationBindings, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins } from './edition.mjs'
+import { hasCreationBindings, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties } from './edition.mjs'
 import { requireFact } from './tables.mjs'
 
 const tables = [
@@ -123,6 +123,16 @@ export function reviewedTrails(read, edition) {
       '13defb6679ec718319b38fbe63ee1958efe26cff3b02a2c41be849a7adc0a52b', 'T234 mobile guns')
     review('T235/', ['access'],
       '5cf8ec82e6744a745a29088bd4ced26ec9603ad81b5586ec25391062f4b87ed5', 'T235 naval batteries')
+  }
+  if (hasSorties(edition)) {
+    review('T237/', ['access','animation-timing'],
+      '6ec9f888723fe30a543dfc529c94712854c3f52782dd31feea662d8c5812e147', 'T237 mobile artillery')
+    review('T238/', ['access'],
+      '66c0f4acf78056f323a708d0314e98491c414a38bf5b5afe38b072cfc6b7814c', 'T238 bombers')
+    review('T239/', ['access'],
+      'a781dfaf08114d00cd0befe4c322f0aa8f37a0ed0dc6dbc1ffd1174b4128ad8b', 'T239 fighters')
+    review('T240/', ['access'],
+      '53440557cb70019f663fc8e01e7730e1c81cbca4eddf7d4a419417cf931a073d', 'T240 gunships')
   }
   return source => checked.get(source) ?? read(source)
 }

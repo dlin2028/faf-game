@@ -1,0 +1,9 @@
+trial	weapon	label	yaw	pitch	muzzle	rack	first_shot	first_target_poll	rate	yaw_speed	pitch_speed	yaw_limit	pitch_limit	recoil	return_speed	aim_priority	slider_priority
+ura0304	2	Bomb	-	-	-	5	23	9	0.125	-	-	-	-	0	-	-	-
+ura0304	3	AAGun1	3	3	12	3	10	9	1.4285714626312256	360	360	55	40	-0.10000000149011612	0.1785714328289032	10	11
+ura0304	4	AAGun2	2	2	9	2	10	9	1.4285714626312256	360	360	55	40	-0.10000000149011612	0.1785714328289032	10	11
+uea0304	2	Bomb	-	-	-	7	23	9	0.125	-	-	-	-	0	-	-	-
+uea0304	3	LinkedRailGun1	5	5	11	5	10	9	1.4285714626312256	360	360	55	40	0	-	10	-
+uea0304	4	LinkedRailGun2	4	4	10	4	10	9	1.4285714626312256	360	360	55	40	0	-	10	-
+uaa0304	2	Bomb	-	-	-	1	23	9	0.125	-	-	-	-	0	-	-	-
+xsa0304	2	Bomb	-	-	-	3	23	9	0.125	-	-	-	-	0	-	-	-

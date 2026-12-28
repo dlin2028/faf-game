@@ -1,0 +1,14 @@
+trial	weapon	label	yaw	pitch	muzzle	rack	first_shot	first_target_poll	rate	yaw_speed	pitch_speed	yaw_limit	pitch_limit	recoil	spread	aim_priority	rack_slave_priority	dual_pitch_muzzle	births
+uaa0203	1	Turret	3	4	7	-	52	51	0.2083333283662796	90	360	180	90	0	0	10	-	-	8
+uea0203	1	Turret01	3	3	3	3	47	46	3.3333332538604736	90	360	180	90	0	0.20000000298023224	10	-	-	28
+ura0203	1	Missile01	2	2	2	2	50	49	1	90	360	180	60	0	0	10	-	3	25
+xsa0203	1	TurretLeft	3	5	7	5	50	49	1.25	90	360	180	90	0	0	10	-	-	21
+xsa0203	2	TurretRight	4	6	9	6	50	49	1.25	90	360	180	90	0	0	10	-	-	21
+daa0206	1	Suicide	0	0	0	0	42	41	10	720	720	40	40	0	0	10	-	-	1
+uaa0303	1	AutoCannon1	3	3	3	3	11	9	1	360	360	55	55	0	0	10	-	-	5
+xsa0303	1	AutoCannon1	1	1	1	1	11	9	1	360	360	55	55	0	0	10	-	-	5
+xaa0202	1	AutoCannon1	16	16	16	16	11	9	1	360	360	55	55	0	0	10	-	-	36
+dra0202	1	AntiAirMissiles	8	8	8	8	-	-	1	360	360	55	55	0	0	10	-	-	0
+dra0202	2	GroundMissile	8	8	8	5,6	27	19	0.10000000149011612	360	360	20	90	0	0.80000001192092896	10	9	-	8
+dra0202air	1	AntiAirMissiles	8	8	8	8	12	9	1	360	360	55	55	0	0	10	-	-	16
+dra0202air	2	GroundMissile	8	8	8	5,6	-	-	0.10000000149011612	360	360	20	90	0	0.80000001192092896	10	9	-	0

@@ -1,0 +1,7 @@
+trial	shooter	weapon	label	yaw	pitch	aim	rack	aimPriority	sliderPriority	recoilModelZ	returnSpeed	stepScaled	first	last	calls	uniqueExits	racks
+ual0111	ual0111	1	MissileRack	-	-	-	8	-	-	00000000	-	00000000	15	215	3	8	1
+uel0111	uel0111	1	MissileWeapon	-	-	-	7	-	-	00000000	-	00000000	49	249	5	7	1
+url0111	url0111	1	MissileRack	-	-	-	1	-	-	00000000	-	00000000	15	246	8	2	1
+xsl0111	xsl0111	1	MissileRack	-	-	-	2	-	11	bf800000	3e58f2fc	3a9e493e	11	251	5	2	1
+ual0304	ual0304	1	MainGun	1	2	6	2	10	11	bf800000	3d800000	39656042	41	241	2	6	1
+uel0304	uel0304	1	MainGun	3	6	10	6	10	11	c1200000	3fa00000	3b8f5c29	61	261	3	10	1

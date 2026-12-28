@@ -199,6 +199,15 @@ export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(
 
 function definition(id,edition) {
   const path = firingPath(id,edition)
+  if (path && id === 'xsa0104') {
+    const [cargo] = bayLayout(id,edition)
+    return [set => {
+      path[0](set)
+      cargo((slot,...fields) => {
+        if (slot !== 0) set(slot,...fields)
+      })
+    },path[1]]
+  }
   if (path) return path
   const silo = siloLayout(id,edition)
   if (silo) return silo

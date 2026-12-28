@@ -166,6 +166,9 @@ agree. Additional trials find 12 failures, the first at beat 5.
 [Sim-83](reproduction/sim-83.md) restores initial beam positions
 and 15 recordings. All 209 launch origins and 170 beam impacts
 agree. Ten further missile, artillery and bomber contacts differ.
+[Sim-84](reproduction/sim-84.md) fixes 26 mobile and aircraft
+contacts and matches all 487 tested launch points. A further
+23 contacts differ, first at beat 10.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
