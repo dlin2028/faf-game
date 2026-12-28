@@ -1,14 +1,20 @@
 import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
+import { hasCommanderTurn } from '../../spec/inventory/edition.mjs'
 import { commanderTransfer } from './commanders.mjs'
 import { checkFrames } from './frames.mjs'
 import { bend, hingedLeg, sampleJoints, skeleton, withinReach } from './joints.mjs'
 
 const neutral = [0,0,0]
 
-function cybran(j,s,c,w,h) {
-  j.offset(0,[-.138+7.18*s,1.075-3.36*w,.025+3.83*c],[.00275-.046*c,-.2655-.043*h,.0313+.038*w-.02*h])
-  j.offset(2,[-3.27-6.37*s,20.07+.51*w,-3.29+.24*c],[0,-.00485,.00887])
-  j.offset(5,[6.35*s,-11.13-.37*w,.09-1.84*c],[0,-.108+.0046*h,.0051])
+function loadedTurn(angle) {
+  const [s,c] = commanderTransfer(angle)
+  return [s,c,2*s*c,c*c-s*s,c,s]
+}
+
+function cybran(j,s,c,w,h,turn=s,nod=w) {
+  j.offset(0,[-.138+7.18*turn,1.075-3.36*w,.025+3.83*c],[.00275-.046*c,-.2655-.043*h,.0313+.038*w-.02*h])
+  j.offset(2,[-3.27-6.37*turn,20.07+.51*nod,-3.29+.24*c],[0,-.00485,.00887])
+  j.offset(5,[6.35*turn,-11.13-.37*w,.09-1.84*c],[0,-.108+.0046*h,.0051])
   j.offset(7,neutral,[.0005,-.0589,-.01304])
   j.offset(6,[4.2,-13.96,3.6],[-.0525,-.0811,.0216])
   j.offset(14,[0,5.54,0],[-.0276,.0542,.0024])
@@ -99,11 +105,12 @@ export function commanderWalk(design,path,frames,duration) {
       duration !== Math.fround(intervals/hz)) throw Error('Invalid commander walk on '+id)
   checkFrames(design,slots)
   const style = strides[id]
+  const transfer = id === 'url0001' && hasCommanderTurn(design.edition) ? loadedTurn : style.transfer
   const result = sampleJoints(bones,t => {
     const j = skeleton(bones,scale)
     const a = (t-.25)*Math.PI*2
     const s = Math.sin(a), c = Math.cos(a)
-    const body = style.transfer ? style.transfer(t*Math.PI*2) : [s,c,Math.sin(2*a),Math.cos(2*a)]
+    const body = transfer ? transfer(t*Math.PI*2) : [s,c,Math.sin(2*a),Math.cos(2*a)]
     style.pose(j,...body)
     for (const [i,path] of legs.entries()) step(j,path,i,style,s,c)
     return j.keys

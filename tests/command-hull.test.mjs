@@ -11,10 +11,13 @@ import rigs from '../spec/inventory/commander-movement.json' with { type:'json' 
 import { between, decoded, playback, skinFloor } from './model-pose.mjs'
 
 const reference = fileURLToPath(new URL('../spec/reference/',import.meta.url))
-const files = new Map()
-for (const entry of designs(reference,'sim-52')) {
-  const id = entry.path.split('/')[2]
-  if (rigs[id]) files.set(entry.path,entry)
+function hulls(release) {
+  const files = new Map()
+  for (const entry of designs(reference,release)) {
+    const id = entry.path.split('/')[2]
+    if (rigs[id]) files.set(entry.path,entry)
+  }
+  return files
 }
 
 const targets = {
@@ -65,7 +68,25 @@ function forwardCap(vertices,slot,scale) {
   return mul(rim.reduce(add),1/rim.length)
 }
 
-for (const [id,{scale,legs,arms,walk,intervals}] of Object.entries(rigs)) {
+const previous = hulls('sim-52')
+for (const id of Object.keys(rigs)) checkHull(id,previous,'sim-52')
+const current = hulls('sim-63')
+checkHull('url0001',current,'sim-63')
+
+test('URL0001 keeps the old load transfer through sim-62', () => {
+  const path = '/units/url0001/url0001_'+rigs.url0001.walk+'.sca'
+  const samples = files => {
+    const {frames,motion} = files.get(path)
+    return motion.map(track => Array.from({length:frames},(_,i) => track.sample(i/(frames-1))))
+  }
+  const old = samples(previous)
+  assert.deepEqual(samples(hulls('sim-62')),old)
+  assert.notDeepEqual(samples(current)[0],old[0])
+})
+
+function checkHull(id,files,release) {
+  const label = release+' '+id
+  const {scale,legs,arms,walk,intervals} = rigs[id]
   const base = '/units/'+id+'/'+id+'_'
   const {design,lod,count} = files.get(base+'lod0.scm')
   const {motion,frames,duration} = files.get(base+walk+'.sca')
@@ -78,7 +99,7 @@ for (const [id,{scale,legs,arms,walk,intervals}] of Object.entries(rigs)) {
   const rest = new Map()
   const at = (slot,t) => playback(joints,t < 0 ? rest : poses,slot,scale,t)
 
-  test(id+' carries the reviewed controls on their intended branches', () => {
+  test(label+' carries the reviewed controls on their intended branches', () => {
     const spec = rigs[id]
     assert.equal(count,spec.slots)
     const old = controlFrames(id,'sim-51')
@@ -99,7 +120,7 @@ for (const [id,{scale,legs,arms,walk,intervals}] of Object.entries(rigs)) {
     assert.throws(() => checkFrames(copy,count),/Invalid attachment/)
   })
 
-  test(id+' rejects distorted scale and unapproved selectors in both writers', () => {
+  test(label+' rejects distorted scale and unapproved selectors in both writers', () => {
     const parts = []
     surface(design,lod,count,p => parts.push(p))
     const mesh = {path:design.path,scale:design.dims,detail:lod,joints,parts}
@@ -120,7 +141,7 @@ for (const [id,{scale,legs,arms,walk,intervals}] of Object.entries(rigs)) {
     }
   })
 
-  test(id+' closes one cycle on the declared clock and channels', () => {
+  test(label+' closes one cycle on the declared clock and channels', () => {
     const {hz, bindings} = rigs[id]
     assert.equal(frames,intervals+1)
     assert.equal(duration,Math.fround(intervals/hz))
@@ -134,7 +155,7 @@ for (const [id,{scale,legs,arms,walk,intervals}] of Object.entries(rigs)) {
     assert.throws(() => commanderWalk(design,path,frames,duration*2),/Invalid commander walk/)
   })
 
-  test(id+' transfers support and re-arms each foot detector once', () => {
+  test(label+' transfers support and re-arms each foot detector once', () => {
     const [low,...high] = heights[id]
     const sides = legs.map((leg,i) => {
       const y = Array.from({length:intervals},(_,t) => at(leg.at(-1),t)[1])
@@ -148,16 +169,22 @@ for (const [id,{scale,legs,arms,walk,intervals}] of Object.entries(rigs)) {
     assert.ok(sides[0].every((left,t) => left || sides[1][t]))
   })
 
-  test(id+' keeps weapon and builder travel within the whole-cycle bounds', () => {
+  test(label+' keeps weapon and builder travel within the whole-cycle bounds', () => {
     for (const [slot,center,radius] of targets[id]) {
       const positions = Array.from({length:intervals},(_,t) => at(slot,t))
       const axes = [0,1,2].map(i => positions.map(p => p[i]))
-      assert.ok(length(sub(axes.map(mean),center)) < .006,'center '+slot)
-      assert.ok(length(sub(axes.map(extent),radius)) < .022,'excursion '+slot)
+      const turned = release === 'sim-63'
+      const average = axes.map(mean)
+      assert.ok(length(sub(average,center)) < (turned ? .0008 : .006),'center '+slot)
+      assert.ok(length(sub(axes.map(extent),radius)) < (turned ? .01 : .022),'excursion '+slot)
+      if (turned && slot === 7) {
+        const deviation = axes.map((axis,k) => Math.sqrt(mean(axis.map(x => (x-average[k])**2))))
+        assert.ok(length(sub(deviation,[.04914973,.03073989,.01965015])) < .0016)
+      }
     }
   })
 
-  test(id+' supports each moving link and keeps its soles clear', () => {
+  test(label+' supports each moving link and keeps its soles clear', () => {
     for (const chain of [...legs,...arms])
       for (const slot of chain.slice(0,-1)) assert.ok(skin.has(slot),'missing support '+slot)
     if (id === 'uel0001') assert.ok(skin.has(12) && !skin.has(22))
@@ -170,7 +197,7 @@ for (const [id,{scale,legs,arms,walk,intervals}] of Object.entries(rigs)) {
     }
   })
 
-  test(id+' clears the ground between poses', () => {
+  test(label+' clears the ground between poses', () => {
     const ankles = legs.map(path => path.at(-2))
     const samples = Array.from({length:intervals},(_,i) => i+.5)
     if (id === 'url0001') {
@@ -186,7 +213,7 @@ for (const [id,{scale,legs,arms,walk,intervals}] of Object.entries(rigs)) {
     }
   })
 
-  test(id+' keeps the builder and gun centered on their visible outlets', () => {
+  test(label+' keeps the builder and gun centered on their visible outlets', () => {
     for (const chain of arms) {
       const tip = chain.at(-1)
       const slot = skin.has(tip) ? tip : chain.at(-2)

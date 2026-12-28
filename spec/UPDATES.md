@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-63](reproduction/sim-63.md) couples [URL0001 support](changes/2026-12-28-commander-turn.md)
+to lateral load. The beam error fell by 55% while walking.
+The approach recovered one state. T07 ends 2,068 states sooner.
+
 [Sim-62](reproduction/sim-62.md) changes the [UAL0303 suspension](changes/2026-12-28-support-transfer.md).
 The new stroke restores 110 states, two checks and 892 ordered
 entries on approach. The first projectile now appears at 97.
