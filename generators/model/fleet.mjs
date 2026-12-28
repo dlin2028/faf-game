@@ -1,3 +1,4 @@
+import { hasWaterline } from '../../spec/inventory/edition.mjs'
 import { alloy, iron, light, paint, sides } from './forge.mjs'
 
 export function turrets(g) {
@@ -174,6 +175,21 @@ export function ship(g) {
   cylinder([0,.461,-.128],[0,.622,-.145],.054,iron,radar,.617,alloy,8)
   block([0,.625,-.145],[.284,.049,.058],alloy,radar,.745,.227,[0,0],paint)
   for (const {hip,knee,foot,side} of g.struts) {
+    if (g.linked && hasWaterline(g.edition)) {
+      const at = i => g.bones[i].rest.map((v,k) => v/g.dims[k])
+      const a = at(hip), b = at(knee), c = at(foot)
+      const s = Math.sign(a[0])
+      beam(a,b,.091,.102,alloy,hip,.86,.18,iron)
+      beam(b,b.map((v,i) => .12*v+.88*c[i]),.069,.089,paint,knee,.76,.17,iron)
+      const [x,y,z] = b
+      cylinder([x,y,z-.022],[x,y,z+.022],.068,iron,knee,.92,light,10)
+      const toe = [c[0]+s*.083,c[1]+.026,c[2]]
+      const heel = [c[0],c[1]+.054,c[2]]
+      cylinder(heel,toe,.022,iron,foot,.9,alloy,8)
+      cylinder(heel,[c[0],c[1]+.147,c[2]],.032,alloy,foot,.81,iron,8)
+      block(toe,[.121,.052,.073],alloy,foot,.72,.2,[s*.011,0],iron)
+      continue
+    }
     const a = g.bones[hip].p, b = g.bones[knee].p, c = g.bones[foot].p
     beam(a,b,.094,.124,alloy,hip,.874,.19,iron)
     beam(b,c,.079,.101,paint,knee,.751,.153)

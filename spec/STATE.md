@@ -124,6 +124,10 @@ selectors, the UEB2401 opening and the CANKrilTorpedo01 model.
 Six of nine new trials agree. The total reaches 64 of 94 combat
 recordings. Two Aeon projectile paths and three native checks
 after the naval kill still differ.
+[Sim-71](reproduction/sim-71.md) places the URS0201 support
+joints on the correct side of the waterline. All nine native
+reports agree in shoal, including 300, 350 and 400. The combat
+suite now has 65 full matches in 94 recordings.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

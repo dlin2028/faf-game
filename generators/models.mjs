@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { meshTables, clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
+import { hasWaterline, meshTables, clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
@@ -236,7 +236,8 @@ export function* designs(reference, edition = 'sim-32') {
     }
     const commander = hasCommanderFrames(base.id,edition)
     const walking = walkRig(base.id,edition) && /_a(walk01|001|fold01|fold)\.sca$/.test(path)
-    const design = commander || walking ? attachments(base,edition) : base
+    const shore = hasWaterline(edition) && path === '/units/urs0201/urs0201_atransform02.sca'
+    const design = commander || walking || shore ? attachments(base,edition) : base
     const frames = +row.frame_count, duration = +row.duration_seconds
     const torso = commander || (walking && base.torso) ? controlFrames(base.id,edition).get(base.torso)
       : linked && path === '/units/uel0301/uel0301_awalk01.sca'

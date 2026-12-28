@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-71](reproduction/sim-71.md) restores the [amphibious supports](changes/2026-12-28-waterline.md).
+The first sinking effect now takes the same branch. All nine
+native checks agree, including the three that differed after
+the last torpedo disappeared.
+
 [Sim-70](reproduction/sim-70.md) supplies nine [ground and naval batteries](changes/2026-12-28-ground-batteries.md).
 The nine trials recover 2,375 states and 17,919 ordered entries.
 The residual 78 states involve two Aeon guns. The naval trial

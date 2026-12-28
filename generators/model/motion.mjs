@@ -1,4 +1,4 @@
-import { hasCybranLegs, hasLineMounts } from '../../spec/inventory/edition.mjs'
+import { hasCybranLegs, hasLineMounts, hasWaterline } from '../../spec/inventory/edition.mjs'
 import { controlFrames, product } from './frames.mjs'
 
 const cycle = 2 * Math.PI
@@ -115,7 +115,43 @@ function gait(r, torsoFrame) {
   return tracks
 }
 
+function shoreGear({bones,struts,dims}) {
+  const lift = .32*dims[1]
+  const tracks = [track(bones[0],t => [0,lift*ease(t),0])]
+  function hinge(slot,angle) {
+    const {name,local,rotation,parent} = bones[slot]
+    const q = bones[parent].restRotation
+    const [w,x,y,z] = q.map(v => v/Math.hypot(...q))
+    const axis = product(product([w,-x,-y,-z],[0,0,0,1]),[w,x,y,z]).slice(1)
+    tracks.push({
+      name,
+      sample(t) {
+        const a = angle*ease(t)/2
+        const delta = [Math.cos(a),...axis.map(v => v*Math.sin(a))]
+        return [...local,...product(delta,rotation)]
+      },
+    })
+  }
+  for (const {hip,knee,foot} of struts) {
+    const [x,y] = bones[hip].rest
+    const [kx,ky] = bones[knee].rest
+    const [fx,fy] = bones[foot].rest
+    const side = Math.sign(x)
+    const upper = -side*.39
+    const level = lift+y+(kx-x)*Math.sin(upper)+(ky-y)*Math.cos(upper)
+    const reach = Math.hypot(fx-kx,fy-ky)
+    if (!side || !(level>0 && level<reach)) throw RangeError('Invalid amphibious support')
+    const angle = Math.atan2(side*(fx-kx),ky-fy)
+    const lower = side*(Math.acos(level/reach)-angle)
+    hinge(hip,upper)
+    hinge(knee,lower-upper)
+    hinge(foot,-lower)
+  }
+  return tracks
+}
+
 function landingGear(r) {
+  if (r.linked && hasWaterline(r.edition)) return shoreGear(r)
   const height = r.dims[1]
   const tracks = [track(r.bones[0], t=>[0,.32*height*ease(t),0])]
   for (const {hip,knee,foot,side} of r.struts) {

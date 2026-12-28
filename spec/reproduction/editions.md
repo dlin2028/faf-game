@@ -190,3 +190,7 @@ For the nine ground and naval batteries apply [thirteen changes](sim-70-changes.
 after sim-69. Eleven replace existing files. The torpedo mesh
 and the UEB2401 opening are additions. Follow the [sim-70
 installation procedure](sim-70.md#install).
+
+For URS0201 apply the [two changes](sim-71-changes.tsv)
+after sim-70. Replace the model and the deployment action.
+Follow the [sim-71 installation procedure](sim-71.md#install).

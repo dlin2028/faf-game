@@ -398,6 +398,12 @@ const providers = new Map([
       'content/units/ueb2401/ueb2401_aopen.sca',
     ],
   }],
+  ['sim-71', {
+    parent: 'sim-70', bytes: 2669225537,
+    ledger: '08b5d94e7ee32e31e5b286b915ce40f9b21f9f5df777a087f333b27927b23511',
+    manifest: 'f7adc2261aec150f95fa1cf22ed85e80d090bd9ad25c87199e360db4e76084ef',
+    changes: '8de09a569386dd309514812226367b8433e674eee0abe717d9d2ce3bf039c295',
+  }],
 ])
 
 export function desktopArguments(values) {
@@ -457,23 +463,40 @@ function updateModels(base, changes, actions = []) {
   return replacements.concat(additions).sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
 }
 
+const verified = new Map()
+
 export function catalog(edition = 'sim-24') {
+  return structuredClone(installation(edition).manifest)
+}
+
+function installation(edition) {
   const expected = providers.get(edition)
   assert(expected, 'Unknown installation edition')
+  const cached = verified.get(edition)
+  if (cached) {
+    for (const [file, identity] of cached.inputs) pinned(file, identity)
+    return cached
+  }
+  const parent = expected.parent && installation(expected.parent)
+  const inputs = new Map(parent?.inputs)
+  function read(file, identity) {
+    inputs.set(file, identity)
+    return table(file, identity)
+  }
   const revision = 'reproduction-' + edition
-  const base = expected.parent
-    ? catalog(expected.parent).files.filter(f => f.source === 'reproduction')
-    : table('reproduction/sim-24.tsv', providers.get('sim-24').ledger)
+  const base = parent
+    ? parent.manifest.files.filter(f => f.source === 'reproduction')
+    : read('reproduction/sim-24.tsv', providers.get('sim-24').ledger)
   const changesFile = 'reproduction/' + edition + '-changes.tsv'
-  const changes = expected.changes ? table(changesFile, expected.changes) : []
+  const changes = expected.changes ? read(changesFile, expected.changes) : []
   const additionsFile = 'reproduction/' + edition + '-additions.tsv'
-  const additions = expected.additions ? table(additionsFile, expected.additions) : []
+  const additions = expected.additions ? read(additionsFile, expected.additions) : []
   const generated = expected.additions ? addImages(base, additions) : updateModels(base, changes, expected.actions)
   const ledger = generated.map(row => [row.path, row.bytes, row.sha256].join('\t'))
   assert.equal(digest(['path\tbytes\tsha256', ...ledger, ''].join('\n')), expected.ledger, 'Changed provider ledger')
-  const runtime = table('reference/runtime-inputs.tsv',
+  const runtime = read('reference/runtime-inputs.tsv',
     '8a2d6fec07f9a5cf35c7474ee1da33f4f5eea9e0d2bce13463d21ba284a3cd73')
-  const fields = table('atlas/fields.tsv',
+  const fields = read('atlas/fields.tsv',
     '15a938195f598a1912784db25dbc0ead9542b696bb4c5a7ca92c9ede4b1c0876')
   const changed = new Set(changes.map(r => r.path))
   const files = generated.map(row => {
@@ -499,7 +522,9 @@ export function catalog(edition = 'sim-24') {
   checkLayout(files)
   const manifest = { format: 1, revision, engine, faf: 3840, scenarios, files }
   assert.equal(digest(json(manifest)), expected.manifest, 'Wrong installation manifest')
-  return manifest
+  const result = { manifest, inputs }
+  verified.set(edition, result)
+  return result
 }
 
 const chunk = Buffer.allocUnsafe(1024 * 1024)

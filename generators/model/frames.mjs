@@ -1,3 +1,5 @@
+import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
+import { hasWaterline } from '../../spec/inventory/edition.mjs'
 import builder from '../../spec/inventory/uel0208-engineer.json' with { type: 'json' }
 import { hasNavalTargets, hasActiveMounts, hasEngineerArm } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
@@ -184,11 +186,14 @@ function definition(id,edition) {
 export function controlFrames(id,edition) {
   const [configure, parents] = definition(id,edition)
   const frames = new Map()
-  configure((slot, parent, name, local = origin, rotation = identity) => {
+  const set = (slot, parent, name, local = origin, rotation = identity) => {
     if (frames.has(slot) || parents[slot] !== parent || (slot !== 0 && !frames.has(parent)))
       throw Error('Invalid attachment chain on ' + id)
     frames.set(slot, { name, parent, local: local.map(round), rotation: rotation.map(round) })
-  }, product)
+  }
+  configure(set,product)
+  if (id === 'urs0201' && hasWaterline(edition))
+    for (const row of waterline) set(...row)
   return frames
 }
 
@@ -280,7 +285,7 @@ export function attachments(design, edition = 'sim-38') {
       reparent(bone,bones[bone.parent])
     }
     if (id === 'uaa0310' && [13,14,15].includes(bone.i)) bone.parent = 0
-    if (id === 'urs0201' && bone.i === 28) {
+    if (id === 'urs0201' && bone.i === 28 && !placed) {
       bone.parent = 7
       bone.local = bone.local.map((v,k) => round(v - bones[7].local[k]))
     }
