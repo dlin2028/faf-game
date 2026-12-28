@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches } from './edition.mjs'
+import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -121,6 +121,23 @@ function traceAccess(table, desktop, edition) {
         row.provider === 'units.scd' && row.loaded === 'yes' && /^[0-9a-f]{64}$/.test(row.recording_sha256),
         row.at + ' wrong artillery action')
       record(row, 'T162', true, row.trial)
+    }
+  }
+  if (hasStructureUpgrades(edition)) {
+    const trials = ['urb4202','urb4202late','urb4204','urb4205','urb4206','xeb0104']
+    const fields = 'trial vpath provider recording_sha256 loaded'
+    const rows = table('fixtures/T221/access.tsv',fields,trials.length)
+    const files = new Set()
+    for (const [i,trial] of trials.entries()) {
+      const row = rows[i]
+      const id = trial === 'urb4202late' ? 'urb4202' : trial
+      const action = id === 'xeb0104' ? 'aupgrade' : 'aopen'
+      const path = '/units/'+id+'/'+id+'_'+action+'.sca'
+      requireFact(row.trial === trial && row.vpath === path && row.provider === 'units.scd' &&
+        row.loaded === 'yes' && /^[0-9a-f]{64}$/.test(row.recording_sha256) &&
+        (files.has(path) || !evidence.has(path)),row.at+' invalid upgrade')
+      files.add(path)
+      record(row,'T221',true,trial)
     }
   }
   if (hasStrategicLaunches(edition)) {
@@ -302,6 +319,7 @@ function models(table, files, evidence, edition) {
     ['fixtures/T217/animation-timing.tsv','T217',4],
     ['fixtures/T218/animation-timing.tsv','T218',3],
   )
+  if (hasStructureUpgrades(edition)) sources.push(['fixtures/T221/animation-timing.tsv','T221',5])
   for (const [source, stage, count] of sources) {
     const presence = source.includes('-presence.')
     const clip = source.includes('animation-')
@@ -317,7 +335,7 @@ function models(table, files, evidence, edition) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {

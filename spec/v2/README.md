@@ -1,4 +1,4 @@
-# FAF 3840 simulation contract V2
+# FAF 3840 simulation contract V2.1
 
 Implement the [compatibility goal](../GOAL.md) on the pinned
 [engine and FAF files](../reference/runtime-inputs.tsv).
@@ -31,6 +31,26 @@ a conversion only when multiplying by the binary32 scale returns
 the same three words. Preserve signed zero. Apply scale exactly
 once. Keep aim, pitch, yaw, rack, recoil, exit and target distinct.
 
+## Weapon queries
+
+For every registered weapon, resolve its model and scale at use.
+Keep weapon, rack and muzzle order, including repeated selectors.
+Join each named selector to its exact case-sensitive binding.
+Record numeric, special, missing and unresolved cases separately.
+Compare each parent and scaled XYZ and WXYZ up to the root.
+Group differences by shared control path. Keep the previous
+edition's results for comparison.
+
+Track actual projectile creation and beam queries separately
+from declarations and file loads. Check target selection, aim,
+masks, fractional motion, recoil order and the resulting birth
+position, direction and velocity. Start with paths seen in
+matches without an exact firing check. A structural difference
+alone does not establish a firing failure. Confirm the effect
+before changing a model. Repeat affected firings and ordinary
+replays including T03 and T07. Track unobserved behavior and
+reproduced failures separately in the [evidence index](evidence.md).
+
 ## Actions
 
 Link [actions](data/declared-actions.tsv) to [affected controls](data/action-paths.tsv)
@@ -50,6 +70,8 @@ Include random draws and effect branches in observed order when
 they affect the simulation, including [sinking](../changes/2026-12-28-waterline.md).
 Observe construction, wake and [launch](../changes/2026-12-28-activation.md)
 through the first permitted order, shot and return to rest.
+Test [upgrades under fire](../changes/2026-12-28-structure-upgrades.md)
+through interruption, completion and target transfer.
 
 When group damage creates props, use the [registration pose](../changes/2026-12-28-tree-creation.md)
 for the callback. Apply child-root alignment afterward. Leave the

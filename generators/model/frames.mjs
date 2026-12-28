@@ -10,7 +10,8 @@ import { hasNavalTargets, hasActiveMounts, hasEngineerArm } from '../../spec/inv
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
-import { siloLayout } from './activation.mjs'
+import { hasStructureUpgrades } from '../../spec/inventory/edition.mjs'
+import { siloLayout, shieldLayout } from './activation.mjs'
 import { bayLayout } from './transport-bay.mjs'
 import { shuttle } from './shuttle.mjs'
 import { escorts, submarines, checkSubmarine } from './escorts.mjs'
@@ -122,15 +123,16 @@ function satellite(set) {
   set(17, 11, 'Turret_Barrel_Muzzle', s.tip, [1,s.tipTilt,0,0])
 }
 
-function platform(set, high) {
+function platform(set, high, measured = false) {
+  const socket = measured ? up.with(2,-0) : up
   const p = docking.platform
   set(0, -1, high ? 'XEB0204' : 'XEB0104', origin, docking.level)
   set(1, 0, 'B01', high ? p.high : p.low, docking.down)
   set(2, 1, 'B04_Tower', p.tower)
   set(3, 1, 'B03_Door')
   set(4, 1, 'B02_Door')
-  set(5, 1, 'AttachSpecial01', high ? p.first.with(2,p.upperZ) : p.first, up)
-  set(6, 1, 'AttachSpecial02', p.second, up)
+  set(5, 1, 'AttachSpecial01', high ? p.first.with(2,p.upperZ) : p.first, socket)
+  set(6, 1, 'AttachSpecial02', p.second, high ? socket : up)
 }
 
 function drone(set) {
@@ -197,6 +199,10 @@ export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(
 function definition(id,edition) {
   const silo = siloLayout(id,edition)
   if (silo) return silo
+  const shield = shieldLayout(id,edition)
+  if (shield) return shield
+  if (hasStructureUpgrades(edition) && (id === 'xeb0104' || id === 'xeb0204'))
+    return [set => platform(set,id === 'xeb0204',true),layouts.get(id)[1]]
   if (Object.hasOwn(heavyTank,id) && hasTargetMotion(edition))
     return [vehicleMount(id),firingLayouts.get(id)[1]]
   const gun = gunLayout(id,edition)
@@ -260,7 +266,8 @@ export function attachments(design, edition = 'sim-38') {
   const walking = walkingControls(id,edition)
   const bay = bayLayout(id,edition)
   const silo = siloLayout(id,edition)
-  if ((!layouts.has(id) && !armed && !walking && !bay && !gun && !silo) || path !== modelPath(id)) return design
+  const shield = shieldLayout(id,edition)
+  if ((!layouts.has(id) && !armed && !walking && !bay && !gun && !silo && !shield) || path !== modelPath(id)) return design
   if (Object.hasOwn(riotGun,id) && !hasExtendedWalk(edition)) return design
   if ((Object.hasOwn(launches,id) || Object.hasOwn(emplacements,id)) && !hasTargetMotion(edition)) return design
   if (Object.hasOwn(vehicles,id) && !hasVehicleMounts(edition)) return design
@@ -310,7 +317,7 @@ export function attachments(design, edition = 'sim-38') {
       reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
     if (walker?.support && original.role === 'hip') {
       reparent(bone,bones[mounts.get(id)[1][bone.i]])
-    } else if ((id === 'urb0304' || submarine || defense || armed || gun) && !placed &&
+    } else if ((id === 'urb0304' || submarine || defense || armed || gun || shield) && !placed &&
         (!walker || original.parent === 0)) reparent(bone,bones[0])
     if ((commander || (walker && bone.parent !== 0)) && !placed && frames.has(bone.parent)) {
       bone.rotation = pitch(original.pitch ?? 0)

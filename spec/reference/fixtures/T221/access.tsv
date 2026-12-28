@@ -1,0 +1,7 @@
+trial	vpath	provider	recording_sha256	loaded
+urb4202	/units/urb4202/urb4202_aopen.sca	units.scd	a7b1cda56faa802ea0e80dc3321cc4ed411e98fba8a33fabf0727539b388e54a	yes
+urb4202late	/units/urb4202/urb4202_aopen.sca	units.scd	18bc485cb29487adb6b85e378a39ad77f6ab8622a9e0df68574eaa2a6bbf5b19	yes
+urb4204	/units/urb4204/urb4204_aopen.sca	units.scd	edc318069ea13eea10028052baaa33cb6f9bf1ef21db7fe4b2894262cf5b567d	yes
+urb4205	/units/urb4205/urb4205_aopen.sca	units.scd	d2480540c41bce926b92ddaf942de09dfc75ddd773d3e889f556906544c55dfd	yes
+urb4206	/units/urb4206/urb4206_aopen.sca	units.scd	5f7114d46cc428fe173c141a4684da5583d1c000183196ce52975d9d7352eee1	yes
+xeb0104	/units/xeb0104/xeb0104_aupgrade.sca	units.scd	0c1f722a5badb07f32900e300eb19c50b06a9f7d1a1ad98f46cbf447b7b81892	yes

@@ -252,7 +252,9 @@ function inverseBindFrame(position, orientation) {
     : [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0, -x, -c * y - s * z, s * y - c * z, 1]
 }
 
+const shieldIds = ['urb4202','urb4204','urb4205','urb4206','urb4207']
 const linkedParents = new Map([
+  ...shieldIds.map(id => [id,[-1,...Array(11).fill(0)]]),
   ['uab2305', [-1,...Array(11).fill(0),4]],
   ['ueb2305', [-1,...Array(5).fill(0)]],
   ['urb2305', [-1,...Array(7).fill(0)]],
@@ -361,6 +363,7 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ...shieldIds.map(id => [id,{2:'Shaft'}]),
   ['uab2305', {4:'B04',12:'Turret_Muzzle01'}],
   ['ueb2305', {5:'Muzzle'}], ['urb2305', {7:'Projectile'}], ['xsb2305', {10:'Projectile01'}],
   ['uel0203',{1:'Turret',2:'Turret_Barrel',3:'Exhaust_Left',4:'Exhaust_Right',5:'AttachPoint',

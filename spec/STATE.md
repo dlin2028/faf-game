@@ -154,6 +154,9 @@ through 120. Two further fields still differ on 178 states.
 [Sim-79](reproduction/sim-79.md) matches all 54 private stock starts
 through beat 75 and all 20 prop scenes. Independent Atlas layouts
 still differ. The stock fields are absent from the installation.
+[Sim-80](reproduction/sim-80.md) recovers all 884 differing states
+and 22 failed checks in six upgrades. Both long games still agree.
+Four tactical launcher tests differ on 865 states and 19 checks.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasCreationBindings, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches } from './edition.mjs'
+import { hasCreationBindings, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades } from './edition.mjs'
 import { requireFact } from './tables.mjs'
 
 const tables = [
@@ -97,5 +97,8 @@ export function reviewedTrails(read, edition) {
     review('T218/', ['access','animation-timing'],
       '5cac714f46b1eb093275621b04f16e49e3a36b339cdea11b84e1ed625c628132', 'T218 activation evidence')
   }
+  if (hasStructureUpgrades(edition))
+    review('T221/', ['access','animation-timing'],
+      '4acd6e3413ac775e8314d273c622b879c7cacc25209a4fa86ccad3e675b1353b', 'T221 upgrade evidence')
   return source => checked.get(source) ?? read(source)
 }

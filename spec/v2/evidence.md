@@ -101,8 +101,10 @@ coverage. Use the candidate field only to plan a load check.
   confirmed a load for the UEB2401 opening. [T217](../reference/fixtures/T217/method.md)
   adds four strategic launch reads. [T218](../reference/fixtures/T218/method.md)
   adds three construction reads. The XSL0401 activation was absent
-  during that build and walk. This gives eight confirmed reads,
-  one negative case and 38 headers still to investigate. Trace names
+  during that build and walk. [T221](../reference/fixtures/T221/method.md)
+  confirms five upgrade reads. The terminal URB4207 opening
+  did not load. This gives 13 confirmed reads, two negative
+  cases and 32 headers still to investigate. Trace names
   constructed at runtime separately.
 
 [T220](../reference/fixtures/T220/method.md) covers nine group
@@ -110,6 +112,16 @@ models, 21 child types and 146 ordered registrations. It verifies
 584 final poses on independent fields. [T222](../reference/fixtures/T222/method.md)
 adds 509 registrations and 1,527 final poses. Together the trials
 cover 40 groups, 655 ordered children and 61 child types.
+
+## Weapon coverage
+
+The [T223 audit](../reference/fixtures/T223/method.md) joins
+all 876 ordered muzzle declarations to direct evidence where
+available. The 171 named differences and two numeric differences
+on sim-80 form [121 groups](weapons/groups.tsv). T16 exercised
+41 differing weapon creation signatures. Neither long recording
+used a differing named launch path. Track measured failures by
+recording, separately from this structural survey.
 
 ## Map coverage
 

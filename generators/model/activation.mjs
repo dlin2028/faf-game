@@ -1,4 +1,4 @@
-import { hasStrategicLaunches } from '../../spec/inventory/edition.mjs'
+import { hasStrategicLaunches, hasStructureUpgrades } from '../../spec/inventory/edition.mjs'
 import { sampleControls } from './walk-controls.mjs'
 import { siloCovers } from './silo-hull.mjs'
 import charge from '../../spec/v2/actions/uab2305-aopen.json' with { type:'json' }
@@ -9,6 +9,17 @@ import spires from '../../spec/v2/actions/xsb2305-aopen.json' with { type:'json'
 import head from '../../spec/v2/actions/ual0401-aactivate.json' with { type:'json' }
 import spider from '../../spec/v2/actions/url0402-aactivate.json' with { type:'json' }
 import wake from '../../spec/v2/actions/xrl0403-awake.json' with { type:'json' }
+import pod from '../../spec/v2/actions/xeb0104-aupgrade.json' with { type:'json' }
+import low from '../../spec/v2/actions/urb4202-aopen.json' with { type:'json' }
+import middle from '../../spec/v2/actions/urb4204-aopen.json' with { type:'json' }
+import high from '../../spec/v2/actions/urb4205-aopen.json' with { type:'json' }
+import top from '../../spec/v2/actions/urb4206-aopen.json' with { type:'json' }
+
+const shields = [low,middle,high,top]
+const upgrades = new Map([
+  [pod.clip, {action:pod, target:[5], inherited:[5], scale:.05}],
+  ...shields.map(action => [action.clip, {action, target:[2], scale:.2}]),
+])
 
 const actions = new Map([
   [charge.clip, {action:charge, target:[12], scale:.9}],
@@ -32,18 +43,30 @@ const silos = new Map([launch,vault,claws,spires].map(a => {
   return [a.unit,[configure,parents]]
 }))
 
+export function shieldLayout(id,edition) {
+  if (!hasStructureUpgrades(edition)) return
+  const source = id === 'urb4207' ? top : shields.find(action => action.unit === id)
+  if (!source) return
+  const configure = set => {
+    for (const {slot,parent,name,rest} of source.controls)
+      set(slot,parent,slot === 0 ? id.toUpperCase() : name,rest.slice(0,3),rest.slice(3))
+  }
+  return [configure,[-1,...Array(11).fill(0)]]
+}
+
 export function siloLayout(id,edition) {
   if (hasStrategicLaunches(edition)) return silos.get(id)
 }
 
 export function activates(path,edition) {
-  return hasStrategicLaunches(edition) && actions.has(path)
+  return (hasStrategicLaunches(edition) && actions.has(path)) ||
+    (hasStructureUpgrades(edition) && upgrades.has(path))
 }
 
 export function activationMotion(design,path,frames,duration) {
   const {id,bones,edition} = design
-  const branch = actions.get(path)
-  if (!branch || !hasStrategicLaunches(edition)) throw Error('Unknown activation '+path)
+  if (!activates(path,edition)) throw Error('Unknown activation '+path)
+  const branch = actions.get(path) ?? upgrades.get(path)
   const {action,scale,target} = branch
   if (action.model !== design.path || action.slot !== target[0] ||
       action.selector !== bones[action.slot]?.name || action.mode !== 'relative' ||

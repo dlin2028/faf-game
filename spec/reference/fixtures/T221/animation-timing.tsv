@@ -1,0 +1,6 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/urb4202/urb4202_aopen.sca	units.scd	urb4202,urb4202late	5	41	1.33333337306976318359375
+/units/urb4204/urb4204_aopen.sca	units.scd	urb4204	5	41	1.33333337306976318359375
+/units/urb4205/urb4205_aopen.sca	units.scd	urb4205	5	41	1.33333337306976318359375
+/units/urb4206/urb4206_aopen.sca	units.scd	urb4206	5	41	1.33333337306976318359375
+/units/xeb0104/xeb0104_aupgrade.sca	units.scd	xeb0104	5	26	0.833333313465118408203125
