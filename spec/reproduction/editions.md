@@ -130,3 +130,7 @@ Keep all other inputs. Follow the [sim-51 installation procedure](sim-51.md#inst
 For commander movement use `--edition sim-52`. Apply the
 [eight replacements](sim-52-changes.tsv) after sim-51 and keep all
 other inputs. Follow the [sim-52 installation procedure](sim-52.md#install).
+
+For the experimental walkers use `--edition sim-53`. Apply the
+[six replacements](sim-53-changes.tsv) after sim-52. Verify the
+models, walks and falls with the [sim-53 installation procedure](sim-53.md#install).

@@ -6,9 +6,9 @@ import { checkFrames, controlFrames } from '../generators/model/frames.mjs'
 import { encodeMesh } from '../spec/forms/reproduction/reproduce.mjs'
 import { commanderWalk } from '../generators/model/commander-walk.mjs'
 import { surface } from '../generators/model/surface.mjs'
-import { add, sub, mul, length, rotate, inverse, dot, unit } from '../generators/model/joints.mjs'
+import { add, sub, mul, length, rotate, inverse } from '../generators/model/joints.mjs'
 import rigs from '../spec/inventory/commander-movement.json' with { type:'json' }
-import { decoded, playback, skinFloor } from './model-pose.mjs'
+import { between, decoded, playback, skinFloor } from './model-pose.mjs'
 
 const reference = fileURLToPath(new URL('../spec/reference/',import.meta.url))
 const files = new Map()
@@ -52,19 +52,6 @@ function mean(values) {
 
 function extent(values) {
   return (Math.max(...values)-Math.min(...values))/2
-}
-
-function between(poses,t) {
-  const i = Math.floor(t), f = t-i
-  const result = new Map()
-  for (const [name,samples] of poses) {
-    const a = samples[i], b = samples[i+1]
-    const mix = (from,to) => add(mul(from,1-f),mul(to,f))
-    const q = a.slice(3), r = b.slice(3)
-    const rotation = unit(mix(q,dot(q,r) < 0 ? mul(r,-1) : r))
-    result.set(name,[[...mix(a.slice(0,3),b.slice(0,3)),...rotation]])
-  }
-  return result
 }
 
 function forwardCap(vertices,slot,scale) {

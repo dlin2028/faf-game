@@ -1,0 +1,36 @@
+import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
+import experimental from '../../spec/inventory/experimental-frames.json' with { type: 'json' }
+import { hasCommanderMovement, hasExperimentalWalkers } from '../../spec/inventory/edition.mjs'
+
+export function walkingControls(id,edition) {
+  if (experimental[id] && hasExperimentalWalkers(edition)) return experimental[id]
+  if (movement[id] && hasCommanderMovement(edition)) return movement[id]
+}
+
+export function walkingLayout(id,[configure,base],{ scale,slots,frames,legs,arms,torso,clamps }) {
+  const parents = base.slice()
+  const controls = new Map()
+  configure((i, parent, name, p, q) => controls.set(i, [i,parent,name,p,q]))
+  let last = -1
+  for (const [i,parent,name,xyz,q] of frames) {
+    if (!Number.isInteger(i) || !Number.isInteger(parent) || i <= last || i >= slots || parent < 0 || parent >= i ||
+        controls.has(i) && controls.get(i)[2] !== name)
+      throw Error('Invalid walker control at '+id+' '+i)
+    last = i
+    parents[i] = parent
+    controls.set(i,[i,parent,name,xyz.map(v => v/scale),q])
+  }
+  const rows = Array.from(controls.values()).sort(([a],[b]) => a-b)
+  if (slots !== base.length || new Set(rows.map(r => r[2])).size !== rows.length)
+    throw Error('Invalid walker layout on '+id)
+  for (const path of [...arms,...legs]) {
+    if (path.some((i,k) => !controls.has(i) || k && parents[i] !== path[k-1]))
+      throw Error('Incomplete walker limb on '+id)
+  }
+  if (arms.some(([i]) => parents[i] !== torso))
+    throw Error('Detached walker arm on '+id)
+  if (clamps && (clamps.length !== arms.length ||
+      clamps.some((slot,i) => !controls.has(slot) || parents[slot] !== arms[i][1] || arms[i].includes(slot))))
+    throw Error('Detached clamp on '+id)
+  return [set => rows.forEach(row => set(...row)), parents]
+}

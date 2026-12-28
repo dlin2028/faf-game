@@ -68,6 +68,10 @@ replayed all 34,436 live states but logged AI errors.
 [Sim-52](reproduction/sim-52.md) improves the average positions
 of commander weapons and build effects. The Cybran beam has
 higher live error. All four approaches still diverge.
+[Sim-53](reproduction/sim-53.md) restores both tractor grips and
+stationary bolters. Four of six attack and destruction recordings
+match, up from one. The observed footfall counts now agree.
+All 217 short replay differences remain.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

@@ -1,7 +1,8 @@
 import { forge, sides, turn, paint, alloy, light, iron, mast, finial } from './forge.mjs'
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
-import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
-import { hasCommanderMovement } from '../../spec/inventory/edition.mjs'
+import { commanders } from './commanders.mjs'
+import { walkingControls } from './walking-layout.mjs'
+import { assaultHull } from './assault-hull.mjs'
 import { commandHull } from './command-hull.mjs'
 import { rocket } from './rocket.mjs'
 import platforms from '../../spec/inventory/line-mounts.json' with { type: 'json' }
@@ -225,12 +226,13 @@ function fittings(g) {
 
 export function surface(rig, lod, count, record) {
   const g = forge(rig,lod,count,record)
-  const commander = hasCommanderMovement(g.edition) && movement[g.id]
-  const platform = platforms[g.id] ?? cybran[g.id] ?? commander
+  const walker = walkingControls(g.id,g.edition)
+  const platform = platforms[g.id] ?? cybran[g.id] ?? walker
   if (g.linked && platform) {
     const { scale } = platform
     g.at = slot => g.bones[slot].rest.map(x => x*scale)
-    if (commander) commandHull(g)
+    if (walker && commanders.has(g.id)) commandHull(g)
+    else if (walker) assaultHull(g)
     else if (g.id === 'drl0204') rocket(g)
     else if (g.id === 'xsl0202') twin(g)
     else if (g.id === 'xsl0304') mortar(g)

@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-53](reproduction/sim-53.md) restores [the experimental walkers](changes/2026-12-28-experimental-walkers.md).
+Keep both grips on their own arms. Keep the Cybran barrel and exit
+under the same gun. Check both falls and the contact counts on
+the new controls. The moving weapons still diverge.
+
 [Sim-52](reproduction/sim-52.md) adds [commander movement](changes/2026-12-28-commander-movement.md)
 and construction controls. Keep the Cybran beam under its torso,
 the UEF pods under their shoulders and the two Seraphim ankle

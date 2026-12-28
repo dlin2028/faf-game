@@ -523,23 +523,97 @@ const linkedSelectors = new Map([
   }],
 ])
 
-const commanderDimensions = new Map([
+const walkingDimensions = new Map([
+  ['ual0401', [.1,[30,70,19]]],
+  ['url0402', [.0725,[38.62069,38.62069,55.172417]]],
   ['ual0001', [.018,[66.66667,105.55556,66.66667]]],
   ['uel0001', [.105,[11.428573,20.952381,11.428573]]],
   ['url0001', [.16,[7.5000005,13.750001,7.5000005]]],
   ['xsl0001', [.05,[20,44,24]]],
 ])
 
-function mobileCommander(id,scale,joints) {
-  if (!commanderDimensions.has(id)) return false
-  const [factor,older] = commanderDimensions.get(id)
+function walkingLayout(id,scale,joints) {
+  if (!walkingDimensions.has(id)) return false
+  const [factor,older] = walkingDimensions.get(id)
+  if (id === 'ual0401') check(!joints.some(([name]) => name === 'Right_Arm_Muzzle'), 'Unexpected tractor selector')
+  if (id === 'url0402') check(!joints.some(([name]) => name === 'Exhaust04'), 'Unexpected exhaust selector')
   if (id === 'xsl0001') check(!joints.some(([name]) => name === 'Head'), 'Unexpected commander head')
   if (vector(scale).every((v,i) => v === older[i])) return false
-  check(scale.every(v => v === 1/factor), 'Invalid commander scale')
+  check(scale.every(v => v === 1/factor),id === 'ual0401' || id === 'url0402' ? 'Invalid walker scale' : 'Invalid commander scale')
   return true
 }
 
-const commanderLinks = new Map([
+const walkingLinks = new Map([
+  ['ual0401', [
+    [0,-1,'UAL0401'],
+    [1,0,'Left_Leg_B01'],
+    [2,0,'Torso'],
+    [3,0,'Right_Leg_B01'],
+    [4,1,'Left_Leg_B02'],
+    [5,2,'Head'],
+    [6,2,'Left_Arm_B01'],
+    [7,0,'Lug7'],
+    [8,0,'Lug8'],
+    [9,2,'Right_Arm_B01'],
+    [10,3,'Right_Leg_B02'],
+    [11,4,'Left_Foot'],
+    [12,6,'Left_Arm_B02'],
+    [13,9,'Right_Arm_B02'],
+    [14,10,'Right_Foot'],
+    [15,2,'AttachSpecial02'],
+    [16,2,'AttachSpecial01'],
+    [17,2,'Projectile01'],
+    [18,5,'Head_Muzzle'],
+    [19,11,'Left_Footfall'],
+    [20,12,'Left_Arm_Muzzle01'],
+    [21,12,'Left_Arm_Muzzle02'],
+    [22,13,'Right_Arm_Muzzle01'],
+    [23,13,'Right_Arm_Muzzle02'],
+    [24,14,'Right_Footfall'],
+  ]],
+  ['url0402', [
+    [0,-1,'URL0402'],
+    [1,0,'Center_Turret_B01'],
+    [2,0,'Right_Turret'],
+    [3,0,'Left_Turret'],
+    [4,0,'Left_Leg03_B01'],
+    [5,0,'Left_Leg02_B01'],
+    [6,0,'Left_Leg01_B01'],
+    [7,0,'Right_Leg01_B01'],
+    [8,0,'Right_Leg02_B01'],
+    [9,0,'Right_Leg03_B01'],
+    [10,1,'Center_Turret'],
+    [11,2,'Right_Turret_Barrel'],
+    [12,3,'Left_Turret_Barrel'],
+    [13,4,'Left_Leg03_B02'],
+    [14,5,'Left_Leg02_B02'],
+    [15,6,'Left_Leg01_B02'],
+    [16,7,'Right_Leg01_B02'],
+    [17,8,'Right_Leg02_B02'],
+    [18,9,'Right_Leg03_B02'],
+    [19,10,'Center_Turret_Barrel'],
+    [20,13,'Left_Leg03_B03'],
+    [21,14,'Left_Leg02_B03'],
+    [22,15,'Left_Leg01_B03'],
+    [23,16,'Right_Leg01_B03'],
+    [24,17,'Right_Leg02_B03'],
+    [25,18,'Right_Leg03_B03'],
+    [26,0,'Right_Projectile02'],
+    [27,0,'Right_Projectile01'],
+    [28,0,'Left_Projectile02'],
+    [29,0,'Left_Projectile01'],
+    [31,0,'Exhaust02'],
+    [33,0,'Exhaust05'],
+    [35,10,'Center_Turret_Muzzle'],
+    [36,11,'Right_Turret_Muzzle'],
+    [37,12,'Left_Turret_Muzzle'],
+    [38,20,'Left_Footfall_03'],
+    [39,21,'Left_Footfall_02'],
+    [40,22,'Left_Footfall_01'],
+    [41,23,'Right_Footfall_01'],
+    [42,24,'Right_Footfall_02'],
+    [43,25,'Right_Footfall_03'],
+  ]],
   ['url0001', [
     [1,0,'Left_Leg_B01'],
     [3,0,'Right_Leg_B01'],
@@ -616,9 +690,9 @@ function linkedLayout({ path, detail, joints, scale }) {
     joints[0][0] === (id === 'xss0302' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
   const names = oldPod ? undefined : linkedSelectors.get(id)
   const supports = new Map()
-  if (mobileCommander(id,scale,joints)) {
-    for (const [slot,parent,name] of commanderLinks.get(id)) {
-      check(joints[slot][0] === name, 'Invalid commander selector')
+  if (walkingLayout(id,scale,joints)) {
+    for (const [slot,parent,name] of walkingLinks.get(id)) {
+      check(joints[slot][0] === name, 'Invalid walker selector')
       supports.set(slot,parent)
     }
   }

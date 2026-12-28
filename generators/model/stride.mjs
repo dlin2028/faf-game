@@ -1,4 +1,5 @@
 import { hasSupportArms, hasWalkingWeapons } from '../../spec/inventory/edition.mjs'
+import { sixLegged } from './assault-walk.mjs'
 import { commanderTransfer } from './commanders.mjs'
 import { walkRig } from './mounts.mjs'
 import { controlFrames, pitch, product } from './frames.mjs'
@@ -39,15 +40,6 @@ function engineer(a) {
   return [
     [.044+.036*Math.sin(a),-.048-.023*h,.322+.032*h],
     [0,0,0,2.65+2.9*h,5*Math.cos(a)],
-  ]
-}
-
-function sixLegged(a) {
-  const s = Math.cos(a)
-  const h = Math.cos(3*a)
-  return [
-    [.012+.0147173258*s,.017+.006*s-.0026876376*h,.041-.0414512354*h,.32-.22*s-.16*h,0,-.19-.5*s-.18*Math.cos(2*a)],
-    [0,0,0,-.0001,.0148,.0191],
   ]
 }
 

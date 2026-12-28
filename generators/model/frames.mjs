@@ -1,4 +1,4 @@
-import { hasNavalTargets, hasActiveMounts, hasCommanderMovement } from '../../spec/inventory/edition.mjs'
+import { hasNavalTargets, hasActiveMounts } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
@@ -6,8 +6,8 @@ import { shuttle } from './shuttle.mjs'
 import { escorts, submarines, checkSubmarine } from './escorts.mjs'
 import { flightWeapons, targetedCarrier } from './flight.mjs'
 import { gateLaunch } from './gate.mjs'
-import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
-import { commanders, mobileCommanders } from './commanders.mjs'
+import { walkingControls, walkingLayout } from './walking-layout.mjs'
+import { commanders } from './commanders.mjs'
 import { defenses, sites, prepareDefense, checkDefense } from './defense.mjs'
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
@@ -162,7 +162,8 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
-  if (hasCommanderMovement(edition) && mobileCommanders.has(id)) return mobileCommanders.get(id)
+  const controls = walkingControls(id,edition)
+  if (controls) return walkingLayout(id,layouts.get(id),controls)
   if (mounted(id,edition)) return mounts.get(id)
   if (id === 'uaa0310' && hasNavalTargets(edition)) return targetedCarrier
   return id === 'uea0107' && usesEscorts(edition) ? shuttle : layouts.get(id)
@@ -229,8 +230,8 @@ export function attachments(design, edition = 'sim-38') {
         throw Error('Invalid carrier target at ' + i)
     }
   }
-  if (commander && design.bones.length !== layouts.get(id)[1].length)
-    throw Error('Invalid commander slot count on ' + id)
+  if ((commander || walkingControls(id,edition)) && design.bones.length !== layouts.get(id)[1].length)
+    throw Error('Invalid walker slot count on ' + id)
   const bones = []
   const reserved = id === 'uel0001' ? [22] : id === 'xsl0001' ? [1,19] : []
   for (const index of reserved) {
@@ -261,7 +262,7 @@ export function attachments(design, edition = 'sim-38') {
     bone.rotation ??= identity.slice()
     bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
   }
-  const platform = line[id] ?? cybran[id] ?? (hasCommanderMovement(edition) && movement[id])
+  const platform = line[id] ?? cybran[id] ?? walkingControls(id,edition)
   const dims = platform ? Array(3).fill(1/platform.scale) : design.dims
   return { ...design, bones, dims, linked: true, edition }
 }
@@ -272,8 +273,13 @@ export function checkFrames({ id, path, bones, edition, dims }, count) {
   const parents = definition(id,edition)?.[1]
   if (!parents || path !== modelPath(id) || count !== parents.length || bones.length !== count)
     throw Error('Unapproved attachment layout')
-  if (hasCommanderMovement(edition) && movement[id]) {
-    if (!same(dims,Array(3).fill(1/movement[id].scale))) throw Error('Invalid commander scale')
+  const controls = walkingControls(id,edition)
+  if (controls) {
+    if (!same(dims,Array(3).fill(1/controls.scale)))
+      throw Error(commanders.has(id) ? 'Invalid commander scale' : 'Invalid walker scale')
+    if (id === 'ual0401' && (bones.some(b => b.name === 'Right_Arm_Muzzle') ||
+        bones[7].name !== 'Lug7' || bones[8].name !== 'Lug8')) throw Error('Unexpected tractor selector')
+    if (id === 'url0402' && bones.some(b => b.name === 'Exhaust04')) throw Error('Unexpected exhaust selector')
     if (id === 'xsl0001' && bones.some(b => b.name === 'Head')) throw Error('Unexpected commander head')
   }
   const slots = controlFrames(id,edition)

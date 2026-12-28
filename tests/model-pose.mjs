@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { add, dot, mul, unit } from '../generators/model/joints.mjs'
 import { product } from '../generators/model/frames.mjs'
 import { encodeClip } from '../spec/forms/reproduction/reproduce.mjs'
 import { world } from '../spec/reference/fixtures/T82/frame.mjs'
@@ -23,6 +24,19 @@ export function playback(joints,tracks,slot,scale,index) {
     slot = parent
   }
   return world(chain,[0,0,0,1,0,0,0],scale)
+}
+
+export function between(poses,t) {
+  const i = Math.floor(t), f = t-i
+  const result = new Map()
+  for (const [name,samples] of poses) {
+    const a = samples[i], b = samples[i+1]
+    const mix = (from,to) => add(mul(from,1-f),mul(to,f))
+    const q = a.slice(3), r = b.slice(3)
+    const rotation = unit(mix(q,dot(q,r) < 0 ? mul(r,-1) : r))
+    result.set(name,[[...mix(a.slice(0,3),b.slice(0,3)),...rotation]])
+  }
+  return result
 }
 
 export function skinFloor(vertices,slot,bind,pose,scale) {
