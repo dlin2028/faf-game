@@ -84,8 +84,9 @@ of sim-34, sim-36, [sim-37](../spec/reproduction/sim-37.md),
 [sim-59](../spec/reproduction/sim-59.md),
 [sim-60](../spec/reproduction/sim-60.md),
 [sim-61](../spec/reproduction/sim-61.md),
-[sim-62](../spec/reproduction/sim-62.md) and
-[sim-63](../spec/reproduction/sim-63.md) are recognized.
+[sim-62](../spec/reproduction/sim-62.md),
+[sim-63](../spec/reproduction/sim-63.md) and
+[sim-64](../spec/reproduction/sim-64.md) are recognized.
 Put the [pinned](../spec/reproduction/pins.json) `headless_x64.exe`
 and `scfa-lua.nx2` in `.tools-build\src` in the checkout.
 Use only files you trust. The tool provides no network sandbox.

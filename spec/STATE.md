@@ -101,6 +101,9 @@ projectiles and check 100 still differ.
 [Sim-63](reproduction/sim-63.md) reduces the URL0001 beam
 position error during walking from .06181 to .02758 world
 units RMS. All 217 short replay differences remain.
+[Sim-64](reproduction/sim-64.md) reduces XRL0403 approach
+differences from 121 states to 28. The target disappears at
+the expected beat and all five checks agree.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

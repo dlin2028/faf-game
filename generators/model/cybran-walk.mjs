@@ -1,4 +1,5 @@
 import rigs from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
+import { hasDiagonalSupport } from '../../spec/inventory/edition.mjs'
 import { checkFrames, frame, product } from './frames.mjs'
 import {
   add, sub, mul, swing, inverse, rotate, turn, bend, normal, skeleton, sampleJoints,
@@ -107,11 +108,17 @@ function foldLeg(j,hip,knee,foot,start,pivot,end) {
   j.place(knee,product(product(fold,hipTurn),j.bind(knee)))
 }
 
-function tread(bones,t) {
+function extension(angle) {
+  return Math.sin(angle-.35)
+}
+
+function tread(bones,t,diagonal) {
   const j = skeleton(bones,rigs.xrl0403.scale)
   const a = 2*Math.PI*t, c = Math.cos(a)
-  const sway = -Math.asin(.9*c)/Math.asin(.9), rise = -Math.cos(2*a)
-  j.offset(0,[.029*c,-.19-1.53*rise,-1.18*sway],
+  const sway = diagonal ? -extension(a) : -Math.asin(.9*c)/Math.asin(.9)
+  const rise = -Math.cos(2*a)
+  const yaw = diagonal ? -.029*sway : .029*c
+  j.offset(0,[yaw,-.19-1.53*rise,-1.18*sway],
     [.163*sway,-.224+.119*rise,-.056-.057*rise])
   for (const [foot,phase,x,z,travel,low,high] of watches) {
     const u = 2*Math.PI*(t+phase)
@@ -119,8 +126,9 @@ function tread(bones,t) {
     const arc = Math.max(0,Math.sin(u))**2
     const lift = front ? arc : 1-(1-arc)**5.5
     const y = low+(high-low)*lift
-    const advance = Math.sin(u+(front ? -.35 : -2.61))
-    const side = front ? -.208*Math.sign(x)*advance : .01*Math.sin(u)
+    const advance = diagonal || front ? extension(u) : Math.sin(u-2.61)
+    const inward = diagonal ? 2*advance*advance-1 : advance
+    const side = front ? -.208*Math.sign(x)*inward : .01*Math.sin(u)
     hinge(j,foot,[x+side,y,z+travel*advance])
   }
   for (const slot of [25,26,33,34,35,36,37,38,39,40,41]) j.offset(slot,[0,0,0])
@@ -129,8 +137,9 @@ function tread(bones,t) {
   return j.keys
 }
 
-export function footfallWalk(design,frames,duration) {
+export function footfallWalk(design,frames,duration,edition) {
   if (frames !== 351 || duration !== Math.fround(35/3)) throw Error('Invalid XRL0403 walk')
   const bones = controlPoints(design)
-  return sampleJoints(bones,t => tread(bones,t),true)
+  const diagonal = hasDiagonalSupport(edition)
+  return sampleJoints(bones,t => tread(bones,t,diagonal),true)
 }

@@ -216,7 +216,7 @@ export function* designs(reference, edition = 'sim-32') {
     }
     if (hasCybranLegs(edition) && path === '/units/xrl0403/xrl0403_awalk01.sca') {
       const frames = +row.frame_count, duration = +row.duration_seconds
-      yield { path, frames, duration, motion:footfallWalk(base,frames,duration) }
+      yield { path, frames, duration, motion:footfallWalk(base,frames,duration,edition) }
       continue
     }
     if (hasCybranLegs(edition) && path === '/units/drl0204/drl0204_awalk.sca') {

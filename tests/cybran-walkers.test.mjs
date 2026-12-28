@@ -131,9 +131,9 @@ test('the deck isolates three rocket tubes and every runner clears the road', ()
   }
 })
 
-test('all four watched feet have one ground crossing and one high return before planting', () => {
+function checkFootfall(tracks) {
   const scale = rigs.xrl0403.scale
-  const trace = i => Array.from({length:350},(_,t) => playback(kept,tread,i,scale,t))
+  const trace = i => Array.from({length:350},(_,t) => playback(kept,tracks,i,scale,t))
   for (const [foot,x,z,range] of [[9,4.41,2.33,1.94],[12,3.96,-2.19,1.59],[3,-4.4,2.35,1.95],[6,-3.96,-1.98,1.67]]) {
     const path = trace(foot)
     const forward = z > 0
@@ -148,12 +148,67 @@ test('all four watched feet have one ground crossing and one high return before 
     near(mean(heights),.455,.02)
     near(Math.min(...heights),forward ? .002 : -.045,.002)
     near(Math.max(...heights),forward ? 1.8 : 1.24,.004)
-    checkKnee(kept,tread,foot-1,foot)
+    checkKnee(kept,tracks,foot-1,foot)
   }
   for (const [slot,spread] of [[0,[.163,.119,.057]],[22,[.263,.217,.192]],[42,[.237,.119,.157]]]) {
     const path = trace(slot)
     for (const [i,v] of spread.entries()) near(swing(path.map(p => p[i])),v,.01)
   }
+}
+
+test('all four watched feet have one ground crossing and one high return before planting', () => {
+  checkFootfall(tread)
+})
+
+function association(a,b) {
+  const x = mean(a), y = mean(b)
+  const centered = a.map(v => v-x), other = b.map(v => v-y)
+  return centered.reduce((s,v,i) => s+v*other[i],0)/(Math.hypot(...centered)*Math.hypot(...other))
+}
+
+const diagonalClip = JSON.parse(edition('sim-64').clips.split('\n').find(line =>
+  line.startsWith('{"path":"'+cycle+'"')))
+
+test('diagonal support changes only the XRL0403 walk and preserves the firing controls', () => {
+  const old = new Map(catalog('sim-63').files.map(r => [r.path,r.sha256]))
+  const changed = []
+  for (const { path,sha256 } of catalog('sim-64').files) {
+    if (old.get(path) !== sha256) changed.push(path)
+    assert.ok(old.delete(path))
+  }
+  assert.equal(old.size,0)
+  assert.deepEqual(changed,['content'+cycle])
+  const { motion,frames,duration } = selected('sim-64').get(cycle)
+  const tracks = decoded(diagonalClip)
+  assert.deepEqual([...tracks.keys()],[...tread.keys()])
+  assert.deepEqual([frames,duration],[351,Math.fround(35/3)])
+  assert.deepEqual(writeSCA(frames,duration,motion),encodeClip(diagonalClip))
+  for (const [name,keys] of tracks) {
+    assert.deepEqual(keys[0],keys.at(-1))
+    if (kept.findIndex(p => p[0] === name) < 25) continue
+    for (const [i,pose] of keys.entries()) {
+      const prior = tread.get(name)[i]
+      assert.deepEqual(pose.slice(0,3),prior.slice(0,3))
+      for (let k=3;k<7;k++) {
+        if (Math.abs(prior[k]) < Number.EPSILON) assert.ok(Math.abs(pose[k]) < Number.EPSILON)
+        else assert.equal(pose[k],prior[k])
+      }
+    }
+  }
+  checkFootfall(tracks)
+})
+
+test('the front and rear tracks oppose one another as the load crosses the body', () => {
+  const tracks = decoded(diagonalClip)
+  const series = slot => Array.from({length:350},(_,t) =>
+    playback(kept,tracks,slot,rigs.xrl0403.scale,t))
+  const [root,left,right,rearLeft,rearRight] = [0,9,3,12,6].map(series)
+  const side = root.map(p => p[0]), height = root.map(p => p[1])
+  const difference = (a,b) => a.map((p,t) => p[2]-b[t][2])
+  const raised = left.map((p,t) => p[1]+right[t][1]+rearLeft[t][1]+rearRight[t][1])
+  assert.ok(association(side,difference(left,right)) > .95)
+  assert.ok(association(side,difference(rearLeft,rearRight)) < -.95)
+  assert.ok(association(height,raised) > .9)
 })
 
 test('both writers reject a disconnected exit and distinguish the turret from the passenger', () => {
