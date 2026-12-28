@@ -161,3 +161,6 @@ after sim-59. Follow the [sim-60 installation procedure](sim-60.md#install).
 
 For the URL0107 supports apply [three replacements](sim-61-changes.tsv)
 after sim-60. Follow the [sim-61 installation procedure](sim-61.md#install).
+
+For the UAL0303 supports apply [three replacements](sim-62-changes.tsv)
+after sim-61. Follow the [sim-62 installation procedure](sim-62.md#install).

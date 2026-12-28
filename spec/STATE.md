@@ -95,6 +95,9 @@ final1. All 39 moving samples still differ.
 [Sim-61](reproduction/sim-61.md) turns the URL0107 torso away
 from the supporting rear leg. The first moving shot now agrees.
 Differing states fell from 160 to 18. All five checks agree.
+[Sim-62](reproduction/sim-62.md) fixes the early UAL0303 shot.
+The approach differs on 16 states, down from 126. Three
+projectiles and check 100 still differ.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

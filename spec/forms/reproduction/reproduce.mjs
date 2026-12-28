@@ -747,6 +747,8 @@ function linkedLayout({ path, detail, joints, scale }) {
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
   const parents = oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
+    : id === 'ual0303' && joints[4]?.[1] === 0
+    ? [-1,0,0,0,0,0,1,2,3,4,5,7,8,9,10,0,0,6]
     : id === 'uea0107' && joints[24]?.[0] === 'Attachpoint_Lrg_02'
     ? [-1,0,0,1,1,1,1,2,2,2,2,3,4,5,6,7,8,9,10,0,0,1,1,1,1,1,2,2,11,12,15,18]
     : linkedParents.get(id)

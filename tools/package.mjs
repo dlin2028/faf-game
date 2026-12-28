@@ -21,8 +21,8 @@ const describe = (path,buffer) => ({path,bytes:buffer.length,sha256:sha256(buffe
 const serialized = manifest => Buffer.from(JSON.stringify(manifest,null,2)+"\n")
 
 function checkLauncher(edition, nativeLauncher, localLauncher) {
-  requireFact(typeof nativeLauncher === "boolean" && (!nativeLauncher || ["sim-34", "sim-36", "sim-37", "sim-38", "sim-39", "sim-40", "sim-41", "sim-42", "sim-43", "sim-44", "sim-45", "sim-46", "sim-47", "sim-48", "sim-49", "sim-50", "sim-51", "sim-52", "sim-53", "sim-54", "sim-55", "sim-56", "sim-57", "sim-58", "sim-59", "sim-60", "sim-61"].includes(edition)),
-    "Use --native-launcher only with --edition sim-34, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53, sim-54, sim-55, sim-56, sim-57, sim-58, sim-59, sim-60 or sim-61")
+  requireFact(typeof nativeLauncher === "boolean" && (!nativeLauncher || ["sim-34", "sim-36", "sim-37", "sim-38", "sim-39", "sim-40", "sim-41", "sim-42", "sim-43", "sim-44", "sim-45", "sim-46", "sim-47", "sim-48", "sim-49", "sim-50", "sim-51", "sim-52", "sim-53", "sim-54", "sim-55", "sim-56", "sim-57", "sim-58", "sim-59", "sim-60", "sim-61", "sim-62"].includes(edition)),
+    "Use --native-launcher only with --edition sim-34, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53, sim-54, sim-55, sim-56, sim-57, sim-58, sim-59, sim-60, sim-61 or sim-62")
   requireFact(typeof localLauncher === "boolean" && !(localLauncher && nativeLauncher),
     "Select one launcher profile")
 }

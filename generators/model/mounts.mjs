@@ -1,5 +1,5 @@
 import { walkingControls, walkingLayout } from './walking-layout.mjs'
-import { hasPairedWalk, hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers } from '../../spec/inventory/edition.mjs'
+import { hasSupportTransfer, hasPairedWalk, hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers } from '../../spec/inventory/edition.mjs'
 import moving from '../../spec/inventory/transport-motion.json' with { type: 'json' }
 import passengers from '../../spec/inventory/passengers.json' with { type: 'json' }
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
@@ -61,15 +61,21 @@ const lineRigs = {
   },
 }
 
+const tandem = {
+  ...lineRigs.ual0303,
+  supports:[[2,7,11],[3,8,12],[4,9,13],[5,10,14]],
+}
+
 function outriggers({ supports, deck, width, drop }) {
   if (!supports) return []
   return supports.flatMap(([hip,knee,sole],index) => {
-    const s = index ? -1 : 1
+    const s = index < supports.length/2 ? 1 : -1
+    const z = supports.length === 4 ? index % 2 ? -1 : 1 : 0
     const make = (i,parent,...point) => [i,parent,'Lug'+i,point]
     return [
-      make(hip,deck,s*width,-.052,0),
-      make(knee,hip,s*.088,-.47*(drop-.052),-.207),
-      make(sole,knee,0,-.53*(drop-.052),.222),
+      make(hip,deck,s*width,-.052,z*.53),
+      make(knee,hip,s*.088,-.47*(drop-.052),z ? -.26*z : -.207),
+      make(sole,knee,0,-.53*(drop-.052),z ? .275*z : .222),
     ]
   })
 }
@@ -111,6 +117,7 @@ const supportRigs = {
 }
 
 export function walkRig(id,edition) {
+  if (id === 'ual0303' && hasSupportTransfer(edition)) return tandem
   if (id === 'drl0204') return hasCybranLegs(edition) ? rocketRig : undefined
   if (lineRigs[id]) return hasLineMounts(edition) ? lineRigs[id] : undefined
   if (heavyRigs[id]) return hasHeavyMounts(edition) ? heavyRigs[id] : undefined
@@ -151,10 +158,10 @@ const sources = {
   xel0306: { vacant:[4], previous:{11:0,12:0,13:0} },
 }
 
-function layout(id,point) {
+function layout(id,point,platform = lineRigs[id]) {
   const { frames:rest, slots, scale } = constraints[id] ?? walking[id] ?? supports[id] ?? heavy[id] ?? line[id] ?? cybran[id]
   const existing = id === 'drl0204' ? rest.concat(rocketFrames()) :
-    lineRigs[id] ? rest.concat(outriggers(lineRigs[id])) : rest
+    platform ? rest.concat(outriggers(platform)) : rest
   const frames = point ? [...existing,point] : existing
   const unit = id === 'xsl0303' ? Math.fround(scale) : scale
   const parents = Array(slots).fill(0)
@@ -195,6 +202,8 @@ function passenger(id,edition) {
 }
 
 export function mountLayout(id,edition) {
+  if (id === 'ual0303' && hasSupportTransfer(edition))
+    return layout(id,passenger(id,edition).point,tandem)
   if (id === 'url0107' && hasPairedWalk(edition))
     return walkingLayout(id,undefined,walkingControls(id,edition))
   return passenger(id,edition)?.point ? occupied.get(id) : mounts.get(id)

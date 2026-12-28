@@ -1,7 +1,8 @@
 import mounts from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import { product, checkFrames } from './frames.mjs'
-import { add, sub, mul, length, bend, swing, skeleton, sampleJoints, withinReach, hingedLeg } from './joints.mjs'
+import { add, sub, mul, length, bend, swing, skeleton, sampleJoints, withinReach, hingedLeg, footTravel } from './joints.mjs'
 import { walkRig } from './mounts.mjs'
+import { hasSupportTransfer } from '../../spec/inventory/edition.mjs'
 
 const moves = {
   ual0303:[121,4],
@@ -27,6 +28,21 @@ function outriggerWalk(rig,{ current, rest, bind, span, aim, place },stride,lift
     aim(hip,knee,start,pivot)
     aim(knee,sole,pivot,foot)
     place(sole,bind(sole))
+  }
+}
+
+function fourSteps({ supports },j,a) {
+  for (const [i,[hip,knee,sole]] of supports.entries()) {
+    const phase = a - [0,1.5,1,.5][i]*Math.PI
+    const start = j.current(hip).p
+    const [x,,z] = j.rest(sole)
+    const rise = .115*Math.max(0,Math.cos(phase))**2
+    const foot = [x,.095+rise,z+footTravel(phase,2.95*4/10)]
+    const pole = [.14*Math.sign(x),0,-Math.sign(z)]
+    const joint = bend(start,foot,j.span(knee),j.span(sole),pole)
+    j.aim(hip,knee,start,joint)
+    j.aim(knee,sole,joint,foot)
+    j.place(sole,j.bind(sole))
   }
 }
 
@@ -113,9 +129,10 @@ function stride(design,t) {
   const j = stepper(design)
   switch (design.id) {
     case 'ual0303': {
-      const rise = (.00335*h+.0068*w)*(1+.9*(.897*h-.443*w))
-      j.offset(0,[0,.636+1.74*h,0],[0,.018+rise,-.001-.0238*h])
-      j.offset(6,[0,.288-.96*h+.64*w,0])
+      const [tilt,heave] = hasSupportTransfer(design.edition) ? [w,-h] : [h,w]
+      const rise = (.00335*tilt+.0068*heave)*(1+.9*(.897*tilt-.443*heave))
+      j.offset(0,[0,.636+1.74*tilt,0],[0,.018+rise,-.001-.0238*tilt])
+      j.offset(6,[0,.288-.96*tilt+.64*heave,0])
       break
     }
     case 'xal0305':
@@ -128,7 +145,9 @@ function stride(design,t) {
     case 'xsl0202': dual(j,s,c,w,h); return j.keys
     default: throw Error('Unknown walker')
   }
-  outriggerWalk(walkRig(design.id,design.edition),j,s,c)
+  const rig = walkRig(design.id,design.edition)
+  if (rig.supports.length === 4) fourSteps(rig,j,a)
+  else outriggerWalk(rig,j,s,c)
   return j.keys
 }
 

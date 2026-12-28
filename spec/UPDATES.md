@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-62](reproduction/sim-62.md) changes the [UAL0303 suspension](changes/2026-12-28-support-transfer.md).
+The new stroke restores 110 states, two checks and 892 ordered
+entries on approach. The first projectile now appears at 97.
+
 [Sim-61](reproduction/sim-61.md) gives URL0107 [four supports](changes/2026-12-28-paired-walk.md).
 The torso turn restores 142 states, three checks and 1,593
 ordered entries on approach. Five projectile histories differ.

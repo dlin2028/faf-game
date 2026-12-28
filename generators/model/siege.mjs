@@ -1,4 +1,5 @@
 import { alloy, iron, light, paint, sides } from './forge.mjs'
+import { walkRig } from './mounts.mjs'
 
 const shift = ([x,y,z],dx,dy,dz) => [x+dx,y+dy,z+dz]
 const mix = (a,b,t) => a.map((x,i) => x+(b[i]-x)*t)
@@ -21,8 +22,15 @@ function outrigger({ at, block, beam, cylinder },deck,hip,knee,sole) {
 
 function lance(g) {
   const { at, block, beam, cylinder } = g
-  outrigger(g,0,2,4,7)
-  outrigger(g,0,3,5,8)
+  const { supports } = walkRig(g.id,g.edition)
+  for (const chain of supports) outrigger(g,0,...chain)
+  if (supports.length === 4) {
+    for (const s of sides) {
+      const end = z => shift(at(0),s*.158,-.052,z)
+      beam(end(-.595),end(.595),.112,.134,iron,0,.81,.21,alloy)
+      beam(end(-.53),end(.53),.139,.151,paint,0,.72,.36,alloy)
+    }
+  }
   const base = at(0), ring = at(1), pivot = at(6), tip = at(17)
   block(shift(base,0,-.027,0),[.421,.156,.347],paint,0,1.19,.34,[0,.021],alloy)
   cylinder(shift(ring,0,-.045,0),shift(ring,0,.021,0),.216,iron,0,.96,alloy,16)
