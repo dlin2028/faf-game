@@ -1,4 +1,4 @@
-import { hasLineMounts } from '../../spec/inventory/edition.mjs'
+import { hasCybranLegs, hasLineMounts } from '../../spec/inventory/edition.mjs'
 import { controlFrames, product } from './frames.mjs'
 
 const cycle = 2 * Math.PI
@@ -24,6 +24,13 @@ const falls = new Map([
   ['/units/url0106/url0106_adeath02.sca',[15,14/30]],
 ])
 
+const cybranFalls = new Map([
+  ['/units/drl0204/drl0204_adeath.sca',[51,5/3]],
+  ['/units/drl0204/drl0204_adeath01.sca',[51,5/3]],
+  ['/units/drl0204/drl0204_adeath02.sca',[51,5/3]],
+  ['/units/xrl0403/xrl0403_adeath.sca',[76,2.5]],
+])
+
 const platformFalls = new Map()
 for (const [id,variants] of [
   ['ual0303', [['01',34,1.1],['02',34,1.1]]],
@@ -38,11 +45,15 @@ for (const [id,variants] of [
     platformFalls.set('/units/'+id+'/'+id+'_adeath'+suffix+'.sca',[count,seconds])
 }
 
-export function alignFall(path,frames,duration,motion,edition) {
+export function alignFall(path,frames,duration,motion,edition,retainedRoot) {
+  const cybran = hasCybranLegs(edition) && cybranFalls.has(path)
   const platform = hasLineMounts(edition) && platformFalls.has(path)
-  const timing = platform ? platformFalls.get(path) : falls.get(path)
+  const timing = cybran ? cybranFalls.get(path) : platform ? platformFalls.get(path) : falls.get(path)
   if (!timing) return motion
-  const root = controlFrames(path.split('/')[2],edition).get(0)
+  const id = path.split('/')[2]
+  const root = id === 'xrl0403' ? retainedRoot : controlFrames(id,edition).get(0)
+  if (!root || (id === 'xrl0403' && (root.name !== 'XRL0403' || root.parent !== -1)))
+    throw Error('Missing fall root on '+id)
   const [fall] = motion
   const start = fall?.sample(0)
   if (frames !== timing[0] || duration !== Math.fround(timing[1]) ||
@@ -54,7 +65,7 @@ export function alignFall(path,frames,duration,motion,edition) {
     sample(t) {
       const pose = fall.sample(t)
       const q = pose.slice(3)
-      const turn = platform ? product(q,root.rotation) : product(root.rotation,q)
+      const turn = platform || cybran ? product(q,root.rotation) : product(root.rotation,q)
       return [...root.local.map((v,i) => v+pose[i]),...turn]
     },
   }]
@@ -121,7 +132,7 @@ function landingGear(r) {
   return tracks
 }
 
-export function animate(r, path, generated, torsoFrame) {
+export function animate(r, path, generated, torsoFrame, fallRoot) {
   const { bones, dims:[width,height,length], kind, id } = r
   const eligible = generated ? bones : bones.filter(b => b.external)
   const root = eligible[0]
@@ -142,7 +153,8 @@ export function animate(r, path, generated, torsoFrame) {
     const side = /2$/.test(clip) ? -1 : 1
     const submerge = kind === 'ship' || clip.includes('sink')
     const depth = submerge ? 1.25 : .435
-    return [track(root,t=>[side*width*.117*ease(t),-height*depth*t*t,-length*.052*t,
+    const origin = fallRoot ? { name:fallRoot.name, local:[0,0,0] } : root
+    return [track(origin,t=>[side*width*.117*ease(t),-height*depth*t*t,-length*.052*t,
       side*ease(t)*(submerge ? .596 : .95), /3$/.test(clip) ? 0 : 2])]
   }
   if (/pump|loop/.test(clip)) {

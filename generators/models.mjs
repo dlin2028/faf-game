@@ -1,12 +1,13 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { walkRig } from './model/mounts.mjs'
 import line from '../spec/inventory/line-mounts.json' with { type: 'json' }
+import { rocketWalk, footfallWalk, controlPoints } from './model/cybran-walk.mjs'
 import { lineAction } from './model/line-walk.mjs'
 import { striderWalk } from './model/strider.mjs'
 import { supportSteps } from './model/contact.mjs'
@@ -176,6 +177,16 @@ export function* designs(reference, edition = 'sim-32') {
   for (const [path, row] of clips) {
     const first = clipModel(path)
     const base = family(first, 1)
+    if (hasCybranLegs(edition) && path === '/units/xrl0403/xrl0403_awalk01.sca') {
+      const frames = +row.frame_count, duration = +row.duration_seconds
+      yield { path, frames, duration, motion:footfallWalk(base,frames,duration) }
+      continue
+    }
+    if (hasCybranLegs(edition) && path === '/units/drl0204/drl0204_awalk.sca') {
+      const frames = +row.frame_count, duration = +row.duration_seconds
+      yield { path, frames, duration, motion:rocketWalk(attachments(base,edition),frames,duration) }
+      continue
+    }
     if (hasLineMounts(edition) && line[base.id] && /_(awalk|awalk01|attack01)\.sca$/.test(path)) {
       const frames = +row.frame_count, duration = +row.duration_seconds
       const deploy = path.endsWith('_attack01.sca')
@@ -194,8 +205,10 @@ export function* designs(reference, edition = 'sim-32') {
     const torso = commander || (walking && base.torso) ? controlFrames(base.id,edition).get(base.torso)
       : linked && path === '/units/uel0301/uel0301_awalk01.sca'
         ? controlFrames('uel0301').get(3) : undefined
+    const retainedRoot = hasCybranLegs(edition) && path === '/units/xrl0403/xrl0403_adeath.sca' ?
+      controlPoints(base)[0] : undefined
     let motion = (linked ? attachmentMotion(path, frames) : undefined)
-      ?? animate(design, path, files.has(first), torso)
+      ?? animate(design, path, files.has(first), torso, retainedRoot)
     if (escorts && path === '/units/ues0103/ues0103_a001.sca')
       motion = scoutDescent(frames)
     if (path === '/units/xss0304/xss0304_aopen.sca')
@@ -218,7 +231,7 @@ export function* designs(reference, edition = 'sim-32') {
     const duration = +row.duration_seconds
     if (hasWalkingSupports(edition)) motion = walkingSupports(path,frames,duration,motion,edition)
     if (walking && design.support) motion = supportSteps(design,motion)
-    if (hasSupportArms(edition)) motion = alignFall(path,frames,duration,motion,edition)
+    if (hasSupportArms(edition)) motion = alignFall(path,frames,duration,motion,edition,retainedRoot)
     yield { path, frames, duration, motion }
   }
 }

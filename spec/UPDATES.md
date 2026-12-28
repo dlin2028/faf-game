@@ -15,6 +15,12 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-51](reproduction/sim-51.md) separates the three DRL0204 rocket
+outlets and gives [two four-legged walkers](changes/2026-12-28-cybran-walkers.md)
+independent strides. Keep the XRL0404 model in its FAF package
+and preserve the gap in the XRL0403 walk at slot 24. Start the
+four existing falls at their body origins.
+
 [Sim-50](reproduction/sim-50.md) changes [seven mobile gun platforms](changes/2026-12-28-line-walkers.md).
 Keep the FAF UEL0303 walk and bind its piston and recoil joints.
 Build the other six walks independently. Add the XSL0304 deployment

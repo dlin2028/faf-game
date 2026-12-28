@@ -61,6 +61,10 @@ differing entries. Only final4 matched throughout.
 on seven mobile gun platforms. It restores 2,675 live entries
 without losing an earlier match. Both XSL0304 volleys now start
 on time. UAL0303 still fires two beats early on approach.
+[Sim-51](reproduction/sim-51.md) restores the close DRL0204
+attack and all four XRL0403 contact counts. The two approaches
+still differ on 137 states. The [eight-seat game on sim-50](reproduction/sim-51.md#full-game-on-sim-50)
+replayed all 34,436 live states but logged AI errors.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

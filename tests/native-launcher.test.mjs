@@ -14,12 +14,12 @@ const verify = ['verify', 'target']
 test('only explicitly supported builds can use native negotiation', async () => {
   for (const args of [install, verify]) {
     assert.deepEqual(packageSelection(args), { edition: 'sim-32', nativeLauncher: false, localLauncher: false, args })
-    for (const edition of ['sim-32', 'sim-33', 'sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50']) {
+    for (const edition of ['sim-32', 'sim-33', 'sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51']) {
       const select = ['--edition', edition]
       assert.deepEqual(packageSelection([...select, ...args]),
         { edition, nativeLauncher: false, localLauncher: false, args })
       const source = Object.freeze([...select, flag, ...args])
-      if (['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50'].includes(edition)) {
+      if (['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51'].includes(edition)) {
         assert.deepEqual(packageSelection(source), { edition, nativeLauncher: true, localLauncher: false, args })
       } else {
         assert.throws(() => packageSelection(source))
@@ -34,7 +34,7 @@ test('only explicitly supported builds can use native negotiation', async () => 
   }
   assert.throws(() => packageSelection([...base, 'build', flag, 'a', 'b']))
   for (const edition of ['sim-32', 'sim-33', 'sim-35', undefined]) await assert.rejects(generators(edition, true))
-  for (const edition of ['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50']) {
+  for (const edition of ['sim-34', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51']) {
     for (const value of [null, 1, [], 'false']) await assert.rejects(generators(edition, value))
     await assert.rejects(generators(edition, true, true))
     assert.equal((await generators(edition, true)).nativeLauncher, true)
@@ -62,6 +62,7 @@ test('the native recording comparator distinguishes native installation identiti
   assert.deepEqual(replayEdition('5c3bfed860c980184aefdcc600878f3f1f6e9c0db01e399e8e07928f949c0518'), { build: 'sim-48', launcher: 'Native negotiation' })
   assert.deepEqual(replayEdition('a15190f12669e9f4b83ca2b3623f37e3acae4ff3617fe53a0ac7ea4663cead33'), { build: 'sim-49', launcher: 'Native negotiation' })
   assert.deepEqual(replayEdition('7735d3ec8f68763047953820706e0f03763ceea6f8883f530aae82993bd7a351'), { build: 'sim-50', launcher: 'Native negotiation' })
+  assert.deepEqual(replayEdition('f781b7376448b13899ecefed515f2a0d5ada821c585e8b570ab1dd80950eb98f'), { build: 'sim-51', launcher: 'Native negotiation' })
   assert.throws(() => replayEdition(current.slice(0, -1) + '0'))
 })
 

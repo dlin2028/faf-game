@@ -14,6 +14,10 @@ export function unit(v) {
   return mul(v,1/d)
 }
 
+export function normal([x,y,z],[a,b,c]) {
+  return unit([y*c-z*b,z*a-x*c,x*b-y*a])
+}
+
 export function swing(from,to) {
   const [x,y,z] = unit(from)
   const [a,b,c] = unit(to)
@@ -71,5 +75,27 @@ export function skeleton(bones,scale) {
     place(i,product(turn,bind(i)))
   }
 
-  return { keys, rest, bind, span, place, current, aim }
+  function offset(i,angles,delta = [0,0,0]) {
+    const b = bones[i]
+    const q = product(b.rotation,turn(...angles))
+    const world = product(current(b.parent).q,q)
+    place(i,world,add(b.local,mul(delta,1/scale)))
+  }
+
+  return { keys, rest, bind, span, place, current, aim, offset }
+}
+
+export function sampleJoints(bones,sample,loop) {
+  let last = 0, pose = sample(0)
+  return Array.from(pose.keys()).sort((a,b) => a-b).map(i => ({
+    name:bones[i].name,
+    sample(t) {
+      if (loop && t === 1) t = 0
+      if (t !== last) {
+        pose = sample(t)
+        last = t
+      }
+      return pose.get(i).slice()
+    },
+  }))
 }

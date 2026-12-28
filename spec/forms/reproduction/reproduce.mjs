@@ -253,6 +253,7 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['drl0204', [-1,0,1,1,1,1,2,1,3,5,6,8,4,7,12,9,1,1,7,7,13,13,13]],
   ['ual0303', [-1,0,0,0,2,3,1,4,5,0,0,0,0,0,0,0,0,6]],
   ['uel0303', [-1,0,0,0,1,1,2,2,3,3,4,6,8,9,10,10,11,11,12,13,18,19,0,0,0,20,21]],
   ['url0303', [-1,0,0,0,1,1,1,2,3,4,5,6,7,8,9,10,12,13,0,11,0,0,14,15]],
@@ -324,6 +325,11 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['drl0204', {
+    1:'Torso', 2:'Lug2', 3:'Lug3', 4:'Lug4', 5:'Lug5', 6:'Lug6', 7:'Turret', 8:'Lug8', 9:'Lug9',
+    10:'Lug10', 11:'Lug11', 12:'Lug12', 13:'Turret_Barrel', 14:'Lug14', 15:'Lug15', 16:'Lug16',
+    17:'Lug17', 18:'Lug18', 19:'AttachPoint', 20:'Turret_Muzzle_03', 21:'Turret_Muzzle_02', 22:'Turret_Muzzle_01',
+  }],
   ['ual0303', {
     1:'Turret', 2:'Lug2', 3:'Lug3', 4:'Lug4', 5:'Lug5', 6:'Turret_Barrel', 7:'Lug7', 8:'Lug8', 9:'Lug9',
     10:'Lug10', 11:'Lug11', 12:'Lug12', 13:'Lug13', 14:'Lug14', 15:'Reclaim_Point', 16:'Lug16',

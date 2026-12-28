@@ -8,6 +8,7 @@ import { flightWeapons, targetedCarrier } from './flight.mjs'
 import { gateLaunch } from './gate.mjs'
 import { commanders } from './commanders.mjs'
 import { defenses, sites, prepareDefense, checkDefense } from './defense.mjs'
+import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import { mounts, checkMounts, mounted, walkRig } from './mounts.mjs'
 
@@ -26,7 +27,7 @@ export function pitch(angle) {
   return [Math.cos(angle/2), Math.sin(angle/2), 0, 0]
 }
 
-function frame(parent, local, rotation) {
+export function frame(parent, local, rotation) {
   const q = parent?.restRotation ?? identity
   const length = Math.hypot(...q)
   const unit = q.map(x => x / length)
@@ -258,7 +259,8 @@ export function attachments(design, edition = 'sim-38') {
     bone.rotation ??= identity.slice()
     bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
   }
-  const dims = line[id] ? Array(3).fill(1/line[id].scale) : design.dims
+  const platform = line[id] ?? cybran[id]
+  const dims = platform ? Array(3).fill(1/platform.scale) : design.dims
   return { ...design, bones, dims, linked: true, edition }
 }
 

@@ -1,6 +1,6 @@
 import mounts from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import { product, checkFrames } from './frames.mjs'
-import { add, sub, mul, length, unit, turn, bend, swing, skeleton } from './joints.mjs'
+import { add, sub, mul, length, unit, bend, swing, skeleton, sampleJoints } from './joints.mjs'
 import { walkRig } from './mounts.mjs'
 
 const moves = {
@@ -12,17 +12,8 @@ const moves = {
   xsl0304:[61,2],
 }
 
-function stepper(design) {
-  const { id,bones } = design
-  const { scale } = mounts[id]
-  const joints = skeleton(bones,scale)
-  function offset(i,angles,delta = [0,0,0]) {
-    const b = bones[i]
-    const q = product(b.rotation,turn(...angles))
-    const world = product(joints.current(b.parent).q,q)
-    joints.place(i,world,add(b.local,mul(delta,1/scale)))
-  }
-  return { ...joints, offset }
+function stepper({ id,bones }) {
+  return skeleton(bones,mounts[id].scale)
 }
 
 function withinReach(from,to,reach) {
@@ -171,16 +162,5 @@ export function lineAction(design,frames,duration,deploy) {
     throw Error('Invalid platform action on ' + id)
   checkFrames(design,mounts[id].slots)
   const sample = t => id === 'xsl0304' ? artillery(design,t,deploy) : stride(design,t)
-  let last = 0, pose = sample(0)
-  return Array.from(pose.keys()).sort((a,b) => a-b).map(i => ({
-    name:bones[i].name,
-    sample(t) {
-      if (!deploy && t === 1) t = 0
-      if (t !== last) {
-        pose = sample(t)
-        last = t
-      }
-      return pose.get(i).slice()
-    },
-  }))
+  return sampleJoints(bones,sample,!deploy)
 }

@@ -122,3 +122,7 @@ For the seven mobile guns use `--edition sim-50`. Apply
 after sim-49. Insert `content/units/xsl0304/xsl0304_attack01.sca`
 in path order. Keep all other inputs. Follow the
 [sim-50 installation procedure](sim-50.md#install).
+
+For the Cybran walkers use `--edition sim-51`. Apply
+[seven replacements](sim-51-changes.tsv) after sim-50.
+Keep all other inputs. Follow the [sim-51 installation procedure](sim-51.md#install).

@@ -1,9 +1,34 @@
-import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts } from '../../spec/inventory/edition.mjs'
+import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs } from '../../spec/inventory/edition.mjs'
+import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import heavy from '../../spec/inventory/heavy-mounts.json' with { type: 'json' }
 import supports from '../../spec/inventory/support-arms.json' with { type: 'json' }
 import constraints from '../../spec/inventory/active-mounts.json' with { type: 'json' }
 import walking from '../../spec/inventory/walking-weapons.json' with { type: 'json' }
+
+const rocketRig = {
+  legs:[[2,6,10],[3,8,11],[4,12,14],[5,9,15]],
+  vacant:[1,16,17,18,19],
+  previous:{2:0,3:0,4:0,5:0,7:0},
+}
+
+function rocketFrames() {
+  const points = [
+    [16,1,'Lug16',[-.173,.012,.026]],
+    [17,1,'Lug17',[.173,.012,.026]],
+    [18,7,'Lug18',[0,.096,.136]],
+  ]
+  for (const [i,[hip,knee,toe]] of rocketRig.legs.entries()) {
+    const s = i%2 ? 1 : -1
+    const row = i<2 ? 1 : -1
+    points.push(
+      [hip,1,'Lug'+hip,[s*.13,-.026,row*.132]],
+      [knee,hip,'Lug'+knee,[s*.178,.03,row*.117]],
+      [toe,knee,'Lug'+toe,[s*.019,-.242,row*.098]],
+    )
+  }
+  return points
+}
 
 const lineRigs = {
   ual0303: {
@@ -83,6 +108,7 @@ const supportRigs = {
 }
 
 export function walkRig(id,edition) {
+  if (id === 'drl0204') return hasCybranLegs(edition) ? rocketRig : undefined
   if (lineRigs[id]) return hasLineMounts(edition) ? lineRigs[id] : undefined
   if (heavyRigs[id]) return hasHeavyMounts(edition) ? heavyRigs[id] : undefined
   if (supportRigs[id]) return hasSupportArms(edition) ? supportRigs[id] : undefined
@@ -94,6 +120,7 @@ export function mounted(id,edition) {
 }
 
 const walkingRigs = {
+  drl0204:rocketRig,
   ...lineRigs,
   ...heavyRigs,
   ...supportRigs,
@@ -122,8 +149,9 @@ const sources = {
 }
 
 function layout(id) {
-  const { frames:rest, slots, scale } = constraints[id] ?? walking[id] ?? supports[id] ?? heavy[id] ?? line[id]
-  const frames = lineRigs[id] ? rest.concat(outriggers(lineRigs[id])) : rest
+  const { frames:rest, slots, scale } = constraints[id] ?? walking[id] ?? supports[id] ?? heavy[id] ?? line[id] ?? cybran[id]
+  const frames = id === 'drl0204' ? rest.concat(rocketFrames()) :
+    lineRigs[id] ? rest.concat(outriggers(lineRigs[id])) : rest
   const unit = id === 'xsl0303' ? Math.fround(scale) : scale
   const parents = Array(slots).fill(0)
   const rig = walkingRigs[id]
