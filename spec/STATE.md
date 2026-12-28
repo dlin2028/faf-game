@@ -119,6 +119,11 @@ check 100. All four late plumes still differ.
 [Sim-69](reproduction/sim-69.md) binds six ground anti-air
 weapons and opens the Aeon launcher. Five new recordings
 match completely. Only four missile states differ in the sixth.
+[Sim-70](reproduction/sim-70.md) restores 14 missing battery
+selectors, the UEB2401 opening and the CANKrilTorpedo01 model.
+Six of nine new trials agree. The total reaches 64 of 94 combat
+recordings. Two Aeon projectile paths and three native checks
+after the naval kill still differ.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

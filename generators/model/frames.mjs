@@ -213,6 +213,13 @@ function splitPine(design) {
 
 export function attachments(design, edition = 'sim-38') {
   const { id, path } = design
+  if (path === '/projectiles/cankriltorpedo01/cankriltorpedo01_lod0.scm') {
+    const [root] = design.bones
+    if (design.bones.length !== 1 || root.parent !== -1 || root.local.some(n => n !== 0))
+      throw Error('Unexpected torpedo control')
+    const h = round(Math.SQRT1_2)
+    return { ...design, bones:[{ ...root, name:'CANKrilTorpedo01', pitch:-Math.PI/2, rotation:[h,-h,0,0] }] }
+  }
   const harbor = edition === 'sim-39' || usesEscorts(edition)
   if (harbor && /^\/env\/tundra\/props\/trees\/tund_pine01_s[123]_lod0\.scm$/.test(path))
     return splitPine(design)
@@ -239,7 +246,7 @@ export function attachments(design, edition = 'sim-38') {
   if (submarine) checkSubmarine(design,frames)
   if (armed) checkMounts(design,frames,false,edition)
   if (gun && design.bones.length !== gun[1].length)
-    throw Error('Invalid anti-air mount count on ' + id)
+    throw Error('Invalid gun mount count on ' + id)
   if (id === 'uaa0310' && hasNavalTargets(edition)) {
     checkBerths(design.bones)
     for (let i=18; i<=23; ++i) {

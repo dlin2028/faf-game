@@ -217,6 +217,7 @@ const d11Sizes = new Map([
   ['sim-67', 2669485765],
   ['sim-68', 2669485765],
   ['sim-69', 2669381029],
+  ['sim-70', 2669220201],
 ])
 
 export function expectedProviderBytes(edition) {
@@ -352,7 +353,10 @@ async function plan(root, options) {
   const models = edition === 'sim-33' ? 'sim-32' : edition
   const [meshes, clips] = overlay(read(root, 'forms/meshes.jsonl'), read(root, 'forms/clips.jsonl'),
     read(root, 'forms/' + models + '/changes.jsonl'))
-  assert.equal(meshes.length, 1436)
+  const artillery = Number(edition.slice(4)) >= 70
+  assert.equal(meshes.length, 1436 + Number(artillery))
+  const torpedo = '/projectiles/cankriltorpedo01/cankriltorpedo01_lod0.scm'
+  assert.equal(meshes.some(line => JSON.parse(line).path === torpedo), artillery)
   const extra = [
     '/units/xss0304/xss0304_aopen.sca',
     '/units/xel0306/xel0306_aload.sca',
@@ -384,8 +388,9 @@ async function plan(root, options) {
     '/units/xsl0301/xsl0301_afold.sca',
     '/units/xsl0301/xsl0301_aunfold.sca',
     '/units/xsl0304/xsl0304_afold.sca',
+    '/units/ueb2401/ueb2401_aopen.sca',
   ]
-  const count = ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
+  const count = artillery ? 31 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
   assert.equal(clips.length, 266 + count)
   const paths = new Set(clips.map(line => JSON.parse(line).path))
   for (const [index, path] of extra.entries()) assert.equal(paths.has(path), index < count, path)
@@ -401,7 +406,7 @@ async function plan(root, options) {
   const init = mount(read(root, 'reference/runtime-inputs.tsv'))
   jobs.push(['content/props/defaultwreckage/defaultwreckage_prop.bp', () => wreckage])
   jobs.push(['init.lua', () => init])
-  assert.equal(jobs.length, (d11Sizes.has(edition) ? 6295 : 6276) + count)
+  assert.equal(jobs.length, (d11Sizes.has(edition) ? 6295 : 6276) + count + Number(artillery))
   return { jobs, expectedBytes: expectedProviderBytes(edition) }
 }
 

@@ -103,7 +103,7 @@ function compareMesh(before, after, entry, { count, ends, offsets, size, point, 
 }
 
 test('sim-34 changes only seven leaf records and their labels across the complete sim-33 model ledger', () => {
-  for (const value of ['sim-70', '', null, ['sim-34'], { edition: 'sim-34' }])
+  for (const value of ['sim-71', '', null, ['sim-34'], { edition: 'sim-34' }])
     assert.throws(() => models(reference, value).next(), /Expected sim-/)
   const parent = models(reference, 'sim-33')
   const changed = [], lower = [], ledger = []

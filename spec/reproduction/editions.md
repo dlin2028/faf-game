@@ -185,3 +185,8 @@ after sim-67. Follow the [sim-68 installation procedure](sim-68.md#install).
 
 For ground anti-air apply [seven replacements](sim-69-changes.tsv)
 after sim-68. Follow the [sim-69 installation procedure](sim-69.md#install).
+
+For the nine ground and naval batteries apply [thirteen changes](sim-70-changes.tsv)
+after sim-69. Eleven replace existing files. The torpedo mesh
+and the UEB2401 opening are additions. Follow the [sim-70
+installation procedure](sim-70.md#install).

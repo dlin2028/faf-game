@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
-import { clipTables, profile } from "../spec/inventory/edition.mjs"
+import { meshTables, clipTables, profile } from "../spec/inventory/edition.mjs"
 import { records } from "../spec/reference/audit.mjs"
 import { checkedFile, distinct, fileMatches, requireFact } from "./files.mjs"
 
@@ -74,8 +74,7 @@ export function requiredContent(scenarios, edition) {
   const entries = [{path:"content/"+prop,source:"prop",reference:"content/"+prop}]
   for (const [key,tables] of [
     ["textures",["texture-dimensions",...sets.map(id=>"fixtures/"+id+"/textures-extra")]],
-    ["models",["model-limits","model-presence","fixtures/D07/models-extra","fixtures/D07/move-extra",
-      "fixtures/T23/models-extra","fixtures/T40/models-extra","fixtures/T47/models-extra",...clipTables(edition)]]
+    ["models",[...meshTables(edition),...clipTables(edition)]]
   ]) {
     for (const file of tables) for (const row of readTable(file)) {
       requireFact(row.vpath.startsWith("/"), "Unrooted provider path in " + file)

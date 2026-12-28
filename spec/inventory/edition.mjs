@@ -57,8 +57,12 @@ export const expected = {
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
+export function hasBatteries(name) {
+  return name === 'sim-70'
+}
+
 export function hasGroundGuns(name) {
-  return name === 'sim-69'
+  return name === 'sim-69' || hasBatteries(name)
 }
 
 export function hasForwardFall(name) {
@@ -161,6 +165,15 @@ export function hasNavalTargets(name) {
   return name === 'sim-43' || name === 'sim-44' || hasActiveMounts(name)
 }
 
+export function meshTables(name) {
+  const files = [
+    'model-limits','model-presence','fixtures/D07/models-extra','fixtures/D07/move-extra',
+    'fixtures/T23/models-extra','fixtures/T40/models-extra','fixtures/T47/models-extra',
+  ]
+  if (hasBatteries(name)) files.push('fixtures/T188/models-extra')
+  return files
+}
+
 export function clipTables(name) {
   const files = ['animation-timing','animation-presence','fixtures/T23/animation-timing']
   if (hasNavalTargets(name)) files.push('fixtures/T136/animation-timing')
@@ -169,11 +182,12 @@ export function clipTables(name) {
   if (hasLightWalkers(name)) files.push('fixtures/T166/animation-timing')
   if (hasPassengerFolds(name)) files.push('fixtures/T167/animation-timing','fixtures/T168/animation-timing')
   if (hasMovingPassengers(name)) files.push('fixtures/T169/animation-timing','fixtures/T170/animation-timing')
+  if (hasBatteries(name)) files.push('fixtures/T188/animation-timing')
   return files
 }
 
 export function hasCreationBindings(name) {
-  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69'].includes(name)
+  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70'].includes(name)
 }
 
 export function profile(name = 'sim-32') {
@@ -183,6 +197,14 @@ export function profile(name = 'sim-32') {
     desktop: [...desktop, ['D11', 5, 19, 2]],
     expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
     sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
+  }
+  if (hasBatteries(name)) {
+    const parent = profile('sim-69')
+    return {
+      ...parent, name,
+      expected: { ...parent.expected, files: 5289, scm: { load: 550, stat: 887 }, sca: { load: 154, stat: 143 } },
+      sha256: 'c394ad23add3ec6ff01fe97ce6a278144266a5c00599a45efb0c11f7e306bdfc',
+    }
   }
   if (hasMovingPassengers(name)) {
     const parent = profile('sim-55')
@@ -240,7 +262,7 @@ export function profile(name = 'sim-32') {
       sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
     }
   }
-  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53, sim-54, sim-55, sim-56, sim-57, sim-58, sim-59, sim-60, sim-61, sim-62, sim-63, sim-64, sim-65, sim-66, sim-67, sim-68 or sim-69')
+  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53, sim-54, sim-55, sim-56, sim-57, sim-58, sim-59, sim-60, sim-61, sim-62, sim-63, sim-64, sim-65, sim-66, sim-67, sim-68, sim-69 or sim-70')
 }
 
 export function selection(input) {

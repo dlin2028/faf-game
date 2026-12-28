@@ -253,6 +253,15 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['uab2301', [-1,0,0,0,0,0,0,3,0,7,9,0,10,0,12]],
+  ['urb2301', [-1,0,0,1,3,3,3,4,5,6]],
+  ['uab2303', [-1,0,0,0,1,4,5,6,0,0,0,6]],
+  ['ueb2303', [-1,0,1,2,0,0,3]],
+  ['urb2303', [-1,0,1,2,3]],
+  ['ueb2302', [-1,0,1,2,3,4]],
+  ['urb2302', [-1,0,1,2,2,4,4]],
+  ['ueb2401', [-1,0,1,1,2,4,0,0,0,0,5]],
+  ['xrb2308', [-1,0,0,0,0,1,5,5,5,5,5,5]],
   ['urb2204', [-1,0,0,1,3,3,4,4,5,5]],
   ['urb2304', [-1,0,0,1,3,3,3,3,3,3,3,3]],
   ['url0205', [-1,0,1,0,0,0,2,2,2,2]],
@@ -340,6 +349,26 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uab2301', { 1:'Floatation', 3:'Turret', 7:'Turret_Pivot', 9:'Turret_Barrel',
+    10:'Turret_Barrel_Recoil', 12:'Barrel', 14:'Turret_Muzzle' }],
+  ['urb2301', { 1:'Turret_B01', 2:'Floatation', 3:'Turret_B02', 4:'Turret_Barrel01',
+    5:'Turret_Barrel03', 6:'Turret_Barrel02', 7:'Turret_Muzzle01', 8:'Turret_Muzzle03',
+    9:'Turret_Muzzle02' }],
+  ['uab2303', { 1:'Turret', 4:'B01', 5:'B02', 6:'Turret_Barrel', 7:'Turret_Recoil',
+    11:'Turret_Muzzle' }],
+  ['ueb2303', { 1:'Turret', 2:'Turret_Barrel', 3:'Turret_Recoil', 4:'Target01', 5:'Target02',
+    6:'Turret_Muzzle' }],
+  ['urb2303', { 1:'Turret', 2:'Turret_Barrel', 3:'Turret_Recoil', 4:'Turret_Muzzle' }],
+  ['ueb2302', { 1:'Turret', 2:'Barrel', 3:'Turret_Barrel_B01', 4:'Turret_Barrel_B02',
+    5:'Turret_Muzzle' }],
+  ['urb2302', { 1:'Turret', 2:'Turret_Barrel', 3:'Barrel_B01', 4:'Turret_Muzzle',
+    5:'Exhaust_Right', 6:'Exhaust_Left' }],
+  ['ueb2401', { 1:'Turret', 2:'Turret_Barrel_B01', 3:'Counter_Gear', 4:'Turret_Barrel_B02',
+    5:'Turret_Barrel_B03', 6:'Target01', 7:'Target02', 8:'Target03', 9:'Target04',
+    10:'Turret_Muzzle' }],
+  ['xrb2308', { 1:'Turret', 2:'B01', 3:'B03', 4:'B02', 5:'Turret_Barrel', 6:'Turret_Muzzle_01',
+    7:'Turret_Muzzle_02', 8:'Turret_Muzzle_06', 9:'Turret_Muzzle_05', 10:'Turret_Muzzle_03',
+    11:'Turret_Muzzle_04' }],
   ['urb2204', { 1:'Turret', 2:'Floatation', 3:'Turret_Barrel', 4:'Turret_Recoil01',
     5:'Turret_Recoil02', 6:'Turret_Recoil01_Muzzle01', 7:'Turret_Recoil01_Muzzle02',
     8:'Turret_Recoil02_Muzzle02', 9:'Turret_Recoil02_Muzzle01' }],
@@ -774,7 +803,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
-    joints[0][0] === (id === 'xss0302' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
+    joints[0][0] === (id === 'xss0302' || id === 'xrb2308' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
   if (id === 'url0101' || id === 'xrl0302') {
     const factor = id === 'url0101' ? .027 : .054
     check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')
@@ -829,6 +858,12 @@ export function encodeMesh(mesh) {
     match(6, 'Back_Turret_Barrel', 3, [1,0,0,0])
   }
   const { vertices, indices, palette } = tessellate(mesh)
+  const reserved = linked && {
+    UAB2301:[14], URB2301:[7,8,9], UAB2303:[11], UEB2303:[4,5,6],
+    URB2303:[4], UEB2302:[5], URB2302:[4,5,6], UEB2401:[6,7,8,9,10],
+    xrb2308:[6,7,8,9,10,11],
+  }[joints[0][0]]
+  if (reserved) check(!vertices.some(v => reserved.includes(v.joint)), 'Weighted gun selector')
   if (rear.length || linkedShip) {
     const affected = vertices.filter(r => r.joint === 3 || r.joint === 6)
     check(affected.length === 684, 'Changed aft surface')

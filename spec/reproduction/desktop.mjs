@@ -388,6 +388,16 @@ const providers = new Map([
     manifest: 'a2b96494cf3e926a24643fe2f9bcd271940ab350a0885ced59c040ee1c65ca1c',
     changes: 'b3e20bd6e514f983e6fc4784bb12c4cf4c188cc655abab6e617f19c80a9493dc',
   }],
+  ['sim-70', {
+    parent: 'sim-69', bytes: 2669220201,
+    ledger: 'ee1f3e3e76d4ffb4744bdd86c97fcea239bdc294e82cd176ca0bbb4bb90bfe0d',
+    manifest: '685947e14f1b9451d0b5d7d7db8557371dcc5dcaab16d10fb93ab25b4f690bc0',
+    changes: 'b4a433cd7b8dff20bafeb526c605fbc15e74b0bf912aa61a1ecc4ca236dab7f8',
+    actions: [
+      'content/projectiles/cankriltorpedo01/cankriltorpedo01_lod0.scm',
+      'content/units/ueb2401/ueb2401_aopen.sca',
+    ],
+  }],
 ])
 
 export function desktopArguments(values) {

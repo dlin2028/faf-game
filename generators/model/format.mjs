@@ -1,3 +1,4 @@
+import batteries from '../../spec/inventory/ground-batteries.json' with { type:'json' }
 import { checkFrames } from './frames.mjs'
 
 const align = x => 4 * Math.ceil(x / 4)
@@ -52,6 +53,8 @@ function rearPivot(path, bones, count) {
 export function writeSCM(design, { vertices, indices, skin }, count) {
   const { bones, path, linked } = design
   if (linked) checkFrames(design, count)
+  const reserved = linked && Object.hasOwn(batteries,design.id) &&
+    bones.map(b => /Muzzle|^Exhaust_|^Target/.test(b.name))
   const socket = linked && (design.id === 'xsl0001' ? 19 : design.id === 'uel0001' ? 22 : -1)
   const pivot = linked && design.id === 'xes0307' ? -33.458824157714844 : rearPivot(path, bones, count)
   const names = encodeNames(bones.slice(0, count).map(b => b.name))
@@ -82,6 +85,7 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
   for (let i = 0, at = V; i < vertices.length; i += 17, at += 68) {
     const bone = vertices[i + 16]
     if (!(Number.isInteger(bone) && bone >= 0 && bone < skin)) throw RangeError('Vertex outside bone palette')
+    if (reserved && reserved[bone]) throw RangeError('Weighted gun selector')
     if (bone === socket) throw RangeError('Weighted missile socket')
     if (linked && design.id === 'xrl0302' && bone === 10) throw RangeError('Weighted passenger socket')
     if (!linked && bones[bone].restRotation !== undefined) throw RangeError('Weighted compound control')

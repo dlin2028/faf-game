@@ -1,4 +1,4 @@
-import { hasGroundGuns } from '../../spec/inventory/edition.mjs'
+import { hasGroundGuns, hasBatteries } from '../../spec/inventory/edition.mjs'
 import factories from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import firing from '../../spec/inventory/firing-constraints.json' with { type: 'json' }
@@ -167,7 +167,78 @@ function openBattery(edition) {
   ]
 }
 
+const hinges = new Map([
+  ['uab2301',[51,.2,[
+    [3,.137754,1.129778,0],
+    [7,0,0,-120],
+    [9,0,0,115],
+    [12,0,.735296,0,.6],
+  ]]],
+  ['uab2303',[71,1/7,[
+    [4,.2,1.5,10],
+    [5,0,0,-130],
+    [6,-.013397,-.223205,110],
+    [7,0,.6557,0],
+  ]]],
+])
+
+function openCannon(id,frames,duration,edition) {
+  const [count,delay,links] = hinges.get(id)
+  if (frames !== count || duration !== Math.fround((count-1)/30))
+    throw RangeError('Unexpected cannon opening duration')
+  const moves = new Map(links.map(([slot,...move]) => [slot,move]))
+  return [...controlFrames(id,edition)].map(([slot,{name,local,rotation}]) => {
+    const [x,y,z] = local
+    if (id === 'uab2303' && slot === 0) return fixed(name,[x,y,z-.1,...rotation])
+    if (!moves.has(slot)) return fixed(name,[...local,...rotation])
+    const [rise,travel,tilt,start=delay] = moves.get(slot)
+    return {
+      name,
+      sample(t) {
+        const u = ease(Math.max(0,(t-start)/(1-start)))
+        const q = tilt ? product(rotation,pitch(tilt*u*Math.PI/180)) : rotation
+        return [x,y+rise*u,z+travel*u,...q]
+      },
+    }
+  })
+}
+
+function extendTelescope(frames,duration,edition) {
+  if (frames !== 111 || duration !== Math.fround(110/30))
+    throw RangeError('Unexpected telescope duration')
+  const controls = controlFrames('ueb2401',edition)
+  function hold(slot,correction) {
+    const { name, local, rotation } = controls.get(slot)
+    return fixed(name,[...local,...rotation].map((n,k) => n+correction[k]))
+  }
+  function slide(slot,start,span,level,min,max) {
+    const { name, local:[x,y,z], rotation } = controls.get(slot)
+    return {
+      name,
+      sample(t) {
+        const u = ease(Math.max(0,Math.min(1,(t-start)/span)))
+        return [x,y+level,z+min+(max-min)*u,...rotation]
+      },
+    }
+  }
+  return [
+    hold(0,[0,0,0,0,2.468905080377226e-8,0,0]),
+    hold(1,[-6.211126901689568e-8,0,-.0000133514404296875,0,-2.384185791015625e-7,0,0]),
+    hold(2,[-1.2803866411559284e-8,.00019550323486328125,.0000019073486328125,0,0,0,0]),
+    slide(4,0,.64,-.0000219,.0000458,54.0739594),
+    slide(5,.45,.55,.000002,-.0000162,44.4457073),
+    hold(10,[0,-.0000144,-.0000628,0,0,0,0]),
+  ]
+}
+
 export function attachmentMotion(path, frames, edition, duration) {
+  if (hasBatteries(edition) && path === '/units/ueb2401/ueb2401_aopen.sca')
+    return extendTelescope(frames,duration,edition)
+  if (hasBatteries(edition)) {
+    const id = path.split('/')[2]
+    if (hinges.has(id) && path === '/units/'+id+'/'+id+'_aopen.sca')
+      return openCannon(id,frames,duration,edition)
+  }
   if (hasGroundGuns(edition) && path === '/units/uab2304/uab2304_aopen.sca') {
     if (frames !== 81 || duration !== Math.fround(80/30)) throw RangeError('Unexpected anti-air opening duration')
     return openBattery(edition)

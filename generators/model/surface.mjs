@@ -14,8 +14,10 @@ import { heavySurface } from './heavy.mjs'
 import { mech, armor } from './mobile.mjs'
 import { aircraft, ship, turrets } from './fleet.mjs'
 import { works } from './works.mjs'
-import { gunLayout } from './defense.mjs'
+import batteries from '../../spec/inventory/air-defense.json' with { type:'json' }
 import { batteryHull } from './battery-hull.mjs'
+import ground from '../../spec/inventory/ground-batteries.json' with { type:'json' }
+import { gunHull } from './gun-hull.mjs'
 
 function effect(g) {
   const { id, cylinder, detail } = g
@@ -229,7 +231,8 @@ function fittings(g) {
 
 export function surface(rig, lod, count, record) {
   const g = forge(rig,lod,count,record)
-  if (g.linked && gunLayout(g.id,g.edition)) {
+  if (g.linked && Object.hasOwn(ground,g.id)) return gunHull(g)
+  if (g.linked && Object.hasOwn(batteries,g.id)) {
     if (g.id === 'url0205') armor(g)
     return batteryHull(g)
   }
