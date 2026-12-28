@@ -225,5 +225,12 @@ export function walkingSupports(path,frames,duration,motion,edition,design) {
       },
     }
   })
+  if (measured) {
+    for (const slot of measured(0).keys()) {
+      const {name} = design.bones[slot]
+      if (names.has(name)) continue
+      body.push({name,sample:t => measured(t).get(slot).slice()})
+    }
+  }
   return legs.concat(body)
 }

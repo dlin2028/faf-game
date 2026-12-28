@@ -1,4 +1,5 @@
 import { walkingControls } from './walking-layout.mjs'
+import { walkControls } from './walk-controls.mjs'
 import { checkFrames, product } from './frames.mjs'
 import { add, bend, footTravel, length, sampleJoints, skeleton, sub, swing, turn } from './joints.mjs'
 
@@ -95,14 +96,17 @@ export function lightAction(design,path,frames,duration) {
     throw Error('Invalid light walker action on '+id)
   checkFrames(design,slots)
   const active = !loop && packing ? [...bindings,10] : bindings
+  const controls = loop ? walkControls(design,path,frames,duration,scale) : undefined
   const pose = paired ? diagonal : loop ? travel : fall ? collapse : fold
   return sampleJoints(bones,t => {
-    const j = skeleton(bones,scale)
+    const measured = controls?.(t)
+    const j = skeleton(bones,scale,measured)
     pose(j,rig,loop ? t : t*t*(3-2*t))
     for (const i of active) {
       if (!j.keys.has(i)) j.keys.set(i,[...bones[i].local,...bones[i].rotation])
     }
     if (j.keys.size !== active.length) throw Error('Unexpected light walker channel')
+    if (measured) for (const [slot,key] of measured) j.keys.set(slot,key)
     return j.keys
-  },loop)
+  },loop && !controls)
 }

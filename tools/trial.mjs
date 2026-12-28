@@ -51,7 +51,7 @@ export function parseArgs(input) {
   checkTimeout(timeoutSeconds)
   checkLead(leadMs)
   requireFact((args.length === 2 || args.length === 3) && args.every(x=>x && !x.startsWith('-')),
-    'Use node tools/trial.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38|sim-39|sim-40|sim-41|sim-42|sim-43|sim-44|sim-45|sim-46|sim-47|sim-48|sim-49|sim-50|sim-51|sim-52|sim-53|sim-54|sim-55|sim-56|sim-57|sim-58|sim-59|sim-60|sim-61|sim-62|sim-63|sim-64|sim-65|sim-66|sim-67|sim-68|sim-69|sim-70|sim-71|sim-72|sim-73] <installation> <new-run-folder> [plan.json] [--lead-ms N] [--timeout-seconds N] [--outcomes]')
+    'Use node tools/trial.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38|sim-39|sim-40|sim-41|sim-42|sim-43|sim-44|sim-45|sim-46|sim-47|sim-48|sim-49|sim-50|sim-51|sim-52|sim-53|sim-54|sim-55|sim-56|sim-57|sim-58|sim-59|sim-60|sim-61|sim-62|sim-63|sim-64|sim-65|sim-66|sim-67|sim-68|sim-69|sim-70|sim-71|sim-72|sim-73|sim-74] <installation> <new-run-folder> [plan.json] [--lead-ms N] [--timeout-seconds N] [--outcomes]')
   const [root,output,plan] = args
   return {root:resolve(root),output:resolve(output),plan:plan ? JSON.parse(readFileSync(plan,'utf8')) : [{}],
     leadMs, timeoutSeconds,...(input[0] === '--edition'?{edition}:{}),...(options.has('--outcomes')?{measure:true}:{})}

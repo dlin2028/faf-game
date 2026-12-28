@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-74](reproduction/sim-74.md) applies the [mobile weapon controls](changes/2026-12-28-mobile-aim.md)
+to five light units and eight commanders. Keep the original pod
+and beam branches active on their shared ancestors.
+
 [Sim-73](reproduction/sim-73.md) applies the [vehicle measurements](changes/2026-12-28-vehicle-mounts.md)
 to the UEF scout and tank. Check both aim paths against the
 [launch samples](v2/data/vehicle-launches.tsv).

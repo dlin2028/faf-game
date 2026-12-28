@@ -201,3 +201,6 @@ Follow the [sim-72 installation procedure](sim-72.md#install).
 
 For [sim-73](sim-73.md#install) apply the [two model changes](sim-73-changes.tsv)
 after sim-72. Keep the actions and registration order.
+
+For [sim-74](sim-74.md#install) apply the [thirteen action changes](sim-74-changes.tsv)
+after sim-73. Keep the model files and registration order.

@@ -135,6 +135,9 @@ T03 and T07 first diverge at 1,378 and 1,108. Both finish early.
 [Sim-73](reproduction/sim-73.md) updates two UEF vehicle models.
 T03 and T07 first diverge at 2,499 and 1,958. T03 runs longer
 than on sim-72 and T07 ends earlier. Short scores hold.
+[Sim-74](reproduction/sim-74.md) updates thirteen weapon paths.
+Combat rises to 78 of 94. T03 and T07 first differ at 3,356
+and 3,278. T03 ends early. T07 lacks the expected game end.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
