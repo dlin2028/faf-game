@@ -138,3 +138,7 @@ models, walks and falls with the [sim-53 installation procedure](sim-53.md#insta
 For the scout and passenger tests use `--edition sim-54`.
 Apply [five replacements and a new fold](sim-54-changes.tsv)
 after sim-53. Follow the [sim-54 installation procedure](sim-54.md#install).
+
+For the twelve further passenger recordings use `--edition sim-55`.
+Apply [eleven replacements and eight new folds](sim-55-changes.tsv)
+after sim-54. Follow the [sim-55 installation procedure](sim-55.md#install).

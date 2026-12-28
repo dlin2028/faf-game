@@ -684,6 +684,11 @@ const walkingLinks = new Map([
   ]],
 ])
 
+const passengerSockets = new Map([
+  ['ual0303',[16,0]], ['url0301',[30,0]], ['url0303',[18,0]],
+  ['xal0305',[16,0]], ['xsl0104',[12,1]], ['xsl0202',[12,2]],
+])
+
 function linkedLayout({ path, detail, joints, scale }) {
   const id = joints[0][0].toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
@@ -700,7 +705,9 @@ function linkedLayout({ path, detail, joints, scale }) {
     check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')
   }
   const names = oldPod ? undefined : linkedSelectors.get(id)
+  const [socket,socketParent] = passengerSockets.get(id) ?? []
   const supports = new Map()
+  if (socket && joints[socket][0] === 'AttachPoint') supports.set(socket,socketParent)
   if (walkingLayout(id,scale,joints)) {
     for (const [slot,parent,name] of walkingLinks.get(id)) {
       check(joints[slot][0] === name, 'Invalid walker selector')
@@ -708,7 +715,8 @@ function linkedLayout({ path, detail, joints, scale }) {
     }
   }
   for (const [index,[label,parent,rest,frame,local,rotation]] of joints.entries()) {
-    if (names?.[index]) check(label === names[index], 'Invalid linked selector')
+    if (names?.[index] && !(index === socket && label === 'AttachPoint'))
+      check(label === names[index], 'Invalid linked selector')
     check(parent === (supports.get(index) ?? parents[index]), 'Invalid linked parent')
     const base = parent < 0 ? [0,0,0] : joints[parent][2]
     const q = parent < 0 ? [1,0,0,0] : joints[parent][3]

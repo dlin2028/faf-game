@@ -1,0 +1,7 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/ual0303/ual0303_afold01.sca	units.scd	rideual0303	5	76	2.5
+/units/url0301/url0301_afold01.sca	units.scd	rideurl0301	5	18	1.7000000476837158203125
+/units/url0303/url0303_afold01.sca	units.scd	rideurl0303	5	61	2
+/units/xal0305/xal0305_afold01.sca	units.scd	ridexal0305	5	66	2.1666667461395263671875
+/units/xel0305/xel0305_afold01.sca	units.scd	ridexel0305	5	61	2
+/units/xsl0104/xsl0104_afold01.sca	units.scd	ridexsl0104	5	11	0.3333333432674407958984375

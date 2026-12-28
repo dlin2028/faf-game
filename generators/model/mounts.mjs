@@ -1,4 +1,5 @@
-import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs } from '../../spec/inventory/edition.mjs'
+import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds } from '../../spec/inventory/edition.mjs'
+import passengers from '../../spec/inventory/passengers.json' with { type: 'json' }
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import heavy from '../../spec/inventory/heavy-mounts.json' with { type: 'json' }
@@ -148,10 +149,11 @@ const sources = {
   xel0306: { vacant:[4], previous:{11:0,12:0,13:0} },
 }
 
-function layout(id) {
+function layout(id,point) {
   const { frames:rest, slots, scale } = constraints[id] ?? walking[id] ?? supports[id] ?? heavy[id] ?? line[id] ?? cybran[id]
-  const frames = id === 'drl0204' ? rest.concat(rocketFrames()) :
+  const existing = id === 'drl0204' ? rest.concat(rocketFrames()) :
     lineRigs[id] ? rest.concat(outriggers(lineRigs[id])) : rest
+  const frames = point ? [...existing,point] : existing
   const unit = id === 'xsl0303' ? Math.fround(scale) : scale
   const parents = Array(slots).fill(0)
   const rig = walkingRigs[id]
@@ -176,12 +178,25 @@ function layout(id) {
 
 export const mounts = new Map([...Object.keys(sources),...Object.keys(walkingRigs)].map(id => [id,layout(id)]))
 
-export function checkMounts({ id,bones },points,linked = false) {
+const occupied = new Map(Object.entries(passengers).filter(([,r]) => r.point)
+  .map(([id,{ point, slots, scale }]) => {
+    const source = walking[id] ?? supports[id] ?? line[id]
+    if (source.slots !== slots || source.scale !== scale ||
+        source.frames.some(([i]) => i === point[0])) throw Error('Conflicting passenger point on ' + id)
+    return [id,layout(id,point)]
+  }))
+
+export function mountLayout(id,edition) {
+  return (hasPassengerFolds(edition) && occupied.has(id)) ? occupied.get(id) : mounts.get(id)
+}
+
+export function checkMounts({ id,bones },points,linked = false,edition) {
   const { vacant,previous,other } = sources[id] ?? walkingRigs[id]
-  const parents = mounts.get(id)[1]
+  const parents = linked ? mountLayout(id,edition)[1] : mounts.get(id)[1]
+  const socket = hasPassengerFolds(edition) && occupied.has(id) ? passengers[id].attachment : -1
   if (bones.length !== parents.length) throw Error('Wrong mount count on ' + id)
   for (const [i,bone] of bones.entries()) {
-    const empty = !linked && vacant.includes(i)
+    const empty = !linked && (vacant.includes(i) || (i === socket && !other?.[i]))
     const parent = linked ? parents[i] : previous?.[i] ?? (empty ? 0 : parents[i])
     const name = empty ? 'Lug'+i : points.get(i)?.name ?? other?.[i] ?? 'Lug'+i
     if (bone.i !== i || bone.parent !== parent || bone.name !== name)

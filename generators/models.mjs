@@ -1,13 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { walkRig } from './model/mounts.mjs'
 import line from '../spec/inventory/line-mounts.json' with { type: 'json' }
 import { rocketWalk, footfallWalk, controlPoints } from './model/cybran-walk.mjs'
+import { passengerFold } from './model/passenger-fold.mjs'
+import passengers from '../spec/inventory/passengers.json' with { type: 'json' }
 import { lightAction } from './model/light-walk.mjs'
 import { commanderWalk } from './model/commander-walk.mjs'
 import { assaultWalk, assaultFall } from './model/assault-walk.mjs'
@@ -181,6 +183,12 @@ export function* designs(reference, edition = 'sim-32') {
   for (const [path, row] of clips) {
     const first = clipModel(path)
     const base = family(first, 1)
+    if (hasPassengerFolds(edition) && passengers[base.id] && /_afold(01)?\.sca$/.test(path)) {
+      const frames = +row.frame_count, duration = +row.duration_seconds
+      const motion = passengerFold(attachments(base,edition),path,frames,duration)
+      yield { path, frames, duration, motion }
+      continue
+    }
     const controls = walkingControls(base.id,edition)
     if (controls?.feet) {
       const frames = +row.frame_count, duration = +row.duration_seconds

@@ -11,7 +11,7 @@ import { commanders } from './commanders.mjs'
 import { defenses, sites, prepareDefense, checkDefense } from './defense.mjs'
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
-import { mounts, checkMounts, mounted, walkRig } from './mounts.mjs'
+import { mounts, mountLayout, checkMounts, mounted, walkRig } from './mounts.mjs'
 
 const round = Math.fround
 const identity = [1,0,0,0]
@@ -164,7 +164,7 @@ export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(
 function definition(id,edition) {
   const controls = walkingControls(id,edition)
   if (controls) return walkingLayout(id,layouts.get(id),controls)
-  if (mounted(id,edition)) return mounts.get(id)
+  if (mounted(id,edition)) return mountLayout(id,edition)
   if (id === 'uaa0310' && hasNavalTargets(edition)) return targetedCarrier
   return id === 'uea0107' && usesEscorts(edition) ? shuttle : layouts.get(id)
 }
@@ -222,7 +222,7 @@ export function attachments(design, edition = 'sim-38') {
   if (submarine && !hasNavalTargets(edition)) return design
   const frames = controlFrames(id,edition)
   if (submarine) checkSubmarine(design,frames)
-  if (armed) checkMounts(design,frames)
+  if (armed) checkMounts(design,frames,false,edition)
   if (id === 'uaa0310' && hasNavalTargets(edition)) {
     checkBerths(design.bones)
     for (let i=18; i<=23; ++i) {
@@ -289,7 +289,7 @@ export function checkFrames({ id, path, bones, edition, dims }, count) {
   const slots = controlFrames(id,edition)
   if (submarines.has(id)) checkSubmarine({id,bones},slots,true)
   if (defenses.has(id)) checkDefense({id,bones},slots)
-  if (mounted(id,edition)) checkMounts({id,bones},slots,true)
+  if (mounted(id,edition)) checkMounts({id,bones},slots,true,edition)
   if (id === 'uaa0310') checkBerths(bones)
   for (const [i,b] of bones.entries()) {
     const spec = slots.get(i)

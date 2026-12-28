@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-55](reproduction/sim-55.md) applies the [passenger controls](changes/2026-12-28-passengers.md)
+to eleven folds. The eight new sockets or corrections and the
+constant parent controls recover 3,795 matching entries across
+twelve rides. UEL0106 and XSL0202 still differ in motion.
+
 [Sim-54](reproduction/sim-54.md) gives the [two smaller Cybran walkers](changes/2026-12-28-light-walkers.md)
 separate support groups. Place the scout spinner on its own
 support. Keep the XRL0302 socket under the stationary root.

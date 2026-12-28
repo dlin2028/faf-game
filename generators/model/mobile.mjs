@@ -1,3 +1,4 @@
+import { hasPassengerFolds } from '../../spec/inventory/edition.mjs'
 import { alloy, iron, light, paint, sides } from './forge.mjs'
 
 function runningGear(g) {
@@ -280,6 +281,11 @@ export function armor(g) {
   if (walker) runningGear(g)
   else for (const sign of sides) {
     const x = sign*.363
+    if (id === 'xsl0104' && hasPassengerFolds(g.edition) && !lod) {
+      const hinge = sign < 0 ? 3 : 4
+      block([sign*.477,.241,.008],[.058,.168,.687],alloy,hinge,.87,.2,[0,0],paint)
+      block([sign*.506,.254,.209],[.012,.052,.098],light,hinge,.84,.1)
+    }
     if (hover) {
       beam([x,.197,-.461],[x+sign*.018,.223,.436],.216,.212,iron,0,.817,.24)
       beam([x,.136,-.436],[x+sign*.028,.152,.417],.117,.054,light,0,.763,.21)
