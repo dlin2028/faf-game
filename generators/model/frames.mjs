@@ -1,4 +1,4 @@
-import { hasNavalTargets, hasActiveMounts } from '../../spec/inventory/edition.mjs'
+import { hasNavalTargets, hasActiveMounts, hasCommanderMovement } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
@@ -6,7 +6,8 @@ import { shuttle } from './shuttle.mjs'
 import { escorts, submarines, checkSubmarine } from './escorts.mjs'
 import { flightWeapons, targetedCarrier } from './flight.mjs'
 import { gateLaunch } from './gate.mjs'
-import { commanders } from './commanders.mjs'
+import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
+import { commanders, mobileCommanders } from './commanders.mjs'
 import { defenses, sites, prepareDefense, checkDefense } from './defense.mjs'
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import line from '../../spec/inventory/line-mounts.json' with { type: 'json' }
@@ -161,6 +162,7 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
+  if (hasCommanderMovement(edition) && mobileCommanders.has(id)) return mobileCommanders.get(id)
   if (mounted(id,edition)) return mounts.get(id)
   if (id === 'uaa0310' && hasNavalTargets(edition)) return targetedCarrier
   return id === 'uea0107' && usesEscorts(edition) ? shuttle : layouts.get(id)
@@ -259,17 +261,21 @@ export function attachments(design, edition = 'sim-38') {
     bone.rotation ??= identity.slice()
     bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
   }
-  const platform = line[id] ?? cybran[id]
+  const platform = line[id] ?? cybran[id] ?? (hasCommanderMovement(edition) && movement[id])
   const dims = platform ? Array(3).fill(1/platform.scale) : design.dims
   return { ...design, bones, dims, linked: true, edition }
 }
 
 const same = (a,b) => Array.isArray(a) && a.length === b.length && b.every((v,i) => a[i] === v)
 
-export function checkFrames({ id, path, bones, edition }, count) {
+export function checkFrames({ id, path, bones, edition, dims }, count) {
   const parents = definition(id,edition)?.[1]
   if (!parents || path !== modelPath(id) || count !== parents.length || bones.length !== count)
     throw Error('Unapproved attachment layout')
+  if (hasCommanderMovement(edition) && movement[id]) {
+    if (!same(dims,Array(3).fill(1/movement[id].scale))) throw Error('Invalid commander scale')
+    if (id === 'xsl0001' && bones.some(b => b.name === 'Head')) throw Error('Unexpected commander head')
+  }
   const slots = controlFrames(id,edition)
   if (submarines.has(id)) checkSubmarine({id,bones},slots,true)
   if (defenses.has(id)) checkDefense({id,bones},slots)

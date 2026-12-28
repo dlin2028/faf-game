@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-52](reproduction/sim-52.md) adds [commander movement](changes/2026-12-28-commander-movement.md)
+and construction controls. Keep the Cybran beam under its torso,
+the UEF pods under their shoulders and the two Seraphim ankle
+chains separate. Preserve the absent Seraphim head selector.
+
 [Sim-51](reproduction/sim-51.md) separates the three DRL0204 rocket
 outlets and gives [two four-legged walkers](changes/2026-12-28-cybran-walkers.md)
 independent strides. Keep the XRL0404 model in its FAF package

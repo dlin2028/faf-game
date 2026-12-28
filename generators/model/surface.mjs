@@ -1,5 +1,8 @@
 import { forge, sides, turn, paint, alloy, light, iron, mast, finial } from './forge.mjs'
 import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
+import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
+import { hasCommanderMovement } from '../../spec/inventory/edition.mjs'
+import { commandHull } from './command-hull.mjs'
 import { rocket } from './rocket.mjs'
 import platforms from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import { paired } from './paired.mjs'
@@ -222,11 +225,13 @@ function fittings(g) {
 
 export function surface(rig, lod, count, record) {
   const g = forge(rig,lod,count,record)
-  const platform = platforms[g.id] ?? cybran[g.id]
+  const commander = hasCommanderMovement(g.edition) && movement[g.id]
+  const platform = platforms[g.id] ?? cybran[g.id] ?? commander
   if (g.linked && platform) {
     const { scale } = platform
     g.at = slot => g.bones[slot].rest.map(x => x*scale)
-    if (g.id === 'drl0204') rocket(g)
+    if (commander) commandHull(g)
+    else if (g.id === 'drl0204') rocket(g)
     else if (g.id === 'xsl0202') twin(g)
     else if (g.id === 'xsl0304') mortar(g)
     else if (g.id === 'uel0303' || g.id === 'url0303') paired(g)

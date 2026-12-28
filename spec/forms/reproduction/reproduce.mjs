@@ -523,7 +523,87 @@ const linkedSelectors = new Map([
   }],
 ])
 
-function linkedLayout({ path, detail, joints }) {
+const commanderDimensions = new Map([
+  ['ual0001', [.018,[66.66667,105.55556,66.66667]]],
+  ['uel0001', [.105,[11.428573,20.952381,11.428573]]],
+  ['url0001', [.16,[7.5000005,13.750001,7.5000005]]],
+  ['xsl0001', [.05,[20,44,24]]],
+])
+
+function mobileCommander(id,scale,joints) {
+  if (!commanderDimensions.has(id)) return false
+  const [factor,older] = commanderDimensions.get(id)
+  if (id === 'xsl0001') check(!joints.some(([name]) => name === 'Head'), 'Unexpected commander head')
+  if (vector(scale).every((v,i) => v === older[i])) return false
+  check(scale.every(v => v === 1/factor), 'Invalid commander scale')
+  return true
+}
+
+const commanderLinks = new Map([
+  ['url0001', [
+    [1,0,'Left_Leg_B01'],
+    [3,0,'Right_Leg_B01'],
+    [4,1,'Left_Leg_B02'],
+    [5,2,'Head'],
+    [6,2,'Left_Arm_B01'],
+    [9,2,'Back_Upgrade'],
+    [12,3,'Right_Leg_B02'],
+    [13,4,'Left_Foot_B01'],
+    [14,6,'Left_Turret'],
+    [16,12,'Right_Foot_B01'],
+    [20,13,'Left_Footprint'],
+    [21,14,'Turret_Muzzle_01'],
+    [23,16,'Right_Footprint'],
+  ]],
+  ['ual0001', [
+    [2,0,'Right_Leg_B01'],
+    [3,0,'Left_Leg_B01'],
+    [4,1,'Head'],
+    [5,1,'Left_Arm_B01'],
+    [8,2,'Right_Leg_B02'],
+    [9,3,'Left_Leg_B02'],
+    [10,5,'Left_Arm_B02'],
+    [12,8,'Right_Foot_B01'],
+    [13,9,'Left_Foot_B01'],
+    [14,10,'Left_Turret'],
+    [20,12,'Right_Exhaust'],
+    [21,13,'Left_Exhaust'],
+    [22,14,'Left_Turret_Muzzle'],
+  ]],
+  ['uel0001', [
+    [2,0,'Right_Leg_B01'],
+    [3,0,'Left_Leg_B01'],
+    [5,1,'Left_Arm_B01'],
+    [8,2,'Right_Leg_B02'],
+    [9,3,'Left_Leg_B02'],
+    [10,5,'Left_Arm_B02'],
+    [13,8,'Right_Foot'],
+    [14,9,'Left_Foot'],
+    [15,10,'Left_Arm_Barrel'],
+    [20,5,'AttachSpecial02'],
+    [21,6,'AttachSpecial01'],
+    [23,13,'Left_Footfall01'],
+    [24,14,'Left_Footfall'],
+    [25,15,'Left_Arm_Muzzle'],
+  ]],
+  ['xsl0001', [
+    [2,1,'Left_Leg_B01'],
+    [4,1,'Right_Leg_B01'],
+    [5,2,'Left_Leg_B02'],
+    [7,3,'Left_Arm_B01'],
+    [9,4,'Right_Leg_B02'],
+    [10,5,'Left_Leg_B03'],
+    [11,7,'Left_Arm_B02'],
+    [13,9,'Right_Leg_B03'],
+    [14,10,'Left_Ankle'],
+    [17,13,'Right_Ankle'],
+    [20,11,'Left_Turret_Muzzle'],
+    [22,14,'Left_Foot'],
+    [24,17,'Right_Foot'],
+  ]],
+])
+
+function linkedLayout({ path, detail, joints, scale }) {
   const id = joints[0][0].toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
@@ -535,9 +615,16 @@ function linkedLayout({ path, detail, joints }) {
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
     joints[0][0] === (id === 'xss0302' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
   const names = oldPod ? undefined : linkedSelectors.get(id)
+  const supports = new Map()
+  if (mobileCommander(id,scale,joints)) {
+    for (const [slot,parent,name] of commanderLinks.get(id)) {
+      check(joints[slot][0] === name, 'Invalid commander selector')
+      supports.set(slot,parent)
+    }
+  }
   for (const [index,[label,parent,rest,frame,local,rotation]] of joints.entries()) {
     if (names?.[index]) check(label === names[index], 'Invalid linked selector')
-    check(parent === parents[index], 'Invalid linked parent')
+    check(parent === (supports.get(index) ?? parents[index]), 'Invalid linked parent')
     const base = parent < 0 ? [0,0,0] : joints[parent][2]
     const q = parent < 0 ? [1,0,0,0] : joints[parent][3]
     const matrix = inverseBindFrame(base, q)

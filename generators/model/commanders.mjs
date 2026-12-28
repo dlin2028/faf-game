@@ -1,3 +1,11 @@
+import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
+
+export function commanderTransfer(a) {
+  const lean = a-Math.PI/4
+  const load = 2*a+Math.PI/4
+  return [Math.sin(lean),Math.cos(lean),Math.sin(load),Math.cos(load)]
+}
+
 const e = 2 ** -24
 const c = Math.cos(Math.PI/36)
 const s = Math.sin(Math.PI/36)
@@ -52,3 +60,33 @@ export const commanders = new Map([
     [21,'Right_Turret_Muzzle',[-.039761448,-.09114666,1.0265891],[1,4*e,0,0]],
   ], [-1,0,0,1,0,2,3,3,3,4,0,7,8,0,0,7,8,0,0,3,11,12,5,0,9])],
 ])
+
+function mobileLayout(id, { scale, slots, frames, legs, arms, torso }) {
+  const [configure, base] = commanders.get(id)
+  const parents = base.slice()
+  const controls = new Map()
+  configure((i, parent, name, p, q) => controls.set(i, [i,parent,name,p,q]))
+  let last = -1
+  for (const [i,parent,name,xyz,q] of frames) {
+    if (i <= last || i >= slots || parent < 0 || parent >= i ||
+        controls.has(i) && controls.get(i)[2] !== name)
+      throw Error('Invalid commander control at '+id+' '+i)
+    last = i
+    parents[i] = parent
+    controls.set(i,[i,parent,name,xyz.map(v => v/scale),q])
+  }
+  const rows = Array.from(controls.values()).sort(([a],[b]) => a-b)
+  if (slots !== base.length || new Set(rows.map(r => r[2])).size !== rows.length)
+    throw Error('Invalid commander layout on '+id)
+  for (const path of [...arms,...legs]) {
+    if (path.some((i,k) => !controls.has(i) || k && parents[i] !== path[k-1]))
+      throw Error('Incomplete commander limb on '+id)
+  }
+  if (arms.some(([i]) => parents[i] !== torso))
+    throw Error('Detached commander arm on '+id)
+  return [set => rows.forEach(row => set(...row)), parents]
+}
+
+export const mobileCommanders = new Map(
+  Object.entries(movement).map(([id,data]) => [id,mobileLayout(id,data)])
+)

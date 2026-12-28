@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasCommanderMovement, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { walkRig } from './model/mounts.mjs'
 import line from '../spec/inventory/line-mounts.json' with { type: 'json' }
 import { rocketWalk, footfallWalk, controlPoints } from './model/cybran-walk.mjs'
+import { commanderWalk } from './model/commander-walk.mjs'
 import { lineAction } from './model/line-walk.mjs'
 import { striderWalk } from './model/strider.mjs'
 import { supportSteps } from './model/contact.mjs'
@@ -177,6 +178,12 @@ export function* designs(reference, edition = 'sim-32') {
   for (const [path, row] of clips) {
     const first = clipModel(path)
     const base = family(first, 1)
+    if (hasCommanderMovement(edition) && hasCommanderFrames(base.id,edition)) {
+      const frames = +row.frame_count, duration = +row.duration_seconds
+      const motion = commanderWalk(attachments(base,edition),path,frames,duration)
+      yield { path, frames, duration, motion }
+      continue
+    }
     if (hasCybranLegs(edition) && path === '/units/xrl0403/xrl0403_awalk01.sca') {
       const frames = +row.frame_count, duration = +row.duration_seconds
       yield { path, frames, duration, motion:footfallWalk(base,frames,duration) }

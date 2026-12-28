@@ -126,3 +126,7 @@ in path order. Keep all other inputs. Follow the
 For the Cybran walkers use `--edition sim-51`. Apply
 [seven replacements](sim-51-changes.tsv) after sim-50.
 Keep all other inputs. Follow the [sim-51 installation procedure](sim-51.md#install).
+
+For commander movement use `--edition sim-52`. Apply the
+[eight replacements](sim-52-changes.tsv) after sim-51 and keep all
+other inputs. Follow the [sim-52 installation procedure](sim-52.md#install).

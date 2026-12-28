@@ -1,6 +1,6 @@
 import mounts from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import { product, checkFrames } from './frames.mjs'
-import { add, sub, mul, length, unit, bend, swing, skeleton, sampleJoints } from './joints.mjs'
+import { add, sub, mul, length, bend, swing, skeleton, sampleJoints, withinReach, hingedLeg } from './joints.mjs'
 import { walkRig } from './mounts.mjs'
 
 const moves = {
@@ -16,11 +16,6 @@ function stepper({ id,bones }) {
   return skeleton(bones,mounts[id].scale)
 }
 
-function withinReach(from,to,reach) {
-  const d = sub(to,from)
-  return length(d) > reach ? add(from,mul(unit(d),reach)) : to
-}
-
 function outriggerWalk(rig,{ current, rest, bind, span, aim, place },stride,lift) {
   for (const [index,[hip,knee,sole]] of rig.supports.entries()) {
     const side = index ? -1 : 1
@@ -33,24 +28,6 @@ function outriggerWalk(rig,{ current, rest, bind, span, aim, place },stride,lift
     aim(knee,sole,pivot,foot)
     place(sole,bind(sole))
   }
-}
-
-function hingedLeg({ current, rest, span, aim, bind, place },links,target,sign) {
-  const [hip,knee,hock,foot] = links
-  const start = current(hip).p
-  const a = span(knee), b = span(hock), c = span(foot)
-  const end = withinReach(start,target,.995*(a+b+c))
-  const d = length(sub(end,start))
-  const low = Math.max(Math.abs(d-a),Math.abs(b-c))
-  const high = Math.min(d+a,b+c)
-  const neutral = length(sub(rest(knee),rest(foot)))
-  const reach = Math.min(high-.002,Math.max(low+.002,neutral))
-  const first = bend(start,end,a,reach,[0,0,sign])
-  const second = bend(first,end,b,c,[0,0,-sign])
-  aim(hip,knee,start,first)
-  aim(knee,hock,first,second)
-  aim(hock,foot,second,end)
-  place(foot,bind(foot))
 }
 
 function bolter(j,s,c,w,h) {

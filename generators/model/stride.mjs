@@ -1,4 +1,5 @@
 import { hasSupportArms, hasWalkingWeapons } from '../../spec/inventory/edition.mjs'
+import { commanderTransfer } from './commanders.mjs'
 import { walkRig } from './mounts.mjs'
 import { controlFrames, pitch, product } from './frames.mjs'
 
@@ -25,9 +26,7 @@ function head(a) {
 }
 
 function commander(a) {
-  const s = Math.cos(a-Math.PI/4)
-  const u = Math.sin(a-Math.PI/4)
-  const h = Math.cos(2*a+Math.PI/4)
+  const [u,s,,h] = commanderTransfer(a)
   return [
     [-.046*s,-.272-.043*h,.03-.022*h,1.8+3.5*h,7*u,3.5*s],
     [0,-.00485,.00887,20.4+.5*h,-5*u,-1.5*s],

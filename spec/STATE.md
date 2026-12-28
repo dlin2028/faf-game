@@ -65,6 +65,9 @@ on time. UAL0303 still fires two beats early on approach.
 attack and all four XRL0403 contact counts. The two approaches
 still differ on 137 states. The [eight-seat game on sim-50](reproduction/sim-51.md#full-game-on-sim-50)
 replayed all 34,436 live states but logged AI errors.
+[Sim-52](reproduction/sim-52.md) improves the average positions
+of commander weapons and build effects. The Cybran beam has
+higher live error. All four approaches still diverge.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
