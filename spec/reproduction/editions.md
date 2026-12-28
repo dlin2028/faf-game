@@ -170,3 +170,6 @@ after sim-62. Follow the [sim-63 installation procedure](sim-63.md#install).
 
 For XRL0403 support apply [one replacement](sim-64-changes.tsv)
 after sim-63. Follow the [sim-64 installation procedure](sim-64.md#install).
+
+For XSL0401 turning fire apply [one replacement](sim-65-changes.tsv)
+after sim-64. Follow the [sim-65 installation procedure](sim-65.md#install).

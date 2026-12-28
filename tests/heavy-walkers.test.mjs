@@ -95,52 +95,95 @@ test('encoded mounts retain their rest positions and barrel caps follow the corr
   assert.deepEqual([22,23,26].map(i => strider.joints[i][1]),[17,17,17])
 })
 
-test('the gait closes without stretching a link or directly driving any muzzle or marker', () => {
-  const slots = [1,3,4,9,10,11,12,13,14,15,16,17,18,19,20]
-  assert.deepEqual([...curves.keys()],slots.map(i => strider.joints[i][0]))
-  assert.equal(curves.size,clip.tracks.length)
-  for (const slot of slots) {
-    const [name,,,,local] = strider.joints[slot]
-    const keys = curves.get(name)
-    assert.deepEqual(keys[0],keys.at(-1))
-    for (let i=0;i<keys.length;++i) {
-      const key = keys[i]
-      assert.ok(key.every(Number.isFinite))
-      assert.ok(Math.abs(Math.hypot(...key.slice(3))-1) < 1e-6)
-      if (slot !== 1) assert.deepEqual(key.slice(0,3),local.map(Math.fround))
-      if (i) assert.ok(key.slice(3).reduce((sum,x,j) => sum+x*keys[i-1][j+3],0) > .995)
-    }
-  }
-  for (const [slot,center] of [[25,[1.724,4.37,3.233]],[26,[-1.551,4.435,3.566]]]) {
-    const samples = Array.from({length:120},(_,i) => pose(slot,i))
-    for (const [i,v] of center.entries()) {
-      const axis = samples.map(p => p[i])
-      assert.ok(Math.abs(axis.reduce((a,b) => a+b,0)/120-v) < 1e-5)
-      const half = (Math.max(...axis)-Math.min(...axis))/2
-      assert.ok(Math.abs(half-[0,.249,.263][i]) < 1e-5)
-    }
-  }
-})
-
-test('both markers cross the contact threshold once with level shoes and clear lower legs', () => {
-  const {design,count,lod} = current.get(mesh('xsl0401'))
-  const {vertices} = surface(design,lod,count)
-  for (const [foot,low,high] of [[27,-.0558862,1.16848],[28,-.0146085,1.07441]]) {
-    const keys = Array.from({length:121},(_,i) => pose(foot,i))
-    const ys = keys.map(p => p[1])
-    assert.ok(Math.abs(Math.min(...ys)-low) < 1e-5)
-    assert.ok(Math.abs(Math.max(...ys)-high) < 1e-5)
-    assert.equal(ys.filter((y,i) => y < .1 && ys[i-1] >= .1).length,1)
-    assert.equal(ys.filter((y,i) => y >= .1 && ys[i-1] < .1).length,1)
-    const rest = pose(foot,-1)
-    for (const p of keys) assert.ok(p.slice(3).every((v,i) => Math.abs(v-rest[i+3]) < 1e-6))
-    for (const slot of [foot,foot-8,foot-14]) {
-      const bind = pose(slot,-1)
-      for (let t=-1;t<clip.frames;++t) {
-        const floor = skinFloor(vertices,slot,bind,pose(slot,t),.042)
-        assert.ok(Number.isFinite(floor) && floor > 0,'joint '+slot+' key '+t)
+function verifyMotion(label,clip,curves,pose) {
+  test(label+' closes without stretching a link or directly driving any muzzle or marker', () => {
+    const slots = [1,3,4,9,10,11,12,13,14,15,16,17,18,19,20]
+    assert.deepEqual([...curves.keys()],slots.map(i => strider.joints[i][0]))
+    assert.equal(curves.size,clip.tracks.length)
+    for (const slot of slots) {
+      const [name,,,,local] = strider.joints[slot]
+      const keys = curves.get(name)
+      assert.deepEqual(keys[0],keys.at(-1))
+      for (let i=0;i<keys.length;++i) {
+        const key = keys[i]
+        assert.ok(key.every(Number.isFinite))
+        assert.ok(Math.abs(Math.hypot(...key.slice(3))-1) < 1e-6)
+        if (slot !== 1) assert.deepEqual(key.slice(0,3),local.map(Math.fround))
+        if (i) assert.ok(key.slice(3).reduce((sum,x,j) => sum+x*keys[i-1][j+3],0) > .995)
       }
     }
+    for (const [slot,center] of [[25,[1.724,4.37,3.233]],[26,[-1.551,4.435,3.566]]]) {
+      const samples = Array.from({length:120},(_,i) => pose(slot,i))
+      for (const [i,v] of center.entries()) {
+        const axis = samples.map(p => p[i])
+        assert.ok(Math.abs(axis.reduce((a,b) => a+b,0)/120-v) < 1e-5)
+        const half = (Math.max(...axis)-Math.min(...axis))/2
+        assert.ok(Math.abs(half-[0,.249,.263][i]) < 1e-5)
+      }
+    }
+  })
+
+  test(label+' both markers cross the contact threshold once with level shoes and clear lower legs', () => {
+    const {design,count,lod} = current.get(mesh('xsl0401'))
+    const {vertices} = surface(design,lod,count)
+    for (const [foot,low,high] of [[27,-.0558862,1.16848],[28,-.0146085,1.07441]]) {
+      const keys = Array.from({length:121},(_,i) => pose(foot,i))
+      const ys = keys.map(p => p[1])
+      assert.ok(Math.abs(Math.min(...ys)-low) < 1e-5)
+      assert.ok(Math.abs(Math.max(...ys)-high) < 1e-5)
+      assert.equal(ys.filter((y,i) => y < .1 && ys[i-1] >= .1).length,1)
+      assert.equal(ys.filter((y,i) => y >= .1 && ys[i-1] < .1).length,1)
+      const rest = pose(foot,-1)
+      for (const p of keys) assert.ok(p.slice(3).every((v,i) => Math.abs(v-rest[i+3]) < 1e-6))
+      for (const slot of [foot,foot-8,foot-14]) {
+        const bind = pose(slot,-1)
+        for (let t=-1;t<clip.frames;++t) {
+          const floor = skinFloor(vertices,slot,bind,pose(slot,t),.042)
+          assert.ok(Number.isFinite(floor) && floor > 0,'joint '+slot+' key '+t)
+        }
+      }
+    }
+  })
+}
+
+verifyMotion('sim-49 gait',clip,curves,pose)
+const balanced = JSON.parse(edition('sim-65').clips.split('\n').find(s => s.startsWith('{"path":"'+walk+'"')))
+const swing = decoded(balanced)
+const movingPose = (i,t) => playback(strider.joints,swing,i,.042,t)
+verifyMotion('sim-65 gait',balanced,swing,movingPose)
+
+test('balancing the arms preserves the earlier walk, rest frames and clock', () => {
+  const earlier = selected('sim-64').get(walk)
+  assert.deepEqual(writeSCA(earlier.frames,earlier.duration,earlier.motion),encodeClip(clip))
+  const {frames,duration,motion} = selected('sim-65').get(walk)
+  assert.deepEqual([frames,duration],[121,4])
+  assert.deepEqual(writeSCA(frames,duration,motion),encodeClip(balanced))
+  const prior = new Map(catalog('sim-64').files.map(r => [r.path,r.sha256]))
+  const changed = []
+  for (const {path,sha256} of catalog('sim-65').files) {
+    if (prior.get(path) !== sha256) changed.push(path)
+    assert.ok(prior.delete(path))
+  }
+  assert.equal(prior.size,0)
+  assert.deepEqual(changed,['content'+walk])
+})
+
+test('both arms rise opposite the higher foot and keep each elbow close to its shoulder', () => {
+  const frames = Array.from({length:120},(_,t) => t)
+  const elevation = i => frames.map(t => movingPose(i,t)[1])
+  const [right,left] = [27,28].map(elevation)
+  const highest = right.map((y,i) => Math.max(y,left[i]))
+  const mean = a => a.reduce((s,y) => s+y,0)/a.length
+  const centered = a => a.map(y => y-mean(a))
+  for (const slot of [25,26]) {
+    const hand = centered(elevation(slot)), shoe = centered(highest)
+    const cross = hand.reduce((s,y,i) => s+y*shoe[i],0)
+    assert.ok(cross < -.8*Math.hypot(...hand)*Math.hypot(...shoe))
+  }
+  for (const [index,x,reach] of [[15,1.4573,.09437],[17,-1.4732,.076801]]) {
+    const axis = frames.map(t => movingPose(index,t)[0])
+    assert.ok(Math.abs(mean(axis)-x) < .002)
+    assert.ok(Math.abs((Math.max(...axis)-Math.min(...axis))/2-reach) < .005)
   }
 })
 

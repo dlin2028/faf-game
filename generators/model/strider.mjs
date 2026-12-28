@@ -1,4 +1,5 @@
 import heavy from '../../spec/inventory/heavy-mounts.json' with { type: 'json' }
+import { hasArmBalance } from '../../spec/inventory/edition.mjs'
 import { product, checkFrames } from './frames.mjs'
 import { add, sub, mul, length, rotate, swing, turn, bend, skeleton } from './joints.mjs'
 
@@ -13,9 +14,16 @@ const posture = new Map([
   [17,turn(-.48,2.98,-.15)], [18,turn(2.07,.87,-17.26)],
 ])
 
-function step(bones,angle) {
+function guidedBend(start,end,upper,lower,pole,left) {
+  const x = left ? 1.4573+.75*(start[0]-1.1849) : -1.4732+.625*(start[0]+1.1895)
+  const radius = (span,point) => Math.sqrt(span**2-(x-point[0])**2)
+  return bend([x,start[1],start[2]],[x,end[1],end[2]],
+    radius(upper,start),radius(lower,end),[0,pole[1],pole[2]])
+}
+
+function step(bones,angle,balanced) {
   const { keys, rest, bind, span, place, current, aim } = skeleton(bones,scale)
-  const shift = Math.sin(angle), rise = Math.cos(2*angle)
+  const shift = Math.sin(angle), rise = (balanced ? -1 : 1)*Math.cos(2*angle)
   const facing = turn(-.6+4.9*shift,.31*rise,-2.9+3*Math.cos(angle))
   const delta = [0,.123+.072*rise,.078+.04*Math.sin(2*angle)]
   place(1,product(bind(1),facing),add(bones[1].local,mul(delta,1/scale)))
@@ -55,7 +63,9 @@ function step(bones,angle) {
   function arm(shoulder,elbow,sight,tip,s,x,y,z,pole) {
     const start = current(shoulder).p
     const end = [x,y+.249*rise,z+s*.263*shift]
-    const joint = bend(start,end,span(elbow),span(tip),pole)
+    const joint = balanced
+      ? guidedBend(start,end,span(elbow),span(tip),pole,s > 0)
+      : bend(start,end,span(elbow),span(tip),pole)
     pointLink(shoulder,elbow,start,joint)
     pointLink(elbow,tip,joint,end)
     const chest = bones[shoulder].parent
@@ -76,12 +86,13 @@ export function striderWalk(design,frames,duration) {
     throw Error('Unexpected strider walk')
   checkFrames(design,slots)
   const {bones} = design
+  const balanced = hasArmBalance(design.edition)
   let last, pose
   return moving.map(i => ({
     name:bones[i].name,
     sample(t) {
       if (t !== last) {
-        pose = step(bones,t === 1 ? 0 : 2*Math.PI*t)
+        pose = step(bones,t === 1 ? 0 : 2*Math.PI*t,balanced)
         last = t
       }
       return pose.get(i).slice()

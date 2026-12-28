@@ -104,6 +104,9 @@ units RMS. All 217 short replay differences remain.
 [Sim-64](reproduction/sim-64.md) reduces XRL0403 approach
 differences from 121 states to 28. The target disappears at
 the expected beat and all five checks agree.
+[Sim-65](reproduction/sim-65.md) restores both XSL0401 left-arm
+launches after turning. The landing test differs on nine states,
+down from 55. All five checks agree.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

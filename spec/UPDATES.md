@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-65](reproduction/sim-65.md) changes the [XSL0401 walk](changes/2026-12-28-stationary-turn.md).
+The left arm fires at 88 and 91 after the aircraft lands.
+The landing test recovers 46 states, one check and 528 ordered
+entries. Only the two ground projectile paths still differ.
+
 [Sim-64](reproduction/sim-64.md) improves the [XRL0403 approach](changes/2026-12-28-diagonal-support.md).
 The first difference moves from beat 56 to 55. The new walk
 recovers three checks and 93 states on balance. All 20
