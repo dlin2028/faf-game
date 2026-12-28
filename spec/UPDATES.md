@@ -15,6 +15,9 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-79](reproduction/sim-79.md) covers [all 40 tree groups](changes/2026-12-28-tree-families.md).
+All 54 private starts, 4,104 states and 108 checks match through beat 75.
+
 [Sim-78](reproduction/sim-78.md) applies the [evergreen registration rule](changes/2026-12-28-tree-creation.md).
 Seven stock map starts recover with no new unequal states.
 

@@ -107,8 +107,9 @@ coverage. Use the candidate field only to plan a load check.
 
 [T220](../reference/fixtures/T220/method.md) covers nine group
 models, 21 child types and 146 ordered registrations. It verifies
-584 final poses on independent fields. Another 509 registrations
-require separate verification.
+584 final poses on independent fields. [T222](../reference/fixtures/T222/method.md)
+adds 509 registrations and 1,527 final poses. Together the trials
+cover 40 groups, 655 ordered children and 61 child types.
 
 ## Map coverage
 

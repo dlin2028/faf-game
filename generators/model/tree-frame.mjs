@@ -40,6 +40,9 @@ function registeredBasis(q) {
     const m = original.slice()
     if (axis < 0) {
       m[8] = f(d-f(m[0]+m[4]))
+    } else if (Math.abs(m[4])+Math.abs(m[8]) > .000001) {
+      const a = 4*axis, b = 4*((axis+1)%3), c = 4*((axis+2)%3)
+      m[c] = f(f(m[a]-m[b])-d)
     } else {
       m[0] = -d
       m[4] = 0
@@ -94,12 +97,14 @@ function transformed(row,x,y,z) {
   return [0,3,6].map(i => f(f(f(x*row[i])+f(y*row[i+1]))+f(z*row[i+2])))
 }
 
-function displacement(q,local,scale) {
+function displacement(q,local,scale,tilted) {
   const m = basis(q)
   const target = local.map(n => f(n*scale))
-  const [a,b] = solve(m,local)
-  for (const x of neighbors(a,5)) {
-    for (const y of neighbors(b,5)) {
+  const initial = solve(m,local)
+  const count = tilted ? 32 : 5
+  const [a,b] = initial
+  for (const x of neighbors(a,count)) {
+    for (const y of neighbors(b,count)) {
       const height = (local[1]-f(f(x*m[3])+f(y*m[4])))/m[5]
       for (const z of neighbors(height,2)) {
         const point = transformed(m,x,y,z).map(v => f(v*scale))
@@ -107,19 +112,26 @@ function displacement(q,local,scale) {
       }
     }
   }
+  if (tilted) {
+    const [xs,ys,zs] = initial.map(v => neighbors(v,3))
+    for (const x of xs) for (const y of ys) for (const z of zs) {
+      const point = transformed(m,x,y,z).map(v => f(v*scale))
+      if (same(point,target)) return [-x,-y,-z]
+    }
+  }
   throw Error('Tree position does not round-trip')
 }
 
-export function registrationFrame(q,local,scale) {
-  return [...registeredBasis(q), ...displacement(q,local,scale)]
+export function registrationFrame(q,local,scale,tilted = false) {
+  return [...registeredBasis(q), ...displacement(q,local,scale,tilted)]
 }
 
 export function inverseSocket({parent,local,rest,rotation,restRotation:frame}) {
   if (parent !== 0 || !same(local,rest) || !frame.every(n => Number.isFinite(n) && f(n) === n) ||
-      !same(rotation,decodeBasis(frame))) throw Error('Invalid evergreen frame')
+      !same(rotation,decodeBasis(frame))) throw Error('Invalid tree frame')
   const normal = basis(rotation)
   if (normal.some((n,i) => Math.abs(n-frame[i]) > .000002) ||
       transformed(normal,...frame.slice(9).map(v => -v)).some((v,i) => Math.abs(v-local[i]) > .00002))
-    throw Error('Inconsistent evergreen frame')
+    throw Error('Inconsistent tree frame')
   return frame.flatMap((n,i) => i%3 === 2 ? [n,i === 11 ? 1 : 0] : [n])
 }

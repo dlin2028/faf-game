@@ -882,7 +882,7 @@ function linkedLayout({ path, detail, joints, scale }) {
 }
 
 function registrationMatrix(path, parent, rest, frame, local, rotation) {
-  check(path.startsWith('/env/evergreen/props/trees/groups/') && path.endsWith('_lod0.scm') &&
+  check(/^\/env\/(?:desert|evergreen|lava|redrocks|swamp|tropical|tundra)\/props\/trees\/groups\/\w+_lod0\.scm$/.test(path) &&
     parent === 0 && vector(rest).every((n,i) => n === local[i]), 'Unexpected tree frame')
   const m = vector(frame,12)
   check(m.every(x => x === Math.fround(x)), 'Invalid frame precision')

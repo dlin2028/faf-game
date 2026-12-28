@@ -80,9 +80,8 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
     if (i === 0 ? parent !== -1 : !(parent >= 0 && parent < i)) throw RangeError('Invalid parent for ' + name)
     const start = B + 108 * i
     const socketFrame = design.rootPlants && i > 0
-    if (socketFrame && (!path.startsWith('/env/evergreen/props/trees/groups/') ||
-        !path.endsWith('_lod0.scm') || bones[i].restRotation?.length !== 12))
-      throw Error('Invalid evergreen socket')
+    if (socketFrame && (!/^\/env\/(?:desert|evergreen|lava|redrocks|swamp|tropical|tundra)\/props\/trees\/groups\/\w+_lod0\.scm$/.test(path) || bones[i].restRotation?.length !== 12))
+      throw Error('Invalid tree socket')
     const inverse = socketFrame ? inverseSocket(bones[i]) : inverseBind(bones[i])
     floats(out, start, [...inverse, ...local, ...rotation])
     out.writeUInt32LE(offset, start + 92)

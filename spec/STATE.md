@@ -151,6 +151,9 @@ All previous scores hold. Split tree children still differ.
 [Sim-78](reproduction/sim-78.md) matches 26 of 54 private stock
 starts through beat 75, up from 19. The two T220 cases agree
 through 120. Two further fields still differ on 178 states.
+[Sim-79](reproduction/sim-79.md) matches all 54 private stock starts
+through beat 75 and all 20 prop scenes. Independent Atlas layouts
+still differ. The stock fields are absent from the installation.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

@@ -54,6 +54,8 @@ through the first permitted order, shot and return to rest.
 When group damage creates props, use the [registration pose](../changes/2026-12-28-tree-creation.md)
 for the callback. Apply child-root alignment afterward. Leave the
 independent standing plants on their original procedural spacing.
+Apply the [remaining group rules](../changes/2026-12-28-tree-families.md)
+when verifying the full child register.
 
 ## Maps
 
