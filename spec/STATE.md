@@ -49,6 +49,10 @@ shots. URL0107 fires one tick late and stays out of sync. T114
 retains 217 differing entries starting at beat 12. T03 and T07
 still diverge at 62. Both end early on this build. T04 techcheat
 still diverges at 399.
+[Sim-48](reproduction/sim-48.md) matches four more close attacks.
+The eight support commander recordings went from 911 to 81
+differing states. The remaining 92 entry differences all involve
+projectiles on approach. T114 and the longer runs are unchanged.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

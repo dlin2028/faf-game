@@ -227,7 +227,7 @@ export function surface(rig, lod, count, record) {
     case 'builder': armor(g); break
     default: works(g)
   }
-  turrets(g)
+  if (!g.support) turrets(g)
   fittings(g)
   return g.finish()
 }

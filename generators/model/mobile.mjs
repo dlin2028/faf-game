@@ -4,11 +4,12 @@ function runningGear(g) {
   const { block, beam, cylinder, detail, legs, bones, style } = g
   const many = legs.length > 2
   const width = many ? .65 : 1
-  for (const {hip, knee, shoe, lower} of legs) {
+  for (const {hip, knee, shoe, lower, rise = 0} of legs) {
     const h = bones[hip].p, k = bones[knee].p
     const [x,y,z] = lower
     const side = Math.sign(x)
-    const ankle = [x,y+.075,z]
+    const height = g.support && g.id === 'uel0301' ? .085 : .075
+    const ankle = [x,y+height,z]
     const sole = shoe ?? knee
     beam(h,k,.15*width,.154*width,iron,hip,.77)
     beam([h[0],h[1]-.02,h[2]+.028], k,.176*width,.155*width,style===3 ? alloy : paint,hip,.8,.25)
@@ -16,8 +17,8 @@ function runningGear(g) {
     beam([k[0],k[1]-.014,k[2]+.029],[x,.09,z+.029],.192*width,.171*width,
       style === 2 ? alloy : paint,knee,.73,.19)
     cylinder([k[0]-.111*width,k[1],k[2]],[k[0]+.111*width,k[1],k[2]],.066*width,iron,knee,1,alloy,8)
-    block([x,.033,z+.035],[.231*width,.062,many ? .184 : .343],iron,sole,.89,.16)
-    block([x,.072,z+.057],[.19*width,.071,many ? .149 : .265],paint,sole,.7,.18,[0,-.024],alloy)
+    block([x,.033+rise,z+.035],[.231*width,.062,many ? .184 : .343],iron,sole,.89,.16)
+    block([x,.072+rise,z+.057],[.19*width,.071,many ? .149 : .265],paint,sole,.7,.18,[0,-.024],alloy)
     if (!many && style===1)
       cylinder([x,.207,z+.166],[x,.117,z+.103],.086,alloy,knee,.487,paint,10)
     if (!many && style===2)
@@ -30,7 +31,7 @@ function runningGear(g) {
       cylinder([k[0]+side*.103*width,k[1],k[2]],[k[0]+side*.118*width,k[1],k[2]],
         .041*width,alloy,knee,.74,light,8)
       cylinder([k[0]-.041*side,k[1],k[2]-.04],[x-.041*side,.08,z-.071],.017,alloy,knee)
-      block([x,.089,z+(many ? .095 : .147)],[.125*width,.014,.023],light,sole,1,0)
+      block([x,.089+rise,z+(many ? .095 : .147)],[.125*width,.014,.023],light,sole,1,0)
     }
   }
 }
@@ -151,6 +152,54 @@ function longCannon(g, { shoulder, elbow, end }) {
   }
 }
 
+function supportArms(g) {
+  const { block, beam, cylinder, bones, dims, torso, id, support } = g
+  const point = slot => bones[slot].rest.map((v,k) => v/dims[k])
+  const [grip,pivot,bore,exit] = support.gun
+  const [wrist,tool,tip] = support.tool
+  if (point(exit)[0]*point(tip)[0] >= 0) throw Error('Crossed support arms on '+id)
+
+  function arm(shoulder,elbow,sleeve,end,builder) {
+    const root = point(shoulder)
+    const start = point(elbow)
+    const finish = point(end)
+    const side = Math.sign(finish[0])
+    if (root[0]*side <= 0 || start[0]*side <= 0 || finish[2] <= start[2])
+      throw Error('Invalid arm span on '+id)
+    const along = (t,x=0,y=0) => start.map((a,i) => a+(finish[i]-a)*t+[x,y,0][i])
+    const socket = [.19*side,.76,.002]
+    cylinder(socket,root,.081,iron,torso,.94,alloy)
+    shoulderPlate(g,root[0],shoulder)
+    if (shoulder !== elbow) {
+      const upper = bones[elbow].parent
+      beam(root,start,.145,.151,iron,upper,.79)
+      cylinder([start[0]-.081,start[1],start[2]],[start[0]+.081,start[1],start[2]],
+        .066,alloy,upper,1,paint,10)
+    }
+    cylinder(start,finish,.053,iron,sleeve,.89,light,10)
+    beam(along(-.033),along(.68),.191,.151,paint,elbow,.81,.19,alloy)
+    if (builder) {
+      for (const s of sides)
+        beam(along(.53,s*.078),along(1.04,s*.072),.061,.103,alloy,elbow,.65,.15,light)
+    } else {
+      cylinder(along(.82),along(.974),.071,alloy,sleeve,.88,iron,10)
+      cylinder(along(.963),finish,.039,light,sleeve)
+    }
+    beam(along(.12,0,.073),along(.58,0,.070),.068,.025,iron,elbow,.83,.18)
+    for (const t of [.22,.34,.46]) block(along(t,0,.084),[.045,.009,.018],light,elbow,1,0)
+  }
+
+  arm(grip,pivot,bore,exit,false)
+  arm(wrist,tool,tool,tip,true)
+  if (id === 'url0301') {
+    cylinder(point(10),point(16),.079,iron,16,.91,alloy)
+    for (const [base,end] of [[23,38],[24,39]]) {
+      beam(point(16),point(base),.062,.063,paint,16,.88)
+      cylinder(point(base),point(end),.033,alloy,base,.82,light,8)
+    }
+  }
+}
+
 export function mech(g) {
   const { block, beam, cylinder, bones, id, arms, torso, style, detail, seed } = g
   const head = bones.find(b => b.name === 'Head')?.i ?? torso
@@ -185,6 +234,7 @@ export function mech(g) {
         cylinder([side*.183,.778,-.17],[side*.198,.993,-.219],.017,alloy,torso,.48,light,6)
     }
   }
+  if (g.support) return supportArms(g)
   for (const arm of arms) {
     const {elbow,side,shoulder,builder,end} = arm
     if (braced && !builder) {

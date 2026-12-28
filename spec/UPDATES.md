@@ -15,6 +15,13 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-48](reproduction/sim-48.md) changes [four support commanders](changes/2026-12-28-support-commanders.md)
+and [four falls](changes/2026-12-28-walker-origins.md). Keep the
+UEF engineering pod branch, the separate weapon and tool outlets
+and the URL0301 ankle links. Use the independent leg solve and
+full-cycle bounds. Preserve the UEL0106 and URL0106 fall offsets
+relative to their new roots.
+
 [Sim-47](reproduction/sim-47.md) revises [six walkers](changes/2026-12-28-walking-weapons.md)
 with nine weapon outlets. Preserve the authored leg geometry while
 freeing the shoulders and the turret supports. Use the independent

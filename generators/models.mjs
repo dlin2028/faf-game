@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, hasWalkingSupports, hasWalkingWeapons, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
-import { walkingRigs } from './model/mounts.mjs'
+import { walkRig } from './model/mounts.mjs'
+import { supportSteps } from './model/contact.mjs'
 import { walkingSupports } from './model/stride.mjs'
 import { deployGunship, scoutDescent, surfaceGun, submarineCannon, launcherAction } from './model/deployment.mjs'
 import { landing } from './model/shuttle.mjs'
@@ -14,7 +15,7 @@ import { creationBindings } from './model/creation.mjs'
 import { rig } from './model/rig.mjs'
 import { launchControls } from './model/launch.mjs'
 import { surface } from './model/surface.mjs'
-import { animate } from './model/motion.mjs'
+import { animate, alignFall } from './model/motion.mjs'
 import { writeSCM, writeSCA } from './model/format.mjs'
 
 function table(reference, name) {
@@ -132,7 +133,7 @@ export function* designs(reference, edition = 'sim-32') {
     const id = path.split('/').at(-1).split('_lod')[0]
     const articulated = firing && main && (['ura0104','urs0201','xea0306'].includes(id) ||
       (escorts && id === 'uea0107'))
-    const layout = main && hasWalkingWeapons(edition) ? walkingRigs[id] : undefined
+    const layout = main ? walkRig(id,edition) : undefined
     const key = layout ? 'walker:' + path : articulated ? 'landing:' + path : path
     if (!families.has(key)) {
       const obs = bindings.get(path)
@@ -173,7 +174,7 @@ export function* designs(reference, edition = 'sim-32') {
     const first = clipModel(path)
     const base = family(first, 1)
     const commander = hasCommanderFrames(base.id,edition)
-    const walking = hasWalkingWeapons(edition) && walkingRigs[base.id] && /_a(walk01|001|fold01|fold)\.sca$/.test(path)
+    const walking = walkRig(base.id,edition) && /_a(walk01|001|fold01|fold)\.sca$/.test(path)
     const design = commander || walking ? attachments(base,edition) : base
     const frames = +row.frame_count
     const torso = commander || (walking && base.torso) ? controlFrames(base.id,edition).get(base.torso)
@@ -202,6 +203,8 @@ export function* designs(reference, edition = 'sim-32') {
     }
     const duration = +row.duration_seconds
     if (hasWalkingSupports(edition)) motion = walkingSupports(path,frames,duration,motion,edition)
+    if (walking && design.support) motion = supportSteps(design,motion)
+    if (hasSupportArms(edition)) motion = alignFall(path,frames,duration,motion,edition)
     yield { path, frames, duration, motion }
   }
 }

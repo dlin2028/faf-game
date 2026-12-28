@@ -302,7 +302,10 @@ const linkedParents = new Map([
     ...[20,21,22,23].flatMap(i => Array(6).fill(i)),24,25]],
   ['xss0302', [-1,0,0,0,0,0,0,0,1,2,3,4,5,6,7,0,0,0,0,8,9,10,11,12,12,13,14,14]],
   ['ual0401', [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]],
-  ['uel0301', [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]],
+  ['ual0301', [-1,0,0,0,1,2,3,3,0,4,5,6,7,11,12,0,0,0,13,14]],
+  ['uel0301', [-1,0,0,0,1,2,3,3,0,3,3,4,5,6,7,13,14,15,0,3,0,0,0,16,17]],
+  ['url0301', [-1,0,0,0,1,2,0,0,0,3,3,3,3,3,4,5,10,11,12,0,14,0,15,16,16,17,18,25,26,27,0,0,0,0,0,0,0,0,23,24,28,29]],
+  ['xsl0301', [-1,0,1,1,1,2,2,2,3,4,8,9,0,5,6,7,0,0]],
   ['url0402', [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]],
   ['xea0002', [-1,0,0,1,1,1,1,1,0,0,0,7,0,0,0,0,0,11]],
   ['xea3204', [-1,0,0,0,2,0,0,4]],
@@ -312,6 +315,33 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['ual0301', {
+    1:'Lug1', 2:'Lug2', 3:'Torso', 4:'Lug4', 5:'Lug5', 6:'Arm_Right_B01', 7:'Arm_Left_B01',
+    8:'Turbine', 9:'Leg_Left_B03', 10:'Leg_Right_B03', 11:'Arm_Right_B02', 12:'Arm_Left_B02',
+    13:'Arm_Right_B03', 14:'Arm_Left_B03', 15:'AttachPoint', 16:'Lug16', 17:'Lug17',
+    18:'Arm_Right_Build', 19:'Arm_Left_Muzzle',
+  }],
+  ['uel0301', {
+    1:'Lug1', 2:'Lug2', 3:'Torso', 4:'Lug4', 5:'Lug5', 6:'Arm_Left_B01', 7:'Arm_Right_B01',
+    8:'SAM', 9:'Head', 10:'Jetpack', 11:'Leg_Left_B03', 12:'Leg_Right_B03', 13:'Arm_Left_B02',
+    14:'Arm_Right_B02', 15:'Arm_Left_Barrel01', 16:'Arm_Right_B03', 17:'Arm_Left_Barrel02',
+    18:'AttachPoint', 19:'AttachSpecial01', 20:'Lug20', 21:'Lug21', 22:'Lug22',
+    23:'Arm_Right_Build', 24:'Arm_Left_Muzzle',
+  }],
+  ['url0301', {
+    1:'Lug1', 2:'Lug2', 3:'Torso', 4:'Lug4', 5:'Lug5', 6:'Torpedo', 7:'Turbine',
+    8:'Rez_Protocol', 9:'Power_Pack', 10:'AA_Gun', 11:'Right_Shoulder', 12:'Left_Shoulder',
+    13:'Head', 14:'Lug14', 15:'Lug15', 16:'Turret', 17:'Right_Arm01', 18:'Left_Arm02',
+    19:'Lug19', 20:'Right_Foot02', 21:'Lug21', 22:'Left_Foot02', 23:'Barrel01', 24:'Barrel02',
+    25:'Right_Arm02', 26:'Left_Elbow', 27:'Right_Elbow', 28:'Engineering_Arm', 29:'Pulse_Laser',
+    30:'Lug30', 31:'Lug31', 32:'Lug32', 33:'Lug33', 34:'Lug34', 35:'Lug35', 36:'Lug36', 37:'Lug37',
+    38:'Muzzle02', 39:'Muzzle01', 40:'Build', 41:'Laser',
+  }],
+  ['xsl0301', {
+    1:'pelvis', 2:'Torso', 3:'Left_Leg_B01', 4:'Right_Leg_B01', 5:'Left_Arm', 6:'Right_Arm',
+    7:'Back_Upgrade', 8:'Left_Leg_B02', 9:'Right_Leg_B02', 10:'Left_Foot', 11:'Right_Foot',
+    12:'Lug12', 13:'Left_Arm_Muzzle', 14:'Right_Arm_Muzzle', 15:'back_missile', 16:'Lug16', 17:'Lug17',
+  }],
   ['ual0106', {
     1:'Lug1', 2:'Turret', 3:'Lug3', 4:'Lug4', 5:'Lug5', 6:'Lug6', 7:'Lug7', 8:'AttachPoint',
     9:'Lug9', 10:'Lug10',
@@ -430,13 +460,15 @@ const linkedSelectors = new Map([
 function linkedLayout({ path, detail, joints }) {
   const id = joints[0][0].toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
-  const parents = id === 'uea0107' && joints[24]?.[0] === 'Attachpoint_Lrg_02'
+  const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
+  const parents = oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
+    : id === 'uea0107' && joints[24]?.[0] === 'Attachpoint_Lrg_02'
     ? [-1,0,0,1,1,1,1,2,2,2,2,3,4,5,6,7,8,9,10,0,0,1,1,1,1,1,2,2,11,12,15,18]
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
     joints[0][0] === (id === 'xss0302' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
-  const names = linkedSelectors.get(id)
+  const names = oldPod ? undefined : linkedSelectors.get(id)
   for (const [index,[label,parent,rest,frame,local,rotation]] of joints.entries()) {
     if (names?.[index]) check(label === names[index], 'Invalid linked selector')
     check(parent === parents[index], 'Invalid linked parent')

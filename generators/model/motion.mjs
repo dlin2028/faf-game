@@ -1,4 +1,4 @@
-import { product } from './frames.mjs'
+import { controlFrames, product } from './frames.mjs'
 
 const cycle = 2 * Math.PI
 const ease = t => t*t*(3-2*t)
@@ -14,6 +14,32 @@ function track(bone, action) {
       return [local[0]+x,local[1]+y,local[2]+z,...rotation]
     }
   }
+}
+
+const falls = new Map([
+  ['/units/uel0106/uel0106_adeath01.sca',[9,.8]],
+  ['/units/uel0106/uel0106_adeath02.sca',[9,.8]],
+  ['/units/url0106/url0106_adeath01.sca',[15,14/30]],
+  ['/units/url0106/url0106_adeath02.sca',[15,14/30]],
+])
+
+export function alignFall(path,frames,duration,motion,edition) {
+  const timing = falls.get(path)
+  if (!timing) return motion
+  const root = controlFrames(path.split('/')[2],edition).get(0)
+  const [fall] = motion
+  const start = fall?.sample(0)
+  if (frames !== timing[0] || duration !== Math.fround(timing[1]) ||
+      motion.length !== 1 || fall?.name !== root.name ||
+      ![0,0,0,1,0,0,0].every((v,i) => start[i] === v))
+    throw Error('Unexpected fall on '+path)
+  return [{
+    name:fall.name,
+    sample(t) {
+      const pose = fall.sample(t)
+      return [...root.local.map((v,i) => v+pose[i]),...product(root.rotation,pose.slice(3))]
+    },
+  }]
 }
 
 function step(upper, lower, height, length, phase) {

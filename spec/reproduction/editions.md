@@ -108,3 +108,7 @@ Follow the [sim-46 installation procedure](sim-46.md#install).
 For walking weapons use `--edition sim-47`. Apply [six models
 and nine actions](sim-47-changes.tsv) after sim-46. Keep all
 other inputs. Follow the [sim-47 installation procedure](sim-47.md#install).
+
+For support commanders use `--edition sim-48`. Apply [four models
+and eight actions](sim-48-changes.tsv) after sim-47. Keep all
+other inputs. Follow the [sim-48 installation procedure](sim-48.md#install).

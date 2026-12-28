@@ -1,7 +1,43 @@
+import { hasActiveMounts, hasWalkingWeapons, hasSupportArms } from '../../spec/inventory/edition.mjs'
+import supports from '../../spec/inventory/support-arms.json' with { type: 'json' }
 import constraints from '../../spec/inventory/active-mounts.json' with { type: 'json' }
 import walking from '../../spec/inventory/walking-weapons.json' with { type: 'json' }
 
-export const walkingRigs = {
+const supportRigs = {
+  ual0301: {
+    support:supports.ual0301,
+    vacant:[6,7,11,12,15], previous:{13:3,14:3},
+    legs:[[1,4,9],[2,5,10]], other:{8:'Turbine',9:'Leg_Left_B03',10:'Leg_Right_B03'},
+  },
+  uel0301: {
+    support:supports.uel0301,
+    vacant:[6,7,13,14,17,18], previous:{9:0,15:3,16:3,19:0,24:15},
+    legs:[[1,4,11],[2,5,12]], joints:{10:3}, other:{8:'SAM',10:'Jetpack',11:'Leg_Left_B03',12:'Leg_Right_B03'},
+  },
+  url0301: {
+    support:supports.url0301,
+    vacant:[11,12,16,17,18,24,25,26,27,38,40], previous:{10:0,13:0,23:3,28:3,29:3,39:23},
+    legs:[[1,4,20,14],[2,5,22,15]], joints:{9:3},
+    other:{6:'Torpedo',7:'Turbine',8:'Rez_Protocol',9:'Power_Pack',20:'Right_Foot02',22:'Left_Foot02'},
+  },
+  xsl0301: {
+    support:supports.xsl0301,
+    vacant:[1,15], previous:{2:0,3:0,4:0}, legs:[[3,8,10],[4,9,11]], joints:{3:1,4:1},
+    other:{3:'Left_Leg_B01',4:'Right_Leg_B01',8:'Left_Leg_B02',9:'Right_Leg_B02',10:'Left_Foot',11:'Right_Foot'},
+  },
+}
+
+export function walkRig(id,edition) {
+  if (supportRigs[id]) return hasSupportArms(edition) ? supportRigs[id] : undefined
+  if (hasWalkingWeapons(edition)) return walkingRigs[id]
+}
+
+export function mounted(id,edition) {
+  return sources[id] ? hasActiveMounts(edition) : !!walkRig(id,edition)
+}
+
+const walkingRigs = {
+  ...supportRigs,
   uel0106: {
     legs:[[3,8,12],[2,7,11]], arms:[[10,18,6],[9,17,5]],
     vacant:[5,6], previous:{5:1,6:1}, other:{11:'Leg_Right_B03',12:'Leg_Left_B03'},
@@ -27,14 +63,15 @@ const sources = {
 }
 
 function layout(id) {
-  const { frames, slots, scale } = constraints[id] ?? walking[id]
+  const { frames, slots, scale } = constraints[id] ?? walking[id] ?? supports[id]
   const unit = id === 'xsl0303' ? Math.fround(scale) : scale
   const parents = Array(slots).fill(0)
   const rig = walkingRigs[id]
   if (rig?.joints) Object.assign(parents,rig.joints)
-  for (const [hip,knee,foot] of rig?.legs ?? []) {
+  for (const [hip,knee,foot,shoe = foot] of rig?.legs ?? []) {
     parents[knee] = hip
-    parents[foot] = knee
+    parents[shoe] = knee
+    if (foot !== shoe) parents[foot] = shoe
   }
   for (const [i,parent] of frames) parents[i] = parent
   function configure(set) {

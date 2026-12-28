@@ -76,9 +76,11 @@ function kindOf(path, id, motion, builder) {
 function supports(r, articulated, layout) {
   const { id, bones, set } = r
   const chains = layout?.legs ?? legs[id] ?? []
+  if (layout?.support) r.support = layout.support
   for (let i = 0; i < chains.length; ++i) {
     const [hip, knee, contact, shoe = contact] = chains[i]
-    const sign = i % 2 ? 1 : -1
+    const foot = r.support?.feet[i]
+    const sign = foot ? Math.sign(foot[0]) : i % 2 ? 1 : -1
     const row = Math.floor(i / 2)
     const wide = chains.length > 2
     const z = wide ? .55 * (.5 - row / (chains.length / 2 - 1)) : -.035
@@ -88,9 +90,19 @@ function supports(r, articulated, layout) {
     const joint = [sign * (wide ? .35 : .19), wide ? .39 : .227, z + (wide ? .057 : .128)]
     set(hip, 'hip', upper)
     set(knee, 'knee', joint, hip)
-    if (shoe) set(shoe, 'shoe', lower, knee)
-    if (contact !== shoe) set(contact, 'contact', lower, shoe)
-    r.legs.push({ hip, knee, shoe, phase, lower })
+    if (foot) {
+      const point = foot.slice(0,3).map((v,k) => v / r.support.scale / r.dims[k])
+      const rise = Math.max(0,foot[1]-foot[3]) / r.support.scale / r.dims[1]
+      const sole = [point[0],lower[1]+rise,point[2]]
+      const ankle = contact === shoe ? point : [sole[0],sole[1]+.075,sole[2]]
+      set(shoe,'shoe',ankle,knee)
+      if (contact !== shoe) set(contact,'contact',point,shoe)
+      r.legs.push({hip,knee,shoe,contact,phase,lower:sole,rise})
+    } else {
+      if (shoe) set(shoe, 'shoe', lower, knee)
+      if (contact !== shoe) set(contact, 'contact', lower, shoe)
+      r.legs.push({ hip, knee, shoe, phase, lower })
+    }
   }
   const pivot = bones.findIndex(b => b.name === 'Torso')
   r.torso = pivot > 0 ? pivot : 0

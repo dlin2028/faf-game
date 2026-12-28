@@ -1,4 +1,4 @@
-import { hasNavalTargets, hasActiveMounts, hasWalkingWeapons } from '../../spec/inventory/edition.mjs'
+import { hasNavalTargets, hasActiveMounts } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
@@ -8,7 +8,7 @@ import { flightWeapons, targetedCarrier } from './flight.mjs'
 import { gateLaunch } from './gate.mjs'
 import { commanders } from './commanders.mjs'
 import { defenses, sites, prepareDefense, checkDefense } from './defense.mjs'
-import { mounts, checkMounts, walkingRigs } from './mounts.mjs'
+import { mounts, checkMounts, mounted, walkRig } from './mounts.mjs'
 
 const round = Math.fround
 const identity = [1,0,0,0]
@@ -144,7 +144,6 @@ const layouts = new Map([
   ['urb0304',gateLaunch],
   ...submarines,
   ...defenses,
-  ...mounts,
   ['xes0307', [destroyer, [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]]],
   ['ual0401', [headBeam, [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]]],
   ['url0402', [centerBeam, [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]]],
@@ -160,6 +159,7 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
+  if (mounted(id,edition)) return mounts.get(id)
   if (id === 'uaa0310' && hasNavalTargets(edition)) return targetedCarrier
   return id === 'uea0107' && usesEscorts(edition) ? shuttle : layouts.get(id)
 }
@@ -199,15 +199,14 @@ export function attachments(design, edition = 'sim-38') {
   const harbor = edition === 'sim-39' || usesEscorts(edition)
   if (harbor && /^\/env\/tundra\/props\/trees\/tund_pine01_s[123]_lod0\.scm$/.test(path))
     return splitPine(design)
-  if (!layouts.has(id) || path !== modelPath(id)) return design
+  const armed = mounted(id,edition)
+  if ((!layouts.has(id) && !armed) || path !== modelPath(id)) return design
   if (firingLayouts.has(id) && !harbor) return design
   if (escorts.has(id) && !usesEscorts(edition)) return design
   if (flightWeapons.has(id) && !usesFlightWeapons(edition)) return design
   const commander = commanders.has(id)
   if ((id === 'urb0304' || commander) && !usesCommanderWeapons(edition)) return design
-  const armed = mounts.has(id)
-  if (armed && !hasActiveMounts(edition)) return design
-  if (walkingRigs[id] && !hasWalkingWeapons(edition)) return design
+  const walker = walkRig(id,edition)
   const defense = defenses.has(id)
   if (defense) {
     if (!hasActiveMounts(edition) && (edition !== 'sim-44' || sites.has(id))) return design
@@ -242,9 +241,11 @@ export function attachments(design, edition = 'sim-38') {
     const bone = { ...original, ...placed }
     if (id === 'ues0302' && [7,9,38,39,40].includes(bone.i))
       reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
-    if ((id === 'urb0304' || submarine || defense || armed) && !placed &&
-        (!walkingRigs[id] || original.parent === 0)) reparent(bone,bones[0])
-    if (commander && !placed && frames.has(bone.parent)) {
+    if (walker?.support && original.role === 'hip') {
+      reparent(bone,bones[mounts.get(id)[1][bone.i]])
+    } else if ((id === 'urb0304' || submarine || defense || armed) && !placed &&
+        (!walker || original.parent === 0)) reparent(bone,bones[0])
+    if ((commander || (walker && bone.parent !== 0)) && !placed && frames.has(bone.parent)) {
       bone.rotation = pitch(original.pitch ?? 0)
       reparent(bone,bones[bone.parent])
     }
@@ -268,7 +269,7 @@ export function checkFrames({ id, path, bones, edition }, count) {
   const slots = controlFrames(id,edition)
   if (submarines.has(id)) checkSubmarine({id,bones},slots,true)
   if (defenses.has(id)) checkDefense({id,bones},slots)
-  if (mounts.has(id)) checkMounts({id,bones},slots,true)
+  if (mounted(id,edition)) checkMounts({id,bones},slots,true)
   if (id === 'uaa0310') checkBerths(bones)
   for (const [i,b] of bones.entries()) {
     const spec = slots.get(i)
