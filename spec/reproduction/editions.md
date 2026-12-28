@@ -204,3 +204,6 @@ after sim-72. Keep the actions and registration order.
 
 For [sim-74](sim-74.md#install) apply the [thirteen action changes](sim-74-changes.tsv)
 after sim-73. Keep the model files and registration order.
+
+For [sim-75](sim-75.md#install) apply the [ten changes](sim-75-changes.tsv)
+after sim-74. Replace two walks and eight detail-zero models.

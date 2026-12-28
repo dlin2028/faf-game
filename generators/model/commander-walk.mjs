@@ -110,13 +110,14 @@ export function commanderWalk(design,path,frames,duration) {
   const transfer = id === 'url0001' && hasCommanderTurn(design.edition) ? loadedTurn : style.transfer
   const result = sampleJoints(bones,t => {
     const j = skeleton(bones,scale,controls?.(t))
-    const a = (t-.25)*Math.PI*2
+    const phase = t === 1 ? 0 : t
+    const a = (phase-.25)*Math.PI*2
     const s = Math.sin(a), c = Math.cos(a)
-    const body = transfer ? transfer(t*Math.PI*2) : [s,c,Math.sin(2*a),Math.cos(2*a)]
+    const body = transfer ? transfer(phase*Math.PI*2) : [s,c,Math.sin(2*a),Math.cos(2*a)]
     style.pose(j,...body)
     for (const [i,path] of legs.entries()) step(j,path,i,style,s,c)
     return j.keys
-  },true)
+  },!controls)
   if (result.length !== bindings.length || bindings.some((n,i) => result[i].name !== bones[n].name))
     throw Error('Invalid commander bindings on '+id)
   return result

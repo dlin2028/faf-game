@@ -253,6 +253,11 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['ueb2101',[-1,0,1,2]],
+  ['ueb2104',[-1,0,0,1,3,3]],
+  ['uea0102',[-1,0,0,0,0,0]],
+  ['uel0103',[-1,0,1,2,0,0,0,3]],
+  ['uel0104',[-1,0,1,0,0,0,2,2]],
   ['uel0101',[-1,0,1,0,0,2]],
   ['uel0201',[-1,0,1,0,0,0,2]],
   ['uab2301', [-1,0,0,0,0,0,0,3,0,7,9,0,10,0,12]],
@@ -351,6 +356,12 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uel0202',{1:'Turret',2:'Turret_Barrel',3:'Exhaust_Left',4:'Exhaust_Right',5:'AttachPoint',6:'Turret_Muzzle_01',7:'Turret_Muzzle_02'}],
+  ['ueb2101',{1:'Turret',2:'Turret_Barrel',3:'Turret_Muzzle'}],
+  ['ueb2104',{1:'Turret',2:'Floatation',3:'Turret_Barrel',4:'Turret_Muzzle_01',5:'Turret_Muzzle_02'}],
+  ['uea0102',{1:'Exhaust_Right01',2:'Exhaust_Right',3:'Right_Contrail',4:'Left_Contrail',5:'Muzzle'}],
+  ['uel0103',{1:'Turret',2:'Turret_Barrel',3:'Turret_Barrel_Recoil',4:'AttachPoint',5:'Exhaust_Right',6:'Exhaust_Left',7:'Turret_Muzzle'}],
+  ['uel0104',{1:'Turret',2:'Turret_Barrel',3:'Exhaust_Right',4:'Exhaust_Left',5:'AttachPoint',6:'Turret_Muzzle_01',7:'Turret_Muzzle_02'}],
   ['uel0101',{1:'Turret',2:'Turret_Barrel',3:'AttachPoint',4:'Exhaust',5:'Turret_Muzzle'}],
   ['uel0201',{1:'Turret',2:'Turret_Barrel',3:'Exhaust_Left',4:'Exhaust_Right',5:'AttachPoint',6:'Turret_Muzzle'}],
   ['uab2301', { 1:'Floatation', 3:'Turret', 7:'Turret_Pivot', 9:'Turret_Barrel',
@@ -863,6 +874,8 @@ export function encodeMesh(mesh) {
   }
   const { vertices, indices, palette } = tessellate(mesh)
   const reserved = linked && {
+    UEL0202:[3,4,5,6,7], UEB2101:[3], UEB2104:[2,4,5],
+    UEA0102:[1,2,3,4], UEL0103:[4,5,6,7], UEL0104:[3,4,5,6,7],
     UEL0101:[3,4,5], UEL0201:[3,4,5,6],
     UAB2301:[14], URB2301:[7,8,9], UAB2303:[11], UEB2303:[4,5,6],
     URB2303:[4], UEB2302:[5], URB2302:[4,5,6], UEB2401:[6,7,8,9,10],

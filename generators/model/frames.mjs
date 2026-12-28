@@ -1,6 +1,9 @@
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
 import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
-import { hasVehicleMounts, hasWaterline } from '../../spec/inventory/edition.mjs'
+import heavyTank from '../../spec/inventory/paired-tank.json' with { type:'json' }
+import emplacements from '../../spec/inventory/uef-emplacements.json' with { type:'json' }
+import launches from '../../spec/inventory/air-and-artillery.json' with { type:'json' }
+import { hasTargetMotion, hasVehicleMounts, hasWaterline } from '../../spec/inventory/edition.mjs'
 import builder from '../../spec/inventory/uel0208-engineer.json' with { type: 'json' }
 import { hasNavalTargets, hasActiveMounts, hasEngineerArm } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
@@ -149,13 +152,21 @@ function buildArm(set) {
     set(slot,parent,name,point.map(x => x/builder.scale),rotation)
 }
 
+const staticMounts = { ...vehicles, ...launches, ...emplacements, ...heavyTank }
+const hullHeights = { uel0101:4.2, uel0201:5.1, uel0103:4.9, uel0104:5.35, uel0202:4.9 }
+
 function vehicleMount(id) {
   return set => {
-    for (const row of vehicles[id]) set(...row)
+    for (const row of staticMounts[id]) set(...row)
   }
 }
 
 const layouts = new Map([
+  ['ueb2101',[vehicleMount('ueb2101'),[-1,0,1,2]]],
+  ['ueb2104',[vehicleMount('ueb2104'),[-1,0,0,1,3,3]]],
+  ['uea0102',[vehicleMount('uea0102'),[-1,0,0,0,0,0]]],
+  ['uel0103',[vehicleMount('uel0103'),[-1,0,1,2,0,0,0,3]]],
+  ['uel0104',[vehicleMount('uel0104'),[-1,0,1,0,0,0,2,2]]],
   ['uel0101',[vehicleMount('uel0101'),[-1,0,1,0,0,2]]],
   ['uel0201',[vehicleMount('uel0201'),[-1,0,1,0,0,0,2]]],
   ['uel0208', [buildArm, [-1,0,0,0,2,4,5,0,0,0,0,0,0,6,6]]],
@@ -181,6 +192,8 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
+  if (Object.hasOwn(heavyTank,id) && hasTargetMotion(edition))
+    return [vehicleMount(id),firingLayouts.get(id)[1]]
   const gun = gunLayout(id,edition)
   if (gun) return gun
   const controls = walkingControls(id,edition)
@@ -242,6 +255,7 @@ export function attachments(design, edition = 'sim-38') {
   const walking = walkingControls(id,edition)
   const bay = bayLayout(id,edition)
   if ((!layouts.has(id) && !armed && !walking && !bay && !gun) || path !== modelPath(id)) return design
+  if ((Object.hasOwn(launches,id) || Object.hasOwn(emplacements,id)) && !hasTargetMotion(edition)) return design
   if (Object.hasOwn(vehicles,id) && !hasVehicleMounts(edition)) return design
   if (id === 'uel0208' && !hasEngineerArm(edition)) return design
   if (firingLayouts.has(id) && !harbor) return design
@@ -303,7 +317,8 @@ export function attachments(design, edition = 'sim-38') {
     bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
   }
   const platform = line[id] ?? cybran[id] ?? walking
-  const dims = Object.hasOwn(vehicles,id) ? [design.dims[0],id === 'uel0101' ? 4.2 : 5.1,design.dims[2]] :
+  const height = Object.hasOwn(heavyTank,id) && !hasTargetMotion(edition) ? undefined : hullHeights[id]
+  const dims = height ? [design.dims[0],height,design.dims[2]] :
     platform ? Array(3).fill(1/platform.scale) : design.dims
   return { ...design, bones, dims, linked: true, edition }
 }

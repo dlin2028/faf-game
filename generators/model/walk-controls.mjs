@@ -1,4 +1,4 @@
-import { hasMeasuredWalk, hasMobileAim } from '../../spec/inventory/edition.mjs'
+import { hasMeasuredWalk, hasMobileAim, hasTargetMotion } from '../../spec/inventory/edition.mjs'
 import head from '../../spec/v2/actions/ual0401.json' with { type:'json' }
 import pod from '../../spec/v2/actions/uel0301.json' with { type:'json' }
 import turret from '../../spec/v2/actions/url0001.json' with { type:'json' }
@@ -18,6 +18,8 @@ import reacton from '../../spec/v2/actions/ual0301.json' with { type:'json' }
 import plasma from '../../spec/v2/actions/uel0301-gun.json' with { type:'json' }
 import disintegrator from '../../spec/v2/actions/url0301.json' with { type:'json' }
 import cannon from '../../spec/v2/actions/xsl0301.json' with { type:'json' }
+import uefTargets from '../../spec/v2/actions/uel0001-targets.json' with { type:'json' }
+import cybranTargets from '../../spec/v2/actions/url0001-targets.json' with { type:'json' }
 
 const walks = new Map([
   ['ual0401',{action:head, target:5}],
@@ -40,21 +42,32 @@ const weaponWalks = new Map([
   ['url0301',[{action:disintegrator,target:41}]],
   ['xsl0301',[{action:cannon,target:14}]],
 ])
+const targetPoints = new Map([
+  ['uel0001',{action:uefTargets,target:[4,6,5,1,3,2]}],
+  ['url0001',{action:cybranTargets,target:[5,2,10,6,9,13,16],inherited:[9]}],
+])
 const f = Math.fround
 
-function addPath(active,{id,bones},path,frames,duration,scale,branch) {
+function addPath(active,parents,{id,bones},path,frames,duration,scale,branch) {
   const {action,target,inherited=[],start=-1} = branch
   if (start >= 0 && !active.has(start)) throw Error('Missing shared walk slot on '+id)
-  if (action.unit !== id || action.slot !== target || path !== action.clip ||
+  const tree = Array.isArray(target)
+  const endpoints = tree ? target : [target]
+  const match = tree ? Array.isArray(action.slot) && target.length === action.slot.length &&
+    target.every((n,i) => n === action.slot[i]) : target === action.slot
+  if (action.unit !== id || !match || path !== action.clip ||
       frames !== action.frames || duration !== f(action.duration) || f(scale) !== f(action.scale))
     throw Error('Unexpected walk parameters on '+id)
   let prior = start
   for (const {slot,parent,name,rest,channels} of action.controls) {
     const bone = bones[slot]
-    if (!Number.isInteger(slot) || active.has(slot) || slot <= prior || parent !== prior || bone?.name !== name || bone.parent !== parent ||
+    const linked = tree ? parent === -1 || parents.has(parent) : parent === prior
+    if (!Number.isInteger(slot) || parents.has(slot) || slot <= parent || !linked ||
+        bone?.name !== name || bone.parent !== parent ||
         rest.length !== 7 || !rest.every(Number.isFinite) ||
         ![...bone.local,...bone.rotation].every((x,i) => Object.is(f(x),f(rest[i]))))
       throw Error('Invalid walk attachment on '+id+' at '+slot)
+    parents.set(slot,parent)
     prior = slot
     if (inherited.includes(slot) !== (channels === null)) throw Error('Wrong walk binding on '+id+' at '+slot)
     if (channels === null) continue
@@ -63,7 +76,16 @@ function addPath(active,{id,bones},path,frames,duration,scale,branch) {
       throw Error('Invalid walk sample count on '+id+' at '+slot)
     active.set(slot,channels)
   }
-  if (prior !== action.slot) throw Error('Incomplete walk path on '+id)
+  const used = new Set()
+  for (let slot of endpoints) {
+    while (slot !== -1 && !used.has(slot)) {
+      if (!parents.has(slot)) throw Error('Incomplete walk path on '+id)
+      used.add(slot)
+      slot = parents.get(slot)
+    }
+  }
+  if (action.controls.some(c => !used.has(c.slot)) || (!tree && prior !== target))
+    throw Error('Unrelated walk control on '+id)
 }
 
 export function walkControls(design,path,frames,duration,scale) {
@@ -71,9 +93,10 @@ export function walkControls(design,path,frames,duration,scale) {
   if (!hasMeasuredWalk(edition)) return
   const branches = walks.has(id) ? [walks.get(id)] : []
   if (hasMobileAim(edition) && weaponWalks.has(id)) branches.push(...weaponWalks.get(id))
+  if (hasTargetMotion(edition) && targetPoints.has(id)) branches.push(targetPoints.get(id))
   if (!branches.length) return
-  const active = new Map()
-  for (const branch of branches) addPath(active,design,path,frames,duration,scale,branch)
+  const active = new Map(), parents = new Map()
+  for (const branch of branches) addPath(active,parents,design,path,frames,duration,scale,branch)
   const samples = Array.from({length:frames},(_,i) => {
     const pose = new Map()
     for (const [slot,channels] of active) {

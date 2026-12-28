@@ -55,6 +55,7 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
   if (linked) checkFrames(design, count)
   const reserved = linked && Object.hasOwn(batteries,design.id) &&
     bones.map(b => /Muzzle|^Exhaust_|^Target/.test(b.name))
+  const vehicle = linked && ['uel0101','uel0201','uel0104','uel0202'].includes(design.id)
   const socket = linked && (design.id === 'xsl0001' ? 19 : design.id === 'uel0001' ? 22 : -1)
   const pivot = linked && design.id === 'xes0307' ? -33.458824157714844 : rearPivot(path, bones, count)
   const names = encodeNames(bones.slice(0, count).map(b => b.name))
@@ -85,7 +86,11 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
   for (let i = 0, at = V; i < vertices.length; i += 17, at += 68) {
     const bone = vertices[i + 16]
     if (!(Number.isInteger(bone) && bone >= 0 && bone < skin)) throw RangeError('Vertex outside bone palette')
-    if (linked && (design.id === 'uel0101' || design.id === 'uel0201') && bone > 2) throw RangeError('Weighted vehicle selector')
+    if (linked && ((design.id === 'ueb2101' && bone === 3) ||
+        (design.id === 'ueb2104' && (bone === 2 || bone > 3)))) throw RangeError('Weighted battery selector')
+    if (linked && design.id === 'uea0102' && bone !== 0 && bone !== 5) throw RangeError('Weighted exhaust or trail')
+    if (linked && design.id === 'uel0103' && bone > 3) throw RangeError('Weighted artillery selector')
+    if (vehicle && bone > 2) throw RangeError('Weighted vehicle selector')
     if (reserved && reserved[bone]) throw RangeError('Weighted gun selector')
     if (bone === socket) throw RangeError('Weighted missile socket')
     if (linked && design.id === 'xrl0302' && bone === 10) throw RangeError('Weighted passenger socket')

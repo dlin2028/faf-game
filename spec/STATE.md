@@ -138,6 +138,9 @@ than on sim-72 and T07 ends earlier. Short scores hold.
 [Sim-74](reproduction/sim-74.md) updates thirteen weapon paths.
 Combat rises to 78 of 94. T03 and T07 first differ at 3,356
 and 3,278. T03 ends early. T07 lacks the expected game end.
+[Sim-75](reproduction/sim-75.md) matches all 6,428 T07 states
+and 129 checks through game end on Relay Plain. T03 still
+differs at 7,702 on a private stock map. The other scores hold.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

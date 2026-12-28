@@ -1,4 +1,5 @@
 import rigs from '../../spec/inventory/commander-movement.json' with { type: 'json' }
+import { hasTargetMotion } from '../../spec/inventory/edition.mjs'
 import { paint, alloy, iron, light, sides } from './forge.mjs'
 import { add, sub, mul } from './joints.mjs'
 
@@ -12,7 +13,7 @@ function bearing({cylinder},p,slot,r) {
   cylinder(at(.98),at(1.16),.67*r,paint,slot,.84,iron,12)
 }
 
-function boot({id,at,block,beam,cylinder},ankle,contact,w) {
+function boot({id,edition,detail,at,block,beam,cylinder},ankle,contact,w) {
   const a = at(ankle)
   const floor = at(contact)[1]+(id === 'url0001' ? .028 : .012)
   const p = [a[0],floor,a[2]]
@@ -25,15 +26,18 @@ function boot({id,at,block,beam,cylinder},ankle,contact,w) {
     return
   }
   const heavy = id === 'uel0001'
-  block(atHeight(.036,.035),[w,.072,heavy ? .43 : .29],iron,ankle,.9,.21)
+  const targeted = detail && hasTargetMotion(edition)
+  const trim = targeted && heavy ? (ankle === 13 ? .017 : .01) : 0
+  block(atHeight(.036+trim/2,.035),[w,.072-trim,heavy ? .43 : .29],iron,ankle,.9,.21)
   block(atHeight(depth*.54+.025,.012),[w*.93,depth,.262],paint,ankle,.56,.28,[0,-.043],alloy)
   if (heavy) {
     block(atHeight(.089,.143),[w*.91,.079,.203],alloy,ankle,.91,.12,[0,-.051],paint)
     for (const z of [.066,.122,.178])
       block(atHeight(.13,z),[w*.63,.016,.026],iron,ankle,.92,.16)
   } else {
+    const tip = targeted && id === 'url0001' && ankle === 16 ? .053 : .03
     for (const s of sides)
-      beam(shift(p,s*w*.21,.085,.039),shift(p,s*w*.38,.03,.316),
+      beam(shift(p,s*w*.21,.085,.039),shift(p,s*w*.38,tip,.316),
         w*.48,.095,alloy,ankle,.39,.29,iron)
   }
 }
