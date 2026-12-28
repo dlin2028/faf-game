@@ -15,6 +15,12 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-67](reproduction/sim-67.md) uses [bounded travel](changes/2026-12-28-passenger-travel.md)
+on five passengers. UEL0301 matches all 421 states. The ten
+boarding tests recover 1,514 states and 32 checks. URL0001
+recovers 167 passenger entries but every check after 0 still
+differs on that ride.
+
 [Sim-66](reproduction/sim-66.md) corrects the [UEL0106 lift](changes/2026-12-28-bounded-lift.md).
 The pickup recovers 362 states and seven checks. Only beats
 56 through 58 differ. Both feet clear the ground throughout.

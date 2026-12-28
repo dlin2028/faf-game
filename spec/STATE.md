@@ -110,6 +110,9 @@ down from 55. All five checks agree.
 [Sim-66](reproduction/sim-66.md) keeps UEL0106 within its
 boarding limits. Three states differ during pickup, down from
 365. Transit, release and all nine checks match.
+[Sim-67](reproduction/sim-67.md) corrects five other passenger
+lifts. UEL0301 agrees throughout. Thirty-one of 42 rides are
+exact. The ten boarding tests regain 1,681 ordered entries.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

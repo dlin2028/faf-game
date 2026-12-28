@@ -176,3 +176,6 @@ after sim-64. Follow the [sim-65 installation procedure](sim-65.md#install).
 
 For the UEL0106 lift apply [one replacement](sim-66-changes.tsv)
 after sim-65. Follow the [sim-66 installation procedure](sim-66.md#install).
+
+For passenger travel apply [nine replacements](sim-67-changes.tsv)
+after sim-66. Follow the [sim-67 installation procedure](sim-67.md#install).

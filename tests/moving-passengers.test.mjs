@@ -69,10 +69,22 @@ function checkBend(bind,tucked,[hip,knee,foot]) {
   if (foot !== undefined) assert.ok(angle(tucked,knee,foot) < angle(bind,knee,foot))
 }
 
-for (const [id,spec] of Object.entries(passengers)) {
+const lifted = new Map()
+for (const entry of designs(source,'sim-67')) {
+  const id = entry.path.split('/')[2]
+  if (passengers[id]?.lift) lifted.set(entry.path,entry)
+}
+
+const variants = Object.entries(passengers).flatMap(([id,spec]) => {
+  const versions = [{ id,spec,files,label:id }]
+  if (spec.lift) versions.push({ id,spec,files:lifted,label:id+' sim-67',limits:spec.lift })
+  return versions
+})
+
+for (const { id,spec,files:models,label:unitLabel,limits } of variants) {
   const { attachment,point,scale,slots,fold,release } = spec
   const prefix = '/units/'+id+'/'+id+'_'
-  const { design,lod,count } = files.get(prefix+'lod0.scm')
+  const { design,lod,count } = models.get(prefix+'lod0.scm')
   const { bones } = design
   const joints = bones.map(b => [b.name,b.parent,b.rest,b.restRotation,b.local,b.rotation])
   const parts = []
@@ -83,7 +95,7 @@ for (const [id,spec] of Object.entries(passengers)) {
   for (let j=0;j<vertices.length;j+=17)
     skin[vertices[j+16]].push(...vertices.slice(j,j+17))
 
-  test(id+' keeps its transport socket separate from the visible mesh', () => {
+  test(unitLabel+' keeps its transport socket separate from the visible mesh', () => {
     assert.equal(count,slots)
     assert.equal(bones.findIndex(b => b.name === 'AttachPoint'),attachment)
     assert.equal(skin[attachment].length,0)
@@ -105,15 +117,15 @@ for (const [id,spec] of Object.entries(passengers)) {
   const raised = []
   for (const [action,specification] of [['afold',fold],['aunfold',release]]) {
     const path = prefix+action+'.sca'
-    assert.equal(files.has(path),!!specification)
+    assert.equal(models.has(path),!!specification)
     if (!specification) continue
-    const { frames,duration,motion } = files.get(path)
+    const { frames,duration,motion } = models.get(path)
     const tracks = motion.map(({ name,sample }) => [name,
       Array.from({ length:frames },(_,i) => sample(i/(frames-1)))])
     const clip = { path,frames,duration,tracks }
     const poses = decoded(clip)
     const { controls,updates,misses = [] } = specification
-    const label = id+' '+action
+    const label = unitLabel+' '+action
     const tuck = action === 'afold' ? frames-1 : 0
     raised.push(poses)
 
@@ -145,6 +157,27 @@ for (const [id,spec] of Object.entries(passengers)) {
       assert.deepEqual(bound,Object.keys(controls).map(Number))
     })
 
+    if (limits) test(label+' respects the passenger travel limits and the common fold duration', () => {
+      const root = poses.get(bones[0].name)
+      const ascending = action === 'afold'
+      const [bottom,top] = limits.height
+      const low = ascending ? bottom : limits.lower
+      assert.ok(low < top)
+      assert.equal(root[0][1],ascending ? low : top)
+      assert.equal(root.at(-1)[1],ascending ? top : low)
+      for (const [k,point] of root.entries()) {
+        if (k === 0) continue
+        if (!ascending) assert.ok(point[1] < root[k-1][1])
+        else if (5*k < frames-1) assert.ok(point[1] > root[k-1][1])
+        else assert.equal(point[1],top)
+        if (!limits.depth) continue
+        const [out,inside] = !ascending && limits.returnDepth ? limits.returnDepth : limits.depth
+        assert.ok(point[2] >= Math.min(out,inside) && point[2] <= Math.max(out,inside))
+        const error = (point[2]-out)/(inside-out)-(point[1]-low)/(top-low)
+        assert.ok(Math.abs(error) < 1e-6)
+      }
+    })
+
     test(label+' bends the knees back and clears level ground', () => {
       for (let step=0;step<=2*(frames-1);step++) {
         const samples = step%2 ? between(poses,step/2) : poses
@@ -166,11 +199,19 @@ for (const [id,spec] of Object.entries(passengers)) {
   }
 
   const lift = { drl0204:1,ual0001:0,ual0301:0,uel0001:0,url0001:0,xsl0301:1 }[id]
-  if (lift !== undefined) test(id+' uses a common carrying height for shared lifts', () => {
+  if (lift !== undefined) test(unitLabel+' uses a common carrying height for shared lifts', () => {
     const { name,local } = bones[lift]
     const height = raised[0].get(name).at(-1)[1]
     assert.equal(height,raised[1].get(name)[0][1])
     assert.ok(height > local[1])
+    if (limits) {
+      assert.equal(height,limits.height[1])
+      if (limits.returnDepth) {
+        assert.equal(raised[0].get(name).at(-1)[2],limits.depth[1])
+        assert.equal(raised[1].get(name)[0][2],limits.returnDepth[1])
+      } else assert.deepEqual(raised[0].get(name).at(-1),raised[1].get(name)[0])
+      return
+    }
     for (const action of [fold,release]) {
       const [mean,span] = action.controls[lift].translation
       assert.ok(height <= Math.fround(local[1]+mean[1]+span[1]))

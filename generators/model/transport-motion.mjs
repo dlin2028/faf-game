@@ -1,4 +1,5 @@
 import controls from '../../spec/inventory/transport-motion.json' with { type:'json' }
+import { hasCarrierLift } from '../../spec/inventory/edition.mjs'
 import { checkFrames, product } from './frames.mjs'
 import { length, mul, sub, swing, turn, skeleton, sampleJoints } from './joints.mjs'
 import { walkRig } from './mounts.mjs'
@@ -17,6 +18,16 @@ function stowedHeight({ fold,release,scale },i) {
   const b = release?.controls[i]?.translation
   if (!a || !b || Math.min(a[1][1],b[1][1])*scale < .001) return
   return Math.min(a[0][1]+a[1][1],b[0][1]+b[1][1])
+}
+
+function liftRoot({ height,lower,depth,returnDepth },release,t) {
+  const u = release ? 1-t : Math.min(1,5*t)
+  const s = u*u*(3-2*u)
+  const low = release ? lower : height[0]
+  const y = low+(height[1]-low)*s
+  const travel = release && returnDepth ? returnDepth : depth
+  const z = travel && (travel[0]+(travel[1]-travel[0])*s)
+  return [y,z]
 }
 
 function passengerPose({ local,rotation },{ correction,translation,angles },s,stowed) {
@@ -97,6 +108,11 @@ export function transportMotion(design,path,frames,duration) {
     const pose = new Map()
     for (const [index,values,stowed] of channels) {
       const key = passengerPose(bones[index],values,2*fraction-1,stowed)
+      if (index === 0 && setting.lift && hasCarrierLift(edition)) {
+        const [y,z] = liftRoot(setting.lift,release,t)
+        key[1] = y
+        if (z !== undefined) key[2] = z
+      }
       moved[index] = { ...bones[index],local:key.slice(0,3),rotation:key.slice(3) }
       pose.set(index,key)
     }
