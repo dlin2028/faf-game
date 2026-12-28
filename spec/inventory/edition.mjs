@@ -57,8 +57,12 @@ export const expected = {
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
+export function hasAirSeaFire(name) {
+  return name === 'sim-82'
+}
+
 export function hasFiringPaths(name) {
-  return name === 'sim-81'
+  return name === 'sim-81' || hasAirSeaFire(name)
 }
 
 export function hasStructureUpgrades(name) {
@@ -234,7 +238,7 @@ export function clipTables(name) {
 }
 
 export function hasCreationBindings(name) {
-  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72', 'sim-73', 'sim-74', 'sim-75', 'sim-76', 'sim-77', 'sim-78', 'sim-79', 'sim-80', 'sim-81'].includes(name)
+  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72', 'sim-73', 'sim-74', 'sim-75', 'sim-76', 'sim-77', 'sim-78', 'sim-79', 'sim-80', 'sim-81', 'sim-82'].includes(name)
 }
 
 export function profile(name = 'sim-32') {
@@ -244,6 +248,14 @@ export function profile(name = 'sim-32') {
     desktop: [...desktop, ['D11', 5, 19, 2]],
     expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
     sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
+  }
+  if (hasAirSeaFire(name)) {
+    const parent = profile('sim-81')
+    return {
+      ...parent, name,
+      expected: { ...parent.expected, scm: { load: 563, stat: 874 } },
+      sha256: '771769949b22aeaf21ad53d3b8738a66b9fbefdcbd9fab895ad0d76814ef6c76',
+    }
   }
   if (hasFiringPaths(name)) {
     const parent = profile('sim-80')
@@ -333,7 +345,7 @@ export function profile(name = 'sim-32') {
       sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
     }
   }
-  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53, sim-54, sim-55, sim-56, sim-57, sim-58, sim-59, sim-60, sim-61, sim-62, sim-63, sim-64, sim-65, sim-66, sim-67, sim-68, sim-69, sim-70, sim-71, sim-72, sim-73, sim-74, sim-75, sim-76, sim-77, sim-78, sim-79, sim-80 or sim-81')
+  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53, sim-54, sim-55, sim-56, sim-57, sim-58, sim-59, sim-60, sim-61, sim-62, sim-63, sim-64, sim-65, sim-66, sim-67, sim-68, sim-69, sim-70, sim-71, sim-72, sim-73, sim-74, sim-75, sim-76, sim-77, sim-78, sim-79, sim-80, sim-81 or sim-82')
 }
 
 export function selection(input) {

@@ -130,6 +130,13 @@ including seven from T16. Recompute the groups on the installed
 edition. The 152 remaining named differences span 82 models.
 T16 used 34 of those paths. Both numeric differences remain.
 
+[Sim-82](../reproduction/sim-82.md) resolves another 36 named
+paths. The 94 T16 and 35 T03/T07 signatures all use matching
+paths. There are 116 remaining named differences across 66
+models, plus the same two numeric differences. The installed
+audit groups these into 91 rows. Fourteen further recordings
+exposed 12 failures. The earliest is XSB2301 at beat 5.
+
 ## Map coverage
 
 The review verified the identities of 216 primary files on 54

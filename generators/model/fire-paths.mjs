@@ -1,7 +1,27 @@
 import { readFileSync } from 'node:fs'
-import { hasFiringPaths } from '../../spec/inventory/edition.mjs'
+import { hasFiringPaths, hasAirSeaFire } from '../../spec/inventory/edition.mjs'
+
+const airSea = new Map([
+  ['uaa0102', [5, [0,1,2]]],
+  ['uaa0103', [6, [0]]],
+  ['uas0102', [6, [0,1,2,5]]],
+  ['uea0103', [4, [0,3]]],
+  ['ueb2204', [8, [0,1,3,4,5,6,7]]],
+  ['ues0203', [13, [0,2,3,4,5,12]]],
+  ['ura0102', [4, [0,1,3]]],
+  ['ura0103', [11, [0,2,3,4,6,7,8]]],
+  ['urs0103', [16, [0,1,2,6,7,8,12,13,14,15]]],
+  ['urs0203', [7, [0,1,2,4,5,6]]],
+  ['xra0105', [2, [0,1]]],
+  ['xsa0102', [4, [0,2]]],
+  ['xsa0103', [4, [0,2]]],
+  ['xsl0103', [5, [0,1,2,4]]],
+  ['xsl0201', [8, [0,1,2,7]]],
+  ['xss0103', [13, [0,1,2,3,4,8,9,10,11,12]]],
+])
 
 const routes = new Map([
+  ...airSea,
   ['uab2108', [9, [0,1,6], {1:'Slider'}]],
   ['ueb2108', [8, [0,3]]],
   ['urb2108', [15, [0,9,10,11,12]]],
@@ -57,6 +77,7 @@ function layouts() {
 let bindings
 export function firingPath(id,edition) {
   if (!hasFiringPaths(edition) || !routes.has(id)) return
+  if (airSea.has(id) && !hasAirSeaFire(edition)) return
   bindings ??= layouts()
   return bindings.get(id)
 }

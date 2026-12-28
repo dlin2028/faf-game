@@ -254,6 +254,21 @@ function inverseBindFrame(position, orientation) {
 
 const shieldIds = ['urb4202','urb4204','urb4205','urb4206','urb4207']
 const linkedParents = new Map([
+  ['uaa0102', [-1,0,0,0,0]],
+  ['uaa0103', [-1,0,0,0,0,0]],
+  ['uas0102', [-1,0,1,0,0,2]],
+  ['uea0103', [-1,0,0,0]],
+  ['ueb2204', [-1,0,0,1,3,3,4,5]],
+  ['ura0102', [-1,0,0,0]],
+  ['ura0103', [-1,0,0,0,0,0,0,0,0,0,0]],
+  ['urs0103', [-1,0,0,0,0,0,1,2,6,0,0,0,7,7,7,7]],
+  ['urs0203', [-1,0,1,0,0,0,2]],
+  ['xra0105', [-1,0]],
+  ['xsa0102', [-1,0,0,0]],
+  ['xsa0103', [-1,0,0,0]],
+  ['xsl0103', [-1,0,1,0,2]],
+  ['xsl0201', [-1,0,1,0,0,0,0,2]],
+  ['xss0103', [-1,0,0,1,2,0,0,0,3,3,3,4,4]],
   ['uab2108', [-1,0,0,0,0,0,1,0,0]], ['ueb2108', [-1,...Array(7).fill(0)]],
   ['urb2108', [-1,...Array(14).fill(0)]], ['xsb2108', [-1,...Array(8).fill(0)]],
   ['ueb2301', [-1,0,1,2,3,3,3]], ['ueb2304', [-1,0,0,1,3,3,3,3,3,3]],
@@ -367,6 +382,21 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uaa0102', {1:'Turret_Muzzle_Left',2:'Turret_Muzzle_Right'}],
+  ['uas0102', {1:'Turret',2:'Turret_Barrel',5:'Turret_Muzzle01'}],
+  ['uea0103', {3:'Projectile'}],
+  ['ueb2204', {1:'Turret',3:'Turret_Barrel',4:'Turret_Recoil_Right',5:'Turret_Recoil_Left',6:'Turret_Muzzle_Right',7:'Turret_Muzzle_Left'}],
+  ['ues0203', {2:'Turret',3:'Turret_Barrel',4:'Projectile01',5:'Projectile02',12:'Turret_Muzzle'}],
+  ['ura0102', {1:'Left_Muzzle01',3:'Right_Muzzle01'}],
+  ['ura0103', {2:'Muzzle_R01',3:'Muzzle_R02',4:'Muzzle_R03',6:'Muzzle_L01',7:'Muzzle_L02',8:'Muzzle_L03'}],
+  ['urs0103', {1:'Front_Turret',2:'Back_Turret_AA',6:'Front_Turret_Barrel',7:'Back_Turret_Barrel',8:'Front_Muzzle',12:'Back_Turret_Muzzle04',13:'Back_Turret_Muzzle03',14:'Back_Turret_Muzzle02',15:'Back_Turret_Muzzle01'}],
+  ['urs0203', {1:'Turret',2:'Turret_Barrel',4:'Right_Projectile',5:'Left_Projectile',6:'Turret_Muzzle'}],
+  ['xra0105', {1:'Laser_Muzzle'}],
+  ['xsa0102', {2:'Muzzle'}],
+  ['xsa0103', {2:'Center_Projectile'}],
+  ['xsl0103', {1:'Turret',2:'Turret_Barrel',4:'Turret_Muzzle'}],
+  ['xsl0201', {1:'Turret',2:'Turret_Barrel',7:'Turret_Barrel_Muzzle'}],
+  ['xss0103', {1:'Back_Turret',2:'Front_Turret',3:'Back_Turret_Barrel',4:'Front_Turret_Barrel',8:'Back_Turret_Muzzle02',9:'Back_Turret_Muzzle03',10:'Back_Turret_Muzzle01',11:'Front_Turret_Muzzle01',12:'Front_Turret_Muzzle02'}],
   ['uab2108', {1:'Slider',6:'Turret'}], ['ueb2108', {3:'Muzzle'}], ['xsb2108', {8:'Projectile'}],
   ['urb2108', {9:'Projectile04',10:'Projectile03',11:'Projectile02',12:'Projectile01'}],
   ['ueb2301', {1:'Turret',2:'Turret_Barrel',3:'Turret_Recoil',4:'Turret_Muzzle03',5:'Turret_Muzzle01',6:'Turret_Muzzle02'}],
@@ -839,6 +869,8 @@ function linkedLayout({ path, detail, joints, scale }) {
     ? [-1,0,0,0,0,0,1,2,3,4,5,7,8,9,10,0,0,6]
     : id === 'uea0107' && joints[24]?.[0] === 'Attachpoint_Lrg_02'
     ? [-1,0,0,1,1,1,1,2,2,2,2,3,4,5,6,7,8,9,10,0,0,1,1,1,1,1,2,2,11,12,15,18]
+    : id === 'ues0203' && joints[4]?.[1] === 0
+    ? [-1,0,0,2,0,0,0,0,0,0,0,0,3]
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&

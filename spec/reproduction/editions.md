@@ -225,3 +225,6 @@ after sim-79. Replace seven models and add five actions.
 
 For [sim-81](sim-81.md#install) apply the [12 changes](sim-81-changes.tsv)
 after sim-80. Replace nine models and one opening. Add two openings.
+
+For [sim-82](sim-82.md#install) apply the [16 changes](sim-82-changes.tsv)
+after sim-81. Replace 16 models. File counts remain unchanged.

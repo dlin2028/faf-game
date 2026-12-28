@@ -1,77 +1,17 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { fileURLToPath } from 'node:url'
-import { designs } from '../generators/models.mjs'
-import { writeSCM, writeSCA } from '../generators/model/format.mjs'
-import { surface } from '../generators/model/surface.mjs'
 import { edition as forms } from '../spec/forms/editions.mjs'
-import { encodeClip, encodeMesh } from '../spec/forms/reproduction/reproduce.mjs'
+import { encodeMesh } from '../spec/forms/reproduction/reproduce.mjs'
 import { compile, fromTables, readReference } from '../spec/inventory/catalog.mjs'
-import { chain, clip, compose, interpolate, inv, join, model, rotate } from '../spec/v2/evaluate.mjs'
 import { audit } from '../spec/v2/weapons.mjs'
-import { clipRecord } from '../tools/forms.mjs'
+import { decode, ref, table, weaponModels } from './helpers/weapon-models.mjs'
 
-const edition = 'sim-81'
-const ref = fileURLToPath(new URL('../spec/reference/',import.meta.url))
-const cases = ['uab2108','ueb2108','urb2108','xsb2108','ueb2301','ueb2304','ual0101','ual0103','ual0201']
-const launches = new Set(cases.slice(0,4))
-const generated = new Map(), meshes = new Map(), clips = new Map()
 const f = Math.fround
-const decode = text => text.split(' ').map(w=>Buffer.from(w,'hex').readFloatBE())
-function table(name) {
-  const [head,...lines] = readFileSync(ref+'fixtures/'+name+'.tsv','utf8').trimEnd().split(/\r?\n/)
-  const fields = head.split('\t')
-  return lines.map(line=>Object.fromEntries(line.split('\t').map((v,i)=>[fields[i],v])))
-}
-for (const record of designs(ref,edition)) {
-  const {path,lod,design,count,motion,duration,frames} = record
-  const unit = path.split('/')[2]
-  if (!cases.includes(unit)) continue
-  if (motion && path.endsWith('_aopen.sca')) {
-    const buffer = writeSCA(frames,duration,motion)
-    assert.deepEqual(buffer,encodeClip(clipRecord(path,frames,duration,motion)))
-    clips.set(unit,clip(buffer))
-  } else if (lod===0 && !motion) {
-    const parts = []
-    const geometry = surface(design,lod,count,p=>parts.push(p))
-    const joints = design.bones.map(b=>[b.name,b.parent,b.rest,b.restRotation,b.local,b.rotation])
-    const buffer = writeSCM(design,geometry,count)
-    assert.deepEqual(buffer,encodeMesh({path,detail:lod,scale:design.dims,joints,parts}))
-    if (launches.has(unit)) {
-      const allowed = {uab2108:[0,2,3],ueb2108:[0,1,2],urb2108:[0],xsb2108:[0,1,2]}
-      const weights = new Set(geometry.vertices.filter((_,i)=>i%17===16))
-      assert.deepEqual(weights,new Set(allowed[unit]))
-    }
-    generated.set(path,buffer)
-    meshes.set(unit,model(buffer))
-  }
-}
-
-function position(unit,slot,scale,body,controllers) {
-  const bones = meshes.get(unit)
-  const scaled = a => a.map((x,i)=>i<3 ? f(f(scale)*x) : x)
-  let world = body
-  for (const i of chain(bones,slot)) {
-    const {name,rest} = bones[i]
-    let local = scaled(rest)
-    const {time,heading,pitch,yaw,elevation,recoil} = controllers
-    if (time!==undefined) {
-      const clip = clips.get(unit)
-      const k = clip.tracks.indexOf(name)
-      assert.ok(k>=0,name)
-      const phase = f(f((clip.frames-1)/clip.seconds)*time)
-      const relative = join(interpolate(clip,k,phase),inv(rest))
-      local = join(scaled(relative),local)
-    }
-    const spin = q => { local = [...local.slice(0,3),...compose(q,local.slice(3))] }
-    if (i===yaw) spin([f(Math.cos(heading/2)),0,f(Math.sin(heading/2)),0])
-    if (i===elevation) spin([f(Math.cos(-pitch/2)),f(Math.sin(-pitch/2)),0,0])
-    if (unit==='ueb2301' && i===3) local[2] = f(local[2]+recoil)
-    world = join(local,world)
-  }
-  return {xyz:world.slice(0,3),forward:rotate([0,0,1],world.slice(3)),rotation:world.slice(3)}
-}
+const edition = 'sim-81'
+const cases = ['uab2108','ueb2108','urb2108','xsb2108','ueb2301','ueb2304','ual0101','ual0103','ual0201']
+const {generated,meshes,clips,position} = weaponModels(edition,cases,{
+  uab2108:[0,2,3],ueb2108:[0,1,2],urb2108:[0],xsb2108:[0,1,2],
+})
 
 test('four tactical launchers fire through seven measured positions', () => {
   const shots = table('T224/launch')
@@ -104,7 +44,7 @@ for (const [unit,[scale,yaw,elevation,count]] of Object.entries(routes)) {
       const [heading,pitch] = decode(r.headingPitch)
       const [recoil] = decode(r.recoilZ)
       const body = decode(r.bodyXYZ_WXYZ)
-      const point = position(unit,+r.slot,scale,body,{heading,pitch,yaw,elevation,recoil})
+      const point = position(unit,+r.slot,scale,body,{heading,pitch,yaw,elevation,recoil,slider:unit==='ueb2301'?3:undefined})
       const label = r.trial+' '+r.tick+' '+r.selector
       assert.equal(meshes.get(unit)[+r.slot].name,r.selector)
       assert.deepEqual(point.xyz,decode(r.muzzleXYZ),label)

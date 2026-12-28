@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths } from './edition.mjs'
+import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -121,6 +121,17 @@ function traceAccess(table, desktop, edition) {
         row.provider === 'units.scd' && row.loaded === 'yes' && /^[0-9a-f]{64}$/.test(row.recording_sha256),
         row.at + ' wrong artillery action')
       record(row, 'T162', true, row.trial)
+    }
+  }
+  if (hasAirSeaFire(edition)) {
+    const fields = 'trial vpath provider recording_sha256 loaded'
+    for (const [tag,count] of [['T228',4],['T229',11],['T231',1]]) {
+      for (const row of table('fixtures/'+tag+'/access.tsv',fields,count)) {
+        const previous = evidence.get(row.vpath)
+        requireFact(row.loaded === 'yes' && /^[0-9a-f]{64}$/.test(row.recording_sha256) &&
+          previous?.provider === row.provider && row.vpath.endsWith('.scm'),row.at+' invalid firing model')
+        record(row,tag,true,row.trial)
+      }
     }
   }
   if (hasFiringPaths(edition)) {

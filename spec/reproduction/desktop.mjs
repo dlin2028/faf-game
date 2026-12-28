@@ -484,6 +484,12 @@ const providers = new Map([
       'content/units/xsb2108/xsb2108_aopen.sca',
     ],
   }],
+  ['sim-82', {
+    parent: 'sim-81', bytes: 2670351493,
+    ledger: 'e32a8a007e4de8ac911427eb3420162e2d1b0ab0553f39e7fdbdf2b8897d5775',
+    manifest: 'fedef35cdf9a0324a3c1d1ffdf21fe7b4529bc5703a67a914f78dec5e8623f4d',
+    changes: '39186bede09ad1c6770115c44ee075da66f3f8a79f149cd9379e39b7f0b2ccdb',
+  }],
 ])
 
 export function desktopArguments(values) {

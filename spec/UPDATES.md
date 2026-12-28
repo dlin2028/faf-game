@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-82](reproduction/sim-82.md) applies the [air, naval and ground controls](changes/2026-12-28-air-sea-fire.md).
+All 391 direct projectile origins agree. Both longer recordings
+still match. The ordered survey has 116 remaining named differences.
+
 [Sim-81](reproduction/sim-81.md) applies the [firing requirements](changes/2026-12-28-weapon-paths.md)
 and resolves 19 named paths in the roster survey. The earliest
 remaining contact difference is at beat 10 on two submarines.

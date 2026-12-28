@@ -160,6 +160,9 @@ Four tactical launcher tests differ on 865 states and 19 checks.
 [Sim-81](reproduction/sim-81.md) resolves the four launchers
 and six gun recordings. All 1,416 differing states and 33 failed
 checks agree. Eighteen further contacts still differ.
+[Sim-82](reproduction/sim-82.md) recovers 1,630 differing states
+and 32 failed checks in 18 recordings. All 94 T16 launch paths
+agree. Additional trials find 12 failures, the first at beat 5.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
