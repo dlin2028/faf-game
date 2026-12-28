@@ -146,3 +146,6 @@ after sim-54. Follow the [sim-55 installation procedure](sim-55.md#install).
 For the ten moving passengers use `--edition sim-56`. Apply
 [seven replacements and seventeen additions](sim-56-changes.tsv)
 after sim-55. Follow the [sim-56 installation procedure](sim-56.md#install).
+
+For the UEA0104 bay apply [two replacements](sim-57-changes.tsv)
+after sim-56. Follow the [sim-57 installation procedure](sim-57.md#install).

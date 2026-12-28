@@ -1,3 +1,4 @@
+import { prepareBay } from './transport-bay.mjs'
 import { cargoClamps, cargoPoints } from './cargo.mjs'
 import { shuttlePoints } from './shuttle.mjs'
 import { lightCarrierHooks } from './light-carrier.mjs'
@@ -308,6 +309,11 @@ function compareHooks(a, b) {
 function carriage(r, articulated) {
   const { bones, id } = r
   if (!/a010[47]$|xea0306/.test(id)) return
+  if (articulated && id === 'uea0104') {
+    prepareBay(bones)
+    r.clamps = cargoClamps()
+    return
+  }
   if (articulated && id === 'uea0107') {
     shuttlePoints((slot, _parent, name) => {
       const b = bones[slot]

@@ -81,6 +81,8 @@ XSL0202. The earlier pair still agrees.
 [Sim-56](reproduction/sim-56.md) recovers 14 unit updates on ten
 more rides. The moving passengers still differ on 3,815 states.
 All twelve earlier matches hold.
+[Sim-57](reproduction/sim-57.md) matches two further rides on
+UEA0104 after restoring the hook parents and their fixed lift.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

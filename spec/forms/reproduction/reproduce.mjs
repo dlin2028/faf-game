@@ -306,6 +306,9 @@ const linkedParents = new Map([
   ['uas0304', [-1,0,0,0,0,0,0,0]],
   ['ura0104', [-1,0,0,0,0,0,0,3,3,4,4,5,5,5,5,5,5,5,6,0,0,6,0,6,6,17,18,0,0,21,0,23,24,
     0,0,0,0,0,0,0,0,6,6,6,6,6,6,7,8,9,10,11,12,13,14,15,16,25,32]],
+  ['uea0104', [-1,...Array(10).fill(0),...Array(8).fill(2),...Array(6).fill(3),...Array(6).fill(0),
+    5,0,0,0,0,10,0,0,27,0,0,30,2,2,2,3,3,3,3,3,3,
+    11,12,13,14,15,16,17,18,19,20,21,22,23,24,31,31,8,9,36,39,39,28,29,42]],
   ['uea0107', [-1,...Array(27).fill(0),3,4,7,10]],
   ['uel0105', [-1,0,0,0,3,0,0,0,0,0,0,0,4]],
   ['uel0202', [-1,0,1,0,0,0,2,2]],
@@ -327,6 +330,20 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uea0104', {
+    2:'Char03', 3:'Char02',
+    11:'Left_Arm07', 12:'Left_Arm06', 13:'Left_Arm05', 14:'Left_Arm04',
+    15:'Right_Arm07', 16:'Right_Arm06', 17:'Right_Arm05', 18:'Right_Arm04',
+    19:'Left_Arm03', 20:'Left_Arm02', 21:'Left_Arm01',
+    22:'Right_Arm03', 23:'Right_Arm02', 24:'Right_Arm01',
+    43:'Attachpoint_Lrg_03', 44:'Attachpoint_Med_03', 45:'Attachpoint_Med_06',
+    46:'Attachpoint_Lrg_02', 47:'Attachpoint_Lrg_01', 48:'Attachpoint_Med_05',
+    49:'Attachpoint_Med_02', 50:'Attachpoint_Med_04', 51:'Attachpoint_Med_01',
+    52:'Left_Attachpoint07', 53:'Left_Attachpoint06', 54:'Left_Attachpoint05', 55:'Left_Attachpoint04',
+    56:'Right_Attachpoint07', 57:'Right_Attachpoint06', 58:'Right_Attachpoint05', 59:'Right_Attachpoint04',
+    60:'Left_Attachpoint03', 61:'Left_Attachpoint02', 62:'Left_Attachpoint01',
+    63:'Right_Attachpoint03', 64:'Right_Attachpoint02', 65:'Right_Attachpoint01',
+  }],
   ['url0101', [
     'URL0101','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','B01',
     'Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14','Spinner',

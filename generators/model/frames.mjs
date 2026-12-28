@@ -1,7 +1,8 @@
-import { hasNavalTargets, hasActiveMounts } from '../../spec/inventory/edition.mjs'
+import { hasNavalTargets, hasActiveMounts, hasTransportHooks } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
+import { heavyCarrier } from './transport-bay.mjs'
 import { shuttle } from './shuttle.mjs'
 import { escorts, submarines, checkSubmarine } from './escorts.mjs'
 import { flightWeapons, targetedCarrier } from './flight.mjs'
@@ -165,6 +166,7 @@ function definition(id,edition) {
   const controls = walkingControls(id,edition)
   if (controls) return walkingLayout(id,layouts.get(id),controls)
   if (mounted(id,edition)) return mountLayout(id,edition)
+  if (id === 'uea0104' && hasTransportHooks(edition)) return heavyCarrier
   if (id === 'uaa0310' && hasNavalTargets(edition)) return targetedCarrier
   return id === 'uea0107' && usesEscorts(edition) ? shuttle : layouts.get(id)
 }
@@ -206,7 +208,8 @@ export function attachments(design, edition = 'sim-38') {
     return splitPine(design)
   const armed = mounted(id,edition)
   const walking = walkingControls(id,edition)
-  if ((!layouts.has(id) && !armed && !walking) || path !== modelPath(id)) return design
+  const bay = id === 'uea0104' && hasTransportHooks(edition)
+  if ((!layouts.has(id) && !armed && !walking && !bay) || path !== modelPath(id)) return design
   if (firingLayouts.has(id) && !harbor) return design
   if (escorts.has(id) && !usesEscorts(edition)) return design
   if (flightWeapons.has(id) && !usesFlightWeapons(edition)) return design
