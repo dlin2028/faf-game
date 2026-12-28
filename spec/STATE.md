@@ -86,6 +86,9 @@ UEA0104 after restoring the hook parents and their fixed lift.
 [Sim-58](reproduction/sim-58.md) matches all twelve further
 rides on six aircraft. The four previously matching rides hold.
 Three models and two actions recover 3,725 entries.
+[Sim-59](reproduction/sim-59.md) restores both UEL0208 rides.
+The other engineer still matches on both aircraft. Two build
+orders agree through completion on Land and Water.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

@@ -1,4 +1,5 @@
-import { hasNavalTargets, hasActiveMounts } from '../../spec/inventory/edition.mjs'
+import builder from '../../spec/inventory/uel0208-engineer.json' with { type: 'json' }
+import { hasNavalTargets, hasActiveMounts, hasEngineerArm } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
@@ -140,7 +141,13 @@ function engineer(set) {
   set(19, 3, 'AttachSpecial01', [1.83030283,3.57286119,-.230156913], [1,e,0,0])
 }
 
+function buildArm(set) {
+  for (const [slot,parent,name,point,rotation] of builder.frames)
+    set(slot,parent,name,point.map(x => x/builder.scale),rotation)
+}
+
 const layouts = new Map([
+  ['uel0208', [buildArm, [-1,0,0,0,2,4,5,0,0,0,0,0,0,6,6]]],
   ...firingLayouts,
   ...escorts,
   ...flightWeapons,
@@ -211,6 +218,7 @@ export function attachments(design, edition = 'sim-38') {
   const walking = walkingControls(id,edition)
   const bay = bayLayout(id,edition)
   if ((!layouts.has(id) && !armed && !walking && !bay) || path !== modelPath(id)) return design
+  if (id === 'uel0208' && !hasEngineerArm(edition)) return design
   if (firingLayouts.has(id) && !harbor) return design
   if (escorts.has(id) && !usesEscorts(edition)) return design
   if (flightWeapons.has(id) && !usesFlightWeapons(edition)) return design

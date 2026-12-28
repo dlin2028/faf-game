@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { walkRig } from './model/mounts.mjs'
 import line from '../spec/inventory/line-mounts.json' with { type: 'json' }
 import { rocketWalk, footfallWalk, controlPoints } from './model/cybran-walk.mjs'
+import { engineerAction } from './model/engineer-arm.mjs'
 import { bayLayout, lightBay, takeoff } from './model/transport-bay.mjs'
 import { transportMotion } from './model/transport-motion.mjs'
 import moving from '../spec/inventory/transport-motion.json' with { type: 'json' }
@@ -271,6 +272,8 @@ export function* designs(reference, edition = 'sim-32') {
       motion = [...motion, ...lightCarrierAction(action, frames, escorts)]
     }
     const duration = +row.duration_seconds
+    if (base.id === 'uel0208' && hasEngineerArm(edition))
+      motion = engineerAction(attachments(base,edition),path,frames,duration,motion)
     if (hasWalkingSupports(edition)) motion = walkingSupports(path,frames,duration,motion,edition)
     if (walking && design.support) motion = supportSteps(design,motion)
     if (hasSupportArms(edition)) motion = alignFall(path,frames,duration,motion,edition,retainedRoot)

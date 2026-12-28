@@ -253,6 +253,7 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['uel0208', [-1,0,0,0,2,4,5,0,0,0,0,0,0,6,6]],
   ['uaa0107', [-1,...Array(10).fill(0)]],
   ['xsa0107', [-1,...Array(15).fill(0)]],
   ['xsa0104', [-1,0,0,0,0,2,3,...Array(30).fill(0),5,5,6,6,6]],
@@ -333,6 +334,10 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uel0208', {
+    2:'Turret', 4:'Pivot', 5:'Turret_Barrel', 6:'Muzzle_Pivot', 9:'AttachPoint',
+    13:'Turret_Muzzle_01', 14:'Turret_Muzzle_02',
+  }],
   ['uaa0107', {
     1:'Attachpoint_Small_01', 2:'Attachpoint_Small_02', 3:'Attachpoint_Med_01',
     4:'Attachpoint_Small_06', 5:'Attachpoint_Med_03', 6:'Attachpoint_Small_05',

@@ -152,3 +152,6 @@ after sim-56. Follow the [sim-57 installation procedure](sim-57.md#install).
 
 For the six further aircraft apply [five replacements](sim-58-changes.tsv)
 after sim-57. Follow the [sim-58 installation procedure](sim-58.md#install).
+
+For the UEL0208 socket and build arm apply [three replacements](sim-59-changes.tsv)
+after sim-58. Follow the [sim-59 installation procedure](sim-59.md#install).
