@@ -169,6 +169,9 @@ agree. Ten further missile, artillery and bomber contacts differ.
 [Sim-84](reproduction/sim-84.md) fixes 26 mobile and aircraft
 contacts and matches all 487 tested launch points. A further
 23 contacts differ, first at beat 10.
+[Sim-85](reproduction/sim-85.md) restores 24 contacts and
+matches 699 of the 701 confirmed named paths. The two
+unresolved selectors have no observed projectile creation.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

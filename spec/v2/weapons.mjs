@@ -114,7 +114,7 @@ export function audit(readModel) {
   return {results,later,calls}
 }
 
-const launches = [224,225,226,228,229,230,231,232,233,234,235,237,238,239,240]
+const launches = [224,225,226,228,229,230,231,232,233,234,235,237,238,239,240,241,242,243,244,245]
 const impacts = [233,236]
 
 export function firingCoverage(results) {

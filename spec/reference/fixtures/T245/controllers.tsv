@@ -1,0 +1,2 @@
+trial	weapon	label	yaw	pitch	muzzle	rack	first_shot	first_target_poll	base_rate	effective_firing_rate	yaw_speed	pitch_speed	yaw_limit	pitch_limit	recoil	return_speed	spread	aim_priority	slider_priority	births	status
+url0401	1	Gun01	2	4	28	4	100	9	0.05000000074505806	0.05000000074505806	90	30	180	90	0	-	0	10	-	20	fired

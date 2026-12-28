@@ -1,0 +1,6 @@
+trial	shooter	weapon	label	yaw	pitch	aim	rack	aimPriority	sliderPriority	recoilModelZ	returnSpeed	stepScaled	first	last	calls	uniqueExits	racks
+uab4302	uab4302	1	MissileRack	-	-	-	1	-	-	00000000	-	00000000	146	146	1	1	1
+ueb4302	ueb4302	1	AntiNuke	-	-	-	4	-	-	00000000	-	00000000	146	146	1	4	1
+urb4302	urb4302	1	MissileRack	-	-	-	0	-	-	00000000	-	00000000	146	146	1	5	1
+xsb4302	xsb4302	1	MissileRack	-	-	-	8	-	-	00000000	-	00000000	146	146	1	8	1
+xsb2401	xsb2401	1	ExperimentalNuke	-	-	-	5	-	-	00000000	-	00000000	258	258	1	5	1

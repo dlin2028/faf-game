@@ -1,0 +1,4 @@
+trial	vpath	provider	recording_sha256	loaded
+url0104	/projectiles/caananodart01/caananodart01_lod0.scm	projectiles.scd	c3842f68ec41161cf6a3a462d0a38861d72b3246b996e17ed4496d6cc0b9ecb8	yes
+url0104air	/projectiles/caananodart01/caananodart01_lod0.scm	projectiles.scd	445766231974e58fe7ef8a9a3e36cd0d51f1dbd65b7100cfde5843ef27617055	yes
+url0104air	/projectiles/caananodart01/caananodartunpacked01_lod0.scm	projectiles.scd	445766231974e58fe7ef8a9a3e36cd0d51f1dbd65b7100cfde5843ef27617055	yes

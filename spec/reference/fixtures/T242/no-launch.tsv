@@ -1,0 +1,9 @@
+trial	key	label	selector	refSlot	status	active_target_samples
+xsl0305	xsl0305/3/1/1	SniperGun	Muzzle	3	parameters-only	0
+xsl0305sniper	xsl0305/3/1/1	SniperGun	Muzzle	3	parameters-only	0
+url0104	url0104/2/1/1	AAGun	Turret_Muzzle	7	other-contact	0
+ual0104	ual0104/1/1/1		Turret	1	no-muzzle-method	105
+ual0205	ual0205/1/1/1		Turret	-	no-muzzle-method	98
+uel0205	uel0205/1/1/1		Turret	1	no-muzzle-method	107
+xsl0205	xsl0205/1/1/1		Turret	1	no-muzzle-method	98
+url0104air	url0104/1/1/1	GroundGun	Turret_Muzzle	7	other-contact	0

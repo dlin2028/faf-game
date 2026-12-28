@@ -511,6 +511,15 @@ const providers = new Map([
       'content/units/xsl0111/xsl0111_areload.sca',
     ],
   }],
+  ['sim-85', {
+    parent: 'sim-84', bytes: 2670599533,
+    ledger: '89f52beda517ca196bf85ed0e31719332af23b529a63e6abb75fbec6bd49ebff',
+    manifest: '09464bc69082aeaf2c790fb0a02f8cd281b3bd9f5a9a41de19feda7857c41906',
+    changes: 'b2b33748597f06b7b1b65877e0e3055b97ed14d5f7c2d7019d7a4a4487657a4b',
+    actions: [
+      'content/units/url0401/url0401_aopen.sca',
+    ],
+  }],
 ])
 
 export function desktopArguments(values) {

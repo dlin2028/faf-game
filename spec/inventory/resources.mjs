@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties } from './edition.mjs'
+import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -123,20 +123,23 @@ function traceAccess(table, desktop, edition) {
       record(row, 'T162', true, row.trial)
     }
   }
-  if (hasBeamOrigins(edition)) {
+  function firingContacts(contacts, newActions) {
     const fields = 'trial vpath provider recording_sha256 loaded'
-    const contacts = [['T232',6],['T233',2],['T234',5],['T235',4]]
-    if (hasSorties(edition)) contacts.push(...[['T237',13],['T238',2],['T239',7],['T240',9]])
     for (const [tag,count] of contacts) {
       for (const row of table('fixtures/'+tag+'/access.tsv',fields,count)) {
         const previous = evidence.get(row.vpath)
+        const added = row.vpath.endsWith('.sca') && newActions.includes(tag)
         requireFact(row.loaded === 'yes' && /^[0-9a-f]{64}$/.test(row.recording_sha256) &&
-          (row.vpath.endsWith('.sca') ? !previous : previous?.provider === row.provider),
+          (added ? !previous : previous?.provider === row.provider),
           row.at+' invalid beam or projectile input')
         record(row,tag,true,row.trial)
       }
     }
   }
+  if (hasBeamOrigins(edition))
+    firingContacts([['T232',6],['T233',2],['T234',5],['T235',4]],['T232','T233'])
+  if (hasSorties(edition))
+    firingContacts([['T237',13],['T238',2],['T239',7],['T240',9]],['T237'])
   if (hasAirSeaFire(edition)) {
     const fields = 'trial vpath provider recording_sha256 loaded'
     for (const [tag,count] of [['T228',4],['T229',11],['T231',1]]) {
@@ -252,6 +255,8 @@ function traceAccess(table, desktop, edition) {
       }
     }
   }
+  if (hasFixedFire(edition))
+    firingContacts([['T241',11],['T242',3],['T243',17],['T244',8],['T245',2]],['T245'])
   return evidence
 }
 
@@ -364,6 +369,7 @@ function models(table, files, evidence, edition) {
     ['fixtures/T233/animation-timing.tsv','T233',1],
   )
   if (hasSorties(edition)) sources.push(['fixtures/T237/animation-timing.tsv','T237',3])
+  if (hasFixedFire(edition)) sources.push(['fixtures/T245/animation-timing.tsv','T245',1])
   for (const [source, stage, count] of sources) {
     const presence = source.includes('-presence.')
     const clip = source.includes('animation-')
@@ -379,7 +385,7 @@ function models(table, files, evidence, edition) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237', 'T245'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {

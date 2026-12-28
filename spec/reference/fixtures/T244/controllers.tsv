@@ -1,0 +1,10 @@
+trial	weapon	label	yaw	pitch	muzzle	rack	first_shot	first_target_poll	base_rate	effective_firing_rate	yaw_speed	pitch_speed	yaw_limit	pitch_limit	recoil	return_speed	spread	aim_priority	slider_priority	births	status
+xes0102	1	Torpedo01	-	-	-	2	10	9	0.3125	0.3125	0	0	0	0	0	-	0	-	-	13	fired
+xes0102	2	AntiTorpedo	-	-	-	1	30	29	0.40000000596046448	0.40000000596046448	0	0	0	0	0	-	0	-	-	8	fired
+uas0305	1	AntiTorpedo01	16	16	16	16	17	16	0.1492537260055542	0.1492537260055542	360	180	180	90	0	-	0	10	-	3	fired
+uaa0204	1	Bomb	-	-	-	1	12	9	0.10000000149011612	0.10000000149011612	0	0	0	0	0	-	3	-	-	10	fired
+uea0204	1	Torpedo	-	-	-	5	12	9	0.10000000149011612	0.10000000149011612	-	-	-	-	0	-	3	-	-	10	fired
+xes0205	1		-	-	-	0	-	16	0.5	-	-	-	-	-	-	-	0	-	-	0	no-muzzle-method
+xss0304port	1	TorpedoFront	-	-	-	-	10	9	0.20000000298023224	0.20000000298023224	-	-	-	-	0	-	0	-	-	13	fired
+xss0304port	2	AntiTorpedoLeft	2	2	12	12	60	57	0.083333335816860199	0.083333335816860199	180	180	90	15	0	-	0	10	-	1	fired
+xss0304port	3	AntiTorpedoRight	1	1	11	11	60	57	0.083333335816860199	0.083333335816860199	180	180	90	50	0	-	0	10	-	1	fired

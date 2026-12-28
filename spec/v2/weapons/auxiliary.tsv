@@ -1,0 +1,16 @@
+model	slot	parent	selector	scaleBits	scaledXYZ_WXYZ	modelXYZ	roles
+/units/url0401/url0401_lod0.scm	5	2	Turret_Fake	3dcccccd	3ad433e7 bf3c5890 bb97e28d 3f800000 00000000 00000000 00000000	3c84a070 c0eb6eb4 bd3ddb30	readiness
+/units/url0401/url0401_lod0.scm	8	5	Turret_Barrel_F_B01	3dcccccd	33666667 b4c81a33 3eb748cc 3f3504f8 bf3504ef 00000000 00000000	35100000 b67a20bf 40651aff	readiness
+/units/url0401/url0401_lod0.scm	7	5	Turret_Barrel_E_B01	3dcccccd	beb27a5c b5698c42 3e4eab62 3f1cc487 bf1cc468 beb504db beb504dc	c05f18f3 b711f7a9 40012b1d	pitchBinding
+/units/url0401/url0401_lod0.scm	6	5	Turret_Barrel_D_B01	3dcccccd	beaf86b4 3407ebd8 be4aae1f 3eb504f9 beb504f2 bf1cc46d bf1cc473	c05b6861 35a9e6ce bffd59a6	pitchBinding
+/units/url0401/url0401_lod0.scm	10	5	Turret_Barrel_C_B01	3dcccccd	33800000 31beb623 bec98f92 346e5754 33f76528 3f3504f2 3f3504f4	35200000 336e63ab c07bf376	pitchBinding
+/units/url0401/url0401_lod0.scm	9	5	Turret_Barrel_B_B01	3dcccccd	3eaaaf8f 34aabeb2 be45174f 3eb504f1 beb504f5 3f1cc46c 3f1cc475	40555b73 36556e5e bff65d22	pitchBinding
+/units/url0401/url0401_lod0.scm	11	5	Turret_Barrel_A_B01	3dcccccd	3ea5d41b b4d423cf 3e3f7b7f 3f1cc476 bf1cc46f 3eb504f5 3eb504e4	404f4922 b6849661 3fef5a5e	pitchBinding
+/units/uab2204/uab2204_lod0.scm	15	14	Barrel_Left	3e0f5c29	3db30ecd 332906e8 b3950536 3f800000 00000000 00000000 00000000	3f1fdf80 3496eabd b5050dcc	charge
+/units/uab2204/uab2204_lod0.scm	16	14	Turret_Right_Muzzle	3e0f5c29	3e9c0c1f 39f1dafa 3f0b95f2 3f800000 00000000 a5c479e4 00000000	400b53f7 3b57f13b 4079429d	charge
+/units/uab2204/uab2204_lod0.scm	18	15	Turret_Left_Muzzle	3e0f5c29	3327d2ba 39f1dead 3f0b95f3 3f800000 b14f0a94 a51972ae 16f83424	3495d794 3b57f488 4079429f	charge
+/units/ual0205/ual0205_lod0.scm	1	0	Fuselage_L	3e000000	bd19999b 3c051456 bd168cb0 3f800000 00000000 00000000 a5963da0	be99999b 3d851456 be968cb0	charge
+/units/ual0205/ual0205_lod0.scm	5	1	Platform_L	3e000000	be2bfcb8 3bf7edce bddc3606 3f7c1c5d be31d0ce b36cf8c6 32272353	bfabfcb8 3d77edce bf5c3606	charge
+/units/ual0205/ual0205_lod0.scm	9	5	Barrel_L	3e000000	bddb39bc 3b3b825b bd05f3f9 3f7fc1a0 3d32a9fc b47184bb 3475b2f3	bf5b39bc 3cbb825b be85f3f9	charge
+/units/ual0205/ual0205_lod0.scm	13	9	Muzzle_L01	3e000000	b2113c63 3ca14534 3ef63bb0 3f800000 00000000 00000000 b4800000	b3913c63 3e214534 40763bb0	charge
+/units/ual0205/ual0205_lod0.scm	16	10	Muzzle_R01	3e000000	341e11ec 3ca1458b 3ef63baf 3f800000 00000000 00000000 a6a8e934	359e11ec 3e21458b 40763baf	charge

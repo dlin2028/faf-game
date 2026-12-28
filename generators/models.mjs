@@ -4,7 +4,7 @@ import { compile } from '../spec/inventory/catalog.mjs'
 import { hasExtendedWalk, hasWaterline, meshTables, clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
-import { activates, activationMotion } from './model/activation.mjs'
+import { activates, activationMotion, keepsPanel } from './model/activation.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { walkRig } from './model/mounts.mjs'
 import line from '../spec/inventory/line-mounts.json' with { type: 'json' }
@@ -199,7 +199,9 @@ export function* designs(reference, edition = 'sim-32') {
       const design = path === '/units/xrl0403/xrl0403_awake.sca'
         ? { id:'xrl0403', path:base.path, bones:controlPoints(base), edition }
         : attachments(base,edition)
-      yield { path, frames, duration, motion:activationMotion(design,path,frames,duration) }
+      const motion = activationMotion(design,path,frames,duration)
+      if (keepsPanel(path)) motion.push(...animate(base,path,true))
+      yield { path, frames, duration, motion }
       continue
     }
     if (hasMovingPassengers(edition) && moving[base.id] && /_a(un)?fold\.sca$/.test(path)) {

@@ -1,0 +1,10 @@
+trial	shooter	weapon	label	yaw	pitch	aim	rack	aimPriority	sliderPriority	recoilModelZ	returnSpeed	stepScaled	first	last	calls	uniqueExits	racks
+uab2104	uab2104	1	AAGun	1	3	4	3	10	-	00000000	-	00000000	13	160	53	4	1
+uab2204	uab2204	1	AAFizz	1	14	17	17	10	-	00000000	-	00000000	21	158	12	17	1
+uab2302	uab2302	1	MainGun	1	2	4	2	10	11	c0c00000	3edb6db7	3baf8af9	252	252	1	4	1
+urb2101	urb2101	1	MainGun	1	2	3	2	10	-	00000000	-	00000000	10	160	51	3	1
+xab2307	xab2307	1	MainGun	1	2	3	2	10	11	bf200000	3e89ee58	3d25846a	87	459	13	3	1
+xsb2101	xsb2101	1	MainGun	1	3	5	3	10	-	00000000	-	00000000	10	160	51	5,4	1,2
+xsb2104	xsb2104	1	AAGun	1	3	6	3	10	-	00000000	-	00000000	13	159	80	4,5	1
+xsb2302	xsb2302	1	MainGun	1	2	9	2	10	11	c0c00000	3f41f07c	3b783e10	156	364	3	9	1
+xsb2303	xsb2303	1	MainGun	1	2	6	2	10	11	c0000000	3e06bca2	39cef4af	274	274	1	6	1

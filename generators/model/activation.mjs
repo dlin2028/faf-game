@@ -1,4 +1,4 @@
-import { hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasBeamOrigins, hasSorties } from '../../spec/inventory/edition.mjs'
+import { hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasBeamOrigins, hasSorties, hasFixedFire } from '../../spec/inventory/edition.mjs'
 import { sampleControls } from './walk-controls.mjs'
 import { siloCovers } from './silo-hull.mjs'
 import { tacticalCovers } from './tactical-hull.mjs'
@@ -19,11 +19,30 @@ import middle from '../../spec/v2/actions/urb4204-aopen.json' with { type:'json'
 import high from '../../spec/v2/actions/urb4205-aopen.json' with { type:'json' }
 import top from '../../spec/v2/actions/urb4206-aopen.json' with { type:'json' }
 
+import focus from '../../spec/v2/actions/uab2204-aactivate.json' with { type:'json' }
+import iris from '../../spec/v2/actions/uab4302-aopen.json' with { type:'json' }
+import guard from '../../spec/v2/actions/ueb4302-aopen.json' with { type:'json' }
+import needle from '../../spec/v2/actions/urb4302-aopen.json' with { type:'json' }
+import bow from '../../spec/v2/actions/xsb4302-aopen.json' with { type:'json' }
+import battery from '../../spec/v2/actions/url0401-aopen.json' with { type:'json' }
 import truck from '../../spec/v2/actions/uel0111-aopen01.json' with { type:'json' }
 import reload from '../../spec/v2/actions/xsl0111-areload.json' with { type:'json' }
 import gun from '../../spec/v2/actions/uel0304-aactivate.json' with { type:'json' }
 import landing from '../../spec/v2/actions/ura0401-aland.json' with { type:'json' }
 import dome from '../../spec/v2/actions/uab4201-aopen.json' with { type:'json' }
+
+const fixed = new Map([
+  [focus.clip, {action:focus, target:[17], scale:.14}],
+  [iris.clip, {action:iris, target:[1], scale:.1}],
+  [guard.clip, {action:guard, target:[4], scale:1.4}],
+  [needle.clip, {action:needle, target:[5], scale:.1}],
+  [bow.clip, {action:bow, target:[8], scale:.05}],
+  [battery.clip, {action:battery, target:[28], anchors:[8], scale:.1}],
+])
+
+export function keepsPanel(path) {
+  return fixed.has(path) && path!==battery.clip
+}
 
 const mobile = new Map([
   [truck.clip, {action:truck, target:[7], scale:.1}],
@@ -90,14 +109,15 @@ export function activates(path,edition) {
     (hasStructureUpgrades(edition) && upgrades.has(path)) ||
     (hasFiringPaths(edition) && tactical.has(path)) ||
     (hasBeamOrigins(edition) && defense.has(path)) ||
-    (hasSorties(edition) && mobile.has(path))
+    (hasSorties(edition) && mobile.has(path)) ||
+    (hasFixedFire(edition) && fixed.has(path))
 }
 
 export function activationMotion(design,path,frames,duration) {
   const {id,bones,edition} = design
   if (!activates(path,edition)) throw Error('Unknown activation '+path)
   const branch = actions.get(path) ?? upgrades.get(path) ?? tactical.get(path) ??
-    defense.get(path) ?? mobile.get(path)
+    defense.get(path) ?? mobile.get(path) ?? fixed.get(path)
   const {action,scale,target} = branch
   if (action.model !== design.path || action.slot !== (action === landing ? 38 : target[0]) ||
       action.selector !== bones[action.slot]?.name || action.mode !== 'relative' ||

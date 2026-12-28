@@ -145,6 +145,25 @@ remaining named differences span 52 models. URL0306 has the
 only unresolved binding and issued no projectile requests in
 the pointer trial. Both numeric differences remain.
 
+[Sim-84](../reproduction/sim-84.md) restores 26 more
+recordings. [Sim-85](../reproduction/sim-85.md) restores 24
+and keeps six controls exact. Of 701 confirmed present named
+paths, 699 match. The remaining two are URL0306 Turret and
+XES0205's root. The first had eight callbacks. The second
+tracked a target for 58 samples. Neither created a projectile
+through the listed selector. XAB1401 accounts for the only
+remaining numeric difference in ten checks. Its death event
+requested an entity-relative offset.
+
+The [current firing audit](weapons.mjs) joins 1,648 launches
+on 171 distinct paths, 170 beam impacts on three paths and
+129 projectile query signatures. They all resolve to matching
+paths. Sets overlap. Of the confirmed named paths, 472 still
+lack a projectile query, launch or beam observation in this
+audit. Six shared missing names and six declarations without
+a confirmed model remain separate. One matching path does
+not establish all aim, target, range or motion states.
+
 ## Map coverage
 
 The review verified the identities of 216 primary files on 54

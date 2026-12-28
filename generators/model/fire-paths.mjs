@@ -1,5 +1,35 @@
 import { readFileSync } from 'node:fs'
-import { hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties } from '../../spec/inventory/edition.mjs'
+import { hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire } from '../../spec/inventory/edition.mjs'
+
+const fixedFire = new Map([
+  ['uaa0204', [6, [0,1]]],
+  ['uab2104', [5, [0,1,3,4]]],
+  ['uab2204', [19, [0,1,7,10,11,14,15,16,17,18], {7:'B01',10:'B02',11:'B03'}]],
+  ['uab2302', [5, [0,1,2,3,4], {3:'Turret_Barrel'}]],
+  ['uab4302', [12, [0,1]]],
+  ['ual0104', [7, [0,1,2,6]]],
+  ['ual0205', [17, [0,1,2,5,8,9,10,13,14,16], {2:'Fuselage_R',8:'Platform_R'}]],
+  ['uas0305', [17, [0,16]]],
+  ['uea0204', [6, [0,5]]],
+  ['ueb4302', [5, [0,4]]],
+  ['uel0205', [10, [0,1,2,3,4,8,9]]],
+  ['urb2101', [4, [0,1,2,3]]],
+  ['urb4302', [6, [0,5]]],
+  ['url0104', [8, [0,1,3,7]]],
+  ['url0401', [35, [0,2,4,5,6,7,8,9,10,11,28]]],
+  ['xab2307', [4, [0,1,2,3]]],
+  ['xel0209', [15, [0,2,7,13]]],
+  ['xes0102', [6, [0,1,5]]],
+  ['xsb2101', [6, [0,1,3,4,5]]],
+  ['xsb2104', [7, [0,1,3,4,5,6]]],
+  ['xsb2302', [10, [0,1,2,9]]],
+  ['xsb2303', [7, [0,1,2,6]]],
+  ['xsb2401', [6, [0,5]]],
+  ['xsb4302', [9, [0,7,8], {7:'B01'}]],
+  ['xsl0205', [5, [0,1,2,4]]],
+  ['xsl0305', [4, [0,1,3]]],
+  ['xss0304', [15, [0,2,12]]],
+])
 
 const sorties = new Map([
   ['daa0206', [4, [0]]],
@@ -64,6 +94,7 @@ const airSea = new Map([
 ])
 
 const routes = new Map([
+  ...fixedFire,
   ...sorties,
   ...beamOrigins,
   ...airSea,
@@ -87,7 +118,8 @@ function decode(value) {
 
 function layouts() {
   const file = new URL('../../spec/v2/weapons/controls.tsv',import.meta.url)
-  const lines = readFileSync(file,'utf8').trimEnd().split(/\r?\n/).slice(1)
+  const lines = [file,new URL('auxiliary.tsv',file)].flatMap(source =>
+    readFileSync(source,'utf8').trimEnd().split(/\r?\n/).slice(1))
   const rows = new Map()
   for (const line of lines) {
     const [model,slot,parent,selector,scale,world,local] = line.split('\t')
@@ -119,19 +151,22 @@ function layouts() {
   return out
 }
 
+const partial = new Set(['uaa0310','xes0307','xes0102','xss0304'])
 let bindings
 export function firingPath(id,edition) {
   if (!hasFiringPaths(edition) || !routes.has(id)) return
   if (airSea.has(id) && !hasAirSeaFire(edition)) return
+  if (fixedFire.has(id) && !hasFixedFire(edition)) return
   if (sorties.has(id) && !hasSorties(edition)) return
   if (beamOrigins.has(id) && !hasBeamOrigins(edition)) return
-  if (id==='uaa0310' || id==='xes0307') return
+  if (partial.has(id)) return
   bindings ??= layouts()
   return bindings.get(id)
 }
 
 export function alignLaunchSlots(id,edition,frames) {
-  if (!hasBeamOrigins(edition) || (id!=='uaa0310' && id!=='xes0307')) return
+  if (!partial.has(id) || !hasBeamOrigins(edition)) return
+  if (fixedFire.has(id) && !hasFixedFire(edition)) return
   bindings ??= layouts()
   const [configure] = bindings.get(id)
   configure((slot,parent,name,local,rotation)=>{
