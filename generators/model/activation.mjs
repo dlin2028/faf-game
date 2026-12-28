@@ -1,4 +1,4 @@
-import { hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths } from '../../spec/inventory/edition.mjs'
+import { hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasBeamOrigins } from '../../spec/inventory/edition.mjs'
 import { sampleControls } from './walk-controls.mjs'
 import { siloCovers } from './silo-hull.mjs'
 import { tacticalCovers } from './tactical-hull.mjs'
@@ -18,6 +18,14 @@ import low from '../../spec/v2/actions/urb4202-aopen.json' with { type:'json' }
 import middle from '../../spec/v2/actions/urb4204-aopen.json' with { type:'json' }
 import high from '../../spec/v2/actions/urb4205-aopen.json' with { type:'json' }
 import top from '../../spec/v2/actions/urb4206-aopen.json' with { type:'json' }
+
+import landing from '../../spec/v2/actions/ura0401-aland.json' with { type:'json' }
+import dome from '../../spec/v2/actions/uab4201-aopen.json' with { type:'json' }
+
+const defense = new Map([
+  [landing.clip, {action:landing, target:[33,34,35,36,37,38,39,40], scale:.2}],
+  [dome.clip, {action:dome, target:[4], scale:.05}],
+])
 
 const tactical = new Map([
   [serpentine.clip, {action:serpentine, target:[6], scale:.04}],
@@ -71,15 +79,16 @@ export function siloLayout(id,edition) {
 export function activates(path,edition) {
   return (hasStrategicLaunches(edition) && actions.has(path)) ||
     (hasStructureUpgrades(edition) && upgrades.has(path)) ||
-    (hasFiringPaths(edition) && tactical.has(path))
+    (hasFiringPaths(edition) && tactical.has(path)) ||
+    (hasBeamOrigins(edition) && defense.has(path))
 }
 
 export function activationMotion(design,path,frames,duration) {
   const {id,bones,edition} = design
   if (!activates(path,edition)) throw Error('Unknown activation '+path)
-  const branch = actions.get(path) ?? upgrades.get(path) ?? tactical.get(path)
+  const branch = actions.get(path) ?? upgrades.get(path) ?? tactical.get(path) ?? defense.get(path)
   const {action,scale,target} = branch
-  if (action.model !== design.path || action.slot !== target[0] ||
+  if (action.model !== design.path || action.slot !== (action === landing ? 38 : target[0]) ||
       action.selector !== bones[action.slot]?.name || action.mode !== 'relative' ||
       action.order.join() !== 'X,Y,Z,QW,QX,QY,QZ')
     throw Error('Invalid activation controls on '+id)

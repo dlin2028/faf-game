@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-83](reproduction/sim-83.md) applies the [beam and launch controls](changes/2026-12-28-beams-and-bindings.md).
+The 15 recovered recordings include both beam differences at
+beat 5. The roster has one remaining named binding difference.
+
 [Sim-82](reproduction/sim-82.md) applies the [air, naval and ground controls](changes/2026-12-28-air-sea-fire.md).
 All 391 direct projectile origins agree. Both longer recordings
 still match. The ordered survey has 116 remaining named differences.

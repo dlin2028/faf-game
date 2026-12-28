@@ -1,0 +1,5 @@
+trial	shooter	weapon	label	yaw	pitch	aim	rack	aimPriority	sliderPriority	recoilModelZ	returnSpeed	stepScaled	first	last	calls	uniqueExits	racks
+dal0310	dal0310	1	MainGun	1	2	2	4	10	-	00000000	-	00000000	23	143	7	4	1
+ual0202	ual0202	1	MainGun	7	7	11	7	10	11	bf800000	3edcb08c	3b8d3dcb	35	155	5	11	1
+url0202	url0202	1	MainGun	1	2	7	2	10	11	bf800000	40055555	3d000000	14	158	50	7,6	1
+xsl0203	xsl0203	1	TauCannon01	1	2	6	2	10	11	3dcccccd	3d1b26ca	3946980d	27	159	5	6	1

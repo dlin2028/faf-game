@@ -1,0 +1,15 @@
+trial	shooter	weapon	label	yaw	pitch	aim	rack	aimPriority	sliderPriority	recoilModelZ	returnSpeed	stepScaled	first	last	calls	uniqueExits	racks
+ura0401	ura0401	1	Missile01	23	23	38	23	10	-	00000000	-	00000000	10	77	12	38	1
+ura0401	ura0401	2	Missile02	22	22	37	22	10	-	00000000	-	00000000	10	77	12	37	1
+ura0401	ura0401	3	AAMissile01	7	19	33	19	10	-	00000000	-	00000000	77	79	2	33	1
+ura0401	ura0401	4	AAMissile02	9	21	36	21	10	-	00000000	-	00000000	71	73	2	36	1
+ura0401	ura0401	5	HeavyBolter	24	24	39	24	10	-	00000000	-	00000000	10	71	14	39,40	1
+ura0401	ura0401	6	HeavyBolterBack	20	20	34	20	10	-	00000000	-	00000000	14	77	16	34,35	1
+xsa0402	xsa0402	1	Bomb	-	-	-	7	-	-	00000000	-	00000000	14	14	1	7	1
+xsa0402	xsa0402	2	RightFrontAutocannon	10	10	10	10	10	-	00000000	-	00000000	10	40	4	10	1
+xsa0402	xsa0402	3	LeftFrontAutocannon	9	9	9	9	10	-	00000000	-	00000000	10	20	2	9	1
+xsa0402	xsa0402	5	LeftRearAutocannon	8	8	8	8	10	-	00000000	-	00000000	38	38	1	8	1
+xsa0402rear	xsa0402	1	Bomb	-	-	-	7	-	-	00000000	-	00000000	14	14	1	7	1
+xsa0402rear	xsa0402	3	LeftFrontAutocannon	9	9	9	9	10	-	00000000	-	00000000	10	30	3	9	1
+xsa0402rear	xsa0402	4	RightRearAutocannon	6	6	6	6	10	-	00000000	-	00000000	41	61	3	6	1
+xsa0402rear	xsa0402	5	LeftRearAutocannon	8	8	8	8	10	-	00000000	-	00000000	46	66	3	8	1

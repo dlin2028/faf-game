@@ -1,5 +1,22 @@
 import { readFileSync } from 'node:fs'
-import { hasFiringPaths, hasAirSeaFire } from '../../spec/inventory/edition.mjs'
+import { hasFiringPaths, hasAirSeaFire, hasBeamOrigins } from '../../spec/inventory/edition.mjs'
+
+const beamOrigins = new Map([
+  ['dal0310', [5, [0,1,2,4], {0:'DAL311'}]],
+  ['uaa0310', [34, [0,13]]],
+  ['uab4201', [7, [0,1,4]]],
+  ['ual0202', [13, [0,7,11]]],
+  ['ueb4201', [6, [0,1,3,4,5], {4:'Turret_Barrel_B01'}]],
+  ['ura0401', [41, [0,7,8,9,10,11,12,19,20,21,22,23,24,33,34,35,36,37,38,39,40], {8:'Back_Turret01',10:'LeftFront_Turret',11:'RightFront_Turret',12:'Front_Turret01'}]],
+  ['urb4201', [4, [0,1,3]]],
+  ['url0202', [8, [0,1,2,6,7]]],
+  ['xes0307', [19, [0,9,10]]],
+  ['xsa0402', [12, [0,6,7,8,9,10]]],
+  ['xsb2301', [5, [0,1,3,4]]],
+  ['xsb4201', [5, [0,1,2,4], {0:'xsb4202'}]],
+  ['xsl0203', [7, [0,1,2,6]]],
+  ['xss0202', [15, [0,1,2,3,4,5,6,7,10,11,12,13,14]]],
+])
 
 const airSea = new Map([
   ['uaa0102', [5, [0,1,2]]],
@@ -21,6 +38,7 @@ const airSea = new Map([
 ])
 
 const routes = new Map([
+  ...beamOrigins,
   ...airSea,
   ['uab2108', [9, [0,1,6], {1:'Slider'}]],
   ['ueb2108', [8, [0,3]]],
@@ -78,8 +96,23 @@ let bindings
 export function firingPath(id,edition) {
   if (!hasFiringPaths(edition) || !routes.has(id)) return
   if (airSea.has(id) && !hasAirSeaFire(edition)) return
+  if (beamOrigins.has(id) && !hasBeamOrigins(edition)) return
+  if (id==='uaa0310' || id==='xes0307') return
   bindings ??= layouts()
   return bindings.get(id)
+}
+
+export function alignLaunchSlots(id,edition,frames) {
+  if (!hasBeamOrigins(edition) || (id!=='uaa0310' && id!=='xes0307')) return
+  bindings ??= layouts()
+  const [configure] = bindings.get(id)
+  configure((slot,parent,name,local,rotation)=>{
+    if (slot===0) return
+    const current = frames.get(slot)
+    if (current && (current.name!==name || current.parent!==parent))
+      throw Error('Unexpected firing slot '+id+'/'+slot)
+    frames.set(slot,{name,parent,local:local.slice(),rotation:rotation.slice()})
+  })
 }
 
 export function tacticalLauncher(id,edition) {

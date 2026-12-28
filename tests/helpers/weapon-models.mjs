@@ -23,7 +23,7 @@ export function weaponModels(edition, cases, allowed = {}) {
     const {path,lod,design,count,motion,duration,frames} = record
     const unit = path.split('/')[2]
     if (!cases.includes(unit)) continue
-    if (motion && path.endsWith('_aopen.sca')) {
+    if (motion && (path.endsWith('_aopen.sca') || path.endsWith('_aland.sca'))) {
       const buffer = writeSCA(frames,duration,motion)
       assert.deepEqual(buffer,encodeClip(clipRecord(path,frames,duration,motion)))
       clips.set(unit,clip(buffer))

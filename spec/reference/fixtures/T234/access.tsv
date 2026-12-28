@@ -1,0 +1,6 @@
+trial	vpath	provider	recording_sha256	loaded
+dal0310	/units/dal0310/dal0310_lod0.scm	units.scd	8daa25f9c7ebb3f4371d6d0917ab48850c6be67835b560a6a8bd54a2f14823e5	yes
+url0306	/units/url0306/url0306_lod0.scm	units.scd	4314416230360ff6d291da4b2e5339a5ad5c909645f3e2ca072bae38f8463bb2	yes
+ual0202	/units/ual0202/ual0202_lod0.scm	units.scd	95d4002c4d7bcb9bf8cb11ffca7f9150afe9e5298889aac3e73c9848166ae324	yes
+url0202	/units/url0202/url0202_lod0.scm	units.scd	184c7f5349e7adc73f9141e285fb52ca57710cc0418f5cdb0152ab27a2d242ca	yes
+xsl0203	/units/xsl0203/xsl0203_lod0.scm	units.scd	91b8c44de28afe809f1d90fb2376d6333efb59401f9104e385bb3c190bc2bfd0	yes

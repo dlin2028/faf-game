@@ -254,6 +254,18 @@ function inverseBindFrame(position, orientation) {
 
 const shieldIds = ['urb4202','urb4204','urb4205','urb4206','urb4207']
 const linkedParents = new Map([
+  ['dal0310', [-1,0,1,0,2]],
+  ['uab4201', [-1,0,0,0,1,0,0]],
+  ['ual0202', [-1,0,0,0,0,0,0,0,0,0,0,7,0]],
+  ['ueb4201', [-1,0,0,1,3,4]],
+  ['ura0401', [-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,8,9,10,11,12,0,0,0,0,0,0,0,0,19,20,20,21,22,23,24,24]],
+  ['urb4201', [-1,0,0,1]],
+  ['url0202', [-1,0,1,0,0,0,2,2]],
+  ['xsa0402', [-1,0,0,0,0,0,0,0,0,0,0,0]],
+  ['xsb2301', [-1,0,0,1,3]],
+  ['xsb4201', [-1,0,1,0,2]],
+  ['xsl0203', [-1,0,1,0,0,0,2]],
+  ['xss0202', [-1,0,0,0,1,2,3,0,0,0,4,4,5,5,6]],
   ['uaa0102', [-1,0,0,0,0]],
   ['uaa0103', [-1,0,0,0,0,0]],
   ['uas0102', [-1,0,1,0,0,2]],
@@ -382,6 +394,18 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['dal0310', {1:'Turret',2:'Turret_Barrel',4:'Turret_Barrel_Muzzle'}],
+  ['uab4201', {1:'Dome',4:'Barrel'}],
+  ['ual0202', {7:'Turret',11:'Turret_Muzzle'}],
+  ['ueb4201', {1:'Turret',3:'Turret_Barrel',4:'Turret_Barrel_B01',5:'Turret_Muzzle'}],
+  ['ura0401', {7:'LeftBack_Nanite_Turret01',8:'Back_Turret01',9:'RightBack_Nanite_Turret01',10:'LeftFront_Turret',11:'RightFront_Turret',12:'Front_Turret01',19:'LeftBack_Nanite_Turret_Barrel01',20:'Back_Turret_Barrel01',21:'RightBack_Nanite_Turret_Barrel01',22:'LeftFront_Turret_Barrel',23:'RightFront_Turret_Barrel',24:'Front_Turret_Barrel',33:'LeftBack_Nanite_Turret_Muzzle',34:'Back_Turret_Muzzle01',35:'Back_Turret_Muzzle02',36:'RightBack_Nanite_Turret_Muzzle04',37:'LeftFront_Turret_Muzzle',38:'RightFront_Turret_Muzzle',39:'Front_Turret_Muzzle01',40:'Front_Turret_Muzzle02'}],
+  ['urb4201', {1:'Turret',3:'Turret_Muzzle'}],
+  ['url0202', {1:'Turret',2:'Barrel',6:'Turret_Muzzle02',7:'Turret_Muzzle01'}],
+  ['xsa0402', {6:'Right_Rear_Autocannon_Muzzle',7:'Center_Muzzle',8:'Left_Rear_Autocannon_Muzzle',9:'Left_Front_Autocannon_Muzzle',10:'Right_Front_Autocannon_Muzzle'}],
+  ['xsb2301', {1:'Turret',3:'Turret_Barrel',4:'Turret_Muzzle'}],
+  ['xsb4201', {1:'Turret',2:'Turret_Barrel',4:'Turret_Muzzle'}],
+  ['xsl0203', {1:'Turret',2:'Turret_Barrel',6:'Turret_Muzzle'}],
+  ['xss0202', {1:'Left_Turret01',2:'Right_Turret01',3:'Front_Turret01',4:'Left_Turret01_Barrel',5:'Right_Turret01_Barrel01',6:'Front_Turret01_Barrel',7:'Projectile01',10:'Left_Turret01_Muzzle02',11:'Left_Turret01_Muzzle01',12:'Right_Turret01_Muzzle02',13:'Right_Turret01_Muzzle01',14:'Front_Turret01_Muzzle'}],
   ['uaa0102', {1:'Turret_Muzzle_Left',2:'Turret_Muzzle_Right'}],
   ['uas0102', {1:'Turret',2:'Turret_Barrel',5:'Turret_Muzzle01'}],
   ['uea0103', {3:'Projectile'}],
@@ -861,7 +885,8 @@ const passengerSockets = new Map([
 ])
 
 function linkedLayout({ path, detail, joints, scale }) {
-  const id = joints[0][0].toLowerCase()
+  const root = joints[0][0]
+  const id = root === 'DAL311' ? 'dal0310' : root === 'xsb4202' ? 'xsb4201' : root.toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
   const parents = oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
@@ -873,8 +898,10 @@ function linkedLayout({ path, detail, joints, scale }) {
     ? [-1,0,0,2,0,0,0,0,0,0,0,0,3]
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
+  const expectedRoot = id === 'dal0310' ? 'DAL311' : id === 'xsb4201' ? 'xsb4202'
+    : ['xss0302','xrb2308','xsb2305','xsb2108'].includes(id) ? id : id.toUpperCase()
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
-    joints[0][0] === (id === 'xss0302' || id === 'xrb2308' || id === 'xsb2305' || id === 'xsb2108' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
+    root === expectedRoot && joints.length === parents.length, 'Invalid linked model')
   if (id === 'url0101' || id === 'xrl0302') {
     const factor = id === 'url0101' ? .027 : .054
     check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')

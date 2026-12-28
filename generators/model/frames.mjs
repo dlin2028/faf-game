@@ -9,7 +9,7 @@ import builder from '../../spec/inventory/uel0208-engineer.json' with { type: 'j
 import { hasNavalTargets, hasActiveMounts, hasEngineerArm } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
-import { firingPath } from './fire-paths.mjs'
+import { firingPath, alignLaunchSlots } from './fire-paths.mjs'
 import { firingLayouts } from './firing.mjs'
 import { hasStructureUpgrades } from '../../spec/inventory/edition.mjs'
 import { siloLayout, shieldLayout } from './activation.mjs'
@@ -228,6 +228,7 @@ export function controlFrames(id,edition) {
     frames.set(slot, { name, parent, local: local.map(round), rotation: rotation.map(round) })
   }
   configure(set,product)
+  alignLaunchSlots(id,edition,frames)
   if (id === 'urs0201' && hasWaterline(edition))
     for (const row of waterline) set(...row)
   return frames
@@ -314,9 +315,9 @@ export function attachments(design, edition = 'sim-38') {
   }
   for (const original of design.bones) {
     const placed = frames.get(original.i)
-    const lowerRoot = original.i === 0 && original.name === id.toUpperCase() &&
-      ((silo && id === 'xsb2305') || (firing && id === 'xsb2108'))
-    if (placed && !lowerRoot && original.name !== placed.name && original.name !== 'Lug' + original.i)
+    const alternateRoot = original.i === 0 && original.name === id.toUpperCase() &&
+      ((silo && id === 'xsb2305') || (firing && (id === 'xsb2108' || id === 'xsb4201')))
+    if (placed && !alternateRoot && original.name !== placed.name && original.name !== 'Lug' + original.i)
       throw Error('Occupied attachment on ' + id + ' at ' + original.i)
     const bone = { ...original, ...placed }
     if (id === 'ues0302' && [7,9,38,39,40].includes(bone.i))

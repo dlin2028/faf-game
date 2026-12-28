@@ -105,9 +105,11 @@ coverage. Use the candidate field only to plan a load check.
   confirms five upgrade reads. The terminal URB4207 opening
   did not load. [T224](../reference/fixtures/T224/method.md)
   confirms the UAB2108 and XSB2108 openings. This gives 15
-  confirmed reads, two negative cases and 30 headers still
-  to investigate. Trace names
-  constructed at runtime separately.
+  confirmed reads. [T232](../reference/fixtures/T232/method.md)
+  and [T233](../reference/fixtures/T233/method.md) add the
+  URA0401 landing and UAB4201 opening. Of the 47, 17 have
+  positive reads, two were negative and 28 still need a trial.
+  Trace names constructed at runtime separately.
 
 [T220](../reference/fixtures/T220/method.md) covers nine group
 models, 21 child types and 146 ordered registrations. It verifies
@@ -136,6 +138,12 @@ paths. There are 116 remaining named differences across 66
 models, plus the same two numeric differences. The installed
 audit groups these into 91 rows. Fourteen further recordings
 exposed 12 failures. The earliest is XSB2301 at beat 5.
+
+[Sim-83](../reproduction/sim-83.md) restores 15 recordings,
+including XSB2301 and the UAA0310 edge placement. The 84
+remaining named differences span 52 models. URL0306 has the
+only unresolved binding and issued no projectile requests in
+the pointer trial. Both numeric differences remain.
 
 ## Map coverage
 
