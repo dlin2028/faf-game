@@ -41,9 +41,11 @@ restores seven more matching recordings with three torpedo craft and
 a working UEB4302 interceptor. The empty control stays exact.
 [Sim-45](reproduction/sim-45.md) restores twelve more recordings on
 three interceptor sites and six weapons with four distinct UEB1301
-targets. Keep the sim-42 trees. T114 retains 217 differing
-entries starting at beat 12. T03 and T07 still diverge at 62 and
-end early. The T04 techcheat input still diverges at 399.
+targets. Keep the sim-42 trees. [Sim-46](reproduction/sim-46.md)
+reduces error at four moving points and retains all 23 combat matches.
+T114 retains 217 differing entries starting at beat 12. T03 and T07
+still diverge at 62. T03 ends early. T07 reaches the reference length
+without a confirmed natural finish. T04 techcheat still diverges at 399.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

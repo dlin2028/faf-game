@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-46](reproduction/sim-46.md) revises [four walking actions](changes/2026-12-28-walk-supports.md).
+Keep the sim-45 meshes, legs and action timings. Use the new upper
+controls for UAL0401, URL0001, UEL0301 and URL0402. Measure moving
+points separately from replay agreement.
+
 [Sim-45](reproduction/sim-45.md) restores [three interceptor sites](changes/2026-12-28-interceptor-sites.md)
 and [six active weapons and their common land target](changes/2026-12-28-active-mounts.md).
 Apply the ten model changes and two launcher actions on top of sim-44.

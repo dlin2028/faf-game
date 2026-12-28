@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
+import { walkingSupports } from './model/stride.mjs'
 import { deployGunship, scoutDescent, surfaceGun, submarineCannon, launcherAction } from './model/deployment.mjs'
 import { landing } from './model/shuttle.mjs'
 import { beamControls, beamShip } from './model/beams.mjs'
@@ -196,7 +197,9 @@ export function* designs(reference, edition = 'sim-32') {
       const action = path.split('_').at(-1).slice(0,-4)
       motion = [...motion, ...lightCarrierAction(action, frames, escorts)]
     }
-    yield { path, frames, duration:+row.duration_seconds, motion }
+    const duration = +row.duration_seconds
+    if (hasWalkingSupports(edition)) motion = walkingSupports(path,frames,duration,motion,edition)
+    yield { path, frames, duration, motion }
   }
 }
 

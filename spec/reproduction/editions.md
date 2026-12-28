@@ -100,3 +100,7 @@ Keep its opening action and [verify the installation](sim-44.md#install).
 For sustained fire and the other strategic interceptors use `--edition sim-45`.
 Apply [ten replacements and two new actions](sim-45-changes.tsv)
 after sim-44. Follow the [sim-45 installation procedure](sim-45.md#install).
+
+For walking supports use `--edition sim-46`. Apply [four action
+replacements](sim-46-changes.tsv) after sim-45. Keep the same meshes.
+Follow the [sim-46 installation procedure](sim-46.md#install).
