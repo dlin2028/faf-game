@@ -474,6 +474,16 @@ const providers = new Map([
       'content/units/xeb0104/xeb0104_aupgrade.sca',
     ],
   }],
+  ['sim-81', {
+    parent: 'sim-80', bytes: 2670351493,
+    ledger: 'd594bb9c6720437e6afba37ba901ceedf2ecb5a3ab4079a7efa2a9446d20f41f',
+    manifest: '8bc25d7e42b93a915ee46887e518a2b65ad0ec18f7c47aad2ce4c308c992eab7',
+    changes: 'f94df18cbb9d1e231040011bc7a85d347528741ff3e8f4f8c278dfd1ae5432d4',
+    actions: [
+      'content/units/uab2108/uab2108_aopen.sca',
+      'content/units/xsb2108/xsb2108_aopen.sca',
+    ],
+  }],
 ])
 
 export function desktopArguments(values) {

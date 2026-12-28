@@ -1,6 +1,10 @@
-import { hasStrategicLaunches, hasStructureUpgrades } from '../../spec/inventory/edition.mjs'
+import { hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths } from '../../spec/inventory/edition.mjs'
 import { sampleControls } from './walk-controls.mjs'
 import { siloCovers } from './silo-hull.mjs'
+import { tacticalCovers } from './tactical-hull.mjs'
+import serpentine from '../../spec/v2/actions/uab2108-aopen.json' with { type:'json' }
+import cruise from '../../spec/v2/actions/ueb2108-aopen.json' with { type:'json' }
+import split from '../../spec/v2/actions/xsb2108-aopen.json' with { type:'json' }
 import charge from '../../spec/v2/actions/uab2305-aopen.json' with { type:'json' }
 import launch from '../../spec/v2/actions/uab2305-alaunchsequence.json' with { type:'json' }
 import vault from '../../spec/v2/actions/ueb2305-aopen.json' with { type:'json' }
@@ -14,6 +18,12 @@ import low from '../../spec/v2/actions/urb4202-aopen.json' with { type:'json' }
 import middle from '../../spec/v2/actions/urb4204-aopen.json' with { type:'json' }
 import high from '../../spec/v2/actions/urb4205-aopen.json' with { type:'json' }
 import top from '../../spec/v2/actions/urb4206-aopen.json' with { type:'json' }
+
+const tactical = new Map([
+  [serpentine.clip, {action:serpentine, target:[6], scale:.04}],
+  [cruise.clip, {action:cruise, target:[3], scale:.04}],
+  [split.clip, {action:split, target:[8], scale:.05}],
+])
 
 const shields = [low,middle,high,top]
 const upgrades = new Map([
@@ -60,13 +70,14 @@ export function siloLayout(id,edition) {
 
 export function activates(path,edition) {
   return (hasStrategicLaunches(edition) && actions.has(path)) ||
-    (hasStructureUpgrades(edition) && upgrades.has(path))
+    (hasStructureUpgrades(edition) && upgrades.has(path)) ||
+    (hasFiringPaths(edition) && tactical.has(path))
 }
 
 export function activationMotion(design,path,frames,duration) {
   const {id,bones,edition} = design
   if (!activates(path,edition)) throw Error('Unknown activation '+path)
-  const branch = actions.get(path) ?? upgrades.get(path)
+  const branch = actions.get(path) ?? upgrades.get(path) ?? tactical.get(path)
   const {action,scale,target} = branch
   if (action.model !== design.path || action.slot !== target[0] ||
       action.selector !== bones[action.slot]?.name || action.mode !== 'relative' ||
@@ -76,6 +87,7 @@ export function activationMotion(design,path,frames,duration) {
   const motion = [...sample(0).keys()].map(slot => ({
     name:bones[slot].name, sample:t => sample(t).get(slot).slice(),
   }))
+  if (tactical.has(path)) motion.push(...tacticalCovers(id,path,bones))
   if (silos.has(id)) motion.push(...siloCovers(id,path,bones))
   return motion
 }

@@ -254,6 +254,10 @@ function inverseBindFrame(position, orientation) {
 
 const shieldIds = ['urb4202','urb4204','urb4205','urb4206','urb4207']
 const linkedParents = new Map([
+  ['uab2108', [-1,0,0,0,0,0,1,0,0]], ['ueb2108', [-1,...Array(7).fill(0)]],
+  ['urb2108', [-1,...Array(14).fill(0)]], ['xsb2108', [-1,...Array(8).fill(0)]],
+  ['ueb2301', [-1,0,1,2,3,3,3]], ['ueb2304', [-1,0,0,1,3,3,3,3,3,3]],
+  ['ual0101', [-1,0,1,0,2]], ['ual0103', [-1,0,1,0,2,0,0]], ['ual0201', [-1,0,1,0,0,0,0]],
   ...shieldIds.map(id => [id,[-1,...Array(11).fill(0)]]),
   ['uab2305', [-1,...Array(11).fill(0),4]],
   ['ueb2305', [-1,...Array(5).fill(0)]],
@@ -363,6 +367,14 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uab2108', {1:'Slider',6:'Turret'}], ['ueb2108', {3:'Muzzle'}], ['xsb2108', {8:'Projectile'}],
+  ['urb2108', {9:'Projectile04',10:'Projectile03',11:'Projectile02',12:'Projectile01'}],
+  ['ueb2301', {1:'Turret',2:'Turret_Barrel',3:'Turret_Recoil',4:'Turret_Muzzle03',5:'Turret_Muzzle01',6:'Turret_Muzzle02'}],
+  ['ueb2304', {1:'Turret',2:'Floatation',3:'Turret_Barrel',4:'Turret_Muzzle_Left02',5:'Turret_Muzzle_Left03',
+    6:'Turret_Muzzle_Left01',7:'Turret_Muzzle_Right02',8:'Turret_Muzzle_Right03',9:'Turret_Muzzle_Right01'}],
+  ['ual0101', {1:'Turret',2:'Turret_Barrel',3:'AttachPoint',4:'Turret_Muzzle'}],
+  ['ual0103', {1:'Turret',2:'Turret_Barrel',4:'Turret_Muzzle'}],
+  ['ual0201', {1:'Turret',2:'Turret_Barrel',5:'AttachPoint'}],
   ...shieldIds.map(id => [id,{2:'Shaft'}]),
   ['uab2305', {4:'B04',12:'Turret_Muzzle01'}],
   ['ueb2305', {5:'Muzzle'}], ['urb2305', {7:'Projectile'}], ['xsb2305', {10:'Projectile01'}],
@@ -830,7 +842,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
-    joints[0][0] === (id === 'xss0302' || id === 'xrb2308' || id === 'xsb2305' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
+    joints[0][0] === (id === 'xss0302' || id === 'xrb2308' || id === 'xsb2305' || id === 'xsb2108' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
   if (id === 'url0101' || id === 'xrl0302') {
     const factor = id === 'url0101' ? .027 : .054
     check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')
@@ -925,6 +937,8 @@ export function encodeMesh(mesh) {
     UAB2301:[14], URB2301:[7,8,9], UAB2303:[11], UEB2303:[4,5,6],
     URB2303:[4], UEB2302:[5], URB2302:[4,5,6], UEB2401:[6,7,8,9,10],
     xrb2308:[6,7,8,9,10,11],
+    UAB2108:[1,6], UEB2108:[3], URB2108:[9,10,11,12], xsb2108:[8],
+    UEB2301:[4,5,6], UEB2304:[4,5,6,7,8,9], UAL0101:[4], UAL0103:[4],
     UAB2305:[12], UEB2305:[5], URB2305:[7], xsb2305:[10],
   }[joints[0][0]]
   if (reserved) check(!vertices.some(v => reserved.includes(v.joint)), 'Weighted gun selector')

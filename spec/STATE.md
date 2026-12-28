@@ -157,6 +157,9 @@ still differ. The stock fields are absent from the installation.
 [Sim-80](reproduction/sim-80.md) recovers all 884 differing states
 and 22 failed checks in six upgrades. Both long games still agree.
 Four tactical launcher tests differ on 865 states and 19 checks.
+[Sim-81](reproduction/sim-81.md) resolves the four launchers
+and six gun recordings. All 1,416 differing states and 33 failed
+checks agree. Eighteen further contacts still differ.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

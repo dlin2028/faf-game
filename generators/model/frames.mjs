@@ -9,6 +9,7 @@ import builder from '../../spec/inventory/uel0208-engineer.json' with { type: 'j
 import { hasNavalTargets, hasActiveMounts, hasEngineerArm } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
+import { firingPath } from './fire-paths.mjs'
 import { firingLayouts } from './firing.mjs'
 import { hasStructureUpgrades } from '../../spec/inventory/edition.mjs'
 import { siloLayout, shieldLayout } from './activation.mjs'
@@ -197,6 +198,8 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
+  const path = firingPath(id,edition)
+  if (path) return path
   const silo = siloLayout(id,edition)
   if (silo) return silo
   const shield = shieldLayout(id,edition)
@@ -267,7 +270,9 @@ export function attachments(design, edition = 'sim-38') {
   const bay = bayLayout(id,edition)
   const silo = siloLayout(id,edition)
   const shield = shieldLayout(id,edition)
-  if ((!layouts.has(id) && !armed && !walking && !bay && !gun && !silo && !shield) || path !== modelPath(id)) return design
+  const firing = firingPath(id,edition)
+  if (path !== modelPath(id) ||
+      (!layouts.has(id) && !armed && !walking && !bay && !gun && !silo && !shield && !firing)) return design
   if (Object.hasOwn(riotGun,id) && !hasExtendedWalk(edition)) return design
   if ((Object.hasOwn(launches,id) || Object.hasOwn(emplacements,id)) && !hasTargetMotion(edition)) return design
   if (Object.hasOwn(vehicles,id) && !hasVehicleMounts(edition)) return design
@@ -309,7 +314,8 @@ export function attachments(design, edition = 'sim-38') {
   }
   for (const original of design.bones) {
     const placed = frames.get(original.i)
-    const lowerRoot = silo && id === 'xsb2305' && original.i === 0 && original.name === 'XSB2305'
+    const lowerRoot = original.i === 0 && original.name === id.toUpperCase() &&
+      ((silo && id === 'xsb2305') || (firing && id === 'xsb2108'))
     if (placed && !lowerRoot && original.name !== placed.name && original.name !== 'Lug' + original.i)
       throw Error('Occupied attachment on ' + id + ' at ' + original.i)
     const bone = { ...original, ...placed }
@@ -317,7 +323,7 @@ export function attachments(design, edition = 'sim-38') {
       reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
     if (walker?.support && original.role === 'hip') {
       reparent(bone,bones[mounts.get(id)[1][bone.i]])
-    } else if ((id === 'urb0304' || submarine || defense || armed || gun || shield) && !placed &&
+    } else if ((id === 'urb0304' || submarine || defense || armed || gun || shield || firing) && !placed &&
         (!walker || original.parent === 0)) reparent(bone,bones[0])
     if ((commander || (walker && bone.parent !== 0)) && !placed && frames.has(bone.parent)) {
       bone.rotation = pitch(original.pitch ?? 0)

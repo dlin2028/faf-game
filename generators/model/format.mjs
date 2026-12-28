@@ -55,8 +55,10 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
   const { bones, path, linked } = design
   if (linked) checkFrames(design, count)
   const silo = linked && ['uab2305','ueb2305','urb2305','xsb2305'].includes(design.id)
-  const reserved = linked && (silo || Object.hasOwn(batteries,design.id)) &&
-    bones.map(b => /Muzzle|^Exhaust_|^Target|^Projectile/.test(b.name))
+  const firing = linked && ['uab2108','ueb2108','urb2108','xsb2108','ueb2301','ueb2304','ual0101','ual0103'].includes(design.id)
+  const reserved = linked && (silo || firing || Object.hasOwn(batteries,design.id)) &&
+    bones.map(b => /Muzzle|^Exhaust_|^Target|^Projectile/.test(b.name) ||
+      (design.id === 'uab2108' && (b.i === 1 || b.i === 6)))
   const vehicle = linked && ['uel0101','uel0201','uel0104','uel0202','uel0203'].includes(design.id)
   const socket = linked && (design.id === 'xsl0001' ? 19 : design.id === 'uel0001' ? 22 : -1)
   const pivot = linked && design.id === 'xes0307' ? -33.458824157714844 : rearPivot(path, bones, count)

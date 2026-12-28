@@ -1,0 +1,5 @@
+trial	ticks	points	unequal_xyz	unequal_forward	unequal_seconds	aim_control_ticks	first_advance	clamp	reverse	back_zero	fire_ticks
+urb2108	412	1652	0	0	0	0	-	-	-	-	38,70,102,134
+uab2108	212	213	0	0	0	0	9	39	70	100	39
+xsb2108	212	213	0	0	0	0	9	18	64	73	33
+ueb2108	212	213	0	0	0	0	9	28	74	93	43

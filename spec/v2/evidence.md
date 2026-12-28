@@ -103,8 +103,10 @@ coverage. Use the candidate field only to plan a load check.
   adds three construction reads. The XSL0401 activation was absent
   during that build and walk. [T221](../reference/fixtures/T221/method.md)
   confirms five upgrade reads. The terminal URB4207 opening
-  did not load. This gives 13 confirmed reads, two negative
-  cases and 32 headers still to investigate. Trace names
+  did not load. [T224](../reference/fixtures/T224/method.md)
+  confirms the UAB2108 and XSB2108 openings. This gives 15
+  confirmed reads, two negative cases and 30 headers still
+  to investigate. Trace names
   constructed at runtime separately.
 
 [T220](../reference/fixtures/T220/method.md) covers nine group
@@ -122,6 +124,11 @@ on sim-80 form [121 groups](weapons/groups.tsv). T16 exercised
 41 differing weapon creation signatures. Neither long recording
 used a differing named launch path. Track measured failures by
 recording, separately from this structural survey.
+
+[Sim-81](../reproduction/sim-81.md) resolves 19 named paths,
+including seven from T16. Recompute the groups on the installed
+edition. The 152 remaining named differences span 82 models.
+T16 used 34 of those paths. Both numeric differences remain.
 
 ## Map coverage
 

@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-81](reproduction/sim-81.md) applies the [firing requirements](changes/2026-12-28-weapon-paths.md)
+and resolves 19 named paths in the roster survey. The earliest
+remaining contact difference is at beat 10 on two submarines.
+
 [Sim-80](reproduction/sim-80.md) applies the [upgrade controls](changes/2026-12-28-structure-upgrades.md)
 and adds the [V2.1 weapon audit](reference/fixtures/T223/method.md).
 All six upgrades agree. The tactical launcher cases remain open.

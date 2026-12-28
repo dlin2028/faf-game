@@ -1,0 +1,3 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/uab2108/uab2108_aopen.sca	units.scd	uab2108	5	91	3
+/units/xsb2108/xsb2108_aopen.sca	units.scd	xsb2108	5	31	1

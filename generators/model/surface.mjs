@@ -1,5 +1,7 @@
 import { emplacement, interceptor, fieldGun } from './uef-weapons.mjs'
 import { siloLayout } from './activation.mjs'
+import { tacticalLauncher } from './fire-paths.mjs'
+import { tacticalHull } from './tactical-hull.mjs'
 import { siloHull } from './silo-hull.mjs'
 import { hasTargetMotion } from '../../spec/inventory/edition.mjs'
 import { forge, sides, turn, paint, alloy, light, iron, mast, finial } from './forge.mjs'
@@ -268,6 +270,7 @@ function fittings(g) {
 
 export function surface(rig, lod, count, record) {
   const g = forge(rig,lod,count,record)
+  if (g.linked && tacticalLauncher(g.id,g.edition)) return tacticalHull(g)
   if (g.linked && siloLayout(g.id,g.edition)) return siloHull(g)
   if (g.linked && (g.id === 'ueb2101' || g.id === 'ueb2104')) return emplacement(g)
   if (g.linked && g.id === 'uea0102') return interceptor(g)
