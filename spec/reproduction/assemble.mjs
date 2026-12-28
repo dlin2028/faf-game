@@ -225,6 +225,7 @@ const d11Sizes = new Map([
   ['sim-75', 2669188501],
   ['sim-76', 2669232577],
   ['sim-77', 2670147357],
+  ['sim-78', 2670147357],
 ])
 
 export function expectedProviderBytes(edition) {
@@ -404,7 +405,7 @@ async function plan(root, options) {
     '/units/xrl0403/xrl0403_awake.sca',
     '/units/xsb2305/xsb2305_aopen.sca',
   ]
-  const count = Number(edition.slice(4)) >= 77 ? 38 : artillery ? 31 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
+  const count = Number(edition.slice(4)) >= 77 ? 38 : artillery ? 31 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
   assert.equal(clips.length, 266 + count)
   const paths = new Set(clips.map(line => JSON.parse(line).path))
   for (const [index, path] of extra.entries()) assert.equal(paths.has(path), index < count, path)

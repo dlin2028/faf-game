@@ -881,6 +881,21 @@ function linkedLayout({ path, detail, joints, scale }) {
   return true
 }
 
+function registrationMatrix(path, parent, rest, frame, local, rotation) {
+  check(path.startsWith('/env/evergreen/props/trees/groups/') && path.endsWith('_lod0.scm') &&
+    parent === 0 && vector(rest).every((n,i) => n === local[i]), 'Unexpected tree frame')
+  const m = vector(frame,12)
+  check(m.every(x => x === Math.fround(x)), 'Invalid frame precision')
+  const expected = inverseBindFrame(rest,rotation)
+  const rows = []
+  for (let i=0; i<4; i++) {
+    const row = m.slice(3*i,3*i+3)
+    check(row.every((x,j) => Math.abs(x-expected[4*i+j]) <= (i === 3 ? .0001 : .000002)), 'Invalid tree rest')
+    rows.push(...row, i === 3 ? 1 : 0)
+  }
+  return rows
+}
+
 export function encodeMesh(mesh) {
   const { joints } = mesh
   const { offsets, end } = labelTable(joints, 64, 6)
@@ -928,7 +943,9 @@ export function encodeMesh(mesh) {
 
   joints.forEach(([label, parent, rest, frame, local, rotation], j) => {
     check(Number.isInteger(parent) && (j === 0 ? parent === -1 : parent >= 0 && parent < j), 'Invalid parent')
-    const inverse = inverseBindFrame(vector(rest), frame === 'aft' ? [0,0,-1,0] : frame)
+    const inverse = Array.isArray(frame) && frame.length === 12
+      ? registrationMatrix(mesh.path,parent,rest,frame,local,rotation)
+      : inverseBindFrame(vector(rest), frame === 'aft' ? [0,0,-1,0] : frame)
     const at = end + j * 108
     writeFloats(b, at, [...inverse, ...vector(local), ...vector(rotation, 4)])
     b.writeUInt32LE(offsets.get(label), at + 92)

@@ -30,6 +30,8 @@ import { creationBindings } from './model/creation.mjs'
 import { rig } from './model/rig.mjs'
 import { launchControls } from './model/launch.mjs'
 import { surface } from './model/surface.mjs'
+import { treeCreation } from './model/tree-creation.mjs'
+import { hasChildSockets } from '../spec/inventory/edition.mjs'
 import { animate, alignFall } from './model/motion.mjs'
 import { writeSCM, writeSCA } from './model/format.mjs'
 
@@ -133,6 +135,9 @@ export function* designs(reference, edition = 'sim-32') {
   const files = limits(reference, '.scm', ...meshTables(edition))
   const clips = limits(reference, '.sca', ...clipTables(edition))
   const bindings = observations(reference, files)
+  const createTree = hasChildSockets(edition)
+    ? treeCreation(table(join(import.meta.dirname, '../spec/v2/data'), 'tree-creation'),
+                   table(reference, 'fixtures/T08/children')) : undefined
   const actors = new Map(table(reference, 'fixtures/T06/actors').map(r => [r.unit, r]))
   const scale = new Map(table(reference, 'fixtures/T05/scale').map(row =>
     [row.id, { dims: [+row.bound_x, +row.bound_y, +row.bound_z], motion: +row.motion_index }]))
@@ -182,7 +187,8 @@ export function* designs(reference, edition = 'sim-32') {
     const count = +row.bone_count
     const base = family(first, count, lod === 0)
     const design = replacements.get(path) ?? (lod === 0 ? launchControls(base) : base)
-    yield { path, design: linked && lod === 0 ? attachments(design, edition) : design, lod, count }
+    const framed = linked && lod === 0 ? attachments(design, edition) : design
+    yield { path, design: createTree && lod === 0 ? createTree(framed) : framed, lod, count }
   }
   for (const [path, row] of clips) {
     const first = clipModel(path)

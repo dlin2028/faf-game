@@ -1,5 +1,6 @@
 import batteries from '../../spec/inventory/ground-batteries.json' with { type:'json' }
 import { checkFrames } from './frames.mjs'
+import { inverseSocket } from './tree-frame.mjs'
 
 const align = x => 4 * Math.ceil(x / 4)
 const floats = (buf, pos, values) => {
@@ -78,7 +79,12 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
     const { name, parent, local, rotation = [1,0,0,0] } = bones[i]
     if (i === 0 ? parent !== -1 : !(parent >= 0 && parent < i)) throw RangeError('Invalid parent for ' + name)
     const start = B + 108 * i
-    floats(out, start, [...inverseBind(bones[i]), ...local, ...rotation])
+    const socketFrame = design.rootPlants && i > 0
+    if (socketFrame && (!path.startsWith('/env/evergreen/props/trees/groups/') ||
+        !path.endsWith('_lod0.scm') || bones[i].restRotation?.length !== 12))
+      throw Error('Invalid evergreen socket')
+    const inverse = socketFrame ? inverseSocket(bones[i]) : inverseBind(bones[i])
+    floats(out, start, [...inverse, ...local, ...rotation])
     out.writeUInt32LE(offset, start + 92)
     out.writeInt32LE(parent, start + 96)
     offset += name.length + 1

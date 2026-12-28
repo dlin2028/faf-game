@@ -51,6 +51,10 @@ they affect the simulation, including [sinking](../changes/2026-12-28-waterline.
 Observe construction, wake and [launch](../changes/2026-12-28-activation.md)
 through the first permitted order, shot and return to rest.
 
+When group damage creates props, use the [registration pose](../changes/2026-12-28-tree-creation.md)
+for the callback. Apply child-root alignment afterward. Leave the
+independent standing plants on their original procedural spacing.
+
 ## Maps
 
 Resolve revision, dimensions, elevation and surface grids, water,

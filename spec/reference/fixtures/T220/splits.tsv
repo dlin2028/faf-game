@@ -1,0 +1,10 @@
+beat	group	count	same_child_id	same_xyz	same_wxyz	changed_e2
+55	/env/evergreen/props/trees/groups/dc01_group1_prop.bp	8	8	0	0	8
+56	/env/evergreen/props/trees/groups/oak01_group1_prop.bp	8	8	0	0	8
+57	/env/evergreen/props/trees/groups/oak01_group2_prop.bp	10	10	0	0	10
+58	/env/evergreen/props/trees/groups/pine06_big_groupa_prop.bp	27	27	0	0	27
+59	/env/evergreen/props/trees/groups/pine06_big_groupb_prop.bp	28	28	0	0	28
+60	/env/evergreen/props/trees/groups/pine06_groupa_prop.bp	26	26	0	0	26
+61	/env/evergreen/props/trees/groups/pine06_groupb_prop.bp	24	24	0	0	24
+62	/env/evergreen/props/trees/groups/pine07_groupa_prop.bp	8	8	0	0	8
+63	/env/evergreen/props/trees/groups/pine07_groupb_prop.bp	7	7	0	0	7

@@ -449,6 +449,12 @@ const providers = new Map([
       'content/units/xsb2305/xsb2305_aopen.sca',
     ],
   }],
+  ['sim-78', {
+    parent: 'sim-77', bytes: 2670147357,
+    ledger: '24c7becda6b21bb27a4d455ece6bf5466a9891eb16848a5f699c74818a37469f',
+    manifest: 'cedac37003bf2184c2c249d20c32c4d63f1ef9693bdd03aac42d592a007b13fc',
+    changes: 'f62be5b168354a90dec7b68324dfb2d14fa42c5440086533c7010d3a5c054ccf',
+  }],
 ])
 
 export function desktopArguments(values) {

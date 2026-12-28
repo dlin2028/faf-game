@@ -108,14 +108,15 @@ function missile({ block, beam, cylinder, seed, id }) {
   }
 }
 
-function plant(g, bone) {
+function plant(g, index) {
+  const bone = g.rootPlants ? 0 : index
   const { beam, cylinder, id, bones, seed, detail } = g
-  const [x,,z] = bones[bone].p
-  const h = (/big/.test(id) ? 2 : /fern|bush/.test(id) ? .48 : 1.1) * (1 + ((seed+bone*11)%18)*.017)
+  const [x,,z] = bones[index].p
+  const h = (/big/.test(id) ? 2 : /fern|bush/.test(id) ? .48 : 1.1) * (1 + ((seed+index*11)%18)*.017)
   const canopy = /oak|manzanita|brch|ficus|dc01|redtree|carotenoid/.test(id)
   const single = detail && bones.length<=1
   const n = single ? 4 : 2
-  const phi = ((seed+bone*37)%89)/89*turn
+  const phi = ((seed+index*37)%89)/89*turn
   const cos = Math.cos(phi), sin = Math.sin(phi)
   if (/cactus/.test(id)) {
     cylinder([x,0,z],[x,h*.937,z],h*.091,paint,bone,.80,alloy,7)

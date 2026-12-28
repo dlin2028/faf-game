@@ -105,6 +105,11 @@ coverage. Use the candidate field only to plan a load check.
   one negative case and 38 headers still to investigate. Trace names
   constructed at runtime separately.
 
+[T220](../reference/fixtures/T220/method.md) covers nine group
+models, 21 child types and 146 ordered registrations. It verifies
+584 final poses on independent fields. Another 509 registrations
+require separate verification.
+
 ## Map coverage
 
 The review verified the identities of 216 primary files on 54

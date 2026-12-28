@@ -89,14 +89,14 @@ test('desktop and LAN take the edition only before the mode',()=>{
   for(const mode of ['list','install','check','play','watch','control','inspect','host','join']){
     const args=[mode,'folder']
     assert.deepEqual(desktopArguments(args),{edition:'sim-24',mode,args:['folder']})
-    for(const edition of ['sim-24','sim-30','sim-31','sim-32','sim-33','sim-34','sim-35','sim-36','sim-37','sim-38','sim-39','sim-40','sim-41','sim-42','sim-43','sim-44','sim-45','sim-46','sim-47','sim-48','sim-49','sim-50','sim-51','sim-52','sim-53','sim-54','sim-55','sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77']){
+    for(const edition of ['sim-24','sim-30','sim-31','sim-32','sim-33','sim-34','sim-35','sim-36','sim-37','sim-38','sim-39','sim-40','sim-41','sim-42','sim-43','sim-44','sim-45','sim-46','sim-47','sim-48','sim-49','sim-50','sim-51','sim-52','sim-53','sim-54','sim-55','sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78']){
       assert.deepEqual(desktopArguments(['--edition',edition,...args]),{edition,mode,args:['folder']})
     }
     assert.throws(()=>desktopArguments([...args,'--edition','sim-30']))
   }
   for(const invalid of [[],['--edition'],['--edition','sim-30'],['--edition','sim-30','--edition','sim-24','play']])
     assert.throws(()=>desktopArguments(invalid))
-  for(const edition of [null,30,'30','sim-024','sim-25','sim-29','sim-78','latest','../../sim-30']){
+  for(const edition of [null,30,'30','sim-024','sim-25','sim-29','sim-79','latest','../../sim-30']){
     assert.throws(()=>desktopArguments(['--edition',edition,'play']))
     assert.throws(()=>catalog(edition))
   }

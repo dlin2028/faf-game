@@ -213,3 +213,6 @@ after sim-75. Replace two detail-zero models and 31 actions.
 
 For [sim-77](sim-77.md#install) apply the [12 changes](sim-77-changes.tsv)
 after sim-76. Replace four models and an opening. Add seven actions.
+
+For [sim-78](sim-78.md#install) apply the [30 changes](sim-78-changes.tsv)
+after sim-77. Replace nine group and 21 child models.
