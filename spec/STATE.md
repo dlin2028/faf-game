@@ -38,8 +38,10 @@ gate's 138 differing projectile updates. [Sim-43](reproduction/sim-43.md)
 corrects six submarine replays, including the first shot against an
 airborne carrier. All 19 carrier controls still agree. [Sim-44](reproduction/sim-44.md)
 restores seven more matching recordings with three torpedo craft and
-a working UEB4302 interceptor. The empty control stays exact. Keep
-the sim-42 trees. T114 retains 217 differing
+a working UEB4302 interceptor. The empty control stays exact.
+[Sim-45](reproduction/sim-45.md) restores twelve more recordings on
+three interceptor sites and six weapons with four distinct UEB1301
+targets. Keep the sim-42 trees. T114 retains 217 differing
 entries starting at beat 12. T03 and T07 still diverge at 62 and
 end early. The T04 techcheat input still diverges at 399.
 Use the [declared inputs](reference/runtime-inputs.tsv)

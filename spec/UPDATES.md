@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-45](reproduction/sim-45.md) restores [three interceptor sites](changes/2026-12-28-interceptor-sites.md)
+and [six active weapons and their common land target](changes/2026-12-28-active-mounts.md).
+Apply the ten model changes and two launcher actions on top of sim-44.
+Preserve earlier controls, including the empty defense sites.
+
 [Sim-44](reproduction/sim-44.md) adds [torpedo and interceptor ports](changes/2026-12-28-torpedo-defense.md)
 and the deployed [strategic defense outlet](changes/2026-12-28-strategic-defense.md).
 Apply these four model changes on top of sim-43. Preserve the door

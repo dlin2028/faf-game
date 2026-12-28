@@ -195,7 +195,7 @@ const providers = new Map([
   }],
   ['sim-43', {
     parent: 'sim-42', bytes: 2667622125,
-    action: 'content/units/xss0304/xss0304_aopen.sca',
+    actions: ['content/units/xss0304/xss0304_aopen.sca'],
     ledger: '8ca71552accdb9e641e127e5ae943373bf750db23f59c1405a7b22674e13287f',
     manifest: '148d7ff7362a2faea2ff433b43ad81d0614eefc84c3d3877a1ad1691b3504b6f',
     changes: '179be4eee05a940a4a6c098736224ca8a991c0afbe42c43d54f0823ce2bf0286',
@@ -205,6 +205,13 @@ const providers = new Map([
     ledger: '03c79b1a79e3a62f845ff5ed5da3ad4f35d71b1835f31213281af9607db1abb1',
     manifest: 'e0cd036d220d65eec8476b1171c09e5db2e8c734e5206fbf9140570c53bf4587',
     changes: 'ede3e6a6dd4f06e59bc630efd8961ae662c74734de6d7e0f2ec5865b7068fe11',
+  }],
+  ['sim-45', {
+    parent: 'sim-44', bytes: 2667628045,
+    actions: ['content/units/xel0306/xel0306_aload.sca', 'content/units/xel0306/xel0306_aopen.sca'],
+    ledger: '54325fedb17cf5d899382d9d11b0a8b63382e36190cb5e18b18d1aab03c7f995',
+    manifest: '576ea930ce367e68ee9edfe8cfe367db04123788b660971820c9617e68a16db2',
+    changes: 'e4c2b1f5d0710f415457d261ec2e6b5338689edf12114a38885da7dbda1552d8',
   }],
 ])
 
@@ -255,12 +262,13 @@ export function addImages(base, additions) {
   return base.concat(additions).sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
 }
 
-function updateModels(base, changes, action) {
-  if (!action) return applyChanges(base, changes)
-  const additions = changes.filter(row => row.path === action)
-  assert(additions.length === 1 && !base.some(row => row.path === action), 'Invalid action addition')
+function updateModels(base, changes, actions = []) {
+  if (!actions.length) return applyChanges(base, changes)
+  const additions = changes.filter(row => actions.includes(row.path))
+  assert(additions.length === actions.length && additions.every((row,i) => row.path === actions[i])
+    && !base.some(row => actions.includes(row.path)), 'Invalid action addition')
   assert(changes.every((row,i) => !i || row.path > changes[i-1].path), 'Unordered model changes')
-  const replacements = applyChanges(base, changes.filter(row => row.path !== action))
+  const replacements = applyChanges(base, changes.filter(row => !actions.includes(row.path)))
   return replacements.concat(additions).sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
 }
 
@@ -275,7 +283,7 @@ export function catalog(edition = 'sim-24') {
   const changes = expected.changes ? table(changesFile, expected.changes) : []
   const additionsFile = 'reproduction/' + edition + '-additions.tsv'
   const additions = expected.additions ? table(additionsFile, expected.additions) : []
-  const generated = expected.additions ? addImages(base, additions) : updateModels(base, changes, expected.action)
+  const generated = expected.additions ? addImages(base, additions) : updateModels(base, changes, expected.actions)
   const ledger = generated.map(row => [row.path, row.bytes, row.sha256].join('\t'))
   assert.equal(digest(['path\tbytes\tsha256', ...ledger, ''].join('\n')), expected.ledger, 'Changed provider ledger')
   const runtime = table('reference/runtime-inputs.tsv',
@@ -288,7 +296,7 @@ export function catalog(edition = 'sim-24') {
     const reference = changed.has(row.path) ? 'spec/' + changesFile : inherited
     return record(row, row.path, 'reproduction', reference, revision)
   })
-  const generatedCount = base.length + additions.length + Number(Boolean(expected.action))
+  const generatedCount = base.length + additions.length + (expected.actions?.length ?? 0)
   assert(files.length === generatedCount && total(files) === expected.bytes, 'Unexpected provider inventory')
   const names = new Set(files.map(f => f.path))
   const scenarios = fields.map(({ id, title, scenario, slots }) => {

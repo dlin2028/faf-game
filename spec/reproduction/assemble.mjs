@@ -192,6 +192,7 @@ const d11Sizes = new Map([
   ['sim-42', 2667616293],
   ['sim-43', 2667622125],
   ['sim-44', 2667622257],
+  ['sim-45', 2667628045],
 ])
 
 export function expectedProviderBytes(edition) {
@@ -328,9 +329,15 @@ async function plan(root, options) {
   const [meshes, clips] = overlay(read(root, 'forms/meshes.jsonl'), read(root, 'forms/clips.jsonl'),
     read(root, 'forms/' + models + '/changes.jsonl'))
   assert.equal(meshes.length, 1436)
-  const expanded = edition === 'sim-43' || edition === 'sim-44'
-  assert.equal(clips.length, expanded ? 267 : 266)
-  assert.equal(clips.some(line => JSON.parse(line).path === '/units/xss0304/xss0304_aopen.sca'), expanded)
+  const extra = [
+    '/units/xss0304/xss0304_aopen.sca',
+    '/units/xel0306/xel0306_aload.sca',
+    '/units/xel0306/xel0306_aopen.sca',
+  ]
+  const count = edition === 'sim-45' ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
+  assert.equal(clips.length, 266 + count)
+  const paths = new Set(clips.map(line => JSON.parse(line).path))
+  for (const [index, path] of extra.entries()) assert.equal(paths.has(path), index < count, path)
   for (const [lines, encode, type] of [[meshes, encodeMesh, 'meshes'], [clips, encodeClip, 'clips']]) {
     console.log(edition, type, lines.length, hash('sha256', lines.join('\n') + '\n'))
     for (const line of lines) {
@@ -343,7 +350,7 @@ async function plan(root, options) {
   const init = mount(read(root, 'reference/runtime-inputs.tsv'))
   jobs.push(['content/props/defaultwreckage/defaultwreckage_prop.bp', () => wreckage])
   jobs.push(['init.lua', () => init])
-  assert.equal(jobs.length, (d11Sizes.has(edition) ? 6295 : 6276) + Number(expanded))
+  assert.equal(jobs.length, (d11Sizes.has(edition) ? 6295 : 6276) + count)
   return { jobs, expectedBytes: expectedProviderBytes(edition) }
 }
 

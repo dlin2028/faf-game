@@ -57,18 +57,23 @@ export const expected = {
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
+export function hasActiveMounts(name) {
+  return name === 'sim-45'
+}
+
 export function hasNavalTargets(name) {
-  return name === 'sim-43' || name === 'sim-44'
+  return name === 'sim-43' || name === 'sim-44' || hasActiveMounts(name)
 }
 
 export function clipTables(name) {
   const files = ['animation-timing','animation-presence','fixtures/T23/animation-timing']
   if (hasNavalTargets(name)) files.push('fixtures/T136/animation-timing')
+  if (hasActiveMounts(name)) files.push('fixtures/T137/animation-timing')
   return files
 }
 
 export function hasCreationBindings(name) {
-  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44'].includes(name)
+  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45'].includes(name)
 }
 
 export function profile(name = 'sim-32') {
@@ -78,6 +83,14 @@ export function profile(name = 'sim-32') {
     desktop: [...desktop, ['D11', 5, 19, 2]],
     expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
     sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
+  }
+  if (hasActiveMounts(name)) {
+    const parent = profile('sim-44')
+    return {
+      ...parent, name,
+      expected: { ...parent.expected, files: 5260, sca: { load: 126, stat: 143 } },
+      sha256: '06e6126096bc25513317db7ba613f80414ad727b37f3278ae8e00992802d733a',
+    }
   }
   if (hasNavalTargets(name)) {
     const parent = profile('sim-42')
@@ -95,7 +108,7 @@ export function profile(name = 'sim-32') {
       sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
     }
   }
-  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43 or sim-44')
+  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44 or sim-45')
 }
 
 export function selection(input) {

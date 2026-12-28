@@ -111,6 +111,20 @@ export function surfaceGun({ id,bones },frames) {
   })
 }
 
+export function launcherAction({ id,bones },frames,reload) {
+  const mount = bones[4]
+  if (id !== 'xel0306' || mount.name !== 'B05_Launcher' || frames !== (reload ? 106 : 46))
+    throw RangeError('Unexpected launcher action')
+  return [{
+    name: mount.name,
+    sample(t) {
+      if (reload) return [...mount.local,...mount.rotation]
+      const half = -Math.PI/9 * t*t*(3-2*t)
+      return [...mount.local,Math.cos(half),Math.sin(half),0,0]
+    },
+  }]
+}
+
 export function submarineCannon({ id,bones },frames) {
   if (id !== 'xss0304' || frames !== 16) throw RangeError('Unexpected submarine deployment')
   const height = f(.049475937/.04)

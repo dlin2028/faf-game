@@ -96,3 +96,7 @@ after sim-42. Follow the [sim-43 installation procedure](sim-43.md#install).
 For torpedo and strategic defense use `--edition sim-44`.
 Apply [four model replacements](sim-44-changes.tsv) after sim-43.
 Keep its opening action and [verify the installation](sim-44.md#install).
+
+For sustained fire and the other strategic interceptors use `--edition sim-45`.
+Apply [ten replacements and two new actions](sim-45-changes.tsv)
+after sim-44. Follow the [sim-45 installation procedure](sim-45.md#install).

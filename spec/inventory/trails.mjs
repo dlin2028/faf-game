@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasCreationBindings, hasNavalTargets } from './edition.mjs'
+import { hasCreationBindings, hasNavalTargets, hasActiveMounts } from './edition.mjs'
 import { requireFact } from './tables.mjs'
 
 const tables = [
@@ -62,6 +62,10 @@ export function reviewedTrails(read, edition) {
   if (hasNavalTargets(edition)) {
     review('T136/', ['access','animation-timing'],
       '4c52dcbda8f4efc677395314c0c23dd5aee473dd266b00db2529e1a8c7ffdc2d', 'T136 deployment evidence')
+  }
+  if (hasActiveMounts(edition)) {
+    review('T137/', ['access','animation-timing'],
+      '055ec664c51cf886527450e18cdddb05f6725b2fc5174ccffb2f772e5980959c', 'T137 launcher evidence')
   }
   return source => checked.get(source) ?? read(source)
 }

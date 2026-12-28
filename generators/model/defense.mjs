@@ -43,7 +43,33 @@ function direct(configure,scale,count,existing) {
   return [set => configure(set,point), parents, existing]
 }
 
+function site(id,scale,count,existing,slot,name,position,rotation) {
+  const parents = Array(count).fill(0)
+  parents[0] = -1
+  if (id === 'xsb4302') parents[8] = 7
+  const f = Math.fround
+  const local = p => p.map(x => f(x)/f(scale))
+  function configure(set) {
+    set(0,-1,id.toUpperCase())
+    if (parents[slot] === 7) set(7,0,'B01',local([-.1252530366,.5595015883,.168815285]))
+    set(slot,parents[slot],name,local(position),rotation)
+  }
+  return [configure,parents,existing]
+}
+
+const up = [.7071066499,-.7071066499,0,0]
+export const sites = new Map([
+  ['uab4302',site('uab4302',.1,12,{9:'Floatation'},1,'Turret',
+    [1.430511531e-7,1.031273127,1.738596183e-7],up)],
+  ['urb4302',site('urb4302',.1,6,{4:'Floatation'},5,'Missile_Attachpoint',
+    [0,.5013344884,8.451865341e-8],up)],
+  ['xsb4302',site('xsb4302',.05,9,{},8,'Missile_Attachpoint',
+    [-.004916906357,.5287821889,.003692254424],
+    [.6532814503,-.6532813311,-.2705980241,-.2705979347])],
+])
+
 export const defenses = new Map([
+  ...sites,
   ['xes0102',direct(skiff,.07,6,{1:'Anti_Torpedo_Right',5:'Anti_Torpedo_Left'})],
   ['xas0204',direct(twinInterceptor,.055,9,{7:'Exhaust_Right',8:'Exhaust_Left'})],
   ['xrs0204',direct(flareSub,.04,8,{2:'Flare_Muzzle01',5:'Flare_Muzzle04',7:'Torpedo_Muzzle02'})],
@@ -55,8 +81,24 @@ export function checkDefense({ id,bones },linked) {
   if (bones.length !== parents.length) throw Error('Invalid defense slot count on ' + id)
   for (const [i,bone] of bones.entries()) {
     const source = i === 0 ? id.toUpperCase() : existing[i] ?? 'Lug'+i
-    const name = linked?.get(i)?.name ?? source
-    if (bone.i !== i || bone.parent !== parents[i] || bone.name !== name)
+    const door = linked && id === 'uab4302' && i === 2
+    const name = door ? 'Lug1' : linked?.get(i)?.name ?? source
+    const parent = !linked && i > 0 ? 0 : parents[i]
+    if (bone.i !== i || bone.parent !== parent || bone.name !== name)
       throw Error('Invalid defense attachment on ' + id + ' at ' + i)
+  }
+}
+
+export function prepareDefense(design) {
+  checkDefense(design)
+  if (design.id !== 'uab4302') return design
+  const { bones,panels } = design
+  const [,door,destination] = bones
+  if (door.role !== 'panel' || destination.role !== 'panel' || panels[0] !== 1 || panels[1] !== 2)
+    throw Error('Occupied defense door')
+  return {
+    ...design,
+    panels: panels.slice(1),
+    bones: bones.with(1,{...door,role:'mount'}).with(2,{...door,i:2}),
   }
 }

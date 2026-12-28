@@ -5,7 +5,7 @@ import { clipTables, hasCreationBindings, profile } from '../spec/inventory/edit
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
-import { deployGunship, scoutDescent, surfaceGun, submarineCannon } from './model/deployment.mjs'
+import { deployGunship, scoutDescent, surfaceGun, submarineCannon, launcherAction } from './model/deployment.mjs'
 import { landing } from './model/shuttle.mjs'
 import { beamControls, beamShip } from './model/beams.mjs'
 import { creationBindings } from './model/creation.mjs'
@@ -181,6 +181,8 @@ export function* designs(reference, edition = 'sim-32') {
       motion = scoutDescent(frames)
     if (path === '/units/xss0304/xss0304_aopen.sca')
       motion = submarineCannon(attachments(launchControls(design), edition), frames)
+    if (path === '/units/xel0306/xel0306_aopen.sca' || path === '/units/xel0306/xel0306_aload.sca')
+      motion = launcherAction(attachments(launchControls(design), edition), frames, path.endsWith('_aload.sca'))
     if (escorts && path === '/units/xss0203/xss0203_aopen.sca')
       motion = surfaceGun(attachments(launchControls(design), edition), frames)
     if (firing && path === '/units/xea0306/xea0306_aunfold.sca')

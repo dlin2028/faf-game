@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements, hasNavalTargets } from './edition.mjs'
+import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -6,7 +6,7 @@ const cursor = '/textures/ui/common/game/cursors/'
 const counts = 'vpath provider stat map read open'
 const aggregate = 'vpath provider operations seen_on data_on'
 
-function traceAccess(table, desktop, naval) {
+function traceAccess(table, desktop, edition) {
   const evidence = new Map()
   function record(row, tag, data, seat = '') {
     const { vpath, provider, at } = row
@@ -87,7 +87,7 @@ function traceAccess(table, desktop, naval) {
       record(request, tag, true, request.case)
     }
   }
-  if (naval) {
+  if (hasNavalTargets(edition)) {
     const fields = 'trial vpath provider recording_sha256 loaded'
     const rows = table('fixtures/T136/access.tsv', fields, 3)
     const clip = '/units/xss0304/xss0304_aopen.sca'
@@ -97,6 +97,19 @@ function traceAccess(table, desktop, naval) {
         row.provider === 'units.scd' && /^[0-9a-f]{64}$/.test(row.recording_sha256) &&
         row.loaded === (i ? 'yes' : 'no'), row.at + ' wrong deployment control')
       if (row.loaded === 'yes') record(row, 'T136', true, row.trial)
+    }
+  }
+  if (hasActiveMounts(edition)) {
+    const fields = 'trial vpath provider recording_sha256 loaded'
+    const rows = table('fixtures/T137/access.tsv', fields, 2)
+    for (const [i,row] of rows.entries()) {
+      const action = i ? 'aopen' : 'aload'
+      const path = '/units/xel0306/xel0306_' + action + '.sca'
+      requireFact(row.trial === 'dart' && row.vpath === path && !evidence.has(path) &&
+        row.provider === 'units.scd' && row.loaded === 'yes' &&
+        /^[0-9a-f]{64}$/.test(row.recording_sha256) && row.recording_sha256 === rows[0].recording_sha256,
+        row.at + ' wrong launcher action')
+      record(row, 'T137', true, row.trial)
     }
   }
   return evidence
@@ -182,8 +195,10 @@ function exactDuration(decimal, at) {
   return decimal
 }
 
-function models(table, files, evidence, naval) {
-  const sources = naval ? [...measurements, ['fixtures/T136/animation-timing.tsv','T136',1]] : measurements
+function models(table, files, evidence, edition) {
+  const sources = measurements.slice()
+  if (hasNavalTargets(edition)) sources.push(['fixtures/T136/animation-timing.tsv','T136',1])
+  if (hasActiveMounts(edition)) sources.push(['fixtures/T137/animation-timing.tsv','T137',2])
   for (const [source, stage, count] of sources) {
     const presence = source.includes('-presence.')
     const clip = source.includes('animation-')
@@ -199,7 +214,7 @@ function models(table, files, evidence, naval) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {
@@ -219,10 +234,9 @@ function models(table, files, evidence, naval) {
 }
 
 export function resources(table, desktop = original, edition) {
-  const naval = hasNavalTargets(edition)
-  const evidence = traceAccess(table, desktop, naval)
+  const evidence = traceAccess(table, desktop, edition)
   const files = textures(table, evidence, desktop)
-  models(table, files, evidence, naval)
+  models(table, files, evidence, edition)
   const source = 'fixtures/T02/registry.tsv'
   const registry = table(source, 'ordinal class identifier', 5334)
   const props = new Set()
