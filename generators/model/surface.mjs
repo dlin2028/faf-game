@@ -267,7 +267,7 @@ export function surface(rig, lod, count, record) {
   const g = forge(rig,lod,count,record)
   if (g.linked && (g.id === 'ueb2101' || g.id === 'ueb2104')) return emplacement(g)
   if (g.linked && g.id === 'uea0102') return interceptor(g)
-  if (g.linked && (g.id === 'uel0103' || g.id === 'uel0104' ||
+  if (g.linked && (g.id === 'uel0103' || g.id === 'uel0104' || g.id === 'uel0203' ||
       (g.id === 'uel0202' && hasTargetMotion(g.edition)))) return fieldGun(g)
   if (g.linked && (g.id === 'uel0101' || g.id === 'uel0201')) return armedVehicle(g)
   if (g.linked && Object.hasOwn(ground,g.id)) return gunHull(g)

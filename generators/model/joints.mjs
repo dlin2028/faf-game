@@ -121,14 +121,19 @@ export function skeleton(bones,scale,controls) {
   return { keys, rest, bind, span, place, current, aim, offset }
 }
 
-export function sampleJoints(bones,sample,loop) {
-  let last = 0, pose = sample(0)
+export function sampleJoints(bones,sample,loop,controls) {
+  function at(t) {
+    const keys = controls?.(t)
+    const pose = sample(loop && t === 1 ? 0 : t,keys)
+    if (keys) for (const [slot,key] of keys) pose.set(slot,key)
+    return pose
+  }
+  let last = 0, pose = at(0)
   return Array.from(pose.keys()).sort((a,b) => a-b).map(i => ({
     name:bones[i].name,
     sample(t) {
-      if (loop && t === 1) t = 0
       if (t !== last) {
-        pose = sample(t)
+        pose = at(t)
         last = t
       }
       return pose.get(i).slice()

@@ -4,6 +4,7 @@ import { turn } from './joints.mjs'
 import { walkRig } from './mounts.mjs'
 import { hasBoundedLift, hasPairedWalk } from '../../spec/inventory/edition.mjs'
 import { foldedLegs } from './light-walk.mjs'
+import { passengerControls } from './passenger-controls.mjs'
 
 const smooth = t => t*t*(3-2*t)
 const fixed = (v,d) => d ? Math.fround(v+d) : v
@@ -84,5 +85,5 @@ export function passengerFold(design,path,frames,duration) {
     if (bones.some(b => b.name === missing)) throw Error('Unexpected fold binding on ' + id)
     tracks.push({ name:missing, sample:() => [0,0,0,1,0,0,0] })
   }
-  return tracks
+  return passengerControls(design,path,frames,duration,spec,tracks)
 }

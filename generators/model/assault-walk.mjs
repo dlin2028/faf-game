@@ -1,8 +1,8 @@
 import rigs from '../../spec/inventory/experimental-frames.json' with { type: 'json' }
-import { hasForwardFall } from '../../spec/inventory/edition.mjs'
+import { hasForwardFall, hasExtendedWalk } from '../../spec/inventory/edition.mjs'
 import { walkControls } from './walk-controls.mjs'
 import { checkFrames } from './frames.mjs'
-import { add, bend, footTravel, mul, sampleJoints, skeleton, sub, unit } from './joints.mjs'
+import { add, bend, dot, footTravel, mul, sampleJoints, skeleton, sub, unit, withinReach } from './joints.mjs'
 
 const level = [0,0,0]
 
@@ -110,7 +110,7 @@ function kneel(j,legs,t) {
   }
 }
 
-function slide(j,legs,t) {
+function slide(j,legs,t,controls,support = j) {
   const push = ease((t-.24)/.2)
   const rise = ease(t/.1)
   const drop = ease((t-.17)/.24)
@@ -120,7 +120,12 @@ function slide(j,legs,t) {
   const z = 2.54*push-.014*recoil
   j.offset(0,[yaw,19*push-14.5*recoil,4*(recoil-push)],[x,.34*rise-1.11*drop,z])
   j.offset(1,[.0148,-.0001,.0191])
-  slip(j,legs,push,yaw,x,z,.012)
+  alignGuns(j)
+  slip(support,legs,push,yaw,x,z,.012,controls)
+  if (controls) {
+    for (const [slot,key] of support.keys) j.keys.set(slot,key)
+    for (const [slot,key] of controls) j.keys.set(slot,key)
+  }
 }
 
 function settle(j,legs,t) {
@@ -128,11 +133,24 @@ function settle(j,legs,t) {
   const roll = ease(t/.63)
   j.offset(0,[2*drop,5*roll,-3*drop],[.04*roll,.005-.68*drop,.012+.09*roll])
   j.offset(1,level,[0,0,.002])
+  alignGuns(j)
   slip(j,legs,drop,0,0,0,.006)
 }
 
-function slip(j,legs,push,yaw,x,z,clearance) {
-  alignGuns(j)
+function groundLeg(j,knee,ankle,toe,goal,out) {
+  const pivot = j.current(knee).p
+  const a = j.span(ankle), b = j.span(toe)
+  const dy = goal[1]-pivot[1]
+  const radius = Math.sqrt((.995*(a+b))**2-dy*dy)
+  const reach = Math.min(radius,Math.max(.32*(a+b),dot(out,sub(goal,pivot))))
+  const tip = add(pivot,mul(out,reach))
+  tip[1] = goal[1]
+  const end = bend(pivot,tip,a,b,[0,1,0])
+  j.aim(knee,ankle,pivot,end)
+  j.aim(ankle,toe,end,tip)
+}
+
+function slip(j,legs,push,yaw,x,z,clearance,controls) {
   const angle = yaw*Math.PI/180
   const c = Math.cos(angle)
   const s = Math.sin(angle)
@@ -149,6 +167,15 @@ function slip(j,legs,push,yaw,x,z,clearance) {
     const end = sub(add(tip,[0,span*Math.cos(lean),0]),mul(out,span*Math.sin(lean)))
     const pole = swivel(sub(j.rest(knee),j.rest(hip)))
     if (pad[2] > 1) pole[0] += Math.sign(u)*(.15+.65*push)
+    if (controls) {
+      if (!controls.has(hip)) {
+        const a = j.span(knee), b = j.span(ankle)
+        const goal = withinReach(start,end,.995*(a+b))
+        j.aim(hip,knee,start,bend(start,goal,a,b,pole))
+      }
+      groundLeg(j,knee,ankle,toe,tip,out)
+      continue
+    }
     const pivot = bend(start,end,j.span(knee),j.span(ankle),pole)
     j.aim(hip,knee,start,pivot)
     j.aim(knee,ankle,pivot,end)
@@ -164,12 +191,15 @@ function animate(design,path,frames,duration,loop) {
   if (path !== '/units/'+id+'/'+id+'_'+clip+'.sca' || frames !== intervals+1 ||
       duration !== Math.fround(intervals/30)) throw Error('Invalid experimental walk or fall on '+id)
   checkFrames(design,slots)
-  const controls = loop ? walkControls(design,path,frames,duration,scale) : undefined
+  const measured = loop || (id === 'url0402' && hasExtendedWalk(design.edition))
+  const controls = measured ? walkControls(design,path,frames,duration,scale) : undefined
   const fall = hasForwardFall(design.edition) ? slide : settle
   const pose = id === 'ual0401' ? (loop ? tractor : kneel) : (loop ? bolter : fall)
   return sampleJoints(bones,t => {
-    const j = skeleton(bones,scale,controls?.(t))
-    pose(j,legs,loop ? (t === 1 ? 0 : t)*2*Math.PI : t)
+    const keys = controls?.(t)
+    const j = skeleton(bones,scale,loop ? keys : undefined)
+    if (!loop && keys) slide(j,legs,t,keys,skeleton(bones,scale,keys))
+    else pose(j,legs,loop ? (t === 1 ? 0 : t)*2*Math.PI : t)
     for (const slot of bindings) if (!j.keys.has(slot)) j.offset(slot,level)
     if (j.keys.size !== bindings.length) throw Error('Invalid experimental bindings on '+id)
     return j.keys

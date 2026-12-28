@@ -15,6 +15,9 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-76](reproduction/sim-76.md) applies [mobile weapons, deployment and transport controls](changes/2026-12-28-mobile-weapons.md).
+T03 and T07 match through game end. The original SCMP_012 remains a private T03 input.
+
 [Sim-75](reproduction/sim-75.md) applies [commander target paths and six static firing layouts](changes/2026-12-28-weapon-targets.md).
 T07 reaches its expected game end at beat 6,427.
 

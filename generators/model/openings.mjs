@@ -1,4 +1,7 @@
-import { hasGroundGuns, hasBatteries } from '../../spec/inventory/edition.mjs'
+import { hasGroundGuns, hasBatteries, hasExtendedWalk } from '../../spec/inventory/edition.mjs'
+import { walkControls } from './walk-controls.mjs'
+import batteries from '../../spec/inventory/air-defense.json' with { type:'json' }
+import artillery from '../../spec/inventory/ground-batteries.json' with { type:'json' }
 import factories from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import firing from '../../spec/inventory/firing-constraints.json' with { type: 'json' }
@@ -231,7 +234,24 @@ function extendTelescope(frames,duration,edition) {
   ]
 }
 
+function measuredOpening(id,path,frames,edition,duration) {
+  const {scale} = batteries[id] ?? artillery[id]
+  const bones = []
+  for (const [slot,bone] of controlFrames(id,edition)) bones[slot] = bone
+  const model = '/units/'+id+'/'+id+'_lod0.scm'
+  const pose = walkControls({id,path:model,edition,bones},path,frames,duration,scale)
+  return bones.flatMap(({name},slot) => {
+    if (!pose(0).has(slot)) throw Error('Missing opening contribution on '+id)
+    return [{name,sample:t => pose(t).get(slot).slice()}]
+  })
+}
+
 export function attachmentMotion(path, frames, edition, duration) {
+  if (hasExtendedWalk(edition)) {
+    const id = path.split('/')[2]
+    if ((hinges.has(id) || id === 'uab2304') && path === '/units/'+id+'/'+id+'_aopen.sca')
+      return measuredOpening(id,path,frames,edition,duration)
+  }
   if (hasBatteries(edition) && path === '/units/ueb2401/ueb2401_aopen.sca')
     return extendTelescope(frames,duration,edition)
   if (hasBatteries(edition)) {

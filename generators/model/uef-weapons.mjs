@@ -57,7 +57,8 @@ export function interceptor(g) {
 
 export function fieldGun(g) {
   const low = g.id === 'uel0202'
-  const twin = g.id === 'uel0104' || low
+  const short = g.id === 'uel0203'
+  const twin = g.id === 'uel0104' || low || short
   armor(g)
   const at = slot => g.bones[slot].rest.map((v,i) => v/g.dims[i])
   const [x,y,z] = at(1), pivot = at(2)
@@ -78,12 +79,12 @@ export function fieldGun(g) {
   const axle = low ? .18 : .121
   g.cylinder([cx-axle,cy,cz],[cx+axle,cy,cz],.062,iron,2,1,alloy,10)
   if (twin) {
-    for (const i of [6,7]) {
+    for (const i of short ? [8,9] : [6,7]) {
       const tip = at(i)
       const along = t => [tip[0],tip[1],cz+t*(tip[2]-cz)]
-      g.beam(along(-.166),along(.38),low ? .095 : .066,.117,paint,2,.82,.15,alloy)
-      g.cylinder(along(.3),tip,low ? .032 : .022,iron,2,.9,light,8)
-      g.cylinder(along(.69),along(.846),low ? .043 : .031,alloy,2,.95,iron,8)
+      g.beam(along(-.166),along(.38),short ? .038 : low ? .095 : .066,.117,paint,2,.82,.15,alloy)
+      g.cylinder(along(.3),tip,short ? .014 : low ? .032 : .022,iron,2,.9,light,8)
+      g.cylinder(along(.69),along(.846),short ? .018 : low ? .043 : .031,alloy,2,.95,iron,8)
     }
   } else {
     const carriage = at(3), tip = at(7)

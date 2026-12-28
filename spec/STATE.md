@@ -141,6 +141,10 @@ and 3,278. T03 ends early. T07 lacks the expected game end.
 [Sim-75](reproduction/sim-75.md) matches all 6,428 T07 states
 and 129 checks through game end on Relay Plain. T03 still
 differs at 7,702 on a private stock map. The other scores hold.
+[Sim-76](reproduction/sim-76.md) matches all 10,816 T03 states
+and 217 checks through game end on a private SCMP_012, plus
+the full T07. Combat reaches 94 of 94 and transport 42 of 42.
+Four additional silo and three construction cases differ.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

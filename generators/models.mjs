@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { hasWaterline, meshTables, clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
+import { hasExtendedWalk, hasWaterline, meshTables, clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
@@ -215,23 +215,23 @@ export function* designs(reference, edition = 'sim-32') {
     }
     if (hasCybranLegs(edition) && path === '/units/xrl0403/xrl0403_awalk01.sca') {
       const frames = +row.frame_count, duration = +row.duration_seconds
-      yield { path, frames, duration, motion:footfallWalk(base,frames,duration,edition) }
+      yield { path, frames, duration, motion:footfallWalk(base,frames,duration,edition,path) }
       continue
     }
     if (hasCybranLegs(edition) && path === '/units/drl0204/drl0204_awalk.sca') {
       const frames = +row.frame_count, duration = +row.duration_seconds
-      yield { path, frames, duration, motion:rocketWalk(attachments(base,edition),frames,duration) }
+      yield { path, frames, duration, motion:rocketWalk(attachments(base,edition),frames,duration,path) }
       continue
     }
     if (hasLineMounts(edition) && line[base.id] && /_(awalk|awalk01|attack01)\.sca$/.test(path)) {
       const frames = +row.frame_count, duration = +row.duration_seconds
       const deploy = path.endsWith('_attack01.sca')
-      yield { path, frames, duration, motion:lineAction(attachments(base,edition),frames,duration,deploy) }
+      yield { path, frames, duration, motion:lineAction(attachments(base,edition),frames,duration,deploy,path) }
       continue
     }
     if (hasHeavyMounts(edition) && path === '/units/xsl0401/xsl0401_awalk.sca') {
       const frames = +row.frame_count, duration = +row.duration_seconds
-      yield { path, frames, duration, motion:striderWalk(attachments(base,edition),frames,duration) }
+      yield { path, frames, duration, motion:striderWalk(attachments(base,edition),frames,duration,path) }
       continue
     }
     const commander = hasCommanderFrames(base.id,edition)
@@ -257,7 +257,9 @@ export function* designs(reference, edition = 'sim-32') {
     if (firing && path === '/units/xea0306/xea0306_aunfold.sca')
       motion = [...motion, ...(escorts ? deployGunship(frames) : unfold(frames))]
     if (hasTransportHooks(edition) && path === '/units/uea0104/uea0104_atakeoff01.sca')
-      motion = [...motion, ...takeoff(attachments(design, edition),frames,+row.duration_seconds)]
+      motion = hasExtendedWalk(edition)
+        ? takeoff(attachments(design,edition),frames,duration)
+        : [...motion, ...takeoff(attachments(design, edition),frames,+row.duration_seconds)]
     if (hasAirTransports(edition) && path.startsWith('/units/ura0107/ura0107_')) {
       const action = path.split('_').at(-1).slice(0,-4)
       motion = [...motion, ...lightBay(action,frames,+row.duration_seconds)]

@@ -2,6 +2,7 @@ import mounts from '../../spec/inventory/line-mounts.json' with { type: 'json' }
 import { product, checkFrames } from './frames.mjs'
 import { add, sub, mul, length, bend, swing, skeleton, sampleJoints, withinReach, hingedLeg, footTravel } from './joints.mjs'
 import { walkRig } from './mounts.mjs'
+import { walkControls } from './walk-controls.mjs'
 import { hasSupportTransfer } from '../../spec/inventory/edition.mjs'
 
 const moves = {
@@ -13,8 +14,8 @@ const moves = {
   xsl0304:[61,2],
 }
 
-function stepper({ id,bones }) {
-  return skeleton(bones,mounts[id].scale)
+function stepper({ id,bones },controls) {
+  return skeleton(bones,mounts[id].scale,controls)
 }
 
 function outriggerWalk(rig,{ current, rest, bind, span, aim, place },stride,lift) {
@@ -86,7 +87,7 @@ export function pad(p,s,d) {
   return [p[0]+s*.061,.054,p[2]+d*.134]
 }
 
-function artillery(design,t,deploy) {
+function artillery(design,t,deploy,controls) {
   const angle = Math.PI*2*t
   const s = Math.sin(angle), c = Math.cos(angle), w = Math.sin(2*angle), h = Math.cos(2*angle)
   const eased = t*t*(3-2*t)
@@ -99,7 +100,7 @@ function artillery(design,t,deploy) {
     else return b
     return { ...b, local:add(b.local,mul(delta,1/unit)) }
   })
-  const j = stepper({ ...design,bones })
+  const j = stepper({ ...design,bones },controls)
   if (deploy) {
     j.offset(1,[0,-4-6*eased-6*(1-c),0],[0,-.14-.16*eased,.105+.05*eased])
     j.offset(4,[0,0,0])
@@ -123,10 +124,10 @@ function artillery(design,t,deploy) {
   return j.keys
 }
 
-function stride(design,t) {
+function stride(design,t,controls) {
   const a = 2*Math.PI*t
   const s = Math.sin(a), c = Math.cos(a), w = Math.sin(2*a), h = Math.cos(2*a)
-  const j = stepper(design)
+  const j = stepper(design,controls)
   switch (design.id) {
     case 'ual0303': {
       const [tilt,heave] = hasSupportTransfer(design.edition) ? [w,-h] : [h,w]
@@ -151,12 +152,13 @@ function stride(design,t) {
   return j.keys
 }
 
-export function lineAction(design,frames,duration,deploy) {
+export function lineAction(design,frames,duration,deploy,path) {
   const { id,bones } = design
   const [count,time] = deploy && id === 'xsl0304' ? [31,1] : moves[id] ?? []
   if (frames !== count || duration !== Math.fround(time) || (deploy && id !== 'xsl0304'))
     throw Error('Invalid platform action on ' + id)
   checkFrames(design,mounts[id].slots)
-  const sample = t => id === 'xsl0304' ? artillery(design,t,deploy) : stride(design,t)
-  return sampleJoints(bones,sample,!deploy)
+  const controls = walkControls(design,path,frames,duration,mounts[id].scale)
+  const sample = (t,keys) => id === 'xsl0304' ? artillery(design,t,deploy,keys) : stride(design,t,keys)
+  return sampleJoints(bones,sample,!deploy,controls)
 }

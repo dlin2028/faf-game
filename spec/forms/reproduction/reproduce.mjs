@@ -253,6 +253,7 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['uel0203',[-1,0,1,0,0,0,0,0,2,2]],
   ['ueb2101',[-1,0,1,2]],
   ['ueb2104',[-1,0,0,1,3,3]],
   ['uea0102',[-1,0,0,0,0,0]],
@@ -356,6 +357,8 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uel0203',{1:'Turret',2:'Turret_Barrel',3:'Exhaust_Left',4:'Exhaust_Right',5:'AttachPoint',
+    6:'Wake_Right',7:'Wake_Left',8:'Turret_Muzzle_01',9:'Turret_Muzzle_02'}],
   ['uel0202',{1:'Turret',2:'Turret_Barrel',3:'Exhaust_Left',4:'Exhaust_Right',5:'AttachPoint',6:'Turret_Muzzle_01',7:'Turret_Muzzle_02'}],
   ['ueb2101',{1:'Turret',2:'Turret_Barrel',3:'Turret_Muzzle'}],
   ['ueb2104',{1:'Turret',2:'Floatation',3:'Turret_Barrel',4:'Turret_Muzzle_01',5:'Turret_Muzzle_02'}],
@@ -826,6 +829,24 @@ function linkedLayout({ path, detail, joints, scale }) {
   const names = oldPod ? undefined : linkedSelectors.get(id)
   const [socket,socketParent] = passengerSockets.get(id) ?? []
   const supports = new Map()
+  if (id === 'uea0104' && joints[34][0] === 'Back_Left_Engine_P01') {
+    for (const [slot,parent] of [[5,1],[8,1],[9,1],[10,1],[27,4],[28,4],[29,4],[30,4],
+      [34,8],[35,9],[40,28],[41,29],[68,34],[69,35],[73,40],[74,41]])
+      supports.set(slot,parent)
+    for (const [end,body,upper,lower,barrel,elevation,outlet] of [
+      ['Back',1,5,10,31,36,66],['Front',4,27,30,39,42,71],
+    ]) {
+      const turret = end+'_Up_Turret'
+      const left = end+'_Left_Engine', right = end+'_Right_Engine'
+      for (const [slot,selector] of [
+        [body,body === 1 ? 'Char04' : 'Char01'],[upper,turret],[lower,end+'_Down_Turret'],
+        [barrel,turret+'_Barrel01'],[elevation,end+'_Down_Barrel'],
+        [outlet,end+'_Up_Muzzle01'],[outlet+1,end+'_Up_Muzzle02'],[outlet+4,end+'_Down_Muzzle'],
+        [lower-2,left],[lower-1,right],[elevation-2,left+'_P01'],[elevation-1,right+'_P01'],
+        [outlet+2,end+'_Left_Exhaust'],[outlet+3,end+'_Right_Exhaust'],
+      ]) check(joints[slot][0] === selector, 'Invalid carrier selector')
+    }
+  }
   if (socket && joints[socket][0] === 'AttachPoint') supports.set(socket,socketParent)
   if (walkingLayout(id,scale,joints)) {
     for (const [slot,parent,name] of walkingLinks.get(id)) {
@@ -874,7 +895,7 @@ export function encodeMesh(mesh) {
   }
   const { vertices, indices, palette } = tessellate(mesh)
   const reserved = linked && {
-    UEL0202:[3,4,5,6,7], UEB2101:[3], UEB2104:[2,4,5],
+    UEL0203:[3,4,5,6,7,8,9], UEL0202:[3,4,5,6,7], UEB2101:[3], UEB2104:[2,4,5],
     UEA0102:[1,2,3,4], UEL0103:[4,5,6,7], UEL0104:[3,4,5,6,7],
     UEL0101:[3,4,5], UEL0201:[3,4,5,6],
     UAB2301:[14], URB2301:[7,8,9], UAB2303:[11], UEB2303:[4,5,6],

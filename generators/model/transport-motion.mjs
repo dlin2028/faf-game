@@ -5,6 +5,7 @@ import { length, mul, sub, swing, turn, skeleton, sampleJoints } from './joints.
 import { walkRig } from './mounts.mjs'
 import { walkingControls } from './walking-layout.mjs'
 import { stabilizers } from './line-walk.mjs'
+import { passengerControls } from './passenger-controls.mjs'
 
 const cylinders = [[1,4,10,14,5,15],[2,6,11,16,7,17]]
 const down = [0,-1,0]
@@ -129,5 +130,5 @@ export function transportMotion(design,path,frames,duration) {
     if (bones.some(b => b.name === name)) throw Error('Unexpected passenger binding on '+id)
     tracks.push({ name,sample:() => [0,0,0,1,0,0,0] })
   }
-  return tracks
+  return passengerControls(design,path,frames,duration,setting,tracks)
 }

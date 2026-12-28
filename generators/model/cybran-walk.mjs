@@ -1,6 +1,7 @@
 import rigs from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import { hasDiagonalSupport } from '../../spec/inventory/edition.mjs'
 import { checkFrames, frame, product } from './frames.mjs'
+import { walkControls } from './walk-controls.mjs'
 import {
   add, sub, mul, swing, inverse, rotate, turn, bend, normal, skeleton, sampleJoints,
 } from './joints.mjs'
@@ -31,9 +32,9 @@ function runner(j,{ hip,knee,shoe,phase },s,c) {
   j.place(shoe,j.bind(shoe))
 }
 
-function suspended({ bones,legs },t) {
+function suspended({ bones,legs },t,controls) {
   const { scale } = rigs.drl0204
-  const j = skeleton(bones,scale)
+  const j = skeleton(bones,scale,controls)
   const a = 2*Math.PI*t, s = Math.sin(a), c = Math.cos(a), h = Math.cos(2*a)
   j.offset(0,[0,0,0])
   j.offset(1,[4.92+5.61*s,-2.74+2.68*c,.84+2*s],[0,.054-.03*h,-.002+.033*c])
@@ -48,11 +49,12 @@ function suspended({ bones,legs },t) {
   return j.keys
 }
 
-export function rocketWalk(design,frames,duration) {
+export function rocketWalk(design,frames,duration,path) {
   if (design.id !== 'drl0204' || frames !== 46 || duration !== 1.5 || design.legs.length !== 4)
     throw Error('Invalid rocket walk')
   checkFrames(design,rigs.drl0204.slots)
-  return sampleJoints(design.bones,t => suspended(design,t),true)
+  const controls = walkControls(design,path,frames,duration,rigs.drl0204.scale)
+  return sampleJoints(design.bones,(t,keys) => suspended(design,t,keys),true,controls)
 }
 
 const watches = [
@@ -87,8 +89,18 @@ export function controlPoints(design) {
   return bones
 }
 
-function hinge(j,foot,goal) {
+function hinge(j,foot,goal,fixedHip) {
   const hip = foot-2, knee = foot-1
+  if (fixedHip) {
+    const pivot = j.current(knee).p
+    const [x,drop,z] = sub(goal,pivot)
+    const y = Math.max(drop,-.9*j.span(foot))
+    const radius = Math.sqrt(j.span(foot)**2-y*y)
+    const k = radius/Math.hypot(x,z)
+    if (!Number.isFinite(k)) throw Error('Unreachable measured support')
+    j.aim(knee,foot,pivot,add(pivot,[x*k,y,z*k]))
+    return
+  }
   const start = j.current(hip).p
   const a = j.span(knee), b = j.span(foot)
   const end = foothold(start,goal,.996*(a+b),true)
@@ -112,8 +124,8 @@ function extension(angle) {
   return Math.sin(angle-.35)
 }
 
-function tread(bones,t,diagonal) {
-  const j = skeleton(bones,rigs.xrl0403.scale)
+function tread(bones,t,diagonal,controls) {
+  const j = skeleton(bones,rigs.xrl0403.scale,controls)
   const a = 2*Math.PI*t, c = Math.cos(a)
   const sway = diagonal ? -extension(a) : -Math.asin(.9*c)/Math.asin(.9)
   const rise = -Math.cos(2*a)
@@ -129,7 +141,7 @@ function tread(bones,t,diagonal) {
     const advance = diagonal || front ? extension(u) : Math.sin(u-2.61)
     const inward = diagonal ? 2*advance*advance-1 : advance
     const side = front ? -.208*Math.sign(x)*inward : .01*Math.sin(u)
-    hinge(j,foot,[x+side,y,z+travel*advance])
+    hinge(j,foot,[x+side,y,z+travel*advance],controls?.has(foot-2))
   }
   for (const slot of [25,26,33,34,35,36,37,38,39,40,41]) j.offset(slot,[0,0,0])
   for (const [i,[x,yaw,pitch,roll]] of flares.entries())
@@ -137,9 +149,11 @@ function tread(bones,t,diagonal) {
   return j.keys
 }
 
-export function footfallWalk(design,frames,duration,edition) {
+export function footfallWalk(design,frames,duration,edition,path) {
   if (frames !== 351 || duration !== Math.fround(35/3)) throw Error('Invalid XRL0403 walk')
   const bones = controlPoints(design)
   const diagonal = hasDiagonalSupport(edition)
-  return sampleJoints(bones,t => tread(bones,t,diagonal),true)
+  const retained = { id:'xrl0403', path:design.path, bones, edition }
+  const controls = walkControls(retained,path,frames,duration,rigs.xrl0403.scale)
+  return sampleJoints(bones,(t,keys) => tread(bones,t,diagonal,keys),true,controls)
 }

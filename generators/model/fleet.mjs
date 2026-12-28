@@ -1,7 +1,36 @@
-import { hasWaterline } from '../../spec/inventory/edition.mjs'
+import { hasExtendedWalk, hasWaterline } from '../../spec/inventory/edition.mjs'
 import { alloy, iron, light, paint, sides } from './forge.mjs'
 
+function carrierWeapons(g) {
+  const { bones, dims, beam, block, cylinder } = g
+  const at = slot => bones[slot].rest.map((v,i) => v/dims[i])
+  for (const [yaw,barrel,...tips] of [[5,31,66,67],[10,36,70],[27,39,71,72],[30,42,75]]) {
+    const [x,y,z] = at(yaw), [bx,by,bz] = at(barrel)
+    const side = Math.sign(y)
+    cylinder([x,side*.13,z],[x,y,z],.088,iron,bones[yaw].parent,.83,alloy,10)
+    cylinder([x,y-side*.027,z],[x,y+side*.036,z],.077,paint,yaw,.94,alloy,12)
+    block([x,by,bz],[.141,.077,.046],alloy,yaw,.81,.21)
+    cylinder([bx-.062,by,bz],[bx+.062,by,bz],.035,iron,barrel,1,paint,10)
+    for (const tip of tips) {
+      const end = at(tip)
+      const start = [end[0],by,bz]
+      const half = start.map((p,i) => (p+end[i])/2)
+      const radius = tips.length === 1 ? .021 : .011
+      beam(start,half,radius*3,radius*3,paint,barrel,.83,.18,iron)
+      cylinder(half,end,radius,alloy,barrel,.94,light,8)
+    }
+  }
+  for (const [engine,pivot,tip] of [[8,34,68],[9,35,69],[28,40,73],[29,41,74]]) {
+    const [x,y,z] = at(engine)
+    beam([x*.48,-.031,z*.86],[x,y,z],.132,.16,iron,bones[engine].parent,.75)
+    block([x,y+.013,z+.022],[.158,.206,.092],paint,engine,.79,.22,[0,0],alloy)
+    block([x,y+.117,z+.019],[.086,.026,.062],alloy,engine,.86,.2)
+    cylinder(at(pivot),at(tip),.059,iron,pivot,.83,light,10)
+  }
+}
+
 export function turrets(g) {
+  if (g.linked && g.id === 'uea0104' && hasExtendedWalk(g.edition)) return carrierWeapons(g)
   const { block, cylinder, beam, mounts, barrels, tips, kind, detail, style } = g
   const small = kind === 'air' || kind === 'ship'
   const multi = mounts.length > 1
@@ -86,7 +115,8 @@ export function aircraft(g) {
     beam([s*.469,.014,tipZ-.127],[s*.469,.022,tipZ+.075],.056,.097,iron,wing,.56,.25,light)
     const engines = bones.filter(b => b.role === 'engine' && (b.p[0]===0 || Math.sign(b.p[0]) === s))
     const vectored = engines.some(b=>b.p[0]===0)
-    const stations = carrier || vectored ? [-.261,.217] : [-.25]
+    const pods = g.linked && id === 'uea0104' && hasExtendedWalk(g.edition)
+    const stations = pods ? [] : carrier || vectored ? [-.261,.217] : [-.25]
     for (const z of stations) {
       const owner = engines.find(b => Math.sign(b.p[2])===Math.sign(z))?.i ?? rear
       const w = carrier ? .192 : .117

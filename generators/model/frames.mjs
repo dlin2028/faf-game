@@ -1,9 +1,10 @@
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
 import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
+import riotGun from '../../spec/inventory/riotgun.json' with { type:'json' }
 import heavyTank from '../../spec/inventory/paired-tank.json' with { type:'json' }
 import emplacements from '../../spec/inventory/uef-emplacements.json' with { type:'json' }
 import launches from '../../spec/inventory/air-and-artillery.json' with { type:'json' }
-import { hasTargetMotion, hasVehicleMounts, hasWaterline } from '../../spec/inventory/edition.mjs'
+import { hasExtendedWalk, hasTargetMotion, hasVehicleMounts, hasWaterline } from '../../spec/inventory/edition.mjs'
 import builder from '../../spec/inventory/uel0208-engineer.json' with { type: 'json' }
 import { hasNavalTargets, hasActiveMounts, hasEngineerArm } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
@@ -152,8 +153,8 @@ function buildArm(set) {
     set(slot,parent,name,point.map(x => x/builder.scale),rotation)
 }
 
-const staticMounts = { ...vehicles, ...launches, ...emplacements, ...heavyTank }
-const hullHeights = { uel0101:4.2, uel0201:5.1, uel0103:4.9, uel0104:5.35, uel0202:4.9 }
+const staticMounts = { ...vehicles, ...launches, ...emplacements, ...heavyTank, ...riotGun }
+const hullHeights = { uel0203:4.25, uel0101:4.2, uel0201:5.1, uel0103:4.9, uel0104:5.35, uel0202:4.9 }
 
 function vehicleMount(id) {
   return set => {
@@ -162,6 +163,7 @@ function vehicleMount(id) {
 }
 
 const layouts = new Map([
+  ['uel0203',[vehicleMount('uel0203'),[-1,0,1,0,0,0,0,0,2,2]]],
   ['ueb2101',[vehicleMount('ueb2101'),[-1,0,1,2]]],
   ['ueb2104',[vehicleMount('ueb2104'),[-1,0,0,1,3,3]]],
   ['uea0102',[vehicleMount('uea0102'),[-1,0,0,0,0,0]]],
@@ -255,6 +257,7 @@ export function attachments(design, edition = 'sim-38') {
   const walking = walkingControls(id,edition)
   const bay = bayLayout(id,edition)
   if ((!layouts.has(id) && !armed && !walking && !bay && !gun) || path !== modelPath(id)) return design
+  if (Object.hasOwn(riotGun,id) && !hasExtendedWalk(edition)) return design
   if ((Object.hasOwn(launches,id) || Object.hasOwn(emplacements,id)) && !hasTargetMotion(edition)) return design
   if (Object.hasOwn(vehicles,id) && !hasVehicleMounts(edition)) return design
   if (id === 'uel0208' && !hasEngineerArm(edition)) return design
