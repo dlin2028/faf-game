@@ -57,8 +57,12 @@ export const expected = {
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
+export function hasHeavyMounts(name) {
+  return name === 'sim-49'
+}
+
 export function hasSupportArms(name) {
-  return name === 'sim-48'
+  return name === 'sim-48' || hasHeavyMounts(name)
 }
 
 export function hasWalkingWeapons(name) {
@@ -85,7 +89,7 @@ export function clipTables(name) {
 }
 
 export function hasCreationBindings(name) {
-  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48'].includes(name)
+  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49'].includes(name)
 }
 
 export function profile(name = 'sim-32') {
@@ -120,7 +124,7 @@ export function profile(name = 'sim-32') {
       sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
     }
   }
-  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47 or sim-48')
+  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48 or sim-49')
 }
 
 export function selection(input) {

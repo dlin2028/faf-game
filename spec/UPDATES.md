@@ -15,6 +15,12 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-49](reproduction/sim-49.md) replaces [two heavy walker models](changes/2026-12-28-heavy-walkers.md)
+and one walk. Keep the FAF walk for XRL0305 and both launch
+points. Give XSL0401 separate anti-air barrels and charge points.
+Drive its independent walk with two leg bends and a separate
+elbow solve. Use only whole-cycle motion statistics.
+
 [Sim-48](reproduction/sim-48.md) changes [four support commanders](changes/2026-12-28-support-commanders.md)
 and [four falls](changes/2026-12-28-walker-origins.md). Keep the
 UEF engineering pod branch, the separate weapon and tool outlets

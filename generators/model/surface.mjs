@@ -1,4 +1,5 @@
 import { forge, sides, turn, paint, alloy, light, iron, mast, finial } from './forge.mjs'
+import { heavySurface } from './heavy.mjs'
 import { mech, armor } from './mobile.mjs'
 import { aircraft, ship, turrets } from './fleet.mjs'
 import { works } from './works.mjs'
@@ -215,6 +216,7 @@ function fittings(g) {
 
 export function surface(rig, lod, count, record) {
   const g = forge(rig,lod,count,record)
+  if (g.linked && (g.id === 'xrl0305' || g.id === 'xsl0401')) return heavySurface(g)
   switch (g.kind) {
     case 'effect': effect(g); break
     case 'projectile': missile(g); break

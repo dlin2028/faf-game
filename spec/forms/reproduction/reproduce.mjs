@@ -253,6 +253,8 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['xrl0305', [-1,0,1,1,1,1,1,3,4,5,6,7,8,9,10,0,0,2,2]],
+  ['xsl0401', [-1,0,1,1,1,1,1,0,1,3,4,5,6,9,10,11,11,12,12,13,14,16,17,17,18,15,17,19,20,21,24]],
   ['ual0106', [-1,0,0,0,1,3,0,4,0,5,0]],
   ['uel0106', [-1,0,0,0,0,1,1,2,3,5,6,7,8,0,0,0,0,9,10]],
   ['url0106', [-1,0,0,0,0,0,3,2,1,6]],
@@ -315,6 +317,20 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['xrl0305', {
+    1:'Torso', 2:'Turret', 3:'Right_Leg02_B01', 4:'Right_Leg01_B01', 5:'Left_Leg02_B01', 6:'Left_Leg01_B01',
+    7:'Right_Leg02_B02', 8:'Right_Leg01_B02', 9:'Left_Leg02_B02', 10:'Left_Leg01_B02', 11:'Right_Leg02_B03',
+    12:'Right_Leg01_B03', 13:'Left_Leg02_B03', 14:'Left_Leg01_B03', 15:'Lug15', 16:'Lug16',
+    17:'Projectile01', 18:'Projectile03',
+  }],
+  ['xsl0401', {
+    1:'pelvis', 2:'Torso', 3:'Right_Leg_B01', 4:'Left_Leg_B17', 5:'Chest_B01', 6:'Chest_B03', 7:'Lug7',
+    8:'Head', 9:'Right_Leg_B02', 10:'Left_Leg_B14', 11:'Left_Arm_B10', 12:'Right_Arm_B07',
+    13:'Right_Leg_B03', 14:'Left_Leg_B15', 15:'Left_Arm_B07', 16:'Left_AA_Turret03', 17:'Right_Arm_B03',
+    18:'Right_AA_Turret02', 19:'Right_Ankle', 20:'Left_Ankle', 21:'Left_AA_Barrel03', 22:'Top_Claw',
+    23:'Bottom_Claw', 24:'Right_AA_Barrel02', 25:'LeftHand_Muzzle', 26:'RightHand_Muzzle', 27:'Right_Foot',
+    28:'Left_Foot', 29:'Left_AA_Muzzle', 30:'Right_AA_Muzzle',
+  }],
   ['ual0301', {
     1:'Lug1', 2:'Lug2', 3:'Torso', 4:'Lug4', 5:'Lug5', 6:'Arm_Right_B01', 7:'Arm_Left_B01',
     8:'Turbine', 9:'Leg_Left_B03', 10:'Leg_Right_B03', 11:'Arm_Right_B02', 12:'Arm_Left_B02',

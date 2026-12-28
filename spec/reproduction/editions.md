@@ -112,3 +112,7 @@ other inputs. Follow the [sim-47 installation procedure](sim-47.md#install).
 For support commanders use `--edition sim-48`. Apply [four models
 and eight actions](sim-48-changes.tsv) after sim-47. Keep all
 other inputs. Follow the [sim-48 installation procedure](sim-48.md#install).
+
+For the heavy walkers use `--edition sim-49`. Apply [two models
+and a walk](sim-49-changes.tsv) after sim-48. Keep all other
+inputs. Follow the [sim-49 installation procedure](sim-49.md#install).

@@ -1,11 +1,12 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { walkRig } from './model/mounts.mjs'
+import { striderWalk } from './model/strider.mjs'
 import { supportSteps } from './model/contact.mjs'
 import { walkingSupports } from './model/stride.mjs'
 import { deployGunship, scoutDescent, surfaceGun, submarineCannon, launcherAction } from './model/deployment.mjs'
@@ -173,6 +174,11 @@ export function* designs(reference, edition = 'sim-32') {
   for (const [path, row] of clips) {
     const first = clipModel(path)
     const base = family(first, 1)
+    if (hasHeavyMounts(edition) && path === '/units/xsl0401/xsl0401_awalk.sca') {
+      const frames = +row.frame_count, duration = +row.duration_seconds
+      yield { path, frames, duration, motion:striderWalk(attachments(base,edition),frames,duration) }
+      continue
+    }
     const commander = hasCommanderFrames(base.id,edition)
     const walking = walkRig(base.id,edition) && /_a(walk01|001|fold01|fold)\.sca$/.test(path)
     const design = commander || walking ? attachments(base,edition) : base

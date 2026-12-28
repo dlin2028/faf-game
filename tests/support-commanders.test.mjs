@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { fileURLToPath } from 'node:url'
+import { decoded, playback, skinFloor } from './model-pose.mjs'
 import { designs } from '../generators/models.mjs'
 import { attachments, checkFrames, controlFrames, product } from '../generators/model/frames.mjs'
 import { alignFall } from '../generators/model/motion.mjs'
@@ -126,42 +127,6 @@ test('gun, tool and secondary barrels are carried by their own arms and reach th
   }
 })
 
-function decoded(clip) {
-  const {frames,tracks} = clip
-  const data = encodeClip(clip)
-  const start = data.readUInt32LE(28)+28+8
-  return new Map(tracks.map(([name],i) => [name,Array.from({length:frames},(_,frame) => {
-    const offset = start + i*28 + frame*(8+28*tracks.length)
-    return Array.from({length:7},(_,j) => data.readFloatLE(offset+4*j))
-  })]))
-}
-
-function playback(joints,tracks,slot,scale,index) {
-  const chain = []
-  while (slot !== -1) {
-    const [name,parent,,,local,rotation] = joints[slot]
-    const sample = tracks.get(name)?.[index]
-    chain.unshift(sample ? {local:sample.slice(0,3),rotation:sample.slice(3)} : {local,rotation})
-    assert.ok(parent < slot)
-    slot = parent
-  }
-  return world(chain,[0,0,0,1,0,0,0],scale)
-}
-
-function shinFloor(vertices,slot,bind,pose,scale) {
-  const [w,x,y,z] = bind.slice(3)
-  const spin = product(pose.slice(3),[w,-x,-y,-z])
-  const inverse = [spin[0],-spin[1],-spin[2],-spin[3]]
-  let floor = Infinity
-  for (let j=0;j<vertices.length;j+=17) {
-    if (vertices[j+16] !== slot) continue
-    const point = vertices.slice(j,j+3).map((n,i) => n*scale-bind[i])
-    const rotated = product(product(spin,[0,...point]),inverse)
-    floor = Math.min(floor,pose[1]+rotated[2])
-  }
-  return floor
-}
-
 test('independent steps keep the sole clear, level and at the specified contact heights', () => {
   for (const id of Object.keys(arms)) {
     const {design,count,lod} = current.get(mesh(id))
@@ -195,7 +160,7 @@ test('independent steps keep the sole clear, level and at the specified contact 
       const bind = playback(joints,curves,knee,scale,-1)
       for (let i=-1;i<frames;++i) {
         const pose = playback(joints,curves,knee,scale,i)
-        const floor = shinFloor(vertices,knee,bind,pose,scale)
+        const floor = skinFloor(vertices,knee,bind,pose,scale)
         assert.ok(Number.isFinite(floor) && floor > 0,id+' shin '+knee+' key '+i)
       }
       for (const slot of [hip,knee,shoe]) {

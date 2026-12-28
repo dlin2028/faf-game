@@ -1,7 +1,20 @@
-import { hasActiveMounts, hasWalkingWeapons, hasSupportArms } from '../../spec/inventory/edition.mjs'
+import { hasActiveMounts, hasWalkingWeapons, hasSupportArms, hasHeavyMounts } from '../../spec/inventory/edition.mjs'
+import heavy from '../../spec/inventory/heavy-mounts.json' with { type: 'json' }
 import supports from '../../spec/inventory/support-arms.json' with { type: 'json' }
 import constraints from '../../spec/inventory/active-mounts.json' with { type: 'json' }
 import walking from '../../spec/inventory/walking-weapons.json' with { type: 'json' }
+
+const heavyRigs = {
+  xrl0305: {
+    vacant:[1,3,4,5,6,7,8,9,10,11,12,13,14,17],
+    previous:{2:0,4:1,5:3,8:4,9:5},
+  },
+  xsl0401: {
+    vacant:[5,6,13,14,19,20,21,22,23,24],
+    previous:{2:0,3:0,4:0,8:2,11:2,12:2,16:2,18:2,27:9,28:10,29:16,30:18},
+    joints:{22:17,23:17},
+  },
+}
 
 const supportRigs = {
   ual0301: {
@@ -28,6 +41,7 @@ const supportRigs = {
 }
 
 export function walkRig(id,edition) {
+  if (heavyRigs[id]) return hasHeavyMounts(edition) ? heavyRigs[id] : undefined
   if (supportRigs[id]) return hasSupportArms(edition) ? supportRigs[id] : undefined
   if (hasWalkingWeapons(edition)) return walkingRigs[id]
 }
@@ -37,6 +51,7 @@ export function mounted(id,edition) {
 }
 
 const walkingRigs = {
+  ...heavyRigs,
   ...supportRigs,
   uel0106: {
     legs:[[3,8,12],[2,7,11]], arms:[[10,18,6],[9,17,5]],
@@ -63,7 +78,7 @@ const sources = {
 }
 
 function layout(id) {
-  const { frames, slots, scale } = constraints[id] ?? walking[id] ?? supports[id]
+  const { frames, slots, scale } = constraints[id] ?? walking[id] ?? supports[id] ?? heavy[id]
   const unit = id === 'xsl0303' ? Math.fround(scale) : scale
   const parents = Array(slots).fill(0)
   const rig = walkingRigs[id]
@@ -77,6 +92,11 @@ function layout(id) {
   function configure(set) {
     for (const [i,parent,name,point,orientation] of frames)
       set(i,parent,name,point.map(x => x/unit),orientation)
+    if (id === 'xsl0401') {
+      const [x,y,z] = frames.find(([i]) => i === 26)[3].map(v => v*.78)
+      set(22,17,'Top_Claw',[x,y+.17,z].map(v => v/unit))
+      set(23,17,'Bottom_Claw',[x,y-.17,z].map(v => v/unit))
+    }
   }
   return [configure,parents]
 }

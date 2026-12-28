@@ -53,6 +53,10 @@ still diverges at 399.
 The eight support commander recordings went from 911 to 81
 differing states. The remaining 92 entry differences all involve
 projectiles on approach. T114 and the longer runs are unchanged.
+[Sim-49](reproduction/sim-49.md) matches four of six heavy walker
+attacks. Differing states fell from 932 to 87. XSL0401 still misses
+check 100 on approach and against aircraft. T114 retained 217
+differing entries. Only final4 matched throughout.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock
