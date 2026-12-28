@@ -8,6 +8,7 @@ import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './mode
 import { walkRig } from './model/mounts.mjs'
 import line from '../spec/inventory/line-mounts.json' with { type: 'json' }
 import { rocketWalk, footfallWalk, controlPoints } from './model/cybran-walk.mjs'
+import { lightAction } from './model/light-walk.mjs'
 import { commanderWalk } from './model/commander-walk.mjs'
 import { assaultWalk, assaultFall } from './model/assault-walk.mjs'
 import { walkingControls } from './model/walking-layout.mjs'
@@ -181,6 +182,12 @@ export function* designs(reference, edition = 'sim-32') {
     const first = clipModel(path)
     const base = family(first, 1)
     const controls = walkingControls(base.id,edition)
+    if (controls?.feet) {
+      const frames = +row.frame_count, duration = +row.duration_seconds
+      const motion = lightAction(attachments(base,edition),path,frames,duration)
+      yield { path, frames, duration, motion }
+      continue
+    }
     const fall = controls?.fall && path.endsWith('_'+controls.fall+'.sca')
     if (fall || (controls && path.endsWith('_'+controls.walk+'.sca'))) {
       const frames = +row.frame_count, duration = +row.duration_seconds

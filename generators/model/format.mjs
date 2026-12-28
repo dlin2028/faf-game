@@ -60,7 +60,8 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
   const N = vertices.length / 17
   const I = V + 68 * N
   const M = indices.length
-  if (!(count > 0 && count <= bones.length && skin >= 1 && skin <= Math.min(count, 80) &&
+  if (!(Number.isInteger(count) && count > 0 && count <= bones.length &&
+      Number.isInteger(skin) && skin >= 1 && skin <= Math.min(count, 80) &&
       Number.isInteger(N) && N >= 3 && N < 65536 && M >= 3 && M % 3 === 0))
     throw RangeError('Unrenderable mesh')
   const out = Buffer.alloc(I + 2 * M)
@@ -80,8 +81,9 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
   let turned = 0
   for (let i = 0, at = V; i < vertices.length; i += 17, at += 68) {
     const bone = vertices[i + 16]
-    if (!(bone >= 0 && bone < skin)) throw RangeError('Vertex outside bone palette')
+    if (!(Number.isInteger(bone) && bone >= 0 && bone < skin)) throw RangeError('Vertex outside bone palette')
     if (bone === socket) throw RangeError('Weighted missile socket')
+    if (linked && design.id === 'xrl0302' && bone === 10) throw RangeError('Weighted passenger socket')
     if (!linked && bones[bone].restRotation !== undefined) throw RangeError('Weighted compound control')
     const values = vertices.slice(i, i + 16)
     if (pivot !== undefined && (bone === 3 || bone === 6)) {

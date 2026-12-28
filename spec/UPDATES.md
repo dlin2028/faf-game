@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-54](reproduction/sim-54.md) gives the [two smaller Cybran walkers](changes/2026-12-28-light-walkers.md)
+separate support groups. Place the scout spinner on its own
+support. Keep the XRL0302 socket under the stationary root.
+The walk misses that socket by case and the fold binds it.
+
 [Sim-53](reproduction/sim-53.md) restores [the experimental walkers](changes/2026-12-28-experimental-walkers.md).
 Keep both grips on their own arms. Keep the Cybran barrel and exit
 under the same gun. Check both falls and the contact counts on

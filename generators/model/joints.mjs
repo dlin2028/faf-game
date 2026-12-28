@@ -32,6 +32,14 @@ export function turn(y,p,r) {
   return product(product(yaw(y*radians),pitch(p*radians)),roll(r*radians))
 }
 
+export function footTravel(angle,distance) {
+  const cycle = angle/(2*Math.PI) + .25
+  const phase = cycle - Math.floor(cycle)
+  const swing = Math.min(1,2*phase)
+  const advance = swing*swing*(3-2*swing)
+  return distance*(advance-.25-phase)
+}
+
 export function bend(start,end,a,b,pole) {
   const ray = sub(end,start)
   const d = length(ray)

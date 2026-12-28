@@ -201,6 +201,7 @@ const d11Sizes = new Map([
   ['sim-51', 2667743329],
   ['sim-52', 2668002629],
   ['sim-53', 2669063521],
+  ['sim-54', 2668874181],
 ])
 
 export function expectedProviderBytes(edition) {
@@ -342,8 +343,9 @@ async function plan(root, options) {
     '/units/xel0306/xel0306_aload.sca',
     '/units/xel0306/xel0306_aopen.sca',
     '/units/xsl0304/xsl0304_attack01.sca',
+    '/units/xrl0302/xrl0302_afold01.sca',
   ]
-  const count = ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
+  const count = edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
   assert.equal(clips.length, 266 + count)
   const paths = new Set(clips.map(line => JSON.parse(line).path))
   for (const [index, path] of extra.entries()) assert.equal(paths.has(path), index < count, path)

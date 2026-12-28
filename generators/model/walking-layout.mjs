@@ -1,19 +1,23 @@
 import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
 import experimental from '../../spec/inventory/experimental-frames.json' with { type: 'json' }
-import { hasCommanderMovement, hasExperimentalWalkers } from '../../spec/inventory/edition.mjs'
+import light from '../../spec/inventory/light-walkers.json' with { type: 'json' }
+import { hasCommanderMovement, hasExperimentalWalkers, hasLightWalkers } from '../../spec/inventory/edition.mjs'
 
 export function walkingControls(id,edition) {
+  if (light[id] && hasLightWalkers(edition)) return light[id]
   if (experimental[id] && hasExperimentalWalkers(edition)) return experimental[id]
   if (movement[id] && hasCommanderMovement(edition)) return movement[id]
 }
 
-export function walkingLayout(id,[configure,base],{ scale,slots,frames,legs,arms,torso,clamps }) {
-  const parents = base.slice()
+export function walkingLayout(id,existing,{ scale,slots,frames,legs,arms = [],torso,clamps }) {
+  const [configure,base] = existing ?? []
+  const parents = base?.slice() ?? Array(slots)
   const controls = new Map()
-  configure((i, parent, name, p, q) => controls.set(i, [i,parent,name,p,q]))
+  if (configure) configure((i, parent, name, p, q) => controls.set(i, [i,parent,name,p,q]))
   let last = -1
   for (const [i,parent,name,xyz,q] of frames) {
-    if (!Number.isInteger(i) || !Number.isInteger(parent) || i <= last || i >= slots || parent < 0 || parent >= i ||
+    if (!Number.isInteger(i) || !Number.isInteger(parent) || i <= last || i >= slots ||
+        (i === 0 ? existing || parent !== -1 : parent < 0 || parent >= i) ||
         controls.has(i) && controls.get(i)[2] !== name)
       throw Error('Invalid walker control at '+id+' '+i)
     last = i
@@ -21,7 +25,8 @@ export function walkingLayout(id,[configure,base],{ scale,slots,frames,legs,arms
     controls.set(i,[i,parent,name,xyz.map(v => v/scale),q])
   }
   const rows = Array.from(controls.values()).sort(([a],[b]) => a-b)
-  if (slots !== base.length || new Set(rows.map(r => r[2])).size !== rows.length)
+  if (slots !== parents.length || (!existing && rows.length !== slots) ||
+      new Set(rows.map(r => r[2])).size !== rows.length)
     throw Error('Invalid walker layout on '+id)
   for (const path of [...arms,...legs]) {
     if (path.some((i,k) => !controls.has(i) || k && parents[i] !== path[k-1]))

@@ -23,6 +23,7 @@ const line = 'reproduction/sim-50-changes.tsv'
 const cybran = 'reproduction/sim-51-changes.tsv'
 const movement = 'reproduction/sim-52-changes.tsv'
 const walkers = 'reproduction/sim-53-changes.tsv'
+const passengers = 'reproduction/sim-54-changes.tsv'
 const firing = 'reproduction/sim-39-changes.tsv'
 const linked = 'reproduction/sim-38-changes.tsv'
 const steady = 'reproduction/sim-37-changes.tsv'
@@ -112,12 +113,12 @@ test('a relocated catalog authenticates every input in the edition chain', async
   const local = file => join(temp.path, file)
   const parent = 'reproduction/sim-32-changes.tsv'
   for (const dir of ['reproduction', 'reference', 'atlas']) mkdirSync(local(dir))
-  for (const file of ['reproduction/desktop.mjs', 'reproduction/sim-24.tsv', parent, additions, bindings, beams, crossbar, steady, linked, firing, shoals, flight, commander, tide, screen, salvo, stride, infantry, support, heavy, line, cybran, movement, walkers,
+  for (const file of ['reproduction/desktop.mjs', 'reproduction/sim-24.tsv', parent, additions, bindings, beams, crossbar, steady, linked, firing, shoals, flight, commander, tide, screen, salvo, stride, infantry, support, heavy, line, cybran, movement, walkers, passengers,
     'reference/runtime-inputs.tsv', 'atlas/fields.tsv'])
     copyFileSync(new URL('../' + file, import.meta.url), local(file))
   const staged = await import(pathToFileURL(local('reproduction/desktop.mjs')))
-  const required = ['reproduction/sim-24.tsv', parent, additions, bindings, beams, crossbar, steady, linked, firing, shoals, flight, commander, tide, screen, salvo, stride, infantry, support, heavy, line, cybran, movement, walkers]
-  const builds = ['sim-33', 'sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53']
+  const required = ['reproduction/sim-24.tsv', parent, additions, bindings, beams, crossbar, steady, linked, firing, shoals, flight, commander, tide, screen, salvo, stride, infantry, support, heavy, line, cybran, movement, walkers, passengers]
+  const builds = ['sim-33', 'sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54']
   for (const [index, file] of required.entries()) {
     const original = read('../' + file)
     renameSync(local(file), local(file + '.saved'))
@@ -127,11 +128,11 @@ test('a relocated catalog authenticates every input in the edition chain', async
     writeFileSync(local(file), original.replace(/[a-f0-9](?=\n$)/, digit => digit === '0' ? '1' : '0'))
     for (const name of builds) {
       if (affected.includes(name)) assert.throws(() => staged.catalog(name), /Changed handoff input/)
-      else assert.equal(staged.catalog(name).files.length, ['sim-50','sim-51','sim-52','sim-53'].includes(name) ? 6490 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(name) ? 6489 : name === 'sim-43' || name === 'sim-44' ? 6487 : 6486)
+      else assert.equal(staged.catalog(name).files.length, name === 'sim-54' ? 6491 : ['sim-50','sim-51','sim-52','sim-53'].includes(name) ? 6490 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(name) ? 6489 : name === 'sim-43' || name === 'sim-44' ? 6487 : 6486)
     }
     writeFileSync(local(file), original.replaceAll('\n', '\r\n'))
   }
-  for (const name of builds) assert.equal(staged.catalog(name).files.length, ['sim-50','sim-51','sim-52','sim-53'].includes(name) ? 6490 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(name) ? 6489 : name === 'sim-43' || name === 'sim-44' ? 6487 : 6486)
+  for (const name of builds) assert.equal(staged.catalog(name).files.length, name === 'sim-54' ? 6491 : ['sim-50','sim-51','sim-52','sim-53'].includes(name) ? 6490 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(name) ? 6489 : name === 'sim-43' || name === 'sim-44' ? 6487 : 6486)
   const malformed = 'path\tbytes\tsha256\ncontent/env/a.dds\t4\n'
   writeFileSync(local(additions), malformed)
   assert.throws(() => staged.table(additions, hash('sha256', malformed)), /Malformed row/)

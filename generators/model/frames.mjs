@@ -205,7 +205,8 @@ export function attachments(design, edition = 'sim-38') {
   if (harbor && /^\/env\/tundra\/props\/trees\/tund_pine01_s[123]_lod0\.scm$/.test(path))
     return splitPine(design)
   const armed = mounted(id,edition)
-  if ((!layouts.has(id) && !armed) || path !== modelPath(id)) return design
+  const walking = walkingControls(id,edition)
+  if ((!layouts.has(id) && !armed && !walking) || path !== modelPath(id)) return design
   if (firingLayouts.has(id) && !harbor) return design
   if (escorts.has(id) && !usesEscorts(edition)) return design
   if (flightWeapons.has(id) && !usesFlightWeapons(edition)) return design
@@ -230,7 +231,7 @@ export function attachments(design, edition = 'sim-38') {
         throw Error('Invalid carrier target at ' + i)
     }
   }
-  if ((commander || walkingControls(id,edition)) && design.bones.length !== layouts.get(id)[1].length)
+  if ((commander || walking) && design.bones.length !== (walking?.slots ?? layouts.get(id)[1].length))
     throw Error('Invalid walker slot count on ' + id)
   const bones = []
   const reserved = id === 'uel0001' ? [22] : id === 'xsl0001' ? [1,19] : []
@@ -262,7 +263,7 @@ export function attachments(design, edition = 'sim-38') {
     bone.rotation ??= identity.slice()
     bones.push({ ...bone, ...frame(bones[bone.parent], bone.local, bone.rotation) })
   }
-  const platform = line[id] ?? cybran[id] ?? walkingControls(id,edition)
+  const platform = line[id] ?? cybran[id] ?? walking
   const dims = platform ? Array(3).fill(1/platform.scale) : design.dims
   return { ...design, bones, dims, linked: true, edition }
 }
@@ -277,6 +278,9 @@ export function checkFrames({ id, path, bones, edition, dims }, count) {
   if (controls) {
     if (!same(dims,Array(3).fill(1/controls.scale)))
       throw Error(commanders.has(id) ? 'Invalid commander scale' : 'Invalid walker scale')
+    if ((id === 'url0101' && bones.some(b => b.name === 'AttachPoint')) ||
+        (id === 'xrl0302' && bones.some(b => b.name === 'Attachpoint')))
+      throw Error('Unexpected transport selector')
     if (id === 'ual0401' && (bones.some(b => b.name === 'Right_Arm_Muzzle') ||
         bones[7].name !== 'Lug7' || bones[8].name !== 'Lug8')) throw Error('Unexpected tractor selector')
     if (id === 'url0402' && bones.some(b => b.name === 'Exhaust04')) throw Error('Unexpected exhaust selector')

@@ -262,6 +262,13 @@ const providers = new Map([
     manifest: '30c78fdafd31f37aa0310850e64a711091cdbd74b859d0cb114c1bb644e5f8df',
     changes: '966253732a281e86b0c56d0f0d70ea2abb2fb7d4158dfaf48498a48ed887f8ad',
   }],
+  ['sim-54', {
+    parent: 'sim-53', bytes: 2668874181,
+    actions: ['content/units/xrl0302/xrl0302_afold01.sca'],
+    ledger: '2069a497dc32175bf37e11069195e5caf7ea902bb4de823aa66ef34885421ad0',
+    manifest: '720f6ca4da4f01b6f7c3ce0bf75147c92f63c440933cdc76cb87d7b0c99fc5db',
+    changes: '599337e853503c5c88b77796d46e88e2a1691358863a4096b20b30dd61df5901',
+  }],
 ])
 
 export function desktopArguments(values) {

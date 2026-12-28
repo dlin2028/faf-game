@@ -3,6 +3,7 @@ import cybran from '../../spec/inventory/cybran-legs.json' with { type: 'json' }
 import { commanders } from './commanders.mjs'
 import { walkingControls } from './walking-layout.mjs'
 import { assaultHull } from './assault-hull.mjs'
+import { lightHull } from './light-hull.mjs'
 import { commandHull } from './command-hull.mjs'
 import { rocket } from './rocket.mjs'
 import platforms from '../../spec/inventory/line-mounts.json' with { type: 'json' }
@@ -232,6 +233,7 @@ export function surface(rig, lod, count, record) {
     const { scale } = platform
     g.at = slot => g.bones[slot].rest.map(x => x*scale)
     if (walker && commanders.has(g.id)) commandHull(g)
+    else if (walker?.feet) lightHull(g)
     else if (walker) assaultHull(g)
     else if (g.id === 'drl0204') rocket(g)
     else if (g.id === 'xsl0202') twin(g)

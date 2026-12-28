@@ -1,0 +1,61 @@
+import walkers from '../../spec/inventory/light-walkers.json' with { type: 'json' }
+import { alloy, iron, light, paint, sides } from './forge.mjs'
+
+const offset = ([x,y,z],dx,dy,dz) => [x+dx,y+dy,z+dz]
+const along = (a,b,t) => a.map((v,i) => v+(b[i]-v)*t)
+
+function leg({ at, beam, cylinder },torso,[hip,knee],foot,r) {
+  const a = at(hip), b = at(knee)
+  if (a[0] > 0)
+    cylinder([-a[0]-.004,a[1],a[2]],offset(a,.004,0,0),r,iron,torso,1,alloy,6)
+  beam(a,b,1.1*r,1.05*r,paint,hip,1.37,0,alloy)
+  cylinder(offset(b,0,0,-r),offset(b,0,0,r),r,alloy,knee,1,paint,6)
+  cylinder(b,foot,.67*r,iron,knee,.004/(.67*r),iron,6)
+  beam(along(b,foot,.045),along(b,foot,.58),1.91*r,1.74*r,alloy,knee,.59,0,paint)
+  cylinder(offset(foot,0,-.0035,0),offset(foot,0,.0035,0),.0083,iron,knee,.83,alloy,8)
+}
+
+function scout({ at, block, cylinder, beam, plate }) {
+  const deck = at(0), eye = at(14), mast = at(7), hub = at(15)
+  block(deck,[.118,.048,.494],iron,0,.92,.27,[0,.005],alloy)
+  block(offset(deck,0,.023,.028),[.105,.034,.316],paint,0,.72,.32,[0,-.037])
+  for (const s of sides)
+    beam(offset(deck,s*.046,.013,-.117),offset(deck,s*.037,.025,-.249),
+      .024,.023,alloy,0,.46,0,light)
+  beam(offset(eye,0,.008,-.077),offset(eye,0,0,.063),.094,.052,alloy,14,.79,.3,iron)
+  beam(offset(eye,0,0,.056),offset(eye,0,-.001,.082),.068,.024,iron,14,.8,.24,light)
+
+  const pivot = y => offset(hub,0,y,0)
+  beam(mast,pivot(-.021),.03,.026,iron,7,.69,0)
+  cylinder(pivot(-.028),pivot(-.005),.016,alloy,7,.72,iron,8)
+  cylinder(pivot(-.008),pivot(.018),.013,iron,15,.78,light,8)
+  const vane = [[-.006,-.012],[.051,-.004],[.057,.022],[.007,.012]]
+  plate(vane.map(([x,z]) => [hub[0]+x,hub[2]+z]),hub[1]+.006,.016,alloy,15,.84,paint)
+  beam(pivot(.005),offset(hub,-.041,.005,-.005),.019,.014,paint,15,.62,0,light)
+}
+
+function charge({ at, block, cylinder, beam }) {
+  const center = at(1)
+  const p = (y,z=0) => offset(center,0,y,z)
+  block(p(-.033),[.08,.056,.379],iron,1,1.06,.34,[0,0],alloy)
+  cylinder(p(-.083),p(-.022),.062,alloy,1,1.67,iron,8)
+  cylinder(p(-.026),p(.052),.082,light,1,.87,light,8)
+  cylinder(p(.028),p(.061),.097,paint,1,.74,iron,8)
+  cylinder(p(.059),p(.083),.052,alloy,1,.61,light,8)
+  for (const s of sides) {
+    const rail = (x,y,z) => offset(center,s*x,y,z)
+    const joint = rail(.065,.049,.061)
+    beam(rail(.017,-.019,.161),joint,.034,.055,paint,1,1.44,.26,alloy)
+    beam(joint,rail(.019,.037,.235),.041,.04,alloy,1,.35,.25,light)
+    beam(rail(.016,-.012,-.168),rail(.072,.053,-.052),.038,.055,paint,1,1.18,.21,alloy)
+    beam(rail(.098,-.042,0),rail(.083,.055,0),.032,.029,iron,1,.63,0,alloy)
+  }
+}
+
+export function lightHull(g) {
+  const { torso, legs, feet } = walkers[g.id]
+  const tracker = g.id === 'url0101'
+  if (tracker) scout(g)
+  else charge(g)
+  legs.forEach((pair,i) => leg(g,torso,pair,feet[i],tracker ? .018 : .027))
+}

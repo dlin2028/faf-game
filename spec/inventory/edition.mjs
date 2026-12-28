@@ -57,8 +57,12 @@ export const expected = {
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
+export function hasLightWalkers(name) {
+  return name === 'sim-54'
+}
+
 export function hasExperimentalWalkers(name) {
-  return name === 'sim-53'
+  return name === 'sim-53' || hasLightWalkers(name)
 }
 
 export function hasCommanderMovement(name) {
@@ -102,11 +106,12 @@ export function clipTables(name) {
   if (hasNavalTargets(name)) files.push('fixtures/T136/animation-timing')
   if (hasActiveMounts(name)) files.push('fixtures/T137/animation-timing')
   if (hasLineMounts(name)) files.push('fixtures/T162/animation-timing')
+  if (hasLightWalkers(name)) files.push('fixtures/T166/animation-timing')
   return files
 }
 
 export function hasCreationBindings(name) {
-  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53'].includes(name)
+  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54'].includes(name)
 }
 
 export function profile(name = 'sim-32') {
@@ -116,6 +121,14 @@ export function profile(name = 'sim-32') {
     desktop: [...desktop, ['D11', 5, 19, 2]],
     expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
     sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
+  }
+  if (hasLightWalkers(name)) {
+    const parent = profile('sim-53')
+    return {
+      ...parent, name,
+      expected: { ...parent.expected, files: 5262, sca: { load: 128, stat: 143 } },
+      sha256: '077667c41e14e4232193fc11ba8b58e40c126bcf457fcc5684f6623b672be559',
+    }
   }
   if (hasLineMounts(name)) {
     const parent = profile('sim-49')
@@ -149,7 +162,7 @@ export function profile(name = 'sim-32') {
       sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
     }
   }
-  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52 or sim-53')
+  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53 or sim-54')
 }
 
 export function selection(input) {

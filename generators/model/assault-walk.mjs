@@ -1,16 +1,8 @@
 import rigs from '../../spec/inventory/experimental-frames.json' with { type: 'json' }
 import { checkFrames } from './frames.mjs'
-import { add, bend, mul, sampleJoints, skeleton, sub, unit } from './joints.mjs'
+import { add, bend, footTravel, mul, sampleJoints, skeleton, sub, unit } from './joints.mjs'
 
 const level = [0,0,0]
-
-function footTravel(angle,distance) {
-  const cycle = angle/(2*Math.PI) + .25
-  const phase = cycle - Math.floor(cycle)
-  const swing = Math.min(1,2*phase)
-  const advance = swing*swing*(3-2*swing)
-  return distance*(advance-.25-phase)
-}
 
 function stride(j,[hip,knee,foot,marker],side,lift,angle) {
   const soleHeight = j.rest(foot)[1] - j.rest(marker)[1]

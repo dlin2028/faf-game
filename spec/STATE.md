@@ -72,6 +72,9 @@ higher live error. All four approaches still diverge.
 stationary bolters. Four of six attack and destruction recordings
 match, up from one. The observed footfall counts now agree.
 All 217 short replay differences remain.
+[Sim-54](reproduction/sim-54.md) restores the XRL0302 passenger
+socket and fold. All 381 differing states in its single-passenger
+ride now agree. The scout keeps its fallback and still matches.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

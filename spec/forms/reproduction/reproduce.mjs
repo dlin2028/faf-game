@@ -253,6 +253,8 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['url0101', [-1,0,0,0,0,0,0,0,1,2,3,4,5,6,0,7]],
+  ['xrl0302', [-1,0,1,1,1,1,2,3,4,5,0]],
   ['drl0204', [-1,0,1,1,1,1,2,1,3,5,6,8,4,7,12,9,1,1,7,7,13,13,13]],
   ['ual0303', [-1,0,0,0,2,3,1,4,5,0,0,0,0,0,0,0,0,6]],
   ['uel0303', [-1,0,0,0,1,1,2,2,3,3,4,6,8,9,10,10,11,11,12,13,18,19,0,0,0,20,21]],
@@ -325,6 +327,11 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['url0101', [
+    'URL0101','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','B01',
+    'Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14','Spinner',
+  ]],
+  ['xrl0302', ['XRL0302','torso','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','AttachPoint']],
   ['drl0204', {
     1:'Torso', 2:'Lug2', 3:'Lug3', 4:'Lug4', 5:'Lug5', 6:'Lug6', 7:'Turret', 8:'Lug8', 9:'Lug9',
     10:'Lug10', 11:'Lug11', 12:'Lug12', 13:'Turret_Barrel', 14:'Lug14', 15:'Lug15', 16:'Lug16',
@@ -688,6 +695,10 @@ function linkedLayout({ path, detail, joints, scale }) {
   if (!parents || !Array.isArray(joints[0][3])) return false
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
     joints[0][0] === (id === 'xss0302' ? id : id.toUpperCase()) && joints.length === parents.length, 'Invalid linked model')
+  if (id === 'url0101' || id === 'xrl0302') {
+    const factor = id === 'url0101' ? .027 : .054
+    check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')
+  }
   const names = oldPod ? undefined : linkedSelectors.get(id)
   const supports = new Map()
   if (walkingLayout(id,scale,joints)) {
@@ -762,6 +773,7 @@ export function encodeMesh(mesh) {
   vertices.forEach(({ values, joint }, j) => {
     writeFloats(b, v + 68 * j, values)
     check(joint !== missile, 'Weighted missile socket')
+    check(!linked || joints[0][0] !== 'XRL0302' || joint !== 10, 'Weighted passenger socket')
     check(linked || !Array.isArray(joints[joint][3]), 'Weighted compound control')
     b[v + 68 * j + 64] = joint
   })

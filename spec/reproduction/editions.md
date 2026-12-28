@@ -134,3 +134,7 @@ other inputs. Follow the [sim-52 installation procedure](sim-52.md#install).
 For the experimental walkers use `--edition sim-53`. Apply the
 [six replacements](sim-53-changes.tsv) after sim-52. Verify the
 models, walks and falls with the [sim-53 installation procedure](sim-53.md#install).
+
+For the scout and passenger tests use `--edition sim-54`.
+Apply [five replacements and a new fold](sim-54-changes.tsv)
+after sim-53. Follow the [sim-54 installation procedure](sim-54.md#install).
