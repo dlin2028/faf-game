@@ -1,10 +1,11 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, hasWalkingSupports, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, hasWalkingWeapons, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
+import { walkingRigs } from './model/mounts.mjs'
 import { walkingSupports } from './model/stride.mjs'
 import { deployGunship, scoutDescent, surfaceGun, submarineCannon, launcherAction } from './model/deployment.mjs'
 import { landing } from './model/shuttle.mjs'
@@ -131,12 +132,13 @@ export function* designs(reference, edition = 'sim-32') {
     const id = path.split('/').at(-1).split('_lod')[0]
     const articulated = firing && main && (['ura0104','urs0201','xea0306'].includes(id) ||
       (escorts && id === 'uea0107'))
-    const key = articulated ? 'landing:' + path : path
+    const layout = main && hasWalkingWeapons(edition) ? walkingRigs[id] : undefined
+    const key = layout ? 'walker:' + path : articulated ? 'landing:' + path : path
     if (!families.has(key)) {
       const obs = bindings.get(path)
       const count = files.has(path) ? +files.get(path).bone_count :
         Math.max(1, n, ...Array.from(obs?.names.keys() ?? [], i => i + 1))
-      const result = rig(path, id, count, scale.get(id), obs, +actors.get(id)?.choices_5 > 2, articulated)
+      const result = rig(path, id, count, scale.get(id), obs, +actors.get(id)?.choices_5 > 2, articulated, layout)
       families.set(key, result)
     }
     return families.get(key)
@@ -171,9 +173,10 @@ export function* designs(reference, edition = 'sim-32') {
     const first = clipModel(path)
     const base = family(first, 1)
     const commander = hasCommanderFrames(base.id,edition)
-    const design = commander ? attachments(base,edition) : base
+    const walking = hasWalkingWeapons(edition) && walkingRigs[base.id] && /_a(walk01|001|fold01|fold)\.sca$/.test(path)
+    const design = commander || walking ? attachments(base,edition) : base
     const frames = +row.frame_count
-    const torso = commander ? controlFrames(base.id,edition).get(base.torso)
+    const torso = commander || (walking && base.torso) ? controlFrames(base.id,edition).get(base.torso)
       : linked && path === '/units/uel0301/uel0301_awalk01.sca'
         ? controlFrames('uel0301').get(3) : undefined
     let motion = (linked ? attachmentMotion(path, frames) : undefined)

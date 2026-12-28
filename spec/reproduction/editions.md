@@ -104,3 +104,7 @@ after sim-44. Follow the [sim-45 installation procedure](sim-45.md#install).
 For walking supports use `--edition sim-46`. Apply [four action
 replacements](sim-46-changes.tsv) after sim-45. Keep the same meshes.
 Follow the [sim-46 installation procedure](sim-46.md#install).
+
+For walking weapons use `--edition sim-47`. Apply [six models
+and nine actions](sim-47-changes.tsv) after sim-46. Keep all
+other inputs. Follow the [sim-47 installation procedure](sim-47.md#install).

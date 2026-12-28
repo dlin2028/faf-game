@@ -253,6 +253,12 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['ual0106', [-1,0,0,0,1,3,0,4,0,5,0]],
+  ['uel0106', [-1,0,0,0,0,1,1,2,3,5,6,7,8,0,0,0,0,9,10]],
+  ['url0106', [-1,0,0,0,0,0,3,2,1,6]],
+  ['url0107', [-1,0,0,1,2,0,3,4,0,0,5,0,10,10]],
+  ['xsl0101', [-1,0,0,2,1,0,3,0,4,5,9]],
+  ['xsl0104', [-1,0,1,0,0,0,0,2,0,0,0,0,0,7,7,0,0,0,0]],
   ['ual0001', [-1,0,0,0,1,1,1,1,2,3,0,6,8,9,5,11,5,15,6,0,12,13,14,17]],
   ['uel0001', [-1,0,0,0,1,1,1,1,2,3,0,6,7,8,9,5,11,1,1,0,0,0,7,13,14,15,16,0,0]],
   ['url0001', [-1,0,0,0,1,2,2,2,0,2,2,0,3,4,6,10,12,2,0,0,13,14,15,16]],
@@ -306,6 +312,33 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['ual0106', {
+    1:'Lug1', 2:'Turret', 3:'Lug3', 4:'Lug4', 5:'Lug5', 6:'Lug6', 7:'Lug7', 8:'AttachPoint',
+    9:'Lug9', 10:'Lug10',
+  }],
+  ['uel0106', {
+    1:'Torso', 2:'Lug2', 3:'Lug3', 4:'Lug4', 5:'Arm_Right_B01', 6:'Arm_Left_B01', 7:'Lug7',
+    8:'Lug8', 9:'Arm_Right_B02', 10:'Arm_Left_B02', 11:'Leg_Right_B03', 12:'Leg_Left_B03',
+    13:'AttachPoint', 14:'Lug14', 15:'Lug15', 16:'Lug16', 17:'Arm_Right_Muzzle',
+    18:'Arm_Left_Muzzle',
+  }],
+  ['url0106', {
+    1:'Lug1', 2:'Lug2', 3:'Turret', 4:'Lug4', 5:'Lug5', 6:'Turret_Barrel', 7:'Leg_Right_B02',
+    8:'Leg_Left_B02', 9:'Turret_Muzzle',
+  }],
+  ['url0107', {
+    1:'Lug1', 2:'Lug2', 3:'Lug3', 4:'Lug4', 5:'Torso', 6:'Lug6', 7:'Lug7', 8:'Lug8', 9:'Lug9',
+    10:'Turret_Barrel', 11:'AttachPoint', 12:'Turret_Muzzle_01', 13:'Turret_Muzzle_02',
+  }],
+  ['xsl0101', {
+    1:'Torso', 2:'Lug2', 3:'Lug3', 4:'Turret', 5:'Lug5', 6:'Lug6', 7:'AttachPoint',
+    8:'Turret_Muzzle', 9:'Lug9', 10:'Lug10',
+  }],
+  ['xsl0104', {
+    1:'Torso', 2:'Turret', 3:'Lug3', 4:'Lug4', 5:'Lug5', 6:'Lug6', 7:'Turret_Barrel', 8:'Lug8',
+    9:'Lug9', 10:'Lug10', 11:'Lug11', 12:'Lug12', 13:'Turret_Muzzle02', 14:'Turret_Muzzle01',
+    15:'Lug15', 16:'Lug16', 17:'Lug17', 18:'Lug18',
+  }],
   ['ual0001', {
     1:'Torso', 6:'Right_Arm_B01', 11:'Right_Arm_B02', 15:'Right_Turret',
     17:'Right_Turret_Barrel', 23:'Right_Turret_Muzzle',

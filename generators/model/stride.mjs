@@ -1,3 +1,4 @@
+import { hasWalkingWeapons } from '../../spec/inventory/edition.mjs'
 import { controlFrames, pitch, product } from './frames.mjs'
 
 const radians = Math.PI/180
@@ -50,27 +51,72 @@ function sixLegged(a) {
   ]
 }
 
+function light(a) {
+  const h = Math.cos(2*a)
+  return [[.00147+.00677*Math.sin(a),.0233+.03426*h,.1146+.02953*Math.sin(2*a),7.14+1.18*h,.44*Math.sin(a)]]
+}
+
+function pulse(a) {
+  const s = Math.sin(a)
+  return [[-.00011+.0201*s,-.00763+.00987*Math.cos(2*a),-.01+.00705*Math.sin(2*a),0,2.85*s]]
+}
+
+function twin(a) {
+  const s = Math.sin(a)
+  return [
+    [-.00021+.00872*s,.00765+.02259*Math.cos(2*a),-.02835+.02955*Math.sin(2*a),-2.61],
+    [.0042,.016,-.013,9.11+8.8*s,3.2+3.1*s],
+    [.0069,.0012,.005,-15.98,2.55,.93],
+    [-.0069,-.0012,-.005,-15.79,.69,-.15],
+  ]
+}
+
+function paired(a) {
+  const s = Math.sin(a)
+  const h = Math.cos(2*a)
+  return [
+    [0,-.01223+.00778*h,.02555,.92+.97*h,1.77+.19*s,.41+1.26*s],
+    [0,0,0,-8.87+.32*h,-.27+5.42*s,-1.66-.22*s],
+  ]
+}
+
+function scout(a) {
+  const b = Math.sin(2*a)
+  return [
+    [0,.03895+.01988*Math.cos(2*a),.08177+.01046*b,17.55+4.84*b],
+    [0,0,0,-14.72-5.64*b,.59,-.27],
+  ]
+}
+
 const walks = new Map([
-  ['/units/ual0401/ual0401_awalk.sca', [head,.1,101,10/3,[0,2,5]]],
-  ['/units/url0001/url0001_awalk02.sca', [commander,.16,21,2,[0,2,7]]],
-  ['/units/uel0301/uel0301_awalk01.sca', [engineer,.17,31,3,[0,3]]],
-  ['/units/url0402/url0402_a001.sca', [sixLegged,.0725,135,134/30,[0,1]]],
+  ['/units/ual0401/ual0401_awalk.sca', [head,.1,101,10/3,6,true,[[0,-1],[2,0],[5,2]]]],
+  ['/units/url0001/url0001_awalk02.sca', [commander,.16,21,2,6,true,[[0,-1],[2,0],[7,2]]]],
+  ['/units/uel0301/uel0301_awalk01.sca', [engineer,.17,31,3,6,true,[[0,-1],[3,0]]]],
+  ['/units/url0402/url0402_a001.sca', [sixLegged,.0725,135,134/30,18,false,[[0,-1],[1,0]]]],
+])
+
+const weapons = new Map([
+  ['/units/ual0106/ual0106_awalk01.sca', [light,.08,11,1,6,false,[[0,-1]]]],
+  ['/units/uel0106/uel0106_awalk01.sca', [twin,.0625,66,65/30,6,true,[[0,-1],[1,0],[5,1],[6,1]]]],
+  ['/units/url0106/url0106_awalk01.sca', [pulse,.015,31,3,4,false,[[0,-1]]]],
+  ['/units/url0107/url0107_a001.sca', [paired,.1475,21,2,6,true,[[0,-1],[5,0]]]],
+  ['/units/xsl0101/xsl0101_awalk01.sca', [scout,.064,31,1,6,false,[[1,0],[4,1]]]],
 ])
 
 export function walkingSupports(path,frames,duration,motion,edition) {
-  const walk = walks.get(path)
+  const walk = walks.get(path) ?? (hasWalkingWeapons(edition) && weapons.get(path))
   if (!walk) return motion
-  const [pose,scale,count,seconds,slots] = walk
+  const [pose,scale,count,seconds,legCount,torso,slots] = walk
   if (frames !== count || Math.fround(seconds) !== duration) throw Error('Unexpected walk timing on '+path)
   const id = path.split('/')[2]
   const controls = controlFrames(id,edition)
-  const legs = pose === sixLegged ? motion : motion.slice(0,-1)
+  const legs = torso ? motion.slice(0,-1) : motion
   const names = new Set(legs.map(track => track.name))
-  if (legs.length !== (pose === sixLegged ? 18 : 6) || names.size !== legs.length ||
-    (pose !== sixLegged && motion.at(-1)?.name !== 'Torso')) throw Error('Unexpected leg tracks on '+path)
-  const body = slots.map((slot,i) => {
+  if (legs.length !== legCount || names.size !== legs.length ||
+    (torso && motion.at(-1)?.name !== 'Torso')) throw Error('Unexpected leg tracks on '+path)
+  const body = slots.map(([slot,parent],i) => {
     const joint = controls.get(slot)
-    if (!joint || joint.parent !== (slots[i-1] ?? -1) || names.has(joint.name))
+    if (!joint || joint.parent !== parent || names.has(joint.name))
       throw Error('Unexpected walk joint on '+path)
     names.add(joint.name)
     return {

@@ -43,9 +43,12 @@ a working UEB4302 interceptor. The empty control stays exact.
 three interceptor sites and six weapons with four distinct UEB1301
 targets. Keep the sim-42 trees. [Sim-46](reproduction/sim-46.md)
 reduces error at four moving points and retains all 23 combat matches.
-T114 retains 217 differing entries starting at beat 12. T03 and T07
-still diverge at 62. T03 ends early. T07 reaches the reference length
-without a confirmed natural finish. T04 techcheat still diverges at 399.
+[Sim-47](reproduction/sim-47.md) matches six more projectile
+recordings. Four moving attacks regain agreement after the first
+shots. URL0107 fires one tick late and stays out of sync. T114
+retains 217 differing entries starting at beat 12. T03 and T07
+still diverge at 62. Both end early on this build. T04 techcheat
+still diverges at 399.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

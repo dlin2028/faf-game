@@ -1,4 +1,4 @@
-import { hasNavalTargets, hasActiveMounts } from '../../spec/inventory/edition.mjs'
+import { hasNavalTargets, hasActiveMounts, hasWalkingWeapons } from '../../spec/inventory/edition.mjs'
 import weapons from '../../spec/inventory/attachment-constraints.json' with { type: 'json' }
 import docking from '../../spec/inventory/docking-constraints.json' with { type: 'json' }
 import { firingLayouts } from './firing.mjs'
@@ -8,7 +8,7 @@ import { flightWeapons, targetedCarrier } from './flight.mjs'
 import { gateLaunch } from './gate.mjs'
 import { commanders } from './commanders.mjs'
 import { defenses, sites, prepareDefense, checkDefense } from './defense.mjs'
-import { mounts, checkMounts } from './mounts.mjs'
+import { mounts, checkMounts, walkingRigs } from './mounts.mjs'
 
 const round = Math.fround
 const identity = [1,0,0,0]
@@ -207,6 +207,7 @@ export function attachments(design, edition = 'sim-38') {
   if ((id === 'urb0304' || commander) && !usesCommanderWeapons(edition)) return design
   const armed = mounts.has(id)
   if (armed && !hasActiveMounts(edition)) return design
+  if (walkingRigs[id] && !hasWalkingWeapons(edition)) return design
   const defense = defenses.has(id)
   if (defense) {
     if (!hasActiveMounts(edition) && (edition !== 'sim-44' || sites.has(id))) return design
@@ -241,7 +242,8 @@ export function attachments(design, edition = 'sim-38') {
     const bone = { ...original, ...placed }
     if (id === 'ues0302' && [7,9,38,39,40].includes(bone.i))
       reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
-    if ((id === 'urb0304' || submarine || defense || armed) && !placed) reparent(bone,bones[0])
+    if ((id === 'urb0304' || submarine || defense || armed) && !placed &&
+        (!walkingRigs[id] || original.parent === 0)) reparent(bone,bones[0])
     if (commander && !placed && frames.has(bone.parent)) {
       bone.rotation = pitch(original.pitch ?? 0)
       reparent(bone,bones[bone.parent])

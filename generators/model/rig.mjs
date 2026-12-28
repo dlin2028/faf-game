@@ -73,9 +73,9 @@ function kindOf(path, id, motion, builder) {
   return 'field'
 }
 
-function supports(r, articulated) {
+function supports(r, articulated, layout) {
   const { id, bones, set } = r
-  const chains = legs[id] ?? []
+  const chains = layout?.legs ?? legs[id] ?? []
   for (let i = 0; i < chains.length; ++i) {
     const [hip, knee, contact, shoe = contact] = chains[i]
     const sign = i % 2 ? 1 : -1
@@ -95,7 +95,7 @@ function supports(r, articulated) {
   const pivot = bones.findIndex(b => b.name === 'Torso')
   r.torso = pivot > 0 ? pivot : 0
   if (pivot > 0) set(pivot, 'torso', [0,.53,0])
-  for (const [i, [elbow, tip, shoulder]] of (arms[id] ?? []).entries()) {
+  for (const [i, [elbow, tip, shoulder]] of (layout?.arms ?? arms[id] ?? []).entries()) {
     const side = i === 0 ? -1 : 1
     const builder = r.build.has(elbow)
     const end = id === 'ual0001' && builder ? [.3275,.598,.4185] :
@@ -532,7 +532,7 @@ function civicMount({ id, bones }) {
   if (id === 'urc1401') root.local[2] = root.rest[2] = Math.fround(3.172)
 }
 
-export function rig(path, id, count, scale, obs, builder, articulated = false) {
+export function rig(path, id, count, scale, obs, builder, articulated = false, layout) {
   const motion = scale?.motion
   const kind = kindOf(path, id, motion, builder)
   let seed = 17
@@ -558,7 +558,7 @@ export function rig(path, id, count, scale, obs, builder, articulated = false) {
     rotators:new Set(slots('CreateRotator',2)), sliders:new Set(slots('CreateSlider',2)),
     pitch: controls(4), tip: controls(5), build: new Set(slots('BuilderArm', 3)) }
   set(0, 'base', [0,0,0], -1)
-  supports(result, articulated)
+  supports(result, articulated, layout)
   weapons(result)
   carriage(result, articulated)
   anchors(result)

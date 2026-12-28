@@ -27,10 +27,10 @@ test('each D11 assembly size agrees with its independent desktop ledger', () => 
     .filter(name => /^sim-\d+-(additions|changes)\.tsv$/.test(name))
     .map(name => name.split('-')[1]).filter(n => Number(n) >= 33)
     .map(n => 'sim-' + n)
-  for (let n = 33; n <= 46; n++) assert(editions.includes('sim-' + n))
+  for (let n = 33; n <= 47; n++) assert(editions.includes('sim-' + n))
   for (const edition of editions) {
     const files = catalog(edition).files.filter(f => f.source === 'reproduction')
-    assert.equal(files.length, edition === 'sim-45' || edition === 'sim-46' ? 6298 : edition === 'sim-43' || edition === 'sim-44' ? 6296 : 6295, edition)
+    assert.equal(files.length, ['sim-45','sim-46','sim-47'].includes(edition) ? 6298 : edition === 'sim-43' || edition === 'sim-44' ? 6296 : 6295, edition)
     assert.equal(expectedProviderBytes(edition), files.reduce((sum,f) => sum+f.bytes,0), edition)
   }
 })
@@ -68,7 +68,7 @@ test('D11 editions explicitly extend only the sim-32 brief', () => {
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-36']))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-35']))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-34']))
-  for (const options of [['--edition', 'sim-47'], ['--edition', 'sim-033'],
+  for (const options of [['--edition', 'sim-48'], ['--edition', 'sim-033'],
     ['--edition', 'sim-33', '--edition', 'sim-32']]) {
     assert.throws(() => selectEdition('sim-32', options))
   }
@@ -329,7 +329,7 @@ if (process.argv.length > 2) {
     assert.equal(header, 'path\tbytes\tsha256')
     assert.equal(rows.pop(), '')
     const d11 = expectedProviderBytes(edition) !== undefined
-    assert.equal(rows.length, (d11 ? 6295 : 6276) + (edition === 'sim-45' || edition === 'sim-46' ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')))
+    assert.equal(rows.length, (d11 ? 6295 : 6276) + (['sim-45','sim-46','sim-47'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')))
     const additions = new Set(extra.slice(1).map(line => 'content' + line.split('\t')[0]))
     let total = 0, added = 0
     let previous = ''
