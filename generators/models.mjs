@@ -1,14 +1,14 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, profile } from '../spec/inventory/edition.mjs'
+import { clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { attachmentMotion, heldOrigin, lightCarrierAction, unfold } from './model/openings.mjs'
 import { walkRig } from './model/mounts.mjs'
 import line from '../spec/inventory/line-mounts.json' with { type: 'json' }
 import { rocketWalk, footfallWalk, controlPoints } from './model/cybran-walk.mjs'
-import { takeoff } from './model/transport-bay.mjs'
+import { bayLayout, lightBay, takeoff } from './model/transport-bay.mjs'
 import { transportMotion } from './model/transport-motion.mjs'
 import moving from '../spec/inventory/transport-motion.json' with { type: 'json' }
 import { passengerFold } from './model/passenger-fold.mjs'
@@ -145,7 +145,7 @@ export function* designs(reference, edition = 'sim-32') {
   function family(path, n, main = true) {
     const id = path.split('/').at(-1).split('_lod')[0]
     const articulated = firing && main && (['ura0104','urs0201','xea0306'].includes(id) ||
-      (escorts && id === 'uea0107') || (hasTransportHooks(edition) && id === 'uea0104'))
+      (escorts && id === 'uea0107') || !!bayLayout(id,edition))
     const layout = main ? walkRig(id,edition) : undefined
     const key = layout ? 'walker:' + path : articulated ? 'landing:' + path : path
     if (!families.has(key)) {
@@ -257,6 +257,10 @@ export function* designs(reference, edition = 'sim-32') {
       motion = [...motion, ...(escorts ? deployGunship(frames) : unfold(frames))]
     if (hasTransportHooks(edition) && path === '/units/uea0104/uea0104_atakeoff01.sca')
       motion = [...motion, ...takeoff(attachments(design, edition),frames,+row.duration_seconds)]
+    if (hasAirTransports(edition) && path.startsWith('/units/ura0107/ura0107_')) {
+      const action = path.split('_').at(-1).slice(0,-4)
+      motion = [...motion, ...lightBay(action,frames,+row.duration_seconds)]
+    }
     if (firing && path === '/units/uea0107/uea0107_atakeoff01.sca')
       motion = escorts ? landing(attachments(launchControls(design), edition), frames)
         : [heldOrigin('uea0107', frames), ...motion]

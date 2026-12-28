@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-58](reproduction/sim-58.md) uses the [air transport controls](changes/2026-12-28-air-transport-bays.md)
+to restore 3,192 states and 63 checks. Both passengers now
+match on all six aircraft in this group.
+
 [Sim-57](reproduction/sim-57.md) uses the [UEA0104 bay controls](changes/2026-12-28-transport-hooks.md)
 to restore 761 states and 16 checks across two recordings. Both
 the socket parents and the takeoff action affect attachment.

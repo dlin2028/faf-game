@@ -83,6 +83,9 @@ more rides. The moving passengers still differ on 3,815 states.
 All twelve earlier matches hold.
 [Sim-57](reproduction/sim-57.md) matches two further rides on
 UEA0104 after restoring the hook parents and their fixed lift.
+[Sim-58](reproduction/sim-58.md) matches all twelve further
+rides on six aircraft. The four previously matching rides hold.
+Three models and two actions recover 3,725 entries.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

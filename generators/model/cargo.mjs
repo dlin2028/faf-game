@@ -36,10 +36,10 @@ export function cargoPoints(set) {
   grid(78,'Lrg',narrow,heavy)
 }
 
-export function cargoClamps() {
+export function cargoClamps(light = false) {
   const clamps = []
-  for (const width of [1,2,3]) {
-    const rows = width === 3 ? 4 : 2
+  for (const width of light ? [2,3] : [1,2,3]) {
+    const rows = (width === 3 ? 4 : 2)/(light ? 2 : 1)
     for (let j=0; j<rows; j++) {
       for (let i=0; i<width; i++)
         clamps.push({ i: 0, p: [(i-(width-1)/2)*.24,-.31,((j+.5)/rows-.5)*.72] })

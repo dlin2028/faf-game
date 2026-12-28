@@ -309,9 +309,8 @@ function compareHooks(a, b) {
 function carriage(r, articulated) {
   const { bones, id } = r
   if (!/a010[47]$|xea0306/.test(id)) return
-  if (articulated && id === 'uea0104') {
-    prepareBay(bones)
-    r.clamps = cargoClamps()
+  if (articulated && prepareBay(bones)) {
+    r.clamps = cargoClamps(id.endsWith('0107'))
     return
   }
   if (articulated && id === 'uea0107') {

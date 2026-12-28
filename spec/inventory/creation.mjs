@@ -20,7 +20,7 @@ export function creationSlots(entry) {
 
 export function modelMarkers(entry, edition) {
   const markers = creationSlots(entry)
-  if (!['sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57'].includes(edition)) return markers
+  if (!['sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58'].includes(edition)) return markers
   return markers.map(slot => {
     if (slot.unit === 'ura0104') return { ...slot, parent: 18, ancestor: 6 }
     if (slot.unit === 'urs0201')

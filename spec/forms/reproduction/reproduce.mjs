@@ -253,6 +253,9 @@ function inverseBindFrame(position, orientation) {
 }
 
 const linkedParents = new Map([
+  ['uaa0107', [-1,...Array(10).fill(0)]],
+  ['xsa0107', [-1,...Array(15).fill(0)]],
+  ['xsa0104', [-1,0,0,0,0,2,3,...Array(30).fill(0),5,5,6,6,6]],
   ['url0101', [-1,0,0,0,0,0,0,0,1,2,3,4,5,6,0,7]],
   ['xrl0302', [-1,0,1,1,1,1,2,3,4,5,0]],
   ['drl0204', [-1,0,1,1,1,1,2,1,3,5,6,8,4,7,12,9,1,1,7,7,13,13,13]],
@@ -330,6 +333,27 @@ const linkedParents = new Map([
 ])
 
 const linkedSelectors = new Map([
+  ['uaa0107', {
+    1:'Attachpoint_Small_01', 2:'Attachpoint_Small_02', 3:'Attachpoint_Med_01',
+    4:'Attachpoint_Small_06', 5:'Attachpoint_Med_03', 6:'Attachpoint_Small_05',
+    7:'Attachpoint_Small_04', 8:'Attachpoint_Small_03', 9:'Attachpoint_Med_02', 10:'Attachpoint_Lrg_01',
+  }],
+  ['xsa0107', {
+    2:'Left_Attachpoint02', 3:'Left_Attachpoint03', 4:'Left_Attachpoint04', 5:'Left_Attachpoint05',
+    6:'Left_Attachpoint06', 7:'Left_Attachpoint07', 8:'Left_Attachpoint08', 9:'Left_Attachpoint01',
+    10:'Attachpoint_Med01', 11:'Attachpoint_Med02', 12:'Attachpoint_Med03', 13:'Attachpoint_Lrg01',
+    14:'Attachpoint_Med04',
+  }],
+  ['xsa0104', {
+    8:'Right_Attachpoint01', 9:'Right_Attachpoint02', 10:'Right_Attachpoint03', 11:'Right_Attachpoint04',
+    12:'Right_Attachpoint05', 13:'Right_Attachpoint07', 14:'Right_Attachpoint08',
+    15:'Left_Attachpoint02', 16:'Left_Attachpoint03', 17:'Left_Attachpoint04', 18:'Left_Attachpoint05',
+    19:'Left_Attachpoint06', 20:'Left_Attachpoint07', 21:'Left_Attachpoint08', 22:'Left_Attachpoint01',
+    23:'Attachpoint_Med01', 24:'Attachpoint_Med02', 25:'Attachpoint_Med03', 26:'Attachpoint_Med04',
+    27:'Attachpoint_Lrg01', 28:'Attachpoint_Lrg02', 29:'Attachpoint_Lrg03', 30:'Right_Attachpoint06',
+    31:'Attachpoint_Med05', 32:'Attachpoint_Med06', 33:'Attachpoint_Med07', 34:'Attachpoint_Med08',
+    35:'Attachpoint_Lrg04',
+  }],
   ['uea0104', {
     2:'Char03', 3:'Char02',
     11:'Left_Arm07', 12:'Left_Arm06', 13:'Left_Arm05', 14:'Left_Arm04',
