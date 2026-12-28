@@ -37,13 +37,14 @@ import tandem from '../spec/forms/sim-62/edition.json' with {type:'json'}
 import pivot from '../spec/forms/sim-63/edition.json' with {type:'json'}
 import axle from '../spec/forms/sim-64/edition.json' with {type:'json'}
 import elbows from '../spec/forms/sim-65/edition.json' with {type:'json'}
+import seated from '../spec/forms/sim-66/edition.json' with {type:'json'}
 import line from '../spec/forms/sim-50/edition.json' with {type:'json'}
 import heavy from '../spec/forms/sim-49/edition.json' with {type:'json'}
 import {checkPlayback} from './evidence.mjs'
 import {checkedFile,fileMatches,hashFile,requireFact} from './files.mjs'
 import {verifyReplayOutcomes} from './replay/outcomes.mjs'
 
-const releases=new Map([attachments,controls,effects,desktop,creation,paired,crossbar,steady,linked,firing,shoals,flight,commander,tide,screen,salvo,stride,infantry,support,heavy,line,cybran,movement,walkers,passengers,folds,moving,carriers,bays,engineers,balanced,diagonal,tandem,pivot,axle,elbows].map(receipt=>[receipt.name,receipt.manifest_sha256]))
+const releases=new Map([attachments,controls,effects,desktop,creation,paired,crossbar,steady,linked,firing,shoals,flight,commander,tide,screen,salvo,stride,infantry,support,heavy,line,cybran,movement,walkers,passengers,folds,moving,carriers,bays,engineers,balanced,diagonal,tandem,pivot,axle,elbows,seated].map(receipt=>[receipt.name,receipt.manifest_sha256]))
 
 export function atlasManifest(label, edition='sim-26') {
   if (edition === 'sim-26') return baseline.manifest_sha256

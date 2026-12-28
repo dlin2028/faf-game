@@ -107,6 +107,9 @@ the expected beat and all five checks agree.
 [Sim-65](reproduction/sim-65.md) restores both XSL0401 left-arm
 launches after turning. The landing test differs on nine states,
 down from 55. All five checks agree.
+[Sim-66](reproduction/sim-66.md) keeps UEL0106 within its
+boarding limits. Three states differ during pickup, down from
+365. Transit, release and all nine checks match.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

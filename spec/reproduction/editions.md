@@ -173,3 +173,6 @@ after sim-63. Follow the [sim-64 installation procedure](sim-64.md#install).
 
 For XSL0401 turning fire apply [one replacement](sim-65-changes.tsv)
 after sim-64. Follow the [sim-65 installation procedure](sim-65.md#install).
+
+For the UEL0106 lift apply [one replacement](sim-66-changes.tsv)
+after sim-65. Follow the [sim-66 installation procedure](sim-66.md#install).

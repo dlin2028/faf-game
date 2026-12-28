@@ -15,6 +15,10 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-66](reproduction/sim-66.md) corrects the [UEL0106 lift](changes/2026-12-28-bounded-lift.md).
+The pickup recovers 362 states and seven checks. Only beats
+56 through 58 differ. Both feet clear the ground throughout.
+
 [Sim-65](reproduction/sim-65.md) changes the [XSL0401 walk](changes/2026-12-28-stationary-turn.md).
 The left arm fires at 88 and 91 after the aircraft lands.
 The landing test recovers 46 states, one check and 528 ordered

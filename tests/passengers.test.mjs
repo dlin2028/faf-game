@@ -66,6 +66,46 @@ const legs = {
   xsl0202:[[3,8,15],[4,9,16]],
 }
 
+test('the UEL0106 lift settles within its limits while both legs finish tucking', () => {
+  const path = '/units/uel0106/uel0106_afold.sca'
+  const { frames,duration,motion } = files.get(path)
+  const { design } = files.get('/units/uel0106/uel0106_lod0.scm')
+  const { bones } = design
+  const { lift } = passengers[design.id]
+  const { bounds:[low,high],range,mean } = lift
+  assert.equal(high-low,2*range)
+  const fold = edition => passengerFold({ ...design,edition },path,frames,duration)
+  assert.ok(writeSCA(frames,duration,motion).equals(writeSCA(frames,duration,fold('sim-65'))))
+  const next = fold('sim-66')
+  assert.deepEqual(next.map(t => t.name),motion.map(t => t.name))
+  const heights = []
+  for (let n=0;n<frames;n++) {
+    const t = n/(frames-1)
+    for (const [k,track] of next.entries()) {
+      const before = motion[k].sample(t)
+      const now = track.sample(t)
+      if (track.name === bones[0].name) {
+        const y = Math.fround(now[1])
+        assert.deepEqual(now.with(1,before[1]),before)
+        assert.ok(y >= low && y <= high)
+        if (n) assert.ok(t <= .4 ? y > heights.at(-1) : y === high)
+        heights.push(y)
+      } else {
+        assert.deepEqual(now.slice(0,3),before.slice(0,3))
+        if (!n) assert.notDeepEqual(now.slice(3),before.slice(3))
+        assert.deepEqual(now,motion[k].sample((1+7*t)/8))
+      }
+    }
+  }
+  assert.equal(heights.length,frames)
+  assert.equal(heights[0],low)
+  assert.equal(heights[16],high)
+  const average = heights.reduce((a,b) => a+b,0)/frames
+  assert.ok(Math.abs(average-mean[1]) < .001)
+  const variance = heights.reduce((s,v) => s+(v-average)**2,0)/frames
+  assert.ok(Math.abs(Math.sqrt(variance)-.286661497086528) < .015)
+})
+
 for (const [id,spec] of Object.entries(passengers)) {
   const { attachment,point,scale,slots,controls,adjust,updates } = spec
   const prefix = '/units/'+id+'/'+id+'_'
@@ -149,18 +189,27 @@ for (const [id,spec] of Object.entries(passengers)) {
     }
   })
 
-  test(id+' folds above level ground, including between keys', () => {
+  test(id+' folds above level ground, including between keys', () => checkFloor(poses))
+
+  if (spec.lift) test(id+' maintains clearance with the lower boarding height', () => {
+    const motion = passengerFold({ ...design,edition:'sim-66' },value,frames,duration)
+    const tracks = motion.map(({ name,sample }) => [name,
+      Array.from({ length:frames },(_,i) => sample(i/(frames-1)))])
+    checkFloor(decoded({ path:value,frames,duration,tracks }),4,.003)
+  })
+
+  function checkFloor(poses,parts=2,minimum=0) {
     const bind = joints.map((_,i) => playback(joints,new Map(),i,scale,0))
     const start = joints.map((_,i) => playback(joints,poses,i,scale,0))
     const guards = id === 'xsl0104'
-    for (let step=0;step<=2*(frames-1);step++) {
-      const tracks = step%2 ? between(poses,step/2) : poses
-      const key = step%2 ? 0 : step/2
+    for (let step=0;step<=parts*(frames-1);step++) {
+      const tracks = step%parts ? between(poses,step/parts) : poses
+      const key = step%parts ? 0 : step/parts
       const current = joints.map((_,i) => playback(joints,tracks,i,scale,key))
       for (const [i,vertices] of skin.entries()) {
-        if (vertices.length) assert.ok(skinFloor(vertices,i,bind[i],current[i],scale) > 0,id+' skin '+i)
+        if (vertices.length) assert.ok(skinFloor(vertices,i,bind[i],current[i],scale) > minimum,id+' skin '+i)
       }
-      const finished = step === 2*(frames-1)
+      const finished = step === parts*(frames-1)
       if (guards) {
         for (const i of [3,4]) {
           assert.ok(skin[i].length > 0)
@@ -176,5 +225,5 @@ for (const [id,spec] of Object.entries(passengers)) {
         }
       }
     }
-  })
+  }
 }
