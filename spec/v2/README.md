@@ -1,0 +1,95 @@
+# FAF 3840 simulation contract V2
+
+Implement the [compatibility goal](../GOAL.md) on the pinned
+[engine and FAF files](../reference/runtime-inputs.tsv).
+Keep earlier designs and measurement procedures for their
+editions. Use the [evidence index](evidence.md) for coverage,
+provenance, divergences and missing observations.
+
+## Units
+
+Look up each registered ID in the [unit index](data/unit-index.tsv).
+Resolve inheritance, upgrades, presets, generated factories, spawn
+paths, model swaps, layer, display scale and level of detail at the
+point of use. Share a model across variants only when that lookup
+agrees. Keep the retained definitions for orders, AI, combat, path
+costs, collision, selection, placement, slopes and depth. Measure
+shape, center, extents, masks and footprint separately from visual
+bounds. Include a surface or weight only where a reader uses it.
+Design the rest of the artwork independently.
+
+## Controls
+
+Match [declarations](../inventory/attachments.jsonl) to the
+[reference slots](../inventory/attachment-reference.tsv) by
+model and case-sensitive selector. Keep missing names missing.
+Check numeric uses and every ancestor in the [control paths](data/control-paths.tsv).
+Use the parent-local [rest measurements](data/local-controls.tsv)
+in world units. Read the seven binary32 words in XYZ, WXYZ
+order. A model writer needs unscaled local translations. Accept
+a conversion only when multiplying by the binary32 scale returns
+the same three words. Preserve signed zero. Apply scale exactly
+once. Keep aim, pitch, yaw, rack, recoil, exit and target distinct.
+
+## Actions
+
+Link [actions](data/declared-actions.tsv) to [affected controls](data/action-paths.tsv)
+by unit and field. Use the resolved action's duration, channel
+binding, start and end behavior, speed, signed travel, transition,
+mask, priority, weight and composition mode. Keep absent channels
+distinct from held ones. Track cancellation and wait completion.
+
+Record the prior local pose, each controller contribution in order,
+the parent composite and the final world XYZ and WXYZ at the
+consumer. Use the [measurement procedure](../changes/2026-12-28-simulation-attachments.md).
+Convert a Lua body quaternion from XYZW to WXYZ. A direction
+vector omits roll. Represent reusable changes by phase and their
+controller inputs. Never key behavior by a replay tick. Check
+fractional travel, reverse, wrap and environmental constraints.
+Include random draws and effect branches in observed order when
+they affect the simulation, including [sinking](../changes/2026-12-28-waterline.md).
+
+## Maps
+
+Resolve revision, dimensions, elevation and surface grids, water,
+terrain cost and passability, markers and paths, resources, spawns,
+props, wrecks, reclaim and collision before orders. Apply each
+[army offset](data/no-rush.tsv) to its own start, with Y on world Z.
+Preserve [playable area changes](data/playable-areas.tsv) in script
+order. Compare placement, terrain, routes, vision, projectile
+clearance and reclaim on both sides of a boundary or trigger.
+Keep the substitute maps independently identified.
+
+## Dependencies
+
+Record virtual name and case, caller, operation, winner, mount
+priority, stage, result, fallback, assigned ID and ordinal. Separate
+enumeration, presence checks, loads, misses and untested paths.
+A declaration or [extra header](data/extra-clip-headers.tsv) alone
+does not establish a read. Admit a resource only after confirming
+its consumer. Use the retained version when it wins.
+
+## Verification
+
+Pin executable and input identities, platform, settings and types,
+defaults, map, mods, seat layout, teams, diplomacy, focus and seeds.
+Key observations by run, tick, stage, sequence, entity lifetime,
+consumer and field. Start at initialization. Keep repeated writes,
+queue and dispatch order, targets, cancellations and callbacks.
+Distinguish script ticks, completed states and delivered reports.
+
+Keep each state digest and ordered changes, including motion,
+contacts, layer, turning, braking, navigation, controllers, intel,
+visibility, firing and damage, ownership, build and economy, AI,
+transport, upgrades, destruction, terrain changes and outcomes.
+Record the first unequal field and stage. Count missing and extra
+states, checks and events. Require the terminal tick and every
+army result. Compare observers with ordinary playbacks, then
+remove the observers and repeat the same commands.
+
+Use separate headings, locations, speeds and action combinations
+for independent tests. Repeat T114, T04, T03 and T07, all affected
+combat and transport cases and the independent installation.
+Report exact, divergent, untested and blocked cases separately.
+Verify both ordinary lobby roles and untouched replay exchange
+with unmodified peers before claiming cross-play or parity.

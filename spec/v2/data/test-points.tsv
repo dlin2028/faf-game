@@ -1,0 +1,5 @@
+unit	field	slot	selector	model	clip	scale	frames	duration
+uel0301	final1	19	AttachSpecial01	/units/uel0301/uel0301_lod0.scm	/units/uel0301/uel0301_awalk01.sca	0.17000000178813934	31	3
+ual0401	final2	5	Head	/units/ual0401/ual0401_lod0.scm	/units/ual0401/ual0401_awalk.sca	0.10000000149011612	101	3.3333332538604736
+url0001	final3	7	Center_Turret	/units/url0001/url0001_lod0.scm	/units/url0001/url0001_awalk02.sca	0.1599999964237213	21	2
+url0402	final3	35	Center_Turret_Muzzle	/units/url0402/url0402_lod0.scm	/units/url0402/url0402_a001.sca	0.07249999791383743	135	4.4666666984558105

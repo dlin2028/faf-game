@@ -128,6 +128,10 @@ after the naval kill still differ.
 joints on the correct side of the waterline. All nine native
 reports agree in shoal, including 300, 350 and 400. The combat
 suite now has 65 full matches in 94 recordings.
+[Sim-72](reproduction/sim-72.md) replaces four walks from the
+[V2 simulation contract](v2/README.md). All four short recordings
+and 229 AI and settings recordings match their live windows.
+T03 and T07 first diverge at 1,378 and 1,108. Both finish early.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

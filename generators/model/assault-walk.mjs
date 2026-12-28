@@ -1,5 +1,6 @@
 import rigs from '../../spec/inventory/experimental-frames.json' with { type: 'json' }
 import { hasForwardFall } from '../../spec/inventory/edition.mjs'
+import { walkControls } from './walk-controls.mjs'
 import { checkFrames } from './frames.mjs'
 import { add, bend, footTravel, mul, sampleJoints, skeleton, sub, unit } from './joints.mjs'
 
@@ -163,15 +164,16 @@ function animate(design,path,frames,duration,loop) {
   if (path !== '/units/'+id+'/'+id+'_'+clip+'.sca' || frames !== intervals+1 ||
       duration !== Math.fround(intervals/30)) throw Error('Invalid experimental walk or fall on '+id)
   checkFrames(design,slots)
+  const controls = loop ? walkControls(design,path,frames,duration,scale) : undefined
   const fall = hasForwardFall(design.edition) ? slide : settle
   const pose = id === 'ual0401' ? (loop ? tractor : kneel) : (loop ? bolter : fall)
   return sampleJoints(bones,t => {
-    const j = skeleton(bones,scale)
-    pose(j,legs,loop ? t*2*Math.PI : t)
+    const j = skeleton(bones,scale,controls?.(t))
+    pose(j,legs,loop ? (t === 1 ? 0 : t)*2*Math.PI : t)
     for (const slot of bindings) if (!j.keys.has(slot)) j.offset(slot,level)
     if (j.keys.size !== bindings.length) throw Error('Invalid experimental bindings on '+id)
     return j.keys
-  },loop)
+  },loop && !controls)
 }
 
 export function assaultWalk(design,path,frames,duration) {

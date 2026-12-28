@@ -73,7 +73,7 @@ export function hingedLeg({ current, rest, span, aim, bind, place },links,target
   place(foot,bind(foot))
 }
 
-export function skeleton(bones,scale) {
+export function skeleton(bones,scale,controls) {
   const world = new Map()
   const keys = new Map()
   const rest = i => mul(bones[i].rest,scale)
@@ -84,8 +84,13 @@ export function skeleton(bones,scale) {
     const bone = bones[i]
     if (keys.has(i)) throw Error('Repeated joint')
     const parent = current(bone.parent)
+    const measured = controls?.get(i)
     let rotation = bone.rotation
-    if (orientation) {
+    if (measured) {
+      local = measured.slice(0,3)
+      rotation = measured.slice(3)
+      if (orientation) keys.set(i,measured)
+    } else if (orientation) {
       rotation = unit(product(inverse(parent.q),orientation))
       if (dot(rotation,bone.rotation) < 0) rotation = mul(rotation,-1)
       keys.set(i,[...local,...rotation])

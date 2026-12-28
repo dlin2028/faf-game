@@ -1,5 +1,6 @@
 import movement from '../../spec/inventory/commander-movement.json' with { type: 'json' }
 import { hasCommanderTurn } from '../../spec/inventory/edition.mjs'
+import { walkControls } from './walk-controls.mjs'
 import { commanderTransfer } from './commanders.mjs'
 import { checkFrames } from './frames.mjs'
 import { bend, hingedLeg, sampleJoints, skeleton, withinReach } from './joints.mjs'
@@ -104,10 +105,11 @@ export function commanderWalk(design,path,frames,duration) {
   if (path !== '/units/'+id+'/'+id+'_'+walk+'.sca' || frames !== intervals+1 ||
       duration !== Math.fround(intervals/hz)) throw Error('Invalid commander walk on '+id)
   checkFrames(design,slots)
+  const controls = walkControls(design,path,frames,duration,scale)
   const style = strides[id]
   const transfer = id === 'url0001' && hasCommanderTurn(design.edition) ? loadedTurn : style.transfer
   const result = sampleJoints(bones,t => {
-    const j = skeleton(bones,scale)
+    const j = skeleton(bones,scale,controls?.(t))
     const a = (t-.25)*Math.PI*2
     const s = Math.sin(a), c = Math.cos(a)
     const body = transfer ? transfer(t*Math.PI*2) : [s,c,Math.sin(2*a),Math.cos(2*a)]

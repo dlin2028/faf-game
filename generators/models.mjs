@@ -273,7 +273,7 @@ export function* designs(reference, edition = 'sim-32') {
     }
     if (base.id === 'uel0208' && hasEngineerArm(edition))
       motion = engineerAction(attachments(base,edition),path,frames,duration,motion)
-    if (hasWalkingSupports(edition)) motion = walkingSupports(path,frames,duration,motion,edition)
+    if (hasWalkingSupports(edition)) motion = walkingSupports(path,frames,duration,motion,edition,design)
     if (walking && design.support) motion = supportSteps(design,motion)
     if (hasSupportArms(edition)) motion = alignFall(path,frames,duration,motion,edition,retainedRoot)
     yield { path, frames, duration, motion }

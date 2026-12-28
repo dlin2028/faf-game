@@ -1,5 +1,6 @@
 import { hasSupportArms, hasSupportBalance, hasWalkingWeapons } from '../../spec/inventory/edition.mjs'
 import { add, inverse, rotate, sub } from './joints.mjs'
+import { walkControls } from './walk-controls.mjs'
 import { sixLegged } from './assault-walk.mjs'
 import { commanderTransfer } from './commanders.mjs'
 import { walkRig } from './mounts.mjs'
@@ -186,7 +187,7 @@ const weapons = new Map([
   ['/units/xsl0101/xsl0101_awalk01.sca', [scout,.064,31,1,6,false,[[1,0],[4,1]]]],
 ])
 
-export function walkingSupports(path,frames,duration,motion,edition) {
+export function walkingSupports(path,frames,duration,motion,edition,design) {
   const support = hasSupportArms(edition) ? supportWalks.get(path) : undefined
   const walk = support ?? walks.get(path) ?? (hasWalkingWeapons(edition) && weapons.get(path))
   if (!walk) return motion
@@ -204,6 +205,7 @@ export function walkingSupports(path,frames,duration,motion,edition) {
     if (bindings.some((slot,i) => legs[i].name !== (other[slot] ?? 'Lug'+slot)))
       throw Error('Unexpected leg tracks on '+path)
   }
+  const measured = design && walkControls(design,path,frames,duration,scale)
   const balanced = id === 'uel0301' && hasSupportBalance(edition)
   const body = slots.map(([slot,parent],i) => {
     const joint = controls.get(slot)
@@ -213,6 +215,8 @@ export function walkingSupports(path,frames,duration,motion,edition) {
     return {
       name:joint.name,
       sample(t) {
+        const key = measured?.(t).get(slot)
+        if (key) return key.slice()
         const angle = t === 1 ? 0 : t * 2 * Math.PI
         const drive = pose(angle)[i]
         if (balanced && (slot === 0 || slot === 3 || parent === 3))

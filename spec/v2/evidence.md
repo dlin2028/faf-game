@@ -1,0 +1,126 @@
+# V2 measurements and coverage
+
+Start with the [implementation contract](README.md). The baseline
+tables preserve the 28 December review of sim-67 at
+`0a68565ab5c81ee669b1c282eaddaaa5233a0ecd`. The [sim-72 report](../reproduction/sim-72.md)
+compares a new build to the reference and sim-71.
+
+## Moving points
+
+[Four parent chains](data/test-points.tsv) account for the
+remaining T114 differences on sim-71. The [phase summary](data/phase-summary.tsv)
+and [per-tick comparison](data/phase-check.tsv) cover an offline
+diagnostic **before aim**. The earlier builds matched none of the
+173 moving positions. The reference calculation matched 126.
+It missed all 52 URL0402 positions, including five at rest.
+
+The [controller measurements](data/motion-controls.tsv) resolve this
+residual. Each row follows the [body and clock](data/observations.tsv)
+at the same unit and script tick. The two observed columns give
+world XYZ and signed forward. Computed columns give local XYZ and
+WXYZ before and after aim, then world WXYZ. Each word is a binary32
+bit pattern, most significant digit first. `=` repeats the pre-aim
+frame. A dash means no aim on this path. The recorded headings
+are zero. See the [composition and timing rules](../changes/2026-12-28-moving-attachments.md).
+
+| Unit | Point | Moving samples | Stationary samples | Parent and endpoint checks |
+| --- | --- | ---: | ---: | ---: |
+| UEL0301 | Engineer pod 19 | 39 | 13 | 156 |
+| UAL0401 | Head 5 | 41 | 11 | 156 |
+| URL0001 | Turret 7 | 46 | 6 | 156 |
+| URL0402 | Muzzle 35 | 47 | 5 | 208 |
+
+### Repeat the comparison
+
+Run `node --test tests/moving-attachments.test.mjs`. The
+[evaluator](evaluate.mjs) extends the review's offline calculation
+with local and world checks after each aim contribution. It uses
+the recorded body and clock. It cannot establish that either one
+would arise in a game.
+
+Use [T06](../reference/fixtures/T06/build-inputs.mjs) to generate
+final1 through final3. Keep an ordinary copy. In another copy of
+each field insert [the observer](observe.lua) immediately before
+the unique line with five spaces and `WaitTicks(45)` in
+`creationlab_script.lua`. Keep the observer bytes including the final
+LF. Append three bytes `0d 0a 0a` before the wait line. Recheck the [six scripts, recordings and other inputs](data/observed-runs.tsv).
+Use the same seed 9821 recording in each pair. Use fresh profiles,
+working directories and caches. Mount the selected test map first
+at `/maps/creationlab`. Keep the pinned package order. Run the
+ordinary headless reader with these arguments.
+
+```text
+--replay RECORDING --focus -1 --blueprint-order order.txt --disk-trace disk.txt --view-packets 0 views.txt --view-packets-entries entries.txt /init INIT /prefs empty.prefs /cachedir CACHE /log game.log /nosound /notelemetry /nobugreport /nosteam --digests checks.txt --state-digests states.txt
+```
+
+The comparison used sim-71 with only the [four generated files](../reproduction/sim-72-changes.tsv)
+mounted ahead of its content. The traces confirmed every expected
+model and action read. Filter the informational log lines with the CLOCK, T190, M190,
+V190, W190, A190 and F190 tags. Keep their prefix and order.
+All 2,866 observer records matched in order,
+including 676 world positions and forward vectors. Each group of
+three runs matched 183 live states, 183 views, 47,668 ordered entries,
+six checks and each 5,334-row registration stream. Common shutdown
+rows agreed. Three packet counts differed. These recordings stop
+at command exhaustion. They cannot establish final outcomes.
+
+Independent live roll, quaternion sign and intermediate controller
+reads inside the engine remain open. Test the same points at fire,
+target changes, collisions, controller handoffs and cancellation.
+Do not assume that the script stage is the consumer stage.
+
+## Unit and dependency coverage
+
+The reference review checked 458 loaded models and 179 clips.
+The baseline supplied 495 generated files and 142 retained FAF
+inputs on these paths. The [unit index](data/unit-index.tsv) has
+420 direct queries, nine candidates and 246 IDs without T06
+coverage. Use the candidate field only to plan a load check.
+
+- The [selector comparison](data/selector-exceptions.tsv) covers
+  exceptions among 1,817 declared pairs. Sim-67 lacked 48 names
+  present in the reference. Sim-72 places 33 at the expected
+  slots. Fifteen remain missing. Preserve all 28 reference
+  absences, including eight outside the initial sim-36 gap list.
+  Of these 28, 21 were checked in generated sim-72 models.
+- The [control paths](data/control-paths.tsv) cover 2,095 model and
+  slot pairs. Use the [880 affected frames](data/local-controls.tsv)
+  for orientation and translation. Check the case and the full
+  chain before using a row. These measurements do not cover all
+  controls. Confirm the active variant and consumer.
+- The [action index](data/declared-actions.tsv) has 237 field
+  associations. The baseline pairs 143, leaving 92 actions and
+  two models unconfirmed. In [the path comparison](data/action-paths.tsv),
+  T means varying translation, R varying rotation, C a held
+  contribution and a dash no contribution. The endpoints column
+  lists slots whose first and last contributions differ.
+- The static scan of 606 unit definitions located 467 distinct
+  quoted actions. FAF provides 130. Of the remaining 337,
+  [47 headers](data/extra-clip-headers.tsv) lacked catalog
+  coverage at sim-67. [Crown](../reproduction/sim-70.md#firing-trials)
+  confirmed a load for the UEB2401 opening. Sim-72 includes it.
+  Confirm reads for the other 46 before adding anything. The
+  UAB2305 launch and XRL0403 wake need trigger and completion
+  checks. Separately trace names constructed at runtime.
+
+## Map coverage
+
+The review verified the identities of 216 primary files on 54
+maps. Standalone reconstruction remains open. Of 277
+[army settings](data/no-rush.tsv), 151 have nonzero offsets on
+33 maps. Test build and order boundaries for each army.
+[Playable crops](data/playable-areas.tsv) affect SCMP_013 and
+SCMP_015. Test both sides of the script change on each map.
+Neither the hashes nor the bounds describe a complete field.
+
+## Provenance
+
+The review used the [pinned engine and inputs](../reference/runtime-inputs.tsv),
+the FAF 3840 reference setup and the project-generated fields.
+The specification reviewers supplied screened control measurements,
+an independent observer and a numeric comparison procedure.
+The implementation uses the measured functional paths, the
+project's articulation solvers and independent meshes. No original
+game code, raw assets, recordings or private engine logs are
+included here. Keep the [rights review](../reference/rights.md)
+and [acceptance criteria](../GOAL.md) separate from sample counts.

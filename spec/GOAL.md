@@ -12,6 +12,26 @@ Build an independent Windows x64 provider for only the installation inputs that 
 4. Use the [pinned runtime inputs](reference/runtime-inputs.tsv). The current reference uses scfa-re commit `3478e1617c8d20e97d5ec1789c58b70ebf759406` and the FAF 3840 game packages identified in [revision 2](SPEC.md). Record identities for the actual reader, writer, peer, ordered mounts and variant used in every comparison.
 5. Record provenance and negative results with each milestone. Run the applicable tests and verify a clean export before publishing a milestone commit. Publish original work and sanitized measurements only. Keep private binaries, raw captures, credentials and profiles out of Git.
 
+## Simulation-critical attachment transforms
+
+Effective 28 December 2026 for new work. This guidance supersedes earlier
+instructions to use only aggregate statistics or exclude time-indexed
+measurements for simulation-critical attachments. Keep those instructions
+for reproducing the earlier editions. Preserve their measurements and recipes.
+
+Specification agents should give implementers the exact functional transforms
+the simulation consumes. Include position and rotation throughout an action,
+including ordered samples by phase, fractional phase, event or tick as needed.
+This applies to moving and stationary points, their contributing parents and
+transitions. Implementation agents may use these values directly to implement
+and verify behavior. Averages, ranges and hashes are useful diagnostics.
+Do not substitute them for available exact values.
+
+Use the [measurement and handoff procedure](changes/2026-12-28-simulation-attachments.md).
+Keep original game code, raw assets and unscreened captures separate under
+the role boundaries above. Scope a limitation to the reason it actually
+applies. Record missing measurements as open tasks for specification agents.
+
 ## Acceptance criteria
 
 The following requirements refine S1 through S6 in [revision 2](SPEC.md#acceptance-and-falsification). All six must hold for full compatibility. Use the [project status table](../README.md#project-status) for the current evidence.

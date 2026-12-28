@@ -15,6 +15,13 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-72](reproduction/sim-72.md) applies [V2](v2/README.md) to
+[four moving attachments](changes/2026-12-28-moving-attachments.md).
+See the [measurement index](v2/evidence.md) for exact control
+values, live observations and open coverage. The new
+[measurement scope](changes/2026-12-28-simulation-attachments.md)
+preserves earlier recipes for reproducing their editions.
+
 [Sim-71](reproduction/sim-71.md) restores the [amphibious supports](changes/2026-12-28-waterline.md).
 The first sinking effect now takes the same branch. All nine
 native checks agree, including the three that differed after

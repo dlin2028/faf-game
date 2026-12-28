@@ -1,0 +1,5 @@
+unit	slot	path	differing_endpoint_slots	active	exact_xyz	inactive_matches	interpolated	matches_wrong_order	matches_rounded_frame	peak_error
+uel0301	19	0[TR]>3[TR]>19[-]	-	39	39	13	39	0	0	0
+ual0401	5	0[TR]>2[TR]>5[TR]	-	41	41	11	41	0	0	0
+url0001	7	0[TR]>2[TR]>7[T]	-	46	46	6	46	0	0	0
+url0402	35	0[TR]>1[T]>10[TR]>35[TR]	0,1,10,35	47	0	0	47	0	0	0.00011659814236128179
