@@ -259,6 +259,10 @@ const linkedParents = new Map([
   ['xsl0001', [-1,0,0,1,0,2,3,3,3,4,0,7,8,0,0,7,8,0,0,3,11,12,5,0,9]],
   ['xss0304', [-1,0,0,0,3,0,0,0,0,0,0,1,2,4,4]],
   ['urs0304', [-1,0,0,0,0,0,0,0]],
+  ['xes0102', [-1,0,0,0,0,0]],
+  ['xas0204', [-1,0,0,0,0,0,0,0,0]],
+  ['xrs0204', [-1,0,0,0,0,0,0,0]],
+  ['ueb4302', [-1,0,0,0,0]],
   ['urb0304', [-1,0,0,0,0,0,2,2,0,0,3,3,0,0,4,4,0,0,0,0,0,0,0,0,0,6,7,10,11,14,15]],
   ['ues0203', [-1,0,0,2,3,3,0,0,0,0,0,0,3]],
   ['uaa0310', [-1,0,0,0,0,0,0,1,2,3,4,5,6,0,0,0,0,0,0,0,0,0,0,0,7,8,8,8,9,10,11,11,11,12]],
@@ -317,6 +321,18 @@ const linkedSelectors = new Map([
     11:'Right_Turret_Muzzle', 12:'Left_Turret_Muzzle',
     13:'Front_Turret_Muzzle01', 14:'Front_Turret_Muzzle02',
   }],
+  ['xes0102', {
+    1:'Anti_Torpedo_Right', 2:'Projectile01', 3:'Lug3', 4:'Lug4', 5:'Anti_Torpedo_Left',
+  }],
+  ['xas0204', {
+    1:'Lug1', 2:'Projectile_Front_Right', 3:'Projectile_Front_Left', 4:'Lug4',
+    5:'Projectile_Right_Center01', 6:'Projectile_Left_Center01', 7:'Exhaust_Right', 8:'Exhaust_Left',
+  }],
+  ['xrs0204', {
+    1:'Torpedo_Muzzle03', 2:'Flare_Muzzle01', 3:'Flare_Muzzle02', 4:'Lug4',
+    5:'Flare_Muzzle04', 6:'Torpedo_Muzzle01', 7:'Torpedo_Muzzle02',
+  }],
+  ['ueb4302', { 1:'Lug1', 2:'Lug2', 3:'Floatation', 4:'Turret_Muzzle01' }],
   ['urs0304', {
     1:'Projectile_Front_Left', 2:'Projectile_Front_Right', 3:'Projectile_Left',
     4:'Projectile_Right', 5:'Projectile_Center', 6:'Exhaust_Right', 7:'Exhaust_Left',

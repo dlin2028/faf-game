@@ -191,6 +191,7 @@ const d11Sizes = new Map([
   ['sim-41', 2667616273],
   ['sim-42', 2667616293],
   ['sim-43', 2667622125],
+  ['sim-44', 2667622257],
 ])
 
 export function expectedProviderBytes(edition) {
@@ -327,7 +328,7 @@ async function plan(root, options) {
   const [meshes, clips] = overlay(read(root, 'forms/meshes.jsonl'), read(root, 'forms/clips.jsonl'),
     read(root, 'forms/' + models + '/changes.jsonl'))
   assert.equal(meshes.length, 1436)
-  const expanded = edition === 'sim-43'
+  const expanded = edition === 'sim-43' || edition === 'sim-44'
   assert.equal(clips.length, expanded ? 267 : 266)
   assert.equal(clips.some(line => JSON.parse(line).path === '/units/xss0304/xss0304_aopen.sca'), expanded)
   for (const [lines, encode, type] of [[meshes, encodeMesh, 'meshes'], [clips, encodeClip, 'clips']]) {

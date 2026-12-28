@@ -58,7 +58,7 @@ export const expected = {
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
 export function hasNavalTargets(name) {
-  return name === 'sim-43'
+  return name === 'sim-43' || name === 'sim-44'
 }
 
 export function clipTables(name) {
@@ -68,7 +68,7 @@ export function clipTables(name) {
 }
 
 export function hasCreationBindings(name) {
-  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43'].includes(name)
+  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44'].includes(name)
 }
 
 export function profile(name = 'sim-32') {
@@ -95,7 +95,7 @@ export function profile(name = 'sim-32') {
       sha256: '2aad5b3ff654fad4fe65f3c674f1530d8c8737c9c3b51eba4bf7c1e96e782769',
     }
   }
-  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42 or sim-43')
+  throw new Error('Expected sim-32, sim-33, sim-34, sim-35, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43 or sim-44')
 }
 
 export function selection(input) {

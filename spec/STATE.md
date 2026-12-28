@@ -36,8 +36,10 @@ carrier cases. [Sim-42](reproduction/sim-42.md) brings the commander
 group from eight to thirteen exact recordings and fixes the oblique
 gate's 138 differing projectile updates. [Sim-43](reproduction/sim-43.md)
 corrects six submarine replays, including the first shot against an
-airborne carrier. All 19 carrier controls still agree. Keep the
-sim-42 trees. T114 retains 217 differing
+airborne carrier. All 19 carrier controls still agree. [Sim-44](reproduction/sim-44.md)
+restores seven more matching recordings with three torpedo craft and
+a working UEB4302 interceptor. The empty control stays exact. Keep
+the sim-42 trees. T114 retains 217 differing
 entries starting at beat 12. T03 and T07 still diverge at 62 and
 end early. The T04 techcheat input still diverges at 399.
 Use the [declared inputs](reference/runtime-inputs.tsv)

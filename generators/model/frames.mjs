@@ -7,6 +7,7 @@ import { escorts, submarines, checkSubmarine } from './escorts.mjs'
 import { flightWeapons, targetedCarrier } from './flight.mjs'
 import { gateLaunch } from './gate.mjs'
 import { commanders } from './commanders.mjs'
+import { defenses, checkDefense } from './defense.mjs'
 
 const round = Math.fround
 const identity = [1,0,0,0]
@@ -141,6 +142,7 @@ const layouts = new Map([
   ...commanders,
   ['urb0304',gateLaunch],
   ...submarines,
+  ...defenses,
   ['xes0307', [destroyer, [-1,0,0,0,1,2,3,0,0,0,0,0,0,0,4,4,5,6,6]]],
   ['ual0401', [headBeam, [-1,0,0,0,1,2,2,0,0,2,3,0,6,9,0,0,0,5,5,4,12,0,13,0,10]]],
   ['url0402', [centerBeam, [-1,0,0,0,0,0,0,0,0,0,1,2,3,0,0,0,0,0,0,0,13,14,15,16,17,18,11,11,12,12,0,0,0,0,0,10,11,12,20,21,22,23,24,25]]],
@@ -201,6 +203,9 @@ export function attachments(design, edition = 'sim-38') {
   if (flightWeapons.has(id) && !usesFlightWeapons(edition)) return design
   const commander = commanders.has(id)
   if ((id === 'urb0304' || commander) && !usesCommanderWeapons(edition)) return design
+  const defense = defenses.has(id)
+  if (defense && edition !== 'sim-44') return design
+  if (defense) checkDefense(design)
   const submarine = submarines.has(id)
   if (submarine && !hasNavalTargets(edition)) return design
   const frames = controlFrames(id,edition)
@@ -229,7 +234,7 @@ export function attachments(design, edition = 'sim-38') {
     const bone = { ...original, ...placed }
     if (id === 'ues0302' && [7,9,38,39,40].includes(bone.i))
       reparent(bone,bones[bone.i === 9 || bone.i === 40 ? 2 : 1])
-    if ((id === 'urb0304' || submarine) && !placed) reparent(bone,bones[0])
+    if ((id === 'urb0304' || submarine || defense) && !placed) reparent(bone,bones[0])
     if (commander && !placed && frames.has(bone.parent)) {
       bone.rotation = pitch(original.pitch ?? 0)
       reparent(bone,bones[bone.parent])
@@ -253,6 +258,7 @@ export function checkFrames({ id, path, bones, edition }, count) {
     throw Error('Unapproved attachment layout')
   const slots = controlFrames(id,edition)
   if (submarines.has(id)) checkSubmarine({id,bones},slots,true)
+  if (defenses.has(id)) checkDefense({id,bones},slots)
   if (id === 'uaa0310') checkBerths(bones)
   for (const [i,b] of bones.entries()) {
     const spec = slots.get(i)

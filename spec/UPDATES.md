@@ -1,6 +1,6 @@
 # Implementation handoff after revision 2
 
-This addendum records the playable private provider and the acceptance evidence as of 27 December 2026. Keep the [revision 2 baseline](SPEC.md) intact. Use the more specific instructions below for later observations. Use the [current goal and acceptance criteria](GOAL.md). The [FAF 3840 scope change](changes/2026-12-26-faf-3840.md) retires experiments with the separate retail client.
+This addendum records the playable private provider and the acceptance evidence as of 28 December 2026. Keep the [revision 2 baseline](SPEC.md) intact. Use the more specific instructions below for later observations. Use the [current goal and acceptance criteria](GOAL.md). The [FAF 3840 scope change](changes/2026-12-26-faf-3840.md) retires experiments with the separate retail client.
 
 **The data for the independent game can be reconstructed without the original installation. A developer still cannot reproduce all FAF 3840 behavior from these observations.** The [reconstruction](reproduction/README.md) produced all 6,276 files of the sim-24 provider. With 191 separately supplied runtime inputs it ran two recorded scenarios, and the two implementations exchanged four recordings. The [sim-30](reproduction/current.md), [sim-31](reproduction/sim-31.md) and [sim-32](reproduction/sim-32.md) rebuilds each reproduced all 6,276 files and verified an installation with the same 191 external inputs. Keep each result tied to its tested build. A replay difference identifies a missing behavior without necessarily explaining how to implement it.
 
@@ -14,6 +14,11 @@ measures 54 sim-32 games. [T100](reference/fixtures/T100/findings.md)
 counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
+
+[Sim-44](reproduction/sim-44.md) adds [torpedo and interceptor ports](changes/2026-12-28-torpedo-defense.md)
+and the deployed [strategic defense outlet](changes/2026-12-28-strategic-defense.md).
+Apply these four model changes on top of sim-43. Preserve the door
+action, the retained wakes and exhausts, and the genuine absent names.
 
 [Sim-43](reproduction/sim-43.md) restores both layers of
 [cruise fire](changes/2026-12-27-cruise-rack.md) and the

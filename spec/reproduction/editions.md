@@ -92,3 +92,7 @@ after sim-41. Follow the [sim-42 installation procedure](sim-42.md#install).
 For submarine weapons and carrier targeting use `--edition sim-43`.
 Apply [three replacements and one new action](sim-43-changes.tsv)
 after sim-42. Follow the [sim-43 installation procedure](sim-43.md#install).
+
+For torpedo and strategic defense use `--edition sim-44`.
+Apply [four model replacements](sim-44-changes.tsv) after sim-43.
+Keep its opening action and [verify the installation](sim-44.md#install).
