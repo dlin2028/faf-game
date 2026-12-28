@@ -15,6 +15,11 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-68](reproduction/sim-68.md) changes [URL0402's fall](changes/2026-12-28-plume-origins.md).
+A forward skid moves the four later plume launches. The last
+differing state moves from 101 to 97 and check 100 agrees.
+The test gains 35 ordered matches and loses seven.
+
 [Sim-67](reproduction/sim-67.md) uses [bounded travel](changes/2026-12-28-passenger-travel.md)
 on five passengers. UEL0301 matches all 421 states. The ten
 boarding tests recover 1,514 states and 32 checks. URL0001

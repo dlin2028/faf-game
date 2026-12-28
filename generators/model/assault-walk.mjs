@@ -1,4 +1,5 @@
 import rigs from '../../spec/inventory/experimental-frames.json' with { type: 'json' }
+import { hasForwardFall } from '../../spec/inventory/edition.mjs'
 import { checkFrames } from './frames.mjs'
 import { add, bend, footTravel, mul, sampleJoints, skeleton, sub, unit } from './joints.mjs'
 
@@ -108,24 +109,45 @@ function kneel(j,legs,t) {
   }
 }
 
+function slide(j,legs,t) {
+  const push = ease((t-.24)/.2)
+  const rise = ease(t/.1)
+  const drop = ease((t-.17)/.24)
+  const recoil = rise-push
+  const yaw = 8*push-2.8*recoil
+  const x = .14*push-.014*recoil
+  const z = 2.54*push-.014*recoil
+  j.offset(0,[yaw,19*push-14.5*recoil,4*(recoil-push)],[x,.34*rise-1.11*drop,z])
+  j.offset(1,[.0148,-.0001,.0191])
+  slip(j,legs,push,yaw,x,z,.012)
+}
+
 function settle(j,legs,t) {
   const drop = ease((t-.05)/.47)
   const roll = ease(t/.63)
   j.offset(0,[2*drop,5*roll,-3*drop],[.04*roll,.005-.68*drop,.012+.09*roll])
   j.offset(1,level,[0,0,.002])
+  slip(j,legs,drop,0,0,0,.006)
+}
+
+function slip(j,legs,push,yaw,x,z,clearance) {
   alignGuns(j)
+  const angle = yaw*Math.PI/180
+  const c = Math.cos(angle)
+  const s = Math.sin(angle)
+  const swivel = ([a,b,d]) => [a*c+d*s,b,d*c-a*s]
   for (const [hip,knee,ankle,toe] of legs) {
     const start = j.current(hip).p
     const pad = j.rest(toe)
-    const [x,y,z] = sub(pad,j.rest(ankle))
-    const out = unit([x,0,z])
+    const [u,v,w] = sub(pad,j.rest(ankle))
+    const out = unit(swivel([u,0,w]))
     const span = j.span(toe)
-    const lean = Math.acos(-y/span)+.04+.55*drop
-    const tip = add(pad,mul(out,.25*drop))
-    tip[1] = .006
+    const lean = Math.acos(-v/span)+.04+.55*push
+    const tip = add(add(swivel(pad),[x,0,z]),mul(out,.25*push))
+    tip[1] = clearance
     const end = sub(add(tip,[0,span*Math.cos(lean),0]),mul(out,span*Math.sin(lean)))
-    const pole = sub(j.rest(knee),j.rest(hip))
-    if (pad[2] > 1) pole[0] += Math.sign(x)*(.15+.65*drop)
+    const pole = swivel(sub(j.rest(knee),j.rest(hip)))
+    if (pad[2] > 1) pole[0] += Math.sign(u)*(.15+.65*push)
     const pivot = bend(start,end,j.span(knee),j.span(ankle),pole)
     j.aim(hip,knee,start,pivot)
     j.aim(knee,ankle,pivot,end)
@@ -141,7 +163,8 @@ function animate(design,path,frames,duration,loop) {
   if (path !== '/units/'+id+'/'+id+'_'+clip+'.sca' || frames !== intervals+1 ||
       duration !== Math.fround(intervals/30)) throw Error('Invalid experimental walk or fall on '+id)
   checkFrames(design,slots)
-  const pose = id === 'ual0401' ? (loop ? tractor : kneel) : (loop ? bolter : settle)
+  const fall = hasForwardFall(design.edition) ? slide : settle
+  const pose = id === 'ual0401' ? (loop ? tractor : kneel) : (loop ? bolter : fall)
   return sampleJoints(bones,t => {
     const j = skeleton(bones,scale)
     pose(j,legs,loop ? t*2*Math.PI : t)

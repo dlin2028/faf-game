@@ -113,6 +113,9 @@ boarding limits. Three states differ during pickup, down from
 [Sim-67](reproduction/sim-67.md) corrects five other passenger
 lifts. UEL0301 agrees throughout. Thirty-one of 42 rides are
 exact. The ten boarding tests regain 1,681 ordered entries.
+[Sim-68](reproduction/sim-68.md) moves URL0402 through its
+collapse. The destruction test regains four states and
+check 100. All four late plumes still differ.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

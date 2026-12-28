@@ -179,3 +179,6 @@ after sim-65. Follow the [sim-66 installation procedure](sim-66.md#install).
 
 For passenger travel apply [nine replacements](sim-67-changes.tsv)
 after sim-66. Follow the [sim-67 installation procedure](sim-67.md#install).
+
+For the URL0402 fall apply [one replacement](sim-68-changes.tsv)
+after sim-67. Follow the [sim-68 installation procedure](sim-68.md#install).

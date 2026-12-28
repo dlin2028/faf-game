@@ -47,6 +47,7 @@ const referenceTravel = {
 }
 
 const current = selected('sim-53')
+const fallBuild = selected('sim-68')
 const absent = { ual0401:'Right_Arm_Muzzle', url0402:'Exhaust04' }
 
 for (const [id,spec] of Object.entries(rigs)) {
@@ -134,41 +135,62 @@ for (const [id,spec] of Object.entries(rigs)) {
     assert.ok(Math.min(...support) >= legs.length/2)
   })
 
-  test(id+' falls once on the active controls without moving joints away from their parents', () => {
-    const {frames,duration,motion} = current.get(prefix+spec.fall+'.sca')
-    const n = spec.fallIntervals
-    assert.equal(frames,n+1)
-    assert.equal(duration,Math.fround(n/30))
-    assert.deepEqual(motion.map(row => row.name),bindings.map(i => bones[i].name))
-    const tracks = motion.map(({name,sample}) =>
-      [name,Array.from({length:frames},(_,i) => sample(i/n))])
-    const poses = decoded({frames,duration,tracks})
-    assert.ok(encodeClip({frames,duration,tracks}).equals(writeSCA(frames,duration,motion)))
-    const root = poses.get(bones[0].name)
-    assert.ok(Math.abs(root[0][1]-bones[0].local[1])*scale < .05)
-    assert.ok(root.at(-1)[1] < root[0][1]-.5/scale)
-    const skin = new Map()
-    for (let i=0;i<vertices.length;i+=17) {
-      const slot = vertices[i+16]
-      if (!skin.has(slot)) skin.set(slot,[])
-      skin.get(slot).push(...vertices.slice(i,i+17))
-    }
-    for (const [slot,points] of skin) {
-      const bind = at(slot,-1)
-      for (let t=0;t<frames;t++) {
-        const pose = playback(joints,poses,slot,scale,t)
-        assert.ok(skinFloor(points,slot,bind,pose,scale) > 0,'ground '+slot+' at '+t)
+  for (const [edition,action] of [['sim-53',current],['sim-68',fallBuild]]) {
+    test(edition+' '+id+' falls once on the active controls without moving joints away from their parents', () => {
+      const model = action.get(design.path)
+      if (model.design !== design) {
+        const other = surface(model.design,model.lod,model.count)
+        assert.ok(writeSCM(model.design,other,model.count).equals(writeSCM(design,surfaceData,count)))
       }
-    }
-    for (const leg of legs) {
-      for (const slot of leg.slice(0,3)) {
-        const bone = bones[slot]
-        for (const key of poses.get(bone.name))
-          assert.deepEqual(key.slice(0,3),bone.local)
+      const {frames,duration,motion} = action.get(prefix+spec.fall+'.sca')
+      const n = spec.fallIntervals
+      assert.equal(frames,n+1)
+      assert.equal(duration,Math.fround(n/30))
+      assert.deepEqual(motion.map(row => row.name),bindings.map(i => bones[i].name))
+      const tracks = motion.map(({name,sample}) =>
+        [name,Array.from({length:frames},(_,i) => sample(i/n))])
+      const poses = decoded({frames,duration,tracks})
+      assert.ok(encodeClip({frames,duration,tracks}).equals(writeSCA(frames,duration,motion)))
+      const root = poses.get(bones[0].name)
+      assert.ok(Math.abs(root[0][1]-bones[0].local[1])*scale < .05)
+      assert.ok(root.at(-1)[1] < root[0][1]-.5/scale)
+      const skid = edition === 'sim-68' && id === 'url0402'
+      if (skid) {
+        const [x,y,z] = [0,1,2].map(i => root.map(row => (row[i]-bones[0].local[i])*scale))
+        const mean = values => values.reduce((a,b) => a+b,0)/values.length
+        assert.ok(Math.abs(mean(x)-.096612) < .01)
+        assert.ok(Math.abs(mean(y)+.480707) < .02)
+        assert.ok(Math.abs(mean(z)-1.652771) < .02)
+        assert.ok(Math.max(...y) > .33 && Math.min(...y) < -.76)
+        assert.ok(Math.max(...z)-Math.min(...z) > 2.54)
+        assert.ok(!poses.has(bones[29].name))
+        for (const i of [7,9,4,29]) assert.equal(bones[i].parent,0)
       }
-      if (id === 'url0402') assert.ok(!poses.has(bones[leg.at(-1)].name))
-    }
-  })
+      const skin = new Map()
+      for (let i=0;i<vertices.length;i+=17) {
+        const slot = vertices[i+16]
+        if (!skin.has(slot)) skin.set(slot,[])
+        skin.get(slot).push(...vertices.slice(i,i+17))
+      }
+      const steps = skid ? 4 : 1
+      for (let k=0;k<=n*steps;k++) {
+        const t = k/steps
+        const sample = k%steps ? between(poses,t) : poses
+        for (const [slot,points] of skin) {
+          const pose = playback(joints,sample,slot,scale,k%steps ? 0 : t)
+          assert.ok(skinFloor(points,slot,at(slot,-1),pose,scale) > (skid ? .01 : 0),'ground '+slot+' at '+t)
+        }
+      }
+      for (const leg of legs) {
+        for (const slot of leg.slice(0,3)) {
+          const bone = bones[slot]
+          for (const key of poses.get(bone.name))
+            assert.deepEqual(key.slice(0,3),bone.local)
+        }
+        if (id === 'url0402') assert.ok(!poses.has(bones[leg.at(-1)].name))
+      }
+    })
+  }
 
   if (id === 'ual0401') test('the independent Aeon channels retain both active names', () => {
     for (const slot of [7,8]) {
