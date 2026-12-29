@@ -1,0 +1,3 @@
+tick	actor	selector	target	muzzleXYZ	projectile	birthXYZ_WXYZ	velocity	agreedEventRows
+262	6	Turret_Muzzle	1048577	434e5166 41eb7eae 42bff75f	268435457	434e5166 41eb7eae 42bff75f 3f1a548a bec61ea4 bf15fabd bec20682	00000000 00000000 00000000	17
+342	6	Turret_Muzzle	1048577	434e6a3a 41ebd5ff 42bff624	268435458	434e6a3a 41ebd5ff 42bff624 3f19a48a bec768f6 bf163e3a bec21205	00000000 00000000 00000000	17

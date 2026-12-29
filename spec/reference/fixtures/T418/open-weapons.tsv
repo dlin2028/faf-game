@@ -1,0 +1,11 @@
+actor	ordinary	probe	spawn	heading	dx	dz	route	modelRead	neutral	live	ordered	calls	intended	other	unknown	births	intendedBirths	unresolved	lowerHealth	lost	points	unequal	firing
+uab2303	fire-indirect-uab2303-a	fire-indirect-uab2303-p	25	-83	-64	-2	0>1>4>5>6>11	1	1	1	1	2	2	0	0	2	2	0	0	0	78	0	matched
+ual0111	fire-indirect-ual0111-a	fire-indirect-ual0111-p	21	-91	-27	3	0>7>8	1	1	1	1	6	6	0	0	6	6	0	1	0	63	0	matched
+ual0304	fire-indirect-ual0304-a	fire-indirect-ual0304-p	26	-90	-41	1	0>1>2>6	1	1	1	1	3	3	0	0	3	3	0	1	0	60	0	matched
+ueb2302	fire-indirect-ueb2302-a	fire-indirect-ueb2302-p	25	-100	-166	-3	0>1>2>3>4>5	1	1	1	1	2	2	0	0	2	2	0	0	1	78	0	matched
+ueb2303	fire-indirect-ueb2303-a	fire-indirect-ueb2303-p	26	-76	-64	0	0>1>2>3>6	1	1	1	1	2	2	0	0	2	2	0	0	0	65	0	matched
+ueb2401	fire-indirect-ueb2401-a	fire-indirect-ueb2401-p	23	-79	-166	4	0>1>2>4>5>10	1	1	1	1	2	2	0	0	2	2	0	0	1	78	0	matched
+uel0103	fire-indirect-uel0103-a	fire-indirect-uel0103-p	24	-96	-18	4	0>1>2>3>7	1	1	1	1	7	7	0	0	7	7	0	1	0	115	0	matched
+uel0111	fire-indirect-uel0111-a	fire-indirect-uel0111-p	21	-102	-27	-3	0>1>7	1	1	1	1	12	12	0	0	12	12	0	1	0	99	0	matched
+urb2302	fire-indirect-urb2302-a	fire-indirect-urb2302-p	23	-78	-166	0	0>1>2>4	1	1	1	1	4	4	0	0	4	4	0	0	1	68	0	matched
+urb2303	fire-indirect-urb2303-a	fire-indirect-urb2303-p	26	-103	-64	1	0>1>2>3>4	1	1	1	1	2	2	0	0	2	2	0	0	0	65	0	matched

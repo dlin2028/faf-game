@@ -17,6 +17,7 @@ import { barrier, barrierFamilies } from './barrier.mjs'
 import { arms, armsCases } from './arms.mjs'
 import { airTargets, airUpgrade, airReturn } from './air-targets.mjs'
 import { fire, fireCases } from './fire.mjs'
+import { indirectFamilies } from './indirect.mjs'
 import { sink, sinkCases } from './sink.mjs'
 import { injury, injuryCases } from './injury.mjs'
 import { service, serviceCases, engineerFamilies } from './service.mjs'
@@ -32,7 +33,7 @@ export const standard = [...first, ...rideCases, ...worksCases]
 const generators = { dock, crash, walk, crossings, ride, works, industry, barrier, arms, sink, shield, service, injury, fire, enhancement, sonar }
 const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
-Object.assign(families,engineerFamilies)
+Object.assign(families,engineerFamilies,indirectFamilies)
 
 export function familyCases(name) {
   if (name==='airTargets' || name==='airPilot' || name==='airRest') {

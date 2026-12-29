@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { table } from './tables.mjs'
+import { indirectSupport } from './indirect.mjs'
 
 const pilot=['uel0106','url0107','ual0106','uel0202','xsl0202','uel0303','url0202','xsb2101']
 export const fireCases=[false,true].map(probe=>({
@@ -50,7 +51,7 @@ export function fireActor(id) {
 
 // T342 seeded cases and their isolated reductions use the runtime inventory.
 // T338 has a frozen script and event schema.
-export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
+export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|indirect-[a-z0-9]+|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
 
 export function fire({id,actors,air=false,nanite,revisit,field='flat',probe=false,start=20,cap=200,health=[start+1,50,100,150,cap-2]}={}) {
   assert.equal(field,'flat')
@@ -77,6 +78,7 @@ export function fire({id,actors,air=false,nanite,revisit,field='flat',probe=fals
     Number.isSafeInteger(t) && t>(i?health[i-1]:start) && t<cap-1))
   assert(Array.isArray(actors) && actors.length>0 && actors.length<=8)
   assert.equal(new Set(actors.map(a=>a.id)).size,actors.length,'duplicate fire actor')
+  const support=indirectSupport({id,actors,probe,start,cap,health})
   const sites=new Set(['24,124','32,32','224,32'])
   const radii=new Map()
   function site(x,z) {
@@ -85,6 +87,7 @@ export function fire({id,actors,air=false,nanite,revisit,field='flat',probe=fals
     assert(!sites.has(key),'overlapping fire sites')
     sites.add(key)
   }
+  if(support) for(const s of support)site(s.x,s.z)
   const ordered=actors.map(({id,x,z,dx=6,dz=8,heading=0,route,mounts})=>{
     assert([x,z,dx,dz,heading].every(Number.isFinite) && Math.abs(heading)<=360)
     site(x,z)
@@ -109,13 +112,16 @@ export function fire({id,actors,air=false,nanite,revisit,field='flat',probe=fals
   })
   for(const a of ordered) {
     const radius=radii.get(a.id)
-    assert(Math.hypot(a.x-224,a.z-32)>radius,'commander in range')
+    const distance=Math.hypot(a.x-224,a.z-32)
+    const belowMinimum=support && a.mounts.every(m=>distance<m.min)
+    assert(distance>radius || belowMinimum,'commander in range')
     for(const b of ordered)if(a!==b) {
       const dx=air ? Math.max(0,Math.abs(a.x-b.x)-Math.abs(b.dx)) : a.x-b.x-b.dx
       assert(Math.hypot(dx,a.z-b.z-b.dz)>radius,'another target in range')
     }
   }
   const plan={kind:'fire',field,probe,start,cap,health:[...health],actors:ordered,enemy:air?'uea0107':'xel0305',power:'urb1201',...(air?{air}: {})}
+  if(support)plan.support=support
   if(repeat) plan.revisit=repeat
   if(upgrade) Object.assign(plan,{nanite,work:[15,25,100,540,580,629,680]})
   return {plan,script:scenario(plan,runtimeMounts(id))}
@@ -185,7 +191,7 @@ local function bind(row,index)
 end`
 }
 
-function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit},runtime) {
+function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit,support},runtime) {
   const bindings=runtime?`local live=row.actor:GetWeaponCount()
         mark('runtime',row.id,live)
         for index=1,live do bind(row,index) end
@@ -222,7 +228,8 @@ local function run()
     local rows={
 ${rows.join('\n')}
     }
-    place('${power}',1,24,124,0,1,'1')
+    place('${power}',1,24,124,0,1,'1')${support?support.map(s=>`
+    place('${s.id}',1,${s.x},${s.z},0,1,'1')`).join(''):''}
     for _,row in ipairs(rows) do
         row.actor=place(row.key,1,row.x,row.z,row.qy,row.w,'2')
         row.id=row.actor:GetEntityId()${probe?`

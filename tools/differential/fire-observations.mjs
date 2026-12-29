@@ -70,6 +70,7 @@ export function inspectFire(job,rows) {
     return {entity,hp}
   }
   spawn(5,job.power,1,24,124,0,1)
+  for (const {id,x,z} of job.support??[])spawn(5,id,1,x,z,0,1)
   for(const [index,actor] of actors.entries()) {
     const {id,x,z,heading}=actor
     const {entity}=spawn(5,id,1,x,z,heading,2)
