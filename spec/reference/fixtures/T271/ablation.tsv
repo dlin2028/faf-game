@@ -1,0 +1,11 @@
+variant	order	samples	rootExact	turretExact	barrelExact	muzzleExact	releaseXYZExactOfTwo
+reference	FW	21	21	21	21	21	2
+reference	WF	21	0	0	0	0	0
+reference	W	21	0	0	0	0	0
+reference	F	21	0	0	0	0	0
+reference	none	21	0	0	0	0	0
+reference	minus0	21	0	0	0	0	0
+reference	minus3	21	21	20	20	20	2
+reference	minus6	21	21	21	21	21	2
+reference	minus9	21	21	21	21	17	2
+berth2	W	21	21	21	21	21	2

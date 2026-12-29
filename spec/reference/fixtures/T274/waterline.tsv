@@ -1,0 +1,3 @@
+variant	savedTick	id	unit	surface	loop	slot	selectedY	depth	offsetY	jitterX	jitterY	jitterZ	baseScale	scale	delay	worldY	branch	cursor
+reference	9175	0070006c	xss0103	418c0000	3e99999a	40e00000	418b74a2	3d8b5e00	3d8b5e00	3ee2a844	bec823bf	3d1a7085	3f000000	3ee038a8	3ee8f5fc	17.431949615478516	submerged	337
+pilot	9175	0070006c	xss0103	418c0000	3e99999a	40e00000	41933524	bf66a480	bf66a480	3ee2a844	bec823bf	3d1a7085	3f000000	3ee038a8	3ecf5003	18.40094757080078	above	334

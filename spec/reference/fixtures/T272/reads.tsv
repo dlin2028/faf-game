@@ -1,0 +1,3 @@
+variant	id	state	clip	surface	iteration	slot	worldY	toSurface	offsetXYZ	sizeFactor	scale	lifetimeDraw	waitSeconds	cursor
+reference	0070003e	13533	/units/xss0103/xss0103_adeath03.sca	418c0000	0	5	418bf3ed	3bc13000	3e704828 beb194fe be211f18	3f000000	3ec31d56	1	3f20d75e	97
+pilot	0070003e	13533	/units/xss0103/xss0103_adeath03.sca	418c0000	0	5	4191761e	bf2ec3c0	3e704828 beb194fe be211f18	3f000000	3ec31d56	0	3f0ad156	98

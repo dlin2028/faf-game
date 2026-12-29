@@ -178,6 +178,8 @@ compares both providers over 54 long AI recordings on
 independent fields. Historical checks still disagree.
 [Sim-87](reproduction/sim-87.md) adds the [attachment audit](v2/attachments/README.md),
 including all 675 IDs and all 273 observed action paths.
+[Sim-88](reproduction/sim-88.md) restores carrier and rider controls,
+post-transport firing poses, builder aim and numeric sinking points.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

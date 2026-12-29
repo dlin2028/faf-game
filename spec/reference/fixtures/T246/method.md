@@ -70,7 +70,24 @@ including 11,246 reference mismatches, separately from the
 comparison between current readers. Neither agreement class
 certifies a historical writer or an unmodified peer.
 
-[Sim-85](sim-85.tsv) is the baseline. [Sim-86](sim-86.tsv)
-and [sim-87](sim-87.tsv) repeat the full set. Use the ordinary runs here. Keep all
+[Sim-85](sim-85.tsv) is the baseline. [Sim-86](sim-86.tsv),
+[sim-87](sim-87.tsv) and [sim-88](sim-88.tsv) repeat the full set.
+Use the ordinary runs here. Keep all
 probe overlays, edited prefixes and instrumented runs out of
 those comparisons.
+
+### Army events across unfinished games
+
+The `results`, `sameResult` and `sameBeatAndResult` columns use
+the reader's final player table. This table is empty until game end.
+The `sameEvents` column compares the full sequence even when the
+player table is empty. Use the separate event counts for
+[sim-85](events-85.tsv), [sim-86](events-86.tsv),
+[sim-87](events-87.tsv) and [sim-88](events-88.tsv) to check
+individual armies in games that run out of input. In each arm
+keep the last event per army index. Count distinct reference
+and observed armies, extra observed indices, equal results for
+the same index and equal results with the same beat. Missing
+events cannot match. All 165 reference events have distinct
+case and army pairs. Keep the earlier player totals for
+reproducing those comparisons.

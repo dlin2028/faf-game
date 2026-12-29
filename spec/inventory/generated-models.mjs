@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasContactActions } from './edition.mjs'
+import { hasBoardingActions, hasContactActions } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -128,6 +128,13 @@ const signedChannels = new Map([
   ['/units/url0309/url0309_awheels.sca', ['Lug2','252ef2a97d605b25d02922b2fad1c11cad336bf02f4f7c8647be29025e5b7b0a']],
 ])
 
+// T272 records four root crossings on two sinking actions. Earlier
+// editions have their own positive-dot controls at these same paths.
+const sinkingRoots = new Map([
+  ['/units/xss0103/xss0103_adeath01.sca', ['XSS0103','63c00d1fbb477acddd86566cc0fb57d33f2e014a9b5395ec3dd1a753b16a0f92']],
+  ['/units/xss0103/xss0103_adeath02.sca', ['XSS0103','6b529bafd77e46eb3a47c156da957cf6d7f1981151d82751b7203b1c11cde0c6']],
+])
+
 export function checkSca(entry, b, edition) {
   check(b.length >= 32 && b.toString('latin1', 0, 4) === 'ANIM', 'SCA signature or short header')
   const u = p => b.readUInt32LE(p)
@@ -142,7 +149,8 @@ export function checkSca(entry, b, edition) {
   const end = A + 28 + F*stride
   check(Number.isSafeInteger(end) && end <= b.length, 'short SCA sections')
   const { names } = readNames(b, start, A, T)
-  const signed = hasContactActions(edition) && signedChannels.get(entry.vpath)
+  const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
+    (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const track = signed ? names.indexOf(signed[0]) : -1
   if (signed) {
     check(track >= 0, 'missing signed rotation track')

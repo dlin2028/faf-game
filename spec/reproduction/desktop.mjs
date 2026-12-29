@@ -542,6 +542,12 @@ const providers = new Map([
       'content/units/url0309/url0309_awheels.sca',
     ],
   }],
+  ['sim-88', {
+    parent: 'sim-87', bytes: 2671510333,
+    ledger: '42c2ea0d34a7c638c3328acfa6c3a578b33bb75a4de3d0e8a0dfaef24959f715',
+    manifest: '5246c3ce1cc43151cdd407587e68ebf876a559f5eed32bb0c4acc3b89e8d9f7a',
+    changes: 'e82980026cd71208d2f3b7bb9df5ad6a83811d4d5919756330e0a1045aa939de',
+  }],
 ])
 
 export function desktopArguments(values) {

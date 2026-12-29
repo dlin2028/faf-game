@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { contactMotion } from './model/contact-actions.mjs'
+import { boardingAction, contactMotion } from './model/contact-actions.mjs'
 import { hasImpactFrames, hasExtendedWalk, hasWaterline, meshTables, clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
@@ -131,6 +131,10 @@ function observations(reference, files) {
 }
 
 export function* designs(reference, edition = 'sim-32') {
+  for (const record of plannedDesigns(reference,edition)) yield boardingAction(record,edition)
+}
+
+function* plannedDesigns(reference,edition) {
   if (!isAbsolute(reference)) throw TypeError('An absolute reference directory is required')
   profile(edition)
   const files = limits(reference, '.scm', ...meshTables(edition))

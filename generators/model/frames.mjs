@@ -1,4 +1,4 @@
-import { contactLayout, hasContactModel } from './contact-actions.mjs'
+import { boardingLayout, contactLayout, hasBoardingModel, hasContactModel } from './contact-actions.mjs'
 import { impactLayout } from './impact-frames.mjs'
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
 import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
@@ -200,7 +200,7 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
-  return contactLayout(id,edition,baseLayout(id,edition))
+  return boardingLayout(id,edition,contactLayout(id,edition,baseLayout(id,edition)))
 }
 
 function baseLayout(id,edition) {
@@ -235,7 +235,10 @@ function baseLayout(id,edition) {
 }
 
 export function controlFrames(id,edition) {
-  const [configure, parents] = definition(id,edition)
+  return resolveFrames(id,edition,definition(id,edition))
+}
+
+function resolveFrames(id,edition,[configure,parents]) {
   const frames = new Map()
   const set = (slot, parent, name, local = origin, rotation = identity) => {
     if (frames.has(slot) || parents[slot] !== parent || (slot !== 0 && !frames.has(parent)))
@@ -289,7 +292,7 @@ export function attachments(design, edition = 'sim-38') {
   const firing = firingPath(id,edition)
   const impact = impactLayout(id,edition)
   if (path !== modelPath(id) ||
-      (!layouts.has(id) && !armed && !walking && !bay && !gun && !silo && !shield && !firing && !impact && !hasContactModel(id,edition))) return design
+      (!layouts.has(id) && !armed && !walking && !bay && !gun && !silo && !shield && !firing && !impact && !hasContactModel(id,edition) && !hasBoardingModel(id,edition))) return design
   if (Object.hasOwn(riotGun,id) && !hasExtendedWalk(edition)) return design
   if ((Object.hasOwn(launches,id) || Object.hasOwn(emplacements,id)) && !hasTargetMotion(edition)) return design
   if (Object.hasOwn(vehicles,id) && !hasVehicleMounts(edition)) return design
@@ -309,7 +312,10 @@ export function attachments(design, edition = 'sim-38') {
   if (submarine && !hasNavalTargets(edition)) return design
   const frames = controlFrames(id,edition)
   if (submarine) checkSubmarine(design,frames)
-  if (armed) checkMounts(design,frames,false,edition)
+  if (armed) {
+    const original = hasBoardingModel(id,edition) ? resolveFrames(id,edition,baseLayout(id,edition)) : frames
+    checkMounts(design,original,false,edition)
+  }
   if (gun && design.bones.length !== gun[1].length)
     throw Error('Invalid gun mount count on ' + id)
   if (id === 'uaa0310' && hasNavalTargets(edition)) {

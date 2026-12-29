@@ -238,6 +238,40 @@ identify a separate difference even though the game reaches
 the same end. Use [the edition report](../reproduction/sim-87.md)
 for ordinary recording results.
 
+## Boarding and sinking
+
+[Sim-88](../reproduction/sim-88.md) combines
+[the active measurements](../reference/fixtures/T262/method.md)
+with the preceding audit. The 33 left arm differences on the
+additional A22 observations now match. The 154 combined readings
+include the last translated pose before removal. All 100 sampled
+platform poses match and the 12 linked rider transitions in
+A29 reproduce the next complete body pose.
+
+| Check | Sim-87 | Sim-88 |
+| --- | ---: | ---: |
+| Exact scaled frames of 7,212 | 5,242 | 5,347 |
+| Exact direct parents | 6,572 | 6,585 |
+| Exact paths including ancestors | 5,242 | 5,347 |
+| First mismatch in a local frame | 1,706 | 1,602 |
+| First mismatch in a parent | 226 | 225 |
+| Unavailable paths | 38 | 38 |
+| Distinct first mismatches | 882 | 866 |
+| Exact paths of 5,274 declarations | 3,581 | 3,656 |
+| Exact paths of 5,034 grouped queries | 3,856 | 3,905 |
+| Exact bound channels of 13,012 | 4,672 | 4,800 |
+| Unbound on both sides | 2,940 | 2,940 |
+| Omitted channels | 4,030 | 3,940 |
+| Different channels | 1,349 | 1,311 |
+| Additional channels | 21 | 21 |
+
+The [T283 pins](attachments/mixed-88.tsv) settle 41 previously
+unobserved mixed checks on the changed files. All 273 measured
+actions remain present. All previous exact request paths remain
+exact. The remaining differences require separate checks against
+actual reads, including activation and phase. The table measures
+the available paths independently of the ordinary replay score.
+
 ## Provenance
 
 The review used the [pinned engine and inputs](../reference/runtime-inputs.tsv),

@@ -1,0 +1,3 @@
+case	beat	pass	set	prefixBytes	prefixSHA256	firstDifference	states	checks	differentChecks	firstDifferentCheck	referenceEntries	pilotEntries	referenceRows	pilotRows	referenceFaults	pilotFaults
+A01	8099	D	86103	64140	31f8514a6a5a43b01513b0b92f254fffd47c81258a855c05d5ba5a7c0717f152	8099	8118	163	1	8100	2230	2230	0	0	0	0
+A01	8099	O	86104	64140	31f8514a6a5a43b01513b0b92f254fffd47c81258a855c05d5ba5a7c0717f152	8099	8118	163	1	8100	2230	2230	181	181	0	0

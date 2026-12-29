@@ -1,0 +1,6 @@
+id	action	class	eligibility	T246Loads	A14set87112Read	observedWeaponSlots	chain	restChanges	unbound	exact	missingOrDifferent
+ual0106	/units/ual0106/ual0106_afold01.sca	1	combined	A02,A05,A11,A14,A21,A28,A29,A30,A40,A49,A50,A52	0	2	0,2	-	-	0	2
+uel0106	/units/uel0106/uel0106_afold.sca	1	combined	A02,A06,A09,A20,A27,A28,A29,A40,A52	0	17,18	0,1,5,9,17,6,10,18	-	17,18	0,1,5,9,6,10	-
+url0106	/units/url0106/url0106_afold01.sca	1	combined	A05,A08,A11,A40,A49,A50	0	9	0,3,6,9	-	-	-	0,3,6,9
+url0107	/units/url0107/url0107_afold01.sca	1	combined	A02,A11,A24,A29,A30,A40,A49,A51	1	12,13	0,5,10,12,13	-	12,13	0	5,10
+xsl0101	/units/xsl0101/xsl0101_afold.sca	1	combined	A04,A11,A14,A29,A30	1	8	0,1,4,8	-	1	0	4,8

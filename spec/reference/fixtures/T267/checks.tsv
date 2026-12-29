@@ -1,0 +1,4 @@
+source	table	model	first	last	slots	readings	exact	controller
+T257	A01-5007-controls.tsv	/units/uaa0107/uaa0107_lod0.scm	4994	5016	0,1	46	46	rest
+T259	A08-10098-stage.tsv	/units/uea0107/uea0107_lod0.scm	10098	10107	0,1,23	30	30	takeoff
+T262	A02-10551-platform.tsv	/units/ueb5202/ueb5202_lod0.scm	10538	10556	0,1,2,3,4,5,6,7	152	152	rest

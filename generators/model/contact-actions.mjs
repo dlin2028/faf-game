@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasContactActions } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions } from '../../spec/inventory/edition.mjs'
 
 function table(name) {
   const file = new URL('../../spec/v2/attachments/'+name+'.tsv',import.meta.url)
@@ -103,11 +103,11 @@ function sampled(record) {
   return keys
 }
 
-function motions() {
+function motions(plan='layers',samples='values') {
   const actions = new Map(table('actions').map(a=>[a.clip,a]))
   const channels = new Map(table('channels').map(c=>[c.group+'/'+c.slot,c.refSha256]))
-  const keys = new Map(table('values').map(r=>[r.sha256,sampled(r)]))
-  const tracks = Map.groupBy(table('layers'), r=>r.clip)
+  const keys = new Map(table(samples).map(r=>[r.sha256,sampled(r)]))
+  const tracks = Map.groupBy(table(plan), r=>r.clip)
   const result = new Map()
   for (const [path,rows] of tracks) {
     const action = actions.get(path)
@@ -138,4 +138,97 @@ export function contactMotion(path,frames,duration,edition) {
   if (!entry) return
   if (entry.frames!==frames || entry.seconds!==duration) throw Error('Unexpected contact clock on '+path)
   return entry.motion
+}
+
+
+// Existing joints outside these paths retain the earlier provider's layout.
+const independent = {
+  opc2002:5, uab5202:12, ual0208:9, ual0307:8, ual0309:10,
+  ueb5202:8, uel0307:10, uel0309:16, urb5202:8, url0306:12,
+  xsb5202:19, xsl0307:2, xsl0309:9
+}
+
+function boarding() {
+  const controls = Object.groupBy(table('controls'), r=>r.key)
+  const units = new Map(table('roster').map(u=>[u.id,u]))
+  const grouped = Map.groupBy(table('boarding-anchors'),r=>r.id)
+  const result = new Map()
+  for (const [id,rows] of grouped) {
+    const path = '/units/'+id+'/'+id+'_lod0.scm'
+    const seen = new Set()
+    const entries = rows.map(({slot,parent,key,name},i)=>{
+      const point = controls[key]?.[+slot]
+      if (units.get(key)?.model!==path || point?.slot!==slot || point.parent!==parent ||
+          +parent >= +slot || +parent < -1 || (!+slot)!==(+parent===-1) ||
+          (i && +slot<=+rows[i-1].slot) || !name || seen.has(name))
+        throw Error('Invalid transport path on '+id+' at '+slot)
+      seen.add(name)
+      const rest = point.XYZ_WXYZ.split(' ').map(value)
+      if (rest.length!==7 || Math.abs(Math.hypot(...rest.slice(3))-1)>1e-5)
+        throw Error('Invalid socket frame on '+id+' at '+slot)
+      return [+slot,+parent,name,rest.slice(0,3),rest.slice(3)]
+    })
+    result.set(id,entries)
+  }
+  return result
+}
+
+let sockets
+export function hasBoardingModel(id,edition) {
+  if (!hasBoardingActions(edition)) return false
+  sockets ??= boarding()
+  return sockets.has(id)
+}
+
+export function boardingLayout(id,edition,prior) {
+  if (!hasBoardingModel(id,edition)) return prior
+  const entries = sockets.get(id)
+  const parents = prior ? prior[1].slice() : Array(independent[id]).fill(0)
+  if (!prior) {
+    if (!Object.hasOwn(independent,id)) throw Error('Missing control layout on '+id)
+    parents[0] = -1
+    if (id==='uel0309') {
+      parents[5] = 3
+      parents.fill(5,13)
+    } else if (id==='xsl0309') {
+      parents[3] = parents[4] = 2
+      parents.fill(4,6)
+    }
+  }
+  for (const [slot,parent] of entries) {
+    if (slot>=parents.length) throw Error('Invalid transport slot '+id+' '+slot)
+    parents[slot] = parent
+  }
+  return [(set,product)=>{
+    const controls = new Map()
+    if (prior) prior[0]((i,...fields)=>controls.set(i,[i,...fields]),product)
+    for (const entry of entries) controls.set(entry[0],entry)
+    for (const i of [...controls.keys()].sort((a,b)=>a-b)) set(...controls.get(i))
+  },parents]
+}
+
+const renameSocket = new Map([
+  ['/units/url0208/url0208_awheels.sca','Lug5'],
+  ['/units/url0309/url0309_awheels.sca','Lug6'],
+])
+
+let layers
+export function boardingAction(record,edition) {
+  if (!record.motion || !hasBoardingActions(edition)) return record
+  const {path,frames,duration,motion} = record
+  const previous = renameSocket.get(path)
+  if (previous) {
+    if (motion.filter(x=>x.name===previous).length!==1 || motion.some(x=>x.name==='AttachPoint'))
+      throw Error('Invalid water socket on '+path)
+    return {...record,motion:motion.map(x=>x.name===previous ? {...x,name:'AttachPoint'} : x)}
+  }
+  layers ??= motions('boarding-motion','boarding-values')
+  const change = layers.get(path)
+  if (!change) return record
+  if (frames!==change.frames || duration!==change.seconds)
+    throw Error('Unexpected attachment playback on '+path)
+  const byName = new Map(motion.map(track=>[track.name,track]))
+  if (byName.size!==motion.length) throw Error('Ambiguous track on '+path)
+  for (const track of change.motion) byName.set(track.name,track)
+  return {...record,motion:[...byName.values()]}
 }

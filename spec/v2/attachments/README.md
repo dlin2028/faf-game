@@ -77,7 +77,8 @@ signed comparison, take seven local binary32 words XYZ WXYZ, each
 little endian, in frame order without a header. Compare SHA-256
 alongside frame count and duration bits. Check the local frame,
 parent and lookup independently. For a mixed retained/generated
-pair use the [sim-86](mixed.tsv) and [sim-87](mixed-87.tsv)
+pair use the [sim-86](mixed.tsv), [sim-87](mixed-87.tsv) and
+[sim-88](mixed-88.tsv)
 comparisons. Reuse each result only with the same generated
 action hash or corresponding generated slot name digest. Report
 an unobserved change unless the new binding can be checked. Validate retained [packages](providers.tsv) first.
@@ -95,10 +96,10 @@ its parent's motion. Keep driver and visual roles separate.
 ## Reproduction
 
 ```powershell
-node spec/v2/attachments.mjs out/sim-87
-node spec/v2/attachments.mjs out/sim-87 --causes
-node spec/v2/attachments.mjs out/sim-87 --requests
-node spec/v2/attachments.mjs out/sim-87 --actions
+node spec/v2/attachments.mjs out/sim-88
+node spec/v2/attachments.mjs out/sim-88 --causes
+node spec/v2/attachments.mjs out/sim-88 --requests
+node spec/v2/attachments.mjs out/sim-88 --actions
 ```
 
 First verify the edition with its ordinary installation checker.
