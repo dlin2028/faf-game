@@ -1,0 +1,8 @@
+id	owner	child	entity	life	first	last	observations	joined	left	returned	afterWork	exactTicks	attachedTicks	firstFocus	firstGain	lastGain	gainTicks	sharedTicks	gapGainTicks	soleGapGains	stopped	postGain	interrupted	sockets	visits	replacement	directOrders	matched
+pods-419-uel0301-engineer-p	uel0301_engineer	uea0003	3	1	7	498	492	32	84	132	191	366	369	86	86	161	33	33	0	0	1	143	1	19	3	0	0	1
+pods-419-xeb0104-p	xeb0104	xea3204	4	1	7	498	492	39	85	253	253	290	292	86	88	197	110	62	40	40	0	141	0	5	2	0	0	1
+pods-419-uel0001-p	uel0001	uea0001	3	1	418	998	581	441	504	569	815	296	299	506	506	791	203	203	0	0	1	623	1	20	3	0	0	1
+pods-419-xeb0204-p	xeb0204	xea3204	4	1	7	498	492	37	83	216	216	327	329	84	86	146	61	61	40	0	0	141	0	5	2	0	0	1
+pods-419-xeb0204-p	xeb0204	xea3204	5	1	7	498	492	39	85	197	197	346	348	86	86	146	61	61	40	0	0	141	0	6	2	0	0	1
+pods-419-xeb0104-replace-p	xeb0104	xea3204	4	1	7	109	103	39	85	-	-	45	46	86	88	109	22	12	10	10	0	-	0	5	1	0	0	1
+pods-419-xeb0104-replace-p	xeb0104	xea3204	4	2	362	898	537	457	-	-	457	441	442	363	363	409	47	47	0	0	0	363	0	5	1	1	0	1

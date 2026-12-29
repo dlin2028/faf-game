@@ -1,0 +1,11 @@
+id	tick	callback	child	owner	seat
+pods-419-uel0301-engineer-p	32	attach	3	1	AttachSpecial01
+pods-419-uel0301-engineer-p	132	attach	3	1	AttachSpecial01
+pods-419-uel0301-engineer-p	191	attach	3	1	AttachSpecial01
+pods-419-uel0301-engineer-p	84	detach	3	1	AttachSpecial01
+pods-419-uel0301-engineer-p	141	detach	3	1	AttachSpecial01
+pods-419-uel0001-p	441	attach	3	1	AttachSpecial02
+pods-419-uel0001-p	569	attach	3	1	AttachSpecial02
+pods-419-uel0001-p	815	attach	3	1	AttachSpecial02
+pods-419-uel0001-p	504	detach	3	1	AttachSpecial02
+pods-419-uel0001-p	621	detach	3	1	AttachSpecial02

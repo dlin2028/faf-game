@@ -9,6 +9,7 @@ import { activateCrossings, travelSummary } from './crossing-observations.mjs'
 import { activateSonar } from './sonar-observations.mjs'
 import { activateIndustry } from './industry-observations.mjs'
 import { activateEngineers, engineerSummary } from './service-observations.mjs'
+import { activatePods } from './pod-observations.mjs'
 import { activateBarrier } from './barrier-observations.mjs'
 import { activateEnhancement } from './enhancement-observations.mjs'
 
@@ -38,7 +39,9 @@ export function activation(row) {
     const state = !counts ? 'unobserved' : counts.different ? 'different' : 'matched'
     items.push({id,mechanic,stage,scope,state,case:job.id, ...counts})
   }
-  if (job.kind==='dock') {
+  if (job.kind==='pods') {
+    activatePods(job,events,add)
+  } else if (job.kind==='dock') {
     activateDock(job,events,add)
   } else if (job.kind==='crash') {
     const counts=events.alignedStages
