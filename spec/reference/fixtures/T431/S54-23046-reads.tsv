@@ -1,0 +1,7 @@
+variant	role	file	positiveReads
+reference	model	urs0201_lod0.scm	1
+reference	transform	urs0201_atransform02.sca	5
+reference	walk	urs0201_awalk.sca	1
+sim-97+beam98b	model	urs0201_lod0.scm	1
+sim-97+beam98b	transform	urs0201_atransform02.sca	5
+sim-97+beam98b	walk	urs0201_awalk.sca	1

@@ -1,0 +1,9 @@
+army	referenceBeat	referenceResult	candidateBeat	candidateResult	result
+7	18033	defeat -10	18033	defeat -10	match
+6	18401	defeat -10	18401	defeat -10	match
+5	19401	defeat -10	19401	defeat -10	match
+8	20157	defeat -10	20157	defeat -10	match
+1	43153	defeat -10	43705	defeat -10	different
+3	44129	defeat -10	-	-	missing
+2	44181	victory 10	-	-	missing
+4	44181	victory 10	-	-	missing

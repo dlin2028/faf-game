@@ -1,0 +1,36 @@
+case	index	referenceBeat	referenceArmy	referenceResult	beat	army	result	equal
+S13	0	14881	2	defeat -10	14881	2	defeat -10	1
+S13	1	14933	1	victory 10	14933	1	victory 10	1
+S25	0	20705	3	defeat -10	20705	3	defeat -10	1
+S25	1	20705	6	defeat -10	20705	6	defeat -10	1
+S25	2	26169	1	defeat -10	26169	1	defeat -10	1
+S25	3	26169	4	defeat -10	26169	4	defeat -10	1
+S25	4	26221	2	victory 10	26221	2	victory 10	1
+S25	5	26221	5	victory 10	26221	5	victory 10	1
+S04	0	10433	1	defeat -10	10433	1	defeat -10	1
+S04	1	10921	4	defeat -10	10921	4	defeat -10	1
+S04	2	10973	2	victory 10	10973	2	victory 10	1
+S04	3	10973	3	victory 10	10973	3	victory 10	1
+S37	0	7301	1	defeat -10	7301	1	defeat -10	1
+S37	1	14141	3	defeat -10	14141	3	defeat -10	1
+S37	2	14193	2	victory 10	14193	2	victory 10	1
+S11	0	12445	7	defeat -10	12445	7	defeat -10	1
+S11	1	24505	1	defeat -10	24505	1	defeat -10	1
+S11	2	25109	4	defeat -10	25109	4	defeat -10	1
+S11	3	29141	6	defeat -10	28901	6	defeat -10	0
+S11	4	29669	3	defeat -10	29597	3	defeat -10	0
+S11	5	29721	2	victory 10	29649	2	victory 10	0
+S11	6	29721	5	victory 10	29649	5	victory 10	0
+S11	7	29721	8	victory 10	29649	8	victory 10	0
+S54	0	29229	2	defeat -10	-	-	-	0
+S54	1	29229	4	defeat -10	-	-	-	0
+S54	2	29281	3	victory 10	-	-	-	0
+S54	3	29281	1	victory 10	-	-	-	0
+S49	0	11393	6	defeat -10	11393	6	defeat -10	1
+S49	1	17357	2	defeat -10	17357	2	defeat -10	1
+S49	2	18105	7	defeat -10	18105	7	defeat -10	1
+S49	3	18725	5	defeat -10	18725	5	defeat -10	1
+S49	4	19421	4	defeat -10	19421	4	defeat -10	1
+S49	5	19473	1	victory 10	19473	1	victory 10	1
+S49	6	19473	3	victory 10	19473	3	victory 10	1
+S49	7	19473	8	victory 10	19473	8	victory 10	1

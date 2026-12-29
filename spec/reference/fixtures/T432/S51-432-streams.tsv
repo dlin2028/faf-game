@@ -1,0 +1,5 @@
+variant	stream	live	tail	differences	first	reference	candidate	last
+reference	state	44212	2	0	-	-	-	-
+reference	check	885	0	0	-	-	-	-
+sim-97	state	44212	3	5254	38958	1cfc91f418e6461c	3a1f73f8d34e9354	44211
+sim-97	check	885	0	105	39000	010c504e3b5d42d92b915512713c5f4b	43b518d286a035841b655db2e3b729c4	44200

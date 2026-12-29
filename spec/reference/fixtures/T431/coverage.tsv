@@ -1,0 +1,8 @@
+case	field	seed	seats	water	end	natural	winner	built	naval	states	checks	readerEnd	firstState	changedStates	firstCheck	changedChecks	reports	covered	missing	extra	wrongSource	different	badTiming	strict	boundary	laneDesyncs	resultMatches	sameThroughEnd	nativeSHA256
+S13	SCMP_013	431013	2	0	14963	1	3	1065	0	14964	300	14963	-	0	-	0	299	299	14950	-	-	-	-	Missing or differing VerifyChecksum at beat 14950	-	0	2	1	c147597164c0ffd52320eb903a81f3da42bd9189f2ae1ec889b041861509bab4
+S25	SCMP_025	431025	6	1	26251	1	3	5471	86	26252	526	26251	-	0	-	0	525	525	26250	-	-	-	-	Missing or differing VerifyChecksum at beat 26250	-	0	6	1	e86df5f283b557d0db4708f02bf7a05773df61afe36c4c21736c2dcd26379c74
+S04	SCMP_004	431004	4	0	11003	1	2	1620	0	11004	221	11003	-	0	-	0	220	220	11000	-	-	-	-	Missing or differing VerifyChecksum at beat 11000	-	0	4	1	31afc70dee837d8baf5bc207667fd6f408bb9cdd762127c4132f3d4640e2e173
+S37	SCMP_037	431037	3	1	14223	1	2	968	62	14224	285	14223	-	0	-	0	285	285	-	-	-	-	-	pass	-	0	3	1	3a3af69722a357aaa3386352ffb4061066f520769738d70814e02df7206aae62
+S11	SCMP_011	431011	8	1	29751	1	3	5477	253	29752	596	29751	-	0	-	0	595	595	29750	-	-	-	-	Missing or differing VerifyChecksum at beat 29750	-	0	8	1	a557c7197ca9944572a569083b215fc66c23f358c987e732d0c13f179c832019
+S54	X1MP_017	431054	4	1	29311	1	2	5013	435	29312	587	29311	-	0	-	0	587	587	-	-	-	-	-	pass	-	0	4	1	d002b7fd7b05c6900682bfe4f1ead145d470e0e622033a72ae3ea393c63b0299
+S49	X1MP_009	431049	8	1	19503	1	3	4674	133	19504	391	19503	-	0	-	0	390	390	19500	-	-	-	-	Missing or differing VerifyChecksum at beat 19500	-	0	8	1	e4a8d91d4e3c5e943710b9350033d9fc2773536aaf9b6d643e86c6c058c4d5cc

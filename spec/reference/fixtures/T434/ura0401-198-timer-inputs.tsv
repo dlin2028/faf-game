@@ -1,0 +1,13 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	1	0	3e4ccccd	4182494a c0e0c242 40f77b34 3f359ba9 3efe53a0 3ed1b3f4 be92d5e7	Lug1	waterline	d253d913ea69cb4a680741b8914c88391ea9ae3d90931f8d94818b2294c514d4
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	2	0	3e4ccccd	418ee220 c0e0c242 c0409dfe 3f144848 3ecfa829 3f144849 becfa827	Lug2	waterline	137657201702b583bbd9e212229e2078694d633aedf7492e7474e401912c37bf
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	3	0	3e4ccccd	410592bc c0e0c244 c1ac24cc 3339fd0d 3384cf3e bf51b3f3 3f12d5e7	Lug3	waterline	fd2b02716984ac88bf25d64ca2ce2d59f62925bde6b19980476af5cb0657f201
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	4	0	3e4ccccd	c10592c0 c0e0c244 c1ac24cc 3339fd0d 3384cf3e bf51b3f3 3f12d5e7	Lug4	waterline	cd04d128c354873db4c0af53bcc83520e0aa133ae0448b00cade659e237087d9
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	5	0	3e4ccccd	c18ee222 c0e0c242 c0409dfe 3f144849 3ecfa823 bf14484b 3ecfa823	Lug5	waterline	765db6f40c6e92e24de26c98774aac3b3b23f416b1b56eed2c00c9c15439c994
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	6	0	3e4ccccd	c182494c c0e0c242 40f77b34 3f359ba9 3efe539e bed1b3f6 3e92d5e7	Lug6	waterline	15a9e3579e412c9c980cb561dac06e81698de1190335620615614cb4be5a0ee4
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	13	1	3e4ccccd	35200000 bec89b40 4112eda2 3f51b3f2 bf12d5e9 b2130939 31cde958	Lug13	waterline	94d0e1b467ecd943b45f9201dbb1e9eda26e88d551d9b2d94585bfc16bffb433
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	14	2	3e4ccccd	00000000 bec89b80 4112eda2 3f51b3f2 bf12d5e9 a634df38 25fd4bbd	Lug14	waterline	8fe1dedd01be2226ac9c0c9e18ca9281ae3a91d2eb8559bd88b4f3009b3563b7
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	15	3	3e4ccccd	35800000 bec89b40 4112eda3 3f51b3f2 bf12d5e9 a6b055bb 2676f12c	Lug15	waterline	2aa803361f166f05378bef9072bda9b814f7b2f7a3ff768c07081ded51413a34
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	16	4	3e4ccccd	00000000 bec89b80 4112eda2 3f51b3f0 bf12d5ec a72258d2 26e35a6e	Lug16	waterline	14e2455b838bd1c57107720d0dd6c48c601e0a1a3c0d7bda7b5276bc20a4d78b
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	17	5	3e4ccccd	00000000 bec89b80 4112eda2 3f51b3f2 bf12d5e9 a6802d12 26337fed	Lug17	waterline	8d9465dda35a96e4c195f3a7cdd68b849951ff4cdd2800ef610fbfdc4d3e987d
+/units/ura0401/ura0401_lod0.scm	/units/ura0401/ura0401_afoldup.sca	18	6	3e4ccccd	35b00000 bec89b40 4112eda2 3f51b3f2 bf12d5e9 00000000 00000000	Lug18	waterline	3539723af54f4a5622bb5b3c781d55ee079a03e27c4510726d5e06ce45cc349c

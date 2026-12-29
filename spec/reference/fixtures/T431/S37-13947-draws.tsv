@@ -1,0 +1,8 @@
+edition	streamIndex0	use	value	basis
+both	342	slot	4	observed
+both	346	scale	3efddba0	observed
+reference	347	lifetime	61	derived
+reference	348	wait	3eec0d6a	observed
+sim-97	347	flash-size-uniform	3d9cb4c5	derived
+sim-97	348	flash-duration-uniform	3dd0596d	derived
+sim-97	349	wait	3f495df4	observed

@@ -1,0 +1,11 @@
+variant	intervention	projectedXYZ_WXYZ	matchesOwnY	matchesOwnPose
+reference	rest	44d9090c 416cda5b 44602e98 3f4aa2ac bf198820 3cd2bcc5 3dea8a1c	1	1
+reference	other-slot4	44d8fc52 417580eb 44603dbc bcd2bcb2 bdea8a14 3f4aa2ad bf19881f	0	0
+reference	identity-root	44d9090c 416cda5b 44602e98 3f4aa2ae bf198820 3cd2bccb 3dea8a1d	1	0
+reference	rotation-only	44d9090c 416cda5b 44602e98 bcd2bcb2 bdea8a14 3f4aa2ad bf19881f	1	0
+reference	xyz-only	44d8fc52 417580eb 44603dbc 3f4aa2ac bf198820 3cd2bcc5 3dea8a1c	0	0
+sim-97	rest	44d8fc52 417580eb 44603dbc bcd2bcb2 bdea8a14 3f4aa2ad bf19881f	1	1
+sim-97	other-slot4	44d9090c 416cda5b 44602e98 3f4aa2ac bf198820 3cd2bcc5 3dea8a1c	0	0
+sim-97	identity-root	44d8fc52 417580eb 44603dbc bcd2bcb8 bdea8a15 3f4aa2af bf19881f	1	0
+sim-97	rotation-only	44d8fc52 417580eb 44603dbc 3f4aa2ac bf198820 3cd2bcc5 3dea8a1c	1	0
+sim-97	xyz-only	44d9090c 416cda5b 44602e98 bcd2bcb2 bdea8a14 3f4aa2ad bf19881f	0	0
