@@ -1,0 +1,16 @@
+case	slot	observed	rows	changed	first	field	entity
+dock-410-urs0202-ura0302-p	0	0	445	435	5	y	2
+service-416-uel0208-resume-p	13	0	1182	0	-	-	-
+service-416-uel0208-resume-p	13	2	1182	0	-	-	-
+service-416-uel0208-resume-p	13	4	1182	0	-	-	-
+service-416-uel0208-resume-p	13	5	1182	0	-	-	-
+service-416-uel0208-resume-p	13	6	1182	0	-	-	-
+service-416-uel0208-resume-p	13	13	1182	1182	5	y	1
+service-416-uel0208-resume-p	13	14	1182	0	-	-	-
+service-416-uel0208-resume-p	5	0	1182	0	-	-	-
+service-416-uel0208-resume-p	5	2	1182	0	-	-	-
+service-416-uel0208-resume-p	5	4	1182	0	-	-	-
+service-416-uel0208-resume-p	5	5	1182	3	5	y	1
+service-416-uel0208-resume-p	5	6	1182	3	5	y	1
+service-416-uel0208-resume-p	5	13	1182	3	5	y	1
+service-416-uel0208-resume-p	5	14	1182	3	5	y	1

@@ -6,7 +6,7 @@ import { inspectIndustry } from './industry-observations.mjs'
 import { inspectBarrier } from './barrier-observations.mjs'
 import { inspectEnhancement } from './enhancement-observations.mjs'
 import { validateInjury, injuryFacts } from './injury-observations.mjs'
-import { validateService } from './service-observations.mjs'
+import { inspectEngineers, validateService } from './service-observations.mjs'
 import { validateShield } from './shield-observations.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -338,8 +338,9 @@ export function compareEvents(job, left, right) {
   const barrier = job.kind==='barrier' ? inspectBarrier(job,left,right,difference) : null
   if(job.kind==='sink'&&job.subject==='aircraft')validateSink(job,right)
   const dock = job.kind==='dock' ? inspectDock(job,left,right,difference) : null
+  const engineer = job.kind==='service'&&job.engineer ? inspectEngineers(job,left,right) : null
   const crash = job.kind==='crash' ? inspectCrash(job,left,right,difference) : null
-  const owners = dock?.owners ?? crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const owners = engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   if (crash) Object.assign(summary,{crash:crash.summary,points:crash.points,alignedStages:crash.stages})
   if (dock) Object.assign(summary,{dock:dock.summary,points:dock.points,alignedStages:dock.stages})
@@ -352,6 +353,7 @@ export function compareEvents(job, left, right) {
   if (enhanced) summary.enhancement=enhanced.enhancement
   if (crossings) Object.assign(summary,{crossings:crossings.crossings,points:crossings.points,alignedStages:crossings.alignedStages})
   if (job.kind==='service') summary.sites = {}
+  if (engineer) summary.engineer=engineer.summary
   if (job.kind==='injury') {
     summary.injury=injuryFacts(job,left)
     summary.effects={}

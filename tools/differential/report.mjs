@@ -8,6 +8,7 @@ import { lines, table } from './cases.mjs'
 import { activateCrossings, travelSummary } from './crossing-observations.mjs'
 import { activateSonar } from './sonar-observations.mjs'
 import { activateIndustry } from './industry-observations.mjs'
+import { activateEngineers, engineerSummary } from './service-observations.mjs'
 import { activateBarrier } from './barrier-observations.mjs'
 import { activateEnhancement } from './enhancement-observations.mjs'
 
@@ -121,6 +122,8 @@ export function activation(row) {
       for (const slot of job.actors[a.index].route)
         add(a.id,'attachment','point','sampled slot '+slot,events.points[a.id+'/'+slot])
     }
+  } else if (job.kind==='service'&&job.engineer) {
+    activateEngineers(job,events,add)
   } else if (job.kind==='service') {
     for (const [i,op] of ['repair','reclaim','capture'].entries()) {
       const lane = i+1
@@ -284,5 +287,11 @@ export function report(batch) {
   if(travel)summary.travel=travel
   const docking=dockSummary(trials)
   if(docking)summary.dock=docking
+  const engineers=engineerSummary(trials,pairs)
+  if(engineers){
+    const {actors,...counts}=engineers
+    summary.engineers=counts
+    return {summary,pairs,trials,engineers:actors}
+  }
   return { summary,pairs,trials }
 }

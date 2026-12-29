@@ -1,0 +1,17 @@
+id	side	entity	operation	focus	reason	first	initialHP	last	finalHP
+service-416-xrb0304-resume-p	reference	1	repair	4	pre-order	7	300	14	588
+service-416-xrb0304-resume-p	reference	2	repair	4	pre-order	7	300	14	588
+service-416-xrb0304-resume-p	reference	1	reclaim	5	other-site	17	440	17	440
+service-416-xrb0304-resume-p	reference	1	repair	5	gap	20	360	24	600
+service-416-xrb0304-resume-p	reference	2	repair	5	gap	20	360	23	552
+service-416-xrb0304-resume-p	reference	3	repair	5	gap	20	360	23	552
+service-416-xrb0304-resume-p	reference	1	reclaim	5	other-site	55	440	61	-1
+service-416-xrb0104-clear20-p	reference	1	repair	4	pre-order	7	300	19	405.6000671386719
+service-416-xrb0104-clear20-p	reference	1	repair	4	gap	22	415.2000732421875	41	597.5999145507812
+service-416-xrb0104-clear20-p	reference	2	repair	5	gap	22	472	36	596.7998046875
+service-416-xrb0204-clear20-p	reference	1	repair	4	pre-order	7	300	17	600
+service-416-xrb0204-clear20-p	reference	2	repair	4	pre-order	8	300	16	566.400146484375
+service-416-xrb0204-clear20-p	reference	2	repair	5	gap	22	452.0000305175781	26	594.080078125
+service-416-xrb0204-clear20-p	reference	3	repair	5	gap	23	469.7600402832031	26	594.080078125
+service-416-xrb0204-clear20-p	reference	1	repair	5	gap	24	487.5200500488281	26	594.080078125
+service-416-xrb0204-clear20-p	reference	1	reclaim	5	other-site	57	481.60003662109375	66	-1

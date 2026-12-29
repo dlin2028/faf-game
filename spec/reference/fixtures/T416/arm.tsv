@@ -1,0 +1,11 @@
+id	live	neutral	first	states	stateDiff	checks	checkDiff	reports	missing	wrong	views	viewDiff	entries	entryDiff	events	eventDiff	firstMarker	points	pointDiff	spent	paid	tailState	tailChecks	tailViews	tailEntries
+service-416-uel0001-resume-a	1	1	-	401	0	9	0	9	-	0	401	0	6465	0	42	0	-	0	0	-	-	0	0	10	130
+service-416-uel0001-resume-p	1	1	-	401	0	9	0	9	-	0	401	0	6465	0	9892	0	-	7092	0	1	1	0	0	9	117
+service-416-url0301-resume-a	1	1	-	401	0	9	0	9	-	0	401	0	6138	0	42	0	-	0	0	-	-	0	0	10	120
+service-416-url0301-resume-p	1	1	-	401	0	9	0	9	-	0	401	0	6138	0	11074	0	-	8274	0	1	1	0	0	9	108
+service-416-ual0301-engineer-resume-a	1	1	-	401	0	9	0	9	-	0	401	0	5935	0	42	0	-	0	0	-	-	0	0	9	108
+service-416-ual0301-engineer-resume-p	1	1	-	401	0	9	0	9	-	0	401	0	5935	0	9892	0	-	7092	0	1	1	0	0	9	108
+service-416-xel0209-resume-a	1	1	-	401	0	9	0	9	-	0	401	0	6395	0	42	0	-	0	0	-	-	0	0	5	65
+service-416-xel0209-resume-p	1	1	-	401	0	9	0	9	-	0	401	0	6395	0	7528	0	-	4728	0	1	1	0	0	9	117
+service-416-xrb0304-resume-a	1	1	-	401	0	9	0	9	-	0	401	0	6308	0	42	0	-	0	0	-	-	0	0	9	108
+service-416-xrb0304-resume-p	1	1	-	401	0	9	0	9	-	0	401	0	6308	0	14620	0	-	11820	0	1	1	0	0	9	108

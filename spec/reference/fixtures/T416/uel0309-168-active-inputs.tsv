@@ -1,0 +1,8 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_aopen.sca	3	0	3dcccccd	00000000 4054200e c00198a3 3f800000 00000000 00000000 00000000	Turret	service	ed7675bd9546d962dff23c090bafa8e45c62f35d86fb362841def9d2fd9087ff
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_aopen.sca	4	3	3dcccccd	b372e59a 40664fce 3fdca694 3f800000 b3a22168 a76dcc6b b33bbd2c	Lug4	service	72e743d9b54228f155ef9b414dd5b46160994d088f04ee63dbff82a492e55398
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_aopen.sca	5	4	3dcccccd	b419ea76 bf1ee45c 402975e4 3f800000 00000000 00000000 b33bbd2f	Turret_Barrel	service	bafbb6026af2bf3970740c4863704392923643d94960f0c81e8e46f10175d298
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_aopen.sca	6	5	3dcccccd	b542716e 401b1c2a 3fc7a67b 3f800000 b3ffffff a8c38f11 1d438f10	Lug6	service	db677bd475964643d30a4c3b2468a2bb97287e7f04584578d30b50ebd6ae9a0e
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_aopen.sca	15	6	3dcccccd	bfccccd1 3d8ab30d 4045fc35 3f800000 00000000 00000000 00000000	Turret_Muzzle01	service	110cfc0187bee560a7d7c27f35dc6a85b7d7f2a9cb548abbf4cb80d2c0f5dd7d
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_aopen.sca	14	6	3dcccccd	b503f359 3c96b835 4045fc36 3f800000 00000000 00000000 00000000	Turret_Muzzle02	service	f9620fa54e0f55a7f9909b89c9d25cbbfff383aa60af61feae14d280a0904fa6
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_aopen.sca	13	6	3dcccccd	3fccccc9 39661aae 4045fc38 3f800000 00000000 00000000 00000000	Turret_Muzzle03	service	54a27b402c158222c16a222db98abf389cae4764238aa6f9c1a13613df4aea50

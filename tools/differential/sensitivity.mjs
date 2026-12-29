@@ -6,6 +6,8 @@ import { model } from '../../spec/v2/evaluate.mjs'
 
 const fixtures = new Map([
   ['uas0305',new Map([[16,'Muzzle_01']])],
+  ['ura0302',new Map([[0,'URA0302']])],
+  ['uel0208',new Map([[5,'Turret_Barrel'],[13,'Turret_Muzzle_01']])],
   ['ual0301',new Map([[9,'Leg_Left_B03'],[19,'Arm_Left_Muzzle']])],
   ['uel0106',new Map([[17,'Arm_Right_Muzzle'],[18,'Arm_Left_Muzzle']])],
 ])
