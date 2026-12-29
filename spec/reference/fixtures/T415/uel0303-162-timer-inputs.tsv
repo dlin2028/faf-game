@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_adeath01.sca	3	0	3f333333	b23403ac 3df9d449 3dba660c 3f800000 00000000 00000000 00000000	Torso	sink	07250db5ae68ad83924c8eab77a37bc57140eb2587a1ff1bf91fb033124cfbe1
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_adeath01.sca	9	3	3f333333	3f0979be 3ea7a35c bda65065 3f800000 34800000 00000000 00000000	ArmR_B02	sink	06adfa3dcfff97ec5fa973de25504a819aedb274a43e2c519a97b4cbcce05003

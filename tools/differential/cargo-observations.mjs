@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict'
+
+export const cargoFields={
+  carry:'entity parent attached layer member health complete',
+  rider:'entity parent attached layer x y z w qx qy qz seconds rate duration foldTime foldRate foldDuration',
+  control:'entity slot x y z forwardX forwardY forwardZ'
+}
+export const cargoProbes=['rider','control']
+const extras=/^(carry|rider|control|prelude)\|/
+export const ordinaryDropRows=rows=>rows.filter(r=>!extras.test(r.marker))
+
+const numeric=values=>assert(values.every(x=>x!==''&&Number.isFinite(+x)))
+function bool(value){
+  assert(value==='false'||value==='true')
+  return value==='true'
+}
+function bits(x){
+  const b=Buffer.alloc(4)
+  b.writeFloatBE(+x)
+  return b.toString('hex')
+}
+
+function observeClock(clocks,t,values){
+  if(values.every(x=>x==='-'))return
+  numeric(values)
+  const [seconds,rate,duration]=values
+  const key=bits(duration)
+  const sample=clocks[key]??={first:t,last:t,ticks:0,rates:[],held:0,firstTime:seconds}
+  sample.last=t
+  sample.ticks++
+  sample.lastTime=seconds
+  if(!sample.rates.includes(rate))sample.rates.push(rate)
+  if(+seconds===0&&+rate===-1)sample.held++
+}
+
+function inspect(job,rows){
+  const carry=[],death={},fold={},scouts=new Set()
+  let next=5,controls=0,deathReads=0,overlap=0
+  for(let i=0;i<rows.length;i++){
+    const {tick,marker}=rows[i],t=+tick
+    const [stage,entity,...v]=marker.split('|')
+    if(stage==='prelude'){
+      assert.equal(t,6)
+      assert(+entity>2&&!scouts.has(entity))
+      scouts.add(entity)
+      assert.deepEqual(v,['uel0101','Land',String(80+16*scouts.size),'16','64'])
+    }else if(stage==='carry'){
+      const [parent,attached,layer,member,health,complete]=v
+      assert.equal(v.length,6)
+      assert.equal(entity,'2')
+      assert.equal(t,[100,job.at][carry.length])
+      assert(rows[i+1]?.marker.startsWith(carry.length?'kill|1|':'move|1|'))
+      numeric([parent,health,complete])
+      carry.push({tick:t,parent,attached:bool(attached),layer,member:bool(member),health,complete})
+    }else if(stage==='rider'){
+      assert(job.probe)
+      assert.equal(entity,'2')
+      assert.equal(t,next++)
+      assert.equal(v.length,16)
+      numeric([v[0],...v.slice(3,10)])
+      bool(v[1])
+      observeClock(death,t,v.slice(10,13))
+      observeClock(fold,t,v.slice(13,16))
+      if(v[10]!=='-'&&+v[13]===0&&+v[14]===-1)overlap++
+      for(const slot of job.route){
+        const point=rows[++i]
+        assert.equal(point?.tick,tick,'missing rider control at '+tick)
+        const [kind,id,n,...values]=point.marker.split('|')
+        assert.deepEqual([kind,id,n],['control','2',String(slot)])
+        assert.equal(values.length,6)
+        numeric(values)
+        controls++
+      }
+    }else if(stage==='control')assert.fail('orphan rider control')
+    else if(stage==='pose'&&v.at(-1)!=='-')deathReads++
+  }
+  assert.equal(scouts.size,job.prelude)
+  assert.equal(carry.length,2)
+  const event=name=>rows.find(r=>r.marker.startsWith(name+'|'))
+  const seat=event('attach')?.marker.split('|')[2]??null
+  const kill=event('kill').marker.split('|')
+  const detached=event('detach'),gone=event('gone')
+  if(job.probe)assert(next===+(gone?.tick??job.cap-1)||next===job.at+1&&+gone?.tick===job.at)
+  const loaded=!!seat&&carry.every(c=>c.parent==='1'&&c.attached&&c.member&&+c.complete===1&&+c.health>0)
+    &&event('move').marker.split('|')[2]==='1'&&kill[6]==='1'
+  const released=loaded&&!!detached&&+detached.tick>=job.at&&detached.marker==='detach|2|'+seat
+  const sink=rows.some(r=>r.marker.startsWith('stage|StartSinking|'))
+  return {carry,seat,loaded,released,lost:released&&+kill[7]>+kill[8]&&(!!gone||sink),
+    sink,removed:!!gone,death,fold,frames:next-5,controls,deathReads,overlap}
+}
+
+export function inspectCargo(job,left,right){
+  return {reference:inspect(job,left),candidate:inspect(job,right)}
+}
+
+export function cargoSummary(trials,pairs){
+  const records=new Map(trials.filter(t=>t.job.carried).map(t=>[t.job.id,t]))
+  if(!records.size)return
+  const attempts=[]
+  for(const p of pairs){
+    const ordinary=records.get(p.ordinary),probe=records.get(p.probe)
+    if(!ordinary&&!probe)continue
+    const {job}=ordinary??probe
+    const arms=[ordinary,probe].filter(Boolean)
+    const facts=arms.flatMap(t=>Object.values(t.events.carried))
+    const all=key=>facts.length===4&&facts.every(f=>f[key])
+    const paths=[ordinary,probe].flatMap(t=>['reference','candidate'].map(s=>
+      new Set(t?.reads[s].filter(r=>+r.reads>0).map(r=>r.path))))
+    const timing=probe?.events
+    const actions=job.clips.map(c=>{
+      const witnessed=paths.map(p=>p.has(c.clip))
+      const clocks=['reference','candidate'].map(s=>timing?.carried[s][c.role][c.secondsBits])
+      return {group:c.group,role:c.role,paths:witnessed,loaded:witnessed.every(Boolean),clock:clocks.every(Boolean),
+        held:c.role==='fold'&&clocks.every(k=>k?.held>0)}
+    })
+    const neutral=!!p.sameLiveBehavior
+    const exact=neutral&&arms.every(t=>t.live&&!t.events.different)
+    const seats=[...new Set(facts.map(f=>f.seat))]
+    const seat=all('loaded')&&seats.length===1?seats[0]:null
+    const priorSeat=job.priorSeat===null?null:seat===job.priorSeat
+    const deaths=actions.filter(c=>c.role==='death'&&c.paths.some(Boolean))
+    const prefix='/units/'+job.unit+'/'+job.unit+'_adeath'
+    const unknown=[...new Set(paths.flatMap(p=>[...p].filter(v=>v.startsWith(prefix)&&!job.clips.some(c=>v===c.clip))))]
+    const isolated=!unknown.length&&deaths.length===1&&deaths[0].loaded?deaths[0]:null
+    const sinking=!!timing&&Object.values(timing.carried).every(f=>f.sink)
+    const lost=all('lost')||neutral&&all('released')&&sinking
+    const selected=neutral&&seat&&priorSeat!==false&&lost&&isolated?.clock?isolated.group:null
+    const heldDuringDeath=!!selected&&actions.some(c=>c.held&&c.loaded)
+      &&Object.values(timing.carried).every(f=>f.overlap>0)
+    const line=timing?.waterline.samples??[]
+    attempts.push({unit:job.unit,prelude:job.prelude,ordinary:p.ordinary,probe:p.probe,neutral,exact,
+      seat,priorSeat,carried:all('loaded'),released:all('released'),lost,sinking,removed:all('removed'),
+      selected,heldDuringDeath,isolated:isolated?.group??null,
+      actions,unknown,controls:timing?.byStage.control?.rows??0,reads:timing?.byStage.read?.rows??0,
+      waterSamples:line.length,sideFlips:line.filter(s=>s.state==='different').length,
+      offsetCount:timing?.byStage.offset?.rows??0,helperDraws:timing?.byStage.random?.rows??0,
+      sinkEffects:timing?.callbacks.SinkDestructionEffects?.rows??0,projectiles:timing?.byStage.projectile?.rows??0})
+  }
+  return attempts
+}

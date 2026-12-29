@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { waterScript } from './sink.mjs'
+import { cargoFamilies, cargoPlan } from './cargo-water.mjs'
 
 function table(file) {
   const rows=readFileSync(new URL('../../spec/'+file+'.tsv',import.meta.url),'utf8').trimEnd().split(/\r?\n/)
@@ -69,6 +70,10 @@ export const airWaterFamilies={
 }
 
 export function water({unit,seed,probe,field,prelude,subject,id}) {
+  if(seed===422&&subject==='drop'&&id?.startsWith('cargo-422-')){
+    const plan=cargoPlan({unit,seed,probe,field,prelude,subject,id},parents(unit))
+    return {plan,script:waterScript(plan)}
+  }
   if(subject==='aircraft'){
     const legacy=seed===407 && unit==='xsa0303'
     assert(field==='beach' && (legacy || seed===421 && air421Parents.has(unit)))
@@ -108,6 +113,7 @@ const windows=table('reference/fixtures/T374/windows')
 export const waterFamilies=Object.fromEntries([370,371,373].map(n=>[
   'water'+n,windows.filter(r=>+r.window===n).flatMap(r=>pair(r.unit,3840,r.field)),
 ]))
+Object.assign(waterFamilies,cargoFamilies)
 
 export function planWater(audit,pin,seed,{offset=0,batches=6}={}) {
   checkSeed(seed)

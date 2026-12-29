@@ -1,0 +1,15 @@
+id	clockState	exactXYZAndForward	total	firstTick	lastTick
+cargo-422-xsl0101-1-p	-/-	42	172	5	264
+cargo-422-xsl0101-1-p	fold/-	426	868	39	255
+cargo-422-xsl0101-1-p	-/death	22	44	265	275
+cargo-422-xsl0101-1-p	-/death-end	356	712	276	453
+cargo-422-xsl0104-1-p	-/-	65	160	5	36
+cargo-422-xsl0104-1-p	fold/-	1075	1095	37	255
+cargo-422-xsl0104-1-p	held/-	45	45	256	264
+cargo-422-xsl0104-1-p	held/death	100	145	265	293
+cargo-422-xsl0104-1-p	held/death-end	890	890	294	471
+cargo-422-ual0303-1-p	-/-	112	128	5	36
+cargo-422-ual0303-1-p	fold/-	860	876	37	255
+cargo-422-ual0303-1-p	held/-	36	36	256	264
+cargo-422-ual0303-1-p	held/death	32	32	265	272
+cargo-422-ual0303-1-p	held/death-end	780	780	273	467

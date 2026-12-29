@@ -1,0 +1,9 @@
+id	prelude	seat	attached	detached	gone	present	loaded	released	lost	sinking	groups	ticks	controlRows	callbacks	timers	eventsSHA256
+cargo-422-xsl0101-0-a	0	Right_Attachpoint05	43	250	484	-	1	1	1	0	408,409	0	0	-	-	df9a04abbd63a1da70b6d6e266443b1bf74bd1cf73985c9d7bc8fd87f7b64557
+cargo-422-xsl0101-0-p	0	Right_Attachpoint05	43	250	484	-	1	1	1	1	408,409	479	1916	265/StartSinking,265/SinkDestructionEffects,482/CreateWreckage	265/10,274/5,285/1,297/3	769632610bb2185b09c9e5e3bb398434e2afedc443d91e0ec91a90bab1f08e81
+cargo-422-xsl0104-0-a	0	Right_Attachpoint05	41	250	463	-	1	1	1	0	413,414	0	0	-	-	cc2eb8f77f8eb0f92c26705322f7fde4226446e8b3a01b1a48301585eca38133
+cargo-422-xsl0104-0-p	0	Right_Attachpoint05	41	250	463	-	1	1	1	1	413,414	458	2290	265/StartSinking,265/SinkDestructionEffects,461/CreateWreckage	265/1,270/1,277/12,290/5	e5e3908e74c906c860803e02b5772640c0cf101091d959a80f71037df27b8660
+cargo-422-del0204-0-a	0	Attachpoint_Med_01	41	250	443	-	1	1	1	0	9,10	0	0	-	-	41a8a37fd300d9747f7c961e34c3e38b0d1bf85a0d1dd4e38776da088ecd3c02
+cargo-422-del0204-0-p	0	Attachpoint_Med_01	41	250	443	-	1	1	1	1	9,10	438	4380	265/StartSinking,265/SinkDestructionEffects,441/CreateWreckage	265/4,272/9,279/15,291/18	161180074311660757fd8cdc07069fe6329fbdd778a63af39a211ac629dce633
+cargo-422-ual0303-0-a	0	Attachpoint_Lrg_01	41	250	481	-	1	1	1	0	87,88	0	0	-	-	9037e30e7cf9a1c338db36b36d98a8ad0ea5e9bccabb4add5b0c9a4f986efe27
+cargo-422-ual0303-0-p	0	Attachpoint_Lrg_01	41	250	481	-	1	1	1	1	87,88	476	1904	265/StartSinking,265/SinkDestructionEffects,479/CreateWreckage	265/0,274/17,282/11,297/2	8df4cfb3d7f48c52f3563f53754f534c0e3671f926bae188071b4fbccc6a5da7

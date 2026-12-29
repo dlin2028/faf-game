@@ -1,0 +1,5 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+cargo-422-xsl0101-0	500	500	10	500	4780	11	1,1,1,1	1,1,1,1	-	spawn=2,load=1,attach=1,carry=2,move=1,kill=1,detach=1,gone=1,end=1	46a3aaab3f473275279d306497ecc6d0255118622e3f6d8d172670bd4e14db9e	58bb9d9a6cfdd350dc8aad89db61b1403eaebdbe80f1af647493195768978057
+cargo-422-xsl0104-0	500	500	10	500	4498	11	1,1,1,1	1,1,1,1	-	spawn=2,load=1,attach=1,carry=2,move=1,kill=1,detach=1,gone=1,end=1	57c9f1cdea5028f23201da8389a48ae09dba59c8b9fa5ba685b4c48a84660cbd	dafe529c18532504e8588b8f701fa95b57a592666a82b90e8c9f572d4540150f
+cargo-422-del0204-0	500	500	10	500	4633	11	1,1,1,1	1,1,1,1	-	spawn=2,load=1,attach=1,carry=2,move=1,kill=1,detach=1,gone=1,end=1	3e1ffef1be61fcd433b723ca54cf101acf16a91278b705bb42608a408aafe41f	a34fa4ca40f1218ebb20a5f95f6232ea390f08e491a9503fddcd680e5d612e72
+cargo-422-ual0303-0	500	500	10	500	5235	11	1,1,1,1	1,1,1,1	-	spawn=2,load=1,attach=1,carry=2,move=1,kill=1,detach=1,gone=1,end=1	e472f0d6eb336466c4b68801081e6134db27eb77490d8b3a0b8cbfc5961ca7f1	b3961a2cff264713ea7f1eec1c8ee617871f4ad7df4a339004071f7a52b75200

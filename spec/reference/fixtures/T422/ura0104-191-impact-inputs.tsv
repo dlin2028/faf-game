@@ -1,0 +1,5 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_aland.sca	21	6	3d75c28f	c1127792 c11899fe c0df7b95 3f09faec be48e27a bf450e5e be8f7232	Lug21	sink	630e8443187ffcedeef1f00413f51fbc58063a60a3a1fb40e78920ce051ce88e
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_aland.sca	22	6	3d75c28f	c12286f2 c11d2296 3f423c1b 3f3b07ec be6be1d0 bf1cf009 be45edb9	Lug22	sink	6e392ec01f6406774ba34f540e539a3c5d2679257fb2db2c338144c7bdd66b1b
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_aland.sca	29	21	3d75c28f	34bbedc3 bf764392 41339603 3f3cbe34 3f2cf37c 31c467b0 b1d656a4	Front_Left_Leg03_B02	sink	7c889dbe83f4b92477727ed8e9dd8f6be1b6af37a65709a2ee3c9ad79d42150b
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_aland.sca	30	22	3d75c28f	b714bbe6 beef1581 4117252c 3f441b7c 3f248dbc 33c1c6f7 b3e6ef44	Lug30	sink	e6b988e4428285314af5c51af4a9fd5858063ec6a3f3bfd04f5ce107e6c5e209

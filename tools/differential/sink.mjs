@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { cargoHooks } from './cargo-water.mjs'
 
 const cases = {
   drop: {unit:'url0107', cap:430, parents:[-1,0,0,0,0,0,1,2,3,4,5,0,10,10]},
@@ -184,6 +185,7 @@ end
 }
 function cargo(plan) {
   const {unit,probe,cap,at=250,x=112}=plan
+  const {hooks='',before='',check=''}=plan.carried?cargoHooks(plan):{}
   return `local setup=import('/lua/sim/ScenarioUtilities.lua')
 function OnPopulate()
     setup.InitializeArmies()
@@ -211,17 +213,17 @@ local function run()
     plane:AddOnTransportDetachCallback(function(owner,seat,rider)
         mark('detach',rider:GetEntityId(),seat)
     end)
-    local active=false
+    local active=false${hooks}
 ${probe?observation(plan):''}
     while GetGameTick()<${cap-1} do
-        local t=GetGameTick()
+        local t=GetGameTick()${before}
         if t==10 then
             mark('load',id,plane:GetEntityId())
             IssueTransportLoad({unit},plane)
-        elseif t==100 then
+        elseif t==100 then${check}
             mark('move',plane:GetEntityId(),table.getn(plane:GetCargo()),${x},12,204)
             IssueMove({plane},{${x},12,204})
-        elseif t==${at} then
+        elseif t==${at} then${check}
             local x,y,z=plane:GetPositionXYZ()
             mark('kill',plane:GetEntityId(),plane:GetCurrentLayer(),x,y,z,
                  table.getn(plane:GetCargo()),GetSurfaceHeight(x,z),GetTerrainHeight(x,z))

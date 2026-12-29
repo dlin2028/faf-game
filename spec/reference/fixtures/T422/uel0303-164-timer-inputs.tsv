@@ -1,0 +1,8 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_afold.sca	2	0	3f333333	be6e50c4 bd88c4e7 3e017505 3f4457fb 3f2443ef 3bb377fe 3a9113bd	LegL_B01	sink	ef95f205887bd16af43e6fbdbc5ce8e2a0bc3d6b20181b21b5728649f8ee2231
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_afold.sca	5	1	3f333333	3d98d5ae bdf7f58d 3ba0ba75 3b94f2d7 3b5504f2 3edfe59d bf663875	PisR_01	sink	9c5bfbbabe66a47f76233b046cc326ba6b7c275795539c31597a7b97b4545a4c
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_afold.sca	6	2	3f333333	bda15ef2 3b09cd4b 3e97147e 3b4038fe 3b5b4bff 3f24d6ed bf43dd21	LegL_B02	sink	2ce6ceb29b15675ea5fb5caf8de497990c6c3f3016b83b0b46fdd4cba7867b4b
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_afold.sca	7	2	3f333333	bd965762 bdf9934e 3b622a38 3b94f2d7 3b5504f2 3edfe59d bf663875	PisL_01	sink	f3f6c07fc505adf35751eba0deadfcacac549ddd881dd07a1b3e8ebf9f99fd91
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_afold.sca	11	6	3f333333	badabf3c bc35566b 3eafbb22 3b239fae 3a4e5a76 3f4b1906 bf1bd7a8	LegL_B03	sink	486d09d2ba80da5f9477e62a818ba7312eb6a3cae5f90394d393c707a322750b
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_afold.sca	16	11	3f333333	2e82c038 3c89a85d 3efeac10 3e99f619 bf7426cc b2c11752 3281c3c0	LegL_B04	sink	99d2fc82f152a044e40ca479dd2f9a8444a9f84e01fcf301331c358b1ebd968e
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_afold.sca	17	11	3f333333	ba5ed1ce bd3b0a2b be18a174 3f1fef07 bf47e49c b28fbeba 32b3a8db	PisL_02	sink	223bdbcbe0f149d10e3497b2ff9c1db8ec18b506dd0651bef622288947af9831

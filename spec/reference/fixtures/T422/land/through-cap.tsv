@@ -1,0 +1,5 @@
+id	cap	states	checks	views	entries	trailingOrdinaryStates	trailingProbeStates	startupOnly	differences
+cargo-422-xsl0101-0	500	501	11	501	4783	13	12	1	-
+cargo-422-xsl0104-0	500	501	11	501	4503	13	15	1	-
+cargo-422-del0204-0	500	501	11	501	4636	12	14	1	-
+cargo-422-ual0303-0	500	501	11	501	5238	14	12	1	-

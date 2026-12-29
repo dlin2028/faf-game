@@ -1,0 +1,4 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+cargo-422-xsl0101-1	500	500	10	500	4690	12	1,1,1,1	1,1,1,1	-	spawn=2,prelude=1,load=1,attach=1,carry=2,move=1,kill=1,detach=1,gone=1,end=1	04526e97888109821953ac94f88f2f76eeb267325d6fb71af2d8affb476063ff	11d7a61905c9504c86144577888efa5929da21aa72a7e2fc43966c68baf36211
+cargo-422-xsl0104-1	500	500	10	500	4677	12	1,1,1,1	1,1,1,1	-	spawn=2,prelude=1,load=1,attach=1,carry=2,move=1,kill=1,detach=1,gone=1,end=1	e78b17f9ff509e184dc4c35bcfb4247a5930e7897116a690aa9a4756d4d1c1c5	19869fe776c7baf690fbc9427a96f8423689671b2c986872d243e613f140de89
+cargo-422-ual0303-1	500	500	10	500	5422	12	1,1,1,1	1,1,1,1	-	spawn=2,prelude=1,load=1,attach=1,carry=2,move=1,kill=1,detach=1,gone=1,end=1	9f84785c22e829dd29ea669cc30ebf5a541a2f04f1131a3b69589c0000bc754f	dd9a09e471b104428f344ae08af85fd68825997a1f8ffd51945e1d066c109017

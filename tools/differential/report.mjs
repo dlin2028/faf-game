@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { cargoSummary } from './cargo-observations.mjs'
 import { activateDock, dockSummary } from './dock-observations.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -167,6 +168,17 @@ export function activation(row) {
     }
   } else if (job.kind==='sink') {
     if (job.subject==='drop') {
+      if(job.carried){
+        const {reference:a,candidate:b}=events.carried
+        const carry=events.byStage.carry
+        add(job.unit,'rider','carry','verified passenger before move and carrier loss',
+          a.loaded||b.loaded?{...carry,different:Math.max(carry.different,Number(a.loaded!==b.loaded))}:null)
+        if(!a.loaded||!b.loaded)return items
+        if(job.probe){
+          add(job.unit,'attachment','control','scheduled parent controls')
+          add(job.unit,'pose','rider','observed body and controller clocks')
+        }
+      }
       add('ura0104','transport','attach','loaded seat and timing')
       if (job.water && events.water.cargo!==1) return items
       add('ura0104','crash','kill','cargo count and position over water')
@@ -290,6 +302,8 @@ export function report(batch) {
   if(travel)summary.travel=travel
   const docking=dockSummary(trials)
   if(docking)summary.dock=docking
+  const cargo=cargoSummary(trials,pairs)
+  if(cargo)summary.cargo=cargo
   const engineers=engineerSummary(trials,pairs)
   if(engineers){
     const {actors,...counts}=engineers

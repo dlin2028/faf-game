@@ -1,0 +1,5 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_adeath02.sca	1	0	3f333333	3e6e5047 bd88c4e7 3e017505 3f4457fb 3f2443ef 3bb377fe 3a9113bd	LegR_B01	sink	a5d341011bb02c519d876d625efbef3dea5890626c5ef033b354be3d3e972d3c
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_adeath02.sca	4	1	3f333333	3d95688f 3b3ed145 3e97d7dd 3b4038fe 3b5b4bff 3f24d6ed bf43dd21	LegR_B02	sink	105ed50491e4a88a634aec30d669f958630ef3e701b312e2cf9f359421283a71
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_adeath02.sca	10	4	3f333333	badabd90 bc355616 3eafbb23 3b239fae 3a4e5a76 3f4b1906 bf1bd7a8	LegR_B03	sink	631fde44b1b88858ba6c65e2ba320794638ed29bbd506033620d24f993afc224
+/units/uel0303/uel0303_lod0.scm	/units/uel0303/uel0303_adeath02.sca	14	10	3f333333	2e82b058 3c89a876 3efeac10 3e99f619 bf7426cc b2c11752 3281c3c0	LegR_B04	sink	be53ac5bdd28ca4c5a7e2f952908290ce234628b38771de4e61e2e419cb9a364

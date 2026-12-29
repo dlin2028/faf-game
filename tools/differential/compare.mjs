@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { inspectCargo } from './cargo-observations.mjs'
 import { inspectFire } from './fire-observations.mjs'
 import { inspectCrossings } from './crossing-observations.mjs'
 import { inspectSonar } from './sonar-observations.mjs'
@@ -337,7 +338,7 @@ export function compareEvents(job, left, right) {
   const sonar = job.kind==='sonar' ? inspectSonar(job,left) : null
   const industry = job.kind==='industry' ? inspectIndustry(job,left,right,difference) : null
   const barrier = job.kind==='barrier' ? inspectBarrier(job,left,right,difference) : null
-  if(job.kind==='sink'&&job.subject==='aircraft')validateSink(job,right)
+  if(job.kind==='sink'&&(job.subject==='aircraft'||job.carried))validateSink(job,right)
   const dock = job.kind==='dock' ? inspectDock(job,left,right,difference) : null
   const pods = job.kind==='pods' ? inspectPods(job,left,right) : null
   const engineer = job.kind==='service'&&job.engineer ? inspectEngineers(job,left,right) : null
@@ -350,6 +351,7 @@ export function compareEvents(job, left, right) {
   const describe = pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (job.water) summary.water=waterFacts(job,left)
+  if (job.carried) Object.assign(summary,{carried:inspectCargo(job,left,right),controls:{}})
   if (sonar) summary.sonar=sonar.summary
   if (industry) summary.industry=industry.summary
   if (barrier) summary.barrier=barrier.summary
@@ -393,10 +395,10 @@ export function compareEvents(job, left, right) {
       observation.rows++
     }
     if (job.kind==='sink' && a) {
-      const group = stage==='read' ? summary.reads : stage==='random' ? summary.helpers :
+      const group = stage==='control' ? summary.controls : stage==='read' ? summary.reads : stage==='random' ? summary.helpers :
         stage==='stage' ? summary.callbacks : null
       if (group) {
-        const name = stage==='read' ? id+'/'+slot : stage==='random' ? slot : key
+        const name = stage==='read'||stage==='control' ? id+'/'+slot : stage==='random' ? slot : key
         observation = group[name] ??= { rows:0,different:0,first:null }
         observation.rows++
       }

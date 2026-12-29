@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/xsl0101/xsl0101_lod0.scm	/units/xsl0101/xsl0101_adeath03.sca	4	1	3d83126f	bfee9723 bd237e80 3fbdfac2 3f800000 00000000 00000000 00000000	Turret	sink	bc7356d5eec27ae90861fddb86c2320cd6c9b5e218f32a7f796f57550b601ab5
+/units/xsl0101/xsl0101_lod0.scm	/units/xsl0101/xsl0101_adeath03.sca	8	4	3d83126f	bce9f900 3e030640 402208ca 3f800000 00000000 00000000 00000000	Turret_Muzzle	sink	244e24e1ed007e8c215227b00ef2f83b315825704d1a0d2fe732ce216c26a6aa

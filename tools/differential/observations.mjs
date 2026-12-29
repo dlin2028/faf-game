@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { cargoFields, cargoProbes, ordinaryDropRows } from './cargo-observations.mjs'
 import { dockFields, dockProbes } from './dock-observations.mjs'
 import { podFields, podProbes } from './pod-observations.mjs'
 import { crashFields, crashProbes } from './crash-observations.mjs'
@@ -20,6 +21,7 @@ const arms = {
   launch:'serial index selector argc', birth:'serial index selector entity x y z w qx qy qz vx vy vz'
 }
 const sink = {
+  ...cargoFields,
   completion:'entity fraction', impact:'entity kind prior',
   spawn:'entity id layer x y z surface terrain', load:'entity carrier',
   prelude:'entity id layer x y z',
@@ -46,7 +48,7 @@ const probes = {
   walk:['body','watch','bounds'], ride:['pose','point','launch','birth','no-shot'],
   works:['eco','contact','work','pose','radar','point'],
   arms:['pose','point','launch','birth','no-shot'],
-  sink:['read','pose','point','offset','random','projectile','stage','impact']
+  sink:['read','pose','point','offset','random','projectile','stage','impact',...cargoProbes]
 }
 
 export function commonEvents(job, rows) {
@@ -273,7 +275,7 @@ export function waterFacts(job,rows) {
 }
 
 export function validateSink(job,rows) {
-  const input = reader(job,rows)
+  const input = reader(job,job.carried?ordinaryDropRows(rows):rows)
   if (job.water) {
     for (let i=1;i<rows.length;i++) assert(+rows[i].tick>=+rows[i-1].tick)
     return validateWater(job,input)
@@ -354,12 +356,22 @@ export function describeProbe(job,rows) {
   if (job.kind==='service') return describeService(job,rows)
   if (job.kind==='shield') return describeShield(job,rows)
   const entity = job.subject==='drop' ? '2' : '1'
-  let sample
+  let sample,rider
   return i => {
     const row = rows[i]
     if (!row) return
     const [stage,key,value,...rest] = row.marker.split('|')
     if (!probes[job.kind].includes(stage)) return
+    if(job.carried&&stage==='rider'){
+      rider={parent:value,attached:rest[0],layer:rest[1],body:rest.slice(2,9),
+        death:rest.slice(9,12),fold:rest.slice(12,15)}
+      return {entity,input:rider}
+    }
+    if(job.carried&&stage==='control'){
+      const path=[]
+      for(let n=+value;n>=0;n=job.parents[n])path.unshift(n)
+      return {entity,slot:+value,input:rider,path}
+    }
     if (job.kind==='arms') {
       if (stage==='pose') sample = { serial:+key, phase:value, building:rest[8], focus:rest[9] }
       const launch = ['launch','birth','no-shot'].includes(stage)

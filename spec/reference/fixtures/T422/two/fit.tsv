@@ -1,0 +1,6 @@
+id	clockState	exactXYZAndForward	total	firstTick	lastTick
+cargo-422-uel0303-2-p	-/-	140	160	5	36
+cargo-422-uel0303-2-p	fold/-	1075	1095	37	255
+cargo-422-uel0303-2-p	held/-	45	45	256	264
+cargo-422-uel0303-2-p	held/death	75	75	265	279
+cargo-422-uel0303-2-p	held/death-end	940	940	280	467
