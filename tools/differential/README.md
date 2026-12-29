@@ -56,6 +56,11 @@ node $tool plan --family injury --out C:/lab/injury-pilot
 node --test tests/differential*.test.mjs
 ```
 
+For production, upgrades, pause and retry, use the
+[industry batches](INDUSTRY.md) and [one-site reductions](INDUSTRY-ISOLATION.md).
+[T383](../../spec/reference/fixtures/T383/results.md) records the
+first unequal updates, interventions and remaining observations.
+
 ## T374 · Reproduce 51 pairs
 
 The [sonar](SONAR.md), [waterline](WATER.md) and [sensor](SENSORS.md)
@@ -136,6 +141,10 @@ tails, unresolved armies and ordinary/probe agreement.
 
 `coverage.json` summarizes the installed inventory. The JSON Lines files
 list individual units, first unequal ancestors, consumers and actions.
+`points.jsonl` lists every resolved numeric slot by owner, chain and
+case. `coverage.json` includes the count of unknown layouts and
+separate totals for slots, cases and individual samples. An unequal
+probe is distinct from a live mismatch or a confirmed gameplay read.
 `operations.jsonl` lists one row per applicable unit and mechanic. Keep
 matched and differing case IDs, including both if the results disagree.
 `coverage.json` counts a pair once, with a difference taking precedence.

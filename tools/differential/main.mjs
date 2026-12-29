@@ -13,6 +13,7 @@ import { operationCoverage, workRoots } from './batches.mjs'
 import { planInjury } from './injury-plan.mjs'
 import { planFire, reduceFire } from './fire-plan.mjs'
 import { planWater } from './water.mjs'
+import { reduceIndustry } from './industry.mjs'
 import { planTravel, reduceTravel } from './travel.mjs'
 import { mutation, sensitivity } from './sensitivity.mjs'
 
@@ -27,7 +28,7 @@ const [mode,...dirs] = positionals
 const rosterPlan = mode==='plan' && ['injury','fire','travel','water'].includes(values.family) && values.seed!==undefined
 if(['travel','water'].includes(values.family))assert(rosterPlan,values.family+' requires --seed')
 if (values.actor!==undefined && mode!=='mutate')
-  assert(mode==='plan' && values.feedback && values.reduce,'use --actor with mutate or a firing or travel case in --feedback and --reduce')
+  assert(mode==='plan' && values.feedback && values.reduce,'use --actor with mutate or a firing, travel or industry case in --feedback and --reduce')
 if (values.offset!==undefined || values.batches!==undefined)
   assert(rosterPlan,'use --offset and --batches on a seeded injury, fire, travel or water plan')
 if (values.family !== undefined) {
@@ -84,9 +85,10 @@ if (rosterPlan) {
   assert(!values.reduce || !values.seed)
   const prior = values.reduce && previous.find(t=>t.job.id===values.reduce)
   if (values.reduce) assert(prior,'unknown trial')
-  if (values.actor!==undefined) assert(prior.job.kind==='fire' || prior.job.subject==='travel')
+  if (values.actor!==undefined) assert(['fire','industry'].includes(prior.job.kind) || prior.job.subject==='travel')
   const tasks = values.family !== undefined ? familyCases(values.family) :
     values.reduce ? (prior.job.kind==='fire' ? reduceFire(prior,required('actor')) :
+      prior.job.kind==='industry' ? reduceIndustry(prior,required('actor')) :
       prior.job.subject==='travel' ? reduceTravel(prior,required('actor')) : reduceWalk(prior)) :
     values.seed ? guide(Number(values.seed),previous) : standard
   writeCases(root('out'),tasks)

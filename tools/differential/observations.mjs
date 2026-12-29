@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { fireFields, fireProbes, inspectFire } from './fire-observations.mjs'
 import { crossingFields, crossingProbes } from './crossing-observations.mjs'
 import { sonarFields, sonarProbes } from './sonar-observations.mjs'
+import { industryFields, industryProbes } from './industry-observations.mjs'
 import { enhancementFields, enhancementProbes } from './enhancement-observations.mjs'
 import { describeInjury, injuryFields, injuryProbes } from './injury-observations.mjs'
 import { describeService, serviceFields, serviceProbes } from './service-observations.mjs'
@@ -24,8 +25,9 @@ const sink = {
   stage:'callback serial draw'
 }
 
-export const fields = { arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields }
+export const fields = { arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields, industry:industryFields }
 const probes = {
+  industry:industryProbes,
   enhancement:enhancementProbes, sonar:sonarProbes,
   crossings:crossingProbes,
   fire:fireProbes,
@@ -315,7 +317,7 @@ export function waterline(job,left,right) {
 // Preserve input spellings. In particular a global helper call does not
 // identify a unit unless it is paired with the observed numeric selector.
 export function describeProbe(job,rows) {
-  if (job.kind==='crossings' || job.kind==='enhancement' || job.kind==='sonar') return
+  if (job.kind==='crossings' || job.kind==='enhancement' || job.kind==='sonar' || job.kind==='industry') return
   if (job.kind==='fire') return inspectFire(job,rows).describe
   if (job.kind==='injury') return describeInjury(job,rows)
   if (job.kind==='service') return describeService(job,rows)

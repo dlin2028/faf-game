@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { resolve } from 'node:path'
 import { expandSlots, installed } from '../../spec/v2/attachments.mjs'
 import { table } from './cases.mjs'
+import { pointCoverage } from './point-coverage.mjs'
 
 const spec = resolve(import.meta.dirname,'../../spec')
 const roster = table(resolve(spec,'v2/attachments/roster.tsv'))
@@ -119,14 +120,15 @@ function groupPaths(result, trials) {
     return {...a, groups:[...changed.values()], referenceReads:[...ref.get(a.path) ?? []],
       candidateReads:[...kit.get(a.path) ?? []]}
   })
-  return { causes, consumers, actionPaths }
+  return { causes, consumers, actionPaths, paths }
 }
 
 export function inventory(result, trials = []) {
   assert.equal(units.size,675)
   assert.deepEqual(capabilities.map(u=>u.id),[...units.keys()])
   assert.equal(result.overview.ids,units.size)
-  const { causes, consumers, actionPaths } = groupPaths(result, trials)
+  const { causes, consumers, actionPaths, paths } = groupPaths(result, trials)
+  const sampled = pointCoverage(roster,paths,trials)
   const selected = trials.flatMap(trial=>trial.exercises ?? [])
   const operations = Map.groupBy(selected,x=>x.id)
   for (const id of operations.keys()) assert(units.has(id), id)
@@ -168,7 +170,8 @@ export function inventory(result, trials = []) {
       observedNonExactPaths:new Set(observed.filter(a=>a.differing).map(a=>a.path)).size,
       testedNonExactPaths:new Set(actionPaths.filter(a=>a.differing && a.candidateReads.length).map(a=>a.path)).size}
   }
-  return {summary,units:unitsById,causes,consumers,actions:actionPaths}
+  summary.points = sampled.summary
+  return {summary,units:unitsById,causes,consumers,actions:actionPaths,points:sampled.points}
 }
 
 export function auditInstallation(kit, pin, trials) {
