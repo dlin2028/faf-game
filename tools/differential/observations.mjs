@@ -234,7 +234,7 @@ function validateWater(job,input) {
       const [entity,...scout]=take(aircraft?5:6,'prelude')
       assert(/^[1-9]\d*$/.test(entity) && +entity<=0xffffffff && !allocated.has(entity))
       allocated.add(entity)
-      assert.deepEqual(scout,['uel0101','Land',String(80+16*n),'16','64'])
+      assert.deepEqual(scout,['uel0101','Land',String(96+16*((n-1)%8)),'16',n>8?'80':'64'])
     }
     const [actual,...xyz]=take(job.at,'kill',1)
     if(aircraft)assert.deepEqual([actual,...xyz.map(Number)],['Air',job.x,job.y,job.z])

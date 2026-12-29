@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/xss0201/xss0201_lod0.scm	/units/xss0201/xss0201_adeath01.sca	8	0	3d4ccccd	c153bdc8 bf99f65e c2389e0c 345110b4 00000000 3f800000 00000000	Exhaust02	sinking	a19de18444c678a6d81504ee0832a7ffb4052ac2178a74474bf70c03d068efa9
+/units/xss0201/xss0201_lod0.scm	/units/xss0201/xss0201_adeath01.sca	7	0	3d4ccccd	41411f72 bf99f620 c1d5f621 345110b4 00000000 3f800000 00000000	Exhaust01	sinking	9515d542f8273525fc106d9f378a3aa86242528e25186e4002483f6cbb35a32b

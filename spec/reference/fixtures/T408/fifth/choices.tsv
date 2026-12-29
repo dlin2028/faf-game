@@ -1,0 +1,4 @@
+id	actor	prelude	group	priorCoverage	timerSlots	points
+water395-395-5-xss0103-p	xss0103	5	440	paired-read	24/1,33/2,42/3,53/7	115
+water395-395-6-urs0302-p	urs0302	6	280	unobserved	14/15,21/21,33/26,46/31	121
+water395-395-6-ues0202-p	ues0202	6	177	unobserved	13/22,20/21,32/6,46/1	127

@@ -1,0 +1,3 @@
+id	nativeSHA256	scriptSHA256	writerStates	readerStates	changedStates	writerChecks	readerChecks	changedChecks	reports	distinct	missing	wrong	lastReport	writerFaults	readerFaults
+water395-395-9-xss0103-a	cb0ad711ee1b4c843313720bff54ae21ec84e97a85b73a8db10aa8b72b576c29	778928ee90f9fa59b3ed9c997149749a154763060ffa75748a69bd83dbfe265f	451	464	0	10	10	0	10	10	-	0	450	1	1
+water395-395-9-xss0103-p	f0fd52711c152bfdf8df6b29a557f8b95099df840a9324ed1b47c2defa255e13	52d1276a5da7d3d964cff5b38bc989ec7df79b57fcde0b60070d71d2602ea712	451	462	0	10	10	0	10	10	-	0	450	1	1

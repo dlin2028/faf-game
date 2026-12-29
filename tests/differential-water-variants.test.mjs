@@ -125,17 +125,21 @@ test('Incomplete ship runs do not exhaust a prelude or collide with existing IDs
 
 test('Common prelude events enforce kill order and keep earlier ship scripts intact',()=>{
   const inputs=planVariants([batch()]).cases
-  for(const prelude of [1,2,3,4,5,6,7,8])for(const input of inputs) {
+  for(let prelude=1;prelude<=16;prelude++)for(const input of inputs) {
     const {job,script}=generate({...input,prelude})
     assert(script.indexOf('scout:Kill()')<script.indexOf('unit:Kill()'))
     assert(!generate({...input,prelude:undefined}).script.includes('scout'))
-    assert.equal(job.z,[164,156,176,192,164,156,176,192][prelude-1])
+    assert.equal(job.z,[164,156,176,192][(prelude-1)%4])
     const row=(tick,marker)=>({tick:String(tick),marker})
     const xyz=[job.x,12,job.z].join('|')
     const events=[row(5,'spawn|1|'+job.unit+'|Water|'+xyz+'|12|7'),
-      ...Array.from({length:prelude},(_,i)=>row(6,'prelude|'+(i+2)+'|uel0101|Land|'+(96+16*i)+'|16|64')),
+      ...Array.from({length:prelude},(_,i)=>row(6,'prelude|'+(i+2)+'|uel0101|Land|'+(96+16*(i%8))+'|16|'+(i<8?'64':'80'))),
       row(job.at,'kill|1|Water|'+xyz),row(320,'gone|1'),row(449,'end')]
     assert.equal(compareEvents(job,events,events).different,0)
+    if(prelude>8){
+      const misplaced=events.with(9,row(6,'prelude|10|uel0101|Land|96|16|64'))
+      assert.throws(()=>compareEvents(job,misplaced,misplaced))
+    }
     const numbered=id=>events.with(1,row(6,'prelude|'+id+'|uel0101|Land|96|16|64'))
     const shifted=numbered(prelude+3)
     assert.equal(compareEvents(job,shifted,shifted).different,0)
@@ -145,12 +149,12 @@ test('Common prelude events enforce kill order and keep earlier ship scripts int
     assert.throws(()=>compareEvents(job,events.toSpliced(1,1),events))
     if(prelude>1)assert.throws(()=>compareEvents(job,events.with(1,events[2]),events))
   }
-  for(const prelude of [0,1.5,9,'1'])assert.throws(()=>generate({...inputs[0],prelude}))
+  for(const prelude of [0,1.5,17,'1'])assert.throws(()=>generate({...inputs[0],prelude}))
   assert.throws(()=>generate({...inputs[0],unit:'drl0204',field:'flat'}))
 })
 
 test('Reject stale or contradictory jobs and invalid slices',()=>{
-  for(const options of [{seed:3840},{seed:-1},{seed:2**32},{offset:-1},{batches:0},{scouts:0},{scouts:1.2},{scouts:9}])
+  for(const options of [{seed:3840},{seed:-1},{seed:2**32},{offset:-1},{batches:0},{scouts:0},{scouts:1.2},{scouts:17}])
     assert.throws(()=>planVariants([batch()],options))
   for(const change of [
     b=>b.coverage.pin='b'.repeat(64),

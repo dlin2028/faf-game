@@ -43,10 +43,11 @@ function checkSeed(seed) {
   assert(Number.isInteger(seed) && seed>=0 && seed<=0xffffffff,'expected an unsigned 32-bit water seed')
 }
 
-const shipZ=[164,156,176,192,164,156,176,192]
-export const scoutLimit=shipZ.length
+const shipZ=[164,156,176,192]
+export const scoutLimit=16
+const aircraftLimit=8
 
-const airCases=Array.from({length:scoutLimit+1},(_,prelude)=>[false,true].map(probe=>({
+const airCases=Array.from({length:aircraftLimit+1},(_,prelude)=>[false,true].map(probe=>({
   id:'air-water-407-'+prelude+'-'+(probe?'p':'a'),kind:'sink',subject:'aircraft',
   water:true,unit:'xsa0303',field:'beach',seed:407,probe,prelude
 })))
@@ -55,7 +56,7 @@ export const airWaterFamilies={airWaterPilot:airCases[0],airWaterScouts:airCases
 export function water({unit,seed,probe,field,prelude,subject}) {
   if(subject==='aircraft'){
     assert(unit==='xsa0303'&&seed===407&&field==='beach')
-    assert(Number.isInteger(prelude)&&prelude>=0&&prelude<=scoutLimit)
+    assert(Number.isInteger(prelude)&&prelude>=0&&prelude<=aircraftLimit)
     assert.equal(typeof probe,'boolean')
     const plan={kind:'sink',water:true,subject,unit,seed,field,probe,prelude,parents:parents(unit),
       cap:450,at:5,x:128,y:12.5,z:192,heading:0}
@@ -74,7 +75,7 @@ export function water({unit,seed,probe,field,prelude,subject}) {
   if(prelude!==undefined) {
     assert(!drop && Number.isInteger(prelude) && prelude>=1 && prelude<=scoutLimit,'invalid scout count before ship kill')
     plan.prelude=prelude
-    plan.z=shipZ[prelude-1]
+    plan.z=shipZ[(prelude-1)%shipZ.length]
   }
   return {plan,script:waterScript(plan)}
 }

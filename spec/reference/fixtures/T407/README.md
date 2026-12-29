@@ -31,3 +31,13 @@ through the last state at 26,303. This arm also matches the
 Only 526 of 527 computed checks have a stored packet. Preserve the
 gap at 26,300. Both interventions require an independent installation
 test before crediting an edition.
+
+## Installed comparison with sim-96
+
+The [18 paired-arm results](installed.tsv) use the same package
+identities and [recheck procedure](../T408/README.md#comparing-two-installations)
+as T408. Four live failures on sim-95 accounted for 374 differing
+states and 26 unequal checks. Eight jobs had unequal observations.
+All 18 matched on the installed sim-96 build across 8,118 live
+states, 180 checks, 52,482 entries, 634 events and 85 contact
+observations. Neither package matched a complete shutdown tail.

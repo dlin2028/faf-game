@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/urs0302/urs0302_lod0.scm	/units/urs0302/urs0302_asink01.sca	23	0	3df5c28f	4098a3d7 bc5f8cc0 421e9794 3514442d 2b94442e 3f800000 36000001	Front_Right_Wake	sinking	f67d342228d144d97942b36af63b9616e90d7a6480d31273ee67cd7b61e9dff2
+/units/ues0202/ues0202_lod0.scm	/units/ues0202/ues0202_adeath01.sca	6	0	3d851eb8	3d392a35 40c623b1 4208726f 3f800000 34800000 00000000 00000000	Front_Turret01	sinking	e0a12d9e6ca13c8b1111f63b0b9ffcb609d50ecdb2c68832bc320a7c5f18089a

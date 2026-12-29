@@ -1,0 +1,4 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/urs0302/urs0302_lod0.scm	/units/urs0302/urs0302_asink01.sca	14	6	3df5c28f	34774a44 3fb55dbd 3eebb9fb 3f800000 33c00000 b33bbd0d a9047bd4	Back_Barrel_AA	sinking	3b2572da246bc83c5017ab6297bcf4126f0a7cb6f7e7c824b1df730e27b5f18b
+/units/urs0302/urs0302_lod0.scm	/units/urs0302/urs0302_asink01.sca	12	4	3df5c28f	40527484 3f4ea72a 3e4b86ff 3f800000 33affff8 34000001 33fffff9	Back_Turret_Barrel01	sinking	d87f8d5e2eb905ab296029d2d8d4b984d4246af8563483da037d8c84a78e9985
+/units/urs0302/urs0302_lod0.scm	/units/urs0302/urs0302_asink01.sca	10	3	3df5c28f	c0526e98 3f4ea735 3e4b86aa 3f800000 b3b00006 00000000 00000000	Front_Turret_Barrel01	sinking	863c14c791bc480e2cb2a6dddabaa89b4d7c777b2559e5d59cb34cffb09bdd96

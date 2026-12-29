@@ -112,10 +112,12 @@ export function waterScript(plan) {
 function scenario(plan) {
   const {unit,cap,probe,x=112,z=192,at=10,heading=0}=plan
   const aircraft=plan.subject==='aircraft'
+  const scoutCoordinates=plan.prelude>8
+    ? '80+16*(n>8 and n-8 or n),16,n>8 and 80 or 64' : '80+16*n,16,64'
   const prelude=plan.prelude?`
     local scouts={}
     for n=1,${plan.prelude} do
-        local scout=CreateUnit('uel0101',1,80+16*n,16,64,0,0,0,1,'Land')
+        local scout=CreateUnit('uel0101',1,${scoutCoordinates},0,0,0,1,'Land')
         scout:SetFireState('1')
         scouts[n]=scout
     end
