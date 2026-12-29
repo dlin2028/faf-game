@@ -66,6 +66,12 @@ export function activation(row) {
     }
   } else if (job.kind==='fire') {
     for (const a of events.fire) {
+      if(job.nanite==='issue') {
+        const installed=a.upgrades.find(r=>r.tick===job.start-1)?.installed
+        const status=a.events.upgrade
+        add(a.id,'enhancement','upgrade','NaniteMissileSystem before contact',
+          installed || status.different ? status : null)
+      }
       const hp=a.events.health
       add(job.enemy,'damage','health','target '+a.target+' opposite '+a.id,a.damaged || hp.different ? hp : null)
       if (!job.probe) continue

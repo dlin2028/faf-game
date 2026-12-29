@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { table } from './tables.mjs'
 
 const pilot=['uel0106','url0107','ual0106','uel0202','xsl0202','uel0303','url0202','xsb2101']
 export const fireCases=[false,true].map(probe=>({
@@ -10,16 +10,7 @@ export const fireCases=[false,true].map(probe=>({
 // Resolve the screened model instead of deriving its path from an actor ID.
 let inventory
 function sources() {
-  function read(name) {
-    const path=new URL('../../spec/'+name+'.tsv',import.meta.url)
-    const [header,...rows]=readFileSync(path,'utf8').trimEnd().split(/\r?\n/)
-    const fields=header.split('\t')
-    return rows.map(line=>{
-      const values=line.split('\t')
-      assert.equal(values.length,fields.length,name)
-      return Object.fromEntries(fields.map((key,i)=>[key,values[i]]))
-    })
-  }
+  const read=name=>table(new URL('../../spec/'+name+'.tsv',import.meta.url))
   const fixture='reference/fixtures/T306/'
   return inventory ??= {
     models:new Map(read(fixture+'support').map(r=>[r.id,r])),
@@ -59,11 +50,28 @@ export function fireActor(id) {
 
 // T342 seeded cases and their isolated reductions use the runtime inventory.
 // T338 has a frozen script and event schema.
-export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one)-/.test(id)
+export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
 
-export function fire({id,actors,field='flat',probe=false,start=20,cap=200,health=[start+1,50,100,150,cap-2]}={}) {
+export function fire({id,actors,air=false,nanite,revisit,field='flat',probe=false,start=20,cap=200,health=[start+1,50,100,150,cap-2]}={}) {
   assert.equal(field,'flat')
   assert.equal(typeof probe,'boolean')
+  const upgrade=/^fire-aa-(idle|issue)-[ap]$/.exec(id??'')?.[1]
+  assert.equal(nanite,upgrade,'invalid enhancement control')
+  const repeat=/^fire-return-(hold|move)-[ap]$/.exec(id??'')?.[1]
+  assert.equal(revisit,repeat,'invalid aircraft return')
+  if(repeat) {
+    assert.equal(actors.length,1)
+    assert.equal(actors[0].id,'xsl0401')
+    assert.equal(start,23)
+    assert.equal(cap,200)
+  }
+  assert.equal(air,!!upgrade || !!repeat || /^fire-air-\d+-\d+-[ap]$/.test(id??''),'invalid air firing request')
+  if(upgrade) {
+    assert.equal(actors.length,1)
+    assert.equal(actors[0].id,'url0301')
+    assert.equal(start,630)
+    assert.equal(cap,810)
+  }
   assert([start,cap].every(Number.isSafeInteger) && start>6 && cap>start+2)
   assert(Array.isArray(health) && health.length && health.every((t,i)=>
     Number.isSafeInteger(t) && t>(i?health[i-1]:start) && t<cap-1))
@@ -81,6 +89,10 @@ export function fire({id,actors,field='flat',probe=false,start=20,cap=200,health
     assert([x,z,dx,dz,heading].every(Number.isFinite) && Math.abs(heading)<=360)
     site(x,z)
     site(x+dx,z+dz)
+    if (air) {
+      assert(Math.abs(dx)===12 && dz===-16,'invalid air crossing')
+      site(x-dx,z+dz)
+    }
     const resolved=fireActor(id)
     if(route!==undefined)assert.deepEqual(route,resolved.route)
     if(mounts!==undefined)assert.deepEqual(mounts,resolved.mounts)
@@ -98,14 +110,18 @@ export function fire({id,actors,field='flat',probe=false,start=20,cap=200,health
   for(const a of ordered) {
     const radius=radii.get(a.id)
     assert(Math.hypot(a.x-224,a.z-32)>radius,'commander in range')
-    for(const b of ordered)if(a!==b)
-      assert(Math.hypot(a.x-b.x-b.dx,a.z-b.z-b.dz)>radius,'another target in range')
+    for(const b of ordered)if(a!==b) {
+      const dx=air ? Math.max(0,Math.abs(a.x-b.x)-Math.abs(b.dx)) : a.x-b.x-b.dx
+      assert(Math.hypot(dx,a.z-b.z-b.dz)>radius,'another target in range')
+    }
   }
-  const plan={kind:'fire',field,probe,start,cap,health:[...health],actors:ordered,enemy:'xel0305',power:'urb1201'}
+  const plan={kind:'fire',field,probe,start,cap,health:[...health],actors:ordered,enemy:air?'uea0107':'xel0305',power:'urb1201',...(air?{air}: {})}
+  if(repeat) plan.revisit=repeat
+  if(upgrade) Object.assign(plan,{nanite,work:[15,25,100,540,580,629,680]})
   return {plan,script:scenario(plan,runtimeMounts(id))}
 }
 
-function diagnostics(stop) {
+function diagnostics(stop,air) {
   return `
 local calls=0
 local function pose(row,phase,serial)
@@ -135,7 +151,14 @@ local function bind(row,index)
         local n=calls
         local target=self:GetCurrentTarget()
         local kind=type(selector)
-        mark('launch',n,id,index,kind,tostring(selector),table.getn(arg),target and target:GetEntityId() or -1)
+        mark('launch',n,id,index,kind,tostring(selector),table.getn(arg),target and target:GetEntityId() or -1)${air?`
+        if target and not target:BeenDestroyed() then
+            local a,b,c=target:GetPositionXYZ()
+            local q=target:GetOrientation()
+            mark('air-aim',n,target:GetEntityId(),target:GetCurrentLayer(),a,b,c,q[4],q[1],q[2],q[3])
+        else
+            mark('air-aim',n,-1,'-','-','-','-','-','-','-','-')
+        end`:''}
         if (kind=='string' and u:IsValidBone(selector)) or
            (kind=='number' and selector>=0 and selector<row.count and selector==math.floor(selector)) then
             local a,b,c=u:GetPositionXYZ(selector)
@@ -162,7 +185,7 @@ local function bind(row,index)
 end`
 }
 
-function scenario({actors,probe,cap,start,health,enemy,power},runtime) {
+function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit},runtime) {
   const bindings=runtime?`local live=row.actor:GetWeaponCount()
         mark('runtime',row.id,live)
         for index=1,live do bind(row,index) end
@@ -185,11 +208,13 @@ local function mark(kind,...)
         table.insert(fields,tostring(v))
     end
     LOG(table.concat(fields,'|'))
-end${probe?diagnostics(cap-1):''}
+end${probe?diagnostics(cap-1,air):''}
 local function place(key,army,x,z,qy,w,fire)
-    local u=CreateUnit(key,army,x,16,z,0,qy,0,w,'Land')
+    ${air?`local y=army==2 and 25 or 16
+    local layer=army==2 and 'Air' or 'Land'
+    local u=CreateUnit(key,army,x,y,z,0,qy,0,w,layer)`:"local u=CreateUnit(key,army,x,16,z,0,qy,0,w,'Land')"}
     u:SetFireState(fire)
-    mark('spawn',u:GetEntityId(),key,army,x,16,z,w,0,qy,0,fire,u:GetHealth())
+    mark('spawn',u:GetEntityId(),key,army,x,${air?'y':16},z,w,0,qy,0,fire,u:GetHealth())
     return u
 end
 local function run()
@@ -203,13 +228,30 @@ ${rows.join('\n')}
         row.id=row.actor:GetEntityId()${probe?`
         row.count=row.actor:GetBoneCount()
         ${bindings}`:''}
-    end
+    end${nanite?`
+    local actor=rows[1].actor
+    local brain=GetArmyBrain(1)
+    brain:GiveStorage('MASS',2000)
+    brain:GiveStorage('ENERGY',50000)
+    brain:GiveResource('MASS',2000)
+    brain:GiveResource('ENERGY',50000)
+    mark('fund',rows[1].id,2000,50000)`:''}
     while GetGameTick()<${cap-1} do
-        local t=GetGameTick()
+        local t=GetGameTick()${nanite?`
+        if t==20 then
+            mark('task',rows[1].id,'${nanite}','NaniteMissileSystem')${nanite==='issue'?`
+            IssueScript({actor},{TaskName='EnhanceTask',Enhancement='NaniteMissileSystem'})`:''}
+        end
+        if ${work.map(t=>'t=='+t).join(' or ')} then
+            mark('upgrade',rows[1].id,not not actor:HasEnhancement('NaniteMissileSystem'),actor:GetWorkProgress())
+        end`:''}
         if t==${start} then
             for _,row in ipairs(rows) do
                 row.enemy=place('${enemy}',2,row.tx,row.tz,0,1,'1')
-                row.target=row.enemy:GetEntityId()
+                row.target=row.enemy:GetEntityId()${air?`
+                local x=row.x*2-row.tx
+                IssueMove({row.enemy},{x,25,row.tz})
+                mark('cross',row.target,x,25,row.tz)`:''}
             end
         end
         local check=${health.map(t=>'t=='+t).join(' or ')}
@@ -222,7 +264,15 @@ ${rows.join('\n')}
                     mark('health',row.id,row.target,u:GetHealth(),u.Dead and true or false,false)
                 end
             end${probe?`
-            if t==5 or t==${start-1} or check then pose(row,'sample',0) end`:''}
+            if t==5 or t==${start-1} or check${revisit?' or (t>=90 and t<=132)':''} then pose(row,'sample',0) end`:''}${revisit?`
+            if t==100 then
+                if row.enemy:BeenDestroyed() or row.enemy.Dead then
+                    mark('return',row.target,'lost',row.tx,25,row.tz)
+                else
+                    mark('return',row.target,'${revisit}',row.tx,25,row.tz)${revisit==='move'?`
+                    IssueMove({row.enemy},{row.tx,25,row.tz})`:''}
+                end
+            end`:''}
         end
         WaitTicks(1)
     end

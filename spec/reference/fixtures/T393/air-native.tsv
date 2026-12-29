@@ -1,0 +1,5 @@
+id	nativeSHA256	scriptSHA256	writerStates	readerStates	changedStates	writerChecks	readerChecks	changedChecks	reports	distinct	missing	wrong	lastReport	writerFaults	readerFaults
+fire-return-hold-a	05a8fd4808293f71f3c5ca76f0cc91845db70ac4e4baa9ac399620ff25612044	935c22fabfce74eee87b34886626357912b554bc684eb3ee9585cbcc556226da	201	214	0	5	5	0	5	5	-	0	200	1	1
+fire-return-hold-p	574d3cd8c9d7c634a4b43b7ab94ba69dc0128c0bfeac2cd74cb0b20ded8605ff	45cc5368b37b0e647979474cb8f6b82f29bda997471e6f621dc181212b3dd9d7	201	216	0	5	5	0	5	5	-	0	200	1	1
+fire-return-move-a	c476a628b28ff6d1d6c02fd702854233798716c9760535854f6e2fca3758637a	2b8cc3396cf571afb9efa58b08fbfbceedffbb1fa54a3fee52e6b98ae8653b4a	201	216	0	5	5	0	5	5	-	0	200	1	1
+fire-return-move-p	8ebe69fc76abe2c45ee1a069bc10a03c6b047f67e46b9cc4e9e7982a9a75a5c9	2a4593cbd4aa913874205ad4681c475c01fbc410e70ddf9a72f0e5cf8aa8f92d	201	215	0	5	5	0	5	5	-	0	200	1	1

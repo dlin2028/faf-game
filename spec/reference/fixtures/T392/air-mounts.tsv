@@ -1,0 +1,4 @@
+id	actor	entity	weapon1	eligible	runtime	label	intended	calls	intendedAir	missingTarget	otherTarget	noBirth	unresolved	firstPositive	lastHP
+fire-aa-idle-p	url0301	2	2	1	3	NMissile	1048577	0	0	0	0	0	0	-	-
+fire-aa-idle-p	url0301	2	1	0	3	RightDisintegrator	1048577	3	0	0	3	0	0	-	-
+fire-aa-issue-p	url0301	2	2	1	3	NMissile	1048577	3	3	0	0	0	0	647	-

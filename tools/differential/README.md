@@ -39,7 +39,9 @@ Generate the [construction and firing](ARMS.md), [sinking](SINK.md),
 [shield and radar](SHIELD.md), [supply interruption](POWER.md),
 [engineer orders](SERVICE.md) and [commander enhancement](../../spec/changes/2026-12-29-enhancement-operations.md)
 pairs separately. Use the [shield receiver suite](BARRIER.md) for the
-22-ID comparison of incoming shots, charge loss and recovery. The [seeded damage
+22-ID comparison of incoming shots, charge loss and recovery. Test
+[aircraft crossings and return flights](AIR.md) to isolate upgrade gates,
+target layer and steering at launch. The [seeded damage
 plan](INJURY.md#regenerate-the-roster) also ranks the whole roster.
 Each uses its own reviewed work directory. Use each
 plan with its corresponding `--work` for `reference`, `run` and `compare`.

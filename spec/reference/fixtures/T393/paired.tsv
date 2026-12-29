@@ -1,0 +1,3 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+fire-return-hold	200	200	4	200	2426	11	1,1,1,1	1,1,1,1	-	spawn=3,cross=1,health=5,return=1,end=1	46a6ddcededcd508b12cec98c8866f449d4f947d8c4ba7b25b31061f4125061d	4059a46a40b8cab488348cc63cd209c43f4b94332957c4acbd26494b2dc38922
+fire-return-move	200	200	4	200	2482	11	1,1,1,1	1,1,1,1	-	spawn=3,cross=1,health=5,return=1,end=1	4e5abf0b52fad5cad2c33eff4aa0e6d0186e73c029a07e693d0bc3f8d85ee665	dc9a8f8819abd750570bec0a82f99962180f71e75c32d7db5e5e61065d196ec6

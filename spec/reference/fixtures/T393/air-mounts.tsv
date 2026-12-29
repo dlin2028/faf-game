@@ -1,0 +1,7 @@
+id	actor	entity	weapon1	eligible	runtime	label	intended	calls	intendedAir	missingTarget	otherTarget	noBirth	unresolved	firstPositive	lastHP
+fire-return-hold-p	xsl0401	2	4	1	5	LeftAA	1048577	12	12	0	0	0	0	42	-
+fire-return-hold-p	xsl0401	2	5	1	5	RightAA	1048577	3	3	0	0	0	0	30	-
+fire-return-hold-p	xsl0401	2	2	0	5	LeftArm	1048577	3	0	0	3	0	0	-	-
+fire-return-move-p	xsl0401	2	4	1	5	LeftAA	1048577	30	29	1	0	0	0	42	100
+fire-return-move-p	xsl0401	2	5	1	5	RightAA	1048577	3	3	0	0	0	0	30	100
+fire-return-move-p	xsl0401	2	2	0	5	LeftArm	1048577	1	0	0	1	0	0	-	100

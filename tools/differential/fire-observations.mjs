@@ -6,13 +6,15 @@ export const fireFields={
   health:'entity target health dead gone',
   runtime:'entity count',bind:'entity index count bound',unbound:'entity index',
   launch:'serial entity index kind selector argc target',
+  fund:'entity mass energy',task:'entity order item',upgrade:'entity installed work',
+  'return':'target order x y z',cross:'target x y z','air-aim':'serial target layer x y z w qx qy qz',
   muzzle:'serial x y z',unresolved:'serial',
   pose:'entity phase serial x y z w qx qy qz',
   point:'entity phase serial slot x y z forwardX forwardY forwardZ',
   missing:'entity phase serial slot',
   birth:'serial projectile x y z w qx qy qz vx vy vz','no-shot':'serial'
 }
-export const fireProbes=Object.keys(fireFields).filter(k=>k!=='spawn' && k!=='health')
+export const fireProbes=Object.keys(fireFields).filter(k=>!['spawn','health','cross','return','fund','task','upgrade'].includes(k))
 const finite=values=>assert(values.every(v=>v.trim() && Number.isFinite(+v)),'nonfinite fire sample')
 const integer=v=>assert.match(v,/^\d+$/)
 const bool=v=>assert(['true','false'].includes(v))
@@ -63,7 +65,7 @@ export function inspectFire(job,rows) {
     assert.deepEqual([unit,owner],[id,String(army)])
     finite(values)
     const hp=+values.pop(), angle=heading*Math.PI/360
-    assert.deepEqual(values.map(Number),[x,16,z,Math.fround(Math.cos(angle)),0,Math.fround(Math.sin(angle)),0,state])
+    assert.deepEqual(values.map(Number),[x,job.air && army===2 ? 25 : 16,z,Math.fround(Math.cos(angle)),0,Math.fround(Math.sin(angle)),0,state])
     assert(hp>0)
     return {entity,hp}
   }
@@ -81,7 +83,7 @@ export function inspectFire(job,rows) {
       assert(+count<=rows.length-i,'invalid runtime count')
       a.runtime=+count
       a.unbound=[]
-      observe({entity,input:{declared:a.mounts.length}})
+      observe({entity,input:{declared:a.mounts.length}},group(a.events,'runtime'))
       for(let j=a.mounts.length+1;j<=a.runtime;j++)
         a.mounts.push({index:j,label:'-',declared:false,selectors:[],...counts(true)})
     }
@@ -90,7 +92,7 @@ export function inspectFire(job,rows) {
         take(5,'unbound',entity,m.index)
         m.bound=false
         a.unbound.push(m.index)
-        observe({entity,input:{weapon:m.index}})
+        observe({entity,input:{weapon:m.index}},group(m,'binding'))
         continue
       }
       const [count,bound]=take(5,'bind',entity,m.index)
@@ -99,7 +101,7 @@ export function inspectFire(job,rows) {
       assert(+count>0 && (a.count===undefined || a.count===+count))
       a.count=+count
       m.bound=bound==='true'
-      observe({entity,input:{weapon:m.index}})
+      observe({entity,input:{weapon:m.index}},group(m,'binding'))
     }
   }
   function pose(t,a,phase,shot) {
@@ -107,14 +109,19 @@ export function inspectFire(job,rows) {
     const serial=shot?.serial??0
     const info={entity,input:{...shot?.input,phase,serial}}
     finite(take(t,'pose',entity,phase,serial))
-    observe(info)
+    if(shot?.poses) observe(info,shot.poses)
+    else observe(info)
     if(!shot)a.samples++
     for(const slot of actors[index].route) {
       // With no runtime weapons there is no bind row carrying bone count.
       const available=a.count===undefined ? !rows[i]?.marker.startsWith('missing|') : slot<a.count
       const data=take(t,available?'point':'missing',entity,phase,serial,slot)
       finite(data)
-      observe({...info,slot,selector:slot===shot?.slot?shot.selector:undefined})
+      const point={...info,slot,selector:slot===shot?.slot?shot.selector:undefined}
+      if(shot?.path?.includes(slot)) {
+        if(!available)shot.points.missing++
+        observe(point,shot.points)
+      } else observe(point)
       if(shot && phase==='before' && slot===shot.slot)
         shot.atSlot=available?data.slice(0,3):null
     }
@@ -148,6 +155,22 @@ export function inspectFire(job,rows) {
     const stage=key=>group(s.events,key)
     const sequence=group(shot,'events')
     observe(info,sequence,stage('launch'),...(aim==='unknown'?[]:[stage('target')]))
+    if(job.air) {
+      const [entityId,layer,...frame]=take(t,'air-aim',serial)
+      shot.path=[...s.route]
+      shot.poses={rows:0,different:0,first:null}
+      shot.points={rows:0,different:0,first:null,missing:0}
+      shot.targetLayer=layer
+      if(layer==='-') {
+        assert(entityId==='-1' && frame.every(v=>v==='-'))
+        shot.targetFrame=null
+      } else {
+        assert(entityId===target && target!=='-1')
+        finite(frame)
+        shot.targetFrame=frame
+      }
+      observe(info,sequence,stage('air-aim'))
+    }
     if(rows[i]?.marker.startsWith('muzzle|')) {
       shot.muzzle=take(t,'muzzle',serial)
       finite(shot.muzzle)
@@ -177,13 +200,30 @@ export function inspectFire(job,rows) {
   function launches(t) {
     while(rows[i]?.tick===String(t) && rows[i].marker.startsWith('launch|'))launch(t)
   }
+  if(job.nanite) {
+    const a=fire[0]
+    take(5,'fund',a.entity,2000,50000)
+    a.upgrades=[]
+  }
   for(let t=5;t<cap-1;t++) {
     launches(t)
+    if(job.nanite) {
+      const a=fire[0]
+      if(t===20) take(t,'task',a.entity,job.nanite,'NaniteMissileSystem')
+      if(job.work.includes(t)) {
+        const [active,progress]=take(t,'upgrade',a.entity)
+        bool(active)
+        finite([progress])
+        a.upgrades.push({tick:t,installed:active==='true',progress})
+        observe({entity:a.entity,input:{order:job.nanite}},group(a.events,'upgrade'))
+      }
+    }
     if(t===start)for(const a of fire) {
       const {x,z,dx,dz}=actors[a.index]
       const {entity,hp}=spawn(t,job.enemy,2,x+dx,z+dz,0,1)
       a.target=entity
       a.initialHealth=hp
+      if(job.air) take(t,'cross',entity,x-dx,25,z+dz)
     }
     const check=job.health.includes(t)
     for(const a of fire) {
@@ -201,7 +241,12 @@ export function inspectFire(job,rows) {
         if(hp!==null && hp<a.initialHealth)a.damaged=true
         observe({entity:a.entity,input:{target:a.target,initialHealth:a.initialHealth}},group(a.events,'health'))
       }
-      if(probe && (t===5 || t===start-1 || check))pose(t,a,'sample')
+      if(probe && (t===5 || t===start-1 || check || job.revisit && t>=90 && t<=132))pose(t,a,'sample')
+      if(job.revisit && t===100) {
+        const {x,z,dx,dz}=actors[a.index]
+        a.revisit=a.health.at(-1).dead?'lost':job.revisit
+        take(t,'return',a.target,a.revisit,x+dx,25,z+dz)
+      }
     }
     launches(t)
   }

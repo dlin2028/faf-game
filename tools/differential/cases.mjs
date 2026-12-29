@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
 import { walk } from './walk.mjs'
@@ -13,6 +13,7 @@ import { works, worksCases } from './works.mjs'
 import { industry, industryFamilies } from './industry.mjs'
 import { barrier, barrierFamilies } from './barrier.mjs'
 import { arms, armsCases } from './arms.mjs'
+import { airTargets, airUpgrade, airReturn } from './air-targets.mjs'
 import { fire, fireCases } from './fire.mjs'
 import { sink, sinkCases } from './sink.mjs'
 import { injury, injuryCases } from './injury.mjs'
@@ -27,10 +28,14 @@ export const first = ['flat', 'slope', 'still'].flatMap(name =>
 
 export const standard = [...first, ...rideCases, ...worksCases]
 const generators = { walk, crossings, ride, works, industry, barrier, arms, sink, shield, service, injury, fire, enhancement, sonar }
-const families = { crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
+const families = { airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
 export function familyCases(name) {
-  assert(Object.hasOwn(families,name),'choose --family from '+Object.keys(families).join(', '))
+  if (name==='airTargets' || name==='airPilot' || name==='airRest') {
+    const {cases} = airTargets()
+    return name==='airPilot' ? cases.slice(0,2) : name==='airRest' ? cases.slice(2) : cases
+  }
+  assert(Object.hasOwn(families,name),'choose --family from airTargets, airPilot, airRest, '+Object.keys(families).join(', '))
   return families[name]
 }
 
@@ -56,15 +61,4 @@ export function writeCases(out, cases) {
   writeFileSync(join(out, 'cases.json'), JSON.stringify(cases, null, 2) + '\n', { flag: 'wx' })
 }
 
-export const lines = path => readFileSync(path, 'utf8').trimEnd().split(/\r?\n/)
-
-export function table(path) {
-  const [header, ...rows] = lines(path)
-  const keys = header.split('\t')
-  assert.equal(new Set(keys).size, keys.length)
-  return rows.map(row => {
-    const fields = row.split('\t')
-    assert.equal(fields.length, keys.length, path)
-    return Object.fromEntries(keys.map((k, i) => [k, fields[i]]))
-  })
-}
+export { lines, table } from './tables.mjs'
