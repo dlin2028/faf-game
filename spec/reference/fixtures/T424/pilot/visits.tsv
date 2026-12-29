@@ -1,0 +1,5 @@
+id	prelude	seat	attached	detached	gone	present	loaded	released	lost	sinking	groups	ticks	controlRows	callbacks	timers	eventsSHA256
+cargo-424-url0306-0-a	0	Attachpoint_Med_01	41	250	450	-	1	1	1	0	-	0	0	-	-	9e770c1f7c8d6b477a048870de0fdef7466b9671a18aa4d78900c8e7311330d7
+cargo-424-url0306-0-p	0	Attachpoint_Med_01	41	250	450	-	1	1	1	1	-	445	5340	268/StartSinking,268/SinkDestructionEffects,448/CreateWreckage	268/8,273/8,280/10,292/4	c1be4b42d73f56d0e4c4d647b3a78625f23d5fc4e9dbeeb16d132a8c943c0b4c
+cargo-424-url0306-1-a	1	Attachpoint_Med_01	41	250	443	-	1	1	1	0	-	0	0	-	-	6fa6616087c7832818f99ae57ab3bd91ccca8b010c1835707138e075bb497160
+cargo-424-url0306-1-p	1	Attachpoint_Med_01	41	250	443	-	1	1	1	1	-	438	5256	265/StartSinking,265/SinkDestructionEffects,441/CreateWreckage	265/9,269/1,278/9,289/1	e47b891ea2079a052ce410c0686b975548a4f3b6ed5ba1697437b58b720514eb

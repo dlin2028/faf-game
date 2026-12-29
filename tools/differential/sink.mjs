@@ -184,7 +184,7 @@ end
 `
 }
 function cargo(plan) {
-  const {unit,probe,cap,at=250,x=112}=plan
+  const {unit,probe,cap,at=250,x=112,carrier='ura0104'}=plan
   const {hooks='',before='',check=''}=plan.carried?cargoHooks(plan):{}
   return `local setup=import('/lua/sim/ScenarioUtilities.lua')
 function OnPopulate()
@@ -200,9 +200,9 @@ local function mark(kind,...)
 end
 local function run()
     WaitTicks(5)
-    local plane=CreateUnit('ura0104',1,112,25,108,0,0,0,1,'Air')
+    local plane=CreateUnit('${carrier}',1,112,25,108,0,0,0,1,'Air')
     plane:SetFireState('1')
-    mark('spawn',plane:GetEntityId(),'ura0104',plane:GetCurrentLayer(),112,25,108)
+    mark('spawn',plane:GetEntityId(),'${carrier}',plane:GetCurrentLayer(),112,25,108)
     local unit=CreateUnit('${unit}',1,112,16,112,0,0,0,1,'Land')
     local id=unit:GetEntityId()
     unit:SetFireState('1')

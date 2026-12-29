@@ -210,7 +210,7 @@ function validateWater(job,input) {
   const drop=job.subject==='drop'
   let seat
   if (drop) {
-    take(5,'spawn',1,'ura0104','Air',112,25,108)
+    take(5,'spawn',1,job.carrier??'ura0104','Air',112,25,108)
     take(5,'spawn',2,job.unit,'Land',112,16,112)
     take(10,'load',2,1)
     if (peek()?.marker.startsWith('attach|')) {
@@ -255,7 +255,7 @@ function validateWater(job,input) {
     take(peek().tick,'gone',id)
   } else take(job.cap-1,'present',id)
   end()
-  return drop ? new Map([['1','ura0104'],['2',job.unit]]) : new Map([['1',job.unit]])
+  return drop ? new Map([['1',job.carrier??'ura0104'],['2',job.unit]]) : new Map([['1',job.unit]])
 }
 
 export function waterFacts(job,rows) {
@@ -331,6 +331,7 @@ function waterSamples(job,rows) {
     const depth = +surfaceY - +y
     const key = [tick,draw,serial,slot].join('/')
     samples.set(key,{tick:+tick,draw:+draw,serial:+serial,slot:+slot,y,surfaceY,
+      ...(job.staticModel?{xyz:marker.split('|').slice(3,6),body:rows[i+1].marker.split('|').slice(2,9)}:{}),
       derivedDepth:depth,derivedSide:depth<0 ? 'above' : 'submerged'})
   }
   return samples
@@ -388,8 +389,14 @@ export function describeProbe(job,rows) {
     if (stage==='stage') return {entity,input:{callback:key,serial:+value,draw:+rest[0]}}
     if (stage==='projectile') return {entity,slot:+key,projectile:value,input:{draw:+rest.at(-1)}}
     if (stage==='read') {
-      const [seconds,rate,duration] = rows[i+1].marker.split('|').slice(-3)
+      const pose=rows[i+1].marker.split('|')
+      const [seconds,rate,duration] = pose.slice(-3)
       sample = { serial:+key, slot:+value, draw:+rest[3], seconds, rate, duration, ...choice(rows,i) }
+      if(job.staticModel){
+        sample.body=pose.slice(2,9)
+        sample.path=[]
+        for(let n=+value;n>=0;n=job.parents[n])sample.path.unshift(n)
+      }
     }
     return {entity,slot:stage==='point' ? +value : sample?.slot,input:sample}
   }

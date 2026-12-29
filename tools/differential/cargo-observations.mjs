@@ -43,7 +43,7 @@ function inspect(job,rows){
       assert.equal(t,6)
       assert(+entity>2&&!scouts.has(entity))
       scouts.add(entity)
-      assert.deepEqual(v,['uel0101','Land',String(80+16*scouts.size),'16','64'])
+      assert.deepEqual(v,['uel0101','Land',String(96+16*((scouts.size-1)%8)),'16',scouts.size>8?'80':'64'])
     }else if(stage==='carry'){
       const [parent,attached,layer,member,health,complete]=v
       assert.equal(v.length,6)
@@ -93,6 +93,32 @@ export function inspectCargo(job,left,right){
   return {reference:inspect(job,left),candidate:inspect(job,right)}
 }
 
+// Read scope is this rider only. Scout and carrier animations are independent.
+function staticSummary(job,paths,timing,samples,eligible){
+  const models=paths.map(p=>p.has(job.staticModel))
+  const clips=paths.map(p=>[...p].filter(v=>v.startsWith('/units/'+job.unit+'/')&&v.endsWith('.sca')))
+  const clocks=timing?Object.values(timing.carried).map(f=>
+    !!(f.deathReads||Object.keys(f.death).length||Object.keys(f.fold).length)):[]
+  const action=clips.some(c=>c.length)||clocks.some(Boolean)?'observed':
+    eligible&&timing&&models.every(Boolean)?'none-observed':'unobserved'
+  const timers=[]
+  for(const {reference:a,candidate:b,state:side} of samples){
+    const {tick,serial,slot,draw,surfaceY}=a??b
+    const path=[]
+    for(let n=slot;n>=0;n=job.parents[n])path.unshift(n)
+    const index=a&&b?a.xyz.findIndex((v,i)=>v!==b.xyz[i]):-1
+    const state=!a||!b?'unobserved':index===-1?'matched':'different'
+    const field=!a||!b?'request':['x','y','z'][index]??null
+    timers.push({tick,serial,slot,path,draw,surfaceY,stage:'read',state,field,side,
+      reference:a?.xyz??null,candidate:b?.xyz??null})
+  }
+  timers.sort((a,b)=>a.tick-b.tick||a.draw-b.draw||a.serial-b.serial)
+  const target=timers.filter(r=>r.slot===8)
+  return {models,clips,clocks,action,timers,first:timers.find(r=>r.state!=='matched')??null,
+    slot8:{reference:target.filter(r=>r.reference).length,candidate:target.filter(r=>r.candidate).length,
+      paired:target.filter(r=>r.reference&&r.candidate).length,different:target.filter(r=>r.state==='different').length}}
+}
+
 export function cargoSummary(trials,pairs){
   const records=new Map(trials.filter(t=>t.job.carried).map(t=>[t.job.id,t]))
   if(!records.size)return
@@ -129,6 +155,7 @@ export function cargoSummary(trials,pairs){
       &&Object.values(timing.carried).every(f=>f.overlap>0)
     const line=timing?.waterline.samples??[]
     attempts.push({unit:job.unit,prelude:job.prelude,ordinary:p.ordinary,probe:p.probe,neutral,exact,
+      ...(job.staticModel?{static:staticSummary(job,paths,timing,line,neutral&&seat&&lost)}:{}),
       seat,priorSeat,carried:all('loaded'),released:all('released'),lost,sinking,removed:all('removed'),
       selected,heldDuringDeath,isolated:isolated?.group??null,
       actions,unknown,controls:timing?.byStage.control?.rows??0,reads:timing?.byStage.read?.rows??0,

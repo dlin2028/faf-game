@@ -179,9 +179,9 @@ export function activation(row) {
           add(job.unit,'pose','rider','observed body and controller clocks')
         }
       }
-      add('ura0104','transport','attach','loaded seat and timing')
+      add(job.carrier??'ura0104','transport','attach','loaded seat and timing')
       if (job.water && events.water.cargo!==1) return items
-      add('ura0104','crash','kill','cargo count and position over water')
+      add(job.carrier??'ura0104','crash','kill','cargo count and position over water')
       add(job.unit,'rider','detach','seat and crash detachment')
       if (job.water && events.water.gone) add(job.unit,'destruction','gone','first rider removal observation')
       else add(job.unit,'presence','present','passenger observed before cap')

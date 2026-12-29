@@ -1,0 +1,3 @@
+id	ticks	exactCurrent	exactPrevious	unmatched	clockRows	actorClipPaths	directReads	timers	selected	helperDraws	stages	otherUnmatched
+cargo-424-url0306-0-p	445	5244	96	0	0	0	5	4	8,8,10,4	48	268/StartSinking,268/SinkDestructionEffects,448/CreateWreckage	-
+cargo-424-url0306-1-p	438	5160	96	0	0	0	5	4	9,1,9,1	49	265/StartSinking,265/SinkDestructionEffects,441/CreateWreckage	-

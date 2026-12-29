@@ -70,7 +70,7 @@ export const airWaterFamilies={
 }
 
 export function water({unit,seed,probe,field,prelude,subject,id}) {
-  if(seed===422&&subject==='drop'&&id?.startsWith('cargo-422-')){
+  if(id?.startsWith('cargo-422-')||id?.startsWith('cargo-424-')){
     const plan=cargoPlan({unit,seed,probe,field,prelude,subject,id},parents(unit))
     return {plan,script:waterScript(plan)}
   }

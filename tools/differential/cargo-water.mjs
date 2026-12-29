@@ -12,13 +12,16 @@ const actions=spec('v2/attachments/actions')
 const requests={uel0303:[14],xsl0101:[8],xsl0104:[18],del0204:[12,17],ual0303:[11]}
 const second=Object.keys(requests).slice(1)
 
-function pair(unit,prelude){
+function pair(unit,prelude,seed=422){
   return [false,true].map(probe=>({
-    id:'cargo-422-'+unit+'-'+prelude+'-'+(probe?'p':'a'),
-    kind:'sink',water:true,subject:'drop',unit,field:'flat',seed:422,prelude,probe
+    id:'cargo-'+seed+'-'+unit+'-'+prelude+'-'+(probe?'p':'a'),
+    kind:'sink',water:true,subject:'drop',unit,field:'flat',seed,prelude,probe
   }))
 }
+const staticPair=n=>pair('url0306',n,424)
 export const cargoFamilies={
+  staticPilot:[...staticPair(0),...staticPair(1)],
+  staticScouts:Array.from({length:11},(_,i)=>staticPair(2+i)).flat(),
   cargoPilot:[...pair('uel0303',0),...pair('uel0303',1)],
   cargoLand:second.flatMap(unit=>pair(unit,0)),
   cargoLandScout:second.filter(unit=>unit!=='del0204').flatMap(unit=>pair(unit,1)),
@@ -26,15 +29,17 @@ export const cargoFamilies={
 }
 
 export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
-  assert(Object.hasOwn(requests,unit)&&field==='flat'&&subject==='drop'&&seed===422)
+  const staticRider=seed===424
+  assert(field==='flat'&&subject==='drop')
+  assert(staticRider?unit==='url0306':seed===422&&Object.hasOwn(requests,unit))
   assert.equal(typeof probe,'boolean')
-  assert(Number.isSafeInteger(prelude)&&prelude>=0&&prelude<=8)
-  assert.equal(id,pair(unit,prelude)[+probe].id)
-  const carrier='ura0104'
+  assert(Number.isSafeInteger(prelude)&&prelude>=0&&prelude<=(staticRider?12:8))
+  assert.equal(id,pair(unit,prelude,seed)[+probe].id)
+  const carrier=staticRider?'ura0107':'ura0104'
   const size=+transports.get(unit).transportClass
   assert([1,2,3].includes(size)&&+transports.get(carrier)[['small','medium','large'][size-1]]>0)
   const slots=new Set()
-  for(const target of requests[unit]){
+  for(const target of staticRider?parents.keys():requests[unit]){
     for(let n=target;n!==-1;n=parents[n]){
       assert(Number.isInteger(parents[n])&&parents[n]<n)
       slots.add(n)
@@ -46,8 +51,13 @@ export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
     .map(({group,clip,frames,secondsBits,roles})=>({
       group:+group,clip,frames:+frames,secondsBits,role:roles.includes('TransportAnimation')?'fold':'death'
     }))
-  assert(clips.some(c=>c.role==='death'))
+  if(staticRider){
+    assert.deepEqual(parents,[-1,0,1,1,1,2,3,4,0,0,0,1])
+    assert.equal(clips.length,0)
+    assert.equal(size,2)
+  }else assert(clips.some(c=>c.role==='death'))
   return {kind:'sink',water:true,carried:true,subject,unit,seed,field,probe,prelude,parents,
+    ...(staticRider?{staticModel:'/units/url0306/url0306_lod0.scm'}:{}),
     carrier,size,priorSeat:priorSeats[unit]??null,route,clips,cap:500,at:250,x:112,z:204,heading:0}
 }
 
@@ -85,10 +95,11 @@ export function cargoHooks({probe,prelude,route}){
             mark('control',id,s,x,y,z,dx,dy,dz)
         end
     end`:'')
+  const site=prelude>8?'80+16*(n>8 and n-8 or n),16,n>8 and 80 or 64':'80+16*n,16,64'
   const before=(prelude?`
         if t==6 then
             for n=1,${prelude} do
-                local scout=CreateUnit('uel0101',1,80+16*n,16,64,0,0,0,1,'Land')
+                local scout=CreateUnit('uel0101',1,${site},0,0,0,1,'Land')
                 scout:SetFireState('1')
                 local actor,layer=scout:GetEntityId(),scout:GetCurrentLayer()
                 local x,y,z=scout:GetPositionXYZ()
