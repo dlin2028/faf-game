@@ -1,9 +1,10 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
+import { waterImpactInputs } from './water-impact-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
 function table(name,root = new URL('../../spec/v2/attachments/',import.meta.url)) {
@@ -186,6 +187,7 @@ function measuredControls(inputs) {
 const navalControls=measuredControls(navalInputs)
 const productionControls=measuredControls(productionInputs)
 const eventControls=measuredControls(eventInputs)
+const waterImpactControls=measuredControls(waterImpactInputs)
 
 let active, fold
 export function contactMotion(path,frames,duration,edition) {
@@ -394,9 +396,10 @@ export function movementPoints(design,edition) {
     // Extent selectors can be assigned by the movement name transfer itself.
     const crossing = crossingControls().anchors.get(design.id) ?? []
     const events = hasEventControls(edition) ? eventControls().anchors.get(design.id) ?? [] : []
-    if (crossing.length || events.length) {
+    const impact = hasWaterImpactControls(edition) ? waterImpactControls().anchors.get(design.id) ?? [] : []
+    if (crossing.length || events.length || impact.length) {
       const prior = movement.anchors.get(design.id) ?? []
-      const anchors=[...prior,...crossing,...events].sort((a,b)=>a[0]-b[0])
+      const anchors=[...prior,...crossing,...events,...impact].sort((a,b)=>a[0]-b[0])
       return {names:names ?? [],anchors}
     }
   }
@@ -412,7 +415,9 @@ export function movementAction(record,edition) {
   const naval=apply(result,navalControls())
   if (!hasProductionControls(edition)) return naval
   const production=apply(naval,productionControls())
-  return hasEventControls(edition) ? apply(production,eventControls()) : production
+  if (!hasEventControls(edition)) return production
+  const event=apply(production,eventControls())
+  return hasWaterImpactControls(edition) ? apply(event,waterImpactControls()) : event
 }
 
 function movementLayersFor(record,edition) {

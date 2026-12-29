@@ -9,15 +9,18 @@ changes what players can do.
 
 ## 29 December · Installed compatibility
 
-[Sim-95](reproduction/sim-95.md) matches all 550 live and ordered
-comparisons through [T405](reference/fixtures/T405/README.md).
-Both natural 54-game campaigns and all 11 T358 and T360 games agree.
-On [T387](reference/fixtures/T387/sim-95.tsv) five of six games
-match. S09 first differs at 18,719. The
-[water timer variations](reference/fixtures/T407/README.md)
-recover all four new live failures and S09 on a diagnostic layer.
-Require installed verification. The [54 stock fields](reference/fixtures/T353/findings.md),
-service play and ordinary replay exchange remain open.
+[Sim-96](reproduction/sim-96.md) matches 648 live and ordered
+comparisons through [T412](reference/fixtures/T412/sim-96.json).
+Both natural 54-game campaigns and all 17 T358, T360 and T387
+games agree through the timed outcomes. S09 recovered 7,585
+states and 152 computed checks. The older A07 verdict count
+varied on [repeat](reference/fixtures/T246/sim-96-repeat.tsv)
+with identical state and check streams. Additional tests still
+expose failures at [docking](reference/fixtures/T410/sim-96.tsv),
+[water impact](reference/fixtures/T421/README.md) and
+[transport loss](reference/fixtures/T422/README.md).
+The [stock fields](reference/fixtures/T353/findings.md), service
+play and ordinary replay exchange remain open.
 
 ## Working baseline
 

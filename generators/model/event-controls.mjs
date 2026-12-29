@@ -2,34 +2,11 @@
 // ordinary action clock, signed sample decoder and generated model.
 const fixtures = new URL('../../spec/reference/fixtures/',import.meta.url)
 
-export function eventInputs(table) {
-  const files = ['T394/','T397/','T398/roots-','T398/water-aux-',
-    'T398/xas0306-294-aux-','T398/xrs0205-344-root-','T399/','T400/','T401/',
-    'T401/sixth/','T401/pitch/','T401/eighth/','T402/','T403/']
-  const numeric = new Map([
-    ['102/12','Lug12'],['106/1','Lug1'],['106/8','Lug8'],
-    ['180/1','Lug1'],['180/2','Lug2'],['181/1','Lug1'],['181/2','Lug2'],
-    ['272/2','Leg_L03_B01'],['272/4','Leg_L01_B01'],
-    ['282/0','URS0303'],['282/16','Light_02'],['282/18','Light_04'],
-    ['283/0','URS0303'],['283/15','Light_01'],
-    ['298/0','XEA0002'],['298/1','Turret_Pivot'],['298/11','Turret_Barrel02'],
-    ['304/0','XEB2402'],['304/4','B03'],['344/3','Exhaust_Right']
-  ])
+export function measuredEventPaths(table,files,numeric,expected) {
   const roster = new Map(table('roster').map(r=>[r.id,r]))
   const local = Map.groupBy(table('controls'),r=>r.key)
   const actions = new Map(table('actions').map(r=>[r.group,r]))
   const channels = new Map(table('channels').map(r=>[r.group+'/'+r.slot,r.refSha256]))
-  const expected = new Map([
-    ['102',[0,9,12]],['103',[0]],['106',[0,1,2,8]],['109',[0]],['110',[0]],
-    ['112',[0,1,2,3,4,6,8,9,10,12]],['113',[0,1,4,7]],['178',[13,19,20,21]],
-    ['180',[0,1,2,4,11,51]],['181',[0,1,2,3,4,15,16,31,40]],
-    ['183',[0]],['184',[0]],['272',[0,2,4]],
-    ['279',[0,2,3,5,15,22,28,29]],['282',[0,1,3,4,7,8,16,18,20,26,29]],
-    ['283',[0,1,4,5,8,9,13,15,20,32,33]],['294',[0,17]],['295',[0,1,2,20]],
-    ['298',[0,1,7,11,17]],['304',[0,4,5]],
-    ['320',[0,3,7]],['321',[0,8,12]],['344',[0,3]],['345',[0,1]],
-    ['437',[16,18,21,24,29,30]],['448',[0,7,27]],['451',[0]],['452',[0]]
-  ])
   const byClip = new Map([...expected.keys()].map(group=>[actions.get(group).clip,group]))
   const inputs = files.flatMap(source=>table(source+'inputs',fixtures)).map(r=>{
     const group=byClip.get(r.clip)
@@ -63,6 +40,34 @@ export function eventInputs(table) {
     return {...r,sha256:r.refSha256}
   })
   if (used.size) throw Error('Missing event samples')
+  return {roster,local,actions,bindings,values,sources}
+}
+
+export function eventInputs(table) {
+  const files = ['T394/','T397/','T398/roots-','T398/water-aux-',
+    'T398/xas0306-294-aux-','T398/xrs0205-344-root-','T399/','T400/','T401/',
+    'T401/sixth/','T401/pitch/','T401/eighth/','T402/','T403/']
+  const numeric = new Map([
+    ['102/12','Lug12'],['106/1','Lug1'],['106/8','Lug8'],
+    ['180/1','Lug1'],['180/2','Lug2'],['181/1','Lug1'],['181/2','Lug2'],
+    ['272/2','Leg_L03_B01'],['272/4','Leg_L01_B01'],
+    ['282/0','URS0303'],['282/16','Light_02'],['282/18','Light_04'],
+    ['283/0','URS0303'],['283/15','Light_01'],
+    ['298/0','XEA0002'],['298/1','Turret_Pivot'],['298/11','Turret_Barrel02'],
+    ['304/0','XEB2402'],['304/4','B03'],['344/3','Exhaust_Right']
+  ])
+  const expected = new Map([
+    ['102',[0,9,12]],['103',[0]],['106',[0,1,2,8]],['109',[0]],['110',[0]],
+    ['112',[0,1,2,3,4,6,8,9,10,12]],['113',[0,1,4,7]],['178',[13,19,20,21]],
+    ['180',[0,1,2,4,11,51]],['181',[0,1,2,3,4,15,16,31,40]],
+    ['183',[0]],['184',[0]],['272',[0,2,4]],
+    ['279',[0,2,3,5,15,22,28,29]],['282',[0,1,3,4,7,8,16,18,20,26,29]],
+    ['283',[0,1,4,5,8,9,13,15,20,32,33]],['294',[0,17]],['295',[0,1,2,20]],
+    ['298',[0,1,7,11,17]],['304',[0,4,5]],
+    ['320',[0,3,7]],['321',[0,8,12]],['344',[0,3]],['345',[0,1]],
+    ['437',[16,18,21,24,29,30]],['448',[0,7,27]],['451',[0]],['452',[0]]
+  ])
+  const {roster,local,actions,bindings,values,sources}=measuredEventPaths(table,files,numeric,expected)
   const anchors = []
   for (const [tick,child] of [[17558,'4'],[17532,'5']]) {
     const path = table('T396/S09-'+tick+'-anchors',fixtures)

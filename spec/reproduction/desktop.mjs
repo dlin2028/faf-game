@@ -604,6 +604,12 @@ const providers = new Map([
     changes: '2e235e92c1925e387fbacce5cac7dcb5deffeb8eec5f151abe841e634402a1ba',
     actions: ['content/units/xea0002/xea0002_aopen02.sca'],
   }],
+  ['sim-96', {
+    parent: 'sim-95', bytes: 2690188365,
+    ledger: '41e123e4c9ed88aeb959b9777ef7121f3a1878b88bf147740507829e0ac19d22',
+    manifest: '7dcf3bdf2a1983a1a5928996cb11ad01957522f21cb88e826d80af2461f1cb08',
+    changes: 'a12d245a1b0e7b35ca29bb05dcec924cde4e1835a90af4006aa9659f49639d01',
+  }],
 ])
 
 export function desktopArguments(values) {
