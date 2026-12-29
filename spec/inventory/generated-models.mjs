@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -233,6 +233,15 @@ const navalRotations = new Map([
   ['/units/urb3201/urb3201_aupgrade.sca',[['Lug3','79e49e9cd86c1ecd722e9c316575304b22464b72bc713c8fd03b3d6a536e74f2']]],
 ])
 
+const productionRotations = new Map([
+  ['/units/uab1103/uab1103_apump.sca',[['Lug1','0149a0b282fc8f78d89f816947a5d58776d0bd3e8898ac770a2e9437713a627c']]],
+  ['/units/uab1202/uab1202_apump.sca',[['Lug1','c77d0f34baeb96b3a6cf7bf52123ba1b93026b8bd0cc66928675d0ecd91af093']]],
+  ['/units/urb1103/urb1103_apump.sca',[['Lug3','cd55693fb926b06550f1818d822fae5f459a6beacc0a3b85df307b2dd78c3a59']]],
+  ['/units/urb1202/urb1202_apump.sca',[['Lug2','f2d31df143780afae99077c397b8f4cf5f135376618ba71fc1578ca70a07f6d8'],['Lug3','9791590c597e9ea865c36c058883feefb69678736037fefb4e554bafde4c9c22']]],
+  ['/units/ueb3202/ueb3202_aupgrade.sca',[['B14','429b69c214e17ae9f68ccd930a17dd6a8808ba32a33c04fc51014a8b45d5b688']]],
+  ['/units/urb3202/urb3202_aupgrade.sca',[['Lug5','ed313e7916327832b53ca683573a0e8c49954bebf2ea0556b39021bb244ef3b6'],['Lug6','09a3dd810e85a26f0bed78c7078590e8bdfb57c18b6ef3548ec0603546497b15'],['Lug7','1bd35c95b749f617eef297109f456400d64741c99cb9e80374ec77da1dfd4b41'],['Lug12','fe270b47977a2baea92ee84def929de3a8698f95e0c6f4ef0a95316c1fa90b97'],['Lug13','bfdc594798aef8d9ef7db556ee06a7d14e8ccdc4caecc5d2abaf6a7966fac58c'],['Lug14','c143d91cf67934464096e637ac63fb272c1ed740342210c2c8913910cdb4da70']]],
+])
+
 export function checkSca(entry, b, edition) {
   check(b.length >= 32 && b.toString('latin1', 0, 4) === 'ANIM', 'SCA signature or short header')
   const u = p => b.readUInt32LE(p)
@@ -250,7 +259,8 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasNavalControls(edition) && navalRotations.get(entry.vpath)) ||
+  const changes = (hasProductionControls(edition) && productionRotations.get(entry.vpath)) ||
+    (hasNavalControls(edition) && navalRotations.get(entry.vpath)) ||
     (hasCrossingControls(edition) && entry.vpath==='/units/xsl0001/xsl0001_awalk.sca' &&
       [['Right_Foot','2200da90c358d969046d734b6e771f0ab2f38fa47e4eed137b25afd382ead13e']]) ||
     (hasHeldControls(edition) && heldRotations.get(entry.vpath)) ||

@@ -1,0 +1,17 @@
+case	army	built	air	land	structures	engineer	tech2	tech3	experimental	transportation	naval	navalKills	navalLost	different
+S12	1	257	18	166	88	37	56	3	0	1	0	0	0	-
+S12	2	179	8	136	41	35	3	0	0	0	0	0	0	-
+S46	1	503	80	338	97	32	85	0	0	5	0	0	0	air,land,structures,engineer,transportation
+S46	2	503	95	310	118	98	123	8	0	6	0	0	0	built,air,engineer,tech3
+S46	3	784	173	478	156	43	258	102	2	6	0	0	0	built,air,land,tech2,tech3
+S46	4	604	76	413	135	75	117	18	0	6	0	0	0	built,air,land,engineer,tech2,tech3,transportation
+S45	1	148	2	109	40	36	1	0	0	1	0	1	0	-
+S45	2	410	64	242	115	73	26	1	0	5	7	1	0	-
+S45	3	194	51	81	60	36	4	0	0	1	11	0	1	-
+S45	4	139	11	63	65	33	35	0	0	1	6	0	1	-
+S45	5	187	24	112	53	22	3	0	0	4	2	0	1	-
+S45	6	244	32	156	56	29	3	0	0	11	6	0	0	-
+S03	1	1094	205	720	199	108	207	70	1	14	0	0	0	-
+S03	2	304	44	192	72	25	9	0	0	3	0	0	0	-
+S03	3	433	89	268	92	27	87	0	0	14	0	0	0	-
+S03	4	889	183	576	160	104	173	113	1	9	0	0	0	-

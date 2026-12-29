@@ -1,0 +1,11 @@
+case	role	scriptFaults	warnings	preferences	selector	aiFault	discardedObject	locationLookup	otherFault	otherWarning	checksum	missingMesh
+S41	reference	1	9	1	0	0	0	0	1	7	0	0
+S41	installed	1	9	1	0	0	0	0	1	7	0	0
+S16	reference	1	10	1	0	0	0	1	0	8	0	0
+S16	installed	1	10	1	0	0	0	1	0	8	0	0
+S32	reference	4	21	1	0	8	2	2	0	8	0	0
+S32	installed	4	21	1	0	8	2	2	0	8	0	0
+S07	reference	2	12	1	0	0	0	2	0	9	0	0
+S07	installed	2	12	1	0	0	0	2	0	9	0	0
+S19	reference	36	57	1	0	0	19	1	16	20	0	0
+S19	installed	36	57	1	0	0	19	1	16	20	0	0

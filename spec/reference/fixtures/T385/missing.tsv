@@ -1,0 +1,3 @@
+group	id	clip	frames	secondsBits	sim93Action	referenceReads	sim93Reads	supplied	distinct
+65	uab3102	/units/uab3102/uab3102_aopen.sca	51	3fd55555	missing	industry-beach-1-a,industry-beach-1-p	0	16	16
+232	urb3202	/units/urb3202/urb3202_aupgrade.sca	51	3fd55555	missing	industry-beach-2-a,industry-beach-2-p	0	25	25

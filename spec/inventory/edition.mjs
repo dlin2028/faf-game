@@ -57,8 +57,12 @@ export const expected = {
 }
 export const sha256 = '52e35fa015990be068870171e4da94f1d7d67d07afcc87a22b121891759f4f62'
 
+export function hasProductionControls(name) {
+  return name === 'sim-94'
+}
+
 export function hasNavalControls(name) {
-  return name === 'sim-93'
+  return name === 'sim-93' || hasProductionControls(name)
 }
 
 export function hasCrossingControls(name) {
@@ -282,13 +286,14 @@ export function clipTables(name) {
   if (hasContactActions(name)) files.push('fixtures/T259/animation-timing','fixtures/T260/animation-timing')
   if (hasCrossingControls(name)) files.push('fixtures/T355/animation-timing')
   if (hasNavalControls(name)) files.push('fixtures/T375/animation-timing')
+  if (hasProductionControls(name)) files.push('fixtures/T388/animation-timing')
   if (hasSorties(name)) files.push('fixtures/T237/animation-timing')
   if (hasBeamOrigins(name)) files.push('fixtures/T232/animation-timing','fixtures/T233/animation-timing')
   return files
 }
 
 export function hasCreationBindings(name) {
-  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72', 'sim-73', 'sim-74', 'sim-75', 'sim-76', 'sim-77', 'sim-78', 'sim-79', 'sim-80', 'sim-81', 'sim-82', 'sim-83', 'sim-84', 'sim-85', 'sim-86', 'sim-87', 'sim-88', 'sim-89', 'sim-90', 'sim-91', 'sim-92', 'sim-93'].includes(name)
+  return ['sim-34', 'sim-35', 'sim-36', 'sim-37', 'sim-38', 'sim-39', 'sim-40', 'sim-41', 'sim-42', 'sim-43', 'sim-44', 'sim-45', 'sim-46', 'sim-47', 'sim-48', 'sim-49', 'sim-50', 'sim-51', 'sim-52', 'sim-53', 'sim-54', 'sim-55', 'sim-56', 'sim-57', 'sim-58', 'sim-59', 'sim-60', 'sim-61', 'sim-62', 'sim-63', 'sim-64', 'sim-65', 'sim-66', 'sim-67', 'sim-68', 'sim-69', 'sim-70', 'sim-71', 'sim-72', 'sim-73', 'sim-74', 'sim-75', 'sim-76', 'sim-77', 'sim-78', 'sim-79', 'sim-80', 'sim-81', 'sim-82', 'sim-83', 'sim-84', 'sim-85', 'sim-86', 'sim-87', 'sim-88', 'sim-89', 'sim-90', 'sim-91', 'sim-92', 'sim-93', 'sim-94'].includes(name)
 }
 
 export function profile(name = 'sim-32') {
@@ -298,6 +303,14 @@ export function profile(name = 'sim-32') {
     desktop: [...desktop, ['D11', 5, 19, 2]],
     expected: { ...expected, files: 5257, dds: { load: 1701, stat: 1853 } },
     sha256: 'd826d542a7cb5e27ef61b9fd8f87664dd33e60eb63ca5d8979366eeef96d9534',
+  }
+  if (hasProductionControls(name)) {
+    const parent = profile('sim-93')
+    return {
+      ...parent, name,
+      expected: { ...parent.expected, files: 5326, sca: { load: 191, stat: 143 } },
+      sha256: 'a91a99b2e2f291a4383161840a5222af05acff236e8d88b0d173ab2f0ab2b8a6',
+    }
   }
   if (hasNavalControls(name)) {
     const parent = profile('sim-92')

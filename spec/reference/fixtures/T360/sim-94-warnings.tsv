@@ -1,0 +1,13 @@
+case	role	scriptFaults	warnings	preferences	selector	aiFault	discardedObject	locationLookup	otherFault	otherWarning	checksum	missingMesh
+S44	reference	56	65	1	0	0	55	0	1	8	0	0
+S44	installed	56	65	1	0	0	55	0	1	8	0	0
+S43	reference	3	12	1	0	0	1	1	1	8	0	0
+S43	installed	3	12	1	0	0	1	1	1	8	0	0
+S53	reference	65	91	1	0	1	60	2	3	24	0	0
+S53	installed	65	91	1	0	1	60	2	3	24	0	0
+S33	reference	9	20	1	0	1	5	3	1	9	0	0
+S33	installed	9	20	1	0	1	5	3	1	9	0	0
+S10	reference	8	24	1	0	7	3	3	1	9	0	0
+S10	installed	8	24	1	0	7	3	3	1	9	0	0
+S08	reference	28	44	1	0	0	21	2	5	15	0	0
+S08	installed	28	44	1	0	0	21	2	5	15	0	0

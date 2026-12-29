@@ -1,0 +1,8 @@
+case	states	scheduled	reported	liveReports	postEndReports	sameOutcomes	armies	strictPass	events	ended	tailStates
+S12	8368	168	168	168	0	2	2	1	2	1	2
+S46	16460	330	329	329	0	4	4	0	4	1	2
+S50	23792	476	476	476	0	8	8	1	8	1	2
+S45	8864	178	178	178	0	6	6	1	6	1	2
+S09	26304	527	526	526	0	8	8	0	8	1	2
+S03	15592	312	312	312	0	4	4	1	4	1	2
+all	99380	1991	1989	1989	0	32	32	4	32	6	12

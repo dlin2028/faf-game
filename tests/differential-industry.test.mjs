@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { sha256 } from '../tools/files.mjs'
 import { familyCases, generate, table } from '../tools/differential/cases.mjs'
+import { checkLayerPaths } from '../tools/differential/candidate.mjs'
 import { commonDifference, compareEvents } from '../tools/differential/compare.mjs'
 import { planIndustry, screenIndustry } from '../tools/differential/industry-plan.mjs'
 import { reduceIndustry } from '../tools/differential/industry.mjs'
@@ -10,6 +11,30 @@ import { activation } from '../tools/differential/report.mjs'
 const all=familyCases('industry')
 const pilot=familyCases('industryPilot')
 const jobs=all.map(o=>generate(o).job)
+
+test('T385 confines new clocks to positively observed industrial owners and current models',()=>{
+  const added = table(new URL('../spec/reference/fixtures/T388/generated.tsv',import.meta.url))
+    .filter(r=>r.file.endsWith('uab3102_aopen.sca') || r.file.endsWith('urb3202_aupgrade.sca'))
+    .map(r=>[r.file,+r.bytes,r.sha256])
+  assert.equal(added.length,2)
+  const models = new Set(added.map(([p])=>'content'+p.replace(/_a(open|upgrade)\.sca$/,'_lod0.scm')))
+  const beach = jobs.filter(j=>j.field==='beach').map(job=>({job}))
+  checkLayerPaths(added,models,beach)
+  for(const row of added) {
+    const owner = row[0].split('/')[2]
+    const active = beach.filter(({job})=>job.sites.some(s=>s.source===owner))
+    assert.equal(active.length,2)
+    checkLayerPaths([row],models,active)
+    assert.throws(()=>checkLayerPaths([row],new Set(),active))
+    assert.throws(()=>checkLayerPaths(added,models,active))
+    assert.throws(()=>checkLayerPaths([row],models,beach.filter(j=>!active.includes(j))))
+    assert.throws(()=>checkLayerPaths([[row[0],row[1]+1,row[2]]],models,active))
+    assert.throws(()=>checkLayerPaths([[row[0],row[1],'0'.repeat(64)]],models,active))
+  }
+  assert.throws(()=>checkLayerPaths(added,models,[]))
+  assert.throws(()=>checkLayerPaths(added,models,[...beach,generate(familyCases('sink')[0])]))
+})
+
 test('T376 maps 154 decisions to 32 distinct production and 32 upgrade routes plus a held control',()=>{
   const {decisions}=planIndustry()
   assert.equal(decisions.length,154)

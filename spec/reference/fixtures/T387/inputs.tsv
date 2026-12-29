@@ -1,0 +1,7 @@
+case	seed	cap	noRush	factions	teams	ai	victory	cheatMult	buildMult
+S12	387012	375	Off	4,3	2,3	techcheat,turtle	demoralization	1.5	1.5
+S46	387046	500	Off	1,4,2,3	3,2,3,2	medium,adaptive,techcheat,turtle	decapitation	1.5	1.5
+S50	387050	375	Off	4,3,2,1,1,2,4,3	3,2,3,2,3,2,3,2	turtle,adaptivecheat,medium,tech,techcheat,medium,adaptive,easy	demoralization	2.0	2.0
+S45	387045	375	Off	3,1,4,2,1,4	2,3,2,3,2,3	adaptive,turtlecheat,rush,tech,easy,medium	decapitation	1.5	1.5
+S09	387009	500	2	2,1,3,4,3,4,2,1	2,3,2,3,2,3,2,3	techcheat,medium,adaptive,turtlecheat,rush,tech,easy,adaptive	demoralization	1.5	1.5
+S03	387003	500	4	3,2,1,4	3,2,3,2	techcheat,easy,medium,turtlecheat	demoralization	2.0	2.0

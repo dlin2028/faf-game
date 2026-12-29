@@ -1,0 +1,13 @@
+case	provider	path	reads	priorT289Games	priorT358Games	priorT360Games	death	naval	air	experimental
+S46	units.nx2	/units/ual0401/ual0401_aactivate_alt.sca	2	0	0	2	0	0	0	1
+S46	units.nx2	/units/xsb0102/xsb0102_adeath.sca	1	29	2	1	1	0	1	0
+S46	units.nx2	/units/xsb2204/xsb2204_adeath.sca	1	0	0	0	1	0	0	0
+S46	units.scd	/units/uaa0310/uaa0310_lod0.scm	1	1	0	2	0	0	1	1
+S46	units.scd	/units/uab2302/uab2302_lod0.scm	1	0	0	0	0	0	0	0
+S46	units.scd	/units/ual0401/ual0401_awalk.sca	1	0	0	1	0	0	0	1
+S46	units.scd	/units/ual0401/ual0401_lod0.scm	1	0	0	2	0	0	0	1
+S46	units.scd	/units/urb5202/urb5202_lod0.scm	1	0	0	0	0	0	0	0
+S46	units.scd	/units/xal0305/xal0305_adeath03.sca	1	0	0	0	1	0	0	0
+S46	units.scd	/units/xsb4202/xsb4202_adeath.sca	1	0	0	0	1	0	0	0
+S46	units.scd	/units/xsl0205/xsl0205_adeath.sca	15	0	0	0	1	0	0	0
+S46	units.scd	/units/xsl0205/xsl0205_lod0.scm	2	0	0	0	0	0	0	0

@@ -1195,18 +1195,53 @@ const navalLayouts = new Map([
   ['uab4301',[[-1,0,0],['UAB4301','Pod','Orb']]],
 ])
 
+// T388 retains the whole ordered selector and parent sequence as one layout.
+const productionLayouts = new Map([
+  ['uab1103',[[-1,0,0,0,0,0,0,1,1,1,1],['UAB1103','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10']]],
+  ['uab3101',[[-1,0,0,0,0,3],['UAB3101','Lug1','Lug2','B01','Floatation','Light']]],
+  ['uab3102',[[-1,0,0,0,0,0,0,1,1,2,2,3,3,4,4,5],['UAB3102','Lug1','Lug2','Lug3','Lug4','Lug5','Probe','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14','Tower_02']]],
+  ['uab3104',[[-1,0,0,0,0,1],['UAB3104','B01','B03','B02','Floatation','Light']]],
+  ['ual0301',[[-1,0,0,0,1,2,3,3,3,4,5,6,7,11,12,0,3,8,13,14],['UAL0301','Lug1','Lug2','Torso','Lug4','Lug5','Arm_Right_B01','Arm_Left_B01','Turbine','Leg_Left_B03','Leg_Right_B03','Arm_Right_B02','Arm_Left_B02','Arm_Right_B03','Arm_Left_B03','AttachPoint','Lug16','Lug17','Arm_Right_Build','Arm_Left_Muzzle']]],
+  ['ueb0304',[[-1,0,0,0,0,0,0],['UEB0304','Floatation','Left_Gate_FX','Right_Gate_FX','Attachpoint01','Attachpoint02','Attachpoint03']]],
+  ['ueb1103',[[-1,0,1,1,1,1,4,4,5,5,6,8],['UEB1103','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11']]],
+  ['ueb1202',[[-1,0,1,1,1,1,4,4,5,5,6,8],['UEB1202','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11']]],
+  ['ueb3101',[[-1,0,0,1,2,2,2,2,3,3,3,3,3,2],['UEB3101','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Light']]],
+  ['ueb3104',[[-1,0,0,1,2,2,2,2,3,3,3,3,3,2],['UEB3104','Lug1','Upper_Array','Lower_Array_Detail','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Light']]],
+  ['ueb3201',[[-1,0,0,1,2,2,2,2,3,3,3,3,3,2],['UEB3201','Lug1','Upper_Array','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Light']]],
+  ['ueb4202',[[-1,0,0,2,2,2,3,4,5,6,6,7,7,8,8],['UEB4202','B01','Spinner','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14']]],
+  ['ueb4301',[[-1,0,0,2,2,2,3,4,5,6,6,7,7,8,8],['UEB4301','B01','Spinner','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14']]],
+  ['uel0301',[[-1,0,0,0,1,2,3,3,3,3,3,4,5,6,7,13,14,15,0,3,8,10,10,16,17],['UEL0301','Lug1','Lug2','Torso','Lug4','Lug5','Arm_Left_B01','Arm_Right_B01','SAM','Head','Jetpack','Leg_Left_B03','Leg_Right_B03','Arm_Left_B02','Arm_Right_B02','Arm_Left_Barrel01','Arm_Right_B03','Arm_Left_Barrel02','AttachPoint','AttachSpecial01','Cannon_Muzzle','Lug21','Lug22','Arm_Right_Build','Arm_Left_Muzzle']]],
+  ['urb0304',[[-1,0,0,0,0,1,2,2,2,2,3,3,3,3,4,4,4,4,0,0,0,0,0,0,0,6,7,10,11,14,15],['URB0304','Lug1','Lug2','Lug3','Lug4','Floatation','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14','Lug15','Lug16','Lug17','Attachpoint','Target_01','Target_02','Target_03','Target_04','Target_05','Target_06','Gate01_Right_FX','Gate01_Left_FX','Gate02_Right_FX','Gate02_Left_FX','Gate03_Right_FX','Gate03_Left_FX']]],
+  ['urb1103',[[-1,0,1,1,2,2,2,3,3,3],['URB1103','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9']]],
+  ['urb1202',[[-1,0,1,1,2,2,2,3,3,3],['URB1202','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9']]],
+  ['urb4202',[[-1,0,0,0,0,2,2,2,2,6,7,8],['URB4202','Lug1','Shaft','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11']]],
+  ['urb4204',[[-1,0,0,0,0,2,2,2,2,6,7,8],['URB4204','Lug1','Shaft','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11']]],
+  ['urb4205',[[-1,0,0,0,0,2,2,2,2,6,7,8],['URB4205','Lug1','Shaft','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11']]],
+  ['urb4206',[[-1,0,0,0,0,2,2,2,2,6,7,8],['URB4206','Lug1','Shaft','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11']]],
+  ['urb4207',[[-1,0,0,0,0,2,2,2,2,6,7,8],['URB4207','Lug1','Shaft','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11']]],
+  ['url0301',[[-1,0,0,0,1,2,3,3,3,3,3,3,3,3,4,5,10,11,12,14,14,15,15,16,16,17,18,25,26,27,0,6,6,6,7,7,8,8,23,24,28,29],['URL0301','Right_Thigh','Left_Thigh','Torso','Right_Knee','Left_Knee','Torpedo','Turbine','Rez_Protocol','Power_Pack','AA_Gun','Right_Shoulder','Left_Shoulder','Head','Right_Leg','Left_Leg','Turret','Right_Arm01','Left_Arm02','Right_Foot01','Right_Foot02','Left_Foot01','Left_Foot02','Barrel01','Barrel02','Right_Arm02','Left_Elbow','Right_Elbow','Engineering_Arm','Pulse_Laser','AttachPoint','Lug31','Lug32','Lug33','Lug34','Lug35','Lug36','Lug37','Muzzle02','Muzzle01','Build','Laser']]],
+  ['xea0306',[[-1,0,0,0,0,0,4,4,4,5,5,6,6,7,8,8,9,9,10,10,12,13,17,18,19,19,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,14,15,16,20,20,20,20,20,20,21,21,21,21,21,21,22,22,22,22,22,22,23,23,23,23,23,23,24,25],['XEA0306','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','BackLeft_Engine','AA_Turret02','AA_Turret01','PlasmaGun01','FrontLeft_Engine','BackRight_Engine','AA_Turret03','AA_Turret04','Lug19','AA_Turret02_Barrel02','AA_Turret01_Barrel01','AA_Turret03_Barrel03','AA_Turret04_Barrel04','FrontRight_Engine','PlasmaGun02','Attachpoint_Small28','Attachpoint_Small27','Attachpoint_Small26','Attachpoint_Small25','Attachpoint_Small24','Attachpoint_Small23','Attachpoint_Small22','Attachpoint_Small21','Attachpoint_Small20','Attachpoint_Small19','Attachpoint_Small18','Attachpoint_Small17','Attachpoint_Small16','Attachpoint_Small15','Attachpoint_Small14','Attachpoint_Small13','Attachpoint_Small12','Attachpoint_Small11','Attachpoint_Small10','Attachpoint_Small09','Attachpoint_Small08','Attachpoint_Small07','Attachpoint_Small06','Attachpoint_Small05','Attachpoint_Small04','Attachpoint_Small03','Attachpoint_Small02','Attachpoint_Small01','Attachpoint_Med24','Attachpoint_Med23','Attachpoint_Med22','Attachpoint_Med21','Attachpoint_Med20','Attachpoint_Med19','Attachpoint_Med18','Attachpoint_Med17','Attachpoint_Med16','Attachpoint_Med15','Attachpoint_Med14','Attachpoint_Med13','Attachpoint_Med12','Attachpoint_Med11','Attachpoint_Med10','Attachpoint_Med09','Attachpoint_Med08','Attachpoint_Med07','Attachpoint_Med06','Attachpoint_Med05','Attachpoint_Med04','Attachpoint_Med03','Attachpoint_Med02','Attachpoint_Med01','Attachpoint_Lrg12','Attachpoint_Lrg11','Attachpoint_Lrg10','Attachpoint_Lrg09','Attachpoint_Lrg08','Attachpoint_Lrg07','Attachpoint_Lrg06','Attachpoint_Lrg05','Attachpoint_Lrg04','Attachpoint_Lrg03','Attachpoint_Lrg02','Attachpoint_Lrg01','BackLeft_Engine_Exhaust','PlasmaGun01_Muzzle','FrontLeft_Engine_Exhaust','BackRight_Engine_Exhaust','AA_Turret02_Muzzle01','AA_Turret02_Muzzle02','AA_Turret02_Muzzle03','AA_Turret02_Muzzle04','AA_Turret02_Muzzle05','AA_Turret02_Muzzle06','AA_Turret01_Muzzle02','AA_Turret01_Muzzle05','AA_Turret01_Muzzle04','AA_Turret01_Muzzle06','AA_Turret01_Muzzle01','AA_Turret01_Muzzle03','AA_Turret03_Muzzle06','AA_Turret03_Muzzle04','AA_Turret03_Muzzle03','AA_Turret03_Muzzle05','AA_Turret03_Muzzle02','AA_Turret03_Muzzle01','AA_Turret04_Muzzle01','AA_Turret04_Muzzle02','AA_Turret04_Muzzle03','AA_Turret04_Muzzle04','AA_Turret04_Muzzle05','AA_Turret04_Muzzle06','FrontRight_Engine_Exhaust','PlasmaGun02_Muzzle']]],
+  ['xrb0304',[[-1,0,0,0,1,1,2,2,3,3,5,7,8],['xrb0304','Lug1','Lug2','TurretT3','Lug4','Lug5','Lug6','Lug7','B03','Door3_B03','Attachpoint01','Attachpoint02','Attachpoint03']]],
+  ['xsb3101',[[-1,0,1],['XSB3101','Array','Lug2']]],
+  ['xsb3104',[[-1,0,0,0,1,1,2,3,3],['XSB3104','Array02','Array01','Array03','Orb','Lug5','Lug6','Orb02','Lug8']]],
+  ['xsb3201',[[-1,0,0,1,2,2],['XSB3201','Array01','Array02','Lug3','Orb','Lug5']]],
+  ['xsb4202',[[-1,0],['XSB4202','Orb']]],
+  ['xsb4301',[[-1,0],['XSB4301','Orb']]],
+  ['xac2101',[[-1,0,0,0,0],['XAC2101','Lug1','Lug2','Lug3','Lug4']]],
+])
+
 function linkedLayout({ path, detail, joints, scale }) {
   const root = joints[0][0]
   const id = root === 'XSB3102' && path==='/units/xsb3202/xsb3202_lod0.scm' ? 'xsb3202'
     : root === 'DAL311' ? 'dal0310' : root === 'xsb4202' ? 'xsb4201' : root.toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
-  const layout = navalLayouts.get(id)
-  const naval = layout && layout[0].length===joints.length &&
-    layout[0].every((parent,i)=>parent===joints[i][1] && layout[1][i]===joints[i][0])
+  const measuredLayout = [productionLayouts,navalLayouts].map(rows=>rows.get(id)).find(row=>
+    row && row[0].length===joints.length &&
+    row[0].every((parent,i)=>parent===joints[i][1] && row[1][i]===joints[i][0]))
   const measured = waterParents.get(id)
   const corrected = measured && measured.every((p,i)=>joints[i]?.[1]===p)
-  const parents = naval ? layout[0] : corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
+  const parents = measuredLayout ? measuredLayout[0] : corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
     : id === 'xel0209' && joints[11]?.[1] === 3 && joints[11][0] === 'Dust02' && joints[12]?.[0] === 'Dust01'
     ? [-1,0,0,0,0,0,0,2,0,0,0,3,4,7,0]
     : id === 'ual0303' && joints[4]?.[1] === 0
@@ -1296,7 +1331,7 @@ function linkedLayout({ path, detail, joints, scale }) {
   for (const [index,[label,parent,rest,frame,local,rotation]] of joints.entries()) {
     if (names?.[index] && !(index === socket && label === 'AttachPoint'))
       check(label === names[index], 'Invalid linked selector')
-    check(parent === (naval ? parents[index] : supports.get(index) ?? parents[index]), 'Invalid linked parent')
+    check(parent === (measuredLayout ? parents[index] : supports.get(index) ?? parents[index]), 'Invalid linked parent')
     const base = parent < 0 ? [0,0,0] : joints[parent][2]
     const q = parent < 0 ? [1,0,0,0] : joints[parent][3]
     const matrix = inverseBindFrame(base, q)

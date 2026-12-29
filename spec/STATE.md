@@ -9,14 +9,13 @@ changes what players can do.
 
 ## 29 December · Installed compatibility
 
-[Sim-93](reproduction/sim-93.md) matches all 318 live and ordered
-comparisons through [T374](reference/fixtures/T374/sim-93.tsv).
-The 54 fresh independent-field and 54 private stock-field recordings
-agree. All five [T358 games](reference/fixtures/T358/sim-93.tsv)
-and five of six [T360 games](reference/fixtures/T360/sim-93.tsv)
-match. S53 first differs at state 19,746. The separate
-[T383 factory screen](reference/fixtures/T383/results.md) finds six
-live failures in 34 runs. Keep temporary corrections separate from
+[Sim-94](reproduction/sim-94.md) matches all 404 live and ordered
+comparisons through [T388](reference/fixtures/T388/README.md).
+Both 54-game campaigns and all 11 T358 and T360 games agree.
+On [T387](reference/fixtures/T387/installed.md) four of six new games
+match. S50 and S09 first differ at states 17,509 and 17,532.
+The [return-flight control](changes/2026-12-29-air-return.md)
+first differs at 105. Keep isolated interventions separate from
 installed evidence. The [54 stock fields](reference/fixtures/T353/findings.md),
 service play and ordinary replay exchange remain open.
 

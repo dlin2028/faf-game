@@ -1,7 +1,8 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { navalInputs } from './naval-controls.mjs'
+import { productionInputs } from './production-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
 function table(name,root = new URL('../../spec/v2/attachments/',import.meta.url)) {
@@ -170,21 +171,28 @@ function motions(plan='layers',samples='values',held=false,reads,owners) {
   return result
 }
 
-let fleet
-function navalControls() {
-  if (!fleet) {
-    const {anchors,bindings,values,reads,additions,sources}=navalInputs(table)
-    fleet={anchors:boarding(anchors),actions:motions(bindings,values,false,reads,sources),additions}
+function measuredControls(inputs) {
+  let controls
+  return ()=>{
+    if (!controls) {
+      const {anchors,bindings,values,reads,additions,sources}=inputs(table)
+      controls={anchors:boarding(anchors),actions:motions(bindings,values,false,reads,sources),additions}
+    }
+    return controls
   }
-  return fleet
 }
+
+const navalControls=measuredControls(navalInputs)
+const productionControls=measuredControls(productionInputs)
 
 let active, fold
 export function contactMotion(path,frames,duration,edition) {
   if (!hasContactActions(edition)) return
-  if (hasNavalControls(edition) && navalControls().additions.has(path)) {
-    const entry=navalControls().actions.get(path)
-    if (entry.frames!==frames || entry.seconds!==duration) throw Error('Unexpected naval clock on '+path)
+  const controls = hasProductionControls(edition) && productionControls().additions.has(path)
+    ? productionControls() : hasNavalControls(edition) && navalControls()
+  if (controls && controls.additions.has(path)) {
+    const entry=controls.actions.get(path)
+    if (entry.frames!==frames || entry.seconds!==duration) throw Error('Unexpected measured clock on '+path)
     return entry.motion
   }
   if (hasCrossingControls(edition) && path===waterPath) {
@@ -306,8 +314,10 @@ let corrections, structures, heldStructures
 export function contactPoints(id,edition) {
   const prior=effectPoints(id,edition)
   if (!hasNavalControls(edition)) return prior
-  const rows=navalControls().anchors.get(id)
-  if (!rows) return prior
+  const naval=navalControls().anchors.get(id)
+  const production=hasProductionControls(edition) && productionControls().anchors.get(id)
+  if (!naval && !production) return prior
+  const rows=production ? [...(naval??[]),...production] : naval
   const bySlot=new Map((prior??[]).map(r=>[r[0],r]))
   for(const r of rows)bySlot.set(r[0],r)
   return [...bySlot.values()].sort((a,b)=>a[0]-b[0])
@@ -391,8 +401,10 @@ let movementLayers, heldLayers
 export function movementAction(record,edition) {
   const result=movementLayersFor(record,edition)
   if (!hasNavalControls(edition)) return result
-  const {actions,additions}=navalControls()
-  return additions.has(result.path)?result:reviseMotion(result,actions.get(result.path))
+  const apply=(record,{actions,additions})=>additions.has(record.path)
+    ? record : reviseMotion(record,actions.get(record.path))
+  const naval=apply(result,navalControls())
+  return hasProductionControls(edition) ? apply(naval,productionControls()) : naval
 }
 
 function movementLayersFor(record,edition) {

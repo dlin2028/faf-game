@@ -166,11 +166,28 @@ const sensorAdditions=[
   ['/units/urb3201/urb3201_aupgrade.sca',126524,'6ad1d9effc612ded5126bca6bfd509a8f93e1b5a234a5f09008d990cfde4c527'],
 ]
 
-// T362 and T372 compare absent actions against one measured reconstruction.
+// T385. Only the two missing upgrade clocks have recorded industrial
+// loads. URB3202 uses its existing model for this comparison.
+const industryAdditions=[
+  ['/units/uab3102/uab3102_aopen.sca',23412,'2269cbd189f99b2f9d227a22057e981a594d9cdabe9c4b409f1ca72f6f6907c4'],
+  ['/units/urb3202/urb3202_aupgrade.sca',36312,'7f8264a09b781d3171ef9fcfcca289f811739f1ae00e2308bc06cf1590c0530b'],
+]
+
+// T362, T372 and T385 compare missing actions against measured inputs.
 // Keep ordinary runs and unrelated interventions on installed paths.
 export function checkLayerPaths(files,installed,jobs) {
   const added=files.filter(([name])=>!installed.has('content'+name))
   if (!added.length) return
+  if (jobs.length && jobs.every(({job})=>job.kind==='industry')) {
+    const sources=new Set(jobs.flatMap(({job})=>job.sites.map(site=>site.source)))
+    const allowed=industryAdditions.filter(([path])=>sources.has(path.split('/')[2]))
+    assert.deepEqual(added,allowed)
+    for (const [path] of added) {
+      const model=path.replace(/_a(open|upgrade)\.sca$/,'_lod0.scm')
+      assert(installed.has('content'+model))
+    }
+    return
+  }
   assert(jobs.length && jobs.every(({job})=>job.kind==='sonar'))
   const sensors=jobs[0].job.sensors===true
   assert(jobs.every(({job})=>(job.sensors===true)===sensors))

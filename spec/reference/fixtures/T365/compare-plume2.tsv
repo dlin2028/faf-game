@@ -1,0 +1,5 @@
+label	firstState	firstCheck	equalStates	missingStates	equalChecks	missingChecks	desyncs	end	orderedResultsAt	actualReads	state19746	check19750	state20782	check20800	state21209	check21250
+installed	19746	19750	19746	0	395	0	91	-	-,-,-,-	-	0	0	0	0	0	0
+exhaust05	20782	20800	20782	126	416	2	67	24151	23377,24069,24121,24121	xra0305=1	1	1	0	0	0	0
+plume1	21209	21250	21209	0	425	0	61	-	24185,-,-,-	xra0305=1,170=1	1	1	1	1	0	0
+plume2	-	-	24280	0	486	0	0	24279	24097,24197,24249,24249	xra0305=1,170=1	1	1	1	1	1	1

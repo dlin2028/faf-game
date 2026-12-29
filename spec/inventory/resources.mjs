@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions, hasCrossingControls, hasNavalControls } from './edition.mjs'
+import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -308,6 +308,21 @@ function traceAccess(table, desktop, edition) {
     }
     requireFact(paths.size===6,'incomplete naval actions')
   }
+  if (hasProductionControls(edition)) {
+    const rows=table('fixtures/T388/reads.tsv',
+      'stage job group clip provider reads priorReads recordingSHA256 manifestSHA256',110)
+    const required=new Map([['65','industry-beach-1-a'],['232','industry-beach-2-a']])
+    for (const row of rows) {
+      if (row.priorReads!=='0' || row.job.endsWith('-p')) continue
+      const {at,stage,group,clip:vpath,job,provider}=row
+      requireFact(stage==='385' && required.get(group)===job && row.reads==='2' &&
+        !evidence.has(vpath) && /^[0-9a-f]{64}$/.test(row.recordingSHA256) &&
+        /^[0-9a-f]{64}$/.test(row.manifestSHA256),at+' invalid upgrade load')
+      record({vpath,provider,at},'T388',true,'T385-'+job)
+      required.delete(group)
+    }
+    requireFact(!required.size,'incomplete upgrade actions')
+  }
   if (hasFixedFire(edition))
     firingContacts([['T241',11],['T242',3],['T243',17],['T244',8],['T245',2]],['T245'])
   return evidence
@@ -429,6 +444,7 @@ function models(table, files, evidence, edition) {
   )
   if (hasCrossingControls(edition)) sources.push(['fixtures/T355/animation-timing.tsv','T355',1])
   if (hasNavalControls(edition)) sources.push(['fixtures/T375/animation-timing.tsv','T375',6])
+  if (hasProductionControls(edition)) sources.push(['fixtures/T388/animation-timing.tsv','T388',2])
   for (const [source, stage, count] of sources) {
     const presence = source.includes('-presence.')
     const clip = source.includes('animation-')
@@ -444,7 +460,7 @@ function models(table, files, evidence, edition) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237', 'T245', 'T259', 'T260', 'T355', 'T375'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237', 'T245', 'T259', 'T260', 'T355', 'T375', 'T388'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {

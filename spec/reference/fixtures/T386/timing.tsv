@@ -1,0 +1,7 @@
+id	group	clip	frames	secondsBits	scaleBits	slots	supplied	referenceJobs	candidateJobs
+ual0307	90	/units/ual0307/ual0307_aopen.sca	31	3f800000	3f000000	7	6	barrier-mobile-on-a,barrier-mobile-on-p,barrier-mobile-off-a,barrier-mobile-off-p	barrier-mobile-on-a,barrier-mobile-on-p,barrier-mobile-off-a,barrier-mobile-off-p
+uel0307	167	/units/uel0307/uel0307_aactivate.sca	61	40000000	3dcccccd	6	5	barrier-mobile-on-a,barrier-mobile-on-p,barrier-mobile-off-a,barrier-mobile-off-p	barrier-mobile-on-a,barrier-mobile-on-p,barrier-mobile-off-a,barrier-mobile-off-p
+xea0306	299	/units/uea0104/uea0104_atakeoff01.sca	37	40666666	3d4ccccd	19	0	barrier-air-on-a,barrier-air-on-p,barrier-air-off-a,barrier-air-off-p	barrier-air-on-a,barrier-air-on-p,barrier-air-off-a,barrier-air-off-p
+xea0306	300	/units/xea0306/xea0306_aunfold.sca	41	3faaaaab	3d4ccccd	19	17	barrier-air-on-a,barrier-air-on-p,barrier-air-off-a,barrier-air-off-p	barrier-air-on-a,barrier-air-on-p,barrier-air-off-a,barrier-air-off-p
+xsb4202	391	/units/xsb4202/xsb4202_aactivate.sca	31	40400000	3d4ccccd	2	2	barrier-final-on-a,barrier-final-on-p,barrier-final-off-a,barrier-final-off-p	barrier-final-on-a,barrier-final-on-p,barrier-final-off-a,barrier-final-off-p
+xsb4301	395	/units/xsb4301/xsb4301_aactivate.sca	21	40000000	3d6d9168	2	2	barrier-final-on-a,barrier-final-on-p,barrier-final-off-a,barrier-final-off-p	barrier-final-on-a,barrier-final-on-p,barrier-final-off-a,barrier-final-off-p
