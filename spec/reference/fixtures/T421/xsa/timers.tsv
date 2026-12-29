@@ -1,0 +1,16 @@
+id	prelude	impact	kind	prior	stages	timers	incidental	random	offsets	gone	present	actions	eventsSHA256
+air-water-421-xsa0304-2-p	2	9	Water	0	11/StartSinking,11/SinkDestructionEffects,187/CreateWreckage	11/1,16/5,23/1,34/3	5/0,18/0	18	4	189	-	-	bd2be3a00cf357c29e32d4708418bcc97ed3f8aedde682036b89b2aad0236a55
+air-water-421-xsa0304-3-p	3	9	Water	0	11/StartSinking,11/SinkDestructionEffects,225/CreateWreckage	11/5,19/5,29/2,41/4	5/0,18/0	19	4	227	-	-	6620033a26bdb58c3356a5ff3b169e5283259daafb0b4ce73a4eb4d809d2e7f2
+air-water-421-xsa0304-4-p	4	9	Water	0	11/StartSinking,11/SinkDestructionEffects,202/CreateWreckage	11/2,15/5,22/1,32/1	5/0,18/0	20	4	204	-	-	9b740c539c85d27defe1c090551fb093f1d3c3effa8a9f2fa22362e8a7f6a788
+air-water-421-xsa0304-5-p	5	9	Water	0	11/StartSinking,11/SinkDestructionEffects,177/CreateWreckage	11/4,15/4,22/1,37/4	5/0,18/0	21	4	179	-	-	38cf34279b9f3534e5b82cb3221ecca4ca465f32cabf9f6a545a37b446468af2
+air-water-421-xsa0304-6-p	6	9	Water	0	11/StartSinking,11/SinkDestructionEffects,199/CreateWreckage	11/4,17/2,25/3,37/2	5/0,18/0	22	4	201	-	-	fbf28ad49903fcfcaa62ac85b4abab68d6a5303d96e9ca72edbbcf30fbaba220
+air-water-421-xsa0304-7-p	7	9	Water	0	11/StartSinking,11/SinkDestructionEffects,249/CreateWreckage	11/0,18/5,27/3,41/5	5/0,18/0	25	4	251	-	-	e6c0011719964f5268e10090e5cefabe5a874ed423cd33f7a444b16f186edd6a
+air-water-421-xsa0304-8-p	8	9	Water	0	11/StartSinking,11/SinkDestructionEffects,186/CreateWreckage	11/2,20/3,27/3,39/1	5/0,18/0	25	4	188	-	-	215b8d913c6370e414e7d5eb475958077f9825c4265f44320ebf6446e58a857c
+air-water-421-xsa0304-9-p	9	9	Water	0	11/StartSinking,11/SinkDestructionEffects,182/CreateWreckage	11/2,18/2,29/1,39/5	5/0,18/0	25	4	184	-	-	148faa5e419846782076ba0af5a33154af56407c61e89e6d373b4ee7f180b96d
+air-water-421-xsa0304-10-p	10	9	Water	0	11/StartSinking,11/SinkDestructionEffects,199/CreateWreckage	11/2,15/3,26/4,40/3	5/0,18/0	26	4	201	-	-	7b63980a2d6f2384d3921d357e2a2a11e3adb2b6ce17e4e1887346359f08a3c4
+air-water-421-xsa0304-11-p	11	9	Water	0	11/StartSinking,11/SinkDestructionEffects,178/CreateWreckage	11/3,16/0,25/5,38/5	5/0,18/0	28	4	180	-	-	58a6e09bf1acdeeb84b5f7a41f1349cc37c53bb7b1804d61bb1e6621c86d46a2
+air-water-421-xsa0304-12-p	12	9	Water	0	11/StartSinking,11/SinkDestructionEffects,191/CreateWreckage	11/0,16/4,26/2,38/1	5/0,18/0	29	4	193	-	-	c5d5f8cb28702fc36d90ee4aacb41042b71f9a4983434daa2a0aa7eaaa5c27c6
+air-water-421-xsa0304-13-p	13	9	Water	0	11/StartSinking,11/SinkDestructionEffects,232/CreateWreckage	11/2,17/1,25/3,39/1	5/0,18/0	29	4	234	-	-	888b8469da48a311a5748b686a7a1d25d84ee45cbada47766cd273039b871949
+air-water-421-xsa0304-14-p	14	9	Water	0	11/StartSinking,11/SinkDestructionEffects,188/CreateWreckage	11/0,15/1,24/4,39/4	5/0,18/0	31	4	190	-	-	fc1873d62b80a29f6e957da0b23a421edac1aa99cfe1729509ef436f425a06d5
+air-water-421-xsa0304-15-p	15	9	Water	0	11/StartSinking,11/SinkDestructionEffects,213/CreateWreckage	11/3,20/1,31/5,41/0	5/0,18/0	32	4	215	-	-	cade68d524231e63e01f9b947744de7ae6468168e94ce2a60bba6a5099e794fb
+air-water-421-xsa0304-16-p	16	9	Water	0	11/StartSinking,11/SinkDestructionEffects,171/CreateWreckage	11/5,19/3,31/0,46/3	5/0,18/0	34	4	173	-	-	36031466e2f81f205072d1b49a4b987bed3ee72c73120c01bd618cb6dc45a2c9

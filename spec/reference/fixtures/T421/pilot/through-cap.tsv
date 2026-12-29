@@ -1,0 +1,5 @@
+id	cap	states	checks	views	entries	trailingOrdinaryStates	trailingProbeStates	startupOnly	differences
+air-water-421-xsa0304-0	450	451	10	451	2556	13	12	1	-
+air-water-421-xsa0304-1	450	451	10	451	2652	12	11	1	-
+air-water-421-ura0401-0	450	451	10	451	3373	13	12	1	-
+air-water-421-ura0401-1	450	451	10	451	3712	14	14	1	-
