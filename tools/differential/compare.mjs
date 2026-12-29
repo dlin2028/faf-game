@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { validateInjury, injuryFacts } from './injury-observations.mjs'
 import { validateService } from './service-observations.mjs'
 import { validateShield } from './shield-observations.mjs'
 import { readFileSync } from 'node:fs'
@@ -321,10 +322,14 @@ export function compareEvents(job, left, right) {
       assert(/^\d+$/.test(tick) && (!i || +tick >= +rows[i-1].tick) && marker)
     }
   }
-  const owners = {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService}[job.kind](job,left)
+  const owners = {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   const describe = fields[job.kind] && describeProbe(job,left)
   if (job.kind==='service') summary.sites = {}
+  if (job.kind==='injury') {
+    summary.injury=injuryFacts(job,left)
+    summary.effects={}
+  }
   if (job.kind==='sink') Object.assign(summary,{reads:{},helpers:{},callbacks:{}})
   if (job.kind==='sink' && job.probe) summary.waterline = waterline(job,left,right)
   for (let i=0; i<Math.max(left.length,right.length); i++) {
@@ -342,6 +347,14 @@ export function compareEvents(job, left, right) {
       (summary.points[id + '/' + slot] ??= { rows: 0, different: 0, first: null }) : null
     if (point) point.rows++
     let observation
+    if (job.kind==='injury' && a && id) {
+      const name=['hit','result','follow','skip'].includes(stage) ? slot :
+        ['gone','site','stage','read'].includes(stage) ? stage : null
+      if (name) {
+        observation = summary.effects[entity+'/'+name] ??= {rows:0,different:0,first:null}
+        observation.rows++
+      }
+    }
     if (job.kind==='service' && a && ['order','work','clear','site'].includes(stage)) {
       observation = summary.sites[stage+'/'+slot] ??= {rows:0,different:0,first:null}
       observation.rows++

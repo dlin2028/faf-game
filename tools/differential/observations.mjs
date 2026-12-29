@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { describeInjury, injuryFields, injuryProbes } from './injury-observations.mjs'
 import { describeService, serviceFields, serviceProbes } from './service-observations.mjs'
 import { describeShield, shieldFields, shieldProbes } from './shield-observations.mjs'
 
@@ -19,9 +20,9 @@ const sink = {
   stage:'callback serial draw'
 }
 
-export const fields = { arms, sink, shield:shieldFields, service:serviceFields }
+export const fields = { arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields }
 const probes = {
-  service:serviceProbes, shield:shieldProbes,
+  injury:injuryProbes, service:serviceProbes, shield:shieldProbes,
   walk:['body','watch','bounds'], ride:['pose','point','launch','birth','no-shot'],
   works:['eco','contact','work','pose','radar','point'],
   arms:['pose','point','launch','birth','no-shot'],
@@ -240,6 +241,7 @@ export function waterline(job,left,right) {
 // Preserve input spellings. In particular a global helper call does not
 // identify a unit unless it is paired with the observed numeric selector.
 export function describeProbe(job,rows) {
+  if (job.kind==='injury') return describeInjury(job,rows)
   if (job.kind==='service') return describeService(job,rows)
   if (job.kind==='shield') return describeShield(job,rows)
   const entity = job.subject==='drop' ? '2' : '1'

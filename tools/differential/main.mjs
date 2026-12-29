@@ -10,19 +10,23 @@ import { runBatch } from './candidate.mjs'
 import { readBatch, report } from './report.mjs'
 import { auditInstallation } from './coverage.mjs'
 import { operationCoverage, workRoots } from './batches.mjs'
+import { planInjury } from './injury-plan.mjs'
 import { mutation, sensitivity } from './sensitivity.mjs'
 
 const save = (p,data) => writeFileSync(p,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
 const read = p => JSON.parse(readFileSync(p,'utf8'))
 const strings = ['out','cases','work','bin','kit','pin','game','faf','seed','feedback','reduce',
-  'layer','digest','change','control','mutation','family']
+  'layer','digest','change','control','mutation','family','offset','batches']
 const options = Object.fromEntries(strings.map(key=>[key,{type:'string'}]))
 options.work.multiple = true
 const { values, positionals } = parseArgs({ options, allowPositionals:true })
 const [mode,...dirs] = positionals
+const rosterPlan = mode==='plan' && values.family==='injury' && values.seed!==undefined
+if (values.offset!==undefined || values.batches!==undefined)
+  assert(rosterPlan,'use --offset and --batches on a seeded injury plan')
 if (values.family !== undefined) {
-  assert(mode==='plan' && !values.feedback && !values.seed && !values.reduce,
-    'use --family only on a fixed plan, without --feedback, --seed or --reduce')
+  assert(mode==='plan' && !values.feedback && !values.reduce && (rosterPlan || values.seed===undefined),
+    'use --family on a fixed plan, or --family injury with a roster seed')
 }
 function required(key) {
   assert(values[key],'missing --'+key)
@@ -54,7 +58,21 @@ function writeCoverage(dir, trials) {
   console.log(JSON.stringify(summary))
 }
 
-if (mode==='plan') {
+if (rosterPlan) {
+  const {kit,pin}=settings()
+  const number=key=>{
+    if (values[key]===undefined) return
+    assert(/^\d+$/.test(values[key]),'integer required for --'+key)
+    return Number(values[key])
+  }
+  const {cases,selection}=planInjury(auditInstallation(kit,pin,[]),pin,number('seed'),{
+    offset:number('offset'),batches:number('batches')
+  })
+  const out=root('out')
+  writeCases(out,cases)
+  save(join(out,'selection.json'),selection)
+  console.log(cases.length+' injury cases for '+selection.scheduled+' actors')
+} else if (mode==='plan') {
   const previous = values.feedback ? read(root('feedback')).trials : []
   assert(!values.reduce || !values.seed)
   const tasks = values.family !== undefined ? familyCases(values.family) :

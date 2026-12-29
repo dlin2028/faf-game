@@ -1,0 +1,6 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uel0106/uel0106_lod0.scm	/units/uel0106/uel0106_adeath01.sca	1	0	3d800000	b2d2774e 3f12d498 3e289f9c 3f7fec0b 3cca263f 00000000 00000000	Torso	damage	a463c770e265ca96bfd1f5c384fa000b3d3bc32c965a28f13ccf43db61bf51f1
+/units/uel0106/uel0106_lod0.scm	/units/uel0106/uel0106_adeath01.sca	5	1	3d800000	3fc800d5 3fa823e9 3e8eca07 3f2ae5ff 3f3d06fa 3d4c0c0a 3da7016b	Arm_Right_B01	damage	b81c1cec410f6d6c9f76fd05d425792bd0f4ae9cec4a2d7b87ed8dc840c0fa0d
+/units/uel0106/uel0106_lod0.scm	/units/uel0106/uel0106_adeath01.sca	9	5	3d800000	3d6deade bd4da90d 3fd3078d 3f654b6b bee2b6a2 bc6f552c bd1cfa15	Arm_Right_B02	damage	650a6cef9084fdd7627e2e4697886b559620f4ce2055db504b0165aa57187d3f
+/units/xsl0101/xsl0101_lod0.scm	/units/xsl0101/xsl0101_adeath01.sca	4	1	3d83126f	bfee9723 bd237e80 3fbdfac2 3f800000 00000000 00000000 00000000	Turret	damage	db760740f689fd0b4159b348f8f79ee025f889103e67e8afdfdedb7178279be6
+/units/xsl0101/xsl0101_lod0.scm	/units/xsl0101/xsl0101_adeath01.sca	8	4	3d83126f	bce9f900 3e030640 402208ca 3f800000 00000000 00000000 00000000	Turret_Muzzle	damage	b55ee79032ca641d14a0f7fd9979f71e4d55707f5e7f20994aa0ec794bb81c3c

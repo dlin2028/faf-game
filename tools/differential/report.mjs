@@ -49,6 +49,23 @@ export function activation(row) {
       add(job.rider,'weapons','birth','creation and velocity')
       for (const slot of job.route) add(job.rider,'attachment','point','slot '+slot,events.points[job.rider+'/'+slot])
     }
+  } else if (job.kind==='injury') {
+    for (const a of events.injury) {
+      const counts=key=>events.effects[a.entity+'/'+key]
+      const record=(observed,mechanic,stage,scope)=>{
+        const c=counts(stage)
+        add(a.id,mechanic,stage,scope,observed || c?.different ? c : null)
+      }
+      record(a.injured,'damage','injure','nonlethal hit and measured HP loss')
+      record(a.killed,'destruction','lethal','lethal hit and death')
+      record(a.removed,'destruction','gone','first object absence')
+      record(a.site,'site','site','remaining actors and reclaimables')
+      if (!job.probe) continue
+      record(a.wreckCallback,'death-effects','stage','observed callbacks including wreck creation')
+      record(a.reads,'attachment','read','observed position call')
+      for (const slot of job.actors[a.index].route)
+        add(a.id,'attachment','point','sampled slot '+slot,events.points[a.id+'/'+slot])
+    }
   } else if (job.kind==='service') {
     for (const [i,op] of ['repair','reclaim','capture'].entries()) {
       const lane = i+1

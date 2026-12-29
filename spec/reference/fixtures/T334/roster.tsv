@@ -1,0 +1,7 @@
+batch	runs	pairs	actors	injured	killedRemoved	wreckCallback	siteWithUnit	siteWithReclaimable	initialShortfall	directReads	states	checks	views	entries	markers
+injury3840a	4	2	16	16	16	16	0	16	0	0	964	20	964	15864	4359
+injury3840b	14	7	56	56	56	56	1	56	0	3	3374	70	3374	52970	15458
+injury3840c	14	7	56	56	56	55	3	55	0	18	3374	70	3374	62162	16902
+injury3840d	12	6	48	48	48	48	1	48	0	0	2892	60	2892	50162	12486
+injury3840e	12	6	43	43	43	43	0	43	0	0	2892	60	2892	46040	10580
+total	56	28	219	219	219	218	5	218	0	21	13496	280	13496	227198	59785

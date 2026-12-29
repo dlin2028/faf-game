@@ -1,0 +1,618 @@
+[
+  {
+    "job": "injury-1-p",
+    "entity": "1",
+    "id": "uel0106",
+    "maxHp": 60,
+    "injure": {
+      "sent": 20,
+      "before": 60,
+      "amount": 36,
+      "result": {
+        "tick": 20,
+        "hp": 24,
+        "dead": false,
+        "gone": false
+      },
+      "follow": {
+        "tick": 21,
+        "hp": 24,
+        "dead": false,
+        "gone": false
+      }
+    },
+    "lethal": {
+      "sent": 55,
+      "before": 24,
+      "amount": 25,
+      "result": {
+        "tick": 55,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      },
+      "follow": {
+        "tick": 56,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      }
+    },
+    "callbacks": [
+      {
+        "tick": 20,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 55,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 55,
+        "name": "OnKilled"
+      },
+      {
+        "tick": 62,
+        "name": "CreateWreckage"
+      },
+      {
+        "tick": 63,
+        "name": "OnDestroy"
+      }
+    ],
+    "reads": 0,
+    "gone": 64,
+    "site": {
+      "tick": 238,
+      "units": 0,
+      "reclaimables": 1
+    },
+    "index": 0,
+    "nonlethal": true,
+    "injured": true,
+    "killed": true,
+    "removed": true,
+    "initialShortfall": false,
+    "onDamage": 2,
+    "wreckCallback": true
+  },
+  {
+    "job": "injury-1-p",
+    "entity": "2",
+    "id": "url0107",
+    "maxHp": 270,
+    "injure": {
+      "sent": 23,
+      "before": 270,
+      "amount": 162,
+      "result": {
+        "tick": 23,
+        "hp": 108,
+        "dead": false,
+        "gone": false
+      },
+      "follow": {
+        "tick": 24,
+        "hp": 108,
+        "dead": false,
+        "gone": false
+      }
+    },
+    "lethal": {
+      "sent": 58,
+      "before": 108,
+      "amount": 109,
+      "result": {
+        "tick": 58,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      },
+      "follow": {
+        "tick": 59,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      }
+    },
+    "callbacks": [
+      {
+        "tick": 23,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 58,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 58,
+        "name": "OnKilled"
+      },
+      {
+        "tick": 67,
+        "name": "CreateWreckage"
+      },
+      {
+        "tick": 68,
+        "name": "OnDestroy"
+      }
+    ],
+    "reads": 0,
+    "gone": 69,
+    "site": {
+      "tick": 238,
+      "units": 0,
+      "reclaimables": 1
+    },
+    "index": 1,
+    "nonlethal": true,
+    "injured": true,
+    "killed": true,
+    "removed": true,
+    "initialShortfall": false,
+    "onDamage": 2,
+    "wreckCallback": true
+  },
+  {
+    "job": "injury-1-p",
+    "entity": "3",
+    "id": "ueb1101",
+    "maxHp": 600,
+    "injure": {
+      "sent": 26,
+      "before": 600,
+      "amount": 360,
+      "result": {
+        "tick": 26,
+        "hp": 240,
+        "dead": false,
+        "gone": false
+      },
+      "follow": {
+        "tick": 27,
+        "hp": 240,
+        "dead": false,
+        "gone": false
+      }
+    },
+    "lethal": {
+      "sent": 61,
+      "before": 240,
+      "amount": 241,
+      "result": {
+        "tick": 61,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      },
+      "follow": {
+        "tick": 62,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      }
+    },
+    "callbacks": [
+      {
+        "tick": 26,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 61,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 61,
+        "name": "OnKilled"
+      },
+      {
+        "tick": 63,
+        "name": "CreateWreckage"
+      },
+      {
+        "tick": 64,
+        "name": "OnDestroy"
+      }
+    ],
+    "reads": 0,
+    "gone": 65,
+    "site": {
+      "tick": 238,
+      "units": 0,
+      "reclaimables": 1
+    },
+    "index": 2,
+    "nonlethal": true,
+    "injured": true,
+    "killed": true,
+    "removed": true,
+    "initialShortfall": false,
+    "onDamage": 2,
+    "wreckCallback": true
+  },
+  {
+    "job": "injury-1-p",
+    "entity": "4",
+    "id": "urb3101",
+    "maxHp": 10,
+    "injure": {
+      "sent": 29,
+      "before": 10,
+      "amount": 6,
+      "result": {
+        "tick": 29,
+        "hp": 4,
+        "dead": false,
+        "gone": false
+      },
+      "follow": {
+        "tick": 30,
+        "hp": 4,
+        "dead": false,
+        "gone": false
+      }
+    },
+    "lethal": {
+      "sent": 64,
+      "before": 4,
+      "amount": 5,
+      "result": {
+        "tick": 64,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      },
+      "follow": {
+        "tick": 65,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      }
+    },
+    "callbacks": [
+      {
+        "tick": 29,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 64,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 64,
+        "name": "OnKilled"
+      },
+      {
+        "tick": 65,
+        "name": "CreateWreckage"
+      },
+      {
+        "tick": 66,
+        "name": "OnDestroy"
+      }
+    ],
+    "reads": 0,
+    "gone": 67,
+    "site": {
+      "tick": 238,
+      "units": 0,
+      "reclaimables": 1
+    },
+    "index": 3,
+    "nonlethal": true,
+    "injured": true,
+    "killed": true,
+    "removed": true,
+    "initialShortfall": false,
+    "onDamage": 2,
+    "wreckCallback": true
+  },
+  {
+    "job": "injury-2-p",
+    "entity": "1",
+    "id": "xsl0101",
+    "maxHp": 35,
+    "injure": {
+      "sent": 20,
+      "before": 35,
+      "amount": 21,
+      "result": {
+        "tick": 20,
+        "hp": 14,
+        "dead": false,
+        "gone": false
+      },
+      "follow": {
+        "tick": 21,
+        "hp": 14,
+        "dead": false,
+        "gone": false
+      }
+    },
+    "lethal": {
+      "sent": 55,
+      "before": 14,
+      "amount": 15,
+      "result": {
+        "tick": 55,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      },
+      "follow": {
+        "tick": 56,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      }
+    },
+    "callbacks": [
+      {
+        "tick": 20,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 55,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 55,
+        "name": "OnKilled"
+      },
+      {
+        "tick": 67,
+        "name": "CreateWreckage"
+      },
+      {
+        "tick": 68,
+        "name": "OnDestroy"
+      }
+    ],
+    "reads": 0,
+    "gone": 69,
+    "site": {
+      "tick": 238,
+      "units": 0,
+      "reclaimables": 1
+    },
+    "index": 0,
+    "nonlethal": true,
+    "injured": true,
+    "killed": true,
+    "removed": true,
+    "initialShortfall": false,
+    "onDamage": 2,
+    "wreckCallback": true
+  },
+  {
+    "job": "injury-2-p",
+    "entity": "2",
+    "id": "ual0105",
+    "maxHp": 120,
+    "injure": {
+      "sent": 23,
+      "before": 120,
+      "amount": 72,
+      "result": {
+        "tick": 23,
+        "hp": 48,
+        "dead": false,
+        "gone": false
+      },
+      "follow": {
+        "tick": 24,
+        "hp": 48,
+        "dead": false,
+        "gone": false
+      }
+    },
+    "lethal": {
+      "sent": 58,
+      "before": 48,
+      "amount": 49,
+      "result": {
+        "tick": 58,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      },
+      "follow": {
+        "tick": 59,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      }
+    },
+    "callbacks": [
+      {
+        "tick": 23,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 58,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 58,
+        "name": "OnKilled"
+      },
+      {
+        "tick": 59,
+        "name": "CreateWreckage"
+      },
+      {
+        "tick": 60,
+        "name": "OnDestroy"
+      }
+    ],
+    "reads": 0,
+    "gone": 61,
+    "site": {
+      "tick": 238,
+      "units": 0,
+      "reclaimables": 1
+    },
+    "index": 1,
+    "nonlethal": true,
+    "injured": true,
+    "killed": true,
+    "removed": true,
+    "initialShortfall": false,
+    "onDamage": 2,
+    "wreckCallback": true
+  },
+  {
+    "job": "injury-2-p",
+    "entity": "3",
+    "id": "uab1101",
+    "maxHp": 525,
+    "injure": {
+      "sent": 26,
+      "before": 525,
+      "amount": 315,
+      "result": {
+        "tick": 26,
+        "hp": 210,
+        "dead": false,
+        "gone": false
+      },
+      "follow": {
+        "tick": 27,
+        "hp": 210,
+        "dead": false,
+        "gone": false
+      }
+    },
+    "lethal": {
+      "sent": 61,
+      "before": 210,
+      "amount": 211,
+      "result": {
+        "tick": 61,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      },
+      "follow": {
+        "tick": 62,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      }
+    },
+    "callbacks": [
+      {
+        "tick": 26,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 61,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 61,
+        "name": "OnKilled"
+      },
+      {
+        "tick": 62,
+        "name": "CreateWreckage"
+      },
+      {
+        "tick": 63,
+        "name": "OnDestroy"
+      }
+    ],
+    "reads": 0,
+    "gone": 64,
+    "site": {
+      "tick": 238,
+      "units": 0,
+      "reclaimables": 1
+    },
+    "index": 2,
+    "nonlethal": true,
+    "injured": true,
+    "killed": true,
+    "removed": true,
+    "initialShortfall": false,
+    "onDamage": 2,
+    "wreckCallback": true
+  },
+  {
+    "job": "injury-2-p",
+    "entity": "4",
+    "id": "ueb2101",
+    "maxHp": 1300,
+    "injure": {
+      "sent": 29,
+      "before": 1300,
+      "amount": 780,
+      "result": {
+        "tick": 29,
+        "hp": 520,
+        "dead": false,
+        "gone": false
+      },
+      "follow": {
+        "tick": 30,
+        "hp": 520,
+        "dead": false,
+        "gone": false
+      }
+    },
+    "lethal": {
+      "sent": 64,
+      "before": 520,
+      "amount": 521,
+      "result": {
+        "tick": 64,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      },
+      "follow": {
+        "tick": 65,
+        "hp": 0,
+        "dead": true,
+        "gone": false
+      }
+    },
+    "callbacks": [
+      {
+        "tick": 29,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 64,
+        "name": "OnDamage"
+      },
+      {
+        "tick": 64,
+        "name": "OnKilled"
+      },
+      {
+        "tick": 67,
+        "name": "CreateWreckage"
+      },
+      {
+        "tick": 68,
+        "name": "OnDestroy"
+      }
+    ],
+    "reads": 0,
+    "gone": 69,
+    "site": {
+      "tick": 238,
+      "units": 0,
+      "reclaimables": 1
+    },
+    "index": 3,
+    "nonlethal": true,
+    "injured": true,
+    "killed": true,
+    "removed": true,
+    "initialShortfall": false,
+    "onDamage": 2,
+    "wreckCallback": true
+  }
+]

@@ -1,0 +1,17 @@
+job	entity	id	maximum	firstTick	before	after	nonlethal	injured	secondTick	beforeSecond	afterSecond	killed	damageCallbacks	killedTick	wreckTick	destroyTick	goneTick	siteUnits	siteReclaimables	reads	initialShortfall
+injury-3840-0-4e033c0990a7-p	1	urb1101	500	22	500	200	true	true	65	208.59986877441406	0	true	2	65	69	70	71	0	1	0	false
+injury-3840-0-4e033c0990a7-p	2	ueb3101	10	26	10	4	true	true	69	4	0	true	2	69	71	72	73	0	1	0	false
+injury-3840-0-4e033c0990a7-p	3	urb1201	2200	30	2200	880	true	true	73	905.7989501953125	0	true	2	73	80	81	82	0	1	0	false
+injury-3840-0-4e033c0990a7-p	4	xsb1303	6000	34	6000	2400	true	true	77	2400	0	true	2	77	92	93	94	0	1	0	false
+injury-3840-0-4e033c0990a7-p	5	uab1101	525	38	525	210	true	true	81	210	0	true	2	81	84	85	86	0	1	0	false
+injury-3840-0-4e033c0990a7-p	6	ueb1303	6000	42	6000	2400	true	true	85	2400	0	true	2	85	100	101	102	0	1	0	false
+injury-3840-0-4e033c0990a7-p	7	uab3104	100	46	100	40	true	true	89	40	0	true	2	89	90	91	92	0	1	0	false
+injury-3840-0-4e033c0990a7-p	8	xsb5101	500	50	500	200	true	true	93	200	0	true	2	93	93	94	95	0	1	0	false
+injury-3840-1-c0ee5533b7b6-p	1	xsb3201	50	19	50	20	true	true	51	20	0	true	2	51	66	67	68	0	1	0	false
+injury-3840-1-c0ee5533b7b6-p	2	xsb3104	100	24	100	40	true	true	56	40	0	true	2	56	71	72	73	0	1	0	false
+injury-3840-1-c0ee5533b7b6-p	3	xsb1201	2400	29	2400	960	true	true	61	960	0	true	2	61	98	99	100	0	1	0	false
+injury-3840-1-c0ee5533b7b6-p	4	xsb1301	7000	34	7000	2800	true	true	66	2800	0	true	2	66	120	121	122	0	1	0	false
+injury-3840-1-c0ee5533b7b6-p	5	xsb1101	550	39	550	220	true	true	71	220	0	true	2	71	73	74	75	0	1	0	false
+injury-3840-1-c0ee5533b7b6-p	6	uab5101	500	44	500	200	true	true	76	200	0	true	2	76	76	77	78	0	1	0	false
+injury-3840-1-c0ee5533b7b6-p	7	urb1303	6000	49	6000	2400	true	true	81	2400	0	true	2	81	90	91	92	0	1	0	false
+injury-3840-1-c0ee5533b7b6-p	8	xsb4203	200	54	200	80	true	true	86	80	0	true	2	86	104	105	106	0	1	0	false

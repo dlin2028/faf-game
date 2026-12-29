@@ -1,0 +1,17 @@
+id	kind	live	different	referenceTail	sim90Tail	unequalTailRows	firstTail	firstField
+injury-1-a	state	241	0	12	12	0	-	-
+injury-1-a	checks	5	0	1	1	0	-	-
+injury-1-a	views	241	0	16	22	6	257	presence
+injury-1-a	entries	2269	0	75	99	24	257	presence
+injury-1-p	state	241	0	12	12	0	-	-
+injury-1-p	checks	5	0	1	1	0	-	-
+injury-1-p	views	241	0	19	22	3	260	presence
+injury-1-p	entries	2269	0	87	99	12	260	presence
+injury-2-a	state	241	0	13	13	0	-	-
+injury-2-a	checks	5	0	1	1	0	-	-
+injury-2-a	views	241	0	15	23	8	256	presence
+injury-2-a	entries	1977	0	72	104	32	256	presence
+injury-2-p	state	241	0	13	13	0	-	-
+injury-2-p	checks	5	0	1	1	0	-	-
+injury-2-p	views	241	0	15	23	8	256	presence
+injury-2-p	entries	1977	0	72	104	32	256	presence
