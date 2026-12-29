@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
 import { dock, dockFamilies } from './dock.mjs'
+import { dive, diveFamilies } from './dive.mjs'
 import { pods, podFamilies } from './pods.mjs'
 import { crash, crashCases, crashContact } from './crash.mjs'
 import { walk } from './walk.mjs'
@@ -34,7 +35,8 @@ export const standard = [...first, ...rideCases, ...worksCases]
 const generators = { pods, dock, crash, walk, crossings, ride, works, industry, barrier, arms, sink, shield, service, injury, fire, enhancement, sonar }
 const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
-Object.assign(families,engineerFamilies,indirectFamilies,podFamilies)
+generators.dive=dive
+Object.assign(families,engineerFamilies,indirectFamilies,podFamilies,diveFamilies)
 
 export function familyCases(name) {
   if (name==='airTargets' || name==='airPilot' || name==='airRest') {

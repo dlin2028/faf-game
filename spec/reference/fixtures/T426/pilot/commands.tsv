@@ -1,0 +1,7 @@
+trial	unit	scriptTick	order	issue	queueLength	commandType
+dive-426-xss0304	xss0304	8	toggle	issued	1	3
+dive-426-xss0304	xss0304	108	move	issued	1	2
+dive-426-xss0304	xss0304	168	toggle	issued	1	3
+dive-426-uas0401	uas0401	8	toggle	issued	1	3
+dive-426-uas0401	uas0401	108	move	issued	1	2
+dive-426-uas0401	uas0401	168	toggle	issued	1	3

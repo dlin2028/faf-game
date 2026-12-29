@@ -11,6 +11,7 @@ import { activateSonar } from './sonar-observations.mjs'
 import { activateIndustry } from './industry-observations.mjs'
 import { activateEngineers, engineerSummary } from './service-observations.mjs'
 import { activatePods } from './pod-observations.mjs'
+import { activateDive, diveSummary } from './dive-observations.mjs'
 import { activateBarrier } from './barrier-observations.mjs'
 import { activateEnhancement } from './enhancement-observations.mjs'
 
@@ -40,7 +41,9 @@ export function activation(row) {
     const state = !counts ? 'unobserved' : counts.different ? 'different' : 'matched'
     items.push({id,mechanic,stage,scope,state,case:job.id, ...counts})
   }
-  if (job.kind==='pods') {
+  if (job.kind==='dive') {
+    activateDive(job,events,add)
+  } else if (job.kind==='pods') {
     activatePods(job,events,add)
   } else if (job.kind==='dock') {
     activateDock(job,events,add)
@@ -304,6 +307,8 @@ export function report(batch) {
   if(docking)summary.dock=docking
   const cargo=cargoSummary(trials,pairs)
   if(cargo)summary.cargo=cargo
+  const dive=diveSummary(trials,pairs)
+  if(dive)summary.dive=dive
   const engineers=engineerSummary(trials,pairs)
   if(engineers){
     const {actors,...counts}=engineers

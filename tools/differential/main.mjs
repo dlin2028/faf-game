@@ -7,6 +7,7 @@ import { freshDirectory } from '../files.mjs'
 import { standard, generate, writeCases, familyCases } from './cases.mjs'
 import { guide, loadCases, reduceWalk } from './plan.mjs'
 import { runBatch } from './candidate.mjs'
+import { repeat } from './repeat.mjs'
 import { readBatch, report } from './report.mjs'
 import { auditInstallation } from './coverage.mjs'
 import { operationCoverage, workRoots } from './batches.mjs'
@@ -20,11 +21,12 @@ import { mutation, sensitivity } from './sensitivity.mjs'
 const save = (p,data) => writeFileSync(p,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
 const read = p => JSON.parse(readFileSync(p,'utf8'))
 const strings = ['out','cases','work','bin','kit','pin','game','faf','seed','feedback','reduce',
-  'layer','digest','change','control','mutation','family','offset','batches','actor']
+  'layer','digest','change','control','mutation','family','offset','batches','actor','plan']
 const options = Object.fromEntries(strings.map(key=>[key,{type:'string'}]))
 options.work.multiple = true
 const { values, positionals } = parseArgs({ options, allowPositionals:true })
 const [mode,...dirs] = positionals
+if (values.plan!==undefined) assert(['rerun','delta'].includes(mode),'use --plan with rerun or delta')
 const rosterPlan = mode==='plan' && ['injury','fire','travel','water'].includes(values.family) && values.seed!==undefined
 if(['travel','water'].includes(values.family))assert(rosterPlan,values.family+' requires --seed')
 if (values.actor!==undefined && mode!=='mutate')
@@ -105,6 +107,17 @@ if (rosterPlan) {
     if (child.error) throw child.error
     assert.equal(child.status,0,'reference failed on '+job.id)
   }
+} else if (mode==='rerun' || mode==='delta') {
+  const allowed=['plan','kit','pin','out']
+  if (mode==='rerun') allowed.push('bin')
+  assert(!dirs.length && Object.keys(values).every(k=>allowed.includes(k)),'unexpected batch option')
+  const out=root('out')
+  const {data,delta}=await repeat({ ...settings(), out, plan:root('plan'),
+    bin:mode==='rerun' ? root('bin') : undefined })
+  writeReport(out,data)
+  writeCoverage(out,data.trials)
+  save(join(out,'delta.json'),delta)
+  console.log(JSON.stringify(delta.totals))
 } else if (mode==='run') {
   const out = root('out')
   const data = await runBatch({ ...settings(), out, bin:root('bin'), work:root('work'),

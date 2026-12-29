@@ -229,6 +229,11 @@ function prepareLayer(root, layer, install, jobs) {
   return { directory, check, digest, files: pins.length }
 }
 
+export function verifyBatchTools(receipt) {
+  assert.equal(receipt.engine,engine,'unexpected batch engine')
+  assert.deepEqual(receipt.tools,pins.tools,'unexpected batch tools')
+}
+
 export async function runBatch({ work, kit, pin, bin, out, cases, layer }) {
   const jobs = cases.map(generate)
   assert(jobs.length > 0 && new Set(jobs.map(({ job }) => job.id)).size === jobs.length)

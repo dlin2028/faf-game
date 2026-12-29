@@ -1,0 +1,13 @@
+trial	unit	samples	pointSamples	observedSlots	firstFrameByLayer	layerCallbacks	verticalCallbacks	movingFrames	cannonReady	gaps
+dive-426-uas0203	uas0203	294	1764	6	5=Sub,48=Water,208=Sub	47,207	9=Up,47=Top,169=Down,207=Bottom	45	0	-
+dive-426-uas0304	uas0304	294	2352	8	5=Sub,60=Water,220=Sub	59,219	9=Up,59=Top,169=Down,219=Bottom	60	0	-
+dive-426-ues0203	ues0203	294	3822	13	5=Sub,48=Water,208=Sub	47,207	9=Up,47=Top,169=Down,207=Bottom	45	0	-
+dive-426-ues0304	ues0304	294	7644	26	5=Sub,60=Water,220=Sub	59,219	9=Up,59=Top,169=Down,219=Bottom	60	0	-
+dive-426-ues0401	ues0401	294	20286	69	5=Water,101=Sub,261=Water	100,260	9=Down,100=Bottom,169=Up,260=Top	60	0	-
+dive-426-urs0203	urs0203	294	2058	7	5=Sub,48=Water,208=Sub	47,207	9=Up,47=Top,169=Down,207=Bottom	45	0	-
+dive-426-urs0304	urs0304	294	2352	8	5=Sub,60=Water,220=Sub	59,219	9=Up,59=Top,169=Down,219=Bottom	60	0	-
+dive-426-xas0204	xas0204	294	2646	9	5=Sub,48=Water,208=Sub	47,207	9=Up,47=Top,169=Down,207=Bottom	43	0	-
+dive-426-xrs0204	xrs0204	294	2352	8	5=Sub,48=Water,208=Sub	47,207	9=Up,47=Top,169=Down,207=Bottom	43	0	-
+dive-426-xsb3202	xsb3202	294	1764	6	5=Sub,60=Water,220=Sub	59,219	9=Up,59=Top,169=Down,219=Bottom	60	0	-
+dive-426-xss0201	xss0201	294	3528	12	5=Sub,60=Water,220=Sub	59,219	9=Up,59=Top,169=Down,219=Bottom	52	0	-
+dive-426-xss0203	xss0203	294	2940	10	5=Sub,48=Water,208=Sub	47,207	9=Up,47=Top,169=Down,207=Bottom	45	250	-

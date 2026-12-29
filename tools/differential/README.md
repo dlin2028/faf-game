@@ -260,3 +260,45 @@ The new pair has to reproduce the failure on its own before it can
 serve as a smaller regression case. Inspect each side's travel totals
 as well as the ordered comparison. A sampled point above ground can
 have a valid clock throughout the walk and never produce a contact.
+
+## Repeat a suite on a new installation
+
+Keep a private plan next to the trial directories. Paths in the plan
+are relative to that file. Replace the digest with the old installation's
+manifest SHA-256.
+
+```json
+{
+  "before": "<64 lowercase hex digits>",
+  "batches": [
+    {
+      "name": "passengers",
+      "cases": "jobs/passengers",
+      "work": "reference/passengers",
+      "priorBatch": "previous/passengers"
+    }
+  ]
+}
+```
+
+For a fresh run, use the target kit and its pin. Choose a new directory.
+
+```powershell
+node $tool rerun @provider --plan C:/lab/suite.json --bin $bin --out C:/lab/new
+```
+
+To compare completed runs, add `"currentBatch": "new/batch-passengers"`
+to the corresponding plan entry and save it as `compare.json`.
+
+```powershell
+node $tool delta @provider --plan C:/lab/compare.json --out C:/lab/comparison
+```
+
+Each plan may use any number of batches. Keep repeats of the same case
+in separate plans. [T427](../../spec/changes/2026-12-29-replay-batches.md)
+defines the identity and ordering checks. Read `delta.json` for changes
+in live, ordered and strict agreement and the first unequal observations
+on both editions. Read `report.json` and `coverage.json` for the new
+installation. A failed playback or batch comparison produces a nonzero
+exit and `incomplete.json`. Complete batches retain their results. Recheck
+a failed run in a fresh directory after resolving the local error.

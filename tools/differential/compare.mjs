@@ -9,6 +9,7 @@ import { inspectEnhancement } from './enhancement-observations.mjs'
 import { validateInjury, injuryFacts } from './injury-observations.mjs'
 import { inspectEngineers, validateService } from './service-observations.mjs'
 import { inspectPods } from './pod-observations.mjs'
+import { inspectDive } from './dive-observations.mjs'
 import { validateShield } from './shield-observations.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -341,14 +342,16 @@ export function compareEvents(job, left, right) {
   if(job.kind==='sink'&&(job.subject==='aircraft'||job.carried))validateSink(job,right)
   const dock = job.kind==='dock' ? inspectDock(job,left,right,difference) : null
   const pods = job.kind==='pods' ? inspectPods(job,left,right) : null
+  const dive = job.kind==='dive' ? inspectDive(job,left,right) : null
   const engineer = job.kind==='service'&&job.engineer ? inspectEngineers(job,left,right) : null
   const crash = job.kind==='crash' ? inspectCrash(job,left,right,difference) : null
-  const owners = pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const owners = dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   if (crash) Object.assign(summary,{crash:crash.summary,points:crash.points,alignedStages:crash.stages})
   if (dock) Object.assign(summary,{dock:dock.summary,points:dock.points,alignedStages:dock.stages})
   if (pods) summary.pods=pods.summary
-  const describe = pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
+  if (dive) summary.dive=dive.summary
+  const describe = dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (job.water) summary.water=waterFacts(job,left)
   if (job.carried) Object.assign(summary,{carried:inspectCargo(job,left,right),controls:{}})

@@ -1,0 +1,13 @@
+trial	unit	scriptTick	callback	new	old
+dive-426-xss0304	xss0304	9	OnMotionVertEventChange	Up	Bottom
+dive-426-xss0304	xss0304	47	OnLayerChange	Water	Sub
+dive-426-xss0304	xss0304	47	OnMotionVertEventChange	Top	Up
+dive-426-xss0304	xss0304	169	OnMotionVertEventChange	Down	Top
+dive-426-xss0304	xss0304	207	OnLayerChange	Sub	Water
+dive-426-xss0304	xss0304	207	OnMotionVertEventChange	Bottom	Down
+dive-426-uas0401	uas0401	9	OnMotionVertEventChange	Down	Top
+dive-426-uas0401	uas0401	136	OnLayerChange	Sub	Water
+dive-426-uas0401	uas0401	136	OnMotionVertEventChange	Bottom	Down
+dive-426-uas0401	uas0401	169	OnMotionVertEventChange	Up	Bottom
+dive-426-uas0401	uas0401	296	OnLayerChange	Water	Sub
+dive-426-uas0401	uas0401	296	OnMotionVertEventChange	Top	Up

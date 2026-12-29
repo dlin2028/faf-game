@@ -1,0 +1,5 @@
+trial	unit	path	provider	reads
+dive-426-xss0304	xss0304	/units/xss0304/xss0304_lod0.scm	units.scd	1
+dive-426-xss0304	xss0304	/units/xss0304/xss0304_aopen.sca	units.scd	1
+dive-426-uas0401	uas0401	/units/uas0401/uas0401_lod0.scm	units.nx2	1
+dive-426-uas0401	uas0401	/units/uas0401/uas0401_aopen01.sca	units.nx2	1

@@ -1,0 +1,111 @@
+import assert from 'node:assert/strict'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { dirname, join, resolve } from 'node:path'
+import { freshDirectory } from '../files.mjs'
+import { runBatch, verifyBatchTools } from './candidate.mjs'
+import { loadCases } from './plan.mjs'
+import { generate } from './cases.mjs'
+import { readBatch, report } from './report.mjs'
+import { recheck } from './recheck.mjs'
+
+const read = path => JSON.parse(readFileSync(path,'utf8'))
+const save = (path,value) => writeFileSync(path,JSON.stringify(value,null,2)+'\n',{flag:'wx'})
+
+function fields(value,names) {
+  assert.deepEqual(Object.keys(value).sort(),names.toSorted(),'invalid batch plan fields')
+}
+
+export function batchPlan(plan,base,pin,launch) {
+  fields(plan,['before','batches'])
+  assert.match(plan.before,/^[a-f0-9]{64}$/)
+  assert.match(pin,/^[a-f0-9]{64}$/)
+  assert.notEqual(plan.before,pin,'same installation')
+  assert(Array.isArray(plan.batches) && plan.batches.length,'empty batch plan')
+  const used = new Set()
+  const keys = ['work','cases','priorBatch']
+  if(!launch)keys.push('currentBatch')
+  return plan.batches.map(entry=>{
+    fields(entry,['name',...keys])
+    const {name}=entry
+    assert.match(name,/^[a-z][a-z0-9-]{0,63}$/)
+    assert(!used.has(name),'duplicate batch '+name)
+    used.add(name)
+    const paths={name}
+    for(const key of keys){
+      assert(typeof entry[key]==='string' && entry[key].trim(),'missing '+key)
+      paths[key]=resolve(base,entry[key])
+    }
+    return paths
+  })
+}
+
+export function progress(before,after,batches,completed) {
+  const rows=completed.flatMap(({name,delta})=>delta.rows.map(r=>({batch:name,...r})))
+  const incomplete=batches.slice(completed.length).map(({name,ids})=>({name,ids}))
+  const totals={jobs:rows.length,nonNeutral:rows.filter(r=>!r.neutral).length,
+    incomplete:incomplete.reduce((n,b)=>n+b.ids.length,0)}
+  for(const metric of ['live','ordered','strict']){
+    totals[metric]={matched:0,recovered:0,regressed:0,different:0}
+    for(const r of rows){
+      assert(Object.hasOwn(totals[metric],r[metric]))
+      totals[metric][r[metric]]++
+    }
+  }
+  return {before,after,totals,incomplete,rows}
+}
+
+function inputs(batches) {
+  const used=new Set()
+  for(const batch of batches){
+    batch.options=loadCases(batch.cases)
+    batch.ids=batch.options.map(r=>r.id)
+    for(const id of batch.ids){
+      assert(!used.has(id),'duplicate trial '+id)
+      used.add(id)
+    }
+  }
+}
+
+function checked(batch,root,pin) {
+  const verified=read(join(root,'verified.json'))
+  assert.equal(verified.pin,pin,batch.name+' manifest')
+  assert.equal(verified.overlay,null,'expected an installed batch')
+  verifyBatchTools(verified)
+  assert.deepEqual(new Set(verified.cases),new Set(batch.ids),batch.name+' cases')
+  const data=readBatch(root,batch.work)
+  const byId=new Map(batch.options.map(o=>[o.id,generate(o).job]))
+  for(const {record} of data)assert.deepEqual(record.job,byId.get(record.job.id),record.job.id)
+  return {verified,data}
+}
+
+export async function repeat({plan,kit,pin,bin,out}) {
+  const source=read(plan)
+  const batches=batchPlan(source,dirname(plan),pin,!!bin)
+  inputs(batches)
+  const roots=batches.flatMap(b=>[b.cases,b.work,b.priorBatch,...(bin?[]:[b.currentBatch])])
+  const dir=freshDirectory(out,[kit,...roots,...(bin?[bin]:[])])
+  const completed=[],current=[]
+  for(const batch of batches){
+    const {name,work,options}=batch
+    try {
+      const old=checked(batch,batch.priorBatch,source.before)
+      const first=report(old.data)
+      const path=bin ? join(dir,'batch-'+name) : batch.currentBatch
+      const run=bin && await runBatch({work,kit,pin,bin,out:path,cases:options})
+      const next=checked(batch,path,pin)
+      const last=run || report(next.data)
+      const delta=recheck({verified:old.verified,batch:first},{verified:next.verified,batch:last})
+      if(bin)save(join(path,'report.json'),last)
+      current.push(...next.data)
+      completed.push({name,delta})
+      console.log(name,JSON.stringify(delta.totals))
+    } catch(error) {
+      save(join(dir,'incomplete.json'),progress(source.before,pin,batches,completed))
+      throw new Error('Unfinished batch '+name,{cause:error})
+    }
+  }
+  const data=report(current)
+  const delta=progress(source.before,pin,batches,completed)
+  assert.equal(delta.totals.jobs,data.trials.length)
+  return {data,delta}
+}
