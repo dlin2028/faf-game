@@ -9,6 +9,7 @@ import { guide, loadCases, reduceWalk } from './plan.mjs'
 import { runBatch } from './candidate.mjs'
 import { readBatch, report } from './report.mjs'
 import { auditInstallation } from './coverage.mjs'
+import { operationCoverage, workRoots } from './batches.mjs'
 import { mutation, sensitivity } from './sensitivity.mjs'
 
 const save = (p,data) => writeFileSync(p,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
@@ -16,6 +17,7 @@ const read = p => JSON.parse(readFileSync(p,'utf8'))
 const strings = ['out','cases','work','bin','kit','pin','game','faf','seed','feedback','reduce',
   'layer','digest','change','control','mutation','family']
 const options = Object.fromEntries(strings.map(key=>[key,{type:'string'}]))
+options.work.multiple = true
 const { values, positionals } = parseArgs({ options, allowPositionals:true })
 const [mode,...dirs] = positionals
 if (values.family !== undefined) {
@@ -26,7 +28,7 @@ function required(key) {
   assert(values[key],'missing --'+key)
   return values[key]
 }
-const root = key => resolve(required(key))
+const root = key => key==='work' ? workRoots(values.work,1)[0] : resolve(required(key))
 
 function settings() {
   return { kit:root('kit'), pin:required('pin') }
@@ -42,6 +44,9 @@ function writeReport(out, data) {
 function writeCoverage(dir, trials) {
   const {kit,pin} = settings()
   const {summary,...groups} = auditInstallation(kit,pin,trials)
+  const { pairs, counts, totals } = operationCoverage(groups.units)
+  groups.operations = pairs
+  summary.operations = {counts,totals}
   save(join(dir,'coverage.json'),{pin,...summary})
   for (const [key,rows] of Object.entries(groups)) {
     writeFileSync(join(dir,key+'.jsonl'),rows.map(row=>JSON.stringify(row)+'\n').join(''),{flag:'wx'})
@@ -77,9 +82,10 @@ if (mode==='plan') {
   if (!values.layer) writeCoverage(out,data.trials)
 } else if (mode==='compare') {
   assert(dirs.length,'supply one or more completed candidate batches')
-  const batch = dirs.flatMap(dir=>readBatch(resolve(dir),root('work')))
+  const roots = workRoots(values.work,dirs.length)
+  const batch = dirs.flatMap((dir,i)=>readBatch(resolve(dir),roots[i]))
   const data = report(batch)
-  const out = freshDirectory(root('out'),[root('work'),...dirs.map(dir=>resolve(dir))])
+  const out = freshDirectory(root('out'),[...roots,...dirs.map(dir=>resolve(dir))])
   writeReport(out,data)
   if (values.kit) writeCoverage(out,data.trials)
 } else if (mode==='audit') {

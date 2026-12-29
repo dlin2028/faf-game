@@ -88,6 +88,20 @@ function streams() {
   }
 }
 
+test('T330 requires the sixth lane even when the first five counts agree',()=>{
+  const sample = streams()
+  sample.entries.splice(4,0,'1 x 2ff00000 4a62b77f9b75bab8')
+  sample.views[1] = sample.views[1].replace('2 0 0 0 0 0','2 0 0 0 0 1')
+  assert.equal(compareStreams(sample,sample,1).entries.live.different,0)
+  const changed = structuredClone(sample)
+  changed.entries[4]='1 x 2ff00000 4a62b77f9b75bab9'
+  const first=compareStreams(sample,changed,1).entries.live.first
+  assert.deepEqual([first.tick,first.entity],[1,'2ff00000'])
+  assert.throws(()=>compareStreams(sample,{...sample,views:streams().views},1))
+  assert.throws(()=>compareStreams(sample,{...sample,entries:streams().entries},1))
+  assert.throws(()=>compareStreams(sample,{...sample,entries:sample.entries.with(4,'1 z 2ff00000 4a62b77f9b75bab8')},1))
+})
+
 test('T305 preserves entity order and counts one-bit changes and missing EOF tails separately', () => {
   const reference=streams(), actual=streams()
   actual.entries.splice(2,2,...actual.entries.slice(2,4).reverse())

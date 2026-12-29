@@ -1,0 +1,17 @@
+id	stream	scored	differences	referenceTail	candidateTail	unequalTail	firstTail	firstField
+service-finish-a	state	401	0	12	12	0	-	-
+service-finish-a	checks	9	0	0	0	0	-	-
+service-finish-a	views	401	0	14	22	8	415	presence
+service-finish-a	entries	6599	0	179	275	96	415	presence
+service-finish-p	state	401	0	16	16	0	-	-
+service-finish-p	checks	9	0	0	0	0	-	-
+service-finish-p	views	401	0	17	26	9	418	presence
+service-finish-p	entries	6599	0	219	327	108	418	presence
+service-resume-a	state	401	0	13	13	0	-	-
+service-resume-a	checks	9	0	0	0	0	-	-
+service-resume-a	views	401	0	17	23	6	418	presence
+service-resume-a	entries	6698	0	216	288	72	418	presence
+service-resume-p	state	401	0	13	13	0	-	-
+service-resume-p	checks	9	0	0	0	0	-	-
+service-resume-p	views	401	0	17	23	6	418	presence
+service-resume-p	entries	6698	0	216	288	72	418	presence

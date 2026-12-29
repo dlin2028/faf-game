@@ -224,7 +224,7 @@ function admit(cap,writer,reader,registry) {
   assert.deepEqual(writer.events,reader.events)
   assert.deepEqual(reader.order,registry)
   let row = 0
-  const lanes = ['c','u','e','n','d']
+  const lanes = ['c','u','e','n','d','x']
   for (const [beat,line] of reader.views.entries()) {
     const view = line.split(' ')
     assert.equal(view.length,14)
@@ -241,7 +241,7 @@ function admit(cap,writer,reader,registry) {
       assert.match(entry[3],/^[0-9a-f]{16}$/)
       counts[lane]++
     }
-    assert.deepEqual(counts,view.slice(1,6).map(Number))
+    assert.deepEqual(counts,view.slice(1,7).map(Number))
   }
   assert.equal(row,reader.entries.length)
   assert(reader.views.length>=cap+1)

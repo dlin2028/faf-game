@@ -1,0 +1,17 @@
+id	kind	referenceLive	candidateLive	differentLive	referenceTail	candidateTail	differentTailTicks	differentTailRows	firstTail	firstField
+power-39-a	state	301	301	0	13	13	0	0	-	-
+power-39-a	checks	7	7	0	0	0	0	0	-	-
+power-39-a	views	301	301	0	15	23	8	8	316	presence
+power-39-a	entries	3889	3889	0	204	300	8	96	316	presence
+power-39-p	state	301	301	0	14	14	0	0	-	-
+power-39-p	checks	7	7	0	0	0	0	0	-	-
+power-39-p	views	301	301	0	15	24	9	9	316	presence
+power-39-p	entries	3889	3889	0	206	314	9	108	316	presence
+power-72-a	state	301	301	0	13	13	0	0	-	-
+power-72-a	checks	7	7	0	0	0	0	0	-	-
+power-72-a	views	301	301	0	16	14	2	2	315	presence
+power-72-a	entries	3863	3863	0	216	192	2	24	315	presence
+power-72-p	state	301	301	0	13	13	0	0	-	-
+power-72-p	checks	7	7	0	0	0	0	0	-	-
+power-72-p	views	301	301	0	14	18	4	4	315	presence
+power-72-p	entries	3863	3863	0	192	240	4	48	315	presence

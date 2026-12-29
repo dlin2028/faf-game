@@ -36,7 +36,8 @@ fixed sandbox seed 9821. Validate every generated job against its Lua
 bytes before running it.
 
 Generate the [construction and firing](ARMS.md), [sinking](SINK.md)
-and [shield and radar](SHIELD.md) pairs separately. Each uses its own reviewed work directory. Use each
+[shield and radar](SHIELD.md), [supply interruption](POWER.md) and
+[engineer orders](SERVICE.md) pairs separately. Each uses its own reviewed work directory. Use each
 plan with its corresponding `--work` for `reference`, `run` and `compare`.
 The [test contract](../../spec/changes/2026-12-29-arms-sink-tests.md)
 describes the marker checks and the limits of the observations.
@@ -45,7 +46,9 @@ describes the marker checks and the limits of the observations.
 node $tool plan --family arms --out C:/lab/arms
 node $tool plan --family sink --out C:/lab/sink
 node $tool plan --family shield --out C:/lab/shield
-node --test tests/differential-families.test.mjs tests/differential-shield.test.mjs
+node $tool plan --family power --out C:/lab/power
+node $tool plan --family service --out C:/lab/service
+node --test tests/differential*.test.mjs
 ```
 
 ## Reference reviewer
@@ -94,10 +97,29 @@ tails, unresolved armies and ordinary/probe agreement.
 
 `coverage.json` summarizes the installed inventory. The JSON Lines files
 list individual units, first unequal ancestors, consumers and actions.
+`operations.jsonl` lists one row per applicable unit and mechanic. Keep
+matched and differing case IDs, including both if the results disagree.
+`coverage.json` counts a pair once, with a difference taking precedence.
+The four statuses are matched, different, blocked and untested.
 A possible action on a parent path, an observed load, a read of a point
 and equality of the sampled gameplay effect are separate observations.
 A cohort measurement covers just the stated operation. For example,
 introducing a target does not verify the acquisition decision.
+
+## Combine measured batches
+
+Use one `--work` for a shared reference folder, or repeat it in
+candidate directory order. For example, join two families whose
+reviewers kept their inputs separate.
+
+```powershell
+node $tool compare --kit $kit --pin $pin --out C:/lab/together --work C:/lab/power-input --work C:/lab/service-input C:/lab/power-run C:/lab/service-run
+```
+
+The comparison reads each signed batch again. A different package,
+duplicate case or partial mapping fails validation. See [the combined
+results](../../spec/reference/fixtures/T329/method.md) for the
+scope of each status.
 
 ## Controlled sensitivity
 

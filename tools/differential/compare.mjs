@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { validateService } from './service-observations.mjs'
 import { validateShield } from './shield-observations.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -6,7 +7,7 @@ import { hashFile } from '../files.mjs'
 import { lines, table } from './cases.mjs'
 import { commonEvents, describeProbe, fields, validateArms, validateSink, waterline } from './observations.mjs'
 
-const lanes = ['c','u','e','n','d']
+const lanes = ['c','u','e','n','d','x']
 const streams = ['state','checks','views','entries']
 const rideStages = {
   load: 'entity carrier', attach: 'entity seat', detach: 'entity seat',
@@ -129,13 +130,13 @@ export function validateStreams(data, cap) {
     assert.equal(v[0],String(i))
     assert(v.slice(1,7).every(x => /^\d+$/.test(x)))
     assert(v.slice(7).every(x => /^[0-9a-f]{16}$/.test(x)))
-    const counts = [0,0,0,0,0]
+    const counts = lanes.map(()=>0)
     while (data.entries[cursor]?.startsWith(i + ' ')) {
       const entry = data.entries[cursor++]
-      assert.match(entry, /^\d+ [cuend] [0-9a-f]{8} [0-9a-f]{16}$/)
+      assert.match(entry, /^\d+ [cuendx] [0-9a-f]{8} [0-9a-f]{16}$/)
       counts[lanes.indexOf(entry.split(' ')[1])]++
     }
-    assert.deepEqual(counts, v.slice(1,6).map(Number), 'entries at ' + i)
+    assert.deepEqual(counts, v.slice(1,7).map(Number), 'entries at ' + i)
   }
   assert.equal(cursor, data.entries.length)
 }
@@ -320,9 +321,10 @@ export function compareEvents(job, left, right) {
       assert(/^\d+$/.test(tick) && (!i || +tick >= +rows[i-1].tick) && marker)
     }
   }
-  const owners = {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield}[job.kind](job,left)
+  const owners = {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   const describe = fields[job.kind] && describeProbe(job,left)
+  if (job.kind==='service') summary.sites = {}
   if (job.kind==='sink') Object.assign(summary,{reads:{},helpers:{},callbacks:{}})
   if (job.kind==='sink' && job.probe) summary.waterline = waterline(job,left,right)
   for (let i=0; i<Math.max(left.length,right.length); i++) {
@@ -340,6 +342,10 @@ export function compareEvents(job, left, right) {
       (summary.points[id + '/' + slot] ??= { rows: 0, different: 0, first: null }) : null
     if (point) point.rows++
     let observation
+    if (job.kind==='service' && a && ['order','work','clear','site'].includes(stage)) {
+      observation = summary.sites[stage+'/'+slot] ??= {rows:0,different:0,first:null}
+      observation.rows++
+    }
     if (job.kind==='sink' && a) {
       const group = stage==='read' ? summary.reads : stage==='random' ? summary.helpers :
         stage==='stage' ? summary.callbacks : null

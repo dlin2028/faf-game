@@ -49,12 +49,29 @@ export function activation(row) {
       add(job.rider,'weapons','birth','creation and velocity')
       for (const slot of job.route) add(job.rider,'attachment','point','slot '+slot,events.points[job.rider+'/'+slot])
     }
+  } else if (job.kind==='service') {
+    for (const [i,op] of ['repair','reclaim','capture'].entries()) {
+      const lane = i+1
+      add(job.actor,op,'site','site '+lane+' health and ownership',events.sites['site/'+lane])
+      if (job.probe) add(job.actor,op,'work','focus and progress on site '+lane,events.sites['work/'+lane])
+      if (job.clear && job.probe) add(job.actor,'interruption','work',op+' clear and reissue',events.sites['work/'+lane])
+    }
+    if (job.probe) {
+      add(job.actor,'economy','eco','army supply and salvage income')
+      for (const slot of job.route) add(job.actor,'attachment','point','slot '+slot,events.points[job.actor+'/'+slot])
+    }
   } else if (job.kind==='shield') {
     add(job.enemy,'shields','checkpoint','stored charge, toggle setting and active shield')
     add(job.enemy,'damage','checkpoint','hull and shield after automatic fire')
     add(job.power,'economy','checkpoint','defending army energy and usage')
     if (job.probe) {
-      add(job.enemy,'shields','shield',job.enabled?'collapse and recharge':'disabled maintenance')
+      const scope = job.restore===72 ? 'power interruption and recovery' :
+        job.enabled ? 'collapse and recharge' : 'disabled maintenance'
+      add(job.enemy,'shields','shield',scope)
+      if (job.restore!==undefined) {
+        add(job.power,'economy','supply','income, request and delivered fraction')
+        add(job.actor,'targeting','aim','slot 19 position and direction')
+      }
       add(job.station,'intel','contact','radar contact without direct vision')
       add(job.actor,'targeting','contact','automatic selection and release')
       add(job.actor,'weapons','launch','target on weapon 1 through final hold')

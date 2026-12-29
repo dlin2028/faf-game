@@ -4,7 +4,11 @@ export const shieldCases = [true,false].flatMap(enabled => [false,true].map(prob
   id:'shield-'+(enabled?'on-':'off-')+(probe?'p':'a'),kind:'shield',field:'flat',enabled,probe,
 })))
 
-export function shield({enabled=true,probe=false,field='flat'}={}) {
+export const powerCases = [39,72].flatMap(restore => [false,true].map(probe => ({
+  id:'power-'+restore+'-'+(probe?'p':'a'),kind:'shield',field:'flat',enabled:true,restore,probe,
+})))
+
+export function shield({enabled=true,probe=false,field='flat',restore}={}) {
   assert.equal(field,'flat')
   assert.equal(typeof enabled,'boolean')
   assert.equal(typeof probe,'boolean')
@@ -13,10 +17,19 @@ export function shield({enabled=true,probe=false,field='flat'}={}) {
     actor:'ual0301',enemy:'uel0303',station:'urb3101',power:'ueb1201',
     route:[0,3,7,12,14,19],
   }
+  if(restore!==undefined) {
+    assert(enabled && Number.isSafeInteger(restore) && [39,72].includes(restore))
+    plan.restore=restore
+  }
   return {plan,script:scenario(plan)}
 }
 
-function observe({route,cap}) {
+function observe({route,cap,restore}) {
+  const extra = restore===undefined ? '' : `
+        mark('supply',id,owner:GetEconomyIncome('ENERGY'),owner:GetEconomyRequested('ENERGY'),enemy:GetResourceConsumed())
+        local x,y,z=actor:GetPositionXYZ(19)
+        local i,j,k=actor:GetBoneDirection(19)
+        mark('aim',actor:GetEntityId(),19,x,y,z,i,j,k)`
   return `
     local serial=0
     local gun=actor:GetWeapon(1)
@@ -30,7 +43,7 @@ function observe({route,cap}) {
         local seen=blip and blip:IsSeenNow(1) or false
         local contact=blip and blip:IsOnRadar(1) or false
         mark('contact',id,radar,contact,seen,selected())
-        status('shield')
+        status('shield')${extra}
     end
     local fire=gun.CreateProjectileForWeapon
     gun.CreateProjectileForWeapon=function(self,selector,...)
@@ -60,7 +73,15 @@ function observe({route,cap}) {
 }
 
 function scenario(plan) {
-  const {actor,enemy,power,station,cap,enabled,probe}=plan
+  const {actor,enemy,power,station,cap,enabled,probe,restore}=plan
+  const generator=`place('${power}',2,176,72,'1')`
+  const outage=restore===undefined ? '' : `
+        elseif t==40 then
+            local amount=owner:GetEconomyStored('ENERGY')
+            owner:TakeResource('ENERGY',amount)
+            mark('drain',id,amount,owner:GetEconomyStored('ENERGY'))
+        elseif t==${restore} then
+            ${generator}`
   return `local setup=import('/lua/sim/ScenarioUtilities.lua')
 function OnPopulate()
     setup.InitializeArmies()
@@ -83,7 +104,7 @@ local function run()
     WaitTicks(5)
     local actor=place('${actor}',1,96,96,'2')
     local enemy=place('${enemy}',2,125,96,'1')
-    place('${power}',2,176,72,'1')
+    ${restore===undefined?generator:'-- Power arrives during the test.'}
     local id=enemy:GetEntityId()
     local station
     local owner=GetArmyBrain(2)
@@ -98,7 +119,7 @@ local function run()
         local t=GetGameTick()
         if t==30 then
             mark('toggle',id,${enabled})
-            enemy:SetScriptBit(toggle,${enabled})
+            enemy:SetScriptBit(toggle,${enabled})${outage}
         elseif t==60 then
             station=place('${station}',1,64,96,'1')
         elseif t==126 then
