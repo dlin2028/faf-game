@@ -156,7 +156,32 @@ async function play(dir, exe, replay, mounts) {
 
 // Isolate a measured pilot or mutation in a fresh read path. The installed
 // package, match, scripts and scenario files are never eligible for changes.
-function prepareLayer(root, layer, install) {
+const sonarAdditions=[
+  ['/units/uab3202/uab3202_aopen.sca',34820,'86c393d0ce83a247a535c949a61044edb51298383066e338ccd5edd0b9f7c721'],
+  ['/units/xsb3102/xsb3102_aupgrade.sca',8016,'38834655feaf8c3e758a47a1c63f7b2e88fe6dd0560536215ac83afb02fbdffb'],
+]
+
+const sensorAdditions=[
+  ['/units/urb3102/urb3102_aupgrade.sca',74548,'653bd4c9aef959e7323075415220cc3d0dfe7b5512f19dc328982c8a00fb6cd5'],
+  ['/units/urb3201/urb3201_aupgrade.sca',126524,'6ad1d9effc612ded5126bca6bfd509a8f93e1b5a234a5f09008d990cfde4c527'],
+]
+
+// T362 and T372 compare absent actions against one measured reconstruction.
+// Keep ordinary runs and unrelated interventions on installed paths.
+export function checkLayerPaths(files,installed,jobs) {
+  const added=files.filter(([name])=>!installed.has('content'+name))
+  if (!added.length) return
+  assert(jobs.length && jobs.every(({job})=>job.kind==='sonar'))
+  const sensors=jobs[0].job.sensors===true
+  assert(jobs.every(({job})=>(job.sensors===true)===sensors))
+  assert.deepEqual(added,sensors?sensorAdditions:sonarAdditions)
+  for (const [name] of added) {
+    const model=name.replace(/_a(open|upgrade)\.sca$/,'_lod0.scm')
+    assert(installed.has('content'+model) && files.some(([path])=>path===model))
+  }
+}
+
+function prepareLayer(root, layer, install, jobs) {
   if (!layer) return
   const { path, digest } = layer
   assert.match(digest,/^[a-f0-9]{64}$/)
@@ -165,11 +190,11 @@ function prepareLayer(root, layer, install) {
   const files = JSON.parse(inventory)
   const installed = new Set(install.files.map(f => f.path))
   assert(Array.isArray(files) && files.length)
+  checkLayerPaths(files,installed,jobs)
   const directory = freshDirectory(join(root,'diagnostic'))
   const pins = []
   for (const [name, bytes, sha256] of files) {
     assert.match(name, /^\/units\/[a-z0-9_]+\/[a-z0-9_]+\.sc[am]$/)
-    assert(installed.has('content'+name))
     assert(Number.isSafeInteger(bytes) && bytes > 0)
     assert.match(sha256,/^[a-f0-9]{64}$/)
     const rel = name.slice(1)
@@ -203,7 +228,7 @@ export async function runBatch({ work, kit, pin, bin, out, cases, layer }) {
     fileMatches(src, tool)
     copyFileSync(src, join(tools, tool.name), constants.COPYFILE_EXCL)
   }
-  const pilot = prepareLayer(root,layer,install)
+  const pilot = prepareLayer(root,layer,install,jobs)
   const results = []
   for (const { job, script } of jobs) {
     const origin = reference(work, job)

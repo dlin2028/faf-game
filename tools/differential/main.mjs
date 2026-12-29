@@ -12,6 +12,7 @@ import { auditInstallation } from './coverage.mjs'
 import { operationCoverage, workRoots } from './batches.mjs'
 import { planInjury } from './injury-plan.mjs'
 import { planFire, reduceFire } from './fire-plan.mjs'
+import { planWater } from './water.mjs'
 import { planTravel, reduceTravel } from './travel.mjs'
 import { mutation, sensitivity } from './sensitivity.mjs'
 
@@ -23,15 +24,15 @@ const options = Object.fromEntries(strings.map(key=>[key,{type:'string'}]))
 options.work.multiple = true
 const { values, positionals } = parseArgs({ options, allowPositionals:true })
 const [mode,...dirs] = positionals
-const rosterPlan = mode==='plan' && ['injury','fire','travel'].includes(values.family) && values.seed!==undefined
-if(values.family==='travel')assert(rosterPlan,'travel requires --seed')
+const rosterPlan = mode==='plan' && ['injury','fire','travel','water'].includes(values.family) && values.seed!==undefined
+if(['travel','water'].includes(values.family))assert(rosterPlan,values.family+' requires --seed')
 if (values.actor!==undefined && mode!=='mutate')
   assert(mode==='plan' && values.feedback && values.reduce,'use --actor with mutate or a firing or travel case in --feedback and --reduce')
 if (values.offset!==undefined || values.batches!==undefined)
-  assert(rosterPlan,'use --offset and --batches on a seeded injury, fire or travel plan')
+  assert(rosterPlan,'use --offset and --batches on a seeded injury, fire, travel or water plan')
 if (values.family !== undefined) {
   assert(mode==='plan' && !values.feedback && !values.reduce && (rosterPlan || values.seed===undefined),
-    'use --family on a fixed plan, or --family injury, fire or travel with a roster seed')
+    'use --family on a fixed plan, or --family injury, fire, travel or water with a roster seed')
 }
 function required(key) {
   assert(values[key],'missing --'+key)
@@ -70,7 +71,7 @@ if (rosterPlan) {
     assert(/^\d+$/.test(values[key]),'integer required for --'+key)
     return Number(values[key])
   }
-  const select={injury:planInjury,fire:planFire,travel:planTravel}[values.family]
+  const select={injury:planInjury,fire:planFire,travel:planTravel,water:planWater}[values.family]
   const {cases,selection}=select(auditInstallation(kit,pin,[]),pin,number('seed'),{
     offset:number('offset'),batches:number('batches')
   })

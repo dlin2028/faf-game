@@ -1,0 +1,13 @@
+build	id	model	sha256	count	changedSlots	remainingSlots
+full	urs0305	/units/urs0305/urs0305_lod0.scm	82b4d8d8fed90628cc6aa23ca29d72cbc6f819ed07ae74f15ecf8aeb3c13c7a5	26	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25	-
+full	xrs0204	/units/xrs0204/xrs0204_lod0.scm	fd93ee2a608665588e4ed8d96cb6cac84e55e237d38ac524ba7eb9fdea494e9a	8	4,5	-
+full	xss0304	/units/xss0304/xss0304_lod0.scm	38636155cb2abcb12e416470bbd9999d4e85984bc972651cdfe55e711d7bbb0c	15	5,9,10	-
+full	xac0101	/units/xac0101/xac0101_lod0.scm	27498f9c7c32883ad1931d33538322a82c8dfb95ff98cd3e24ae16cea720bbbb	3	0,1,2	-
+models	urs0305	/units/urs0305/urs0305_lod0.scm	82b4d8d8fed90628cc6aa23ca29d72cbc6f819ed07ae74f15ecf8aeb3c13c7a5	26	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25	-
+models	xrs0204	/units/xrs0204/xrs0204_lod0.scm	fd93ee2a608665588e4ed8d96cb6cac84e55e237d38ac524ba7eb9fdea494e9a	8	4,5	-
+models	xss0304	/units/xss0304/xss0304_lod0.scm	38636155cb2abcb12e416470bbd9999d4e85984bc972651cdfe55e711d7bbb0c	15	5,9,10	-
+models	xac0101	/units/xac0101/xac0101_lod0.scm	27498f9c7c32883ad1931d33538322a82c8dfb95ff98cd3e24ae16cea720bbbb	3	0,1,2	-
+observed	urs0305	/units/urs0305/urs0305_lod0.scm	82b4d8d8fed90628cc6aa23ca29d72cbc6f819ed07ae74f15ecf8aeb3c13c7a5	26	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25	-
+observed	xrs0204	/units/xrs0204/xrs0204_lod0.scm	fd93ee2a608665588e4ed8d96cb6cac84e55e237d38ac524ba7eb9fdea494e9a	8	4,5	-
+observed	xss0304	/units/xss0304/xss0304_lod0.scm	38636155cb2abcb12e416470bbd9999d4e85984bc972651cdfe55e711d7bbb0c	15	5,9,10	-
+observed	xac0101	/units/xac0101/xac0101_lod0.scm	27498f9c7c32883ad1931d33538322a82c8dfb95ff98cd3e24ae16cea720bbbb	3	0,1,2	-

@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { waterScript } from './sink.mjs'
+
+function table(file) {
+  const rows=readFileSync(new URL('../../spec/'+file+'.tsv',import.meta.url),'utf8').trimEnd().split(/\r?\n/)
+  const keys=rows.shift().split('\t')
+  return rows.map(row=>{
+    const v=row.split('\t')
+    assert.equal(v.length,keys.length,file)
+    return Object.fromEntries(keys.map((k,i)=>[k,v[i]]))
+  })
+}
+const roster=new Map(table('v2/attachments/roster').map(r=>[r.id,r]))
+const controls=Map.groupBy(table('v2/attachments/controls'),r=>r.key)
+const naval=table('reference/fixtures/T306/capabilities').filter(r=>r.naval==='1'&&r.motion!=='RULEUMT_None')
+const riders=['drl0204','ual0106','del0204']
+const eligible=new Set([...riders,...naval.map(r=>r.id)])
+const focus=['ues0201',...riders,'xes0102','xss0201','uas0103','urs0201']
+const key=r=>r.model+'@'+r.scaleBits
+const sources=new Map([...roster.values()].filter(u=>controls.has(u.id)).map(u=>[key(u),u.id]))
+
+function parents(id) {
+  const r=roster.get(id)
+  const rows=controls.get(id)??controls.get(sources.get(key(r)))
+  assert(rows?.length>0 && rows.length===+r.count,id+' missing control path')
+  return rows.map(({slot,parent},i)=>{
+    assert(+slot===i && Number.isInteger(+parent) && (i ? +parent>=0 && +parent<i : +parent===-1))
+    return +parent
+  })
+}
+
+function stream(seed,unit) {
+  let s=seed
+  for(const ch of unit)s=Math.imul(s^ch.charCodeAt(0),16777619)>>>0
+  return n=>{
+    s=(Math.imul(1664525,s)+1013904223)>>>0
+    return Math.floor(s*n/4294967296)
+  }
+}
+
+function checkSeed(seed) {
+  assert(Number.isInteger(seed) && seed>=0 && seed<=0xffffffff,'expected an unsigned 32-bit water seed')
+}
+
+export function water({unit,seed,probe,field}) {
+  assert(eligible.has(unit),'unsupported water actor')
+  checkSeed(seed)
+  assert.equal(typeof probe,'boolean')
+  const drop=riders.includes(unit),next=stream(seed,unit)
+  assert.equal(field,drop?'flat':'beach')
+  const heading=next(4)
+  const plan={kind:'sink',water:true,subject:drop?'drop':'ship',unit,seed,field,probe,parents:parents(unit),
+    cap:drop?430:450,at:drop?222+next(40):10+next(16),x:80+next(97),
+    z:drop?204:[156,164,176,192][next(4)],heading:drop?0:heading}
+  return {plan,script:waterScript(plan)}
+}
+
+function pair(unit,seed,field=riders.includes(unit)?'flat':'beach') {
+  return [false,true].map(probe=>({
+    id:'water-'+seed+'-'+unit+'-'+(probe?'p':'a'),kind:'sink',water:true,unit,seed,field,probe,
+  }))
+}
+
+// Replay the original windows independently of any later inventory or ranking.
+const windows=table('reference/fixtures/T374/windows')
+export const waterFamilies=Object.fromEntries([370,371,373].map(n=>[
+  'water'+n,windows.filter(r=>+r.window===n).flatMap(r=>pair(r.unit,3840,r.field)),
+]))
+
+export function planWater(audit,pin,seed,{offset=0,batches=6}={}) {
+  checkSeed(seed)
+  assert.equal(audit.units.length,675)
+  assert.equal(eligible.size,45)
+  assert.equal(new Set(audit.units.map(r=>r.id)).size,roster.size)
+  assert(Number.isSafeInteger(offset)&&offset>=0&&offset<eligible.size)
+  assert(Number.isSafeInteger(batches)&&batches>0&&batches<=eligible.size)
+  const actions=Map.groupBy(audit.actions,r=>r.id)
+  const decisions=audit.units.map(u=>{
+    const id=u.id
+    assert(roster.has(id))
+    if(!eligible.has(id))return {id,state:'outside'}
+    assert(!u.blocked.length && u.model===roster.get(id).model,id)
+    const candidates=(actions.get(id)??[]).filter(t=>/death|sink|fold/i.test(t.path))
+    const gaps=candidates.filter(a=>a.differing || a.timing==='missing')
+    const rank=focus.indexOf(id)
+    // A group witness may belong to a different path. '-' records no read.
+    const observed=gaps.filter(a=>a.pathRead && a.pathRead!=='-').map(a=>a.group)
+    const priority=rank>=0 ? rank : observed.length ? 8 : gaps.length||u.structuralGroups.length ? 9 : 10
+    return {id,state:'eligible',priority,observed,controls:parents(id).length,
+      groups:gaps.map(a=>a.group),tie:stream(seed,id)(4294967296)}
+  })
+  const ranked=decisions.filter(d=>d.state==='eligible')
+    .sort((a,b)=>a.priority-b.priority || a.tie-b.tie || (a.id<b.id?-1:1))
+  assert.equal(ranked.length,eligible.size)
+  ranked.forEach((d,i)=>{d.offset=i})
+  const scheduled=ranked.slice(offset,offset+batches)
+  const cases=scheduled.flatMap(d=>{
+    d.state='scheduled'
+    return pair(d.id,seed)
+  })
+  return {cases,selection:{pin,seed,offset,batches,eligible:eligible.size,scheduled:scheduled.length,decisions}}
+}

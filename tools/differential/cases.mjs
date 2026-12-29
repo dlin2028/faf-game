@@ -5,6 +5,8 @@ import { sha256 } from '../files.mjs'
 import { walk } from './walk.mjs'
 import { crossings, crossingCases, beachCases } from './crossings.mjs'
 import { travel } from './travel.mjs'
+import { water, waterFamilies } from './water.mjs'
+import { sonar, sonarCases, sensorCases, sensors } from './sonar.mjs'
 import { enhancement, enhancementCases } from './enhancement.mjs'
 import { ride, rideCases } from './ride.mjs'
 import { works, worksCases } from './works.mjs'
@@ -22,11 +24,11 @@ export const first = ['flat', 'slope', 'still'].flatMap(name =>
   })))
 
 export const standard = [...first, ...rideCases, ...worksCases]
-const generators = { walk, crossings, ride, works, arms, sink, shield, service, injury, fire, enhancement }
-const families = { crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases }
+const generators = { walk, crossings, ride, works, arms, sink, shield, service, injury, fire, enhancement, sonar }
+const families = { crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies }
 
 export function familyCases(name) {
-  assert(Object.hasOwn(families,name),'choose --family crossings, beach, arms, sink, shield, power, service, injury, fire or enhancement')
+  assert(Object.hasOwn(families,name),'choose --family from '+Object.keys(families).join(', '))
   return families[name]
 }
 
@@ -34,7 +36,9 @@ export function generate(options) {
   const { id, kind } = options
   assert.match(id, /^[a-z][a-z0-9-]{0,79}$/)
   assert(Object.hasOwn(generators,kind), 'unknown case kind')
-  const build=kind==='crossings' && options.subject==='travel' ? travel : generators[kind]
+  const build=kind==='sonar' && options.sensors===true ? sensors :
+    kind==='sink' && options.water===true ? water :
+    kind==='crossings' && options.subject==='travel' ? travel : generators[kind]
   const { plan, script } = build(options)
   return { job: { id, ...plan, digest: sha256(script) }, script }
 }

@@ -1,0 +1,9 @@
+# T366 S33, state 18681
+
+Owner 00100113 UAL0401 drives helper 50100034 through slots 0, 2, 9, 13 and 22. The reference and sim-92 layer-full105 expose the same walk controller, group 95, rate 2, time 0.6763123869895935 seconds and phase 20.289371490478516. The 25-slot mask enables every slot except 12, 13, 20, 21, 22 and 23. Groups 92 and 93 have recording reads but did not appear as active controllers here.
+
+In ual-stages.tsv the after-walk column uses signed XYZ and WXYZ at keys 20 and 21, interpolated at that phase. Follow the V2 evaluator. Compose the sample with inverse raw rest, scale only the resulting translation by binary32 3dcccccd and compose the delta with the scaled rest. Masked slots retain scaled rest at this stage. The saved local and helper columns come from both poses. World columns compose the recorded locals under their respective parents under the recorded body. Earlier phase and mask cells are left open.
+
+At this state both arms reproduce the full current local transforms on 0, 2, 7, 8 and 22. The distinct origins of 7 and 8 are siblings outside the claw path. The first unequal contribution on the path is at 9. Post-walk XYZ matches each recorded local there, with one ULP difference between arms on X and Z. Subsequent aim alters rotation on 9 and 13. The table gives the final orientations without inferring intermediate aim commands. Slot 23 extends separately. Composed slot 22 gives all three recorded helper coordinates exactly on both arms and both poses. The two WXYZ columns retain their distinct measured and calculated values.
+
+ual-anchors.tsv covers both changed rests. ual0401-paths.tsv checks all 25 numeric slots for three actions, including current binding gaps in retained group 92. ual-93 and ual-95 tables cover changed signed inputs for the generated actions. Group 92 remains a separate binding check.

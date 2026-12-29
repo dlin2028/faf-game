@@ -1,0 +1,7 @@
+group	slot	selector	parent	refTrack	simTrack	reference	refSha256	sim92Sha256
+316	0	XES0102	-1	0	0	moving	bc735fbec3c0c6f463f0d115131e012948c7becf3f38679383f49b84cda31426	c2f6b3da28875e219f99777c933613e02767c891bdd519776ab47ea7da45323c
+316	1	Anti_Torpedo_Right	0	-1	-1	none	-	-
+316	2	Projectile01	0	-1	-1	none	-	-
+316	3	Lug3	0	-1	-1	none	-	-
+316	4	Lug4	0	-1	-1	none	-	-
+316	5	Anti_Torpedo_Left	0	-1	-1	none	-	-

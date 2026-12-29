@@ -56,6 +56,40 @@ node $tool plan --family injury --out C:/lab/injury-pilot
 node --test tests/differential*.test.mjs
 ```
 
+## T374 · Reproduce 51 pairs
+
+The [sonar](SONAR.md), [waterline](WATER.md) and [sensor](SENSORS.md)
+jobs have fixed families for the [recorded comparisons](../../spec/reference/fixtures/T374/results.md).
+Use fresh output directories. For each family the reviewer supplies the
+corresponding screened work directory using the procedure below.
+
+```powershell
+$families = 'sonar','water370','water371','sensors','water373'
+foreach ($family in $families) {
+    node $tool plan --family $family --out "C:/lab/$family-cases"
+}
+node --test tests/differential-families.test.mjs tests/differential-sonar.test.mjs tests/differential-water.test.mjs tests/differential-redirect.test.mjs
+```
+
+For the sim-92 baseline set `$kit` to the installed sim-92 directory and
+`$pin` to `b0eb8fb10b8c2c1f3d10564b986a110f7fc8e1ff1c2d8f4e92ec647e279870d2`.
+For later comparisons use the matching kit and manifest. Keep different
+editions in separate output trees.
+
+```powershell
+$batch = @()
+foreach ($family in $families) {
+    $work = "C:/lab/$family-screen"
+    $out = "C:/lab/$family-run"
+    node $tool run --kit $kit --pin $pin --bin $bin --cases "C:/lab/$family-cases" --work $work --out $out
+    $batch += @('--work',$work,$out)
+}
+node $tool compare --kit $kit --pin $pin --out C:/lab/summary @batch
+```
+
+Compare installed runs separately from [the URS0303 intervention](REDIRECT.md)
+and other diagnostic layers. A new seeded `water` plan can change order.
+
 ## Reference reviewer
 
 Only the specification reviewer runs this step. Follow

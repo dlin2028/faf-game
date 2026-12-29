@@ -104,8 +104,14 @@ function observation({parents}) {
 `
 }
 
+export function waterScript(plan) {
+  assert(plan.water)
+  return plan.subject==='drop'?cargo(plan):scenario(plan)
+}
+
 function scenario(plan) {
-  const {unit,cap,probe}=plan
+  const {unit,cap,probe,x=112,z=192,at=10,heading=0}=plan
+  const turn=['0,0,0,1','0,0.7071067811865476,0,0.7071067811865476','0,1,0,0','0,-0.7071067811865476,0,0.7071067811865476'][heading]
   return `local setup=import('/lua/sim/ScenarioUtilities.lua')
 function OnPopulate()
     setup.InitializeArmies()
@@ -120,9 +126,9 @@ local function mark(kind,...)
 end
 local function run()
     WaitTicks(5)
-    local x,z=112,192
+    local x,z=${x},${z}
     local y=GetSurfaceHeight(x,z)
-    local unit=CreateUnit('${unit}',1,x,y,z,0,0,0,1,'Water')
+    local unit=CreateUnit('${unit}',1,x,y,z,${turn},'Water')
     local id=unit:GetEntityId()
     unit:SetFireState('1')
     local a,b,c=unit:GetPositionXYZ()
@@ -130,7 +136,7 @@ local function run()
     local active=false
 ${probe?observation(plan):''}
     while GetGameTick()<${cap-1} do
-        if GetGameTick()==10 then
+        if GetGameTick()==${at} then
             local i,j,k=unit:GetPositionXYZ()
             mark('kill',id,unit:GetCurrentLayer(),i,j,k)
             active=true
@@ -156,7 +162,7 @@ end
 `
 }
 function cargo(plan) {
-  const {unit,probe,cap}=plan
+  const {unit,probe,cap,at=250,x=112}=plan
   return `local setup=import('/lua/sim/ScenarioUtilities.lua')
 function OnPopulate()
     setup.InitializeArmies()
@@ -192,9 +198,9 @@ ${probe?observation(plan):''}
             mark('load',id,plane:GetEntityId())
             IssueTransportLoad({unit},plane)
         elseif t==100 then
-            mark('move',plane:GetEntityId(),table.getn(plane:GetCargo()),112,12,204)
-            IssueMove({plane},{112,12,204})
-        elseif t==250 then
+            mark('move',plane:GetEntityId(),table.getn(plane:GetCargo()),${x},12,204)
+            IssueMove({plane},{${x},12,204})
+        elseif t==${at} then
             local x,y,z=plane:GetPositionXYZ()
             mark('kill',plane:GetEntityId(),plane:GetCurrentLayer(),x,y,z,
                  table.getn(plane:GetCargo()),GetSurfaceHeight(x,z),GetTerrainHeight(x,z))

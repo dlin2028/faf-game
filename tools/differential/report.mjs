@@ -5,6 +5,7 @@ import { sha256 } from '../files.mjs'
 import { commonDifference, compareCase, compareStreams } from './compare.mjs'
 import { lines, table } from './cases.mjs'
 import { activateCrossings, travelSummary } from './crossing-observations.mjs'
+import { activateSonar } from './sonar-observations.mjs'
 import { activateEnhancement } from './enhancement-observations.mjs'
 
 const read = p => JSON.parse(readFileSync(p,'utf8'))
@@ -33,7 +34,9 @@ export function activation(row) {
     const state = !counts ? 'unobserved' : counts.different ? 'different' : 'matched'
     items.push({id,mechanic,stage,scope,state,case:job.id, ...counts})
   }
-  if (job.kind==='enhancement') {
+  if (job.kind==='sonar') {
+    activateSonar(job,events,add)
+  } else if (job.kind==='enhancement') {
     activateEnhancement(job,events,add)
   } else if (job.kind==='crossings') {
     activateCrossings(job,events,add)
@@ -135,12 +138,15 @@ export function activation(row) {
   } else if (job.kind==='sink') {
     if (job.subject==='drop') {
       add('ura0104','transport','attach','loaded seat and timing')
+      if (job.water && events.water.cargo!==1) return items
       add('ura0104','crash','kill','cargo count and position over water')
       add(job.unit,'rider','detach','seat and crash detachment')
-      add(job.unit,'presence','present','passenger observed before cap')
+      if (job.water && events.water.gone) add(job.unit,'destruction','gone','first rider removal observation')
+      else add(job.unit,'presence','present','passenger observed before cap')
     } else {
       add(job.unit,'naval','kill','layer and position at kill')
-      add(job.unit,'destruction','gone','first removal observation')
+      if (job.water && !events.water.gone) add(job.unit,'presence','present','vessel observed before cap')
+      else add(job.unit,'destruction','gone','first removal observation')
     }
     if (job.probe) {
       for (const [name,counts] of Object.entries(events.callbacks)) {
@@ -148,7 +154,9 @@ export function activation(row) {
         add(job.unit,mechanic,'stage',name+' entry',counts)
       }
       add(job.unit,'death-effects','offset','actor offset triples')
-      if (job.subject==='drop') add(job.unit,'sinking','projectile','creation at slot 0')
+      if (job.water && events.water.projectileSlots.length)
+        add(job.unit,'sinking','projectile','creation at slots '+events.water.projectileSlots.join(','))
+      else if (!job.water && job.subject==='drop') add(job.unit,'sinking','projectile','creation at slot 0')
       for (const [key,counts] of Object.entries(events.reads))
         add(job.unit,'attachment','read','numeric GetPosition slot '+key.split('/')[1],counts)
       for (const [key,counts] of Object.entries(events.points))

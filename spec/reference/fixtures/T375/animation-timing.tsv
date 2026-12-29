@@ -1,0 +1,7 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/uab3202/uab3202_aopen.sca	units.scd	T361-S51,T361-S52	5	76	2.5
+/units/ura0401/ura0401_afoldup.sca	units.scd	T360-S10	5	121	4
+/units/urb3102/urb3102_aupgrade.sca	units.scd	T369-S33,T369-S43	5	101	3.3333332538604736328125
+/units/urb3201/urb3201_aupgrade.sca	units.scd	T369-S10,T369-S53	5	400	6.650000095367431640625
+/units/urs0201/urs0201_awalk.sca	units.scd	T360-S08	5	41	4
+/units/xsb3102/xsb3102_aupgrade.sca	units.scd	T361-S11,T361-S30	5	45	1.466666698455810546875

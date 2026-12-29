@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { fireFields, fireProbes, inspectFire } from './fire-observations.mjs'
 import { crossingFields, crossingProbes } from './crossing-observations.mjs'
+import { sonarFields, sonarProbes } from './sonar-observations.mjs'
 import { enhancementFields, enhancementProbes } from './enhancement-observations.mjs'
 import { describeInjury, injuryFields, injuryProbes } from './injury-observations.mjs'
 import { describeService, serviceFields, serviceProbes } from './service-observations.mjs'
@@ -23,9 +24,9 @@ const sink = {
   stage:'callback serial draw'
 }
 
-export const fields = { arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields }
+export const fields = { arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields }
 const probes = {
-  enhancement:enhancementProbes,
+  enhancement:enhancementProbes, sonar:sonarProbes,
   crossings:crossingProbes,
   fire:fireProbes,
   injury:injuryProbes, service:serviceProbes, shield:shieldProbes,
@@ -122,14 +123,18 @@ export function validateArms(job, rows) {
   return new Map([['1',idUnit],['2','urb1201'],['3',build],['1048577',enemy]])
 }
 
-function sinkProbe(job, {peek,take}) {
+function sinkProbe(job, {peek,take},seat) {
   const drop = job.subject==='drop'
   let serial=0, draw=0, offsets=0, projectiles=0
   const callbacks=[]
   while (peek() && !/^(gone|present)\|/.test(peek().marker)) {
     const {tick,marker} = peek()
     const stage = marker.split('|',1)[0]
-    if (stage==='random') {
+    if (job.water) assert(+tick>=job.at && +tick<job.cap)
+    if (stage==='detach' && job.water && drop && seat) {
+      take(tick,'detach',2,seat)
+      seat=undefined
+    } else if (stage==='random') {
       const [helper,low,high,value] = take(tick,stage,++draw)
       assert(['GetRandomInt','GetRandomFloat'].includes(helper))
       numeric([low,high,value])
@@ -138,9 +143,12 @@ function sinkProbe(job, {peek,take}) {
     } else if (stage==='stage') {
       const [name,seq,index] = take(tick,stage)
       assert.deepEqual([seq,index],[String(serial),String(draw)])
+      if (job.water) assert(['StartSinking','SeabedWatcher','CreateWreckage','SinkDestructionEffects'].includes(name))
       callbacks.push(name)
     } else if (stage==='projectile') {
-      const [entity,...pose] = take(tick,stage,0)
+      const [slot,entity,...pose] = take(tick,stage)
+      if (job.water) assert(/^(?:-1|\d+)$/.test(slot) && +slot<job.parents.length)
+      else assert.equal(slot,'0')
       assert.match(entity,/^\d+$/)
       assert.equal(pose.pop(),String(draw))
       numeric(pose)
@@ -149,7 +157,7 @@ function sinkProbe(job, {peek,take}) {
       const [slot,...xyz] = take(tick,stage,++serial)
       assert.equal(xyz.pop(),String(draw))
       numeric(xyz)
-      assert(/^\d+$/.test(slot) && +slot<job.parents.length)
+      assert((job.water && slot==='-1' || /^\d+$/.test(slot)) && +slot<job.parents.length)
       const pose = take(tick,'pose',serial)
       numeric(pose.slice(0,7))
       if (!pose.slice(7).every(x=>x==='-')) numeric(pose.slice(7))
@@ -160,7 +168,7 @@ function sinkProbe(job, {peek,take}) {
       }
       let sample
       for (const n of chain) sample = point(take,tick,serial,n)
-      assert.deepEqual(sample,xyz)
+      if (slot!=='-1') assert.deepEqual(sample,xyz)
       if (peek()?.marker.startsWith('offset|')) {
         const v = take(tick,'offset',serial)
         assert.equal(v.pop(),String(draw))
@@ -171,13 +179,73 @@ function sinkProbe(job, {peek,take}) {
       assert.fail('unexpected sinking observation '+marker)
     }
   }
+  if (job.water) return
   assert.deepEqual([serial,draw,offsets,projectiles],drop ? [5,50,4,1] : [219,16,4,0])
   assert.deepEqual(callbacks,drop ? ['StartSinking','SinkDestructionEffects'] :
     ['SeabedWatcher','SinkDestructionEffects','CreateWreckage'])
 }
 
+// For generated cases the seed fixes the commands. The engine determines
+// the death variant, callback order, read count and removal tick.
+function validateWater(job,input) {
+  const {take,peek,end}=input
+  const drop=job.subject==='drop'
+  let seat
+  if (drop) {
+    take(5,'spawn',1,'ura0104','Air',112,25,108)
+    take(5,'spawn',2,job.unit,'Land',112,16,112)
+    take(10,'load',2,1)
+    if (peek()?.marker.startsWith('attach|')) {
+      assert(+peek().tick>=10 && +peek().tick<=100)
+      seat=take(peek().tick,'attach',2)[0]
+      assert(seat.length)
+    }
+    take(100,'move',1,seat ? 1 : 0,job.x,12,job.z)
+    const [layer,x,y,z,cargo,surface,terrain]=take(job.at,'kill',1)
+    assert(['Air','Water'].includes(layer))
+    assert.equal(cargo,seat ? '1' : '0')
+    numeric([x,y,z,surface,terrain])
+    assert(+surface>+terrain)
+  } else {
+    const [layer,x,y,z,surface,terrain]=take(5,'spawn',1,job.unit)
+    assert(['Water','Sub','Seabed'].includes(layer))
+    numeric([x,y,z,surface,terrain])
+    assert.deepEqual([+x,+z],[job.x,job.z])
+    assert(+surface>+terrain)
+    const [actual,...xyz]=take(job.at,'kill',1)
+    assert(['Water','Sub','Seabed'].includes(actual))
+    numeric(xyz)
+  }
+  if (job.probe) sinkProbe(job,input,seat)
+  else if (drop && seat && peek()?.marker.startsWith('detach|')) take(peek().tick,'detach',2,seat)
+  const id=drop ? 2 : 1
+  if (peek()?.marker.startsWith('gone|')) {
+    assert(+peek().tick>=job.at && +peek().tick<job.cap-1)
+    take(peek().tick,'gone',id)
+  } else take(job.cap-1,'present',id)
+  end()
+  return drop ? new Map([['1','ura0104'],['2',job.unit]]) : new Map([['1',job.unit]])
+}
+
+export function waterFacts(job,rows) {
+  const row=stage=>rows.find(r=>r.marker.startsWith(stage+'|'))
+  const kill=row('kill').marker.split('|')
+  const spawn=rows.filter(r=>r.marker.startsWith('spawn|')).at(-1).marker.split('|')
+  const drop=job.subject==='drop'
+  const [surface,terrain]=(drop?kill:spawn).slice(-2)
+  return {seed:job.seed,at:job.at,x:job.x,z:job.z,heading:job.heading,field:job.field,
+    spawn:spawn[3],layer:kill[2],surface,terrain,
+    cargo:drop?+kill[6]:null,seat:row('attach')?.marker.split('|')[2]??null,
+    detached:row('detach')?.tick??null,gone:row('gone')?.tick??null,
+    projectileSlots:[...new Set(rows.filter(r=>r.marker.startsWith('projectile|')).map(r=>r.marker.split('|')[1]))]}
+}
+
 export function validateSink(job,rows) {
   const input = reader(job,rows)
+  if (job.water) {
+    for (let i=1;i<rows.length;i++) assert(+rows[i].tick>=+rows[i-1].tick)
+    return validateWater(job,input)
+  }
   const {take,end} = input
   const drop = job.subject==='drop'
   if (drop) {
@@ -210,7 +278,7 @@ function choice(rows,i) {
       value===slot && draw===index) return {helper,low,high,slot:+slot}
 }
 
-// This classification is derived from a sampled Y on the flat test strip.
+// This classification is derived from a sampled Y on the test surface at placement or carrier loss.
 // It is not an observation of an effect branch or a floor contact.
 function waterSamples(job,rows) {
   const at = job.subject==='drop' ? 'kill|' : 'spawn|'
@@ -247,7 +315,7 @@ export function waterline(job,left,right) {
 // Preserve input spellings. In particular a global helper call does not
 // identify a unit unless it is paired with the observed numeric selector.
 export function describeProbe(job,rows) {
-  if (job.kind==='crossings' || job.kind==='enhancement') return
+  if (job.kind==='crossings' || job.kind==='enhancement' || job.kind==='sonar') return
   if (job.kind==='fire') return inspectFire(job,rows).describe
   if (job.kind==='injury') return describeInjury(job,rows)
   if (job.kind==='service') return describeService(job,rows)

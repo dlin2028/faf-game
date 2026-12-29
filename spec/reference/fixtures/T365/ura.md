@@ -1,0 +1,5 @@
+# T365 S53, state 17099
+
+The reference and fleet candidate use URA0304 entity 0000016e. T360 S53-17099-water records the selected numeric slot 7. T253 controls, the winning reference model, and the sim-92 model checked against its manifest supply the two rest columns in ura-anchors.tsv. Each row describes a changed rest. Only 7 was implicated in this read. The fleet layer does not replace the URA0304 model. No associated URA0304 action appears in the recorded reads.
+
+Scale local XYZ by binary32 3e4ccccd and preserve signed WXYZ. For both previous and current saved poses, the local rows in ura-stages.tsv equal independently scaled rests exactly. Compose slot 0 under the body, then 7 under 0. World XYZ and WXYZ columns give this calculation. Body and root agree between arms. The right exhaust Y reproduces both script samples exactly at 29.862998962402344 and 30.231035232543945. This changes the branch at surface Y 30. The script record confirms a shallow effect on the reference arm and an extra draw on the candidate arm.

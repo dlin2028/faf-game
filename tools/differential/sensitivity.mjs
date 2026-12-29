@@ -5,6 +5,7 @@ import { checkedFile, freshDirectory, hashFile, sha256 } from '../files.mjs'
 import { model } from '../../spec/v2/evaluate.mjs'
 
 const fixtures = new Map([
+  ['uas0305',new Map([[16,'Muzzle_01']])],
   ['ual0301',new Map([[9,'Leg_Left_B03'],[19,'Arm_Left_Muzzle']])],
   ['uel0106',new Map([[17,'Arm_Right_Muzzle'],[18,'Arm_Left_Muzzle']])],
 ])
@@ -82,7 +83,7 @@ export function sensitivity(control, variant, change) {
     variant.events.different || variant.streams.entries.live.different || variant.streams.views.live.different
   const state = !active ? 'unobserved' : !control.live || control.events.different ? 'control-failed' :
     observed ? 'detected' : 'survived'
-  const actor=change.unit==='/units/uel0106/uel0106_lod0.scm'?'uel0106':'ual0301'
+  const actor=change.unit.split('/')[2]
   const point = variant.events.points?.[actor+'/'+change.slot]
   const targets=variant.events.fire?.find(r=>r.id===actor)
   const selections=targets?.mounts.flatMap(m=>m.selectors.map(s=>({

@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_aopen.sca	18	6	3d75c28f	4111409e c11899fa c0df7b95 3f09fae0 be48e22e 3f450e6e 3e8f7222	Lug18	water	1a277ad77815ffe0a01e534327d82bef24ee5958ed5ba4825ee9dddc21c20c72
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_aopen.sca	26	18	3d75c28f	b736023c bf764421 41339605 3f3cbe31 3f2cf37f 328f1dc1 b29c2f11	Front_Right_Leg03_B02	water	a54928fe3e1e8413f60ffe2d62df360656fd79fc68a7f4e15881edd9c5d0fe6e
