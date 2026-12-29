@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { inspectFire } from './fire-observations.mjs'
 import { validateInjury, injuryFacts } from './injury-observations.mjs'
 import { validateService } from './service-observations.mjs'
 import { validateShield } from './shield-observations.mjs'
@@ -322,9 +323,11 @@ export function compareEvents(job, left, right) {
       assert(/^\d+$/.test(tick) && (!i || +tick >= +rows[i-1].tick) && marker)
     }
   }
-  const owners = {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const firing = job.kind==='fire' ? inspectFire(job,left) : null
+  const owners = firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
-  const describe = fields[job.kind] && describeProbe(job,left)
+  const describe = firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
+  if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (job.kind==='service') summary.sites = {}
   if (job.kind==='injury') {
     summary.injury=injuryFacts(job,left)
@@ -334,16 +337,17 @@ export function compareEvents(job, left, right) {
   if (job.kind==='sink' && job.probe) summary.waterline = waterline(job,left,right)
   for (let i=0; i<Math.max(left.length,right.length); i++) {
     const a = left[i], b = right[i]
-    const [stage,key,slot,actor,projectile] = (a ?? b).marker.split('|')
+    const [stage,key,value,actor,projectile] = (a ?? b).marker.split('|')
     assert(/^[a-z][a-z-]*$/.test(stage) && !Object.hasOwn(Object.prototype,stage))
     const probe = describe?.(i)
+    const slot = firing && stage==='point' ? probe?.slot : value
     const entity = probe ? probe.entity : fields[job.kind] ? key :
       job.kind==='works' ? (['eco','contact','end'].includes(stage) ? undefined : key) : stage==='pose' ? actor : stage==='birth' ? projectile :
       ['launch','point'].includes(stage) ? [...owners.keys()][1] : key
     const stats = summary.byStage[stage] ??= { rows: 0, different: 0 }
     stats.rows++
     const id = owners.get(entity)
-    const point = ['watch','point'].includes(stage) && id ?
+    const point = ['watch','point'].includes(stage) && id && slot!==undefined ?
       (summary.points[id + '/' + slot] ??= { rows: 0, different: 0, first: null }) : null
     if (point) point.rows++
     let observation
@@ -372,6 +376,7 @@ export function compareEvents(job, left, right) {
     summary.different++
     stats.different++
     const delta = { ...difference(job,stage,i,a,b), entity, id, ...probe }
+    firing?.difference(i,delta)
     stats.first ??= delta
     if (observation) {
       observation.different++

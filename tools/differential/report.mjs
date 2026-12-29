@@ -49,6 +49,28 @@ export function activation(row) {
       add(job.rider,'weapons','birth','creation and velocity')
       for (const slot of job.route) add(job.rider,'attachment','point','slot '+slot,events.points[job.rider+'/'+slot])
     }
+  } else if (job.kind==='fire') {
+    for (const a of events.fire) {
+      const hp=a.events.health
+      add(job.enemy,'damage','health','target '+a.target+' opposite '+a.id,a.damaged || hp.different ? hp : null)
+      if (!job.probe) continue
+      for (const slot of job.actors[a.index].route)
+        add(a.id,'attachment','point','sampled slot '+slot,events.points[a.id+'/'+slot] ?? null)
+      for (const m of a.mounts) {
+        const name='weapon '+m.index+' '+m.label
+        if (!m.selectors.length) add(a.id,'weapons','launch',name,null)
+        for (const s of m.selectors) {
+          const scope=name+' '+s.kind+' '+s.selector
+          // A coincident XYZ or projectile row cannot be credited to a
+          // selector when the candidate used a different launcher.
+          const linked=c=>s.events.launch?.different && !c?.different ? null : c ?? null
+          add(a.id,'targeting','launch',scope+' target',s.events.target ?? null)
+          add(a.id,'weapons','launch',scope+' call',s.events.launch ?? null)
+          add(a.id,'attachment','muzzle',scope+' sampled XYZ',linked(s.events.muzzle))
+          add(a.id,'weapons','birth',scope+' projectile',linked(s.events.birth))
+        }
+      }
+    }
   } else if (job.kind==='injury') {
     for (const a of events.injury) {
       const counts=key=>events.effects[a.entity+'/'+key]

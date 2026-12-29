@@ -1,0 +1,216 @@
+import assert from 'node:assert/strict'
+import { runtimeMounts } from './fire.mjs'
+
+export const fireFields={
+  spawn:'entity id army x y z w qx qy qz fire health',
+  health:'entity target health dead gone',
+  runtime:'entity count',bind:'entity index count bound',unbound:'entity index',
+  launch:'serial entity index kind selector argc target',
+  muzzle:'serial x y z',unresolved:'serial',
+  pose:'entity phase serial x y z w qx qy qz',
+  point:'entity phase serial slot x y z forwardX forwardY forwardZ',
+  missing:'entity phase serial slot',
+  birth:'serial projectile x y z w qx qy qz vx vy vz','no-shot':'serial'
+}
+export const fireProbes=Object.keys(fireFields).filter(k=>k!=='spawn' && k!=='health')
+const finite=values=>assert(values.every(v=>v.trim() && Number.isFinite(+v)),'nonfinite fire sample')
+const integer=v=>assert.match(v,/^\d+$/)
+const bool=v=>assert(['true','false'].includes(v))
+const counts=probe=>Object.fromEntries(['calls','births','noShots','intended','other','unknown','unresolved']
+  .map(k=>[k,probe?0:null]))
+
+function mountsOf(actor,probe) {
+  return actor.mounts.map(({index,label,muzzles})=>{
+    const selectors=[]
+    for(const [selector,entries] of Map.groupBy(muzzles,m=>m.selector)) {
+      const aliases=entries.map(({rack,muzzle})=>({rack,muzzle}))
+      selectors.push({kind:typeof selector,selector,route:entries[0].route,aliases,...counts(probe),events:{}})
+    }
+    return {index,label,bound:null,selectors,...counts(probe)}
+  })
+}
+
+// Validate the reference's event grammar independently of its shot counts.
+// A candidate may have different counts or missing rows. Retain those
+// discrepancies in the ordered comparison, including the first bad field.
+export function inspectFire(job,rows) {
+  const {probe,cap,start,actors}=job
+  const fire=[],shots=[],owners=new Map(),byEntity=new Map()
+  const context=[],groups=[]
+  let i=0
+  function take(t,stage,...expected) {
+    const row=rows[i++]
+    assert.equal(row?.tick,String(t),'missing '+stage+' at '+t)
+    const [kind,...data]=row.marker.split('|')
+    assert.equal(kind,stage)
+    assert.equal(data.length,fireFields[stage]?.split(' ').length??0,row.marker)
+    assert.deepEqual(data.slice(0,expected.length),expected.map(String))
+    return data.slice(expected.length)
+  }
+  function observe(info,...counters) {
+    context[i-1]=info
+    groups[i-1]=counters
+    for(const group of counters)group.rows++
+  }
+  function group(obj,key) {
+    return obj[key]??={rows:0,different:0,first:null}
+  }
+  function spawn(t,id,army,x,z,heading,state) {
+    const [entity,unit,owner,...values]=take(t,'spawn')
+    integer(entity)
+    assert(!owners.has(entity),'duplicate entity')
+    owners.set(entity,id)
+    assert.deepEqual([unit,owner],[id,String(army)])
+    finite(values)
+    const hp=+values.pop(), angle=heading*Math.PI/360
+    assert.deepEqual(values.map(Number),[x,16,z,Math.fround(Math.cos(angle)),0,Math.fround(Math.sin(angle)),0,state])
+    assert(hp>0)
+    return {entity,hp}
+  }
+  spawn(5,job.power,1,24,124,0,1)
+  for(const [index,actor] of actors.entries()) {
+    const {id,x,z,heading}=actor
+    const {entity}=spawn(5,id,1,x,z,heading,2)
+    const a={index,id,entity,health:[],damaged:false,samples:probe?0:null,
+      mounts:mountsOf(actor,probe),...counts(probe),events:{}}
+    byEntity.set(entity,a)
+    fire.push(a)
+    if(probe && runtimeMounts(job.id)) {
+      const [count]=take(5,'runtime',entity)
+      integer(count)
+      assert(+count<=rows.length-i,'invalid runtime count')
+      a.runtime=+count
+      a.unbound=[]
+      observe({entity,input:{declared:a.mounts.length}})
+      for(let j=a.mounts.length+1;j<=a.runtime;j++)
+        a.mounts.push({index:j,label:'-',declared:false,selectors:[],...counts(true)})
+    }
+    if(probe) for(const m of a.mounts) {
+      if(a.runtime!==undefined && m.index>a.runtime) {
+        take(5,'unbound',entity,m.index)
+        m.bound=false
+        a.unbound.push(m.index)
+        observe({entity,input:{weapon:m.index}})
+        continue
+      }
+      const [count,bound]=take(5,'bind',entity,m.index)
+      integer(count)
+      bool(bound)
+      assert(+count>0 && (a.count===undefined || a.count===+count))
+      a.count=+count
+      m.bound=bound==='true'
+      observe({entity,input:{weapon:m.index}})
+    }
+  }
+  function pose(t,a,phase,shot) {
+    const {entity,index}=a
+    const serial=shot?.serial??0
+    const info={entity,input:{...shot?.input,phase,serial}}
+    finite(take(t,'pose',entity,phase,serial))
+    observe(info)
+    if(!shot)a.samples++
+    for(const slot of actors[index].route) {
+      // With no runtime weapons there is no bind row carrying bone count.
+      const available=a.count===undefined ? !rows[i]?.marker.startsWith('missing|') : slot<a.count
+      const data=take(t,available?'point':'missing',entity,phase,serial,slot)
+      finite(data)
+      observe({...info,slot,selector:slot===shot?.slot?shot.selector:undefined})
+      if(shot && phase==='before' && slot===shot.slot)
+        shot.atSlot=available?data.slice(0,3):null
+    }
+  }
+  function launch(t) {
+    assert(probe && t>=start && fire.every(a=>a.target),'premature shot')
+    const serial=shots.length+1
+    const [entity,index,kind,value,argc,target]=take(t,'launch',serial)
+    const a=byEntity.get(entity)
+    const m=a?.mounts.find(m=>String(m.index)===index)
+    assert(m?.bound,'unbound fire owner or mount')
+    assert(['string','number','nil'].includes(kind) && value.length)
+    if(kind==='number')finite([value])
+    integer(argc)
+    if(target!=='-1')integer(target)
+    const selector=kind==='number'?+value:value
+    let s=m.selectors.find(r=>r.kind===kind && r.selector===selector)
+    if(!s) {
+      s={kind,selector,route:[],aliases:[],...counts(true),events:{}}
+      m.selectors.push(s)
+    }
+    const input={serial,weapon:m.index,kind,selector,argc:+argc,target,expected:a.target}
+    const slot=s.route.at(-1)
+    const shot={tick:t,serial,id:a.id,entity,input,selector,slot}
+    shots.push(shot)
+    const info={entity,input,selector,slot}
+    const count=key=>{for(const item of [a,m,s])item[key]++}
+    count('calls')
+    const aim=target==='-1'?'unknown':target===a.target?'intended':'other'
+    count(aim)
+    const stage=key=>group(s.events,key)
+    const sequence=group(shot,'events')
+    observe(info,sequence,stage('launch'),...(aim==='unknown'?[]:[stage('target')]))
+    if(rows[i]?.marker.startsWith('muzzle|')) {
+      shot.muzzle=take(t,'muzzle',serial)
+      finite(shot.muzzle)
+      observe(info,sequence,stage('muzzle'))
+    } else {
+      take(t,'unresolved',serial)
+      count('unresolved')
+      observe(info,sequence,stage('unresolved'))
+    }
+    pose(t,a,'before',shot)
+    if(rows[i]?.marker.startsWith('birth|')) {
+      const [projectile,...birth]=take(t,'birth',serial)
+      integer(projectile)
+      assert(!owners.has(projectile))
+      finite(birth)
+      shot.projectile=projectile
+      shot.birth=birth
+      count('births')
+      observe({...info,projectile},sequence,stage('birth'))
+    } else {
+      take(t,'no-shot',serial)
+      count('noShots')
+      observe(info,sequence,stage('no-shot'))
+    }
+    pose(t,a,'after',shot)
+  }
+  function launches(t) {
+    while(rows[i]?.tick===String(t) && rows[i].marker.startsWith('launch|'))launch(t)
+  }
+  for(let t=5;t<cap-1;t++) {
+    launches(t)
+    if(t===start)for(const a of fire) {
+      const {x,z,dx,dz}=actors[a.index]
+      const {entity,hp}=spawn(t,job.enemy,2,x+dx,z+dz,0,1)
+      a.target=entity
+      a.initialHealth=hp
+    }
+    const check=job.health.includes(t)
+    for(const a of fire) {
+      if(check) {
+        const [value,dead,gone]=take(t,'health',a.entity,a.target)
+        bool(dead)
+        bool(gone)
+        if(gone==='true')assert(value==='-' && dead==='true')
+        else {
+          finite([value])
+          assert(!a.health.at(-1)?.gone,'target reappeared')
+        }
+        const hp=value==='-'?null:+value
+        a.health.push({tick:t,hp,dead:dead==='true',gone:gone==='true'})
+        if(hp!==null && hp<a.initialHealth)a.damaged=true
+        observe({entity:a.entity,input:{target:a.target,initialHealth:a.initialHealth}},group(a.events,'health'))
+      }
+      if(probe && (t===5 || t===start-1 || check))pose(t,a,'sample')
+    }
+    launches(t)
+  }
+  take(cap-1,'end')
+  assert.equal(i,rows.length)
+  return {owners,fire,shots,describe:i=>context[i],difference(i,delta) {
+    for(const g of groups[i]??[]) {
+      g.different++
+      g.first??=delta
+    }
+  }}
+}

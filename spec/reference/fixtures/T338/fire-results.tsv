@@ -1,0 +1,9 @@
+id	actor	target	first	last	calls	births	otherTarget	muzzleMismatch	selectors	hp198
+uel0106	2	1048577	25	196	58	58	0	0	Arm_Right_Muzzle,Arm_Left_Muzzle	6801
+url0107	3	1048578	26	197	58	58	0	0	Turret_Muzzle_01,Turret_Muzzle_02	6752
+ual0106	4	1048579	24	194	54	54	0	0	Turret	6741
+uel0202	5	1048580	29	197	30	30	0	0	Turret_Muzzle_01,Turret_Muzzle_02	6220
+xsl0202	6	1048581	25	196	58	58	0	0	Right_Muzzle,Left_Muzzle	5205
+uel0303	7	1048582	24	198	59	59	0	0	Muzzle_R,Muzzle_L	4635
+url0202	8	1048583	26	194	58	58	0	0	Turret_Muzzle01,Turret_Muzzle02	5750
+xsb2101	9	1048584	29	197	57	57	0	0	Turret_Muzzle_01,Turret_Muzzle_02	4400

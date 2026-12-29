@@ -4,13 +4,16 @@ import { join } from 'node:path'
 import { checkedFile, freshDirectory, hashFile, sha256 } from '../files.mjs'
 import { model } from '../../spec/v2/evaluate.mjs'
 
-const unit = '/units/ual0301/ual0301_lod0.scm'
-const points = new Map([[9,'Leg_Left_B03'],[19,'Arm_Left_Muzzle']])
+const fixtures = new Map([
+  ['ual0301',new Map([[9,'Leg_Left_B03'],[19,'Arm_Left_Muzzle']])],
+  ['uel0106',new Map([[17,'Arm_Right_Muzzle'],[18,'Arm_Left_Muzzle']])],
+])
 
 // Only generated test copies are eligible. Changing the local, leaving the
 // inverse bind alone, also checks which data the simulation actually reads.
-export function perturb(bytes, slot) {
-  assert(points.has(slot))
+export function perturb(bytes, slot, actor='ual0301') {
+  const points=fixtures.get(actor)
+  assert(points?.has(slot),'unsupported mutation')
   const changed = Buffer.from(bytes)
   const joints = model(changed)
   assert.equal(joints[slot]?.name,points.get(slot))
@@ -24,11 +27,13 @@ export function perturb(bytes, slot) {
   return { changed, value, replacement }
 }
 
-export function mutation({ kit, pin, base, slot, path }) {
+export function mutation({ kit, pin, base, slot, path, actor='ual0301' }) {
+  assert(fixtures.get(actor)?.has(slot),'unsupported mutation')
+  const unit='/units/'+actor+'/'+actor+'_lod0.scm'
   const manifest = readFileSync(checkedFile(kit,'manifest.json'))
   assert.equal(sha256(manifest),pin)
   const installed = JSON.parse(manifest).files.find(f=>f.path==='content'+unit)
-  assert(installed)
+  assert(installed?.source==='models','mutation requires a generated model')
   const dir = freshDirectory(path,[kit,...(base ? [base.path] : [])])
   const names = new Set()
   const rows = []
@@ -49,7 +54,7 @@ export function mutation({ kit, pin, base, slot, path }) {
     assert.equal(data.length,bytes)
     assert.equal(sha256(data),digest)
     if (name===unit) {
-      const change = perturb(data,slot)
+      const change = perturb(data,slot,actor)
       data = change.changed
       before = change.value
       after = change.replacement
@@ -77,9 +82,16 @@ export function sensitivity(control, variant, change) {
     variant.events.different || variant.streams.entries.live.different || variant.streams.views.live.different
   const state = !active ? 'unobserved' : !control.live || control.events.different ? 'control-failed' :
     observed ? 'detected' : 'survived'
-  const point = variant.events.points?.['ual0301/'+change.slot]
+  const actor=change.unit==='/units/uel0106/uel0106_lod0.scm'?'uel0106':'ual0301'
+  const point = variant.events.points?.[actor+'/'+change.slot]
+  const targets=variant.events.fire?.find(r=>r.id===actor)
+  const selections=targets?.mounts.flatMap(m=>m.selectors.map(s=>({
+    index:m.index,selector:s.selector,slot:s.route.at(-1),calls:s.calls,
+    births:s.births,changed:s.events?.birth?.different,first:s.events?.birth?.first
+  })))
   const births = variant.job.kind==='arms' && change.slot===19 ? variant.events.byStage.birth : undefined
   return { case:control.job.id, state, unit:change.unit, slot:change.slot,
     before:change.before, after:change.after, first:variant.events.first ?? variant.first,
-    firstLive:variant.first ?? null, slotSamples:point ?? null, births:births ?? null }
+    firstLive:variant.first ?? null, slotSamples:point ?? null, births:births ?? null,
+    ...(selections ? {selections} : {}) }
 }

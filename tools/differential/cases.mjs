@@ -6,6 +6,7 @@ import { walk } from './walk.mjs'
 import { ride, rideCases } from './ride.mjs'
 import { works, worksCases } from './works.mjs'
 import { arms, armsCases } from './arms.mjs'
+import { fire, fireCases } from './fire.mjs'
 import { sink, sinkCases } from './sink.mjs'
 import { injury, injuryCases } from './injury.mjs'
 import { service, serviceCases } from './service.mjs'
@@ -18,11 +19,11 @@ export const first = ['flat', 'slope', 'still'].flatMap(name =>
   })))
 
 export const standard = [...first, ...rideCases, ...worksCases]
-const generators = { walk, ride, works, arms, sink, shield, service, injury }
-const families = { arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases }
+const generators = { walk, ride, works, arms, sink, shield, service, injury, fire }
+const families = { arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases }
 
 export function familyCases(name) {
-  assert(Object.hasOwn(families,name),'choose --family arms, sink, shield, power, service or injury')
+  assert(Object.hasOwn(families,name),'choose --family arms, sink, shield, power, service, injury or fire')
   return families[name]
 }
 

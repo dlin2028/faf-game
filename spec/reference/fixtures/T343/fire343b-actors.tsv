@@ -1,0 +1,17 @@
+group	actor	entity	target	runtime	unbound	requested	active	unobserved	calls	births	intended	other	unknown	noShot	unresolved	initialHP	finalHP	dead	gone	damaged
+8	xal0305	2	1048577	1	-	1	1	-	3	3	3	0	0	0	0	7200	4350	false	false	true
+9	xsl0001	2	1048577	5	6	1	1	-	15	15	15	0	0	0	0	7200	5700	false	false	true
+10	drlk001	2	1048577	3	-	2	2	-	36	36	36	0	0	0	0	7200	6120	false	false	true
+11	ual0301	2	1048577	2	3	1	1	-	18	18	18	0	0	0	0	7200	2100	false	false	true
+12	xsl0301	2	1048577	5	6	1	1	-	16	16	16	0	0	0	0	7200	800	false	false	true
+13	uel0301	2	1048577	2	-	1	1	-	17	17	17	0	0	0	0	7200	2100	false	false	true
+14	url0104	2	1048577	2	-	1	1	-	35	35	35	0	0	0	0	7200	6912	false	false	true
+15	urb2101	2	1048577	1	-	1	1	-	56	56	56	0	0	0	0	7200	4450	false	false	true
+15	url0202	3	1048578	1	-	1	1	-	58	58	58	0	0	0	0	7200	5750	false	false	true
+15	uel0201	4	1048579	1	-	1	1	-	18	18	18	0	0	0	0	7200	6792	false	false	true
+15	ueb2101	5	1048580	1	-	1	1	-	56	56	56	0	0	0	0	7200	4450	false	false	true
+15	uab2101	6	1048581	1	-	1	1	-	56	56	56	0	0	0	0	7200	4450	false	false	true
+15	uel0203	7	1048582	1	-	1	1	-	116	116	116	0	0	0	0	7200	5661	false	false	true
+15	xal0203	8	1048583	1	-	1	1	-	56	56	56	0	0	0	0	7200	6375	false	false	true
+15	uel0202	9	1048584	1	-	1	1	-	28	28	28	0	0	0	0	7200	6290	false	false	true
+16	uab2301	2	1048577	1	-	1	1	-	4	4	4	0	0	0	0	7200	4960	false	false	true
