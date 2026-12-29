@@ -1,0 +1,4 @@
+id	selector	count	low	highExclusive	midpoint	searchComparedToCandidate	resolvedSlot
+uel0307	AttachPoint	10	0	10	5	-1	-
+uel0307	AttachPoint	10	0	5	2	-1	-
+uel0307	AttachPoint	10	0	2	1	0	9

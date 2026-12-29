@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasCreationBindings, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire } from './edition.mjs'
+import { hasCreationBindings, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions } from './edition.mjs'
 import { requireFact } from './tables.mjs'
 
 const tables = [
@@ -145,6 +145,12 @@ export function reviewedTrails(read, edition) {
       '640dda5558bd390b72846918f342a42c43075561d327a257ffc84daf14ac0747', 'T244 torpedoes')
     review('T245/', ['access','animation-timing'],
       '0d28bf8f0603b0119a554b1ba862be515b6611281e3236e536abfab5c1f6916a', 'T245 mobile artillery')
+  }
+  if (hasContactActions(edition)) {
+    review('T259/', ['access','animation-timing'],
+      'aa5772c2130648b6c4b829fd9d7bbe786178d9f2b658f33bc1e76b8ca896b1ff', 'T259 boarding')
+    review('T260/', ['access','animation-timing'],
+      '75f58ab5129982a1421292cb72ceb5ffb2a030db055f647a1f5b0b3580d60fda', 'T260 upgrades and movement')
   }
   return source => checked.get(source) ?? read(source)
 }

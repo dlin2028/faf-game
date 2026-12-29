@@ -1,0 +1,8 @@
+tick	seq	stage	id	weapon	controller	heading	pitch	precedence	enabled	disabled	onTarget	aimFlag	target	headingBits	pitchBits
+2519	23	killed	2097152	-1	walk	-	-	-	-	-	-	-	-	-	-
+2519	23	killed	2097152	0	build	0.48808503150939941	-0.29117441177368164	-	-	-	-	-	-	3ef9e648	be9514d0
+2519	23	killed	2097152	1	RightDisruptor	0.12498959898948669	0.027762651443481445	-	-	-	true	true	3145745	3dfffa8c	3ce36e80
+2519	23	killed	2097152	2	OverCharge	0	0	-	-	-	false	true	-	00000000	00000000
+2519	23	killed	2097152	3	AutoOverCharge	0	0	-	-	-	false	true	-	00000000	00000000
+2519	23	killed	2097152	4	ChronoDampener	-	-	-	-	-	-	true	-	-	-
+2519	23	killed	2097152	5	DeathWeapon	-	-	-	-	-	-	-	-	-	-

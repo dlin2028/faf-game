@@ -1,0 +1,7 @@
+key	model	scaleBits	rackSlot	exitSlot	evidence
+srl0310/1/1/1	/units/srl0310/srl0310_lod0.scm	3cf5c28f	9	17	static
+srl0310/1/1/2	/units/srl0310/srl0310_lod0.scm	3cf5c28f	9	20	static
+srl0310/1/1/3	/units/srl0310/srl0310_lod0.scm	3cf5c28f	9	21	static
+srl0310/1/1/4	/units/srl0310/srl0310_lod0.scm	3cf5c28f	9	22	static
+uxl0021/1/1/1	/units/uxl0021/uxl0021_lod0.scm	3dc28f5c	2	3	static
+xsl0402/1/1/1	/units/xsl0402/xsl0402_lod0.scm	3dcccccd	15	15	static

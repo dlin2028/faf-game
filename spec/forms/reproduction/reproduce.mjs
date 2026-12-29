@@ -254,6 +254,11 @@ function inverseBindFrame(position, orientation) {
 
 const shieldIds = ['urb4202','urb4204','urb4205','urb4206','urb4207']
 const linkedParents = new Map([
+  ['uab1202', [-1,0,0,0,0,0,0,1,1,1,1]],
+  ['uab3201', [-1,0,0,0,0,0,3]],
+  ['urb3101', [-1,0,0,1,1,1,1,1,3,4,5,1]],
+  ['url0208', [-1,0,0,0,0,0,0,0,0,1,2]],
+  ['url0309', [-1,0,0,0,0,0,0,0,0,0,1,2]],
   ['uaa0101', [-1,0,0]],
   ['uea0101', [-1,0,0,0]],
   ['ura0101', [-1,0,0,0]],
@@ -991,6 +996,14 @@ function linkedLayout({ path, detail, joints, scale }) {
     ? [-1,0,0,2,0,0,0,0,0,0,0,0,3]
     : id === 'xsa0104' && joints[41]?.[1] === 7
     ? [-1,0,0,0,0,2,3,4,...Array(29).fill(0),5,5,6,6,7]
+    : id === 'ual0105' && joints[10]?.[1] === 1
+    ? [-1,0,0,0,0,0,0,0,0,0,1]
+    : id === 'uel0105' && joints[5]?.[1] === 4
+    ? [-1,0,0,0,3,4,0,0,0,0,1,2,5]
+    : id === 'url0105' && joints[8]?.[1] === 1
+    ? [-1,0,0,0,0,0,0,0,1,2]
+    : id === 'xsa0107' && joints[15]?.[1] === 1
+    ? [-1,...Array(14).fill(0),1]
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
   const expectedRoot = id === 'dal0310' ? 'DAL311' : id === 'xsb4201' ? 'xsb4202'

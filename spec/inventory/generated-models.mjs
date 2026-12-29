@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto'
+import { hasContactActions } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -118,7 +120,15 @@ export function checkScm(entry, b, edition) {
   }
 }
 
-export function checkSca(entry, b) {
+// T254 and T261 include signed rotations on both sides of a hemisphere.
+// Verify the entire measured channel, including every transition and held key.
+const signedChannels = new Map([
+  ['/units/ual0105/ual0105_aopen01.sca', ['Lug3','a7378746cfa5c503525f74d5ea30dee82a57690d430178922f9af3b6860cbfba']],
+  ['/units/urs0103/urs0103_asink.sca', ['URS0103','cfe5223192619027f63c16f9722d11a8d964059c48eff978b67b62e3d1e027c1']],
+  ['/units/url0309/url0309_awheels.sca', ['Lug2','252ef2a97d605b25d02922b2fad1c11cad336bf02f4f7c8647be29025e5b7b0a']],
+])
+
+export function checkSca(entry, b, edition) {
   check(b.length >= 32 && b.toString('latin1', 0, 4) === 'ANIM', 'SCA signature or short header')
   const u = p => b.readUInt32LE(p)
   check(u(4) === entry.version, 'SCA version')
@@ -131,7 +141,16 @@ export function checkSca(entry, b) {
   const stride = 8 + 28*T
   const end = A + 28 + F*stride
   check(Number.isSafeInteger(end) && end <= b.length, 'short SCA sections')
-  readNames(b, start, A, T)
+  const { names } = readNames(b, start, A, T)
+  const signed = hasContactActions(edition) && signedChannels.get(entry.vpath)
+  const track = signed ? names.indexOf(signed[0]) : -1
+  if (signed) {
+    check(track >= 0, 'missing signed rotation track')
+    const digest = createHash('sha256')
+    for (let p = A + 36 + track*28; p < end; p += stride)
+      digest.update(b.subarray(p,p+28))
+    check(digest.digest('hex') === signed[1], 'signed rotation channel mismatch')
+  }
   const identity = [0, 0, 0, 1, 0, 0, 0]
   check(identity.every((v, i) => b.readFloatLE(A + 4*i) === v), 'initial transform')
   const previous = []
@@ -141,7 +160,7 @@ export function checkSca(entry, b) {
       const key = p + 8 + 28*t
       finite(b, key, 7)
       const q = rotation(b, key + 12)
-      if (previous[t] && dot(previous[t], q) < -1e-6) throw new Error(`rotation sign at byte ${key + 12}`)
+      if (t !== track && previous[t] && dot(previous[t], q) < -1e-6) throw new Error(`rotation sign at byte ${key + 12}`)
       previous[t] = q
     }
   }

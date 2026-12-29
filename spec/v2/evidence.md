@@ -182,6 +182,62 @@ maps. Standalone reconstruction remains open. Of 277
 SCMP_015. Test both sides of the script change on each map.
 Neither the hashes nor the bounds describe a complete field.
 
+## All simulation attachments
+
+Use the [V2.2 inventory](attachments/README.md) and the
+[measurement notes](../reference/fixtures/T251/method.md).
+The static screen covers 675 IDs, with 655 resolved, 13
+conditional and seven open. These map to 565 models at 574
+model and scale combinations. Their 7,139 distinct numeric
+slots give 7,212 comparisons after scale variants. A model
+read does not identify which alias or point was used. Among
+565 models, 441 have query evidence and 231 have a T246 model
+read. The union is 443. The other 122 are unobserved in both.
+
+| Check | Sim-86 | Sim-87 |
+| --- | ---: | ---: |
+| Exact scaled positions and signed rotations | 5,152 | 5,242 |
+| Exact direct parents | 6,546 | 6,572 |
+| Exact paths including ancestors | 5,152 | 5,242 |
+| First mismatch in a local frame | 1,796 | 1,706 |
+| First mismatch in a parent | 226 | 226 |
+| Unavailable path | 38 | 38 |
+| Distinct first mismatches including unavailable paths | 915 | 882 |
+| Exact declaration paths of 5,274 requests | 3,501 | 3,581 |
+| Exact paths of 5,034 grouped queries | 3,803 | 3,856 |
+| Present actions of 273 observed paths | 265 | 273 |
+| Exact bound channels | 4,593 | 4,672 |
+| Unbound on both sides | 2,940 | 2,940 |
+| Omitted channels | 4,091 | 4,030 |
+| Different channels | 1,367 | 1,349 |
+| Additional channels | 21 | 21 |
+
+Of the 5,274 requests, sim-87 still has 237 binding differences,
+1,208 local differences, 130 parent differences, seven unavailable
+models and five unresolved requests. All 99 intentional misses and
+seven special requests remain separate. For the grouped queries
+there are 665 local differences, 32 parent differences, 220 correct
+misses, 184 special requests, 73 correct counts and four undisclosed
+inputs. These categories do not establish a gameplay divergence.
+
+The 13,012 channel checks cover 545 ID and action pairs on 276
+IDs. T265 resolves the mixed-provider cases by checking the
+unchanged packages against the new action hashes. Across 64
+updated pins, nine match, seven have no binding and 48 omit
+reference channels. Of 477 action paths, 133 are retained,
+325 generated with matching timing and 19 unobserved paths
+are unavailable. Clock agreement alone cannot confirm channel
+activation, priority, masking, interpolation or a gameplay result.
+
+The seven [A29 actions](../reference/fixtures/T260/coverage.tsv)
+reproduce all 34,521 active pairs of position and forward vector
+on the reference bodies. Sim-86 matched 21,806 positions but no
+complete pair there. In [A22](../reference/fixtures/T266/method.md)
+the head now agrees at release. The additional arm observations
+identify a separate difference even though the game reaches
+the same end. Use [the edition report](../reproduction/sim-87.md)
+for ordinary recording results.
+
 ## Provenance
 
 The review used the [pinned engine and inputs](../reference/runtime-inputs.tsv),

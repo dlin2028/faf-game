@@ -1,3 +1,4 @@
+import { contactLayout, hasContactModel } from './contact-actions.mjs'
 import { impactLayout } from './impact-frames.mjs'
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
 import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
@@ -199,6 +200,10 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
+  return contactLayout(id,edition,baseLayout(id,edition))
+}
+
+function baseLayout(id,edition) {
   const path = impactLayout(id,edition) ?? firingPath(id,edition)
   if (path && id === 'xsa0104') {
     const [cargo] = bayLayout(id,edition)
@@ -284,7 +289,7 @@ export function attachments(design, edition = 'sim-38') {
   const firing = firingPath(id,edition)
   const impact = impactLayout(id,edition)
   if (path !== modelPath(id) ||
-      (!layouts.has(id) && !armed && !walking && !bay && !gun && !silo && !shield && !firing && !impact)) return design
+      (!layouts.has(id) && !armed && !walking && !bay && !gun && !silo && !shield && !firing && !impact && !hasContactModel(id,edition))) return design
   if (Object.hasOwn(riotGun,id) && !hasExtendedWalk(edition)) return design
   if ((Object.hasOwn(launches,id) || Object.hasOwn(emplacements,id)) && !hasTargetMotion(edition)) return design
   if (Object.hasOwn(vehicles,id) && !hasVehicleMounts(edition)) return design

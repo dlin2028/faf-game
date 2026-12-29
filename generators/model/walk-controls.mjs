@@ -1,4 +1,6 @@
-import { hasMeasuredWalk, hasMobileAim, hasTargetMotion, hasExtendedWalk } from '../../spec/inventory/edition.mjs'
+import aeonTargets from '../../spec/v2/actions/ual0001-targets.json' with { type:'json' }
+import seraTargets from '../../spec/v2/actions/xsl0001-targets.json' with { type:'json' }
+import { hasContactActions, hasMeasuredWalk, hasMobileAim, hasTargetMotion, hasExtendedWalk } from '../../spec/inventory/edition.mjs'
 import head from '../../spec/v2/actions/ual0401.json' with { type:'json' }
 import pod from '../../spec/v2/actions/uel0301.json' with { type:'json' }
 import turret from '../../spec/v2/actions/url0001.json' with { type:'json' }
@@ -58,6 +60,10 @@ const weaponWalks = new Map([
   ['uel0301',[{action:plasma,target:24,start:3,inherited:[24]}]],
   ['url0301',[{action:disintegrator,target:41}]],
   ['xsl0301',[{action:cannon,target:14}]],
+])
+const otherTargets = new Map([
+  ['ual0001',{action:aeonTargets,target:[4,6,5,1,3,2]}],
+  ['xsl0001',{action:seraTargets,target:[8,7,3,2,4]}],
 ])
 const targetPoints = new Map([
   ['uel0001',{action:uefTargets,target:[4,6,5,1,3,2]}],
@@ -143,6 +149,7 @@ export function walkControls(design,path,frames,duration,scale) {
   const branches = walks.has(id) && !fall ? [walks.get(id)] : []
   if (hasMobileAim(edition) && weaponWalks.has(id)) branches.push(...weaponWalks.get(id))
   if (hasTargetMotion(edition) && targetPoints.has(id)) branches.push(targetPoints.get(id))
+  if (hasContactActions(edition) && otherTargets.has(id)) branches.push(otherTargets.get(id))
   if (extended && platforms.has(id)) {
     let routes = platforms.get(id)
     if (id === 'xsl0304' && path.endsWith('_attack01.sca')) routes = [{action:deployment,target:[13]}]

@@ -71,6 +71,6 @@ comparison between current readers. Neither agreement class
 certifies a historical writer or an unmodified peer.
 
 [Sim-85](sim-85.tsv) is the baseline. [Sim-86](sim-86.tsv)
-repeats the full set. Use the ordinary runs here. Keep all
+and [sim-87](sim-87.tsv) repeat the full set. Use the ordinary runs here. Keep all
 probe overlays, edited prefixes and instrumented runs out of
 those comparisons.

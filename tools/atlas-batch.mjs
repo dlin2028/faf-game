@@ -58,13 +58,14 @@ import origins from '../spec/forms/sim-83/edition.json' with {type:'json'}
 import sorties from '../spec/forms/sim-84/edition.json' with {type:'json'}
 import emplacements from '../spec/forms/sim-85/edition.json' with {type:'json'}
 import impacts from '../spec/forms/sim-86/edition.json' with {type:'json'}
+import contacts from '../spec/forms/sim-87/edition.json' with {type:'json'}
 import line from '../spec/forms/sim-50/edition.json' with {type:'json'}
 import heavy from '../spec/forms/sim-49/edition.json' with {type:'json'}
 import {checkPlayback} from './evidence.mjs'
 import {checkedFile,fileMatches,hashFile,requireFact} from './files.mjs'
 import {verifyReplayOutcomes} from './replay/outcomes.mjs'
 
-const releases=new Map([attachments,controls,effects,desktop,creation,paired,crossbar,steady,linked,firing,shoals,flight,commander,tide,screen,salvo,stride,infantry,support,heavy,line,cybran,movement,walkers,passengers,folds,moving,carriers,bays,engineers,balanced,diagonal,tandem,pivot,axle,elbows,seated,cargo,skid,flak,barrage,shore,poses,recon,arcs,sights,vessel,silos,grove,forest,upgrades,volley,airborne,origins,sorties,emplacements,impacts].map(receipt=>[receipt.name,receipt.manifest_sha256]))
+const releases=new Map([attachments,controls,effects,desktop,creation,paired,crossbar,steady,linked,firing,shoals,flight,commander,tide,screen,salvo,stride,infantry,support,heavy,line,cybran,movement,walkers,passengers,folds,moving,carriers,bays,engineers,balanced,diagonal,tandem,pivot,axle,elbows,seated,cargo,skid,flak,barrage,shore,poses,recon,arcs,sights,vessel,silos,grove,forest,upgrades,volley,airborne,origins,sorties,emplacements,impacts,contacts].map(receipt=>[receipt.name,receipt.manifest_sha256]))
 
 export function atlasManifest(label, edition='sim-26') {
   if (edition === 'sim-26') return baseline.manifest_sha256

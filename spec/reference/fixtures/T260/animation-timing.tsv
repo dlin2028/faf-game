@@ -1,0 +1,8 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/uab1202/uab1202_aupgrade.sca	units.scd	A29	5	101	3.3333332538604736328125
+/units/uab3201/uab3201_aupgrade.sca	units.scd	A29	5	46	4.5
+/units/ueb3102/ueb3102_aupgrade.sca	units.scd	A29	5	91	3
+/units/ueb3202/ueb3202_aupgrade.sca	units.scd	A29	5	51	1.66666662693023681640625
+/units/urb3101/urb3101_aupgrade.sca	units.scd	A29	5	401	6.666666507720947265625
+/units/url0208/url0208_awheels.sca	units.scd	A29	5	28	0.89999997615814208984375
+/units/url0309/url0309_awheels.sca	units.scd	A29	5	28	0.89999997615814208984375

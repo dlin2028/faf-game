@@ -1,0 +1,4 @@
+variant	tick	low	high	value
+reference	6131	0	15	15
+fit12	6131	0	15	15
+fit12	6131	50	200	115

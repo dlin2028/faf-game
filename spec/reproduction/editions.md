@@ -240,3 +240,6 @@ after sim-84. Replace 27 models and six actions. Add one action.
 
 For [sim-86](sim-86.md#install) apply the [12 changes](sim-86-changes.tsv)
 after sim-85. Replace eleven models and one action.
+
+For [sim-87](sim-87.md#install) apply the [30 changes](sim-87-changes.tsv)
+after sim-86. Replace 13 models and nine actions. Add eight actions.

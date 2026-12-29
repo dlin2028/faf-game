@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
+import { contactMotion } from './model/contact-actions.mjs'
 import { hasImpactFrames, hasExtendedWalk, hasWaterline, meshTables, clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
@@ -192,6 +193,11 @@ export function* designs(reference, edition = 'sim-32') {
     yield { path, design: createTree && lod === 0 ? createTree(framed) : framed, lod, count }
   }
   for (const [path, row] of clips) {
+    const contact = contactMotion(path,+row.frame_count,+row.duration_seconds,edition)
+    if (contact) {
+      yield { path, frames:+row.frame_count, duration:+row.duration_seconds, motion:contact }
+      continue
+    }
     const first = clipModel(path)
     const base = family(first, 1)
     if (activates(path,edition)) {

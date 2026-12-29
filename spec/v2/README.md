@@ -1,4 +1,4 @@
-# FAF 3840 simulation contract V2.1
+# FAF 3840 simulation contract V2.2
 
 Implement the [compatibility goal](../GOAL.md) on the pinned
 [engine and FAF files](../reference/runtime-inputs.tsv).
@@ -30,6 +30,12 @@ order. A model writer needs unscaled local translations. Accept
 a conversion only when multiplying by the binary32 scale returns
 the same three words. Preserve signed zero. Apply scale exactly
 once. Keep aim, pitch, yaw, rack, recoil, exit and target distinct.
+
+Use the [attachment inventory](attachments/README.md) for all
+named, numeric, conditional and special lookups. Compare scale and
+parent order to the active model. Measure the event pose, including
+held roots and changes of parent during boarding. Keep the
+[weapon comparison](weapons.mjs) as a separate firing check.
 
 ## Weapon queries
 

@@ -1,0 +1,5 @@
+unit	tick	lastTick	firstInferredSteps	accelRadiansPerTickSquared	targetRadiansPerTick	order	pairs	exact
+2097238	20304	21491	8910	3b64c389	3dd67750	spin-action	2374	2374
+2097238	20304	21491	8910	3b64c389	3dd67750	action-spin	2374	0
+6291498	21039	22226	10919	3b64c389	3dd67750	spin-action	2374	2374
+6291498	21039	22226	10919	3b64c389	3dd67750	action-spin	2374	0
