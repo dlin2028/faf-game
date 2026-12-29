@@ -7,6 +7,7 @@ import { lines, table } from './cases.mjs'
 import { activateCrossings, travelSummary } from './crossing-observations.mjs'
 import { activateSonar } from './sonar-observations.mjs'
 import { activateIndustry } from './industry-observations.mjs'
+import { activateBarrier } from './barrier-observations.mjs'
 import { activateEnhancement } from './enhancement-observations.mjs'
 
 const read = p => JSON.parse(readFileSync(p,'utf8'))
@@ -35,7 +36,9 @@ export function activation(row) {
     const state = !counts ? 'unobserved' : counts.different ? 'different' : 'matched'
     items.push({id,mechanic,stage,scope,state,case:job.id, ...counts})
   }
-  if (job.kind==='industry') {
+  if (job.kind==='barrier') {
+    activateBarrier(job,events,add)
+  } else if (job.kind==='industry') {
     activateIndustry(job,events,add)
   } else if (job.kind==='sonar') {
     activateSonar(job,events,add)

@@ -3,6 +3,7 @@ import { fireFields, fireProbes, inspectFire } from './fire-observations.mjs'
 import { crossingFields, crossingProbes } from './crossing-observations.mjs'
 import { sonarFields, sonarProbes } from './sonar-observations.mjs'
 import { industryFields, industryProbes } from './industry-observations.mjs'
+import { barrierFields, barrierProbes } from './barrier-observations.mjs'
 import { enhancementFields, enhancementProbes } from './enhancement-observations.mjs'
 import { describeInjury, injuryFields, injuryProbes } from './injury-observations.mjs'
 import { describeService, serviceFields, serviceProbes } from './service-observations.mjs'
@@ -26,7 +27,9 @@ const sink = {
 }
 
 export const fields = { arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields, industry:industryFields }
+fields.barrier=barrierFields
 const probes = {
+  barrier:barrierProbes,
   industry:industryProbes,
   enhancement:enhancementProbes, sonar:sonarProbes,
   crossings:crossingProbes,
@@ -317,6 +320,7 @@ export function waterline(job,left,right) {
 // Preserve input spellings. In particular a global helper call does not
 // identify a unit unless it is paired with the observed numeric selector.
 export function describeProbe(job,rows) {
+  if (job.kind==='barrier') return
   if (job.kind==='crossings' || job.kind==='enhancement' || job.kind==='sonar' || job.kind==='industry') return
   if (job.kind==='fire') return inspectFire(job,rows).describe
   if (job.kind==='injury') return describeInjury(job,rows)

@@ -35,10 +35,11 @@ trials. The seed that chooses script variants is separate from the
 fixed sandbox seed 9821. Validate every generated job against its Lua
 bytes before running it.
 
-Generate the [construction and firing](ARMS.md), [sinking](SINK.md)
-[shield and radar](SHIELD.md), [supply interruption](POWER.md) and
+Generate the [construction and firing](ARMS.md), [sinking](SINK.md),
+[shield and radar](SHIELD.md), [supply interruption](POWER.md),
 [engineer orders](SERVICE.md) and [commander enhancement](../../spec/changes/2026-12-29-enhancement-operations.md)
-pairs separately. The [seeded damage
+pairs separately. Use the [shield receiver suite](BARRIER.md) for the
+22-ID comparison of incoming shots, charge loss and recovery. The [seeded damage
 plan](INJURY.md#regenerate-the-roster) also ranks the whole roster.
 Each uses its own reviewed work directory. Use each
 plan with its corresponding `--work` for `reference`, `run` and `compare`.

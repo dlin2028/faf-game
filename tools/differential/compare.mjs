@@ -3,6 +3,7 @@ import { inspectFire } from './fire-observations.mjs'
 import { inspectCrossings } from './crossing-observations.mjs'
 import { inspectSonar } from './sonar-observations.mjs'
 import { inspectIndustry } from './industry-observations.mjs'
+import { inspectBarrier } from './barrier-observations.mjs'
 import { inspectEnhancement } from './enhancement-observations.mjs'
 import { validateInjury, injuryFacts } from './injury-observations.mjs'
 import { validateService } from './service-observations.mjs'
@@ -332,13 +333,15 @@ export function compareEvents(job, left, right) {
   const enhanced = job.kind==='enhancement' ? inspectEnhancement(job,left,right,difference) : null
   const sonar = job.kind==='sonar' ? inspectSonar(job,left) : null
   const industry = job.kind==='industry' ? inspectIndustry(job,left,right,difference) : null
-  const owners = industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const barrier = job.kind==='barrier' ? inspectBarrier(job,left,right,difference) : null
+  const owners = barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   const describe = firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (job.water) summary.water=waterFacts(job,left)
   if (sonar) summary.sonar=sonar.summary
   if (industry) summary.industry=industry.summary
+  if (barrier) summary.barrier=barrier.summary
   if (enhanced) summary.enhancement=enhanced.enhancement
   if (crossings) Object.assign(summary,{crossings:crossings.crossings,points:crossings.points,alignedStages:crossings.alignedStages})
   if (job.kind==='service') summary.sites = {}
@@ -354,7 +357,7 @@ export function compareEvents(job, left, right) {
     assert(/^[a-z][a-z-]*$/.test(stage) && !Object.hasOwn(Object.prototype,stage))
     const probe = describe?.(i)
     const slot = firing && stage==='point' ? probe?.slot : value
-    const entity = industry && ['bank','frame','grant'].includes(stage) ? undefined :
+    const entity = (industry || barrier) && ['bank','frame','grant'].includes(stage) ? undefined :
       probe ? probe.entity : fields[job.kind] ? key :
       job.kind==='works' ? (['eco','contact','end'].includes(stage) ? undefined : key) : stage==='pose' ? actor : stage==='birth' ? projectile :
       ['launch','point'].includes(stage) ? [...owners.keys()][1] : key
@@ -393,6 +396,7 @@ export function compareEvents(job, left, right) {
     if(job.water)delta.input={...summary.water,...delta.input}
     if(sonar)delta.input=sonar.input(entity,delta.tick)
     if(industry)delta.input=industry.input(entity,delta.tick)
+    if(barrier)delta.input=barrier.input(entity,delta.tick)
     if(enhanced)delta.input={item:job.item,order:job.orders.findLast(o=>o[0]<delta.tick) ?? null}
     if (crossings && id) {
       const actor=job.actors.find(u=>u.id===id)

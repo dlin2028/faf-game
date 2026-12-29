@@ -11,6 +11,7 @@ import { enhancement, enhancementCases } from './enhancement.mjs'
 import { ride, rideCases } from './ride.mjs'
 import { works, worksCases } from './works.mjs'
 import { industry, industryFamilies } from './industry.mjs'
+import { barrier, barrierFamilies } from './barrier.mjs'
 import { arms, armsCases } from './arms.mjs'
 import { fire, fireCases } from './fire.mjs'
 import { sink, sinkCases } from './sink.mjs'
@@ -25,8 +26,8 @@ export const first = ['flat', 'slope', 'still'].flatMap(name =>
   })))
 
 export const standard = [...first, ...rideCases, ...worksCases]
-const generators = { walk, crossings, ride, works, industry, arms, sink, shield, service, injury, fire, enhancement, sonar }
-const families = { crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies }
+const generators = { walk, crossings, ride, works, industry, barrier, arms, sink, shield, service, injury, fire, enhancement, sonar }
+const families = { crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
 export function familyCases(name) {
   assert(Object.hasOwn(families,name),'choose --family from '+Object.keys(families).join(', '))
