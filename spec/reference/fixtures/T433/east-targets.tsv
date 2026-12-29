@@ -1,0 +1,5 @@
+id	target	order	firstLaunch	lastLaunch	launches	intended	aimKnown	uniqueTargetXYZ	matchedSlots	births	matchedMuzzle	sampledPoints	restFits	firstSampledDamage	eventsSHA256
+fire-ground-uab0101-east-p	1048577	23	31	187	28	28	28	28	18	28	28	196	196	50	956b42718b146613b53333c3184c893c67c64aa5ef7af4c1bd4fb31c345ad2fd
+fire-ground-uab1104-east-p	1048577	23	30	90	12	12	12	12	8	12	12	36	0	50	ebe0f1b57090524e5b3df68f0dfd058f5b03423fafec7424a8118eba1b244515
+fire-ground-ueb2401-east-p	1048577	23	28	196	30	30	30	30	7	30	30	150	150	50	fee47bcc7eb2ad64f4b39ced89bcbe56cbb3e20ecc3983ff1c2337546e3dc182
+fire-ground-xrb3301-east-p	1048577	23	29	113	16	16	16	16	4	16	16	48	0	50	2e5197f0f140235f61e1858292a168bca5873813252c582ab5aace72ed09c7de

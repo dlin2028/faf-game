@@ -19,6 +19,7 @@ import { industry, industryFamilies } from './industry.mjs'
 import { barrier, barrierFamilies } from './barrier.mjs'
 import { arms, armsCases } from './arms.mjs'
 import { airTargets, airUpgrade, airReturn } from './air-targets.mjs'
+import { groundFamilies } from './ground-targets.mjs'
 import { fire, fireCases } from './fire.mjs'
 import { indirectFamilies } from './indirect.mjs'
 import { sink, sinkCases } from './sink.mjs'
@@ -38,7 +39,7 @@ const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:cra
 
 generators.dive=dive
 generators.aim=aim
-Object.assign(families,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,aimFamilies)
+Object.assign(families,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,aimFamilies,groundFamilies)
 
 export function familyCases(name) {
   if (name==='airTargets' || name==='airPilot' || name==='airRest') {
@@ -57,7 +58,9 @@ export function generate(options) {
     kind==='sink' && options.water===true ? water :
     kind==='crossings' && options.subject==='travel' ? travel : generators[kind]
   const { plan, script } = build(options)
-  return { job: { id, ...plan, digest: sha256(script) }, script }
+  const job={ id, ...plan, digest: sha256(script) }
+  if(options.ground)assert.deepEqual(options,job)
+  return { job, script }
 }
 
 export function writeCases(out, cases) {

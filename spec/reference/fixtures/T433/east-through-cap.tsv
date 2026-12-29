@@ -1,0 +1,5 @@
+id	cap	states	checks	views	entries	trailingOrdinaryStates	trailingProbeStates	startupOnly	differences
+fire-ground-uab0101-east	200	201	5	201	2326	12	16	1	-
+fire-ground-uab1104-east	200	201	5	201	2034	16	16	1	-
+fire-ground-ueb2401-east	200	201	5	201	2304	12	12	1	-
+fire-ground-xrb3301-east	200	201	5	201	2710	12	14	1	-

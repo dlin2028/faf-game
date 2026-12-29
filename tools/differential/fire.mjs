@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { table } from './tables.mjs'
+import { groundTarget, targetObservation } from './ground-targets.mjs'
 import { indirectSupport } from './indirect.mjs'
 
 const pilot=['uel0106','url0107','ual0106','uel0202','xsl0202','uel0303','url0202','xsb2101']
@@ -53,7 +54,9 @@ export function fireActor(id) {
 // T338 has a frozen script and event schema.
 export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|indirect-[a-z0-9]+|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
 
-export function fire({id,actors,air=false,nanite,revisit,field='flat',probe=false,start=20,cap=200,health=[start+1,50,100,150,cap-2]}={}) {
+export function fire(options={}) {
+  const {id,actors,air=false,nanite,revisit,field='flat',probe=false,start=20,cap=200,health=[start+1,50,100,150,cap-2]}=options
+  const ground=groundTarget(options)
   assert.equal(field,'flat')
   assert.equal(typeof probe,'boolean')
   const upgrade=/^fire-aa-(idle|issue)-[ap]$/.exec(id??'')?.[1]
@@ -121,13 +124,17 @@ export function fire({id,actors,air=false,nanite,revisit,field='flat',probe=fals
     }
   }
   const plan={kind:'fire',field,probe,start,cap,health:[...health],actors:ordered,enemy:air?'uea0107':'xel0305',power:'urb1201',...(air?{air}: {})}
+  if(ground) {
+    assert.deepEqual([start,cap,health],[20,200,[21,50,100,150,198]])
+    Object.assign(plan,{ground,enemy:ground.enemy})
+  }
   if(support)plan.support=support
   if(repeat) plan.revisit=repeat
   if(upgrade) Object.assign(plan,{nanite,work:[15,25,100,540,580,629,680]})
   return {plan,script:scenario(plan,runtimeMounts(id))}
 }
 
-function diagnostics(stop,air) {
+function diagnostics(stop,air,ground) {
   return `
 local calls=0
 local function pose(row,phase,serial)
@@ -164,7 +171,7 @@ local function bind(row,index)
             mark('air-aim',n,target:GetEntityId(),target:GetCurrentLayer(),a,b,c,q[4],q[1],q[2],q[3])
         else
             mark('air-aim',n,-1,'-','-','-','-','-','-','-','-')
-        end`:''}
+        end`:''}${ground?targetObservation(ground):''}
         if (kind=='string' and u:IsValidBone(selector)) or
            (kind=='number' and selector>=0 and selector<row.count and selector==math.floor(selector)) then
             local a,b,c=u:GetPositionXYZ(selector)
@@ -191,7 +198,7 @@ local function bind(row,index)
 end`
 }
 
-function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit,support},runtime) {
+function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit,support,ground},runtime) {
   const bindings=runtime?`local live=row.actor:GetWeaponCount()
         mark('runtime',row.id,live)
         for index=1,live do bind(row,index) end
@@ -214,7 +221,7 @@ local function mark(kind,...)
         table.insert(fields,tostring(v))
     end
     LOG(table.concat(fields,'|'))
-end${probe?diagnostics(cap-1,air):''}
+end${probe?diagnostics(cap-1,air,ground):''}
 local function place(key,army,x,z,qy,w,fire)
     ${air?`local y=army==2 and 25 or 16
     local layer=army==2 and 'Air' or 'Land'
@@ -231,7 +238,7 @@ ${rows.join('\n')}
     place('${power}',1,24,124,0,1,'1')${support?support.map(s=>`
     place('${s.id}',1,${s.x},${s.z},0,1,'1')`).join(''):''}
     for _,row in ipairs(rows) do
-        row.actor=place(row.key,1,row.x,row.z,row.qy,row.w,'2')
+        row.actor=place(row.key,1,row.x,row.z,row.qy,row.w,'${ground?1:2}')
         row.id=row.actor:GetEntityId()${probe?`
         row.count=row.actor:GetBoneCount()
         ${bindings}`:''}
@@ -261,7 +268,13 @@ ${rows.join('\n')}
                 mark('cross',row.target,x,25,row.tz)`:''}
             end
         end
-        local check=${health.map(t=>'t=='+t).join(' or ')}
+        ${ground?`if t==${ground.order} then
+            local row=rows[1]
+            row.actor:SetFireState('2')
+            mark('attack',row.id,row.target)
+            IssueAttack({row.actor},row.enemy)
+        end
+        `:''}local check=${health.map(t=>'t=='+t).join(' or ')}
         for _,row in ipairs(rows) do
             if check then
                 local u=row.enemy

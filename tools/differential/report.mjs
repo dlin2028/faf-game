@@ -98,6 +98,8 @@ export function activation(row) {
       const hp=a.events.health
       add(job.enemy,'damage','health','target '+a.target+' opposite '+a.id,a.damaged || hp.different ? hp : null)
       if (!job.probe) continue
+      if(job.ground)for(const slot of job.ground.route)
+        add(job.enemy,'attachment','point','target slot '+slot+' at launch',events.points[job.enemy+'/'+slot]??null)
       for (const slot of job.actors[a.index].route)
         add(a.id,'attachment','point','sampled slot '+slot,events.points[a.id+'/'+slot] ?? null)
       for (const m of a.mounts) {

@@ -5,6 +5,7 @@ export const fireFields={
   spawn:'entity id army x y z w qx qy qz fire health',
   health:'entity target health dead gone',
   runtime:'entity count',bind:'entity index count bound',unbound:'entity index',
+  attack:'entity target','aim-pos':'serial x y z',victim:'serial target count',
   launch:'serial entity index kind selector argc target',
   fund:'entity mass energy',task:'entity order item',upgrade:'entity installed work',
   'return':'target order x y z',cross:'target x y z','air-aim':'serial target layer x y z w qx qy qz',
@@ -14,7 +15,7 @@ export const fireFields={
   missing:'entity phase serial slot',
   birth:'serial projectile x y z w qx qy qz vx vy vz','no-shot':'serial'
 }
-export const fireProbes=Object.keys(fireFields).filter(k=>!['spawn','health','cross','return','fund','task','upgrade'].includes(k))
+export const fireProbes=Object.keys(fireFields).filter(k=>!['spawn','health','cross','return','fund','task','upgrade','attack'].includes(k))
 const finite=values=>assert(values.every(v=>v.trim() && Number.isFinite(+v)),'nonfinite fire sample')
 const integer=v=>assert.match(v,/^\d+$/)
 const bool=v=>assert(['true','false'].includes(v))
@@ -73,7 +74,7 @@ export function inspectFire(job,rows) {
   for (const {id,x,z} of job.support??[])spawn(5,id,1,x,z,0,1)
   for(const [index,actor] of actors.entries()) {
     const {id,x,z,heading}=actor
-    const {entity}=spawn(5,id,1,x,z,heading,2)
+    const {entity}=spawn(5,id,1,x,z,heading,job.ground?1:2)
     const a={index,id,entity,health:[],damaged:false,samples:probe?0:null,
       mounts:mountsOf(actor,probe),...counts(probe),events:{}}
     byEntity.set(entity,a)
@@ -105,19 +106,21 @@ export function inspectFire(job,rows) {
       observe({entity,input:{weapon:m.index}},group(m,'binding'))
     }
   }
-  function pose(t,a,phase,shot) {
-    const {entity,index}=a
+  function pose(t,a,phase,shot,route=actors[a.index].route) {
+    const {entity}=a
     const serial=shot?.serial??0
     const info={entity,input:{...shot?.input,phase,serial}}
     finite(take(t,'pose',entity,phase,serial))
     if(shot?.poses) observe(info,shot.poses)
     else observe(info)
     if(!shot)a.samples++
-    for(const slot of actors[index].route) {
+    for(const slot of route) {
       // With no runtime weapons there is no bind row carrying bone count.
       const available=a.count===undefined ? !rows[i]?.marker.startsWith('missing|') : slot<a.count
       const data=take(t,available?'point':'missing',entity,phase,serial,slot)
       finite(data)
+      if(phase==='target'&&available&&shot.aimPosition&&job.ground.slots.includes(slot)&&
+          shot.aimPosition.every((v,k)=>Object.is(+v,+data[k])))shot.aimSlots.push(slot)
       const point={...info,slot,selector:slot===shot?.slot?shot.selector:undefined}
       if(shot?.path?.includes(slot)) {
         if(!available)shot.points.missing++
@@ -156,6 +159,24 @@ export function inspectFire(job,rows) {
     const stage=key=>group(s.events,key)
     const sequence=group(shot,'events')
     observe(info,sequence,stage('launch'),...(aim==='unknown'?[]:[stage('target')]))
+    if(job.ground) {
+      assert(t>=job.ground.order,'launch before ground attack')
+      const pos=take(t,'aim-pos',serial)
+      shot.aimPosition=pos.every(v=>v==='-')?null:pos
+      if(shot.aimPosition)finite(pos)
+      observe(info,sequence,stage('aim-pos'))
+      const [victim,bones]=take(t,'victim',serial)
+      integer(bones)
+      observe(info,sequence,stage('victim'))
+      if(victim==='-1')assert.equal(bones,'0')
+      else {
+        assert(victim===target&&victim===a.target&&+bones>0)
+        const sample={entity:victim,count:+bones}
+        shot.aimSlots=[]
+        pose(t,sample,'target',{serial,input,poses:group(shot,'targetPose'),
+          aimPosition:shot.aimPosition,aimSlots:shot.aimSlots},job.ground.route)
+      }
+    }
     if(job.air) {
       const [entityId,layer,...frame]=take(t,'air-aim',serial)
       shot.path=[...s.route]
@@ -226,6 +247,7 @@ export function inspectFire(job,rows) {
       a.initialHealth=hp
       if(job.air) take(t,'cross',entity,x-dx,25,z+dz)
     }
+    if(t===job.ground?.order)take(t,'attack',fire[0].entity,fire[0].target)
     const check=job.health.includes(t)
     for(const a of fire) {
       if(check) {
@@ -259,4 +281,30 @@ export function inspectFire(job,rows) {
       g.first??=delta
     }
   }}
+}
+
+// Keep the measured coordinate and every coincident declared slot. Two
+// coincident points do not justify assigning the shot to either selector.
+export function groundEvidence(job,fire,rows) {
+  const summarize=({shots})=>{
+    const launched=shots.filter(s=>s.targetPose)
+    const selected=launched.filter(s=>s.aimPosition)
+    const matches=selected.map(s=>s.aimSlots)
+    return {requests:shots.length,births:shots.filter(s=>s.projectile).length,
+      onTarget:launched.length,position:selected.length,
+      distinct:matches.filter(v=>v.length===1).length,
+      ambiguous:matches.filter(v=>v.length>1).length,
+      offSlots:matches.filter(v=>!v.length).length,
+      slots:Object.fromEntries(job.ground.slots.map(n=>[n,matches.filter(v=>v.length===1&&v[0]===n).length]))}
+  }
+  const reference=summarize(fire)
+  let candidate
+  try {
+    candidate=summarize(inspectFire(job,rows))
+  } catch(error) {
+    // The raw ordered comparison below still reports the first bad row.
+    if(!(error instanceof assert.AssertionError))throw error
+    candidate=null
+  }
+  return {reference,candidate}
 }

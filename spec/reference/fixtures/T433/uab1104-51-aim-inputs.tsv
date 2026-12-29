@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uab1104/uab1104_lod0.scm	/units/uab1104/uab1104_aopen01.sca	1	0	3dae147b	00000000 bf800000 00000000 3f3504f3 bf3504f3 00000000 00000000	Axis	aim	4e38a73190801ed672f7f0eec26887536cf6f494d86aa6ec0e2000aac9208df0
+/units/uab1104/uab1104_lod0.scm	/units/uab1104/uab1104_aopen01.sca	8	1	3dae147b	32fffffc 335db3da 40407b1e 3f5db3d6 00000000 00000000 3f000002	Ring	aim	65e8b4c10343d9e0f25d14ff4727f240fc891ad303d03911d6f4aab7db76b76b

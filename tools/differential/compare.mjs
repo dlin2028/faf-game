@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { inspectCargo } from './cargo-observations.mjs'
-import { inspectFire } from './fire-observations.mjs'
+import { inspectFire, groundEvidence } from './fire-observations.mjs'
 import { inspectCrossings } from './crossing-observations.mjs'
 import { inspectSonar } from './sonar-observations.mjs'
 import { inspectIndustry } from './industry-observations.mjs'
@@ -356,6 +356,7 @@ export function compareEvents(job, left, right) {
   if(aim)summary.aim=aim.summary
   const describe = aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
+  if (job.ground&&job.probe)summary.ground=groundEvidence(job,firing,right)
   if (job.water) summary.water=waterFacts(job,left)
   if (job.carried) Object.assign(summary,{carried:inspectCargo(job,left,right),controls:{}})
   if (sonar) summary.sonar=sonar.summary
