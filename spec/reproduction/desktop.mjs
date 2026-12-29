@@ -573,6 +573,20 @@ const providers = new Map([
     changes: 'f0640b2a6febd68b7cd355833eeb0ca6a083b9a7305baa268360f42b914224c2',
     actions: ['content/units/xel0209/xel0209_afold.sca'],
   }],
+  ['sim-93', {
+    parent: 'sim-92', bytes: 2686437289,
+    ledger: 'ad78ad9caf725da01363264039326501c8d43ff49285280e676346123441bd25',
+    manifest: '05fefb4f3608b69987b77aeabe0bb5a099951e0f0997172f0d219205126f7656',
+    changes: '68994606c2c30e4872f2db24692ef77cd86fc047b4f911a748d77bd7cc1d8bff',
+    actions: [
+      'content/units/uab3202/uab3202_aopen.sca',
+      'content/units/ura0401/ura0401_afoldup.sca',
+      'content/units/urb3102/urb3102_aupgrade.sca',
+      'content/units/urb3201/urb3201_aupgrade.sca',
+      'content/units/urs0201/urs0201_awalk.sca',
+      'content/units/xsb3102/xsb3102_aupgrade.sca',
+    ],
+  }],
 ])
 
 export function desktopArguments(values) {

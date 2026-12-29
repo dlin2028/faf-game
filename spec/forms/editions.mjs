@@ -1,6 +1,7 @@
 import {readFileSync} from 'node:fs'
 import {createHash} from 'node:crypto'
 import {strict as assert} from 'node:assert'
+import {gunzipSync,gzipSync} from 'node:zlib'
 
 function input(name) {
   return readFileSync(new URL(name,import.meta.url),'utf8').replaceAll('\r\n','\n')
@@ -55,11 +56,24 @@ export function changesBetween(before,after) {
   return sorted(b)
 }
 
-export function edition(name=input('current.txt').trimEnd()) {
+export function compressChanges(text) {
+  const rows=index(text)
+  return Buffer.concat(Array.from(rows.values(),line=>gzipSync(line,{level:6})))
+}
+
+export function changesFor(name) {
   assert.match(name,/^sim-[1-9][0-9]*$/)
+  if(Number(name.slice(4))<93) return input(name+'/changes.jsonl')
+  const bytes=readFileSync(new URL(name+'/changes.jsonl.gz',import.meta.url))
+  const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(gunzipSync(bytes))
+  assert(text.endsWith('\n') && !text.includes('\r'),'Expected LF-terminated records')
+  return text
+}
+
+export function edition(name=input('current.txt').trimEnd()) {
   const base=baseForms()
   if(name==='sim-20') return base
-  const delta=input(name+'/changes.jsonl')
+  const delta=changesFor(name)
   const files=applyChanges(base,delta)
   const totals=JSON.parse(input(name+'/edition.json'))
   assert.equal(totals.name,name)

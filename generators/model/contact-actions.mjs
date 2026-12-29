@@ -1,6 +1,7 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { navalInputs } from './naval-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
 function table(name,root = new URL('../../spec/v2/attachments/',import.meta.url)) {
@@ -130,8 +131,11 @@ function bySlot(rows) {
   return rows.sort((a,b)=>+a.slot-+b.slot)
 }
 
-function motions(plan='layers',samples='values',held=false,reads) {
+function motions(plan='layers',samples='values',held=false,reads,owners) {
   const actions = new Map(table('actions').map(a=>[a.clip,a]))
+  if (owners) for (const row of table('actions')) {
+    if (owners.get(row.clip)===row.group) actions.set(row.clip,row)
+  }
   const channels = new Map(table('channels').map(c=>[c.group+'/'+c.slot,c.refSha256]))
   const values = Array.isArray(samples) ? samples : table(samples)
   const bindings = Array.isArray(plan) ? plan : table(plan)
@@ -166,9 +170,23 @@ function motions(plan='layers',samples='values',held=false,reads) {
   return result
 }
 
+let fleet
+function navalControls() {
+  if (!fleet) {
+    const {anchors,bindings,values,reads,additions,sources}=navalInputs(table)
+    fleet={anchors:boarding(anchors),actions:motions(bindings,values,false,reads,sources),additions}
+  }
+  return fleet
+}
+
 let active, fold
 export function contactMotion(path,frames,duration,edition) {
   if (!hasContactActions(edition)) return
+  if (hasNavalControls(edition) && navalControls().additions.has(path)) {
+    const entry=navalControls().actions.get(path)
+    if (entry.frames!==frames || entry.seconds!==duration) throw Error('Unexpected naval clock on '+path)
+    return entry.motion
+  }
   if (hasCrossingControls(edition) && path===waterPath) {
     if (!fold) {
       const {bindings,values} = waterInputs(table)
@@ -286,6 +304,16 @@ function reviseMotion(record,change) {
 
 let corrections, structures, heldStructures
 export function contactPoints(id,edition) {
+  const prior=effectPoints(id,edition)
+  if (!hasNavalControls(edition)) return prior
+  const rows=navalControls().anchors.get(id)
+  if (!rows) return prior
+  const bySlot=new Map((prior??[]).map(r=>[r[0],r]))
+  for(const r of rows)bySlot.set(r[0],r)
+  return [...bySlot.values()].sort((a,b)=>a[0]-b[0])
+}
+
+function effectPoints(id,edition) {
   if (!hasWaterlineControls(edition)) return
   corrections ??= boarding('waterline-anchors')
   if (hasHeldControls(edition)) {
@@ -361,6 +389,13 @@ export function movementPoints(design,edition) {
 
 let movementLayers, heldLayers
 export function movementAction(record,edition) {
+  const result=movementLayersFor(record,edition)
+  if (!hasNavalControls(edition)) return result
+  const {actions,additions}=navalControls()
+  return additions.has(result.path)?result:reviseMotion(result,actions.get(result.path))
+}
+
+function movementLayersFor(record,edition) {
   if (!hasMovementControls(edition)) return record
   movement ??= movementTables()
   const transfers = movement.tracks.get(record.path)

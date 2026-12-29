@@ -6,6 +6,7 @@ import {
 } from 'node:fs'
 import { basename, dirname, join, parse, resolve, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { gunzipSync } from 'node:zlib'
 
 const reserved = /^(con|prn|aux|nul|conin\$|conout\$|com[0-9]|lpt[0-9]) *(?:\.|$)/i
 
@@ -240,6 +241,7 @@ const d11Sizes = new Map([
   ['sim-90', 2675696513],
   ['sim-91', 2677949669],
   ['sim-92', 2678028493],
+  ['sim-93', 2686437289],
 ])
 
 export function expectedProviderBytes(edition) {
@@ -328,6 +330,15 @@ export async function imageJobs(root, edition) {
   })
 }
 
+export function readFormChanges(root, models) {
+  const name = 'forms/' + models + '/changes.jsonl'
+  if (Number(models.slice(4)) < 93) return read(root, name)
+  const bytes = readFileSync(source(root, name + '.gz'))
+  const text = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(gunzipSync(bytes))
+  assert(text.endsWith('\n') && !text.includes('\r'), 'Expected LF-terminated records')
+  return text.slice(0, -1)
+}
+
 async function plan(root, options) {
   for (const name of ['atlas/catalog.tsv', 'atlas/palettes.tsv', 'atlas/desktop/relay.tsv',
     'atlas/desktop/terrain.json', 'reference/scenario-duel.json']) source(root, name)
@@ -374,7 +385,7 @@ async function plan(root, options) {
   const edition = selectEdition(read(root, 'forms/current.txt'), options)
   const models = edition === 'sim-33' ? 'sim-32' : edition
   const [meshes, clips] = overlay(read(root, 'forms/meshes.jsonl'), read(root, 'forms/clips.jsonl'),
-    read(root, 'forms/' + models + '/changes.jsonl'))
+    readFormChanges(root, models))
   const artillery = Number(edition.slice(4)) >= 70
   assert.equal(meshes.length, 1436 + Number(artillery))
   const torpedo = '/projectiles/cankriltorpedo01/cankriltorpedo01_lod0.scm'
@@ -432,8 +443,14 @@ async function plan(root, options) {
     '/units/xsl0111/xsl0111_areload.sca',
     '/units/url0401/url0401_aopen.sca',
     '/units/xel0209/xel0209_afold.sca',
+    '/units/uab3202/uab3202_aopen.sca',
+    '/units/ura0401/ura0401_afoldup.sca',
+    '/units/urb3102/urb3102_aupgrade.sca',
+    '/units/urb3201/urb3201_aupgrade.sca',
+    '/units/urs0201/urs0201_awalk.sca',
+    '/units/xsb3102/xsb3102_aupgrade.sca',
   ]
-  const count = Number(edition.slice(4)) >= 92 ? 60 : Number(edition.slice(4)) >= 87 ? 59 : Number(edition.slice(4)) >= 85 ? 51 : Number(edition.slice(4)) >= 84 ? 50 : Number(edition.slice(4)) >= 83 ? 47 : Number(edition.slice(4)) >= 81 ? 45 : Number(edition.slice(4)) >= 80 ? 43 : Number(edition.slice(4)) >= 77 ? 38 : artillery ? 31 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
+  const count = Number(edition.slice(4)) >= 93 ? 66 : Number(edition.slice(4)) >= 92 ? 60 : Number(edition.slice(4)) >= 87 ? 59 : Number(edition.slice(4)) >= 85 ? 51 : Number(edition.slice(4)) >= 84 ? 50 : Number(edition.slice(4)) >= 83 ? 47 : Number(edition.slice(4)) >= 81 ? 45 : Number(edition.slice(4)) >= 80 ? 43 : Number(edition.slice(4)) >= 77 ? 38 : artillery ? 31 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92','sim-93'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
   assert.equal(clips.length, 266 + count)
   const paths = new Set(clips.map(line => JSON.parse(line).path))
   for (const [index, path] of extra.entries()) assert.equal(paths.has(path), index < count, path)

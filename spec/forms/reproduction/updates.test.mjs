@@ -3,7 +3,7 @@ import {readFileSync,readdirSync} from 'node:fs'
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {checksums} from './reproduce.mjs'
-import {edition} from '../editions.mjs'
+import {changesFor,edition} from '../editions.mjs'
 
 const input=file=>readFileSync(new URL(file,import.meta.url),'utf8').replaceAll('\r\n','\n')
 const lines=text=>text.trimEnd().split('\n').slice(1)
@@ -18,7 +18,7 @@ for(const name of entries) {
     const report=JSON.parse(record('edition.json'))
     const rows=lines(record('results.tsv'))
     assert.equal(rows.length,report.altered)
-    const changes=new Set(record('changes.jsonl').trimEnd().split('\n').map(s=>JSON.parse(s).path))
+    const changes=new Set(changesFor(name).trimEnd().split('\n').map(s=>JSON.parse(s).path))
     const expected=new Map(base)
     for(const row of rows) {
       const path=byPath(row)

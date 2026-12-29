@@ -1,0 +1,8 @@
+case	control	firstDifferentState	state	checks	sync	lanes
+S44	sim92	-	1	1	1	1
+S43	sim92	19723	0	0	0	0
+S53	sim92	6216	0	0	0	0
+S53	sea93	-	1	1	1	1
+S33	sim92	9565	0	0	0	0
+S10	sim92	12755	0	0	0	0
+S08	sim92	17787	0	0	0	0

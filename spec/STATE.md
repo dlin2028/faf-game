@@ -9,18 +9,16 @@ changes what players can do.
 
 ## 29 December · Installed compatibility
 
-[Sim-92](reproduction/sim-92.md) matches all 216 live and ordered
-comparisons in the [T357 campaign](reference/fixtures/T357/sim-92.json).
-The 13 remaining probe differences on sim-91 are resolved. Only eight
-comparisons match every shutdown row. Of 6,133 applicable operations
-across 675 registrations, 886 have a matching exercise in that campaign.
-The 54 fresh independent-field and 54 private stock-field reader tests
-still agree, as do [five additional games](reference/fixtures/T358/installed.md).
-In a [further six](reference/fixtures/T360/installed.md), only S44 agrees.
-The first S53 difference is state 6,216. The
-[54 stock fields](reference/fixtures/T353/findings.md), service play
-and ordinary replay exchange remain open. Keep these measurements
-separate from the release baseline below.
+[Sim-93](reproduction/sim-93.md) matches all 318 live and ordered
+comparisons through [T374](reference/fixtures/T374/sim-93.tsv).
+The 54 fresh independent-field and 54 private stock-field recordings
+agree. All five [T358 games](reference/fixtures/T358/sim-93.tsv)
+and five of six [T360 games](reference/fixtures/T360/sim-93.tsv)
+match. S53 first differs at state 19,746. The separate
+[T383 factory screen](reference/fixtures/T383/results.md) finds six
+live failures in 34 runs. Keep temporary corrections separate from
+installed evidence. The [54 stock fields](reference/fixtures/T353/findings.md),
+service play and ordinary replay exchange remain open.
 
 ## Working baseline
 

@@ -1178,15 +1178,35 @@ const movementSelectors = new Map([
   ]],
 ])
 
+// T375 uses complete, coupled parent and selector sequences. Earlier
+// layouts remain independently verifiable, including anonymous slots.
+const navalLayouts = new Map([
+  ['uab3202',[[-1,0,0,0,0,0,0,1,1,2,2,3,3,4,4,5],['UAB3202','Pivot1','Pivot2','Pivot3','Pivot4','Pivot5','Probe','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14','Tower_02']]],
+  ['ual0401',[[-1,0,0,0,1,2,2,2,2,2,3,4,6,9,10,2,2,2,5,11,12,12,13,13,14],['UAL0401','Left_Leg_B01','Torso','Right_Leg_B01','Left_Leg_B02','Head','Left_Arm_B01','Lug7','Lug8','Right_Arm_B01','Right_Leg_B02','Left_Foot','Left_Arm_B02','Right_Arm_B02','Right_Foot','AttachSpecial02','AttachSpecial01','Projectile01','Head_Muzzle','Left_Footfall','Left_Arm_Muzzle01','Left_Arm_Muzzle02','Right_Arm_Muzzle01','Right_Arm_Muzzle02','Right_Footfall']]],
+  ['uas0305',[[-1,0,0,0,0,0,0,1,1,2,2,3,3,4,4,5,0],['UAS0305','Lug1','Lug2','Lug3','Lug4','Tower_01','Probe','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14','Lug15','Muzzle_01']]],
+  ['urb3102',[[-1,0,0,0,0,0,0,0,0,0,0,0,0,1,11,11,11,13,17,0,0,0,14,15,16,18],['URB3102','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14','Lug15','Lug16','Lug17','Lug18','Lug19','Lug20','Lug21','Lug22','Lug23','Lug24','Light07']]],
+  ['urb3104',[[-1,0,0,1,1,1,1,1,3,4,5,1],['URB3104','Spinner','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Dish01','Dish02','Dish03','Light']]],
+  ['urb3201',[[-1,0,0,1,1,1,1,1,3,4,5,1],['URB3201','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Dish01','Dish02','Dish03','Light']]],
+  ['urb3202',[[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,15,16,0,0,0,12,13,14,17],['URB3202','Lug1','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14','Deck02','Lug16','Lug17','Lug18','Lug19','Lug20','Lug21','Lug22','Lug23','Lug24']]],
+  ['urs0305',[[-1,0,0,0,0,0,0,0,0,0,0,0,0,1,11,11,11,13,17,0,0,0,14,15,16,18],['URS0305','Lug1','Plunger','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14','Lug15','Lug16','Lug17','Lug18','Lug19','Lug20','Lug21','Lug22','Lug23','Lug24','Lug25']]],
+  ['xsb3102',[[-1,0,0,0,0,0],['XSB3102','Lug1','Lug2','Lug3','Lug4','Lug5']]],
+  ['xss0304',[[-1,0,0,0,3,4,0,0,0,0,0,1,2,4,4],['XSS0304','Right_Turret_Barrel','Left_Turret_Barrel','Front_Turret','Front_Turret_Barrel01','Lug5','Projectile01','Projectile02','Projectile03','Exhaust01','Exhaust02','Right_Turret_Muzzle','Left_Turret_Muzzle','Front_Turret_Muzzle01','Front_Turret_Muzzle02']]],
+  ['xac0101',[[-1,0,0],['XAC0101','Lug1','Lug2']]],
+  ['uab4301',[[-1,0,0],['UAB4301','Pod','Orb']]],
+])
+
 function linkedLayout({ path, detail, joints, scale }) {
   const root = joints[0][0]
   const id = root === 'XSB3102' && path==='/units/xsb3202/xsb3202_lod0.scm' ? 'xsb3202'
     : root === 'DAL311' ? 'dal0310' : root === 'xsb4202' ? 'xsb4201' : root.toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
+  const layout = navalLayouts.get(id)
+  const naval = layout && layout[0].length===joints.length &&
+    layout[0].every((parent,i)=>parent===joints[i][1] && layout[1][i]===joints[i][0])
   const measured = waterParents.get(id)
   const corrected = measured && measured.every((p,i)=>joints[i]?.[1]===p)
-  const parents = corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
+  const parents = naval ? layout[0] : corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
     : id === 'xel0209' && joints[11]?.[1] === 3 && joints[11][0] === 'Dust02' && joints[12]?.[0] === 'Dust01'
     ? [-1,0,0,0,0,0,0,2,0,0,0,3,4,7,0]
     : id === 'ual0303' && joints[4]?.[1] === 0
@@ -1276,7 +1296,7 @@ function linkedLayout({ path, detail, joints, scale }) {
   for (const [index,[label,parent,rest,frame,local,rotation]] of joints.entries()) {
     if (names?.[index] && !(index === socket && label === 'AttachPoint'))
       check(label === names[index], 'Invalid linked selector')
-    check(parent === (supports.get(index) ?? parents[index]), 'Invalid linked parent')
+    check(parent === (naval ? parents[index] : supports.get(index) ?? parents[index]), 'Invalid linked parent')
     const base = parent < 0 ? [0,0,0] : joints[parent][2]
     const q = parent < 0 ? [1,0,0,0] : joints[parent][3]
     const matrix = inverseBindFrame(base, q)

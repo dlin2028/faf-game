@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -215,6 +215,24 @@ const movementRotations = new Map([
   ]],
 ])
 
+const navalRotations = new Map([
+  ['/units/del0204/del0204_adeath03.sca',[['Left_Exhaust','d68ef7eb9f3a581cafa893b3882ea07ae46934af8a593c1cc16574f0e4d6b424']]],
+  ['/units/drl0204/drl0204_adeath.sca',[['Lug4','88287b9c2b52456bcd7c1d6188876f75ad47325fcddb2612410c15dc37449804']]],
+  ['/units/drl0204/drl0204_adeath01.sca',[['Lug4','e80c44f8534da2aa7c8f09ea2918882e29a5951872c29cb53f56c16a9870971d']]],
+  ['/units/drl0204/drl0204_adeath02.sca',[['Lug4','1aeb5df997c30d644effad2b855787cff4f4f56d0d4df288fc27ebafe0646570']]],
+  ['/units/uas0202/uas0202_adeath01.sca',[['UAS0202','d40e239169c8e2ed5afdd1b995662a7b4fd7b6242afc1f13541c3f3a0147119d']]],
+  ['/units/uas0202/uas0202_adeath03.sca',[['UAS0202','22e7779e7722d15520c0468ffc038cff164f0881548c3d37f17bd6f1a6ec5c6a']]],
+  ['/units/uas0302/uas0302_adeath03.sca',[['UAS0302','4f46adbf59c2798dbd4b4c9c4748ba488d3f2e345764e0a3d5d86aad616c6e99']]],
+  ['/units/urs0201/urs0201_asink02.sca',[['Turret_Cannon','182da0fa17f2680d9bc05f69ff24769ea896935b9d37eff1188e60ba75364a0c']]],
+  ['/units/urs0303/urs0303_asink03.sca',[['URS0303','d1f0d790c6e8bc3271ebc238608153557d5f5c004f6448c08052acbf4ad3ae5b']]],
+  ['/units/xes0102/xes0102_adeath01.sca',[['XES0102','edf178beb68c1bd2c7b5da151147255badabddd1eac60b4094474c23aa0c0673']]],
+  ['/units/xss0201/xss0201_adeath01.sca',[['XSS0201','67757464f1200e175ab2e2d88b502a65faea78968da6b9b17341a61c53e06982']]],
+  ['/units/drl0204/drl0204_afold.sca',[['Lug4','4ff3479e62867c95b2962540dd227943b51e51a71aa660c88e60e677038d4a2b']]],
+  ['/units/drl0204/drl0204_aunfold.sca',[['Lug4','17b4cc5a3433d839e23f54b43b0b01794305784ea769d807c2d133d787297eb6']]],
+  ['/units/uab3202/uab3202_aopen.sca',[['Pivot3','752e4c791e40fd32d1179ee4f846f499b49141e5149a1cd9699cf54daf355e9b']]],
+  ['/units/urb3201/urb3201_aupgrade.sca',[['Lug3','79e49e9cd86c1ecd722e9c316575304b22464b72bc713c8fd03b3d6a536e74f2']]],
+])
+
 export function checkSca(entry, b, edition) {
   check(b.length >= 32 && b.toString('latin1', 0, 4) === 'ANIM', 'SCA signature or short header')
   const u = p => b.readUInt32LE(p)
@@ -232,7 +250,8 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasCrossingControls(edition) && entry.vpath==='/units/xsl0001/xsl0001_awalk.sca' &&
+  const changes = (hasNavalControls(edition) && navalRotations.get(entry.vpath)) ||
+    (hasCrossingControls(edition) && entry.vpath==='/units/xsl0001/xsl0001_awalk.sca' &&
       [['Right_Foot','2200da90c358d969046d734b6e771f0ab2f38fa47e4eed137b25afd382ead13e']]) ||
     (hasHeldControls(edition) && heldRotations.get(entry.vpath)) ||
     (hasMovementControls(edition) && movementRotations.get(entry.vpath)) ||

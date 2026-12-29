@@ -259,3 +259,7 @@ after sim-90. Replace 101 models and 69 existing actions. Keep all paths.
 For [sim-92](sim-92.md#install) apply the [28 changes](sim-92-changes.tsv)
 after sim-91. Replace eight models and 19 existing actions. Add the
 XEL0209 fold action identified by T355.
+
+For [sim-93](sim-93.md#install) apply the [60 changes](sim-93-changes.tsv)
+after sim-92. Replace 15 models and 39 existing actions. Add the
+six observed actions identified by T375.

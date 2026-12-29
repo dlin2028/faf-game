@@ -1,0 +1,6 @@
+case	scope	field	kind	first	last	count	firstReference	firstObserved
+S53	live	state	unequal	19746	24279	4534	fd6df6276f451717	9fe15114209fe731
+S53	live	check	unequal	19750	24250	91	52e1581b955738d52c8f55e1484c1df0	03148abedcf416e24d5aa3580563f155
+S53	reader	state	unequal	19746	24281	4536	fd6df6276f451717	9fe15114209fe731
+S53	reader	state	extra	24282	24283	2	-	3c3a4723881647f2
+S53	reader	check	unequal	19750	24250	91	52e1581b955738d52c8f55e1484c1df0	03148abedcf416e24d5aa3580563f155
