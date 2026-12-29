@@ -4,7 +4,7 @@ import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
 import { commonDifference, compareCase, compareStreams } from './compare.mjs'
 import { lines, table } from './cases.mjs'
-import { activateCrossings } from './crossing-observations.mjs'
+import { activateCrossings, travelSummary } from './crossing-observations.mjs'
 
 const read = p => JSON.parse(readFileSync(p,'utf8'))
 const streams = ['state','checks','views','entries']
@@ -239,5 +239,7 @@ export function report(batch) {
     const total=stages[name] ??= {}
     for(const [key,n] of Object.entries(counts))total[key]=(total[key] ?? 0)+n
   }
+  const travel=travelSummary(trials)
+  if(travel)summary.travel=travel
   return { summary,pairs,trials }
 }

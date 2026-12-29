@@ -106,7 +106,7 @@ function trajectory(job,actor,rows,layerCallbacks=[]) {
       motion || turn ? 'stationary-before-stop' : 'inactive'}
   const start=sample(move[0])
   const outbound=samples.filter(p=>p.t>move[0] && p.t<=replace[0])
-  if(actor.role==='foot') {
+  if(actor.role!=='terrain') {
     const slope=job.field==='slope'
     const crossed=motion && start.x<48 && outbound.find(p=>p.x>48 &&
       (slope ? p.terrain>start.terrain : p.terrain===start.terrain))
@@ -172,6 +172,8 @@ export function inspectCrossings(job,left,right,difference) {
       if(point && id)points[id+'/'+slot]=stats
       else events[stage==='change'||stage==='contact'?key.slice(stage.length+1):key]=stats
       if(key==='clock')stats.observed=base.filter(r=>!r.marker.endsWith('|-|-|-')).length
+      if(key==='clock' && job.subject==='travel')
+        stats.candidateObserved=actual.filter(r=>!r.marker.endsWith('|-|-|-')).length
       let i=0,j=0
       while(i<base.length || j<actual.length) {
         const x=+(base[i]?.tick ?? Infinity), y=+(actual[j]?.tick ?? Infinity)
@@ -210,6 +212,44 @@ export function inspectCrossings(job,left,right,difference) {
   return {owners,crossings,points,alignedStages}
 }
 
+// Count observed outcomes for each side independently of marker alignment.
+// An order alone cannot satisfy an observation, nor can a bounds or slot
+// sample establish contact with the terrain.
+export function travelSummary(trials) {
+  const probes=trials.filter(t=>t.job.subject==='travel' && t.job.probe)
+  if(!probes.length)return
+  const actors=probes.flatMap(t=>t.events.crossings)
+  function count(side) {
+    const bodies=actors.map(a=>a[side]).filter(Boolean)
+    const tally=predicate=>bodies.filter(predicate).length
+    const events=Object.create(null)
+    let contactActors=0, clockActors=0, clockSamples=0
+    for(const a of actors) {
+      let contacts=0
+      for(const [key,stats] of Object.entries(a.events)) {
+        const name=key.split('/')[0]
+        if(callbacks.change.includes(name) || callbacks.contact.includes(name)) {
+          events[name]=(events[name]??0)+stats[side]
+          if(callbacks.contact.includes(name))contacts+=stats[side]
+        }
+      }
+      const clocks=side==='reference'?a.events.clock.observed:a.events.clock.candidateObserved
+      clockSamples+=clocks
+      if(clocks)clockActors++
+      if(contacts)contactActors++
+    }
+    const boundaries=Object.fromEntries(Object.entries(Object.groupBy(bodies,b=>b.boundary))
+      .map(([k,v])=>[k,v.length]))
+    return {observed:bodies.length,unobserved:actors.length-bodies.length,
+      progressed:tally(b=>b.motion),turned:tally(b=>b.turn),movingAtStop:tally(b=>b.movingAtStop),
+      stopped:tally(b=>b.stop==='stopped'),stationaryBeforeStop:tally(b=>b.stop==='stationary-before-stop'),
+      unconfirmedStop:tally(b=>b.stop==='unconfirmed'),inactive:tally(b=>b.stop==='inactive'),
+      boundaries,returned:tally(b=>b.returned),clockActors,clockSamples,contactActors,events}
+  }
+  return {probes:probes.length,actors:actors.length,unique:new Set(actors.map(a=>a.id)).size,
+    reference:count('reference'),candidate:count('candidate')}
+}
+
 export function activateCrossings(job,events,add) {
   for(const a of events.crossings) {
     const actor=job.actors.find(u=>u.id===a.id)
@@ -235,7 +275,7 @@ export function activateCrossings(job,events,add) {
       add(a.id,name==='OnLayerChange'?'terrain':'transition','change',name,a.events[name] ?? null)
     for(const slot of actor.route)
       add(a.id,'attachment','point','sampled slot '+slot,events.points[a.id+'/'+slot] ?? null)
-    const contacts=new Set(actor.role==='foot'?actor.slots.map(s=>'OnAnimCollision/'+s.name):[])
+    const contacts=new Set(actor.role==='foot'?actor.slots.filter(s=>s.watch!==false).map(s=>'OnAnimCollision/'+s.name):[])
     for(const key of Object.keys(a.events))if(callbacks.contact.includes(key.split('/')[0]))contacts.add(key)
     for(const key of contacts)add(a.id,'collision','contact',key,a.events[key] ?? null)
   }

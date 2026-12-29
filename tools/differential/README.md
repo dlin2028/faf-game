@@ -191,3 +191,24 @@ callbacks, with 99 corresponding events and no exact contact matches.
 The XSL0202 left and right selectors first differed at script tick 15.
 Overall, 25,576 of 48,600 sampled slot readings differed. Keep this
 diagnostic evidence separate from the capped live result.
+
+## Travel windows
+
+The [seeded travel suite](../../spec/changes/2026-12-29-travel-windows.md)
+generates paired trials for all 87 eligible ground movers across 24
+groups. Use the same kit, verified manifest and seed for every window.
+The first window contains three groups. Continue with seven each at
+offsets 3, 10 and 17, or omit both window options for a single plan.
+
+```powershell
+node $tool plan @provider --family travel --seed 3840 --offset 0 --batches 3 --out C:/lab/travel-0
+node --test tests/differential-travel.test.mjs
+```
+
+Follow the same reference, run and compare procedure for each window.
+Keep a single lane from a failing probe by passing its report, complete
+case ID and actor to the [reduction command](../../spec/changes/2026-12-29-travel-windows.md#reproduction).
+The new pair has to reproduce the failure on its own before it can
+serve as a smaller regression case. Inspect each side's travel totals
+as well as the ordered comparison. A sampled point above ground can
+have a valid clock throughout the walk and never produce a contact.

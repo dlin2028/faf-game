@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-function inputs(file,trial=347) {
-  const url = new URL('../../spec/reference/fixtures/T'+trial+'/'+file+'.tsv', import.meta.url)
+export function inputs(file,trial=347) {
+  const base=trial==='v2' ? 'v2/attachments/' : 'reference/fixtures/T'+trial+'/'
+  const url = new URL('../../spec/'+base+file+'.tsv', import.meta.url)
   const [header,...rows] = readFileSync(url,'utf8').trimEnd().split(/\r?\n/)
   const keys = header.split('\t')
   return rows.map(line=>{
@@ -109,7 +110,7 @@ local function sample(u,slots)
 end
 `
 
-function script({actors,probe,cap}) {
+export function script({actors,probe,cap}) {
   const spawn=[], samples=[], orders=[]
   for (const [i,a] of actors.entries()) {
     const u='u'+i, id=u+':GetEntityId()'

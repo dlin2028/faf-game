@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
 import { walk } from './walk.mjs'
 import { crossings, crossingCases, beachCases } from './crossings.mjs'
+import { travel } from './travel.mjs'
 import { ride, rideCases } from './ride.mjs'
 import { works, worksCases } from './works.mjs'
 import { arms, armsCases } from './arms.mjs'
@@ -32,7 +33,8 @@ export function generate(options) {
   const { id, kind } = options
   assert.match(id, /^[a-z][a-z0-9-]{0,79}$/)
   assert(Object.hasOwn(generators,kind), 'unknown case kind')
-  const { plan, script } = generators[kind](options)
+  const build=kind==='crossings' && options.subject==='travel' ? travel : generators[kind]
+  const { plan, script } = build(options)
   return { job: { id, ...plan, digest: sha256(script) }, script }
 }
 

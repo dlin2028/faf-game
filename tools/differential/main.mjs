@@ -12,6 +12,7 @@ import { auditInstallation } from './coverage.mjs'
 import { operationCoverage, workRoots } from './batches.mjs'
 import { planInjury } from './injury-plan.mjs'
 import { planFire, reduceFire } from './fire-plan.mjs'
+import { planTravel, reduceTravel } from './travel.mjs'
 import { mutation, sensitivity } from './sensitivity.mjs'
 
 const save = (p,data) => writeFileSync(p,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
@@ -22,14 +23,15 @@ const options = Object.fromEntries(strings.map(key=>[key,{type:'string'}]))
 options.work.multiple = true
 const { values, positionals } = parseArgs({ options, allowPositionals:true })
 const [mode,...dirs] = positionals
-const rosterPlan = mode==='plan' && ['injury','fire'].includes(values.family) && values.seed!==undefined
+const rosterPlan = mode==='plan' && ['injury','fire','travel'].includes(values.family) && values.seed!==undefined
+if(values.family==='travel')assert(rosterPlan,'travel requires --seed')
 if (values.actor!==undefined && mode!=='mutate')
-  assert(mode==='plan' && values.feedback && values.reduce,'use --actor with mutate or a firing case in --feedback and --reduce')
+  assert(mode==='plan' && values.feedback && values.reduce,'use --actor with mutate or a firing or travel case in --feedback and --reduce')
 if (values.offset!==undefined || values.batches!==undefined)
-  assert(rosterPlan,'use --offset and --batches on a seeded injury or fire plan')
+  assert(rosterPlan,'use --offset and --batches on a seeded injury, fire or travel plan')
 if (values.family !== undefined) {
   assert(mode==='plan' && !values.feedback && !values.reduce && (rosterPlan || values.seed===undefined),
-    'use --family on a fixed plan, or --family injury or fire with a roster seed')
+    'use --family on a fixed plan, or --family injury, fire or travel with a roster seed')
 }
 function required(key) {
   assert(values[key],'missing --'+key)
@@ -68,7 +70,7 @@ if (rosterPlan) {
     assert(/^\d+$/.test(values[key]),'integer required for --'+key)
     return Number(values[key])
   }
-  const select=values.family==='injury'?planInjury:planFire
+  const select={injury:planInjury,fire:planFire,travel:planTravel}[values.family]
   const {cases,selection}=select(auditInstallation(kit,pin,[]),pin,number('seed'),{
     offset:number('offset'),batches:number('batches')
   })
@@ -81,9 +83,10 @@ if (rosterPlan) {
   assert(!values.reduce || !values.seed)
   const prior = values.reduce && previous.find(t=>t.job.id===values.reduce)
   if (values.reduce) assert(prior,'unknown trial')
-  if (values.actor!==undefined) assert.equal(prior.job.kind,'fire')
+  if (values.actor!==undefined) assert(prior.job.kind==='fire' || prior.job.subject==='travel')
   const tasks = values.family !== undefined ? familyCases(values.family) :
-    values.reduce ? (prior.job.kind==='fire' ? reduceFire(prior,required('actor')) : reduceWalk(prior)) :
+    values.reduce ? (prior.job.kind==='fire' ? reduceFire(prior,required('actor')) :
+      prior.job.subject==='travel' ? reduceTravel(prior,required('actor')) : reduceWalk(prior)) :
     values.seed ? guide(Number(values.seed),previous) : standard
   writeCases(root('out'),tasks)
   console.log(tasks.length+' cases generated')
