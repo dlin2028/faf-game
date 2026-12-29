@@ -61,6 +61,7 @@ const approved = [
   ['4629d82d5fdd86daa9b08529e90f7806a15c4581c6a786681b8753600ce928bb', 'sim-86', 'Historical'],
   ['6bd937187a3d4738f2fdfae6bc00e4729d8bb4f4c15cf759f24384f48a100373', 'sim-87', 'Historical'],
   ['597a89661da6a451b158e2a4174b3e06142ac20d3d8eb83b6c97c013c93ecf51', 'sim-88', 'Historical'],
+  ['3e9605f6be3bc74a934a5882b8721b1c219c3c7091702c38d42e1660618f9731', 'sim-89', 'Historical'],
   ['dea6fd767e272f7f65cb24bf8c42b22d7e9b0a4cfa9e8a8a417168e47b66f762', 'sim-32', 'Local'],
   ['536160dab74c554ba297f36d914e0db15d901ae7cfbe029cc446ddf74ff265bf', 'sim-33', 'Local'],
   ['b1036838e225d6d5c368956e1911e45e4a8a16685f17d6db368839a54b120d97', 'sim-34', 'Local'],
@@ -118,6 +119,7 @@ const approved = [
   ['5d576f85ee944f17968c5e8dbe2a2f839022420ae7c6b86daa5baea468661b44', 'sim-86', 'Local'],
   ['0288278add9db19589907996444707011d809611ef677c288b9500abcc6b4da2', 'sim-87', 'Local'],
   ['0d55b855c662a31dd34cdc8768416335eb7825df5b7085955d00238ca53d645c', 'sim-88', 'Local'],
+  ['bddaf5252267091647fd3e0f4367ca27e064d6e1e289f7f2af2d2eb6dc7774ab', 'sim-89', 'Local'],
   ['26fd00a99de5f0761ea61b5fb1ee3f777e4636a1019184e6a7d2129ad6c8b791', 'sim-34', 'Native negotiation'],
   ['742a8e7ed09c4f41cc271dba2e8b526a9ef99f4ca265deb2dd5e9bf6e45f66ad', 'sim-36', 'Native negotiation'],
   ['1aba6a648ca1a2579af08304deb02e79b7365ece8e6138bcb4bcd681e6e78596', 'sim-37', 'Native negotiation'],
@@ -171,7 +173,8 @@ const approved = [
   ['bc8faa014baf34317baab4166e88464bfb1e59ffcde720cbc49cc804dbf7c877', 'sim-85', 'Native negotiation'],
   ['4593f62d623272a2d7d748f5d367de23dfb1a305c4e099e237dec4c8df10d3f9', 'sim-86', 'Native negotiation'],
   ['9b12b04cf5ce63eafc974b20b139e2ea6f362bea02bc043b93b934c68f0521bb', 'sim-87', 'Native negotiation'],
-  ['585bb197204816531ca304c08c2e16058a8e37d95900f75d7b0171080ad0d0c8', 'sim-88', 'Native negotiation']
+  ['585bb197204816531ca304c08c2e16058a8e37d95900f75d7b0171080ad0d0c8', 'sim-88', 'Native negotiation'],
+  ['4b838c9963f98b6475823cbc07fe70332d73a8c645a52c209e918eb198dd6c00', 'sim-89', 'Native negotiation']
 ]
 const producers = new Set(['local','skirmish','lan','native-peer'])
 export const usage = 'Usage  node tools/compare-replay.mjs local|skirmish|lan|native-peer GAME.scfareplay FIRST SECOND NEW_FOLDER'

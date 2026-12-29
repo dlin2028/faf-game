@@ -1,0 +1,4 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uel0001/uel0001_lod0.scm	/units/uel0001/uel0001_a001.sca	10	5	3dd70a3d	3ffcc514 bfd48590 be0c6ec8 3f800000 b605ddea b687ffe0 b3bbc1a0	Left_Arm_B02	construction	68b1735a8bca8b3980849820ca021d519fb94f586aa97a2b176b65c26505c76f
+/units/uel0001/uel0001_lod0.scm	/units/uel0001/uel0001_a001.sca	15	10	3dd70a3d	3fb8dba0 c0632de0 bdd34d27 3f800000 00000000 00000000 00000000	Left_Arm_Barrel	construction	72b44a4c77652fcbec17d38b3c8422796e7b1885f098aca96b33f98a8ceb22b4
+/units/uel0001/uel0001_lod0.scm	/units/uel0001/uel0001_a001.sca	25	15	3dd70a3d	3b690000 bb3b9000 410b05bc 3f7fffff 34800000 396dc001 ae263fb0	Left_Arm_Muzzle	construction	3b053a6b2234248d63cdef2e1bb8bdcf9c4ffe5d7447b44f34a6e680a9d09eee

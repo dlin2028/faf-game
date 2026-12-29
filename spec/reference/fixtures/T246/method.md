@@ -71,7 +71,7 @@ comparison between current readers. Neither agreement class
 certifies a historical writer or an unmodified peer.
 
 [Sim-85](sim-85.tsv) is the baseline. [Sim-86](sim-86.tsv),
-[sim-87](sim-87.tsv) and [sim-88](sim-88.tsv) repeat the full set.
+[sim-87](sim-87.tsv), [sim-88](sim-88.tsv) and [sim-89](sim-89.tsv) repeat the full set.
 Use the ordinary runs here. Keep all
 probe overlays, edited prefixes and instrumented runs out of
 those comparisons.
@@ -83,7 +83,7 @@ the reader's final player table. This table is empty until game end.
 The `sameEvents` column compares the full sequence even when the
 player table is empty. Use the separate event counts for
 [sim-85](events-85.tsv), [sim-86](events-86.tsv),
-[sim-87](events-87.tsv) and [sim-88](events-88.tsv) to check
+[sim-87](events-87.tsv), [sim-88](events-88.tsv) and [sim-89](events-89.tsv) to check
 individual armies in games that run out of input. In each arm
 keep the last event per army index. Count distinct reference
 and observed armies, extra observed indices, equal results for

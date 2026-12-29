@@ -53,7 +53,7 @@ function rearPivot(path, bones, count) {
 
 export function writeSCM(design, { vertices, indices, skin }, count) {
   const { bones, path, linked } = design
-  if (linked) checkFrames(design, count)
+  if (linked) checkFrames(design, count, true)
   const silo = linked && ['uab2305','ueb2305','urb2305','xsb2305'].includes(design.id)
   const firing = linked && ['uab2108','ueb2108','urb2108','xsb2108','ueb2301','ueb2304','ual0101','ual0103'].includes(design.id)
   const reserved = linked && (silo || firing || Object.hasOwn(batteries,design.id)) &&

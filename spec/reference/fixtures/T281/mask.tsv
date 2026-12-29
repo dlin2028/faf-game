@@ -1,0 +1,6 @@
+id	action	slot	selector	parent	berth6Selector	berth6Parent	restExact	referenceTrack	berth6Track	frames	seconds
+url0107	/units/url0107/url0107_afold01.sca	0	URL0107	-1	URL0107	-1	1	0	0	51	3fd55555
+url0107	/units/url0107/url0107_afold01.sca	5	Torso	0	Torso	0	1	5	-1	51	3fd55555
+url0107	/units/url0107/url0107_afold01.sca	10	Turret_Barrel	5	Turret_Barrel	5	1	10	-1	51	3fd55555
+url0107	/units/url0107/url0107_afold01.sca	12	Turret_Muzzle_01	10	Turret_Muzzle_01	10	1	-1	-1	51	3fd55555
+url0107	/units/url0107/url0107_afold01.sca	13	Turret_Muzzle_02	10	Turret_Muzzle_02	10	1	-1	-1	51	3fd55555

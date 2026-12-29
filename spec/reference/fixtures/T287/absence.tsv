@@ -1,0 +1,7 @@
+id	ordinal	selector	cases	evidence	role
+ues0201	0	UES0202	4	T15	target-miss
+ues0401	3	Attachpoint09	1	T15	target-miss
+urb0303	1	B29	1	T15	target-miss
+xsl0001	0	Head	44	T14,T15	target-miss
+ueb4202	-	Floatation	35	T02,T03,T06,T16	test-miss
+ueb4301	-	Floatation	10	T03,T06,T16	test-miss

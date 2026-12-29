@@ -272,6 +272,42 @@ exact. The remaining differences require separate checks against
 actual reads, including activation and phase. The table measures
 the available paths independently of the ordinary replay score.
 
+### Numeric death effects and target ordinals
+
+[Sim-89](../reproduction/sim-89.md) applies the [waterline and
+target observations](../reference/fixtures/T278/method.md).
+It compares all 675 declarations, including the 176 IDs
+with an identified waterline route. A route can be eligible
+without a live death. Of the 174 resolved model and scale
+pairs in this subset, 122 had a T246 read.
+
+| Check | Sim-88 | Sim-89 |
+| --- | ---: | ---: |
+| Exact scaled frames of 7,212 | 5,347 | 5,776 |
+| Exact direct parents | 6,585 | 6,709 |
+| Exact paths including ancestors | 5,347 | 5,776 |
+| First mismatch in a local frame | 1,602 | 1,227 |
+| First mismatch in a parent | 225 | 171 |
+| Unavailable paths | 38 | 38 |
+| Distinct first mismatches | 866 | 596 |
+| Exact paths of 5,274 declarations | 3,656 | 3,989 |
+| Exact paths of 5,034 grouped queries | 3,905 | 4,068 |
+| Exact bound channels of 13,012 | 4,800 | 4,910 |
+| Unbound on both sides | 2,940 | 2,940 |
+| Omitted channels | 3,940 | 3,840 |
+| Different channels | 1,311 | 1,301 |
+| Additional channels | 21 | 21 |
+
+The [T285 pins](attachments/mixed-89.tsv) resolve the six
+previously unknown comparisons on changed paths. No previous
+exact request regressed. The [T287 target set](../reference/fixtures/T287/coverage.tsv)
+now has 282 exact ordinals of 291, including UEB4202.
+Four names are absent on both sides. The [five remaining
+differences](../reference/fixtures/T287/priority.tsv) affect
+three units. None has been linked to a failing shot.
+The count covers rest frames. The wheel and upgrade paths
+still need observations during an actual target read.
+
 ## Provenance
 
 The review used the [pinned engine and inputs](../reference/runtime-inputs.tsv),

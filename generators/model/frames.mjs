@@ -1,4 +1,4 @@
-import { boardingLayout, contactLayout, hasBoardingModel, hasContactModel } from './contact-actions.mjs'
+import { boardingLayout, contactLayout, contactPoints, hasBoardingModel, hasContactModel } from './contact-actions.mjs'
 import { impactLayout } from './impact-frames.mjs'
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
 import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
@@ -369,7 +369,54 @@ export function attachments(design, edition = 'sim-38') {
 
 const same = (a,b) => Array.isArray(a) && a.length === b.length && b.every((v,i) => a[i] === v)
 
-export function checkFrames({ id, path, bones, edition, dims }, count) {
+// Keep the independent surface and its validation separate from the
+// numeric contacts. These corrections also affect otherwise unnamed slots.
+export function attachEffects(record,edition) {
+  const source = record.design
+  if (!source || record.lod!==0) return record
+  const points = contactPoints(source.id,edition)
+  if (!points) return record
+  const bones = placeContacts(source.bones,points)
+  return { ...record, design:{ ...source, bones, artwork:source, linked:true, edition } }
+}
+
+function placeContacts(original,points) {
+  const bones = [], names = new Set()
+  let next = 0
+  for (const [i,source] of original.entries()) {
+    const p = points[next]?.[0]===i ? points[next++] : null
+    const [,parent,name,local,rotation] = p ??
+      [i,source.parent,source.name,source.local,source.rotation ?? identity.slice()]
+    if (source.i!==i || parent>=i || parent < -1 || (parent===-1)!==(i===0) ||
+        (name!==source.name && source.name!=='Lug'+i) || names.has(name))
+      throw Error('Invalid numeric contact at '+i)
+    names.add(name)
+    bones.push({ ...source, parent, name, local, rotation, ...frame(bones[parent],local,rotation) })
+  }
+  if (next!==points.length) throw Error('Numeric contact outside model')
+  return bones
+}
+
+export function checkFrames(design,count,output=false) {
+  const { id, path, bones, edition, artwork } = design
+  const points = contactPoints(id,edition)
+  if (!points || (!output && !artwork)) return checkDesign(design,count)
+  if (!artwork || artwork.id!==id || artwork.path!==path || artwork.bones.length!==count ||
+      artwork.edition!==undefined && artwork.edition!==edition || path!==modelPath(id) ||
+      !same(design.dims,artwork.dims) || bones.length!==count)
+    throw Error('Unexpected numeric contact layout on '+id)
+  if (artwork.linked) checkDesign(artwork,count)
+  const expected = placeContacts(artwork.bones,points)
+  for (const [i,b] of bones.entries()) {
+    const e = expected[i]
+    if (b.i!==i || b.name!==e.name || b.parent!==e.parent || b.aft ||
+        !same(b.local,e.local) || !same(b.rotation,e.rotation) ||
+        !same(b.rest,e.rest) || !same(b.restRotation,e.restRotation))
+      throw Error('Incorrect numeric contact on '+id+' at '+i)
+  }
+}
+
+function checkDesign({ id, path, bones, edition, dims }, count) {
   const parents = definition(id,edition)?.[1]
   if (!parents || path !== modelPath(id) || count !== parents.length || bones.length !== count)
     throw Error('Unapproved attachment layout')

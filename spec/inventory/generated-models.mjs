@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -101,12 +101,13 @@ export function checkScm(entry, b, edition) {
   }
   const markers = modelMarkers(entry, edition)
   const parentOf = i => b.readInt32LE(B + 108*i + 96)
-  for (const { index, parent, ancestor } of markers) {
+  for (const { index, parent, ancestor, child } of markers) {
+    if (child !== undefined) check(child<T && parentOf(child)===index, 'Invalid creation child '+child)
     check(parentOf(index) === parent && parentOf(parent) === ancestor, `creation parent at slot ${index}`)
   }
   const poses = []
   for (let i = 0; i < T; i++) {
-    if (markers.length) check(!markers.some(m => m.index === parentOf(i)), `creation marker has child ${i}`)
+    if (markers.length) check(!markers.some(m => m.index === parentOf(i) && m.child !== i), `creation marker has child ${i}`)
     poses.push(bone(b, B + 108*i, i, offsets[i], poses))
   }
   for (let p = V; p < V + 68*N; p += 68) {
@@ -135,6 +136,26 @@ const sinkingRoots = new Map([
   ['/units/xss0103/xss0103_adeath02.sca', ['XSS0103','6b529bafd77e46eb3a47c156da957cf6d7f1981151d82751b7203b1c11cde0c6']],
 ])
 
+// Only relax the sign check on individually verified signed paths.
+const effectRotations = new Map([
+  ['/units/uas0102/uas0102_adeath03.sca', [
+    ['UAS0102','17b57bf390ea0d5dc01f3521372331565ec654a49a4414e27cc98dd42658f176'],
+  ]],
+  ['/units/xss0201/xss0201_adeath03.sca', [
+    ['Back_Turret','80876f07be23c140d22d098934be96391e24193e3cd035479d128217d827f5f2'],
+  ]],
+  ['/units/xss0202/xss0202_adeath02.sca', [
+    ['XSS0202','0f489af96b336ceb8d1ed4f12c3ddbc116b86153bd964f225728fb290a7818bb'],
+    ['Lug8','c8f7e74fa51d581b2a9bdcba14644c40b4dc024ae15e321a3631f767860e2f1e'],
+    ['Lug9','6013ef5f1700d88c6c2f9c17e4f3e32f110f9859acf6ec917793997d436005a4'],
+  ]],
+  ['/units/xss0202/xss0202_adeath03.sca', [
+    ['XSS0202','74be602355632cb4734b89fa48b3f80da3159f5020b609b0c15460fa01103e64'],
+    ['Lug8','ac76054620789baed83b82e4784d81723f15f987571e0b71a7bc596a098f8180'],
+    ['Lug9','6fe8965566df35eda1db672e47d69b3a6ef38abf099857728a33c2c660008fe1'],
+  ]],
+])
+
 export function checkSca(entry, b, edition) {
   check(b.length >= 32 && b.toString('latin1', 0, 4) === 'ANIM', 'SCA signature or short header')
   const u = p => b.readUInt32LE(p)
@@ -151,13 +172,16 @@ export function checkSca(entry, b, edition) {
   const { names } = readNames(b, start, A, T)
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
-  const track = signed ? names.indexOf(signed[0]) : -1
-  if (signed) {
+  const approved = new Set()
+  const changes = hasWaterlineControls(edition) && effectRotations.get(entry.vpath)
+  for (const [name,pin] of (changes || (signed ? [signed] : []))) {
+    const track = names.indexOf(name)
     check(track >= 0, 'missing signed rotation track')
     const digest = createHash('sha256')
     for (let p = A + 36 + track*28; p < end; p += stride)
       digest.update(b.subarray(p,p+28))
-    check(digest.digest('hex') === signed[1], 'signed rotation channel mismatch')
+    check(digest.digest('hex') === pin, 'signed rotation channel mismatch')
+    approved.add(track)
   }
   const identity = [0, 0, 0, 1, 0, 0, 0]
   check(identity.every((v, i) => b.readFloatLE(A + 4*i) === v), 'initial transform')
@@ -168,7 +192,7 @@ export function checkSca(entry, b, edition) {
       const key = p + 8 + 28*t
       finite(b, key, 7)
       const q = rotation(b, key + 12)
-      if (t !== track && previous[t] && dot(previous[t], q) < -1e-6) throw new Error(`rotation sign at byte ${key + 12}`)
+      if (!approved.has(t) && previous[t] && dot(previous[t], q) < -1e-6) throw new Error(`rotation sign at byte ${key + 12}`)
       previous[t] = q
     }
   }

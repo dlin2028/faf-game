@@ -1,0 +1,13 @@
+id	action	slot	selector	parent	berth6Selector	berth6Parent	restExact	referenceTrack	berth6Track	frames	seconds
+uas0102	/units/uas0102/uas0102_adeath03.sca	0	UAS0102	-1	UAS0102	-1	1	0	0	801	41d55555
+uas0102	/units/uas0102/uas0102_adeath03.sca	1	Turret	0	Turret	0	1	1	-1	801	41d55555
+uas0102	/units/uas0102/uas0102_adeath03.sca	2	Turret_Barrel	1	Turret_Barrel	1	1	2	-1	801	41d55555
+uas0102	/units/uas0102/uas0102_adeath03.sca	3	Exhaust02	0	Lug3	0	0	3	-1	801	41d55555
+uas0102	/units/uas0102/uas0102_adeath03.sca	4	Exhaust01	0	Lug4	0	0	4	-1	801	41d55555
+uas0102	/units/uas0102/uas0102_adeath03.sca	5	Turret_Muzzle01	2	Turret_Muzzle01	2	1	5	-1	801	41d55555
+uas0203	/units/uas0203/uas0203_adeath01.sca	0	UAS0203	-1	UAS0203	-1	1	0	0	600	419fbbbc
+uas0203	/units/uas0203/uas0203_adeath01.sca	1	muzzle_01	0	muzzle_01	0	1	1	-1	600	419fbbbc
+uas0203	/units/uas0203/uas0203_adeath01.sca	2	Muzzle_02	0	Muzzle_02	0	1	2	-1	600	419fbbbc
+uas0203	/units/uas0203/uas0203_adeath01.sca	3	Exhaust_01	0	Exhaust_01	0	1	3	-1	600	419fbbbc
+uas0203	/units/uas0203/uas0203_adeath01.sca	4	Exhaust_02	0	Exhaust_02	0	1	4	-1	600	419fbbbc
+uas0203	/units/uas0203/uas0203_adeath01.sca	5	upper_target	0	upper_target	0	1	-1	-1	600	419fbbbc

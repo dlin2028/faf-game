@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 
 function table(name) {
   const file = new URL('../../spec/v2/attachments/'+name+'.tsv',import.meta.url)
@@ -148,10 +148,10 @@ const independent = {
   xsb5202:19, xsl0307:2, xsl0309:9
 }
 
-function boarding() {
+function boarding(plan='boarding-anchors') {
   const controls = Object.groupBy(table('controls'), r=>r.key)
   const units = new Map(table('roster').map(u=>[u.id,u]))
-  const grouped = Map.groupBy(table('boarding-anchors'),r=>r.id)
+  const grouped = Map.groupBy(table(plan),r=>r.id)
   const result = new Map()
   for (const [id,rows] of grouped) {
     const path = '/units/'+id+'/'+id+'_lod0.scm'
@@ -215,7 +215,7 @@ const renameSocket = new Map([
 let layers
 export function boardingAction(record,edition) {
   if (!record.motion || !hasBoardingActions(edition)) return record
-  const {path,frames,duration,motion} = record
+  const {path,motion} = record
   const previous = renameSocket.get(path)
   if (previous) {
     if (motion.filter(x=>x.name===previous).length!==1 || motion.some(x=>x.name==='AttachPoint'))
@@ -223,12 +223,30 @@ export function boardingAction(record,edition) {
     return {...record,motion:motion.map(x=>x.name===previous ? {...x,name:'AttachPoint'} : x)}
   }
   layers ??= motions('boarding-motion','boarding-values')
-  const change = layers.get(path)
+  return reviseMotion(record,layers.get(path))
+}
+
+function reviseMotion(record,change) {
   if (!change) return record
+  const {path,frames,duration,motion} = record
   if (frames!==change.frames || duration!==change.seconds)
     throw Error('Unexpected attachment playback on '+path)
   const byName = new Map(motion.map(track=>[track.name,track]))
   if (byName.size!==motion.length) throw Error('Ambiguous track on '+path)
   for (const track of change.motion) byName.set(track.name,track)
   return {...record,motion:[...byName.values()]}
+}
+
+let corrections
+export function contactPoints(id,edition) {
+  if (!hasWaterlineControls(edition)) return
+  corrections ??= boarding('waterline-anchors')
+  return corrections.get(id)
+}
+
+let effects
+export function waterlineAction(record,edition) {
+  if (!record.motion || !hasWaterlineControls(edition)) return record
+  effects ??= motions('waterline-motion','waterline-values')
+  return reviseMotion(record,effects.get(record.path))
 }

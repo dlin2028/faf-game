@@ -1,0 +1,2 @@
+case	observed	advances	states	checks	originalSHA256	prefixSHA256	bytes	records	entries	matchedThrough	eofTailDifferences
+A45	11686	11687	11690	234	0b5e4c3ec12be4480c0141c5ebf7988da7e4a2cadaec8de15b228c83ed13c188	1b25e3f0b80386f97f7804c458383d1de7aaec4a2e99173f1ed3bd860076e1c1	90253	11922	1540	11687	11688,11689

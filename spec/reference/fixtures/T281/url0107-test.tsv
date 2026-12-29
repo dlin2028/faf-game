@@ -1,0 +1,11 @@
+variant	unit	order	samples	rootExact	torsoExact	barrelExact	muzzle12Exact	muzzle13Exact	shots	releaseXYZExact
+reference	5242904	W	25	0	0	0	0	0	6	5
+reference	5242904	FW	25	25	25	25	25	25	6	6
+reference	5242904	WF	25	7	20	16	16	16	6	6
+reference	5242904	omit5	25	25	25	25	25	25	6	6
+reference	5242904	omit10	25	25	25	23	23	23	6	5
+berth6	5242904	W	25	0	0	0	0	0	6	6
+berth6	5242904	FW	25	25	25	25	25	25	6	6
+berth6	5242904	WF	25	7	20	16	16	16	6	6
+berth6	5242904	omit5	25	25	25	25	25	25	6	6
+berth6	5242904	omit10	25	25	25	25	25	25	6	6

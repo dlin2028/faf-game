@@ -1,0 +1,4 @@
+id	group	action	slot	track	frames	secondsBits	reference	draft4	referenceSHA256	draft4SHA256	effect	cases
+ueb4202	146	/units/ueb4202/ueb4202_aupgrade.sca	0	UEB4202	91	41100000	rest	omitted	e741ab7df1fc4b5b02ea916068570eeb0740010f02ef372d6bac3f660d57d795	-	repeat-reference-rest	A06,A11,A17,A28,A29,A30,A33,A50
+ueb4202	146	/units/ueb4202/ueb4202_aupgrade.sca	2	Spinner	91	41100000	rest	omitted	e1605c0aceb4040a4edbc15e23c03322f91ebe8faeff1784b68319168b1a3261	-	repeat-reference-rest	A06,A11,A17,A28,A29,A30,A33,A50
+uel0208	159	/units/uel0208/uel0208_awheels.sca	0	UEL0208	51	3fd55555	moving	different	3fe4e2c3fdc03f351887c2c95f16db309e58c39bb7a76f7b62521a1a1ab34747	2440a11da17461aaf61275a5a7e59b99b215a0b58caa58bfa635ea3a65efb849	v2-values	A01,A02,A05,A08,A09,A10,A14,A20,A24,A29,A33,A34,A35,A39,A40,A44,A45,A49,A52
