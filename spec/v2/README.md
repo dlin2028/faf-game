@@ -89,6 +89,13 @@ independent standing plants on their original procedural spacing.
 Apply the [remaining group rules](../changes/2026-12-28-tree-families.md)
 when verifying the full child register.
 
+At [water impact](../changes/2026-12-28-aircraft-impacts.md)
+preserve the root orientation and every selectable numeric
+effect point. A depth test can change the next random draw.
+During [boarding and construction](../changes/2026-12-28-engineer-attachments.md)
+check the seat, passenger, active root and tool separately.
+Preserve constant bindings on paused actions.
+
 ## Maps
 
 Resolve revision, dimensions, elevation and surface grids, water,

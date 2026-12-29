@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { isAbsolute, join } from 'node:path'
 import { compile } from '../spec/inventory/catalog.mjs'
-import { hasExtendedWalk, hasWaterline, meshTables, clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
+import { hasImpactFrames, hasExtendedWalk, hasWaterline, meshTables, clipTables, hasCreationBindings, hasWalkingSupports, hasSupportArms, hasHeavyMounts, hasLineMounts, hasCybranLegs, hasPassengerFolds, hasMovingPassengers, hasTransportHooks, hasAirTransports, hasEngineerArm, profile } from '../spec/inventory/edition.mjs'
 import { creationSlots } from '../spec/inventory/creation.mjs'
 import { attachments, controlFrames, hasCommanderFrames, usesEscorts } from './model/frames.mjs'
 import { activates, activationMotion, keepsPanel } from './model/activation.mjs'
@@ -285,6 +285,8 @@ export function* designs(reference, edition = 'sim-32') {
     if (firing && path === '/units/uea0107/uea0107_atakeoff01.sca')
       motion = escorts ? landing(attachments(launchControls(design), edition), frames)
         : [heldOrigin('uea0107', frames), ...motion]
+    if (hasImpactFrames(edition) && path === '/units/ual0105/ual0105_aopen01.sca')
+      motion = [heldOrigin('ual0105', frames, edition), ...motion]
     if (firing && path === '/units/uel0105/uel0105_aopen.sca')
       motion = [heldOrigin('uel0105', frames), ...motion]
     if (firing && path.startsWith('/units/ura0104/ura0104_')) {

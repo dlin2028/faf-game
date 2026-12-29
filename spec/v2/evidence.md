@@ -155,6 +155,14 @@ through the listed selector. XAB1401 accounts for the only
 remaining numeric difference in ten checks. Its death event
 requested an entity-relative offset.
 
+The [aircraft and engineer checks](../reproduction/sim-86.md)
+cover 263 signed position and direction pairs. The root of
+the sinking object, the selected effect point and a paused
+passenger action each have an observed simulation effect.
+The [AI comparison](../reference/fixtures/T246/method.md)
+separates the two readers' agreement from the historical
+writer's checks. All fields in that set are independent maps.
+
 The [current firing audit](weapons.mjs) joins 1,648 launches
 on 171 distinct paths, 170 beam impacts on three paths and
 129 projectile query signatures. They all resolve to matching

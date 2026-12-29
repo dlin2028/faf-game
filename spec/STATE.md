@@ -172,6 +172,10 @@ contacts and matches all 487 tested launch points. A further
 [Sim-85](reproduction/sim-85.md) restores 24 contacts and
 matches 699 of the 701 confirmed named paths. The two
 unresolved selectors have no observed projectile creation.
+[Sim-86](reproduction/sim-86.md) corrects eight aircraft and
+three engineers. [T246](reference/fixtures/T246/method.md)
+compares both providers over 54 long AI recordings on
+independent fields. Historical checks still disagree.
 Use the [declared inputs](reference/runtime-inputs.tsv)
 and [build procedure](reference/assembly.md). A normal launch has
 54 independently designed Atlas and seven Relay maps. No stock

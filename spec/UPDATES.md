@@ -15,6 +15,12 @@ counts actual calls and [T101](reference/fixtures/T101/findings.md)
 isolates one file on A29. [T102](reference/fixtures/T102/findings.md)
 verifies a separate local exchange on sim-33.
 
+[Sim-86](reproduction/sim-86.md) applies the [aircraft water impact](changes/2026-12-28-aircraft-impacts.md)
+and [engineer attachment](changes/2026-12-28-engineer-attachments.md)
+requirements. Compare the same 54 unmodified AI recordings on
+both current readers. Track historical checksum errors and
+unobserved ends separately in [T246](reference/fixtures/T246/method.md).
+
 [Sim-85](reproduction/sim-85.md) applies the [defense and artillery controls](changes/2026-12-28-defenses-and-artillery.md).
 All 257 focused recordings agree. The roster audit covers 1,648
 launches and 170 beam impacts. A further 472 present named

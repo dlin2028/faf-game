@@ -70,9 +70,9 @@ function lift() {
   ]
 }
 
-export function heldOrigin(id, frames) {
-  if (frames !== ({ uea0107: 56, uel0105: 51 })[id]) throw RangeError('Unexpected opening length')
-  return anchor(controlFrames(id), 0)
+export function heldOrigin(id, frames, edition) {
+  if (frames !== ({ uea0107: 56, uel0105: 51, ual0105: 51 })[id]) throw RangeError('Unexpected opening length')
+  return anchor(controlFrames(id,edition), 0)
 }
 
 export function unfold(frames) {

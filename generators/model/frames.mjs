@@ -1,3 +1,4 @@
+import { impactLayout } from './impact-frames.mjs'
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
 import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
 import riotGun from '../../spec/inventory/riotgun.json' with { type:'json' }
@@ -198,7 +199,7 @@ const usesFlightWeapons = edition => edition === 'sim-41' || usesCommanderWeapon
 export const usesEscorts = edition => edition === 'sim-40' || usesFlightWeapons(edition)
 
 function definition(id,edition) {
-  const path = firingPath(id,edition)
+  const path = impactLayout(id,edition) ?? firingPath(id,edition)
   if (path && id === 'xsa0104') {
     const [cargo] = bayLayout(id,edition)
     return [set => {
@@ -281,8 +282,9 @@ export function attachments(design, edition = 'sim-38') {
   const silo = siloLayout(id,edition)
   const shield = shieldLayout(id,edition)
   const firing = firingPath(id,edition)
+  const impact = impactLayout(id,edition)
   if (path !== modelPath(id) ||
-      (!layouts.has(id) && !armed && !walking && !bay && !gun && !silo && !shield && !firing)) return design
+      (!layouts.has(id) && !armed && !walking && !bay && !gun && !silo && !shield && !firing && !impact)) return design
   if (Object.hasOwn(riotGun,id) && !hasExtendedWalk(edition)) return design
   if ((Object.hasOwn(launches,id) || Object.hasOwn(emplacements,id)) && !hasTargetMotion(edition)) return design
   if (Object.hasOwn(vehicles,id) && !hasVehicleMounts(edition)) return design

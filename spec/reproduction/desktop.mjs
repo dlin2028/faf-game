@@ -520,6 +520,12 @@ const providers = new Map([
       'content/units/url0401/url0401_aopen.sca',
     ],
   }],
+  ['sim-86', {
+    parent: 'sim-85', bytes: 2670601049,
+    ledger: 'e990b4ade58bcf7af0f6742d20256dd275552f4e6463e6b2936bf3a51e2a644b',
+    manifest: 'ead609ef776509a09cd1341889cd8e56ec0100e4e83f459d73ecbab7cfda89ed',
+    changes: '81d86edb5d995f22b2c7e3c0a6c7810c536fad6fa7f3a55e6f7cec1a69064520',
+  }],
 ])
 
 export function desktopArguments(values) {
