@@ -1,0 +1,13 @@
+case	index	referenceBeat	referenceArmy	referenceResult	beat	army	result	equal
+S39	0	31721	2	defeat -10	31721	2	defeat -10	1
+S39	1	31721	4	defeat -10	31721	4	defeat -10	1
+S39	2	31773	1	victory 10	31773	1	victory 10	1
+S39	3	31773	3	victory 10	31773	3	victory 10	1
+S51	0	18033	7	defeat -10	18045	7	defeat -10	0
+S51	1	18401	6	defeat -10	18461	6	defeat -10	0
+S51	2	19401	5	defeat -10	19401	5	defeat -10	1
+S51	3	20157	8	defeat -10	22797	8	defeat -10	0
+S51	4	43153	1	defeat -10	24165	1	defeat -10	0
+S51	5	44129	3	defeat -10	24909	3	defeat -10	0
+S51	6	44181	2	victory 10	24961	2	victory 10	0
+S51	7	44181	4	victory 10	24961	4	victory 10	0

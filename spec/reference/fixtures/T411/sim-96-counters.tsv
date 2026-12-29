@@ -1,0 +1,12 @@
+case	army	built	air	land	structures	engineer	tech2	tech3	experimental	transportation	naval	navalKills	navalLost	different
+S05	1	675	88	432	170	112	102	5	0	13	2	0	2	built,land,structures,transportation,naval,navalLost
+S05	2	1100	312	594	217	119	191	109	1	35	6	8	6	built,air,land,structures,engineer,tech2,tech3,transportation,navalKills
+S05	3	476	124	254	91	58	68	2	0	16	19	6	8	built,air,land,structures,engineer,tech2,tech3,transportation,navalKills,navalLost
+S05	4	543	218	203	126	41	18	6	0	8	0	0	0	built,air,land,structures,engineer,tech2
+S05	5	457	86	273	92	35	111	0	0	20	18	3	4	built,air,land,structures,engineer,tech2,naval,navalKills,navalLost
+S05	6	882	261	444	182	84	102	223	1	11	22	14	19	built,air,structures,engineer,tech2,tech3,transportation,naval,navalKills,navalLost
+S05	7	431	155	99	123	59	56	5	0	9	68	15	8	built,air,land,structures,engineer,tech2,transportation,naval,navalKills,navalLost
+S22	1	118	0	91	31	11	0	0	0	0	0	0	0	-
+S22	2	732	161	466	125	64	77	18	0	4	0	0	0	-
+S22	3	396	47	266	102	101	67	39	0	0	0	0	0	-
+S22	4	415	62	281	82	25	26	0	0	3	0	0	0	-

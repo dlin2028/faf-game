@@ -1,0 +1,11 @@
+case	role	exit	scriptFaults	preferences	selector	aiFault	discardedObject	locationLookup	otherFault	otherWarning	other
+S29	server	0	40	1	0	2	24	7	9	25	-
+S29	reader	0	40	1	0	2	24	7	9	25	-
+S05	server	0	226	1	0	7	211	4	11	19	-
+S05	reader	0	226	1	0	7	211	4	11	19	-
+S22	server	0	3	1	0	6	0	1	2	8	-
+S22	reader	0	3	1	0	6	0	1	2	8	-
+S39	server	0	21	1	0	0	20	0	1	17	-
+S39	reader	0	21	1	0	0	20	0	1	15	-
+S51	server	0	193	1	0	1	183	4	6	39	-
+S51	reader	0	193	1	0	1	183	4	6	39	-

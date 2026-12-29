@@ -1,0 +1,11 @@
+case	role	scriptFaults	warnings	preferences	selector	aiFault	discardedObject	locationLookup	otherFault	otherWarning	checksum	missingMesh
+S29	reference	40	68	1	0	2	24	7	9	25	0	0
+S29	baseline	38	179	1	0	9	24	6	8	27	104	0
+S05	reference	226	253	1	0	7	211	4	11	19	0	0
+S05	baseline	225	334	1	0	0	211	4	10	29	79	0
+S22	reference	3	18	1	0	6	0	1	2	8	0	0
+S22	baseline	3	18	1	0	6	0	1	2	8	0	0
+S39	reference	21	37	1	0	0	20	0	1	15	0	0
+S39	baseline	21	37	1	0	0	20	0	1	15	0	0
+S51	reference	193	234	1	0	1	183	4	6	39	0	0
+S51	baseline	157	391	1	0	11	145	6	6	17	205	0

@@ -1,0 +1,5 @@
+variant	capture	actor	model	provider	reads	actionReads
+reference	ordinary	url0306	/units/url0306/url0306_lod0.scm	units.scd	1	0
+reference	prefix	url0306	/units/url0306/url0306_lod0.scm	units.scd	1	0
+sim-96+right51	ordinary	url0306	/units/url0306/url0306_lod0.scm	sim-96/content	1	0
+sim-96+right51	prefix	url0306	/units/url0306/url0306_lod0.scm	sim-96/content	1	0

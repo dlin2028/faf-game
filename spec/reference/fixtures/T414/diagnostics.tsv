@@ -1,0 +1,5 @@
+case	role	exit	scriptFaults	preferences	selector	aiFault	discardedObject	locationLookup	otherFault	otherWarning	other
+S39	server	0	57	1	0	2	54	2	1	21	-
+S39	reader	0	57	1	0	2	54	2	1	21	-
+S51	server	0	817	1	0	1	792	6	19	45	-
+S51	reader	0	817	1	0	1	792	6	19	45	-

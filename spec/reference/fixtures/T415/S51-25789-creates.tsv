@@ -1,0 +1,5 @@
+variant	frame	key	projectile	previousXYZ_WXYZ	currentXYZ_WXYZ
+reference	25789	10100015	debrismisc04	445f8579 4172a1b9 44c34840 bddcf66b 3db1fbac 3f4571e4 3f1f0a32	445f8247 417f9655 44c342a7 be5f6c32 bdc96f00 3f1dd973 3f400124
+reference	25789	10100016	sinker	445f8aff 41712f18 44c34f0a 3f23f34c bef7a092 3e1ebd9e bf137be9	445f8aff 41712f18 44c34f0a 3f23b6d1 bef7b1b5 3e1fdf56 bf13a452
+sim-96+right51	25789	10100015	sinker	445f8aff 41712f18 44c34f0a 3f23f34c bef7a092 3e1ebd9e bf137be9	445f8aff 41712f18 44c34f0a 3f23ea3a bef7af52 3e1f0483 bf137b06
+sim-96+right51	25789	10100016	-	-	-

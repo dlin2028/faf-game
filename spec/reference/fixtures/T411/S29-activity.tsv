@@ -1,0 +1,9 @@
+case	army	team	faction	AI	noRush	radius	offsetX	offsetY	cap	built	air	land	structures	engineer	tech2	tech3	experimental	transportation	naval	navalKills	navalLost	result	beat	same
+S29	1	2	2	adaptivecheat	Off	80	-30	-30	1500	1189	639	312	272	109	215	173	2	15	2	5	0	victory 10	23861	1
+S29	2	3	4	medium	Off	80	35	30	1500	467	97	278	89	53	107	15	0	13	17	6	4	defeat -10	23809	1
+S29	3	2	1	turtle	Off	80	-20	40	375	316	70	125	107	30	67	2	0	8	31	2	30	defeat -10	17401	1
+S29	4	3	3	techcheat	Off	80	25	-45	500	564	172	252	142	42	115	135	2	15	21	0	21	defeat -10	19301	1
+S29	5	2	4	rush	Off	80	35	25	750	440	109	125	128	37	48	1	0	1	92	3	88	defeat -10	19121	1
+S29	6	3	2	adaptive	Off	80	-25	-45	750	636	277	202	150	65	105	14	0	6	24	3	23	defeat -10	22145	1
+S29	7	2	3	tech	Off	80	45	-15	500	536	117	281	138	48	88	17	0	10	18	0	18	defeat -10	17745	1
+S29	8	3	1	easy	Off	80	-55	15	375	334	56	198	64	14	11	0	0	9	22	0	22	defeat -10	19109	1

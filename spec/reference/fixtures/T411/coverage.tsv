@@ -1,0 +1,6 @@
+case	field	seed	seats	water	end	natural	winner	built	naval	states	checks	readerEnd	firstState	changedStates	firstCheck	changedChecks	reports	covered	missing	extra	wrongSource	different	badTiming	strict	boundary	laneDesyncs	resultMatches	sameThroughEnd	nativeSHA256
+S29	SCMP_029	411029	8	1	23891	1	2	4482	227	23892	478	23891	-	0	-	0	478	478	-	-	-	-	-	pass	-	0	8	1	25eb919ff9a6566f9ecf830277bc0a5f40a1c8131ef91099bb6d4e9cb3e20b56
+S05	SCMP_005	411005	7	1	24219	1	2	4743	159	24220	485	24219	-	0	-	0	485	485	-	-	-	-	-	pass	-	0	7	1	0c60ad66e5412dd1d7c0dbb2dde040e04feb0f07358ba0c28892428d6e71ccb3
+S22	SCMP_022	411022	4	0	13547	1	3	1661	0	13548	271	13547	-	0	-	0	272	271	-	13550	-	-	-	Extra live digest or VerifyChecksum	-	0	4	1	15b24349c2d80db4bd40524ac444a85438a257fd57ecd5130b5ae875e2e8e65d
+S39	SCMP_039	411039	4	1	28000	0	-	-	-	28001	561	-	-	0	-	0	560	560	28000	-	-	-	-	Stopped server run or missing stop reason	-	0	0	0	e6db540d22db4b5ef33c2a2bf9587bd1d38c848033b5582a933efa5c43fa7796
+S51	X1MP_011	411051	8	1	28000	0	-	-	-	28001	561	-	-	0	-	0	560	560	28000	-	-	-	-	Stopped server run or missing stop reason	-	0	0	0	4288ad7a21ffea3a7396012ba2bad904abcb65121266194eafe3e59f5dacc275

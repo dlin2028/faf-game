@@ -1,0 +1,4 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/url0402/url0402_lod0.scm	/units/url0402/url0402_aactivate.sca	26	0	3d947ae1	4141525f 4134fade c08a75b7 3f4c2825 be4e2c24 3f0e66e4 3df2c887	Right_Projectile02	projectile-birth	39f2752593776436d61f649ef6281156eebd1f46cfedb57785a26dcb0cf05846
+/units/url0402/url0402_lod0.scm	/units/url0402/url0402_aactivate.sca	28	0	3d947ae1	c13c583d 4134e022 c0890ac7 3f48bec7 be3339b8 bf1425a6 be0f3b18	Left_Projectile02	projectile-birth	96107f44a38185a50336c23c69da91cdf8ba389560c7a6db0cd18f6882f89c64
+/units/url0402/url0402_lod0.scm	/units/url0402/url0402_aactivate.sca	29	0	3d947ae1	c13b68ca 4145c592 c0d3d116 3f250772 be2ee93c bf372041 be55b275	Left_Projectile01	projectile-birth	526809806e41b03923701141d879ad30271595261a581e4150e91a2cdae2c304

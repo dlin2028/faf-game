@@ -1,0 +1,3 @@
+variant	surface	loop	slot	worldY	depth	route	effectOffsetXYZ	baseScale	effectScale	wait	cursor
+reference	17.5	0	2	19.874277114868164	-2.374277114868164	above	3f93b9d2 3fa4238c 3d7e786a	40200000	3fee6e68	3f1eb834	95
+candidate	17.5	0	2	17.467323303222656	0.03267669677734375	shallow	3f93b9d2 3fa4238c 3d7e786a	40200000	3fee6e68	3f5d793a	92

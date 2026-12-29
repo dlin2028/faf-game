@@ -1,0 +1,6 @@
+side	priorStreamIndex0	drawAtBeat1	role	lower	upper	value	evidence
+both	534	20	slot	0	11	8	observed
+both	538	24	scale	0.25	0.5	3ee598da	observed
+reference	539	25	shallow-lifetime	50	200	162	reconstructed
+reference	540	26	wait	0.4	1	3f3f51c2	observed
+right51	541	27	wait	0.4	1	3f32a11e	observed
