@@ -5,6 +5,7 @@ import { sha256 } from '../files.mjs'
 import { commonDifference, compareCase, compareStreams } from './compare.mjs'
 import { lines, table } from './cases.mjs'
 import { activateCrossings, travelSummary } from './crossing-observations.mjs'
+import { activateEnhancement } from './enhancement-observations.mjs'
 
 const read = p => JSON.parse(readFileSync(p,'utf8'))
 const streams = ['state','checks','views','entries']
@@ -32,7 +33,9 @@ export function activation(row) {
     const state = !counts ? 'unobserved' : counts.different ? 'different' : 'matched'
     items.push({id,mechanic,stage,scope,state,case:job.id, ...counts})
   }
-  if (job.kind==='crossings') {
+  if (job.kind==='enhancement') {
+    activateEnhancement(job,events,add)
+  } else if (job.kind==='crossings') {
     activateCrossings(job,events,add)
   } else if (job.kind==='walk') {
     for (const u of job.actors) {

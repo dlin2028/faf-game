@@ -1,0 +1,16 @@
+group	clip	stream	reads	stats	firstAnimationReadOrdinal	result	unequalChannels
+279	/units/urs0302/urs0302_asink01.sca	24221reference	0	1	-	stat-only	34
+279	/units/urs0302/urs0302_asink01.sca	ordinaryReference	0	1	-	stat-only	34
+279	/units/urs0302/urs0302_asink01.sca	ordinaryDraft38	0	1	-	stat-only	34
+279	/units/urs0302/urs0302_asink01.sca	25119reference	0	1	-	stat-only	34
+279	/units/urs0302/urs0302_asink01.sca	25119Draft38	0	1	-	stat-only	34
+280	/units/urs0302/urs0302_asink02.sca	24221reference	0	1	-	stat-only	0
+280	/units/urs0302/urs0302_asink02.sca	ordinaryReference	0	1	-	stat-only	0
+280	/units/urs0302/urs0302_asink02.sca	ordinaryDraft38	0	1	-	stat-only	0
+280	/units/urs0302/urs0302_asink02.sca	25119reference	0	1	-	stat-only	0
+280	/units/urs0302/urs0302_asink02.sca	25119Draft38	0	1	-	stat-only	0
+281	/units/urs0302/urs0302_asink03.sca	24221reference	0	1	-	stat-only	34
+281	/units/urs0302/urs0302_asink03.sca	ordinaryReference	1	2	1915	read	34
+281	/units/urs0302/urs0302_asink03.sca	ordinaryDraft38	1	2	1915	read	34
+281	/units/urs0302/urs0302_asink03.sca	25119reference	1	2	1915	read	34
+281	/units/urs0302/urs0302_asink03.sca	25119Draft38	1	2	1915	read	34

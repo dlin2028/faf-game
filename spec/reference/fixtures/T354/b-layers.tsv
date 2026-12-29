@@ -1,0 +1,17 @@
+group	actor	tick	event	current	previous
+4	xel0209	73	layer	Water	Land
+4	xel0209	235	layer	Land	Water
+4	uel0309	104	layer	Water	Land
+4	uel0309	257	layer	Land	Water
+4	ual0309	104	layer	Water	Land
+4	ual0309	257	layer	Land	Water
+4	xsl0105	104	layer	Water	Land
+4	xsl0105	256	layer	Land	Water
+9	url0309	104	layer	Water	Land
+9	url0309	259	layer	Land	Water
+9	xal0203	61	layer	Water	Land
+9	xal0203	240	layer	Land	Water
+9	uel0105	104	layer	Water	Land
+9	uel0105	256	layer	Land	Water
+9	xsl0203	61	layer	Water	Land
+9	xsl0203	240	layer	Land	Water

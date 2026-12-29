@@ -1,11 +1,23 @@
 # Resume faf-game
 
-Checkpoint on 28 December 2026. **[GOAL.md](GOAL.md) controls scope and
+Checkpoint on 29 December 2026. **[GOAL.md](GOAL.md) controls scope and
 acceptance.** Read this page, [KNOWLEDGE.md](KNOWLEDGE.md) and
 [RESEARCH.md](RESEARCH.md) after it. These pages are for orientation. For implementation, follow the
 reading order in GOAL.md and use the relevant domain references. The [README table](../README.md#project-status)
 is the public release summary. Update that one table when a result
 changes what players can do.
+
+## 29 December · Installed compatibility
+
+[Sim-91](reproduction/sim-91.md) preserves the transport corrections
+in [sim-90](reproduction/sim-90.md) and matches 54 of 54 fresh stock
+recordings with private field mounts. All 54 fresh independent-field
+recordings agree too. The [standalone map inventory](reference/fixtures/T353/findings.md)
+still lacks the 54 stock fields. The live service and replay exchange
+remain unverified. The [systematic tests](reference/fixtures/T357/campaign.md)
+exercise 242 IDs in 108 pairs. All 216 live comparisons agree.
+Thirteen probes differ and only eight comparisons match all tail rows.
+Keep these results separate from the release baseline below.
 
 ## Working baseline
 

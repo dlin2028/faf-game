@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 
 function table(name) {
   const file = new URL('../../spec/v2/attachments/'+name+'.tsv',import.meta.url)
@@ -103,28 +103,51 @@ function sampled(record) {
   return keys
 }
 
-function stockReads(actions) {
+function observedActions(actions,held) {
   const observed = new Set()
-  for (const r of table('movement-access')) {
+  const records = table('movement-access')
+  if (held) records.push(...table('held-access'))
+  for (const r of records) {
     if (actions.get(r.clip)?.group!==r.group || !/^[1-9]\d*$/.test(r.reads) ||
         !/^S\d\d$/.test(r.field) || !/^[0-9a-f]{64}$/.test(r.recordingSHA256))
       throw Error('Unexpected stock action evidence on '+r.clip)
     observed.add(r.clip)
   }
+  if (held) for (const family of ['injury','fire']) {
+    const key = new RegExp('^'+family+'-[0-9]+-[0-9]+-[0-9a-f]{12}-a$')
+    for (const r of table(family+'-access')) {
+      if (actions.get(r.clip)?.group!==r.group || !/^[1-9]\d*$/.test(r.reads) ||
+          !key.test(r.job) || !/^[0-9a-f]{64}$/.test(r.nativeSHA256))
+        throw Error('Unexpected '+family+' action evidence on '+r.clip)
+      observed.add(r.clip)
+    }
+  }
   return observed
 }
 
-function motions(plan='layers',samples='values') {
+function bySlot(rows) {
+  return rows.sort((a,b)=>+a.slot-+b.slot)
+}
+
+function motions(plan='layers',samples='values',held=false) {
   const actions = new Map(table('actions').map(a=>[a.clip,a]))
   const channels = new Map(table('channels').map(c=>[c.group+'/'+c.slot,c.refSha256]))
-  const keys = new Map(table(samples).map(r=>[r.sha256,sampled(r)]))
-  const tracks = Map.groupBy(table(plan), r=>r.clip)
-  const stock = plan==='movement-motion' && stockReads(actions)
+  const values = table(samples)
+  const bindings = table(plan)
+  if (held) {
+    values.push(...table('held-values'))
+    bindings.push(...table('held-motion'))
+  }
+  const keys = new Map(values.map(r=>[r.sha256,sampled(r)]))
+  if (held && keys.size!==values.length) throw Error('Duplicate held motion data')
+  const tracks = Map.groupBy(bindings,r=>r.clip)
+  if (held) for (const rows of tracks.values()) bySlot(rows)
+  const observed = plan==='movement-motion' && observedActions(actions,held)
   const result = new Map()
   for (const [path,rows] of tracks) {
     const action = actions.get(path)
     const frames = +action.frames, seconds = value(action.secondsBits)
-    if ((action.read_in === '-' && !(stock && stock.has(path))) || !(seconds>0) || new Set(rows.map(r=>r.name)).size !== rows.length)
+    if ((action.read_in === '-' && !(observed && observed.has(path))) || !(seconds>0) || new Set(rows.map(r=>r.name)).size !== rows.length)
       throw Error('Invalid action binding on '+path)
     const motion = rows.map(({name,slot,sha256},index)=>{
       const data = keys.get(sha256)
@@ -160,10 +183,13 @@ const independent = {
   xsb5202:19, xsl0307:2, xsl0309:9
 }
 
-function boarding(plan='boarding-anchors') {
+function boarding(plan='boarding-anchors',extra) {
   const controls = Object.groupBy(table('controls'), r=>r.key)
   const units = new Map(table('roster').map(u=>[u.id,u]))
-  const grouped = Map.groupBy(table(plan),r=>r.id)
+  const anchors = table(plan)
+  if (extra) anchors.push(...table(extra))
+  const grouped = Map.groupBy(anchors,r=>r.id)
+  if (extra) for (const rows of grouped.values()) bySlot(rows)
   const result = new Map()
   for (const [id,rows] of grouped) {
     const path = '/units/'+id+'/'+id+'_lod0.scm'
@@ -249,11 +275,14 @@ function reviseMotion(record,change) {
   return {...record,motion:[...byName.values()]}
 }
 
-let corrections, structures
+let corrections, structures, heldStructures
 export function contactPoints(id,edition) {
   if (!hasWaterlineControls(edition)) return
   corrections ??= boarding('waterline-anchors')
-  if (hasMovementControls(edition)) {
+  if (hasHeldControls(edition)) {
+    heldStructures ??= boarding('structure-anchors','held-anchors')
+    if (heldStructures.has(id)) return heldStructures.get(id)
+  } else if (hasMovementControls(edition)) {
     structures ??= boarding('structure-anchors')
     if (structures.has(id)) return structures.get(id)
   }
@@ -305,7 +334,7 @@ export function movementPoints(design,edition) {
   if (names) return {names,anchors:movement.anchors.get(design.id) ?? []}
 }
 
-let movementLayers
+let movementLayers, heldLayers
 export function movementAction(record,edition) {
   if (!hasMovementControls(edition)) return record
   movement ??= movementTables()
@@ -319,6 +348,22 @@ export function movementAction(record,edition) {
     }
     record = {...record,motion}
   }
-  movementLayers ??= motions('movement-motion','movement-values')
-  return reviseMotion(record,movementLayers.get(record.path))
+  if (!hasHeldControls(edition)) {
+    movementLayers ??= motions('movement-motion','movement-values')
+    return reviseMotion(record,movementLayers.get(record.path))
+  }
+  // T336 found no root binding. Keep an inert channel for the positive track count.
+  if (record.path==='/units/xrb0204/xrb0204_aopen.sca') {
+    if (record.motion.length!==1 || record.motion[0].name!=='xrb0204')
+      throw Error('Unexpected XRB0204 open control')
+    return {...record,motion:[{...record.motion[0],name:'NoControl324'}]}
+  }
+  heldLayers ??= motions('movement-motion','movement-values',true)
+  const result = reviseMotion(record,heldLayers.get(record.path))
+  // T337 requires the lower controller to survive on the leg while folded.
+  if (result.path!=='/units/ual0106/ual0106_afold01.sca') return result
+  const motion = result.motion.filter(t=>t.name!=='Lug9')
+  if (motion.length!==8 || result.motion.length!==9)
+    throw Error('Unexpected UAL0106 fold controls')
+  return {...result,motion}
 }

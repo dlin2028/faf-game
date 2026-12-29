@@ -1,0 +1,5 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uel0401/uel0401_lod0.scm	/units/uel0401/uel0401_aactivate.sca	0	-1	3e5c28f6	00000000 409a8f5c 00000000 3f800000 33800000 00000000 00000000	UEL0401	weapon	0e4adee9bdbe7d6449b7814f04aa66bd6afe98ae0765e193647a4d32624e28aa
+/units/uel0401/uel0401_lod0.scm	/units/uel0401/uel0401_aactivate.sca	8	0	3e5c28f6	414e4f17 c020c680 c1017037 3f34f9ec 3c7cbd88 3f34f9ec bc7cbd87	Riot_Gun_Right	weapon	a361d196d0dc1389cbefd5e77f138cc4e58a12da8187e7b3cb753a39613eec39
+/units/uel0401/uel0401_lod0.scm	/units/uel0401/uel0401_aactivate.sca	35	8	3e5c28f6	b2e44ba0 3e8441e9 3f71b200 3f7ff068 bcb2b7de b5204f9d b3575af3	Riot_Gun_Right_Barrel	weapon	42a01f9d391674c97a7e829211a0cbb214ecdfd19bded73e4e72ed693e049536
+/units/uel0401/uel0401_lod0.scm	/units/uel0401/uel0401_aactivate.sca	72	35	3e5c28f6	3c396cc4 3b22ae47 3f93cf86 3f7fed49 35bc2ceb 35ac7db4 bcc3c04d	Riot_Gun_Right_Barrel_Muzzle	weapon	32b4c58d9eeeae9a2f51feee0318c1b6408f99d8325b196e6cbec5d190a8bc2c

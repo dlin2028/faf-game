@@ -172,7 +172,7 @@ function evaluateRest(read) {
 const actions = table('actions')
 const channels = Object.groupBy(table('channels'), r => r.group)
 const mixed = new Map()
-for (const row of [...table('mixed'), ...table('mixed-87'), ...table('mixed-88'), ...table('mixed-89'), ...table('mixed-90')]) {
+for (const row of [...table('mixed'), ...table('mixed-87'), ...table('mixed-88'), ...table('mixed-89'), ...table('mixed-90'), ...table('mixed-91')]) {
   const id = [row.group, row.slot, row.pin].join('/')
   assert(!mixed.has(id), 'Duplicate mixed binding '+id)
   mixed.set(id, row.comparison)

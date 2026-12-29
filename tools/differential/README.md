@@ -37,7 +37,8 @@ bytes before running it.
 
 Generate the [construction and firing](ARMS.md), [sinking](SINK.md)
 [shield and radar](SHIELD.md), [supply interruption](POWER.md) and
-[engineer orders](SERVICE.md) pairs separately. The [seeded damage
+[engineer orders](SERVICE.md) and [commander enhancement](../../spec/changes/2026-12-29-enhancement-operations.md)
+pairs separately. The [seeded damage
 plan](INJURY.md#regenerate-the-roster) also ranks the whole roster.
 Each uses its own reviewed work directory. Use each
 plan with its corresponding `--work` for `reference`, `run` and `compare`.
@@ -50,6 +51,7 @@ node $tool plan --family sink --out C:/lab/sink
 node $tool plan --family shield --out C:/lab/shield
 node $tool plan --family power --out C:/lab/power
 node $tool plan --family service --out C:/lab/service
+node $tool plan --family enhancement --out C:/lab/enhancement
 node $tool plan --family injury --out C:/lab/injury-pilot
 node --test tests/differential*.test.mjs
 ```

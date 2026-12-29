@@ -252,3 +252,6 @@ after sim-88. Replace 72 models and 11 existing actions. Keep all paths.
 
 For [sim-90](sim-90.md#install) apply the [112 changes](sim-90-changes.tsv)
 after sim-89. Replace 46 models and 66 existing actions. Keep all paths.
+
+For [sim-91](sim-91.md#install) apply the [170 changes](sim-91-changes.tsv)
+after sim-90. Replace 101 models and 69 existing actions. Keep all paths.

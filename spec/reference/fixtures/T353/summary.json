@@ -1,0 +1,128 @@
+{
+  "edition": "sim-91",
+  "manifestSHA256": "52b836ec532a0fb1d27e9efe809c751ef845100155155521d87d44c70d18537e",
+  "engine": "3478e1617c8d20e97d5ec1789c58b70ebf759406",
+  "faf": 3840,
+  "files": 6560,
+  "indexSHA256": "cd22341b8f91ed452cfe79313dd4c35f3433a1aa6bf1b09a30711903ef079c43",
+  "rootMounts": [
+    {
+      "provider": "packages/effects.nx2",
+      "entries": 3169,
+      "maps": 0
+    },
+    {
+      "provider": "packages/env.nx2",
+      "entries": 1483,
+      "maps": 0
+    },
+    {
+      "provider": "packages/etc.nx2",
+      "entries": 1,
+      "maps": 0
+    },
+    {
+      "provider": "packages/loc.nx2",
+      "entries": 12,
+      "maps": 0
+    },
+    {
+      "provider": "packages/lua.nx2",
+      "entries": 1487,
+      "maps": 0
+    },
+    {
+      "provider": "packages/meshes.nx2",
+      "entries": 54,
+      "maps": 0
+    },
+    {
+      "provider": "packages/projectiles.nx2",
+      "entries": 629,
+      "maps": 0
+    },
+    {
+      "provider": "packages/textures.nx2",
+      "entries": 3800,
+      "maps": 0
+    },
+    {
+      "provider": "packages/units.nx2",
+      "entries": 1833,
+      "maps": 0
+    },
+    {
+      "provider": "content"
+    }
+  ],
+  "stock": {
+    "fields": {
+      "present": 0,
+      "absent": 54,
+      "unknown": 0
+    },
+    "inputs": {
+      "present": 0,
+      "absent": 216,
+      "unknown": 0
+    },
+    "loose": 0,
+    "roles": {
+      "scenario": {
+        "present": 0,
+        "absent": 54,
+        "unknown": 0
+      },
+      "map": {
+        "present": 0,
+        "absent": 54,
+        "unknown": 0
+      },
+      "save": {
+        "present": 0,
+        "absent": 54,
+        "unknown": 0
+      },
+      "script": {
+        "present": 0,
+        "absent": 54,
+        "unknown": 0
+      }
+    }
+  },
+  "independent": {
+    "fields": {
+      "present": 61,
+      "absent": 0,
+      "unknown": 0
+    },
+    "inputs": {
+      "present": 244,
+      "absent": 0,
+      "unknown": 0
+    },
+    "loose": 244,
+    "roles": {
+      "scenario": {
+        "present": 61,
+        "absent": 0,
+        "unknown": 0
+      },
+      "map": {
+        "present": 61,
+        "absent": 0,
+        "unknown": 0
+      },
+      "save": {
+        "present": 61,
+        "absent": 0,
+        "unknown": 0
+      },
+      "script": {
+        "present": 61,
+        "absent": 0,
+        "unknown": 0
+      }
+    }
+  }
+}

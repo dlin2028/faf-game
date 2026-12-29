@@ -1,0 +1,16 @@
+group	clip	stream	reads	stats	firstAnimationReadOrdinal	result	unequalChannels
+14	/units/drl0204/drl0204_adeath.sca	24221reference	0	1	-	stat-only	19
+14	/units/drl0204/drl0204_adeath.sca	ordinaryReference	2	2	1889	read	19
+14	/units/drl0204/drl0204_adeath.sca	ordinaryDraft38	2	2	1889	read	19
+14	/units/drl0204/drl0204_adeath.sca	25119reference	2	2	1889	read	19
+14	/units/drl0204/drl0204_adeath.sca	25119Draft38	2	2	1889	read	19
+15	/units/drl0204/drl0204_adeath01.sca	24221reference	0	1	-	stat-only	19
+15	/units/drl0204/drl0204_adeath01.sca	ordinaryReference	1	2	1893	read	19
+15	/units/drl0204/drl0204_adeath01.sca	ordinaryDraft38	1	2	1893	read	19
+15	/units/drl0204/drl0204_adeath01.sca	25119reference	1	2	1893	read	19
+15	/units/drl0204/drl0204_adeath01.sca	25119Draft38	1	2	1893	read	19
+16	/units/drl0204/drl0204_adeath02.sca	24221reference	0	1	-	stat-only	18
+16	/units/drl0204/drl0204_adeath02.sca	ordinaryReference	2	2	1892	read	18
+16	/units/drl0204/drl0204_adeath02.sca	ordinaryDraft38	2	2	1892	read	18
+16	/units/drl0204/drl0204_adeath02.sca	25119reference	2	2	1892	read	18
+16	/units/drl0204/drl0204_adeath02.sca	25119Draft38	2	2	1892	read	18

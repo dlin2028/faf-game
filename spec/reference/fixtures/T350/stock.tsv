@@ -1,0 +1,7 @@
+edition	case	field	referenceEnd	replaySHA256	exit	stage	mounts	rows	read	map	open	stat	list	listed	unresolvedOpenRow	namedData	namedMapFiles	allPhysicalPathsKnown	mapStartRow	pathErrorRow	mapAbortRow	stdoutErrorRow	registryRows	stateRows	checkRows
+sim-91	S09	SCMP_009	19095	bee3723170041c03c8c0e4cd9f6560928e19da5e2d6f2057b2564382ea4875b0	4	map-load-failed	11	22712	1	9155	2	8801	12	4741	6	9157	0	0	23	41	42	2	0	0	0
+sim-91	S11	SCMP_011	22155	4291aee4e17789c489f56e5ffd63f9e89d2962f51d42203ce47188ecc51dcbb5	4	map-load-failed	11	22712	1	9155	2	8801	12	4741	7	9157	0	0	23	41	42	2	0	0	0
+sim-91	S29	SCMP_029	26667	2976599f51a88d97bd8340b5b6d2f1bc316e97328f68328a47da2562da7db05f	4	map-load-failed	11	22712	1	9155	2	8801	12	4741	7	9157	0	0	23	41	42	2	0	0	0
+sim-91	S30	SCMP_030	24783	74c5be84a24b1a994049744f55cbbe6b512b150e9c81ce8f74b6433e83aedaee	4	map-load-failed	11	22712	1	9155	2	8801	12	4741	7	9157	0	0	23	41	42	2	0	0	0
+sim-91	S50	X1MP_010	20375	74d6f99b969bce6f3d263f9b69e0767b87887b4809bdacaac4824ab68b06776b	4	map-load-failed	11	22711	1	9155	2	8800	12	4741	6	9157	0	0	23	41	42	2	0	0	0
+sim-91	S52	X1MP_012	24463	2a09a40a9b1aeaa86eb761acb4221b20b8acafc92fc85c75fffa58d4f91962af	4	map-load-failed	11	22712	1	9155	2	8801	12	4741	6	9157	0	0	23	41	42	2	0	0	0

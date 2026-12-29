@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { inspectFire } from './fire-observations.mjs'
 import { inspectCrossings } from './crossing-observations.mjs'
+import { inspectEnhancement } from './enhancement-observations.mjs'
 import { validateInjury, injuryFacts } from './injury-observations.mjs'
 import { validateService } from './service-observations.mjs'
 import { validateShield } from './shield-observations.mjs'
@@ -326,10 +327,12 @@ export function compareEvents(job, left, right) {
   }
   const firing = job.kind==='fire' ? inspectFire(job,left) : null
   const crossings = job.kind==='crossings' ? inspectCrossings(job,left,right,difference) : null
-  const owners = crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const enhanced = job.kind==='enhancement' ? inspectEnhancement(job,left,right,difference) : null
+  const owners = enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   const describe = firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
+  if (enhanced) summary.enhancement=enhanced.enhancement
   if (crossings) Object.assign(summary,{crossings:crossings.crossings,points:crossings.points,alignedStages:crossings.alignedStages})
   if (job.kind==='service') summary.sites = {}
   if (job.kind==='injury') {
@@ -379,6 +382,7 @@ export function compareEvents(job, left, right) {
     summary.different++
     stats.different++
     const delta = { ...difference(job,stage,i,a,b), entity, id, ...probe }
+    if(enhanced)delta.input={item:job.item,order:job.orders.findLast(o=>o[0]<delta.tick) ?? null}
     if (crossings && id) {
       const actor=job.actors.find(u=>u.id===id)
       delta.input={field:job.field,order:actor.orders.findLast(o=>o[0]<delta.tick) ?? null}

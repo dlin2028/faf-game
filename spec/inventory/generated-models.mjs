@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -156,6 +156,27 @@ const effectRotations = new Map([
   ]],
 ])
 
+const heldRotations = new Map([
+  ['/units/uas0102/uas0102_adeath02.sca', [
+    ['UAS0102','0266c23190b4f09342ea1f2edeac123ee19af1be7c75fb9bd408ed8aaa40ea86'],
+  ]],
+  ['/units/uel0106/uel0106_adeath01.sca', [
+    ['Arm_Right_B01','b81c1cec410f6d6c9f76fd05d425792bd0f4ae9cec4a2d7b87ed8dc840c0fa0d'],
+    ['Leg_Left_B03','b7a412537af550a5f3521dd15b6e2581a0b2dbab73f459c17d91b3cef4045934'],
+  ]],
+  ['/units/uel0106/uel0106_adeath02.sca', [
+    ['Lug3','5bc580dc1b87756478935a313438a3dd15ca75755e54cd058c8a39e06110d3a6'],
+    ['Arm_Right_B01','281ed811e2dada99a397cbb273f714e8fc64b707a56f097ff96d3a12c49c239a'],
+    ['Leg_Left_B03','4a0f7d10033893cd84f6e76b6c28aaeaa868dc19807b442d71b66199046a4e08'],
+  ]],
+  ['/units/xes0205/xes0205_adeath01.sca', [
+    ['XES0205','43124c7c8e70226235bbe50b6082cbbcbe872266ef96454cbeee9748a15841f4'],
+  ]],
+  ['/units/xsb4302/xsb4302_aopen.sca', [
+    ['Lug1','3943d429f0f830d020fe9c5ee41efd23cb28890949b6618ec37243675b22f366'],
+  ]],
+])
+
 const movementRotations = new Map([
   ['/units/del0204/del0204_adeath.sca', [
     ['Left_Exhaust','58bcf368724797bc50813ac4d1fe0c661fb129ded62d8e34e73a49c2b1eaef28'],
@@ -211,7 +232,8 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasMovementControls(edition) && movementRotations.get(entry.vpath)) ||
+  const changes = (hasHeldControls(edition) && heldRotations.get(entry.vpath)) ||
+    (hasMovementControls(edition) && movementRotations.get(entry.vpath)) ||
     (hasWaterlineControls(edition) && effectRotations.get(entry.vpath))
   for (const [name,pin] of (changes || (signed ? [signed] : []))) {
     const track = names.indexOf(name)

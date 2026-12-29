@@ -1,0 +1,9 @@
+group	actor	tick	event	current	previous
+13	xsl0205	83	layer	Water	Land
+13	xsl0205	265	layer	Land	Water
+13	xsl0208	104	layer	Water	Land
+13	xsl0208	276	layer	Land	Water
+13	ual0105	104	layer	Water	Land
+13	ual0105	273	layer	Land	Water
+13	url0105	104	layer	Water	Land
+13	url0105	273	layer	Land	Water

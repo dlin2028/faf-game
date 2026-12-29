@@ -1,0 +1,3 @@
+model	slot	before	name	group	clip	actionSha256	channelSha256
+/units/xsb2204/xsb2204_lod0.scm	2	Lug2	Light	378	/units/xsb2204/xsb2204_adeath.sca	cd49f5a40d650d42780d1a1301941c2835b064cc3824f60c9c2b32b583f1bb62	cad15a7acb782ce4a602eb21f18e1917f976d3631b52f26eea3f8000b0671781
+/units/xsb2304/xsb2304_lod0.scm	3	Lug3	Light	382	/units/xsb2304/xsb2304_adeath.sca	aa8b1f42d9ba2d62f324b41974f826663e8799f3dd4bb4679e8a98ec091f043b	3b9bda978b9067440bff0f5d9fd73da7257ba862182ed53b0990d6956884ff75

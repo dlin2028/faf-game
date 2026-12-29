@@ -1,0 +1,5 @@
+version	condition	firstCommon	firstState	firstCheck	firstView	firstEntry
+initial	retry	-	667	700	667	667
+initial	idle	-	-	-	-	-
+revised	retry	-	-	-	-	-
+revised	idle	-	-	-	-	-

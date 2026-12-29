@@ -1,0 +1,13 @@
+group	field	id	entity	role	firstMoving	motion	turn	boundaryTick	boundary	returned	layerCallbacks	stopTick	movingAtStop	settled	stop	body	points	clock	contacts	selectors	unseen
+0	slope	xrl0403	1	foot	13	24	165	47	climb	-	-	244	false	235	stationary-before-stop	294	3822	220	29	Left_Footfall_02,Right_Footfall_01,Right_Footfall_02,Left_Footfall_01	-
+0	slope	ual0001	2	foot	13	16	159	45	climb	-	-	244	false	236	stationary-before-stop	294	2646	221	38	Left_Exhaust,Right_Exhaust	-
+0	slope	url0001	3	foot	13	16	159	45	climb	-	-	244	false	236	stationary-before-stop	294	2646	221	31	Right_Footprint,Left_Footprint	-
+0	slope	xsl0001	4	foot	13	16	159	45	climb	-	-	244	false	236	stationary-before-stop	294	3528	221	26	Left_Foot,Right_Foot	-
+1	flat	uel0001	1	foot	13	16	176	45	level	-	-	245	true	255	stopped	294	2646	251	33	Left_Footfall01,Left_Footfall	-
+1	flat	url0301	2	foot	13	16	180	39	level	-	-	245	false	250	stationary-before-stop	294	3234	235	25	Right_Foot02,Left_Foot02	-
+1	flat	url0111	3	dry	13	16	189	34	level	-	-	245	true	257	stopped	294	882	0	0	-	-
+1	flat	xsl0301	4	foot	13	16	180	39	level	-	-	245	false	250	stationary-before-stop	294	2940	235	0	-	Left_Foot,Right_Foot
+2	slope	url0205	1	dry	13	16	182	35	climb	-	-	249	true	261	stopped	294	882	0	0	-	-
+2	slope	xsl0303	2	dry	13	16	181	34	climb	-	-	249	true	258	stopped	294	1176	0	0	-	-
+2	slope	ual0111	3	dry	13	16	181	35	climb	-	-	249	true	259	stopped	294	882	0	0	-	-
+2	slope	url0303	4	dry	13	16	180	31	climb	-	-	249	true	260	stopped	294	2646	245	0	-	-
