@@ -1,0 +1,13 @@
+actor	order	slot	selector	calls	probes	trials
+xsa0402	1	4	Nose_Extent	1	1	contact405-xsa0402-2-p/5
+xsa0402	2	5	Right_Wing_Extent	1	1	crash405-xsa0402-3-p/14
+xsa0402	3	2	Left_Wing_Extent	2	2	crash405-xsa0402-0-p/6,crash405-xsa0402-1-p/10
+xsa0402	4	3	Tail_Extent	2	2	crash405-xsa0402-0-p/5,crash405-xsa0402-3-p/16
+uaa0310	1	29	Left_Turret01_Muzzle	2	2	crash405-uaa0310-0-p/5,crash405-uaa0310-3-p/11
+uaa0310	2	24	Right_Turret01_Muzzle	3	3	crash405-uaa0310-0-p/5,crash405-uaa0310-1-p/5,crash405-uaa0310-3-p/17
+uaa0310	3	30	Left_Turret02_WepFocus	4	4	crash405-uaa0310-0-p/9,crash405-uaa0310-2-p/13,crash405-uaa0310-3-p/10,contact405-uaa0310-2-p/9
+uaa0310	4	26	Right_Turret02_WepFocus	2	2	crash405-uaa0310-0-p/9,crash405-uaa0310-1-p/5
+uaa0310	5	33	Left_Turret03_Muzzle	2	2	crash405-uaa0310-3-p/13,contact405-uaa0310-2-p/5
+uaa0310	6	28	Right_Turret03_Muzzle	2	2	crash405-uaa0310-1-p/5,contact405-uaa0310-2-p/5
+uaa0310	7	15	Attachpoint01	3	3	crash405-uaa0310-0-p/5,crash405-uaa0310-1-p/12,crash405-uaa0310-3-p/15
+uaa0310	8	14	Attachpoint02	1	1	contact405-uaa0310-2-p/5

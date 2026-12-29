@@ -1,0 +1,13 @@
+id	order	selector	slot	path	sim94SelectorSlot	priorTag	capturedWatchCalls	declarationProvider	declarationSHA256	evidence
+xsa0402	1	Nose_Extent	4	0,4	4	1	0	units.nx2	f2b80282c044cf6b6f01c34183f7a7850b3a8ec102b7c8b4dac856e250fec6e1	S09-17947
+xsa0402	2	Right_Wing_Extent	5	0,5	5	1	0	units.nx2	f2b80282c044cf6b6f01c34183f7a7850b3a8ec102b7c8b4dac856e250fec6e1	S09-17947
+xsa0402	3	Left_Wing_Extent	2	0,2	2	1	0	units.nx2	f2b80282c044cf6b6f01c34183f7a7850b3a8ec102b7c8b4dac856e250fec6e1	S09-17947
+xsa0402	4	Tail_Extent	3	0,3	3	1	0	units.nx2	f2b80282c044cf6b6f01c34183f7a7850b3a8ec102b7c8b4dac856e250fec6e1	S09-17947
+uaa0310	1	Left_Turret01_Muzzle	29	0,4,10,29	29	0	0	units.nx2	c04a1b7d3fa8807f083276b70e264b1ac7ee6f3d7884c85b06a10533854de0c7	declaration
+uaa0310	2	Right_Turret01_Muzzle	24	0,1,7,24	24	0	0	units.nx2	c04a1b7d3fa8807f083276b70e264b1ac7ee6f3d7884c85b06a10533854de0c7	declaration
+uaa0310	3	Left_Turret02_WepFocus	30	0,5,11,30	30	0	0	units.nx2	c04a1b7d3fa8807f083276b70e264b1ac7ee6f3d7884c85b06a10533854de0c7	declaration
+uaa0310	4	Right_Turret02_WepFocus	26	0,2,8,26	26	0	0	units.nx2	c04a1b7d3fa8807f083276b70e264b1ac7ee6f3d7884c85b06a10533854de0c7	declaration
+uaa0310	5	Left_Turret03_Muzzle	33	0,6,12,33	33	0	0	units.nx2	c04a1b7d3fa8807f083276b70e264b1ac7ee6f3d7884c85b06a10533854de0c7	declaration
+uaa0310	6	Right_Turret03_Muzzle	28	0,3,9,28	28	0	0	units.nx2	c04a1b7d3fa8807f083276b70e264b1ac7ee6f3d7884c85b06a10533854de0c7	declaration
+uaa0310	7	Attachpoint01	15	0,15	15	0	0	units.nx2	c04a1b7d3fa8807f083276b70e264b1ac7ee6f3d7884c85b06a10533854de0c7	declaration
+uaa0310	8	Attachpoint02	14	0,14	14	0	0	units.nx2	c04a1b7d3fa8807f083276b70e264b1ac7ee6f3d7884c85b06a10533854de0c7	declaration

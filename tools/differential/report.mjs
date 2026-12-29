@@ -36,7 +36,16 @@ export function activation(row) {
     const state = !counts ? 'unobserved' : counts.different ? 'different' : 'matched'
     items.push({id,mechanic,stage,scope,state,case:job.id, ...counts})
   }
-  if (job.kind==='barrier') {
+  if (job.kind==='crash') {
+    const counts=events.alignedStages
+    add(job.unit,'destruction','gone','aircraft disappearance',counts.gone)
+    if (job.probe) {
+      add(job.unit,'collision','collision','observed terrain callbacks',counts.collision)
+      add(job.unit,'terrain','point','height and clearance over the shore',counts.surface)
+      for (const slot of job.slots)
+        add(job.unit,'attachment','point','aircraft slot '+slot,events.points[job.unit+'/'+slot])
+    }
+  } else if (job.kind==='barrier') {
     activateBarrier(job,events,add)
   } else if (job.kind==='industry') {
     activateIndustry(job,events,add)

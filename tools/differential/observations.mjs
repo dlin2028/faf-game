@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { crashFields, crashProbes } from './crash-observations.mjs'
 import { fireFields, fireProbes, inspectFire } from './fire-observations.mjs'
 import { crossingFields, crossingProbes } from './crossing-observations.mjs'
 import { sonarFields, sonarProbes } from './sonar-observations.mjs'
@@ -27,9 +28,10 @@ const sink = {
   stage:'callback serial draw'
 }
 
-export const fields = { arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields, industry:industryFields }
+export const fields = { crash:crashFields, arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields, industry:industryFields }
 fields.barrier=barrierFields
 const probes = {
+  crash:crashProbes,
   barrier:barrierProbes,
   industry:industryProbes,
   enhancement:enhancementProbes, sonar:sonarProbes,

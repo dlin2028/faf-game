@@ -1,0 +1,3 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+contact405-xsa0402-2	100	100	2	100	2407	4	1,1,1,1	1,1,1,1	-	spawn=1,kill=1,gone=1,end=1	6d203aa6b01fc31ac6b75089c1af3b632928fdac0cec9455bbb441854b943075	80019106f749e2d751a289621f1b422507c963dc142dbcdc8845d0e4b5e94d8f
+contact405-uaa0310-2	100	100	2	100	6230	4	1,1,1,1	1,1,1,1	-	spawn=1,kill=1,gone=1,end=1	2bc49e982a5aa5ad236a0a68ce734ed6793e61f8b7c46202a1f8092847e34ff9	a3d1c9ed822ff7fcb91eec1f8a249d2b80841a62badda61adb2e3a1fe658b044
