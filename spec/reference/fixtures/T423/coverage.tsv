@@ -1,0 +1,7 @@
+case	field	seed	seats	water	end	natural	winner	built	naval	states	checks	readerEnd	firstState	changedStates	firstCheck	changedChecks	reports	covered	missing	extra	wrongSource	different	badTiming	strict	boundary	laneDesyncs	resultMatches	sameThroughEnd	nativeSHA256
+S18	SCMP_018	423018	3	0	9319	1	2	788	0	9320	187	9319	-	0	-	0	187	187	-	-	-	-	-	pass	-	0	3	1	6d3a6ff97d3312a7015beea95edf8371c0f595f057cb4285b311b894895ddb12
+S48	X1MP_008	423048	6	1	22939	1	2	4360	0	22940	459	22939	-	0	-	0	459	459	-	-	-	-	-	pass	-	0	6	1	442ba1268a242ca9915e5b08f3cf1a3765c91903258254569dcec3b5ae4abddb
+S42	X1MP_002	423042	2	0	8571	1	2	413	0	8572	172	8571	-	0	-	0	172	172	-	-	-	-	-	pass	-	0	2	1	4d3e07bf7630d3dde911d392e52bc59e04162dc561b81985960f8a7e3774fabc
+S02	SCMP_002	423002	8	1	17795	1	3	4581	136	17796	356	17795	-	0	-	0	356	356	-	-	-	-	-	pass	-	0	8	1	2cc2ac6839d481d7d13262e39d04d9083c4b1b3a7f3581b3678353e3c985c975
+S47	X1MP_007	423047	4	1	35083	1	2	5722	0	35084	702	35083	-	0	-	0	702	702	-	-	-	-	-	pass	-	0	4	1	2066573abb8681378d96730357f2ebd6d35d729361eef57d87b779dde467f259
+S30	SCMP_030	423030	8	1	41671	1	3	8241	326	41672	834	41671	-	0	-	0	834	834	-	-	-	-	-	pass	-	0	8	1	d2c5e17a89bf3af5df13fae2ccded7056a091e5a6ab3b0f182edf4e4feccbe41
