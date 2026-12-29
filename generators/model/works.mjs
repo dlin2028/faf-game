@@ -66,16 +66,24 @@ function reactor(g) {
   const { block, cylinder, beam, first, style, bones, detail, seed, kind, id } = g
   const core = first('rotor') || first('panel')
   const supports = (style===1 ? 3 : style===2 ? 6 : 4)
+  // T314. The two independent rings detach in order. Each midpoint
+  // must include the joint origin after the inverse bind transform.
+  const housing = g.detachable
+  const ring = (slot,low,high,z,radius,side,cap,segments) => {
+    const point = y => [0,y/g.dims[1],z/g.dims[2]]
+    cylinder(point(low),point(high),radius,side,slot,.9,cap,segments)
+  }
   const panels = bones.filter(b => b.role === 'panel' && b.i !== core)
   const height = .917
   cylinder([0,.15,0],[0,.451,0],.351,iron,0,.814,alloy,12)
   cylinder([0,.422,0],[0,height-.015,0],.206,light,0,1.04,alloy,12)
-  cylinder([0,height-.097,0],[0,height,0],.286,iron,core,.832,paint,12)
+  if (housing) ring(1,6.81,8.5,2.8e-6,.286,iron,paint,12)
+  else cylinder([0,height-.097,0],[0,height,0],.286,iron,core,.832,paint,12)
   cylinder([0,height-.015,0],[0,height+.068,0],.181,alloy,core,.74,light,10)
   for (let j=0;j<supports;++j) {
     const angle = turn * j/supports + (style===0 ? Math.PI/4 : 0)
     const x = Math.cos(angle), z = Math.sin(angle)
-    const owner = panels[j]?.i ?? 0
+    const owner = housing && panels[j]?.i===3 ? 0 : panels[j]?.i ?? 0
     beam([x*.341,.14,z*.341],[x*.278,height-.183,z*.278],
       .178,.201,paint,owner,.747,.195,alloy)
     block([x*.265,height-.176,z*.265],[.152,.067,.147],alloy,owner,.81,.19)
@@ -88,12 +96,13 @@ function reactor(g) {
     for (const s of sides) for (let j=0;j<3;++j)
       block([s*.409,.283,-.198+.198*j],[.103,.343,.146],alloy,0,.754,.11,[0,0],iron)
   } else if (seed%3===1) {
-    cylinder([0,.937,0],[0,1.003,0],.089,paint,core,.832,light,8)
+    if (housing) ring(3,8.46,9.840002,4.37e-6,.113,paint,light,8)
+    else cylinder([0,.937,0],[0,1.003,0],.089,paint,core,.832,light,8)
   }
   if (style===0) {
     const second = bones.filter(b=>b.role==='rotor')[1]?.i ?? core
     for (const s of sides) {
-      beam([s*.311,.591,-.095],[s*.311,.591,.095],.073,.095,alloy,second)
+      beam([s*.311,.591,-.095],[s*.311,.591,.095],.073,.095,alloy,housing ? 0 : second)
       block([s*.214,.843,0],[.161,.116,.492],paint,second,.762,.151,[0,0],alloy)
     }
   } else if (style===1) {

@@ -1,4 +1,5 @@
-import { boardingLayout, contactLayout, contactPoints, hasBoardingModel, hasContactModel } from './contact-actions.mjs'
+import { isDeepStrictEqual } from 'node:util'
+import { boardingLayout, contactLayout, contactPoints, movementPoints, hasBoardingModel, hasContactModel } from './contact-actions.mjs'
 import { impactLayout } from './impact-frames.mjs'
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
 import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
@@ -397,8 +398,42 @@ function placeContacts(original,points) {
   return bones
 }
 
+function bindNames(design,{names,anchors}) {
+  const bones = design.bones.slice()
+  const assigned = new Set(bones.map(b=>b.name))
+  for (const {slot,before,name} of names) {
+    if (bones[slot]?.name!==before || assigned.has(name))
+      throw Error('Unexpected movement name on '+design.id+' at '+slot)
+    assigned.add(name)
+    bones[slot] = {...bones[slot],name}
+  }
+  for (const [i,parent,name,local,rotation] of anchors) {
+    if (bones[i]?.name!==name || bones.some(b=>b.parent===i && !anchors.some(a=>a[0]===b.i)))
+      throw Error('Unmeasured movement branch on '+design.id+' at '+i)
+    bones[i] = {...bones[i],parent,local,rotation,...frame(bones[parent],local,rotation)}
+  }
+  return bones
+}
+
+export function attachMovement(record,edition) {
+  if (!record.design || record.lod!==0) return record
+  const base = record.design
+  const plan = movementPoints(base,edition)
+  if (!plan) return record
+  const bones = bindNames(base,plan)
+  return {...record,design:{...base,bones,edition,artwork:base.artwork ?? base,movementBase:base}}
+}
+
 export function checkFrames(design,count,output=false) {
   const { id, path, bones, edition, artwork } = design
+  if (design.movementBase) {
+    const base = design.movementBase, plan = movementPoints(base,edition)
+    if (!plan || base.id!==id || base.path!==path || base.bones.length!==count ||
+        !same(design.dims,base.dims) || artwork!==(base.artwork ?? base) ||
+        !isDeepStrictEqual(bones,bindNames(base,plan)))
+      throw Error('Invalid movement controls on '+id)
+    return checkFrames(base,count,output)
+  }
   const points = contactPoints(id,edition)
   if (!points || (!output && !artwork)) return checkDesign(design,count)
   if (!artwork || artwork.id!==id || artwork.path!==path || artwork.bones.length!==count ||

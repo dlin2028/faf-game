@@ -1,0 +1,5 @@
+root	slot16	world	depth	branch
+reference	reference	42d5278e 418e5bd4 42e63248 bf2aabbf 3f2a94ce be717fc0 be7222d9	be96f500	above
+reference	draft1	42d5278e 418e5bd4 42e63248 3e9bfb76 bf236c55 3f235fbc be9ba15d	be96f500	above
+draft1	reference	42d01125 4189a357 42dfeb3f bf2a9ea9 bf2a9dfc be71e3b0 3e71eb25	3e972a40	submerged
+draft1	draft1	42d01125 4189a357 42dfeb3f 3e9bc59e 3f2368fd 3f236825 3e9bc20b	3e972a40	submerged

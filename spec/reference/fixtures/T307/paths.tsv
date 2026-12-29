@@ -1,0 +1,9 @@
+id	group	slot	selector	path	draftPath	model	clip	scaleBits
+ual0301	85	9	Leg_Left_B03	0,1,4,9	0,1,4,9	/units/ual0301/ual0301_lod0.scm	/units/ual0301/ual0301_awalk01.sca	3e051eb8
+ual0301	85	10	Leg_Right_B03	0,2,5,10	0,2,5,10	/units/ual0301/ual0301_lod0.scm	/units/ual0301/ual0301_awalk01.sca	3e051eb8
+uel0301	161	11	Leg_Left_B03	0,1,4,11	0,1,4,11	/units/uel0301/uel0301_lod0.scm	/units/uel0301/uel0301_awalk01.sca	3e2e147b
+uel0301	161	12	Leg_Right_B03	0,2,5,12	0,2,5,12	/units/uel0301/uel0301_lod0.scm	/units/uel0301/uel0301_awalk01.sca	3e2e147b
+url0301	255	22	Left_Foot02	0,2,5,15,22	0,2,5,15,22	/units/url0301/url0301_lod0.scm	/units/url0301/url0301_awalk01.sca	3e051eb8
+url0301	255	20	Right_Foot02	0,1,4,14,20	0,1,4,14,20	/units/url0301/url0301_lod0.scm	/units/url0301/url0301_awalk01.sca	3e051eb8
+xsl0301	426	10	Left_Foot	0,1,3,8,10	0,1,3,8,10	/units/xsl0301/xsl0301_lod0.scm	/units/xsl0301/xsl0301_awalk01.sca	3d4ccccd
+xsl0301	426	11	Right_Foot	0,1,4,9,11	0,1,4,9,11	/units/xsl0301/xsl0301_lod0.scm	/units/xsl0301/xsl0301_awalk01.sca	3d4ccccd

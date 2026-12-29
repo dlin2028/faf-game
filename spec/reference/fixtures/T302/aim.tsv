@@ -1,0 +1,3 @@
+variant	state	unit	blip	weapon	target	ordinal0	slot	computedXYZ	previous	current	forward	cursor	frameSHA256
+reference	5121	00200017	30200017	Default	00400000	1	6	437e8fda 424d179d 437ee56c	437f92c5 424d0bd2 438de2bf bddfd313 bcc92d4e 3f7e638b 3a2ce162	437f92c5 424d0b00 438de2bf bc8f5c3d bcbf8f5f 3f7fe2bd 3bcea6fc	bd10811f 3c41269a bf7fd2a6	610	b37c401089a5bb6deee5f9efa8d61c69704145024cf6bd6caa1b41ca20bd9ee5
+boat1	5121	00200017	30200017	Default	00400000	1	6	43800208 42500931 4380bf3f	437f92c5 424d0bd2 438de2bf bddfd313 bcc92d4e 3f7e638b 3a2ce162	437f92c5 424d0ae1 438de2bf bb9c3aba bcbf1cf1 3f7febf8 3bd9e33d	bc2143ca 3c562d24 bf7ff73a	610	2ab6df4cf372edf2f23ad5d7b42a6b9df8b6352f00576065e28807366c26888a

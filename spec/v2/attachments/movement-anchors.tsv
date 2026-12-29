@@ -1,0 +1,8 @@
+id	slot	parent	key	name
+uel0001	18	16	uel0001	Right_Upgrade
+uel0001	28	18	uel0001	Right_Upgrade_Muzzle
+url0001	8	2	url0001	Chest_Left
+url0001	11	2	url0001	Chest_Right
+url0001	19	7	url0001	Turret_Muzzle_03
+xsl0001	15	11	xsl0001	Left_Upgrade
+xsl0001	23	15	xsl0001	Left_Upgrade_Muzzle

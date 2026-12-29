@@ -997,6 +997,11 @@ const passengerSockets = new Map([
 ])
 
 const waterParents = new Map([
+  ['uab0304',[-1,0,0,0,0,0,0,0,0,0]],
+  ['ueb1104',[-1,0,0,1]],
+  ['urb1104',[-1,0]],
+  ['urb1301',[-1,...Array(40).fill(0)]],
+  ['urb3201',[-1,0,0,1,0,0,0,0,3,0,0,0]],
   ['drl0204',[-1,0,1,1,1,1,1,1,2,3,4,5,6,7,8,9,10,11,12,7,13,13,13]],
   ['uaa0302',[-1,0,0]],
   ['ual0103',[-1,0,1,0,2,2,2]],
@@ -1032,6 +1037,47 @@ const waterParents = new Map([
   ['xsl0104',[-1,0,1,1,1,1,1,2,3,4,5,6,1,7,7,8,9,10,11]],
   ['xsl0202',[-1,0,1,1,1,2,2,2,3,4,8,9,2,5,6,10,11]],
   ['xsl0309',[-1,0,0,1,2,0,3,3,4]],
+])
+
+const movementSelectors = new Map([
+  ['uel0001', [
+    [18,'Right_Upgrade',16],[28,'Right_Upgrade_Muzzle',18],
+  ]],
+  ['uel0301', [
+    [20,'Cannon_Muzzle'],
+  ]],
+  ['url0001', [
+    [8,'Chest_Left',2],[11,'Chest_Right',2],[19,'Turret_Muzzle_03',7],
+  ]],
+  ['url0101', [
+    [1,'Front_Right_Leg_B01'],[2,'Middle_Right_Leg_B01'],[3,'Back_Right_Leg_B01'],
+    [4,'Front_Left_Leg_B01'],[5,'Middle_Left_Leg_B01'],[6,'Back_Left_Leg_B01'],
+    [8,'Front_Right_Leg_B02'],[9,'Middle_Right_Leg_B02'],[10,'Back_Right_Leg_B02'],
+    [11,'Front_Left_Leg_B02'],[12,'Middle_Left_Leg_B02'],[13,'Back_Left_Leg_B02'],
+  ]],
+  ['url0301', [
+    [1,'Right_Thigh'],[2,'Left_Thigh'],[4,'Right_Knee'],
+    [5,'Left_Knee'],[14,'Right_Leg'],[15,'Left_Leg'],
+    [19,'Right_Foot01'],[21,'Left_Foot01'],
+  ]],
+  ['xsl0001', [
+    [15,'Left_Upgrade',11],[23,'Left_Upgrade_Muzzle',15],
+  ]],
+  ['xsl0101', [
+    [9,'GroundKickup01'],[10,'GroundKickup02'],
+  ]],
+  ['xsl0104', [
+    [3,'Leg_Upper_04'],[4,'Leg_Upper_03'],[5,'Leg_Upper_02'],
+    [6,'Leg_Upper_01'],[8,'Leg_Lower_04'],[9,'Leg_Lower_03'],
+    [10,'Leg_Lower_02'],[11,'Leg_Lower_01'],[15,'Leg_Foot_04'],
+    [16,'Leg_Foot_03'],[17,'Leg_Foot_02'],[18,'Leg_Foot_01'],
+  ]],
+  ['xsl0301', [
+    [16,'Left_Exhaust'],[17,'Right_Exhaust'],
+  ]],
+  ['xsl0303', [
+    [8,'Exhaust_Right'],[9,'Exhaust_Left'],
+  ]],
 ])
 
 function linkedLayout({ path, detail, joints, scale }) {
@@ -1071,7 +1117,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     const factor = id === 'url0101' ? .027 : .054
     check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')
   }
-  const names = oldPod ? undefined
+  let names = oldPod ? undefined
     : id === 'xsa0104' && joints[41]?.[1] === 7
     ? { ...linkedSelectors.get(id),
         2:'Left_Turret',3:'Right_Turret',4:'Center_Turret',
@@ -1082,6 +1128,15 @@ function linkedLayout({ path, detail, joints, scale }) {
     : linkedSelectors.get(id)
   const [socket,socketParent] = passengerSockets.get(id) ?? []
   const supports = new Map()
+  const movement = movementSelectors.get(id)
+  if (movement && movement.some(([i,label])=>joints[i][0]===label &&
+      label!=='Right_Upgrade' && label!=='Left_Upgrade')) {
+    names = {...names}
+    for (const [i,label,parent] of movement) {
+      names[i] = label
+      if (parent!==undefined) supports.set(i,parent)
+    }
+  }
   if (id === 'uea0104' && joints[34][0] === 'Back_Left_Engine_P01') {
     for (const [slot,parent] of [[5,1],[8,1],[9,1],[10,1],[27,4],[28,4],[29,4],[30,4],
       [34,8],[35,9],[40,28],[41,29],[68,34],[69,35],[73,40],[74,41]])

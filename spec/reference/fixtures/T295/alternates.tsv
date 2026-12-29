@@ -1,0 +1,9 @@
+slot8	slot14	slot20	worldXYZ_WXYZ	depth	branch
+reference	reference	reference	4355a84a 41929df1 4381b4d6 3f75d12f bd00afa8 3e800161 bdf66f29	bdddf100	above
+foam6	reference	reference	43562802 418fcfe1 43823e9b bdeb7e74 bf742e43 3dc8de62 3e84e354	3e780f80	submerged
+reference	foam6	reference	4355a84a 41929df1 4381b4d6 3f75d131 bd00afe8 3e80015e bdf66ead	bdddf100	above
+foam6	foam6	reference	43562802 418fcfe2 43823e9b bdeb7ebc bf742e40 3dc8dec4 3e84e359	3e780f00	submerged
+reference	reference	foam6	4355a84a 41929df1 4381b4d6 3f17d8d7 bf417a0c 3e81799e 3de9d396	bdddf100	above
+foam6	reference	foam6	43562802 418fcfe2 43823e9b bf4df990 bf06680f be0b09c9 3e77c664	3e780f00	submerged
+reference	foam6	foam6	4355a84a 41929df1 4381b4d6 3f17d8d5 bf417a10 3e817984 3de9d3dd	bdddf100	above
+foam6	foam6	foam6	43562802 418fcfe2 43823e9b bf4df994 bf066806 be0b09b0 3e77c690	3e780f00	submerged

@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 
 function table(name) {
   const file = new URL('../../spec/v2/attachments/'+name+'.tsv',import.meta.url)
@@ -103,16 +103,28 @@ function sampled(record) {
   return keys
 }
 
+function stockReads(actions) {
+  const observed = new Set()
+  for (const r of table('movement-access')) {
+    if (actions.get(r.clip)?.group!==r.group || !/^[1-9]\d*$/.test(r.reads) ||
+        !/^S\d\d$/.test(r.field) || !/^[0-9a-f]{64}$/.test(r.recordingSHA256))
+      throw Error('Unexpected stock action evidence on '+r.clip)
+    observed.add(r.clip)
+  }
+  return observed
+}
+
 function motions(plan='layers',samples='values') {
   const actions = new Map(table('actions').map(a=>[a.clip,a]))
   const channels = new Map(table('channels').map(c=>[c.group+'/'+c.slot,c.refSha256]))
   const keys = new Map(table(samples).map(r=>[r.sha256,sampled(r)]))
   const tracks = Map.groupBy(table(plan), r=>r.clip)
+  const stock = plan==='movement-motion' && stockReads(actions)
   const result = new Map()
   for (const [path,rows] of tracks) {
     const action = actions.get(path)
     const frames = +action.frames, seconds = value(action.secondsBits)
-    if (action.read_in === '-' || !(seconds>0) || new Set(rows.map(r=>r.name)).size !== rows.length)
+    if ((action.read_in === '-' && !(stock && stock.has(path))) || !(seconds>0) || new Set(rows.map(r=>r.name)).size !== rows.length)
       throw Error('Invalid action binding on '+path)
     const motion = rows.map(({name,slot,sha256},index)=>{
       const data = keys.get(sha256)
@@ -237,10 +249,14 @@ function reviseMotion(record,change) {
   return {...record,motion:[...byName.values()]}
 }
 
-let corrections
+let corrections, structures
 export function contactPoints(id,edition) {
   if (!hasWaterlineControls(edition)) return
   corrections ??= boarding('waterline-anchors')
+  if (hasMovementControls(edition)) {
+    structures ??= boarding('structure-anchors')
+    if (structures.has(id)) return structures.get(id)
+  }
   return corrections.get(id)
 }
 
@@ -249,4 +265,60 @@ export function waterlineAction(record,edition) {
   if (!record.motion || !hasWaterlineControls(edition)) return record
   effects ??= motions('waterline-motion','waterline-values')
   return reviseMotion(record,effects.get(record.path))
+}
+
+// Transfer bindings only on the recorded provider. A shared model can serve
+// several actors, each with its own scale and set of actions.
+function movementTables() {
+  const models = new Map(table('roster').map(u=>[u.id,u.model]))
+  const controls = Object.groupBy(table('controls'),p=>p.key)
+  const names = Map.groupBy(table('movement-names'),row=>row.model)
+  const tracks = Map.groupBy(table('movement-tracks'),row=>row.clip)
+  const retained = 'xsl0104'
+  for (const [path,rows] of names) {
+    for (const [i,r] of rows.entries()) {
+      const parent = r.control==='retained'
+      const key = parent ? retained : r.control
+      const slot = controls[key]?.[+r.slot]
+      if (models.get(key)!==path || slot?.slot!==r.slot || !r.before || !r.name ||
+          slot.selector!==(parent ? '-' : r.name) || (i && +r.slot<=+rows[i-1].slot))
+        throw Error('Unexpected movement selector on '+path+' at '+r.slot)
+    }
+  }
+  const actors = new Map(table('actions').map(a=>[a.clip,a.id]))
+  for (const [path,rows] of tracks) {
+    const model = names.get(models.get(actors.get(path)))
+    for (const [i,r] of rows.entries()) {
+      const slot = model?.find(p=>p.slot===r.slot)
+      if (slot?.name!==r.name || slot.before!==r.before || (i && +r.track<=+rows[i-1].track))
+        throw Error('Unexpected movement binding on '+path+' at '+r.track)
+    }
+  }
+  return {names,tracks,anchors:boarding('movement-anchors')}
+}
+
+let movement
+export function movementPoints(design,edition) {
+  if (!hasMovementControls(edition)) return
+  movement ??= movementTables()
+  const names = movement.names.get(design.path)
+  if (names) return {names,anchors:movement.anchors.get(design.id) ?? []}
+}
+
+let movementLayers
+export function movementAction(record,edition) {
+  if (!hasMovementControls(edition)) return record
+  movement ??= movementTables()
+  const transfers = movement.tracks.get(record.path)
+  if (transfers) {
+    const motion = record.motion.slice()
+    for (const {track,before,name} of transfers) {
+      if (motion[track]?.name!==before || motion.some(t=>t.name===name))
+        throw Error('Invalid transfer on '+record.path+' at '+track)
+      motion[track] = {...motion[track],name}
+    }
+    record = {...record,motion}
+  }
+  movementLayers ??= motions('movement-motion','movement-values')
+  return reviseMotion(record,movementLayers.get(record.path))
 }

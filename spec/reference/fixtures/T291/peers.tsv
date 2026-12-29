@@ -1,0 +1,15 @@
+key	operation	changeSlots	keepSlots	keepAbsent
+ope3001	upgrade-emission	28	15=Left_Arm_Barrel,16=Right_Arm_Barrel,17=Left_Upgrade,18=Right_Upgrade,20=AttachSpecial02,21=AttachSpecial01,25=Left_Arm_Muzzle,26=Right_Arm_Muzzle,27=Left_Upgrade_Muzzle,7=Back_Upgrade_B01	-
+uea0107	air-explosion	5,6	28=Front_Right_Exhaust,29=Front_Left_Exhaust,30=Back_Left_Exhaust,31=Back_Right_Exhaust	Left_Back_Leg,Right_Back_Leg
+uel0301	upgrade-emission	20	10=Jetpack,19=AttachSpecial01,6=Arm_Left_B01,7=Arm_Right_B01,8=SAM,9=Head	-
+ues0203	movement-effects-water	7,8	6=Back_Wake	-
+ura0104	air-explosion	28	26=Front_Right_Leg03_B02,29=Front_Left_Leg03_B02,3=Char04,31=Front_Left_Leg01_B02,39=Right_Exhaust,4=Char02,40=Left_Exhaust,5=Char03,6=Char01	Left_AttachPoint01,Left_AttachPoint02,Left_AttachPoint03,Left_AttachPoint04,Right_AttachPoint01,Right_AttachPoint02,Right_AttachPoint03,Right_AttachPoint04
+urb3103	low-debris	1,10,11,12,13,2,3,4,5,6,8,9	7=B01	-
+url0001	upgrade-emission	11,8	10=Right_Arm_B01,15=Right_Turret,17=Right_Upgrade,22=Turret_Muzzle_02,6=Left_Arm_B01,9=Back_Upgrade	-
+url0301	movement-effects-seabed	19,21	0=URL0301,11=Right_Shoulder,12=Left_Shoulder,40=Build	-
+xrc2201	attach-effect	6	0=XRC2201	-
+xsa0402	collision-watch	2,4,5	3=Tail_Extent	-
+xsb2401	build-emission	2,3	1=N01	-
+xsc1901	attach-effect	12,13,14,15,16,17,18	0=XSC1901	-
+xsl0001	upgrade-emission	23	15=Left_Upgrade,16=Right_Upgrade,20=Left_Turret_Muzzle,21=Right_Turret_Muzzle,6=Back_Upgrade,7=Left_Arm_B01,8=Right_Arm_B01	-
+xsl0303	movement-effects-land	8,9	10=Exhaust_Center	-

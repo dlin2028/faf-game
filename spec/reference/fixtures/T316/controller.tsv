@@ -1,0 +1,5 @@
+variant	action	rateSecondsPhase	allEnabledSlots	splashSlot	priorSplashY	surfaceY	sinkerLaunchXYZ_WXYZ
+reference	uel0106_afold.sca	bf800000 00000000 00000000	19	14	418eb274	418c0000	454d4bac 418c66b3 45305804 3f4f3dd5 bc5a02aa bf162ac4 3ca0ad8b
+reference	uel0106_adeath01.sca	3f4d9f6f 3f4ccccd 41000000	19	14	418eb274	418c0000	454d4bac 418c66b3 45305804 3f4f3dd5 bc5a02aa bf162ac4 3ca0ad8b
+draft12	uel0106_afold.sca	bf800000 00000000 00000000	19	14	418ec5f7	418c0000	454d50f4 418c10f4 45305800 3f4f3dd5 bc5a02aa bf162ac4 3ca0ad8b
+draft12	uel0106_adeath01.sca	3f4d9f6f 3f4ccccd 41000000	19	14	418ec5f7	418c0000	454d50f4 418c10f4 45305800 3f4f3dd5 bc5a02aa bf162ac4 3ca0ad8b

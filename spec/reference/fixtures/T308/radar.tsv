@@ -1,0 +1,9 @@
+id	slot	samples	different	first	last	model	modeled	exactXYZ	exactDirection
+urb3101	0	158	0	-	-	upgrade	100	100	100
+urb3101	1	158	0	-	-	upgrade	100	100	100
+urb3101	3	158	40	400	590	upgrade	100	100	100
+urb3101	8	158	40	400	590	upgrade	100	100	1
+urb3201	0	165	165	11	717	rest	165	165	165
+urb3201	1	165	165	11	717	rest	165	165	165
+urb3201	3	165	165	11	717	rest	165	165	165
+urb3201	8	165	165	11	717	rest	165	165	153

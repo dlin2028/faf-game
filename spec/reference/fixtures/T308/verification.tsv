@@ -1,0 +1,7 @@
+id	states	checks	views	entries	markers	progress	samples	slots	supportedRows	additionalFaults	verifiedFiles
+works-finish-a	721	15	721	15322	37	20	0	0	0	0	8
+works-finish-p	721	15	721	15322	6376	20	171	3686	994	0	8
+works-stop-a	721	15	721	15322	38	20	0	0	0	0	8
+works-stop-p	721	15	721	15322	6377	20	171	3686	994	0	8
+works-clear-a	721	15	721	13916	35	17	0	0	0	0	8
+works-clear-p	721	15	721	13916	5758	17	171	3334	906	0	8

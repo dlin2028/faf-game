@@ -1,0 +1,2 @@
+case	field	seats	referenceStrict	candidateStrict	referenceEnd	candidateEnd	commonStates	firstState	statesDifferent	commonChecks	firstCheck	checksDifferent	referenceStates	candidateStates	additionalRows	additionalStatesDifferent	additionalChecksDifferent	eventMatches	matchedResultsAndBeats	referenceDigest	candidateDigest
+A30	march_of_terns	8	pass	pass	30863	30863	30864	-	0	618	-	0	30866	30866	2	0	0	1	8	453da2c45a7d9931559888a6191bb4723d9767352d03b8c81b1eb6c118db436b	453da2c45a7d9931559888a6191bb4723d9767352d03b8c81b1eb6c118db436b

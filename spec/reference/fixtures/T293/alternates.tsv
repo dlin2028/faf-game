@@ -1,0 +1,5 @@
+slot1	slot4	worldXYZ_WXYZ	depth	branch
+reference	reference	433fefed 418bbaa4 42c562cf bf2c7879 bd2980cb be5f5de6 bf347129	3d0ab800	submerged
+reference	foam5	433fefed 418bbaa4 42c562cf bf29aa8a bda68fc3 be8a60af bf31903d	3d0ab800	submerged
+foam5	reference	43401e00 418c02e7 42c57d22 bf2daf97 bdf2d399 be3f54d6 bf3354eb	bab9c000	above
+foam5	foam5	43401e00 418c02e7 42c57d22 bf29a45d be224957 be7402c9 bf312c34	bab9c000	above

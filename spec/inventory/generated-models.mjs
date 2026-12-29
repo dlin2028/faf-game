@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -156,6 +156,44 @@ const effectRotations = new Map([
   ]],
 ])
 
+const movementRotations = new Map([
+  ['/units/del0204/del0204_adeath.sca', [
+    ['Left_Exhaust','58bcf368724797bc50813ac4d1fe0c661fb129ded62d8e34e73a49c2b1eaef28'],
+  ]],
+  ['/units/del0204/del0204_adeath02.sca', [
+    ['Left_Exhaust','7576bd30d8acadca51e622be078b507b30ce89ff60ec08e53deb22678384170d'],
+  ]],
+  ['/units/uas0103/uas0103_adeath01.sca', [
+    ['UAS0103','9f285ef3b675163ac3f8e5b5683695819a5dd680d50541c56585d1f91eafe88a'],
+  ]],
+  ['/units/ues0103/ues0103_a001.sca', [
+    ['UES0103','4a633a71a4d72d0465a8e5d93f15a6244359f11529ff5d32552dfa86ab2f667f'],
+  ]],
+  ['/units/ues0103/ues0103_adeath01.sca', [
+    ['UES0103','4570aeee8aa7b7c1f86fd18a1b251f6bb2e71cf0c534828ab6a02186143b5207'],
+  ]],
+  ['/units/ues0202/ues0202_adeath01.sca', [
+    ['UES0202','4aacd42fcc212728fa0469bbb42d7214242d61c2a020db1319864499bcbdabce'],
+  ]],
+  ['/units/url0106/url0106_adeath02.sca', [
+    ['Lug2','1761fa06b4366697d98f2c36712737c3c10ed35fe184c07503a5b6467c89f90e'],
+  ]],
+  ['/units/url0107/url0107_adeath01.sca', [
+    ['Lug4','f0c07e12f9229b65a0d609c8455831fb6021d3ad99e7caf52dbd95c4fc0c889c'],
+    ['Torso','0906cd9db93aa39004002e9c4ecb88cf20b7110a953b8407eecd4c164ab2426e'],
+  ]],
+  ['/units/url0107/url0107_adeath02.sca', [
+    ['Lug4','dda19cdc58e1fac693bb9cee5a48443d48ce0cdde400010f61e6a470e8295f55'],
+  ]],
+  ['/units/xes0205/xes0205_adeath02.sca', [
+    ['XES0205','316a9ae56da42f710de3557dee980daf7d505a793dbc4282729ca9e1d7de6254'],
+  ]],
+  ['/units/xss0202/xss0202_adeath01.sca', [
+    ['Lug8','6c6ccb7b1ede7ba202c79a536caf738d81ed32629ad1cd934debef7d29257957'],
+    ['Lug9','63c51a59abe2ab9b70cd156374d8601323932d3baa49f5a1208551e2cf8bd981'],
+  ]],
+])
+
 export function checkSca(entry, b, edition) {
   check(b.length >= 32 && b.toString('latin1', 0, 4) === 'ANIM', 'SCA signature or short header')
   const u = p => b.readUInt32LE(p)
@@ -173,7 +211,8 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = hasWaterlineControls(edition) && effectRotations.get(entry.vpath)
+  const changes = (hasMovementControls(edition) && movementRotations.get(entry.vpath)) ||
+    (hasWaterlineControls(edition) && effectRotations.get(entry.vpath))
   for (const [name,pin] of (changes || (signed ? [signed] : []))) {
     const track = names.indexOf(name)
     check(track >= 0, 'missing signed rotation track')

@@ -1,0 +1,6 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/xss0202/xss0202_lod0.scm	/units/xss0202/xss0202_adeath01.sca	0	-1	3d4ccccd	00000000 00000000 00000000 3f7fffff 33800000 00000000 00000000	XSS0202	root,water	97bc529a30da4b7b761e628f808908ac3fec6cfebbd55f485e359aec2114758c
+/units/xss0202/xss0202_lod0.scm	/units/xss0202/xss0202_adeath01.sca	2	0	3d4ccccd	c187852b 4094bbd2 4131c0d0 3f3504f5 b3776525 bf3504f1 33776525	Right_Turret01	water	659751691d071581d965dab4d58b43476c67aa9b575368404b911fdfb314a0cb
+/units/xss0202/xss0202_lod0.scm	/units/xss0202/xss0202_adeath01.sca	7	0	3d4ccccd	3d44c9a2 40edd5b8 c21d2ca4 3f3504f2 bf3504f4 00000000 00000000	Projectile01	water	6c215a01630e6580f1b046e6bc5504f340519cb3bdf7bc833df1e49c7a4fe403
+/units/xss0202/xss0202_lod0.scm	/units/xss0202/xss0202_adeath01.sca	8	0	3d4ccccd	c0c5d3de bea0d600 c221b520 29a206ff b45110b4 bf800000 34e8885a	-	water	6c6ccb7b1ede7ba202c79a536caf738d81ed32629ad1cd934debef7d29257957
+/units/xss0202/xss0202_lod0.scm	/units/xss0202/xss0202_adeath01.sca	9	0	3d4ccccd	40df4db3 bea0d600 c221b51e 29a206ff b45110b4 bf800000 34e8885a	-	water	63c51a59abe2ab9b70cd156374d8601323932d3baa49f5a1208551e2cf8bd981

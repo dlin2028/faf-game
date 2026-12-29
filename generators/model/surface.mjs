@@ -270,6 +270,7 @@ function fittings(g) {
 
 export function surface(rig, lod, count, record) {
   const g = forge(rig.artwork ?? rig,lod,count,record)
+  if (rig.movementBase && rig.id==='ueb1104' && lod===0) g.detachable = true
   if (g.linked && tacticalLauncher(g.id,g.edition)) return tacticalHull(g)
   if (g.linked && siloLayout(g.id,g.edition)) return siloHull(g)
   if (g.linked && (g.id === 'ueb2101' || g.id === 'ueb2104')) return emplacement(g)

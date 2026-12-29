@@ -1,0 +1,9 @@
+key	actor	group	frames	secondsBits	transferDifferent	parentDifferent	parentExact	parentNone	T246	T288	T289	readIn
+uea0107	uea0107	121	56	3feaaaab	5,6	-	0,1	-	45	15	3	T02,T03,T06,T246
+urb3103	url0101	242	16	3f000000	1,2,3,4,5,6,8,9,10,11,12,13	0	-	-	54	15	4	T03,T246
+urb3103	url0101	243	61	40000000	1,2,3,4,5,6,8,9,10,11,12,13	0	-	-	54	15	4	T03,T06,T06-actions,T246
+url0301	url0301	254	18	3fd9999a	1,2,4,5,14,15	-	0	-	0	0	0	T168
+url0301	url0301	255	37	40666666	1,2,4,5,14,15	-	0	-	0	0	0	T06
+xsl0101	xsl0101	409	76	40200000	9,10	2,3,5,6	0	1	5	3	0	T23,T246
+xsl0101	xsl0101	410	31	3f800000	9,10	2,3,5,6	0,1	-	44	15	1	T06,T06-actions,T246
+xsl0104	xsl0104	414	11	3eaaaaab	3,4	-	0,1	-	0	0	0	T168

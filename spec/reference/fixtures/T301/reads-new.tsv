@@ -1,0 +1,10 @@
+group	actor	T278Route	frames	secondsBits	sim89Timing	drawRange	rateMin	rateMax	rateDraw	restGap	sim89ChannelGap	priorFixtures	T288	T289	evidence
+86	ual0303	passenger	34	3f8ccccd	exact	0..1	3f800000	40000000	1	-	0,1,2,3,4,6,7,8,9,11,12,13	T02	-	S15	load-only
+87	ual0303	passenger	34	3f8ccccd	exact	2..2	3f800000	40000000	1	-	0,1,2,3,4,6,7,8,9,11,12,13	T02	-	S15	load-only
+162	uel0303	passenger	35	4059999a	exact	0..100	3f400000	3fa00000	1	-	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21	T02	-	S15,S18	load-only
+163	uel0303	passenger	20	3ff33333	exact	101..200	3f400000	3fa00000	1	-	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21	T02	-	S18	load-only
+171	ues0103	ship-animation	1201	41a00000	exact	101..200	3f800000	3f800000	0	-	0	-	A01	S19,S51	T300-S51
+172	ues0103	ship-animation	701	41baaaab	exact	0..100	3f800000	3f800000	0	-	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17	-	-	S19,S51	T301-S19
+173	ues0103	ship-animation	901	41f00000	exact	201..300	3f800000	3f800000	0	-	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17	-	-	S51	T301-alternate
+400	xsc1301	-	46	3fc00000	exact	-	-	-	-	0,1	0,1	T02	-	S43	load-only
+444	xss0202	ship-animation	951	41fd5555	exact	0..100	3f800000	3f800000	0	-	0,2,7,8,9	-	-	S51	T301-xss0202

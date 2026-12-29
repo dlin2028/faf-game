@@ -1,0 +1,13 @@
+field	unit	reads	changed	active	fractional	stationaryClockPairs	referenceExact	draftExact	firstUnexplained
+still	ual0301	588	588	0	0	0	588	588	-
+still	uel0301	588	588	0	0	0	588	588	-
+still	url0301	588	588	0	0	0	588	588	-
+still	xsl0301	588	588	0	0	0	588	588	-
+flat	ual0301	588	588	566	566	0	588	588	-
+flat	uel0301	588	588	566	566	0	588	588	-
+flat	url0301	588	588	566	566	0	588	588	-
+flat	xsl0301	588	588	566	566	0	588	588	-
+slope	ual0301	588	588	566	566	0	588	588	-
+slope	uel0301	588	588	566	566	0	588	588	-
+slope	url0301	588	588	566	566	0	588	588	-
+slope	xsl0301	588	588	566	566	0	588	588	-

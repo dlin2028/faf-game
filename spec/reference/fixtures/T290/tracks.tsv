@@ -1,0 +1,12 @@
+group	slot	parent	selector	reference	sameKeys	sameParent	sameRest	sameSelector
+410	0	-1	-	rest	1	1	1	-
+410	1	0	-	moving	1	1	1	-
+410	2	1	-	moving	0	1	1	-
+410	3	1	-	moving	0	1	1	-
+410	4	1	Turret	moving	1	1	1	1
+410	5	2	-	moving	0	1	1	-
+410	6	3	-	moving	0	1	1	-
+410	7	0	-	none	1	1	1	-
+410	8	4	Turret_Muzzle	moving	1	1	1	1
+410	9	5	GroundKickup01	moving	0	1	1	0
+410	10	6	GroundKickup02	moving	0	1	1	0
