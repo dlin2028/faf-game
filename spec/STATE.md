@@ -9,18 +9,16 @@ changes what players can do.
 
 ## 29 December · Installed compatibility
 
-[Sim-96](reproduction/sim-96.md) matches 648 live and ordered
-comparisons through [T412](reference/fixtures/T412/sim-96.json).
-Both natural 54-game campaigns and all 17 T358, T360 and T387
-games agree through the timed outcomes. S09 recovered 7,585
-states and 152 computed checks. The older A07 verdict count
-varied on [repeat](reference/fixtures/T246/sim-96-repeat.tsv)
-with identical state and check streams. Additional tests still
-expose failures at [docking](reference/fixtures/T410/sim-96.tsv),
-[water impact](reference/fixtures/T421/README.md) and
-[transport loss](reference/fixtures/T422/README.md).
-The [stock fields](reference/fixtures/T353/findings.md), service
-play and ordinary replay exchange remain open.
+[Sim-97](reproduction/sim-97.md) matches all 1,086 live and
+ordered comparisons through [T425](reference/fixtures/T425/README.md).
+It recovers 12,094 states and 310 checks and keeps both natural
+54-game campaigns aligned. Three T411 games recover their earlier
+differences. The longer S51 game first differs at 38,958.
+**S50 regresses at 21,174** on the installed build. The [six additional
+fields](reference/fixtures/T423/sim-97.tsv) still have two failures.
+A post-limit firing probe loses strict agreement. The default stays
+at sim-32. The [stock fields](reference/fixtures/T353/findings.md),
+service play and ordinary replay exchange remain open.
 
 ## Working baseline
 

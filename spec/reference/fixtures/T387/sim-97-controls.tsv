@@ -1,0 +1,7 @@
+case	control	firstDifferentState	state	checks	sync	lanes
+S12	sim93	-	1	1	1	1
+S46	sim93	11273	0	0	0	0
+S50	sim93	15627	0	0	0	0
+S45	sim93	-	1	1	1	1
+S09	sim93	17532	0	0	0	0
+S03	sim93	-	1	1	1	1

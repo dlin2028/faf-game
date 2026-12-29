@@ -1,0 +1,20 @@
+{
+  "name": "sim-97",
+  "manifest_sha256": "0a41d2c41afec743347e351e3ba21d85b1453c1c95e32bd726921faf447372bb",
+  "changes": {
+    "rows": 719,
+    "sha256": "3544a306cf645f4d68d35e44fc0a14da6f282db582a97fa6adb7592d18e5ecd7"
+  },
+  "meshes": {
+    "rows": 1437,
+    "sha256": "62400cdf2b68770566c6dd16d3fa42b51ca271124c92ee57f79d1b5f6f8cc825"
+  },
+  "clips": {
+    "rows": 335,
+    "sha256": "89fae4d09e8118f3f262f9e9650f69411b0539c81e0bfa63f52f34f8d3e5cc13"
+  },
+  "matched": 1772,
+  "bytes": 135341440,
+  "results_sha256": "afacca8345543704251a9fb8fe920476ae3d410e540b1fde5222ca1236b1b1c3",
+  "altered": 719
+}

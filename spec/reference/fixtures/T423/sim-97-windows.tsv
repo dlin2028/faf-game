@@ -1,0 +1,13 @@
+case	scope	field	kind	first	last	count	firstReference	firstObserved
+S48	live	state	unequal	21265	22939	1675	1106b506fcc6e16f	cc2b6a6828cff181
+S48	live	check	unequal	21300	22900	33	6c1ba3f5d063c9c96e9b722e2f5eff66	db3b2e11d31d731d8981e89b92071919
+S48	reader	state	unequal	21265	22941	1677	1106b506fcc6e16f	cc2b6a6828cff181
+S48	reader	check	unequal	21300	22900	33	6c1ba3f5d063c9c96e9b722e2f5eff66	db3b2e11d31d731d8981e89b92071919
+S30	live	state	unequal	20149	40325	20177	c908b22d44407a90	edf6c9e56c06dda2
+S30	live	state	missing	40326	41671	1346	cfefbfcd0ff1bac8	-
+S30	live	check	unequal	20150	40300	404	11860028b55163d473283d89518ae2fc	68518d523940208c10fceafbf191ee74
+S30	live	check	missing	40350	41650	27	9a422bcdbb2889add22a68d05de03a83	-
+S30	reader	state	unequal	20149	40325	20177	c908b22d44407a90	edf6c9e56c06dda2
+S30	reader	state	missing	40326	41673	1348	cfefbfcd0ff1bac8	-
+S30	reader	check	unequal	20150	40300	404	11860028b55163d473283d89518ae2fc	68518d523940208c10fceafbf191ee74
+S30	reader	check	missing	40350	41650	27	9a422bcdbb2889add22a68d05de03a83	-

@@ -1242,6 +1242,10 @@ function linkedLayout({ path, detail, joints, scale }) {
   const measured = waterParents.get(id)
   const corrected = measured && measured.every((p,i)=>joints[i]?.[1]===p)
   const parents = measuredLayout ? measuredLayout[0] : corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
+    : id === 'xel0209' && joints[6]?.[0] === 'Arm02' && joints[6][1] === 0 &&
+      joints[8]?.[0] === 'Lug8' && joints[8][1] === 6 && joints[14]?.[0] === 'Arm_Muzzle' && joints[14][1] === 8 &&
+      joints[11]?.[0] === 'Dust02' && joints[12]?.[0] === 'Dust01'
+    ? [-1,0,0,0,0,0,0,2,6,0,0,3,4,7,8]
     : id === 'xel0209' && joints[11]?.[1] === 3 && joints[11][0] === 'Dust02' && joints[12]?.[0] === 'Dust01'
     ? [-1,0,0,0,0,0,0,2,0,0,0,3,4,7,0]
     : id === 'ual0303' && joints[4]?.[1] === 0
@@ -1283,6 +1287,18 @@ function linkedLayout({ path, detail, joints, scale }) {
     : linkedSelectors.get(id)
   const [socket,socketParent] = passengerSockets.get(id) ?? []
   const supports = new Map()
+  if (id === 'ura0401' && joints.slice(13,19).some(r=>r[1]!==0)) {
+    for (let slot=13;slot<=18;slot++) {
+      check(joints[slot][0]==='Lug'+slot && joints[slot][1]===slot-12, 'Invalid impact hierarchy')
+      supports.set(slot,slot-12)
+    }
+  }
+  if (id === 'url0306' && joints.some(([name,parent],i)=>i>0 && parent!==0)) {
+    for (const [slot,parent] of [[2,1],[3,1],[4,1],[5,2],[6,3],[7,4],[11,1]]) {
+      check(joints[slot][0]==='Lug'+slot && joints[slot][1]===parent, 'Invalid carried unit hierarchy')
+      supports.set(slot,parent)
+    }
+  }
   const movement = movementSelectors.get(id)
   if (movement && movement.some(([i,label])=>joints[i][0]===label &&
       label!=='Right_Upgrade' && label!=='Left_Upgrade')) {
