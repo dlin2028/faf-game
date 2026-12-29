@@ -1,0 +1,12 @@
+job	id	refMatch	refUnequal	refFirstTick	refFirstSlot	refAffected	sim91Match	sim91Unequal	sim91FirstTick	sim91FirstSlot	sim91Affected
+travel-3840-0-c87141bfa72b-p	xrl0403	306	3516	6	7	7,8,9,10,11,12,1,2,3,4,5,6	306	3516	6	7	7,8,9,10,11,12,1,2,3,4,5,6
+travel-3840-0-c87141bfa72b-p	ual0001	1702	944	47	2	2,8,12,20,3,9,13,21	1742	904	24	3	3,9,13,21,2,8,12,20
+travel-3840-0-c87141bfa72b-p	xsl0001	2503	1025	22	2	2,5,10,14,22,4,9,13,17,24	3138	390	167	2	2,5,10,14,22
+travel-3840-1-4ae940eed166-p	uel0001	2190	456	6	3	3,9,14,24,2,8,13,23	1662	984	6	3	3,9,14,24,2,8,13,23
+travel-3840-1-4ae940eed166-p	url0301	3234	0	-	-	-	3234	0	-	-	-
+travel-3840-1-4ae940eed166-p	url0111	882	0	-	-	-	882	0	-	-	-
+travel-3840-1-4ae940eed166-p	xsl0301	2940	0	-	-	-	2940	0	-	-	-
+travel-3840-2-f42ffc59a38e-p	url0205	882	0	-	-	-	882	0	-	-	-
+travel-3840-2-f42ffc59a38e-p	xsl0303	1176	0	-	-	-	1176	0	-	-	-
+travel-3840-2-f42ffc59a38e-p	ual0111	882	0	-	-	-	882	0	-	-	-
+travel-3840-2-f42ffc59a38e-p	url0303	2646	0	-	-	-	2646	0	-	-	-

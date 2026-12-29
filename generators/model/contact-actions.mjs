@@ -1,9 +1,10 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
-function table(name) {
-  const file = new URL('../../spec/v2/attachments/'+name+'.tsv',import.meta.url)
+function table(name,root = new URL('../../spec/v2/attachments/',import.meta.url)) {
+  const file = new URL(name+'.tsv',root)
   const [header,...rows] = readFileSync(file,'utf8').trimEnd().split(/\r?\n/)
   const columns = header.split('\t')
   return rows.map(row => {
@@ -129,11 +130,11 @@ function bySlot(rows) {
   return rows.sort((a,b)=>+a.slot-+b.slot)
 }
 
-function motions(plan='layers',samples='values',held=false) {
+function motions(plan='layers',samples='values',held=false,reads) {
   const actions = new Map(table('actions').map(a=>[a.clip,a]))
   const channels = new Map(table('channels').map(c=>[c.group+'/'+c.slot,c.refSha256]))
-  const values = table(samples)
-  const bindings = table(plan)
+  const values = Array.isArray(samples) ? samples : table(samples)
+  const bindings = Array.isArray(plan) ? plan : table(plan)
   if (held) {
     values.push(...table('held-values'))
     bindings.push(...table('held-motion'))
@@ -142,7 +143,7 @@ function motions(plan='layers',samples='values',held=false) {
   if (held && keys.size!==values.length) throw Error('Duplicate held motion data')
   const tracks = Map.groupBy(bindings,r=>r.clip)
   if (held) for (const rows of tracks.values()) bySlot(rows)
-  const observed = plan==='movement-motion' && observedActions(actions,held)
+  const observed = reads ?? (plan==='movement-motion' && observedActions(actions,held))
   const result = new Map()
   for (const [path,rows] of tracks) {
     const action = actions.get(path)
@@ -165,9 +166,17 @@ function motions(plan='layers',samples='values',held=false) {
   return result
 }
 
-let active
+let active, fold
 export function contactMotion(path,frames,duration,edition) {
   if (!hasContactActions(edition)) return
+  if (hasCrossingControls(edition) && path===waterPath) {
+    if (!fold) {
+      const {bindings,values} = waterInputs(table)
+      fold = motions(bindings,values,false,new Set([waterPath])).get(waterPath)
+    }
+    if (fold.frames!==frames || fold.seconds!==duration) throw Error('Unexpected water clock on '+path)
+    return fold.motion
+  }
   active ??= motions()
   const entry = active.get(path)
   if (!entry) return
@@ -186,7 +195,7 @@ const independent = {
 function boarding(plan='boarding-anchors',extra) {
   const controls = Object.groupBy(table('controls'), r=>r.key)
   const units = new Map(table('roster').map(u=>[u.id,u]))
-  const anchors = table(plan)
+  const anchors = Array.isArray(plan) ? plan : table(plan)
   if (extra) anchors.push(...table(extra))
   const grouped = Map.groupBy(anchors,r=>r.id)
   if (extra) for (const rows of grouped.values()) bySlot(rows)
@@ -326,11 +335,27 @@ function movementTables() {
   return {names,tracks,anchors:boarding('movement-anchors')}
 }
 
+let crossings
+function crossingControls() {
+  if (!crossings) {
+    const {anchors,bindings,values,expected} = crossingInputs(table)
+    crossings = {anchors:boarding(anchors),actions:motions(bindings,values),expected}
+  }
+  return crossings
+}
+
 let movement
 export function movementPoints(design,edition) {
   if (!hasMovementControls(edition)) return
   movement ??= movementTables()
   const names = movement.names.get(design.path)
+  if (hasCrossingControls(edition)) {
+    const anchors = crossingControls().anchors.get(design.id)
+    if (anchors) {
+      const prior = movement.anchors.get(design.id) ?? []
+      return {names:names ?? [],anchors:[...prior,...anchors].sort((a,b)=>a[0]-b[0])}
+    }
+  }
   if (names) return {names,anchors:movement.anchors.get(design.id) ?? []}
 }
 
@@ -360,6 +385,16 @@ export function movementAction(record,edition) {
   }
   heldLayers ??= motions('movement-motion','movement-values',true)
   const result = reviseMotion(record,heldLayers.get(record.path))
+  if (hasCrossingControls(edition)) {
+    const {actions,expected} = crossingControls()
+    const update = actions.get(result.path)
+    if (update) {
+      for (const [name,index] of expected.get(result.path))
+        if (result.motion.findIndex(t=>t.name===name)!==index)
+          throw Error('Unexpected crossing binding on '+result.path+' at '+name)
+      return reviseMotion(result,update)
+    }
+  }
   // T337 requires the lower controller to survive on the leg while folded.
   if (result.path!=='/units/ual0106/ual0106_afold01.sca') return result
   const motion = result.motion.filter(t=>t.name!=='Lug9')

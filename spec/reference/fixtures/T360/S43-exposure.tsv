@@ -1,0 +1,17 @@
+case	provider	path	reads	priorT289Games	priorT358Games	death	naval	air	experimental
+S43	units.nx2	/units/xsb0102/xsb0102_adeath.sca	1	29	2	1	0	1	0
+S43	units.nx2	/units/xsb0103/xsb0103_adeath.sca	1	19	0	1	1	0	0
+S43	units.scd	/units/ues0103/ues0103_a001.sca	3	14	0	1	1	0	0
+S43	units.scd	/units/ues0103/ues0103_adeath01.sca	1	13	0	1	1	0	0
+S43	units.scd	/units/ues0103/ues0103_adeath02.sca	3	12	0	1	1	0	0
+S43	units.scd	/units/ues0201/ues0201_adeath02.sca	1	0	0	1	1	0	0
+S43	units.scd	/units/ues0202/ues0202_adeath01.sca	1	3	0	1	1	0	0
+S43	units.scd	/units/ues0202/ues0202_adeath02.sca	1	3	0	1	1	0	0
+S43	units.scd	/units/urb3102/urb3102_aupgrade.sca	1	0	0	0	0	0	0
+S43	units.scd	/units/urb3102/urb3102_lod0.scm	1	0	0	0	0	0	0
+S43	units.scd	/units/urb4201/urb4201_lod0.scm	1	0	0	0	0	0	0
+S43	units.scd	/units/urs0103/urs0103_asink.sca	18	14	1	1	1	0	0
+S43	units.scd	/units/urs0103/urs0103_asink02.sca	18	10	2	1	1	0	0
+S43	units.scd	/units/urs0103/urs0103_asink03.sca	14	14	0	1	1	0	0
+S43	units.scd	/units/urs0203/urs0203_asink.sca	13	20	1	1	1	0	0
+S43	units.scd	/units/xss0103/xss0103_adeath02.sca	1	16	0	1	1	0	0

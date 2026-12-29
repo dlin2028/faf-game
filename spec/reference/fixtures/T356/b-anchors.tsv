@@ -1,0 +1,5 @@
+id	model	slot	parent	restXYZ_WXYZ	scaleBits	candidateSelector	candidateParent	candidateXYZ_WXYZ
+url0401	/units/url0401/url0401_lod0.scm	24	0	417c7320 bf93ca82 c19c379a 347fffe7 b514442a bf800000 b554442a	3dcccccd	Exhaust_Right	0	409a730e 41233330 c1655673 3f800000 b3b504f4 00000000 00000000
+url0401	/units/url0401/url0401_lod0.scm	25	0	c181973c bf93ca82 c19c379a 347fffe7 b514442a bf800000 b554442a	3dcccccd	Exhaust_Left	0	c13dba4a 41423d72 40d87edd 3f800000 b3b504f4 00000000 00000000
+url0401	/units/url0401/url0401_lod0.scm	26	0	417c7320 bf93ca70 41e6ca7e 347fffe7 b514442a bf800000 b554442a	3dcccccd	Exhaust_Right_Front	0	414a92ea 416147af 408b66a6 3f800000 b3b504f4 00000000 00000000
+url0401	/units/url0401/url0401_lod0.scm	27	0	c181973c bf93ca70 41e6ca7e 347fffe7 b514442a bf800000 b554442a	3dcccccd	Exhaust_Left_Front	0	c0da0804 418028f5 c15309b0 3f800000 b3b504f4 00000000 00000000

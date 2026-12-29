@@ -1,0 +1,13 @@
+job	actor	id	pointRows	unequal	firstTick	firstSlot	referenceContacts	candidateContacts	firstUnequalContactIndex
+travel-3840-0-c87141bfa72b-p	1	xrl0403	3822	2433	16	7	29	38	0
+travel-3840-0-c87141bfa72b-p	2	ual0001	2646	1540	16	9	38	63	0
+travel-3840-0-c87141bfa72b-p	3	url0001	2646	0	-	-	31	31	-1
+travel-3840-0-c87141bfa72b-p	4	xsl0001	3528	1927	16	5	26	40	0
+travel-3840-1-4ae940eed166-p	1	uel0001	2646	1588	16	9	33	33	0
+travel-3840-1-4ae940eed166-p	2	url0301	3234	588	5	21	25	25	-1
+travel-3840-1-4ae940eed166-p	3	url0111	882	294	5	4	0	0	-1
+travel-3840-1-4ae940eed166-p	4	xsl0301	2940	588	5	16	0	0	-1
+travel-3840-2-f42ffc59a38e-p	1	url0205	882	294	5	4	0	0	-1
+travel-3840-2-f42ffc59a38e-p	2	xsl0303	1176	588	5	10	0	0	-1
+travel-3840-2-f42ffc59a38e-p	3	ual0111	882	588	5	3	0	0	-1
+travel-3840-2-f42ffc59a38e-p	4	url0303	2646	1960	16	2	0	0	-1

@@ -276,7 +276,7 @@ test('T255 reversing wheels retain the held opening and pass motion to seat 6', 
 })
 
 test('V2.2 compares all scale variants, negative lookups and measured action paths', () => {
-  const { overview, actions, records, requests, causes } = audit(bytes)
+  const { overview, actions, records, requests, causes } = audit(bytes,{readScope:'T254'})
   assert.equal(overview.ids,675)
   assert.equal(overview.models,565)
   assert.equal(overview.scales,574)

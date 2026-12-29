@@ -93,9 +93,28 @@ A constant key can change rotation through relative composition.
 A slot with no key still inherits the preceding controllers and
 its parent's motion. Keep driver and visual roles separate.
 
+## Current reads
+
+The default audit adds [T359](../../reference/fixtures/T359/observed.md)
+to T254. Count 333 distinct observed action paths, including 60 first
+seen in later trials. Attribute a shared read to its path alone when
+the controller is unknown. In particular the two declarations of
+UAB3202's open action do not establish which model activated it.
+Use the path flag for dependency coverage and the attributed group
+for controller coverage. The [mixed-92 table](mixed-92.tsv) validates
+126 additional binding comparisons against their generated digest.
+Keep earlier mixed tables for earlier providers.
+
+To repeat the original read set in a module, pass
+`{readScope:'T254'}` as the second argument to `audit`. This changes
+the read evidence used for classification, leaving the measured kit
+and comparisons intact. The full T360 campaign is a separate test of
+the frozen T359 observation set.
+
 ## Reproduction
 
 ```powershell
+node spec/v2/attachments.mjs out/sim-92
 node spec/v2/attachments.mjs out/sim-89
 node spec/v2/attachments.mjs out/sim-89 --causes
 node spec/v2/attachments.mjs out/sim-89 --requests

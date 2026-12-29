@@ -170,9 +170,25 @@ function evaluateRest(read) {
 }
 
 const actions = table('actions')
+
+// A path may be shared by actors with different control layouts. A load
+// proves file use, even when the consuming group cannot be identified.
+const laterReads = new Map()
+const declared = Map.groupBy(actions,a=>a.clip)
+for (const row of table('../../reference/fixtures/T359/observed')) {
+  const matches = declared.get(row.clip)
+  const groups = new Set(matches?.map(r=>r.group))
+  assert(matches && matches.every(r=>r.read_in==='-' && r.provider===row.provider))
+  assert(!laterReads.has(row.clip) && /^[1-9][0-9]*$/.test(row.reads))
+  assert(groups.size===1 ? groups.has(row.group) : row.group==='-')
+  assert(/^[A-Za-z0-9_-]+$/.test(row.job) && /^T[1-9][0-9]*$/.test(row.source))
+  assert([row.nativeSHA256,row.accessSHA256].every(pin=>/^[0-9a-f]{64}$/.test(pin)))
+  laterReads.set(row.clip,{group:row.group,witness:row.source+'/'+row.job})
+}
+
 const channels = Object.groupBy(table('channels'), r => r.group)
 const mixed = new Map()
-for (const row of [...table('mixed'), ...table('mixed-87'), ...table('mixed-88'), ...table('mixed-89'), ...table('mixed-90'), ...table('mixed-91')]) {
+for (const row of [...table('mixed'), ...table('mixed-87'), ...table('mixed-88'), ...table('mixed-89'), ...table('mixed-90'), ...table('mixed-91'), ...table('mixed-92')]) {
   const id = [row.group, row.slot, row.pin].join('/')
   assert(!mixed.has(id), 'Duplicate mixed binding '+id)
   mixed.set(id, row.comparison)
@@ -197,7 +213,8 @@ function comparison(expected, current) {
   return expected === current ? 'exact' : 'different'
 }
 
-function evaluateActions(read, models) {
+function evaluateActions(read, models, readScope) {
+  assert(['current','T254'].includes(readScope),'Unknown action read scope')
   const cache = new Map(), paths = new Map(), grouped = new Map(), records = []
   const scores = []
   for (const r of actions) {
@@ -213,7 +230,10 @@ function evaluateActions(read, models) {
       cache.set(r.clip, {current, measured, timing, signedKeys:new Map()})
     }
     const {current, measured, timing, signedKeys} = cache.get(r.clip)
-    paths.set(r.clip, {timing, observed:r.read_in !== '-' || paths.get(r.clip)?.observed === true})
+    const supplemental = readScope==='current' ? laterReads.get(r.clip) : undefined
+    const pathRead = supplemental?.witness ?? r.read_in
+    const groupRead = supplemental?.group===r.group ? pathRead : r.read_in
+    paths.set(r.clip, {timing, observed:pathRead !== '-' || paths.get(r.clip)?.observed === true})
     const key = r.group
     if (!grouped.has(key)) {
       const rows = channels[key].map(point => {
@@ -240,7 +260,7 @@ function evaluateActions(read, models) {
     scores.push(...rows)
     const counts = tally(rows)
     const differing = rows.filter(x => !['none','exact'].includes(x)).length
-    records.push({id:r.id, path:r.clip, group:key, timing, read:r.read_in, differing, counts})
+    records.push({id:r.id, path:r.clip, group:key, timing, read:groupRead, pathRead, differing, counts})
   }
   const observedPaths = [...paths.values()].filter(p => p.observed)
   return {
@@ -256,9 +276,9 @@ function evaluateActions(read, models) {
   }
 }
 
-export function audit(read) {
+export function audit(read, {readScope='current'}={}) {
   const {overview,causes,requests,models} = evaluateRest(read)
-  return {overview, causes, requests, ...evaluateActions(read, models)}
+  return {overview, causes, requests, ...evaluateActions(read, models, readScope)}
 }
 
 // A retained mount is only eligible for comparison after its entire package
@@ -309,6 +329,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   } else if (option === '--requests') {
     report(requests,'origin id key selectorKind selector operation source scope rule slot status comparison fixtures queryFixtures')
   } else if (option === '--actions') {
-    report(records,'id path group timing read differing')
+    report(records,'id path group timing read pathRead differing')
   } else throw Error('Choose --causes, --requests or --actions')
 }

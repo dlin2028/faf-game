@@ -1,0 +1,11 @@
+omit	pointMismatches	positionMismatches	firstScriptSample	firstSlot	lastScriptSample
+none	0	0	-	-	-
+all	920	366	75	0	258
+0	919	2	75	0	258
+4	365	183	75	4	257
+12	0	0	-	-	-
+3	365	183	75	3	257
+11	2	2	251	11	253
+10	0	0	-	-	-
+no-hold	755	302	91	0	241
+no-last-zero	5	0	258	0	258

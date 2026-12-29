@@ -1187,6 +1187,8 @@ function linkedLayout({ path, detail, joints, scale }) {
   const measured = waterParents.get(id)
   const corrected = measured && measured.every((p,i)=>joints[i]?.[1]===p)
   const parents = corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
+    : id === 'xel0209' && joints[11]?.[1] === 3 && joints[11][0] === 'Dust02' && joints[12]?.[0] === 'Dust01'
+    ? [-1,0,0,0,0,0,0,2,0,0,0,3,4,7,0]
     : id === 'ual0303' && joints[4]?.[1] === 0
     ? [-1,0,0,0,0,0,1,2,3,4,5,7,8,9,10,0,0,6]
     : id === 'uea0107' && joints[24]?.[0] === 'Attachpoint_Lrg_02'
@@ -1233,6 +1235,17 @@ function linkedLayout({ path, detail, joints, scale }) {
     for (const [i,label,parent] of movement) {
       names[i] = label
       if (parent!==undefined) supports.set(i,parent)
+    }
+  }
+  // T356 reparents these two pairs together. Previous layouts keep
+  // both parents at the root, including those with the same labels.
+  const contactPair = id === 'url0301' ? [[19,14],[21,15]]
+    : id === 'xsl0301' ? [[16,8],[17,9]] : undefined
+  if (contactPair?.some(([i])=>joints[i][1]!==0)) {
+    for (const [i,parent] of contactPair) {
+      const selector = movement.find(([slot])=>slot===i)[1]
+      check(joints[i][0]===selector && joints[i][1]===parent, 'Invalid paired travel contact')
+      supports.set(i,parent)
     }
   }
   if (id === 'uea0104' && joints[34][0] === 'Back_Left_Engine_P01') {

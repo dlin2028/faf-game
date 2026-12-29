@@ -332,7 +332,8 @@ test('T267 carrier controls match the measured intermediate and held phases', ()
 })
 
 test('V2.2 reconciles the new bindings without losing earlier exact paths', () => {
-  const now = audit(bytes), prior = audit(simulationFrames('sim-87').bytes)
+  const scope={readScope:'T254'}
+  const now = audit(bytes,scope), prior = audit(simulationFrames('sim-87').bytes,scope)
   assert.deepEqual(now.overview.numeric,{exact:5347,local:1602,parent:225,unavailable:38})
   assert.deepEqual(now.actions.channels,{exact:4800,none:2940,omitted:3940,different:1311,extra:21})
   assert.equal(now.overview.bindings.exact,3656)

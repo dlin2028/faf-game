@@ -9,15 +9,18 @@ changes what players can do.
 
 ## 29 December · Installed compatibility
 
-[Sim-91](reproduction/sim-91.md) preserves the transport corrections
-in [sim-90](reproduction/sim-90.md) and matches 54 of 54 fresh stock
-recordings with private field mounts. All 54 fresh independent-field
-recordings agree too. The [standalone map inventory](reference/fixtures/T353/findings.md)
-still lacks the 54 stock fields. The live service and replay exchange
-remain unverified. The [systematic tests](reference/fixtures/T357/campaign.md)
-exercise 242 IDs in 108 pairs. All 216 live comparisons agree.
-Thirteen probes differ and only eight comparisons match all tail rows.
-Keep these results separate from the release baseline below.
+[Sim-92](reproduction/sim-92.md) matches all 216 live and ordered
+comparisons in the [T357 campaign](reference/fixtures/T357/sim-92.json).
+The 13 remaining probe differences on sim-91 are resolved. Only eight
+comparisons match every shutdown row. Of 6,133 applicable operations
+across 675 registrations, 886 have a matching exercise in that campaign.
+The 54 fresh independent-field and 54 private stock-field reader tests
+still agree, as do [five additional games](reference/fixtures/T358/installed.md).
+In a [further six](reference/fixtures/T360/installed.md), only S44 agrees.
+The first S53 difference is state 6,216. The
+[54 stock fields](reference/fixtures/T353/findings.md), service play
+and ordinary replay exchange remain open. Keep these measurements
+separate from the release baseline below.
 
 ## Working baseline
 

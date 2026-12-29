@@ -1,0 +1,13 @@
+test	subject	id	pointRows	unequal	firstTick	firstSlot	firstSampleWithClock	lastSampleWithClock	samplesWithClock
+watch-flat	1	xsl0202	2940	1752	16	3	16	234	219
+watch-flat	2	ual0401	2646	1816	16	1	16	242	227
+watch-flat	3	url0402	7350	5760	16	6	16	255	240
+watch-flat	4	xsl0401	3528	2031	16	4	16	240	225
+watch-slope	1	xsl0202	2940	1752	16	3	16	234	219
+watch-slope	2	ual0401	2646	1816	16	1	16	242	227
+watch-slope	3	url0402	7350	5760	16	6	16	255	240
+watch-slope	4	xsl0401	3528	2093	16	4	16	240	225
+shore	1	xel0209	1470	1176	5	4	-	-	0
+shore	2	uel0203	1470	0	-	-	-	-	0
+shore	3	uel0105	2058	0	-	-	-	-	0
+shore	4	url0105	2058	0	-	-	-	-	0

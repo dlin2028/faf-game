@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -232,7 +232,9 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasHeldControls(edition) && heldRotations.get(entry.vpath)) ||
+  const changes = (hasCrossingControls(edition) && entry.vpath==='/units/xsl0001/xsl0001_awalk.sca' &&
+      [['Right_Foot','2200da90c358d969046d734b6e771f0ab2f38fa47e4eed137b25afd382ead13e']]) ||
+    (hasHeldControls(edition) && heldRotations.get(entry.vpath)) ||
     (hasMovementControls(edition) && movementRotations.get(entry.vpath)) ||
     (hasWaterlineControls(edition) && effectRotations.get(entry.vpath))
   for (const [name,pin] of (changes || (signed ? [signed] : []))) {

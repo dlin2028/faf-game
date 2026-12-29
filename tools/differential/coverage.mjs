@@ -153,7 +153,7 @@ export function inventory(result, trials = []) {
     }
   })
   const difference = x => !['exact','absent','count','special'].includes(x.comparison)
-  const observed = actionPaths.filter(a=>a.read!=='-')
+  const observed = actionPaths.filter(a=>(a.pathRead ?? a.read)!=='-')
   const summary = {
     ids:unitsById.length, variants:tally(unitsById.map(u=>u.variant)),
     applicable:tally(unitsById.flatMap(u=>u.mechanics)), untested:tally(unitsById.flatMap(u=>u.untested)),

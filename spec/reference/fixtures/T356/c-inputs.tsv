@@ -1,0 +1,7 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uel0307/uel0307_lod0.scm	/units/uel0307/uel0307_aactivate.sca	6	0	3dcccccd	40133333 bfb33333 c019999a 33a22169 28a22169 3f800000 34800000	Exhaust_Right	movement	13d123cd0f8b0fddbfa145fe73368f048464ce2ad340a7a899e374491c72587b
+/units/uel0307/uel0307_lod0.scm	/units/uel0307/uel0307_aactivate.sca	7	0	3dcccccd	c0133333 bfb33333 c019999a 33a22169 28a22169 3f800000 34800000	Exhaust_Left	movement	73856bd297d864727eb09b51d59c15c0a140c841c563cf9b30fd1009b180392a
+/units/uel0401/uel0401_lod0.scm	/units/uel0401/uel0401_aactivate.sca	18	1	3e5c28f6	41130fa1 c03f5fe0 c0113bba 3f3cbe34 bf2cf37c 00000000 00000000	Wheel_Right02	movement	91799ebbe62e56547af6214c7a701ac3cdc9b7f49c2a9ff5d2356f4b1d67bf8d
+/units/uel0401/uel0401_lod0.scm	/units/uel0401/uel0401_aactivate.sca	19	1	3e5c28f6	c112f129 c03f5fe4 c0113ba3 3f3cbe36 bf2cf37a 00000000 00000000	Wheel_Left02	movement	ff0d3beda6e28fbce44082ad6a0fe60fb57ac0724b7d167ab13e0926088d2ab1
+/units/uel0401/uel0401_lod0.scm	/units/uel0401/uel0401_aactivate.sca	66	18	3e5c28f6	3af8c000 4099b468 bf92b258 33654987 33654980 bf3504f6 bf3504f0	Exhaust_Right02	movement	7d18410225488eb7dca66ddf53c41c7eaf2b975daeb34c61b9d7f677e4e25bb7
+/units/uel0401/uel0401_lod0.scm	/units/uel0401/uel0401_aactivate.sca	67	19	3e5c28f6	bc12b800 4099b47a bf92b263 3365498a 3365497e bf3504f7 bf3504ef	Exhaust_Left02	movement	afd9d7d2ff2e79130581f62432043b85982ea7adcadfd6f165079b973cf34a6d

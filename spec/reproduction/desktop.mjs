@@ -566,6 +566,13 @@ const providers = new Map([
     manifest: 'aab521b4a4c97f55e854e554d8b20d8c08d244a7a907e43b7fbb22e938f00b5f',
     changes: '04d791d68f5d983c52d9e020bfd7949bf5c82a923334044c1b5b9f3d84ac6ec3',
   }],
+  ['sim-92', {
+    parent: 'sim-91', bytes: 2678028493,
+    ledger: '2fbecd27bcfc2e5f251585b7d663d916123eb86a5e5ccbe971913293cc7d1de2',
+    manifest: 'a6cba82bd80e7957090af1749c58d4b1f4bec2f43bf971a316c3d122bde2d693',
+    changes: 'f0640b2a6febd68b7cd355833eeb0ca6a083b9a7305baa268360f42b914224c2',
+    actions: ['content/units/xel0209/xel0209_afold.sca'],
+  }],
 ])
 
 export function desktopArguments(values) {

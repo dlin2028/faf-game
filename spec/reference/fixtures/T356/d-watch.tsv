@@ -1,0 +1,9 @@
+test	arm	id	slot	selector	hits	minimumLocalY	minimumTicks
+travel-3840-21-42c8b2147d6c-p	reference	uel0301	11	Leg_Left_B03	21	3d6b9400	76
+travel-3840-21-42c8b2147d6c-p	reference	uel0301	12	Leg_Right_B03	21	3d6b2200	90
+travel-3840-21-42c8b2147d6c-p	sim91	uel0301	11	Leg_Left_B03	21	3d6b9400	76
+travel-3840-21-42c8b2147d6c-p	sim91	uel0301	12	Leg_Right_B03	21	3d6b2200	90
+travel-3840-22-3394bff83502-p	reference	ual0301	9	Leg_Left_B03	33	3d17d200	157
+travel-3840-22-3394bff83502-p	reference	ual0301	10	Leg_Right_B03	34	3d0b5a00	155
+travel-3840-22-3394bff83502-p	sim91	ual0301	9	Leg_Left_B03	33	3d17d200	157
+travel-3840-22-3394bff83502-p	sim91	ual0301	10	Leg_Right_B03	34	3d0b5a00	155

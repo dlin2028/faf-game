@@ -228,7 +228,8 @@ test('only measured sinking tracks can retain a signed crossing', () => {
 })
 
 test('V2.2 reconciles the new bindings without losing earlier exact paths', () => {
-  const now = audit(bytes), prior = audit(simulationFrames('sim-88').bytes)
+  const scope={readScope:'T254'}
+  const now = audit(bytes,scope), prior = audit(simulationFrames('sim-88').bytes,scope)
   assert.deepEqual(now.overview.numeric,{exact:5776,local:1227,parent:171,unavailable:38})
   assert.deepEqual(now.actions.channels,{exact:4910,none:2940,omitted:3840,different:1301,extra:21})
   assert.equal(now.overview.bindings.exact,3989)

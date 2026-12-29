@@ -154,7 +154,7 @@ test('T305 isolates a single local float and never credits a missing read or a f
 })
 
 test('T306 keeps all registered variants, numeric and missing uses, and the first unequal ancestor', () => {
-  const baseline=inventory(audit(bytes))
+  const baseline=inventory(audit(bytes,{readScope:'T254'}))
   const {summary,consumers,units}=baseline
   assert.deepEqual(summary.variants,{base:593,spawn:37,external:7,preset:25,placeholder:13})
   assert.equal(units.length,675)

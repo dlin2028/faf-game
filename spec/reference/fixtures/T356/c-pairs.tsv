@@ -1,0 +1,15 @@
+comparison	job	states	stateUnequal	checks	checkUnequal	views	viewUnequal	entries	entryUnequal	points	candidatePoints	pointUnequal	contacts	candidateContacts	contactOrdinalUnequal	otherUnequal
+91	travel-3840-10-448f6c56d0ee-a	301	0	7	0	301	0	4413	0	0	0	0	0	0	0	0
+91	travel-3840-10-448f6c56d0ee-p	301	0	7	0	301	0	4413	0	5586	5586	586	0	0	0	0
+91	travel-3840-11-f53ef4fcd04d-a	301	0	7	0	301	0	3890	0	0	0	0	0	0	0	0
+91	travel-3840-11-f53ef4fcd04d-p	301	0	7	0	301	0	3890	0	1764	1764	1172	0	0	0	0
+91	travel-3840-12-06c82edc6d25-a	301	0	7	0	301	0	4118	0	0	0	0	0	0	0	0
+91	travel-3840-12-06c82edc6d25-p	301	0	7	0	301	0	4118	0	6762	6762	0	0	0	0	0
+91	travel-3840-13-bff7bcd35cdb-a	366	0	8	0	366	0	4638	0	0	0	0	0	0	0	0
+91	travel-3840-13-bff7bcd35cdb-p	366	0	8	0	366	0	4638	0	3590	3590	0	0	0	0	0
+91	travel-3840-14-efe6e06bb05c-a	301	0	7	0	301	0	4413	0	0	0	0	0	0	0	0
+91	travel-3840-14-efe6e06bb05c-p	301	0	7	0	301	0	4413	0	2352	2352	0	0	0	0	0
+91	travel-3840-15-2ff9379a478e-a	301	0	7	0	301	0	4118	0	0	0	0	0	0	0	0
+91	travel-3840-15-2ff9379a478e-p	301	0	7	0	301	0	4118	0	4116	4116	0	0	0	0	0
+91	travel-3840-16-15574b3f3594-a	301	0	7	0	301	0	3819	0	0	0	0	0	0	0	0
+91	travel-3840-16-15574b3f3594-p	301	0	7	0	301	0	3819	0	4998	4998	0	0	0	0	0
