@@ -1,0 +1,4 @@
+unit	source	kind	amount	events	ticks
+xsl0402	1	actor	1000	11	10,11,12,13,14,15,18,19,21,22,23
+uxl0021	1	actor	120	6	33,53,73,93,113,133
+uxl0021	268435456	projectile	1	1	33

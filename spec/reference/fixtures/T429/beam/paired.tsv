@@ -1,0 +1,2 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+aim-429-xsl0402	100	100	2	100	1880	97	1,1,1,1	1,1,1,1	-	spawn=2,health=94,end=1	84d2b293a1421954c95ee1198d9de65dcc663c085cf04f8fae6e2ea58d26f9d0	a0f28694c31483293e58c0f8bee8b176f6e3236d77c7d2a76364599381a2d246

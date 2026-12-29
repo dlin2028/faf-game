@@ -1,0 +1,20 @@
+stage	scope	observation
+arm	reference	ed3986fb05393146f8fc1269a4bf998e91c72318b41f1c2befa36ebb15b415bd
+arm	sim-97	ef0473d7343e27c7a893dcb57b3d74babd34091e76b3a5b6ff276a112ba02c4c
+arm	installed-manifest	0a41d2c41afec743347e351e3ba21d85b1453c1c95e32bd726921faf447372bb
+active	186,187,188	Three opening controllers created in this order. Each initially runs in reverse then immediately switches forward on Water creation.
+unobserved	183,184,185	No death action loaded in this capture.
+unobserved	CannonAnim	No CannonAnim clock was available. The opening controller clocks below are derived, not instrumented.
+script-5	before-first-advance	Rest pose, no clip delta yet. Clock zero is an initialization value.
+script-6..9	opening	Add 0.1 per tick to each opening clock, rounding to binary32. Down at 9 selects reverse after the sample.
+script-10..260	closing-then-held	Subtract 0.1 per tick. At 13 clock 32800000 rounds near frame zero. Clamp to zero from 14. Top at 260 selects forward after the sample.
+script-261..298	reopening-then-held	Add 0.1 through the action duration then clamp. Group 188 clamps at 275 and groups 186 and 187 at 291.
+phase	derived	Multiply binary32 seconds by binary32 (frames minus one) / duration. Apply V2 interpolation rules including endpoint tolerance.
+composition	local	Begin with scaled rest. In creation order, for each present track compute join(key,inv(unscaledRest)), scale delta XYZ, then join(delta,currentLocal). Preserve signed WXYZ.
+root-0	slider	Equivalent sampled displacement in root local Y. Step -0.1 from tick 102 until -0.5 at 106. Step +0.1 from 172 until zero. Same XYZ also obtained with equivalent slide order at observed precision.
+world	slots	Join final local to parent world, using the current observed body as root parent. Use slots 0 to 10 and 44. Compare XYZ and rotated positive Z to sampled points.
+scope	294-ticks-both-arms	7056/7056 signed XYZ and forward tuples match. Intermediate local and world rotations are derived, not instrumented.
+sensitivity	reverse-order-188-187-186	6690/7056 tuples match, 366 unequal forwards.
+sensitivity	omit-188	6208/7056 tuples match.
+sensitivity	omit-187	259/7056 tuples match.
+sensitivity	omit-186	177/7056 tuples match.

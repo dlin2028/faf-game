@@ -1,0 +1,4 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/ues0401/ues0401_lod0.scm	/units/ues0401/ues0401_aopen02.sca	9	0	3db851ec	37f3a65a 41391b23 c28c3a48 333bbd2e 34a88842 bf800000 38800000	Back_Panel	boarding	7d1598b2c55e970d4f2a8c16c7fcd0f7960b99fede860287876e8c6698aa654e
+/units/ues0401/ues0401_lod0.scm	/units/ues0401/ues0401_aopen02.sca	10	0	3db851ec	37f34000 40b5f2bf c2965053 3f3504f6 bf3504f0 00000000 00000000	AA_Platform	boarding	b889e3dcbe0ed3d7d1186063497f5f8e3f4854ea7d6e18265d57a1a6b13392ce
+/units/ues0401/ues0401_lod0.scm	/units/ues0401/ues0401_aopen02.sca	44	10	3db851ec	28800000 bfd3e129 34676d00 3f800000 b4800000 1c000000 91000000	AA_Point	boarding	6b91578dedc09faafaafbb8172edce0f5c3103c9725efdab0590dfa7fb75985f

@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
 import { dock, dockFamilies } from './dock.mjs'
 import { dive, diveFamilies } from './dive.mjs'
+import { aim, aimFamilies } from './aim.mjs'
 import { pods, podFamilies } from './pods.mjs'
 import { crash, crashCases, crashContact } from './crash.mjs'
 import { walk } from './walk.mjs'
@@ -36,7 +37,8 @@ const generators = { pods, dock, crash, walk, crossings, ride, works, industry, 
 const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
 generators.dive=dive
-Object.assign(families,engineerFamilies,indirectFamilies,podFamilies,diveFamilies)
+generators.aim=aim
+Object.assign(families,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,aimFamilies)
 
 export function familyCases(name) {
   if (name==='airTargets' || name==='airPilot' || name==='airRest') {

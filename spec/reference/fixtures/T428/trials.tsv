@@ -1,0 +1,4 @@
+arm	layerSHA256	case	field	recordingSHA256	manifestSHA256	states	checks	firstState	firstCheck	stateDiff	stateMissing	checkDiff	checkMissing	referenceEnd	end	referenceResults	matchedBeatResult	desyncs	counterDifferences	scriptFaults	status
+sim-96	-	S48	X1MP_008	442ba1268a242ca9915e5b08f3cf1a3765c91903258254569dcec3b5ae4abddb	dbe39895fa63cda8ea67866655a66ec7cd7b3e0452a02aa78192c53b859a0198	22940	459	21265	21300	1675	0	33	0	22939	22939	6	6	33	6	39	live-difference
+sim-97	-	S48	X1MP_008	442ba1268a242ca9915e5b08f3cf1a3765c91903258254569dcec3b5ae4abddb	0a41d2c41afec743347e351e3ba21d85b1453c1c95e32bd726921faf447372bb	22940	459	21265	21300	1675	0	33	0	22939	22939	6	6	33	6	39	live-difference
+sim-96+muzzle	213aefe0ffb70fee7ddb3e2e5ae28b5ea0b40dc0c26ee3288b8eedb5a3727e70	S48	X1MP_008	442ba1268a242ca9915e5b08f3cf1a3765c91903258254569dcec3b5ae4abddb	dbe39895fa63cda8ea67866655a66ec7cd7b3e0452a02aa78192c53b859a0198	22940	459	-	-	0	0	0	0	22939	22939	6	6	0	0	39	exact
