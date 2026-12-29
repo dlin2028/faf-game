@@ -165,8 +165,14 @@ export function activation(row) {
       if (job.water && events.water.gone) add(job.unit,'destruction','gone','first rider removal observation')
       else add(job.unit,'presence','present','passenger observed before cap')
     } else {
-      add(job.unit,'naval','kill','layer and position at kill')
-      if (job.water && !events.water.gone) add(job.unit,'presence','present','vessel observed before cap')
+      const aircraft=job.subject==='aircraft'
+      add(job.unit,aircraft?'crash':'naval','kill','layer and position at kill')
+      if(aircraft&&job.probe) {
+        const first=events.water.firstImpact
+        add(job.unit,'collision','impact','aircraft impact callback')
+        if(first?.water)add(job.unit,'sinking','impact','unguarded water impact')
+      }
+      if (job.water && !events.water.gone) add(job.unit,'presence','present',aircraft?'aircraft observed before cap':'vessel observed before cap')
       else add(job.unit,'destruction','gone','first removal observation')
     }
     if (job.probe) {

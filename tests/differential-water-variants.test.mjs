@@ -86,6 +86,10 @@ test('Feedback rotates tried preludes, closes observed branches and retains exha
   const dry=planVariants([...trials,batch('271',2),batch('271',3)])
   assert.equal(decision(dry,'urs0201').state,'exhausted')
   assert.equal(action(dry,'272').state,'unobserved')
+  const more=planVariants([...trials,batch('271',2),batch('271',3)],{scouts:8})
+  assert.equal(more.selection.scouts,8)
+  assert.equal(decision(more,'urs0201').prelude,4)
+  assert.deepEqual(more.cases.slice(0,2).map(c=>generate(c).job.z),[192,192])
 })
 
 test('A second positive death path blocks isolation even when the action index missed it',()=>{
@@ -121,11 +125,11 @@ test('Incomplete ship runs do not exhaust a prelude or collide with existing IDs
 
 test('Common prelude events enforce kill order and keep earlier ship scripts intact',()=>{
   const inputs=planVariants([batch()]).cases
-  for(const prelude of [1,2,3])for(const input of inputs) {
+  for(const prelude of [1,2,3,4,5,6,7,8])for(const input of inputs) {
     const {job,script}=generate({...input,prelude})
     assert(script.indexOf('scout:Kill()')<script.indexOf('unit:Kill()'))
     assert(!generate({...input,prelude:undefined}).script.includes('scout'))
-    assert.equal(job.z,[164,156,176][prelude-1])
+    assert.equal(job.z,[164,156,176,192,164,156,176,192][prelude-1])
     const row=(tick,marker)=>({tick:String(tick),marker})
     const xyz=[job.x,12,job.z].join('|')
     const events=[row(5,'spawn|1|'+job.unit+'|Water|'+xyz+'|12|7'),
@@ -133,7 +137,7 @@ test('Common prelude events enforce kill order and keep earlier ship scripts int
       row(job.at,'kill|1|Water|'+xyz),row(320,'gone|1'),row(449,'end')]
     assert.equal(compareEvents(job,events,events).different,0)
     const numbered=id=>events.with(1,row(6,'prelude|'+id+'|uel0101|Land|96|16|64'))
-    const shifted=numbered(prelude===1?4:8)
+    const shifted=numbered(prelude+3)
     assert.equal(compareEvents(job,shifted,shifted).different,0)
     assert.equal(compareEvents(job,events,shifted).first.field,'entity')
     for(const id of ['0','1','-1','2.5','two','4294967296',...(prelude>1?['3']:[])])
@@ -141,12 +145,12 @@ test('Common prelude events enforce kill order and keep earlier ship scripts int
     assert.throws(()=>compareEvents(job,events.toSpliced(1,1),events))
     if(prelude>1)assert.throws(()=>compareEvents(job,events.with(1,events[2]),events))
   }
-  for(const prelude of [0,1.5,4,'1'])assert.throws(()=>generate({...inputs[0],prelude}))
+  for(const prelude of [0,1.5,9,'1'])assert.throws(()=>generate({...inputs[0],prelude}))
   assert.throws(()=>generate({...inputs[0],unit:'drl0204',field:'flat'}))
 })
 
 test('Reject stale or contradictory jobs and invalid slices',()=>{
-  for(const options of [{seed:3840},{seed:-1},{seed:2**32},{offset:-1},{batches:0}])
+  for(const options of [{seed:3840},{seed:-1},{seed:2**32},{offset:-1},{batches:0},{scouts:0},{scouts:1.2},{scouts:9}])
     assert.throws(()=>planVariants([batch()],options))
   for(const change of [
     b=>b.coverage.pin='b'.repeat(64),

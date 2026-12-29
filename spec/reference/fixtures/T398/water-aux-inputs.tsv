@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uas0201/uas0201_lod0.scm	/units/uas0201/uas0201_adeath01.sca	12	0	3db851ec	c0a61b6c bfc40718 c014b8e0 3f3504f3 00000000 bf3504f3 00000000	Lug12	sinking	a07d851185ace18224170c4058609157ad97cca61f24b13f2fcce44fc85031d1
+/units/uas0201/uas0201_lod0.scm	/units/uas0201/uas0201_adeath01.sca	9	0	3db851ec	c0a61b6c bfc40718 40131e62 3f3504f3 00000000 bf3504f3 00000000	Projectile04	sinking	54d48caefd1873fe53382a57b4211c2398dc19ca27129bf8388903994524b110

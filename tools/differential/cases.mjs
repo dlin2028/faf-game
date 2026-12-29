@@ -6,7 +6,7 @@ import { crash, crashCases, crashContact } from './crash.mjs'
 import { walk } from './walk.mjs'
 import { crossings, crossingCases, beachCases } from './crossings.mjs'
 import { travel } from './travel.mjs'
-import { water, waterFamilies } from './water.mjs'
+import { water, waterFamilies, airWaterFamilies } from './water.mjs'
 import { sonar, sonarCases, sensorCases, sensors } from './sonar.mjs'
 import { enhancement, enhancementCases } from './enhancement.mjs'
 import { ride, rideCases } from './ride.mjs'
@@ -29,7 +29,7 @@ export const first = ['flat', 'slope', 'still'].flatMap(name =>
 
 export const standard = [...first, ...rideCases, ...worksCases]
 const generators = { crash, walk, crossings, ride, works, industry, barrier, arms, sink, shield, service, injury, fire, enhancement, sonar }
-const families = { crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
+const families = { ...airWaterFamilies, crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
 export function familyCases(name) {
   if (name==='airTargets' || name==='airPilot' || name==='airRest') {

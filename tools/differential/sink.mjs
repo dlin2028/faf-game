@@ -111,6 +111,7 @@ export function waterScript(plan) {
 
 function scenario(plan) {
   const {unit,cap,probe,x=112,z=192,at=10,heading=0}=plan
+  const aircraft=plan.subject==='aircraft'
   const prelude=plan.prelude?`
     local scouts={}
     for n=1,${plan.prelude} do
@@ -118,8 +119,7 @@ function scenario(plan) {
         scout:SetFireState('1')
         scouts[n]=scout
     end
-    WaitTicks(1)
-    for _,scout in ipairs(scouts) do
+    ${aircraft?'':'WaitTicks(1)\n    '}for _,scout in ipairs(scouts) do
         local actor,layer=scout:GetEntityId(),scout:GetCurrentLayer()
         local i,j,k=scout:GetPositionXYZ()
         scout:Kill()
@@ -142,13 +142,18 @@ local function run()
     WaitTicks(5)
     local x,z=${x},${z}
     local y=GetSurfaceHeight(x,z)
-    local unit=CreateUnit('${unit}',1,x,y,z,${turn},'Water')
+    local unit=CreateUnit('${unit}',1,x,${aircraft?plan.y:'y'},z,${turn},'${aircraft?'Air':'Water'}')
     local id=unit:GetEntityId()
     unit:SetFireState('1')
     local a,b,c=unit:GetPositionXYZ()
-    mark('spawn',id,'${unit}',unit:GetCurrentLayer(),a,b,c,y,GetTerrainHeight(x,z))${prelude}
+    mark('spawn',id,'${unit}',unit:GetCurrentLayer(),a,b,c,y,GetTerrainHeight(x,z))${aircraft?"\n    mark('completion',id,unit:GetFractionComplete())":''}${prelude}
     local active=false
-${probe?observation(plan):''}
+${probe?observation(plan):''}${probe&&aircraft?`    local impact=unit.OnImpact
+    unit.OnImpact=function(self,...)
+        if active then mark('impact',id,arg[1],self.GroundImpacted and 1 or 0) end
+        return impact(self,unpack(arg))
+    end
+`:''}
     while GetGameTick()<${cap-1} do
         if GetGameTick()==${at} then
             local i,j,k=unit:GetPositionXYZ()

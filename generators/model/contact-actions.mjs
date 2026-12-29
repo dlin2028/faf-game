@@ -1,8 +1,9 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
+import { eventInputs } from './event-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
 function table(name,root = new URL('../../spec/v2/attachments/',import.meta.url)) {
@@ -184,12 +185,15 @@ function measuredControls(inputs) {
 
 const navalControls=measuredControls(navalInputs)
 const productionControls=measuredControls(productionInputs)
+const eventControls=measuredControls(eventInputs)
 
 let active, fold
 export function contactMotion(path,frames,duration,edition) {
   if (!hasContactActions(edition)) return
-  const controls = hasProductionControls(edition) && productionControls().additions.has(path)
-    ? productionControls() : hasNavalControls(edition) && navalControls()
+  const controls = hasEventControls(edition) && eventControls().additions.has(path)
+    ? eventControls()
+    : hasProductionControls(edition) && productionControls().additions.has(path)
+      ? productionControls() : hasNavalControls(edition) && navalControls()
   if (controls && controls.additions.has(path)) {
     const entry=controls.actions.get(path)
     if (entry.frames!==frames || entry.seconds!==duration) throw Error('Unexpected measured clock on '+path)
@@ -314,10 +318,9 @@ let corrections, structures, heldStructures
 export function contactPoints(id,edition) {
   const prior=effectPoints(id,edition)
   if (!hasNavalControls(edition)) return prior
-  const naval=navalControls().anchors.get(id)
-  const production=hasProductionControls(edition) && productionControls().anchors.get(id)
-  if (!naval && !production) return prior
-  const rows=production ? [...(naval??[]),...production] : naval
+  const rows=navalControls().anchors.get(id)?.slice() ?? []
+  if (hasProductionControls(edition)) rows.push(...(productionControls().anchors.get(id)??[]))
+  if (!rows.length) return prior
   const bySlot=new Map((prior??[]).map(r=>[r[0],r]))
   for(const r of rows)bySlot.set(r[0],r)
   return [...bySlot.values()].sort((a,b)=>a[0]-b[0])
@@ -388,10 +391,13 @@ export function movementPoints(design,edition) {
   movement ??= movementTables()
   const names = movement.names.get(design.path)
   if (hasCrossingControls(edition)) {
-    const anchors = crossingControls().anchors.get(design.id)
-    if (anchors) {
+    // Extent selectors can be assigned by the movement name transfer itself.
+    const crossing = crossingControls().anchors.get(design.id) ?? []
+    const events = hasEventControls(edition) ? eventControls().anchors.get(design.id) ?? [] : []
+    if (crossing.length || events.length) {
       const prior = movement.anchors.get(design.id) ?? []
-      return {names:names ?? [],anchors:[...prior,...anchors].sort((a,b)=>a[0]-b[0])}
+      const anchors=[...prior,...crossing,...events].sort((a,b)=>a[0]-b[0])
+      return {names:names ?? [],anchors}
     }
   }
   if (names) return {names,anchors:movement.anchors.get(design.id) ?? []}
@@ -404,7 +410,9 @@ export function movementAction(record,edition) {
   const apply=(record,{actions,additions})=>additions.has(record.path)
     ? record : reviseMotion(record,actions.get(record.path))
   const naval=apply(result,navalControls())
-  return hasProductionControls(edition) ? apply(naval,productionControls()) : naval
+  if (!hasProductionControls(edition)) return naval
+  const production=apply(naval,productionControls())
+  return hasEventControls(edition) ? apply(production,eventControls()) : production
 }
 
 function movementLayersFor(record,edition) {

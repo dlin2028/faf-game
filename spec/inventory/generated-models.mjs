@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -242,6 +242,21 @@ const productionRotations = new Map([
   ['/units/urb3202/urb3202_aupgrade.sca',[['Lug5','ed313e7916327832b53ca683573a0e8c49954bebf2ea0556b39021bb244ef3b6'],['Lug6','09a3dd810e85a26f0bed78c7078590e8bdfb57c18b6ef3548ec0603546497b15'],['Lug7','1bd35c95b749f617eef297109f456400d64741c99cb9e80374ec77da1dfd4b41'],['Lug12','fe270b47977a2baea92ee84def929de3a8698f95e0c6f4ef0a95316c1fa90b97'],['Lug13','bfdc594798aef8d9ef7db556ee06a7d14e8ccdc4caecc5d2abaf6a7966fac58c'],['Lug14','c143d91cf67934464096e637ac63fb272c1ed740342210c2c8913910cdb4da70']]],
 ])
 
+const eventRotations = new Map([
+  ['/units/uas0201/uas0201_adeath01.sca',[['UAS0201','d70fe5bf08c5aad299855bb33da849fb62fda75a5f0089ca1dab8d4fbc21bb93']]],
+  ['/units/uas0201/uas0201_adeath02.sca',[['UAS0201','b3d4b892633193b8d5d33df46ecb1c9db6d372b50eef73a65d0e41661a384b51']]],
+  ['/units/uas0202/uas0202_adeath02.sca',[['UAS0202','b0a142a33c03b637fb4086fadb57a90a1812ee3a4b5f9222a93f3977858e6d28']]],
+  ['/units/uas0302/uas0302_adeath02.sca',[['UAS0302','8bc7aea0ae0880c3b8df334cd4299f10999536a41289e88412648520af76ecdf']]],
+  ['/units/uas0303/uas0303_adeath01.sca',[['UAS0303','05a05337da382d2297428f0b1fb49042f5b265aabe0e46fcc9799ba6ecc07887']]],
+  ['/units/uas0303/uas0303_adeath02.sca',[['UAS0303','9d3df03ce44c278fbdafdfabf2066e36d1aabc82dbdd0faf015676551f61faae']]],
+  ['/units/ues0302/ues0302_adeath02.sca',[['Front_Turret01','8683afed635d7ac21ec5cf0e9c4307b2be145053551a2a1cf199c8510f0fa6c9']]],
+  ['/units/urs0302/urs0302_asink01.sca',[['Right_Turret','281730c086ba3e9483aadc783d2e62542cc202947c8cc8905421552caedd78c1']]],
+  ['/units/xes0307/xes0307_adeath01.sca',[['XES0307','1d3642fd4ff621791225572bf6d8ab554e730bd3b1800dab24e72a9e9c2a6e09']]],
+  ['/units/xes0307/xes0307_adeath02.sca',[['XES0307','f5c3989a1a06c09ae6d3f5d784e2ebbcca4d90e3ccbaa32b2578d9e0f9ff6e69']]],
+  ['/units/xrs0205/xrs0205_adeath02.sca',[['XRS0205','c9ba0bfe909b99164679bb3bebca98b5f2e443935ea9c563023fecf68cc61df8']]],
+  ['/units/xss0302/xss0302_adeath01.sca',[['xss0302','7133d4560efb78b81d5fcf4215d0f97d39738a724078764ae967ab2fd6c627ba']]],
+])
+
 export function checkSca(entry, b, edition) {
   check(b.length >= 32 && b.toString('latin1', 0, 4) === 'ANIM', 'SCA signature or short header')
   const u = p => b.readUInt32LE(p)
@@ -259,7 +274,8 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasProductionControls(edition) && productionRotations.get(entry.vpath)) ||
+  const changes = (hasEventControls(edition) && eventRotations.get(entry.vpath)) ||
+    (hasProductionControls(edition) && productionRotations.get(entry.vpath)) ||
     (hasNavalControls(edition) && navalRotations.get(entry.vpath)) ||
     (hasCrossingControls(edition) && entry.vpath==='/units/xsl0001/xsl0001_awalk.sca' &&
       [['Right_Foot','2200da90c358d969046d734b6e771f0ab2f38fa47e4eed137b25afd382ead13e']]) ||

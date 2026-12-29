@@ -335,6 +335,7 @@ export function compareEvents(job, left, right) {
   const sonar = job.kind==='sonar' ? inspectSonar(job,left) : null
   const industry = job.kind==='industry' ? inspectIndustry(job,left,right,difference) : null
   const barrier = job.kind==='barrier' ? inspectBarrier(job,left,right,difference) : null
+  if(job.kind==='sink'&&job.subject==='aircraft')validateSink(job,right)
   const crash = job.kind==='crash' ? inspectCrash(job,left,right,difference) : null
   const owners = crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }

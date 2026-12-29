@@ -1,0 +1,9 @@
+id	prelude	impact	stages	timers	incidental	random	offsets	gone	present	eventsSHA256
+air-water-407-1-p	1	9	11/StartSinking,11/SinkDestructionEffects,171/CreateWreckage	11/6,17/0,27/2,38/3	5/0,18/0	19	4	173	-	d328715532774d35f08143df894b064231c54916d9436b7f29e59b71eb499c5a
+air-water-407-2-p	2	9	11/StartSinking,11/SinkDestructionEffects,180/CreateWreckage	11/3,20/5,31/5,43/6	5/0,18/0	19	4	182	-	d2afb06ee4dcfb26a06655308ca3934f3c5b4d17eef8d76d64c0a76daaa68776
+air-water-407-3-p	3	9	11/StartSinking,11/SinkDestructionEffects,211/CreateWreckage	11/4,18/2,25/5,39/4	5/0,18/0	19	4	213	-	084395ba6bc7910e8d0b12874b4f22ad4d0cf932ebdbbda794924a86f17ef018
+air-water-407-4-p	4	9	11/StartSinking,11/SinkDestructionEffects,202/CreateWreckage	11/3,15/0,26/1,38/4	5/0,18/0	21	4	204	-	5cbd9cc5c296d1131b23f0c2f35e7ded769289c147ca1c104cc1f9f9b3a1c567
+air-water-407-5-p	5	9	11/StartSinking,11/SinkDestructionEffects,196/CreateWreckage	11/5,16/6,26/4,38/0	5/0,18/0	22	4	198	-	c7d576c84bfc382e15bf03199353d2ea5514857844b61cc056f9dbcaf9647920
+air-water-407-6-p	6	9	11/StartSinking,11/SinkDestructionEffects,192/CreateWreckage	11/4,15/6,27/3,39/1	5/0,18/0	22	4	194	-	99fd2b961202192233d49cf17f8765bd06b7bb76b714125fd36224570c127a08
+air-water-407-7-p	7	9	11/StartSinking,11/SinkDestructionEffects,178/CreateWreckage	11/4,17/4,27/5,39/4	5/0,18/0	24	4	180	-	65da209e5e5ae13f01cade27b737680299222180cd82e9e2a0467fc1b0d997bd
+air-water-407-8-p	8	9	11/StartSinking,11/SinkDestructionEffects,174/CreateWreckage	11/0,18/1,26/3,40/4	5/0,18/0	26	4	176	-	c3032c50a2b83f8695101bc483286bc210f85983c7dfb6891ef31dbad1c6a6da

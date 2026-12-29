@@ -1,0 +1,2 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+water395-395-6-xrs0205	450	450	9	450	3439	10	1,1,1,1	1,1,1,1	-	spawn=1,prelude=6,kill=1,gone=1,end=1	8cd1dc1f549dc00e6dc52aa986ecbf4774d9dd42ce711856f23e9a237a0edafb	a18ad81b7a88cd51f2697a6e6f5beb7fef0de42ec28d07bdae02b6dbc9683259

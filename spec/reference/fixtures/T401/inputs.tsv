@@ -1,0 +1,3 @@
+group	id	model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+112	uas0303	/units/uas0303/uas0303_lod0.scm	/units/uas0303/uas0303_adeath01.sca	9	0	3dcccccd	413b503a c0500a0b c24ca1bb 345110b4 34fffffc bf800000 29d00000	Exhaust01	sinking	559ec5a9ce0c56004e0450f9d3fdc163feafc5f1441076587054d06c7c72dbab
+112	uas0303	/units/uas0303/uas0303_lod0.scm	/units/uas0303/uas0303_adeath01.sca	10	0	3dcccccd	4124cc20 4148d994 c187886a 3f3504a3 bb29b4ef 3f3504a4 3b29b4ec	Attachpoint03	sinking	5186236b39e1572a029902b00ccc75145acb1bb642bf39bdea24c23289755272

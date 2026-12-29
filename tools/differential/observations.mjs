@@ -18,6 +18,7 @@ const arms = {
   launch:'serial index selector argc', birth:'serial index selector entity x y z w qx qy qz vx vy vz'
 }
 const sink = {
+  completion:'entity fraction', impact:'entity kind prior',
   spawn:'entity id layer x y z surface terrain', load:'entity carrier',
   prelude:'entity id layer x y z',
   attach:'entity seat', detach:'entity seat', move:'entity cargo x y z',
@@ -41,7 +42,7 @@ const probes = {
   walk:['body','watch','bounds'], ride:['pose','point','launch','birth','no-shot'],
   works:['eco','contact','work','pose','radar','point'],
   arms:['pose','point','launch','birth','no-shot'],
-  sink:['read','pose','point','offset','random','projectile','stage']
+  sink:['read','pose','point','offset','random','projectile','stage','impact']
 }
 
 export function commonEvents(job, rows) {
@@ -58,7 +59,7 @@ function reader(job, rows) {
     assert.deepEqual(args.slice(0,expected.length),expected.map(String))
     const count = fields[job.kind][stage]?.split(' ').length ?? 0
     const optional = job.kind==='sink' && (stage==='spawn' && job.subject==='drop' ? 2 :
-      stage==='kill' && job.subject==='ship' ? 3 : 0)
+      stage==='kill' && ['ship','aircraft'].includes(job.subject) ? 3 : 0)
     assert.equal(args.length,count-optional,row.marker)
     return args.slice(expected.length)
   }
@@ -139,7 +140,10 @@ function sinkProbe(job, {peek,take},seat) {
     const {tick,marker} = peek()
     const stage = marker.split('|',1)[0]
     if (job.water) assert(+tick>=job.at && +tick<job.cap)
-    if (stage==='detach' && job.water && drop && seat) {
+    if (stage==='impact' && job.water && job.subject==='aircraft') {
+      const [kind,prior]=take(tick,stage,1)
+      assert(/^[A-Za-z]+$/.test(kind)&&['0','1'].includes(prior))
+    } else if (stage==='detach' && job.water && drop && seat) {
       take(tick,'detach',2,seat)
       seat=undefined
     } else if (stage==='random') {
@@ -216,20 +220,25 @@ function validateWater(job,input) {
     assert(+surface>+terrain)
   } else {
     const [layer,x,y,z,surface,terrain]=take(5,'spawn',1,job.unit)
-    assert(['Water','Sub','Seabed'].includes(layer))
+    const aircraft=job.subject==='aircraft'
+    if(aircraft){
+      assert.deepEqual([layer,+y,+surface,+terrain],['Air',job.y,12,4])
+      take(5,'completion',1,1)
+    } else assert(['Water','Sub','Seabed'].includes(layer))
     numeric([x,y,z,surface,terrain])
     assert.deepEqual([+x,+z],[job.x,job.z])
     assert(+surface>+terrain)
     // A ship may allocate other entities before the scouts spawn.
     const allocated=new Set(['1'])
     for(let n=1;n<=job.prelude;n++) {
-      const [entity,...scout]=take(6,'prelude')
+      const [entity,...scout]=take(aircraft?5:6,'prelude')
       assert(/^[1-9]\d*$/.test(entity) && +entity<=0xffffffff && !allocated.has(entity))
       allocated.add(entity)
       assert.deepEqual(scout,['uel0101','Land',String(80+16*n),'16','64'])
     }
     const [actual,...xyz]=take(job.at,'kill',1)
-    assert(['Water','Sub','Seabed'].includes(actual))
+    if(aircraft)assert.deepEqual([actual,...xyz.map(Number)],['Air',job.x,job.y,job.z])
+    else assert(['Water','Sub','Seabed'].includes(actual))
     numeric(xyz)
   }
   if (job.probe) sinkProbe(job,input,seat)
@@ -249,7 +258,10 @@ export function waterFacts(job,rows) {
   const spawn=rows.filter(r=>r.marker.startsWith('spawn|')).at(-1).marker.split('|')
   const drop=job.subject==='drop'
   const [surface,terrain]=(drop?kill:spawn).slice(-2)
-  return {seed:job.seed,at:job.at,x:job.x,z:job.z,heading:job.heading,field:job.field,
+  const impact=row('impact')
+  const [,entity,kind,prior]=impact?.marker.split('|')??[]
+  const firstImpact=impact?{entity,tick:+impact.tick,kind,prior:+prior,water:kind==='Water'&&prior==='0'}:null
+  return {...(job.subject==='aircraft'?{firstImpact}:{}),seed:job.seed,at:job.at,x:job.x,z:job.z,heading:job.heading,field:job.field,
     spawn:spawn[3],layer:kill[2],surface,terrain,
     cargo:drop?+kill[6]:null,seat:row('attach')?.marker.split('|')[2]??null,
     detached:row('detach')?.tick??null,gone:row('gone')?.tick??null,

@@ -9,14 +9,14 @@ changes what players can do.
 
 ## 29 December · Installed compatibility
 
-[Sim-94](reproduction/sim-94.md) matches all 404 live and ordered
-comparisons through [T388](reference/fixtures/T388/README.md).
-Both 54-game campaigns and all 11 T358 and T360 games agree.
-On [T387](reference/fixtures/T387/installed.md) four of six new games
-match. S50 and S09 first differ at states 17,509 and 17,532.
-The [return-flight control](changes/2026-12-29-air-return.md)
-first differs at 105. Keep isolated interventions separate from
-installed evidence. The [54 stock fields](reference/fixtures/T353/findings.md),
+[Sim-95](reproduction/sim-95.md) matches all 550 live and ordered
+comparisons through [T405](reference/fixtures/T405/README.md).
+Both natural 54-game campaigns and all 11 T358 and T360 games agree.
+On [T387](reference/fixtures/T387/sim-95.tsv) five of six games
+match. S09 first differs at 18,719. The
+[water timer variations](reference/fixtures/T407/README.md)
+recover all four new live failures and S09 on a diagnostic layer.
+Require installed verification. The [54 stock fields](reference/fixtures/T353/findings.md),
 service play and ordinary replay exchange remain open.
 
 ## Working baseline

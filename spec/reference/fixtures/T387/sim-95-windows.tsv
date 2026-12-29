@@ -1,0 +1,6 @@
+case	scope	field	kind	first	last	count	firstReference	firstObserved
+S09	live	state	unequal	18719	26303	7585	a115f5917606028d	146a30a52107b75e
+S09	live	check	unequal	18750	26300	152	d1f9b10467862e69f853f0482751dd01	37b2ea1ab9c5cf23c21565ce4d17e38e
+S09	reader	state	unequal	18719	26305	7587	a115f5917606028d	146a30a52107b75e
+S09	reader	state	extra	26306	26306	1	-	f3c9fad14922d828
+S09	reader	check	unequal	18750	26300	152	d1f9b10467862e69f853f0482751dd01	37b2ea1ab9c5cf23c21565ce4d17e38e

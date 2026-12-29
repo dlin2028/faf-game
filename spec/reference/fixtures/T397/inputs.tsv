@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/urs0201/urs0201_lod0.scm	/units/urs0201/urs0201_asink03.sca	2	0	3ef851ec	3e459da8 be713175 bffcb665 3f04dca1 be0e66aa 3f508d24 3e5f8650	Leg_L03_B01	sinking	5ee5cfae42e1fa34d71685e1304738415d3a2a31b7be933d3a8e6f4dee1c2ab4
+/units/urs0201/urs0201_lod0.scm	/units/urs0201/urs0201_asink03.sca	4	0	3ef851ec	3e4cccca be713175 3f9485ff 3f601bec be70330b 3ed101f3 3de00373	Leg_L01_B01	sinking	42081d6bc6b6fe15a07dd88f550a025302103bd67c7981c4996c0e720f12b108

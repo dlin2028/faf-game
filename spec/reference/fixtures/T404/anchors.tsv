@@ -1,0 +1,5 @@
+id	model	slot	parent	restXYZ_WXYZ	scaleBits	candidateSelector	candidateParent	candidateXYZ_WXYZ
+xsa0402	/units/xsa0402/xsa0402_lod0.scm	2	0	4309a35d 41548378 c2b0ca3e 3574442d bf800000 35000000 2af4442d	3d4ccccd	Left_Wing_Extent	0	41b70a41 3fcccd08 c187332d 3f800000 34200000 b47ffffe 333bbd36
+xsa0402	/units/xsa0402/xsa0402_lod0.scm	3	0	c1ad41e2 414632c8 c2ef9671 3f3504f7 bf3504ef a9131402 a9131408	3d4ccccd	Tail_Extent	0	c1b70a39 3fcccce6 c1873338 3f800000 34200000 b47ffffe 333bbd36
+xsa0402	/units/xsa0402/xsa0402_lod0.scm	4	0	c01ae954 41115620 4321d2d0 3f3504f7 bf3504ef a9131402 a9131408	3d4ccccd	Nose_Extent	0	41b70a41 3fcccd08 c187332d 3f800000 34200000 b47ffffe 333bbd36
+xsa0402	/units/xsa0402/xsa0402_lod0.scm	5	0	c3220a27 4110f189 c1a50a94 34a88852 bf800000 353ffffe 34aeef41	3d4ccccd	Right_Wing_Extent	0	c1b70a39 3fcccce6 c1873338 3f800000 34200000 b47ffffe 333bbd36

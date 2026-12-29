@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls } from './edition.mjs'
+import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -323,6 +323,26 @@ function traceAccess(table, desktop, edition) {
     }
     requireFact(!required.size,'incomplete upgrade actions')
   }
+  if (hasEventControls(edition)) {
+    const receipts=table('fixtures/T403/S50-21965-loads.tsv',
+      'trial case arm faf group clip provider stats reads providerBytes version frames secondsBits tracks providerSHA256 accessSHA256 recordingSHA256',7)
+    const reads=receipts.filter(r=>r.group==='298')
+    const arms=new Map(reads.map(r=>[r.arm,r]))
+    const path='/units/xea0002/xea0002_aopen02.sca'
+    requireFact(reads.length===4 && arms.size===4 && !evidence.has(path),'satellite action evidence')
+    for (const [arm,count] of [['ordinary','1'],['through21873','0'],['through21965','1'],['root344','0']]) {
+      const r=arms.get(arm)
+      requireFact(r?.trial==='T387' && r.case==='S50' && r.faf==='3840' && r.clip===path &&
+        r.provider===(arm==='root344'?'missing':'units.scd') && r.stats===count && r.reads===count &&
+        /^[0-9a-f]{64}$/.test(r.accessSHA256) && /^[0-9a-f]{64}$/.test(r.recordingSHA256),
+        'unexpected satellite action receipt '+arm)
+      if (count==='1') requireFact(r.version==='5' && r.frames==='61' && r.secondsBits==='40000000' &&
+        r.providerSHA256===arms.get('ordinary').providerSHA256 && /^[0-9a-f]{64}$/.test(r.providerSHA256),
+        r.at+' invalid satellite action clock')
+    }
+    const {at,provider}=arms.get('ordinary')
+    record({vpath:path,provider,at},'T403',true,'T387-S50')
+  }
   if (hasFixedFire(edition))
     firingContacts([['T241',11],['T242',3],['T243',17],['T244',8],['T245',2]],['T245'])
   return evidence
@@ -445,6 +465,7 @@ function models(table, files, evidence, edition) {
   if (hasCrossingControls(edition)) sources.push(['fixtures/T355/animation-timing.tsv','T355',1])
   if (hasNavalControls(edition)) sources.push(['fixtures/T375/animation-timing.tsv','T375',6])
   if (hasProductionControls(edition)) sources.push(['fixtures/T388/animation-timing.tsv','T388',2])
+  if (hasEventControls(edition)) sources.push(['fixtures/T403/animation-timing.tsv','T403',1])
   for (const [source, stage, count] of sources) {
     const presence = source.includes('-presence.')
     const clip = source.includes('animation-')
@@ -460,7 +481,7 @@ function models(table, files, evidence, edition) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237', 'T245', 'T259', 'T260', 'T355', 'T375', 'T388'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237', 'T245', 'T259', 'T260', 'T355', 'T375', 'T388', 'T403'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {

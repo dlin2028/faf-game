@@ -1,0 +1,4 @@
+id	model	slot	parent	restXYZ_WXYZ	scaleBits	candidateSelector	candidateParent	candidateXYZ_WXYZ
+xsa0303	/units/xsa0303/xsa0303_lod0.scm	2	0	c054e4c5 3f54ae11 bfa6d1e0 27cd5c9b b3a22169 3f800000 33a22169	3e2e147b	Contrail_Right	0	4058dad9 b47cfcfe bffcfcfd 3f800000 b3800001 00000000 00000000
+xsa0303	/units/xsa0303/xsa0303_lod0.scm	3	0	405b8b87 3f4dc42c c026d6d3 29cbc672 34a8885a bf800000 b4e8885a	3e2e147b	Contrail_Left	0	c058d6d9 b47cfcfe bffcfcfd 3f800000 b3800001 00000000 00000000
+xsa0303	/units/xsa0303/xsa0303_lod0.scm	6	0	3ff3e2bb 3f2edd9b 3e4110c0 3f3504f5 3f3504f1 00000000 00000000	3e2e147b	Exhaust_03	0	39000000 3c108f1f c0393939 3f800000 b3800001 00000000 00000000

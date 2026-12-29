@@ -1,0 +1,6 @@
+set	modelLayer	jobs	liveMatch	eventMatch	states	stateDiff	checks	checkDiff	nativeMismatches	entries	pointReads	pointDifferences	firstState	firstEvent	exactTails
+pilot	installed	2	2	2	902	0	20	0	0	5256	9	0	-	-	0
+variation	installed	16	12	8	7216	374	160	26	26	47226	76	18	19	11	0
+variation	2	16	14	9	7216	374	160	8	8	47226	76	15	19	11	0
+variation	236	16	16	16	7216	0	160	0	0	47226	76	0	-	-	0
+pilot	236	2	2	2	902	0	20	0	0	5256	9	0	-	-	0

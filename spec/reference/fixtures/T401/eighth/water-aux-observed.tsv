@@ -1,0 +1,4 @@
+id	group	slot	parent	calls	rootFixedDiff	unresolved	first	restMatch	actionMatch	referenceTrack	installedTrack	control	selector	XYZ_WXYZ	scaleBits	refSha256	installedSha256
+xrs0205	344	0	-1	129	0	0	-	1	0	0	0	moving	XRS0205	00000000 00000000 00000000 3f800000 00000000 00000000 00000000	3dcccccd	a56ce74fa2f147aad88e9c4a4db32defbbe95e1d5310f82e46d8bd662b4b31f0	65e90db33fa522205c80855a1546df518d86479368582f4e34abfcf6a8909195
+xrs0205	344	3	0	2	2	0	27	1	0	3	-1	moving	Exhaust_Right	4028f37c 3ecbb646 c13b4d01 a8d57890 b3a22169 bf800000 b45110b4	3dcccccd	94760aa760c7471a66fb05e46cda94d6b91222a2b76576a837cb1edcaa606413	-
+xrs0205	344	5	0	1	0	0	-	1	1	-1	-1	none	Torpedo_02	3fd56270 3c066592 40ac9151 befffffe beffffff bf000002 befffffe	3dcccccd	-	-

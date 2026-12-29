@@ -43,7 +43,25 @@ function checkSeed(seed) {
   assert(Number.isInteger(seed) && seed>=0 && seed<=0xffffffff,'expected an unsigned 32-bit water seed')
 }
 
-export function water({unit,seed,probe,field,prelude}) {
+const shipZ=[164,156,176,192,164,156,176,192]
+export const scoutLimit=shipZ.length
+
+const airCases=Array.from({length:scoutLimit+1},(_,prelude)=>[false,true].map(probe=>({
+  id:'air-water-407-'+prelude+'-'+(probe?'p':'a'),kind:'sink',subject:'aircraft',
+  water:true,unit:'xsa0303',field:'beach',seed:407,probe,prelude
+})))
+export const airWaterFamilies={airWaterPilot:airCases[0],airWaterScouts:airCases.slice(1).flat()}
+
+export function water({unit,seed,probe,field,prelude,subject}) {
+  if(subject==='aircraft'){
+    assert(unit==='xsa0303'&&seed===407&&field==='beach')
+    assert(Number.isInteger(prelude)&&prelude>=0&&prelude<=scoutLimit)
+    assert.equal(typeof probe,'boolean')
+    const plan={kind:'sink',water:true,subject,unit,seed,field,probe,prelude,parents:parents(unit),
+      cap:450,at:5,x:128,y:12.5,z:192,heading:0}
+    assert.deepEqual(plan.parents,[-1,0,0,0,0,0,0])
+    return {plan,script:waterScript(plan)}
+  }
   assert(eligible.has(unit),'unsupported water actor')
   checkSeed(seed)
   assert.equal(typeof probe,'boolean')
@@ -54,9 +72,9 @@ export function water({unit,seed,probe,field,prelude}) {
     cap:drop?430:450,at:drop?222+next(40):10+next(16),x:80+next(97),
     z:drop?204:[156,164,176,192][next(4)],heading:drop?0:heading}
   if(prelude!==undefined) {
-    assert(!drop && Number.isInteger(prelude) && prelude>=1 && prelude<=3,'expected 1–3 scouts before a ship kill')
+    assert(!drop && Number.isInteger(prelude) && prelude>=1 && prelude<=scoutLimit,'invalid scout count before ship kill')
     plan.prelude=prelude
-    plan.z=[164,156,176][prelude-1]
+    plan.z=shipZ[prelude-1]
   }
   return {plan,script:waterScript(plan)}
 }

@@ -597,6 +597,13 @@ const providers = new Map([
       'content/units/urb3202/urb3202_aupgrade.sca',
     ],
   }],
+  ['sim-95', {
+    parent: 'sim-94', bytes: 2689691849,
+    ledger: '99b1f4e786b965648776446d77da27c780339035a90aa47181a652dc51671cab',
+    manifest: 'be9ac97fbaeba45b614f6af876c9504793dfcf540e6a09fe3877665e1a7607dc',
+    changes: '2e235e92c1925e387fbacce5cac7dcb5deffeb8eec5f151abe841e634402a1ba',
+    actions: ['content/units/xea0002/xea0002_aopen02.sca'],
+  }],
 ])
 
 export function desktopArguments(values) {

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { parseArgs } from 'node:util'
+import { scoutLimit } from './water.mjs'
 import { sha256 } from '../files.mjs'
 import { generate, lines, table, writeCases } from './cases.mjs'
 
@@ -97,10 +98,12 @@ function evidence(inputs) {
   return {pin,pairs,trials,completed,conflicts,incomplete,byUnit:Map.groupBy([...paths.values()],a=>a.id)}
 }
 
-export function planVariants(inputs,{seed=395,offset=0,batches=2}={}) {
+export function planVariants(inputs,{seed=395,offset=0,batches=2,scouts=3}={}) {
   assert(Number.isInteger(seed) && seed>=0 && seed<=0xffffffff && seed!==3840,'invalid variant seed')
   assert(Number.isInteger(offset) && offset>=0 && offset<naval.size)
   assert(Number.isInteger(batches) && batches>=1 && batches<=naval.size)
+  assert(Number.isInteger(scouts) && scouts>=1 && scouts<=scoutLimit,'invalid scout limit')
+  const counts=Array.from({length:scouts},(_,i)=>i+1)
   const {pin,pairs,trials,completed,conflicts,incomplete,byUnit}=evidence(inputs)
   const decisions=[...naval].map(unit=>{
     const actions=(byUnit.get(unit)??[]).map(({staticInfo,reference,candidate,paired})=>({
@@ -110,7 +113,7 @@ export function planVariants(inputs,{seed=395,offset=0,batches=2}={}) {
     const water=actions.filter(t=>t.scope==='water')
     const pending=water.filter(t=>!t.paired.length)
     const tried=new Set([...trials.values()].filter(t=>completed.has(t.job.id) && t.job.unit===unit).map(t=>t.job.prelude))
-    const prelude=[1,2,3].find(n=>!tried.has(n))
+    const prelude=counts.find(n=>!tried.has(n))
     const priority=Math.min(...pending.map(t=>t.group==='272'?0:t.group==='345'?1:t.group==='344'?2:
       t.moving && t.root?3:t.differing || t.timing==='missing'?4:5))
     const state=!water.length?'no-water-declaration':!pending.length?'no-pending':!prelude?'exhausted':'eligible'
@@ -135,12 +138,12 @@ export function planVariants(inputs,{seed=395,offset=0,batches=2}={}) {
   const totals={naval:naval.size,actions:actions.length,water:water.length,paired:water.length-pending.length,
     pending:pending.length,movingRootGaps:pending.filter(t=>t.moving && t.root).length,
     eligible:ranked.length,scheduled:cases.length/2}
-  return {cases,selection:{pin,seed,offset,batches,totals,decisions,pairs,incomplete,conflicts}}
+  return {cases,selection:{pin,seed,offset,batches,scouts,totals,decisions,pairs,incomplete,conflicts}}
 }
 
 if(import.meta.main) {
   const {values}=parseArgs({options:{feedback:{type:'string',multiple:true},out:{type:'string'},
-    seed:{type:'string'},offset:{type:'string'},batches:{type:'string'}}})
+    seed:{type:'string'},scouts:{type:'string'},offset:{type:'string'},batches:{type:'string'}}})
   assert(values.feedback && values.out,'supply --feedback BATCH [--feedback MORE] --out NEW')
   const number=key=>{
     if(values[key]===undefined)return
@@ -148,7 +151,7 @@ if(import.meta.main) {
     return Number(values[key])
   }
   const {cases,selection}=planVariants(values.feedback.map(feedback),
-    {seed:number('seed'),offset:number('offset'),batches:number('batches')})
+    {seed:number('seed'),scouts:number('scouts'),offset:number('offset'),batches:number('batches')})
   if(cases.length)writeCases(values.out,cases)
   else mkdirSync(values.out)
   writeFileSync(join(values.out,'selection.json'),JSON.stringify(selection,null,2)+'\n',{flag:'wx'})
