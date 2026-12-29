@@ -12,6 +12,7 @@ import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { hashFile } from '../files.mjs'
 import { lines, table } from './cases.mjs'
+import { inspectDock } from './dock-observations.mjs'
 import { inspectCrash } from './crash-observations.mjs'
 import { commonEvents, describeProbe, fields, validateArms, validateSink, waterline, waterFacts } from './observations.mjs'
 
@@ -336,11 +337,13 @@ export function compareEvents(job, left, right) {
   const industry = job.kind==='industry' ? inspectIndustry(job,left,right,difference) : null
   const barrier = job.kind==='barrier' ? inspectBarrier(job,left,right,difference) : null
   if(job.kind==='sink'&&job.subject==='aircraft')validateSink(job,right)
+  const dock = job.kind==='dock' ? inspectDock(job,left,right,difference) : null
   const crash = job.kind==='crash' ? inspectCrash(job,left,right,difference) : null
-  const owners = crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const owners = dock?.owners ?? crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   if (crash) Object.assign(summary,{crash:crash.summary,points:crash.points,alignedStages:crash.stages})
-  const describe = crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
+  if (dock) Object.assign(summary,{dock:dock.summary,points:dock.points,alignedStages:dock.stages})
+  const describe = dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (job.water) summary.water=waterFacts(job,left)
   if (sonar) summary.sonar=sonar.summary
@@ -368,7 +371,7 @@ export function compareEvents(job, left, right) {
     const stats = summary.byStage[stage] ??= { rows: 0, different: 0 }
     stats.rows++
     const id = owners.get(entity)
-    const point = !crossings && !crash && ['watch','point'].includes(stage) && id && slot!==undefined ?
+    const point = !dock && !crossings && !crash && ['watch','point'].includes(stage) && id && slot!==undefined ?
       (summary.points[id + '/' + slot] ??= { rows: 0, different: 0, first: null }) : null
     if (point) point.rows++
     let observation

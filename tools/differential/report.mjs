@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { activateDock, dockSummary } from './dock-observations.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
@@ -36,7 +37,9 @@ export function activation(row) {
     const state = !counts ? 'unobserved' : counts.different ? 'different' : 'matched'
     items.push({id,mechanic,stage,scope,state,case:job.id, ...counts})
   }
-  if (job.kind==='crash') {
+  if (job.kind==='dock') {
+    activateDock(job,events,add)
+  } else if (job.kind==='crash') {
     const counts=events.alignedStages
     add(job.unit,'destruction','gone','aircraft disappearance',counts.gone)
     if (job.probe) {
@@ -279,5 +282,7 @@ export function report(batch) {
   }
   const travel=travelSummary(trials)
   if(travel)summary.travel=travel
+  const docking=dockSummary(trials)
+  if(docking)summary.dock=docking
   return { summary,pairs,trials }
 }

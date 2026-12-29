@@ -1,0 +1,2 @@
+id	scriptSHA256	nativeSHA256	cap	equalStates	equalChecks	commonMarkers	selector	slot	attach	firstFullFuel	retainedThrough	health	maximum	energyPerRepair	massPerRepair	repairPerGrant	afterCapWriterDetach	readerDetach	result
+dock-410-uel0401-uea0304-a	38774d9c78e7985eed2ee174c0d453b4b92210cafa2c9f90a1e91e4f78ae86ca	ec42e7e664357ccb2cc0efeb76792cabe267b641e164ea1e5c9accb5180fc298	450	451	10	451	Attachpoint03	58	95	96	449	3900	4000	30	0	50	463	-	rejected-additional-writer-event
