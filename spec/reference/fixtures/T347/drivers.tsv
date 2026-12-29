@@ -1,0 +1,17 @@
+test	field	id	model	scaleBits	x	z	moveTick	x1	z1	replaceTick	x2	z2	stopTick	cap	role	terminals	route
+watch-flat	flat	xsl0202	/units/xsl0202/xsl0202_lod0.scm	3d4ccccd	44	40	12	112	40	155	68	52	244	300	foot	15,16	0,1,3,8,10,15,4,9,11,16
+watch-flat	flat	ual0401	/units/ual0401/ual0401_lod0.scm	3dcccccd	44	64	12	112	64	155	68	76	244	300	foot	19,24	0,1,4,11,19,3,10,14,24
+watch-flat	flat	url0402	/units/url0402/url0402_lod0.scm	3d947ae1	44	88	12	112	88	155	68	100	244	300	foot	40,39,38,41,42,43	0,6,15,22,40,5,14,21,39,4,13,20,38,7,16,23,41,8,17,24,42,9,18,25,43
+watch-flat	flat	xsl0401	/units/xsl0401/xsl0401_lod0.scm	3d2c0831	44	112	12	112	112	155	68	124	244	300	foot	28,27	0,1,4,10,14,20,28,3,9,13,19,27
+watch-slope	slope	xsl0202	/units/xsl0202/xsl0202_lod0.scm	3d4ccccd	44	40	12	112	40	155	68	52	244	300	foot	15,16	0,1,3,8,10,15,4,9,11,16
+watch-slope	slope	ual0401	/units/ual0401/ual0401_lod0.scm	3dcccccd	44	64	12	112	64	155	68	76	244	300	foot	19,24	0,1,4,11,19,3,10,14,24
+watch-slope	slope	url0402	/units/url0402/url0402_lod0.scm	3d947ae1	44	88	12	112	88	155	68	100	244	300	foot	40,39,38,41,42,43	0,6,15,22,40,5,14,21,39,4,13,20,38,7,16,23,41,8,17,24,42,9,18,25,43
+watch-slope	slope	xsl0401	/units/xsl0401/xsl0401_lod0.scm	3d2c0831	44	112	12	112	112	155	68	124	244	300	foot	28,27	0,1,4,10,14,20,28,3,9,13,19,27
+shore	flat	xel0209	/units/xel0209/xel0209_lod0.scm	3d4ccccd	64	128	12	64	158	155	64	116	258	300	terrain	12,11	0,4,12,3,11
+shore	flat	uel0203	/units/uel0203/uel0203_lod0.scm	3db851ec	104	128	12	104	158	155	104	116	258	300	terrain	3,4,0,7,6	0,3,4,7,6
+shore	flat	uel0105	/units/uel0105/uel0105_lod0.scm	3d99999a	144	128	12	144	158	155	144	116	258	300	terrain	11,10,8,7,0	0,2,11,1,10,8,7
+shore	flat	url0105	/units/url0105/url0105_lod0.scm	3db851ec	184	128	12	184	158	155	184	116	258	300	terrain	8,9,5,6,0	0,1,8,2,9,5,6
+watch-wide	slope	xrl0403	/units/xrl0404/xrl0404_lod0.scm	3d6978d5	44	40	12	112	40	155	68	52	244	300	foot	9,12,3,6	0,7,8,9,10,11,12,1,2,3,4,5,6
+watch-wide	slope	ual0001	/units/ual0001/ual0001_lod0.scm	3c9374bc	44	64	12	112	64	155	68	76	244	300	foot	21,20	0,3,9,13,21,2,8,12,20
+watch-wide	slope	url0001	/units/url0001/url0001_lod0.scm	3e23d70a	44	88	12	112	88	155	68	100	244	300	foot	20,23	0,1,4,13,20,3,12,16,23
+watch-wide	slope	xsl0001	/units/xsl0001/xsl0001_lod0.scm	3d4ccccd	44	112	12	112	112	155	68	124	244	300	foot	22,24	0,1,2,5,10,14,22,4,9,13,17,24

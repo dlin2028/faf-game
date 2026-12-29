@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { inspectFire } from './fire-observations.mjs'
+import { inspectCrossings } from './crossing-observations.mjs'
 import { validateInjury, injuryFacts } from './injury-observations.mjs'
 import { validateService } from './service-observations.mjs'
 import { validateShield } from './shield-observations.mjs'
@@ -324,10 +325,12 @@ export function compareEvents(job, left, right) {
     }
   }
   const firing = job.kind==='fire' ? inspectFire(job,left) : null
-  const owners = firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const crossings = job.kind==='crossings' ? inspectCrossings(job,left,right,difference) : null
+  const owners = crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   const describe = firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
+  if (crossings) Object.assign(summary,{crossings:crossings.crossings,points:crossings.points,alignedStages:crossings.alignedStages})
   if (job.kind==='service') summary.sites = {}
   if (job.kind==='injury') {
     summary.injury=injuryFacts(job,left)
@@ -347,7 +350,7 @@ export function compareEvents(job, left, right) {
     const stats = summary.byStage[stage] ??= { rows: 0, different: 0 }
     stats.rows++
     const id = owners.get(entity)
-    const point = ['watch','point'].includes(stage) && id && slot!==undefined ?
+    const point = !crossings && ['watch','point'].includes(stage) && id && slot!==undefined ?
       (summary.points[id + '/' + slot] ??= { rows: 0, different: 0, first: null }) : null
     if (point) point.rows++
     let observation
@@ -376,6 +379,12 @@ export function compareEvents(job, left, right) {
     summary.different++
     stats.different++
     const delta = { ...difference(job,stage,i,a,b), entity, id, ...probe }
+    if (crossings && id) {
+      const actor=job.actors.find(u=>u.id===id)
+      delta.input={field:job.field,order:actor.orders.findLast(o=>o[0]<delta.tick) ?? null}
+      if(stage==='point')delta.slot=+slot
+      if(stage==='contact')delta.selector=(a ?? b).marker.split('|')[3]
+    }
     firing?.difference(i,delta)
     stats.first ??= delta
     if (observation) {

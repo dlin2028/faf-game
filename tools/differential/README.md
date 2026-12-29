@@ -149,3 +149,45 @@ For the muzzle repeat with `--mutation 19` and the arms plan, using
 fresh paths for control, layer, variant and score. Compare the first
 slot sample and projectile birth with live stream differences. A change
 at a carried arm before firing alone does not establish a launch effect.
+
+## T347 and T348 · Contacts and water transitions
+
+Generate three ordinary and observed pairs with the first command
+and a fourth pair with the second. Use fresh paths.
+
+```powershell
+$tool = 'tools/differential/main.mjs'
+node $tool plan --family crossings --out C:/lab/crossings
+node $tool plan --family beach --out C:/lab/beach
+node --test tests/differential-crossings.test.mjs
+```
+
+Use the reference reviewer procedure above for each set. Compare
+using the same installed kit and pinned recordings in both runs.
+Keep the two work directories separate. In the example, $kit
+and $pin are the path and verified SHA256 of its manifest.
+
+```powershell
+$provider = @('--kit',$kit,'--pin',$pin)
+node $tool run @provider --work C:/lab/watch-ref --cases C:/lab/crossings --bin .tools-build/src --out C:/lab/watch-current
+node $tool run @provider --work C:/lab/beach-ref --cases C:/lab/beach --bin .tools-build/src --out C:/lab/beach-current
+node $tool compare @provider --work C:/lab/watch-ref --work C:/lab/beach-ref --out C:/lab/joint C:/lab/watch-current C:/lab/beach-current
+```
+
+Interpret [the abrupt shore](../../spec/reference/fixtures/T347/observations.md)
+and [the gradual beach](../../spec/reference/fixtures/T348/observations.md)
+separately. Observe ground height at a known X crossing and the actor's
+reported layer. Callback time, reported layer and dry depth can differ.
+An order alone does not establish arrival, interruption or entry into
+water. Preserve missing and extra contacts. A contact can shift the
+remaining ordered events. In report.json, summary.alignedStages
+also compares matching tick, actor, selector and occurrence. This
+distinguishes a missing contact from an unequal body transform.
+
+On sim-90, all eight live streams matched. The four probes differed.
+No body or playback clock values changed in 4,964 aligned observations
+of each kind. The walks exposed 449 reference and 451 candidate contact
+callbacks, with 99 corresponding events and no exact contact matches.
+The XSL0202 left and right selectors first differed at script tick 15.
+Overall, 25,576 of 48,600 sampled slot readings differed. Keep this
+diagnostic evidence separate from the capped live result.

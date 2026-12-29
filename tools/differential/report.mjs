@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
 import { commonDifference, compareCase, compareStreams } from './compare.mjs'
 import { lines, table } from './cases.mjs'
+import { activateCrossings } from './crossing-observations.mjs'
 
 const read = p => JSON.parse(readFileSync(p,'utf8'))
 const streams = ['state','checks','views','entries']
@@ -31,7 +32,9 @@ export function activation(row) {
     const state = !counts ? 'unobserved' : counts.different ? 'different' : 'matched'
     items.push({id,mechanic,stage,scope,state,case:job.id, ...counts})
   }
-  if (job.kind==='walk') {
+  if (job.kind==='crossings') {
+    activateCrossings(job,events,add)
+  } else if (job.kind==='walk') {
     for (const u of job.actors) {
       if (u.orders.length) add(u.id,'movement','move','order')
       if (!job.probe) continue
@@ -230,6 +233,11 @@ export function report(batch) {
     confirmed:pairs.filter(p=>p.confirmedDivergence).map(p=>p.ordinary),
     poseOnly:pairs.filter(p=>p.poseOnly).map(p=>p.probe),
     nativeMismatches:sum(t=>t.native), missingReports:sum(t=>t.scheduled.missing.length), metrics, stages
+  }
+  for(const t of trials) for(const [name,counts] of Object.entries(t.events.alignedStages ?? {})) {
+    const stages=summary.alignedStages ??= Object.create(null)
+    const total=stages[name] ??= {}
+    for(const [key,n] of Object.entries(counts))total[key]=(total[key] ?? 0)+n
   }
   return { summary,pairs,trials }
 }

@@ -9,6 +9,7 @@ export const scenarioSeed = 9821
 export const fieldPins = {
   flat: 'c24808dd66bcfa4acd2e995470c341a4b8bb09722afc1bd3c97f2d40f2be2441',
   slope: '1cdab3cce4509fb75dd2888428b48f306d3c3a9c05973904c4535e9e46459ef0',
+  beach: '73e25e948ce8befc74c45b2fb0c12bb74745f5a930c12d46c76825fd7214d769',
 }
 
 function encode(value) {
@@ -41,8 +42,9 @@ export function terrain(variant) {
   assert.equal(offset, 50)
   for (let z = 0; z <= size; z++) {
     for (let x = 0; x <= size; x++) {
-      const lift = variant === 'flat' ? 0 : Math.max(0, Math.min(48, x - 48, 208 - x)) / 8
-      const height = z >= 144 ? 4 : 16 + lift
+      const lift = variant === 'slope' ? Math.max(0, Math.min(48, x - 48, 208 - x)) / 8 : 0
+      const height = variant === 'beach' ? 16 - Math.max(0,Math.min(48,z-128))/4 :
+        z >= 144 ? 4 : 16 + lift
       offset = data.writeUInt16LE(height * 128, offset)
     }
   }
@@ -128,7 +130,7 @@ export function writeLab(repo, dir, variant) {
 
 if (import.meta.main) {
   const [out, variant='flat', repo=resolve(import.meta.dirname,'../..')] = process.argv.slice(2)
-  assert(out,'node actor-lab.mjs NEW_DIR [flat|slope] [REPO_ROOT]')
+  assert(out,'node actor-lab.mjs NEW_DIR [flat|slope|beach] [REPO_ROOT]')
   const dir = resolve(out)
   actorLab(resolve(repo),variant)
   mkdirSync(dir)
