@@ -18,6 +18,7 @@ const arms = {
 }
 const sink = {
   spawn:'entity id layer x y z surface terrain', load:'entity carrier',
+  prelude:'entity id layer x y z',
   attach:'entity seat', detach:'entity seat', move:'entity cargo x y z',
   kill:'entity layer x y z cargo surface terrain', gone:'entity', present:'entity',
   random:'draw helper low high value', read:'serial slot x y z draw',
@@ -217,6 +218,14 @@ function validateWater(job,input) {
     numeric([x,y,z,surface,terrain])
     assert.deepEqual([+x,+z],[job.x,job.z])
     assert(+surface>+terrain)
+    // A ship may allocate other entities before the scouts spawn.
+    const allocated=new Set(['1'])
+    for(let n=1;n<=job.prelude;n++) {
+      const [entity,...scout]=take(6,'prelude')
+      assert(/^[1-9]\d*$/.test(entity) && +entity<=0xffffffff && !allocated.has(entity))
+      allocated.add(entity)
+      assert.deepEqual(scout,['uel0101','Land',String(80+16*n),'16','64'])
+    }
     const [actual,...xyz]=take(job.at,'kill',1)
     assert(['Water','Sub','Seabed'].includes(actual))
     numeric(xyz)

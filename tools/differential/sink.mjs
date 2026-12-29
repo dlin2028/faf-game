@@ -111,6 +111,20 @@ export function waterScript(plan) {
 
 function scenario(plan) {
   const {unit,cap,probe,x=112,z=192,at=10,heading=0}=plan
+  const prelude=plan.prelude?`
+    local scouts={}
+    for n=1,${plan.prelude} do
+        local scout=CreateUnit('uel0101',1,80+16*n,16,64,0,0,0,1,'Land')
+        scout:SetFireState('1')
+        scouts[n]=scout
+    end
+    WaitTicks(1)
+    for _,scout in ipairs(scouts) do
+        local actor,layer=scout:GetEntityId(),scout:GetCurrentLayer()
+        local i,j,k=scout:GetPositionXYZ()
+        scout:Kill()
+        mark('prelude',actor,'uel0101',layer,i,j,k)
+    end`:''
   const turn=['0,0,0,1','0,0.7071067811865476,0,0.7071067811865476','0,1,0,0','0,-0.7071067811865476,0,0.7071067811865476'][heading]
   return `local setup=import('/lua/sim/ScenarioUtilities.lua')
 function OnPopulate()
@@ -132,7 +146,7 @@ local function run()
     local id=unit:GetEntityId()
     unit:SetFireState('1')
     local a,b,c=unit:GetPositionXYZ()
-    mark('spawn',id,'${unit}',unit:GetCurrentLayer(),a,b,c,y,GetTerrainHeight(x,z))
+    mark('spawn',id,'${unit}',unit:GetCurrentLayer(),a,b,c,y,GetTerrainHeight(x,z))${prelude}
     local active=false
 ${probe?observation(plan):''}
     while GetGameTick()<${cap-1} do

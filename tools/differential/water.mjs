@@ -43,7 +43,7 @@ function checkSeed(seed) {
   assert(Number.isInteger(seed) && seed>=0 && seed<=0xffffffff,'expected an unsigned 32-bit water seed')
 }
 
-export function water({unit,seed,probe,field}) {
+export function water({unit,seed,probe,field,prelude}) {
   assert(eligible.has(unit),'unsupported water actor')
   checkSeed(seed)
   assert.equal(typeof probe,'boolean')
@@ -53,6 +53,11 @@ export function water({unit,seed,probe,field}) {
   const plan={kind:'sink',water:true,subject:drop?'drop':'ship',unit,seed,field,probe,parents:parents(unit),
     cap:drop?430:450,at:drop?222+next(40):10+next(16),x:80+next(97),
     z:drop?204:[156,164,176,192][next(4)],heading:drop?0:heading}
+  if(prelude!==undefined) {
+    assert(!drop && Number.isInteger(prelude) && prelude>=1 && prelude<=3,'expected 1–3 scouts before a ship kill')
+    plan.prelude=prelude
+    plan.z=[164,156,176][prelude-1]
+  }
   return {plan,script:waterScript(plan)}
 }
 
