@@ -1,0 +1,95 @@
+import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { parseArgs } from 'node:util'
+import { freshDirectory } from '../files.mjs'
+import { standard, generate, writeCases } from './cases.mjs'
+import { guide, loadCases, reduceWalk } from './plan.mjs'
+import { runBatch } from './candidate.mjs'
+import { readBatch, report } from './report.mjs'
+import { auditInstallation } from './coverage.mjs'
+import { mutation, sensitivity } from './sensitivity.mjs'
+
+const save = (p,data) => writeFileSync(p,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
+const read = p => JSON.parse(readFileSync(p,'utf8'))
+const strings = ['out','cases','work','bin','kit','pin','game','faf','seed','feedback','reduce',
+  'layer','digest','change','control','mutation']
+const options = Object.fromEntries(strings.map(key=>[key,{type:'string'}]))
+const { values, positionals } = parseArgs({ options, allowPositionals:true })
+const [mode,...dirs] = positionals
+function required(key) {
+  assert(values[key],'missing --'+key)
+  return values[key]
+}
+const root = key => resolve(required(key))
+
+function settings() {
+  return { kit:root('kit'), pin:required('pin') }
+}
+function layer() {
+  if (!values.layer && !values.digest) return
+  return {path:root('layer'),digest:required('digest')}
+}
+function writeReport(out, data) {
+  save(join(out,'report.json'),data)
+  console.log(JSON.stringify(data.summary))
+}
+function writeCoverage(dir, trials) {
+  const {kit,pin} = settings()
+  const {summary,...groups} = auditInstallation(kit,pin,trials)
+  save(join(dir,'coverage.json'),{pin,...summary})
+  for (const [key,rows] of Object.entries(groups)) {
+    writeFileSync(join(dir,key+'.jsonl'),rows.map(row=>JSON.stringify(row)+'\n').join(''),{flag:'wx'})
+  }
+  console.log(JSON.stringify(summary))
+}
+
+if (mode==='plan') {
+  const previous = values.feedback ? read(root('feedback')).trials : []
+  assert(!values.reduce || !values.seed)
+  const tasks = values.reduce ? reduceWalk(previous.find(t=>t.job.id===values.reduce)) :
+    values.seed ? guide(Number(values.seed),previous) : standard
+  writeCases(root('out'),tasks)
+  console.log(tasks.length+' cases generated')
+} else if (mode==='reference') {
+  // Specification reviewer only. Do not load the reference archives in the candidate.
+  const cases = root('cases')
+  const runner = join(import.meta.dirname,'reference.mjs')
+  for (const input of loadCases(cases)) {
+    const { job } = generate(input)
+    const args = [runner,job.id,join(cases,job.id+'.lua'),job.digest,String(job.cap),job.field,
+      '--out',root('work'),'--game',root('game'),'--faf',root('faf'),'--bin',root('bin')]
+    const child = spawnSync(process.execPath,args,{stdio:'inherit',windowsHide:true})
+    if (child.error) throw child.error
+    assert.equal(child.status,0,'reference failed on '+job.id)
+  }
+} else if (mode==='run') {
+  const out = root('out')
+  const data = await runBatch({ ...settings(), out, bin:root('bin'), work:root('work'),
+    cases:loadCases(root('cases')),layer:layer() })
+  writeReport(out,data)
+  if (!values.layer) writeCoverage(out,data.trials)
+} else if (mode==='compare') {
+  assert(dirs.length,'supply one or more completed candidate batches')
+  const batch = dirs.flatMap(dir=>readBatch(resolve(dir),root('work')))
+  const data = report(batch)
+  const out = freshDirectory(root('out'),[root('work'),...dirs.map(dir=>resolve(dir))])
+  writeReport(out,data)
+  if (values.kit) writeCoverage(out,data.trials)
+} else if (mode==='audit') {
+  writeCoverage(freshDirectory(root('out'),[root('kit')]),[])
+} else if (mode==='mutate') {
+  const out = root('out')
+  const change = mutation({...settings(),path:out,slot:Number(required('mutation')),base:layer()})
+  save(out+'-change.json',change)
+  console.log(JSON.stringify(change))
+} else if (mode==='sensitivity') {
+  const change = read(root('change')), control = read(root('control'))
+  assert.equal(dirs.length,1,'supply the variant report')
+  const rows = read(resolve(dirs[0])).trials.map(t=>sensitivity(control.trials.find(c=>c.job.id===t.job.id),t,change))
+  save(root('out'),rows)
+  console.log(JSON.stringify(rows))
+} else {
+  throw Error('Choose plan, reference, run, compare, audit, mutate or sensitivity. See tools/differential/README.md')
+}

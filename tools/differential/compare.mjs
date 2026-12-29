@@ -1,0 +1,384 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { hashFile } from '../files.mjs'
+import { lines, table } from './cases.mjs'
+
+const lanes = ['c','u','e','n','d']
+const streams = ['state','checks','views','entries']
+const rideStages = {
+  load: 'entity carrier', attach: 'entity seat', detach: 'entity seat',
+  unload: 'cargo x y z', cargo: 'cargo', target: 'entity id x y z',
+  pose: 'serial stage entity x y z w qx qy qz seconds rate duration',
+  point: 'serial slot x y z forwardX forwardY forwardZ',
+  launch: 'serial index selector argc',
+  birth: 'serial index selector entity x y z w qx qy qz vx vy vz',
+  'no-shot': 'serial index selector'
+}
+
+function validateRide(job, rows) {
+  const base = rows.filter(r => !/^(pose|point|launch|birth|no-shot)\|/.test(r.marker))
+  const { rider, carrier, enemy, acquire, cap } = job
+  assert.equal(base.length,9)
+  const [plane,subject] = base.map(r => r.marker.split('|')[1])
+  assert.match(plane,/^\d+$/)
+  assert.match(subject,/^\d+$/)
+  assert.notEqual(plane,subject)
+  const byKey = Object.fromEntries(base.map(r => [r.marker.split('|')[0] + ':' + r.marker.split('|')[1],r]))
+  const target = base.find(r => r.marker.startsWith('target|'))
+  assert.match(target?.marker ?? '',/^target\|\d+\|[a-z0-9]+\|169\|16\|100$/)
+  const [,victim,id] = target.marker.split('|')
+  assert.equal(id,enemy)
+  const attached = byKey['attach:' + subject], released = byKey['detach:' + subject]
+  assert(+attached.tick > 10 && +attached.tick < 200 && +released.tick > 200 && +released.tick < cap-3)
+  assert.equal(acquire < +released.tick, acquire === 235)
+  const expected = [
+    [5,`spawn|${plane}|${carrier}|112|25|80`],
+    [5,`spawn|${subject}|${rider}|112|16|84`],
+    [10,`load|${subject}|${plane}`],
+    [+attached.tick,`attach|${subject}|Attachpoint_Lrg_01`],
+    [200,'unload|1|160|16|96'],
+    [+released.tick,`detach|${subject}|Attachpoint_Lrg_01`],
+    [acquire,target.marker],
+    [cap-3,'cargo|0'],
+    [cap-1,'end']
+  ].sort((a,b) => a[0]-b[0])
+  assert.deepEqual(base.map(r => [+r.tick,r.marker]),expected)
+  const samples = [], births = []
+  let serial = 0
+  const numeric = fields => fields.every(v => v.length && Number.isFinite(Number(v)))
+  for (let i=0; i<rows.length; i++) {
+    const {tick,marker} = rows[i]
+    if (!marker.startsWith('pose|')) {
+      assert(!/^(launch|birth|point|no-shot)\|/.test(marker), 'orphan observation')
+      continue
+    }
+    assert(job.probe)
+    const [,n,stage,owner,...pose] = marker.split('|')
+    assert.equal(n,String(++serial))
+    assert.equal(owner,subject)
+    assert.equal(pose.length,10)
+    assert(numeric(pose.slice(0,7)))
+    assert(numeric(pose.slice(7)) || pose.slice(7).every(v=>v==='-'))
+    let muzzle
+    for (const slot of job.route) {
+      const point = rows[++i]
+      assert.equal(point.tick,tick)
+      const [kind,key,idx,...fields] = point.marker.split('|')
+      assert.deepEqual([kind,key,idx],['point',n,String(slot)])
+      assert(fields.length===6 && numeric(fields))
+      muzzle = fields.slice(0,3)
+    }
+    if (stage === 'sample') samples.push(+tick)
+    else if (stage === 'launch') {
+      assert(+tick >= +released.tick && +tick >= acquire)
+      const launch = rows[++i], birth = rows[++i]
+      assert.equal(launch.tick,tick)
+      assert.equal(birth.tick,tick)
+      const [kind,key,index,selector,count] = launch.marker.split('|')
+      assert.deepEqual([kind,key,selector],['launch',n,'Turret_Muzzle_02'])
+      assert(/^\d+$/.test(count) && /^\d+$/.test(index))
+      const [type,pair,weapon,label,entity,...values] = birth.marker.split('|')
+      assert.deepEqual([type,pair,weapon,label],['birth',n,index,selector])
+      assert(/^\d+$/.test(entity) && values.length===10 && numeric(values))
+      assert.deepEqual(values.slice(0,3),muzzle)
+      births.push(entity)
+    } else {
+      assert(['attach','detach'].includes(stage))
+      assert.equal(tick,byKey[stage + ':' + subject].tick)
+    }
+  }
+  if (job.probe) {
+    assert.deepEqual(samples,Array.from({length:116},(_,i)=>225+i))
+    assert(births.length && new Set(births).size===births.length)
+    assert.equal(serial,118+births.length)
+  }
+  return new Map([[plane,carrier],[subject,rider],[victim,enemy]])
+}
+
+const schema = {
+  ...rideStages,
+  body: 'entity x y z w qx qy qz moving',
+  bounds: 'entity minX minY minZ maxX maxY maxZ',
+  watch: 'entity slot x y z forwardX forwardY forwardZ',
+  spawn: 'entity id x y z',
+  move: 'entity x y z',
+  turn: 'entity x y z',
+  stop: 'entity'
+}
+const readJSON = p => JSON.parse(readFileSync(p,'utf8'))
+const jsonEqual = (a,b) => JSON.stringify(a) === JSON.stringify(b)
+
+export function validateStreams(data, cap) {
+  for (const k of ['state','checks']) {
+    const step = k === 'state' ? 1 : 50
+    const pattern = k === 'state' ? /^\d+ [0-9a-f]{16}$/ : /^\d+ [0-9a-f]{32}$/
+    assert(data[k].length > Math.floor(cap / step), 'incomplete ' + k)
+    for (const [i, row] of data[k].entries()) {
+      assert.match(row, pattern)
+      assert.equal(parseInt(row), i * step, k)
+    }
+  }
+  assert(data.views.length > cap, 'incomplete views')
+  let cursor = 0
+  for (const [i, row] of data.views.entries()) {
+    const v = row.split(' ')
+    assert.equal(v.length,14)
+    assert.equal(v[0],String(i))
+    assert(v.slice(1,7).every(x => /^\d+$/.test(x)))
+    assert(v.slice(7).every(x => /^[0-9a-f]{16}$/.test(x)))
+    const counts = [0,0,0,0,0]
+    while (data.entries[cursor]?.startsWith(i + ' ')) {
+      const entry = data.entries[cursor++]
+      assert.match(entry, /^\d+ [cuend] [0-9a-f]{8} [0-9a-f]{16}$/)
+      counts[lanes.indexOf(entry.split(' ')[1])]++
+    }
+    assert.deepEqual(counts, v.slice(1,6).map(Number), 'entries at ' + i)
+  }
+  assert.equal(cursor, data.entries.length)
+}
+
+function compareRows(left, right, name, cap) {
+  const live = { reference: 0, candidate: 0, different: 0, rows: 0, first: null }
+  const tail = { ...live }
+  let a = 0, b = 0
+  const beat = row => row === undefined ? Infinity : parseInt(row)
+  while (a < left.length || b < right.length) {
+    const tick = Math.min(beat(left[a]), beat(right[b]))
+    const counter = tick <= cap ? live : tail
+    const x = a, y = b
+    while (beat(left[a]) === tick) a++
+    while (beat(right[b]) === tick) b++
+    counter.reference += a-x
+    counter.candidate += b-y
+    let unequal = false
+    for (let j=0; j<Math.max(a-x,b-y); j++) {
+      const r = x+j < a ? left[x+j] : null
+      const c = y+j < b ? right[y+j] : null
+      if (r === c) continue
+      counter.rows++
+      unequal = true
+      if (counter.first) continue
+      const lv = r?.split(' '), rv = c?.split(' ')
+      const index = lv && rv ? lv.findIndex((f,i) => rv[i] !== f) : -1
+      const field = index < 0 ? 'presence' : name === 'entries' ? ['tick','lane','entity','digest'][index]
+        : name === 'views' ? 'column-' + index : 'digest'
+      counter.first = { tick, stage: name, row: j+1, field, reference: r, candidate: c }
+      if (name === 'entries') counter.first.entity = (lv ?? rv)[2]
+    }
+    if (unequal) counter.different++
+  }
+  return { live, tail }
+}
+
+function validateWalk(job, events) {
+  const actors = new Map()
+  let i = 0
+  function take(t, stage, entity) {
+    const row = events[i++]
+    assert(row && row.tick === String(t), 'missing ' + stage + ' at tick ' + t)
+    const [name, id, ...fields] = row.marker.split('|')
+    assert.equal(name, stage)
+    assert.match(id, /^\d+$/)
+    if (entity !== undefined) assert.equal(id, entity)
+    assert.equal(fields.length + 1, schema[stage].split(' ').length)
+    return [id,...fields]
+  }
+  for (const { id, x, z } of job.actors) {
+    const [entity, ...args] = take(5,'spawn')
+    assert.deepEqual(args, [id,String(x),'16',String(z)])
+    assert(!actors.has(entity))
+    actors.set(entity, id)
+  }
+  const subjects = [...actors.keys()]
+  for (let tick=5; tick<job.cap-1; tick++) {
+    if (job.probe) {
+      for (const [j, actor] of job.actors.entries()) {
+        const entity = subjects[j]
+        const body = take(tick,'body',entity)
+        assert(['true','false'].includes(body.at(-1)))
+        const values = [...body.slice(1,-1), ...take(tick,'bounds',entity).slice(1)]
+        for (const { slot } of actor.slots) {
+          const [, n, ...v] = take(tick,'watch',entity)
+          assert.equal(n, String(slot))
+          values.push(...v)
+        }
+        assert(values.every(v => v.length && Number.isFinite(+v)), 'invalid probe')
+      }
+    }
+    for (const [j, actor] of job.actors.entries()) {
+      for (const [t, order, x, z] of actor.orders) {
+        if (t !== tick) continue
+        const [, ...args] = take(t,order,subjects[j])
+        if (order !== 'stop') assert.deepEqual(args, [x,job.field === 'slope' ? 22 : 16,z].map(String))
+      }
+    }
+  }
+  assert.equal(events.length, i+1)
+  return actors
+}
+
+const worksStages = {
+  clear:'entity',
+  spawn:'entity id army x y z', build:'entity product x y z canBuild place',
+  make:'entity product count canBuild', upgrade:'entity product canBuild',
+  progress:'entity id fraction building', census:'entity id fraction',
+  eco:'mass energy incomeMass incomeEnergy usedMass usedEnergy', contact:'near far',
+  work:'entity id fraction progress health inProgress building upgrading focus parent',
+  pose:'entity x y z w qx qy qz', radar:'entity enabled radius',
+  point:'entity slot x y z forwardX forwardY forwardZ'
+}
+
+const worksSlots = {
+  url0105:[0,3], urb0101:[0,64,3,14,36,50,65,4,20,40,54,68],
+  urb3101:[0,1,3,8], urb3201:[0,1,3,8]
+}
+
+function validateWorks(job, rows) {
+  const owners = new Map(), readings = new Map()
+  const orders = [], census = [], progress = []
+  for (const {tick,marker} of rows) {
+    const [stage,entity,id,...rest] = marker.split('|')
+    if (stage==='end') continue
+    const fields = worksStages[stage] ?? schema[stage]
+    assert(fields && marker.split('|').length === fields.split(' ').length+1,marker)
+    if (['spawn','progress','work','census'].includes(stage)) {
+      if (owners.has(entity)) assert.equal(owners.get(entity),id)
+      owners.set(entity,id)
+    }
+    if (['spawn','build','make','upgrade','stop','clear'].includes(stage)) orders.push([+tick,marker])
+    else if (stage==='census') census.push([+tick,id,rest[0]])
+    else if (stage==='progress') progress.push([+tick,id,+rest[0]])
+    else {
+      assert(job.probe)
+      if (!readings.has(+tick)) readings.set(+tick,[])
+      readings.get(+tick).push(marker)
+    }
+  }
+  assert.equal(orders.filter(([,m])=>m.startsWith('spawn|')).length,6)
+  assert.deepEqual(orders.slice(6),[
+    [10,'build|2|urb1101|124|16|128|true|true'],
+    [10,'make|3|url0101|1|true'],
+    [10,'upgrade|4|urb3201|true'],
+    ...(job.cancel ? [[140,'stop|4']] : job.clear ? [[140,'clear|4']] : [])
+  ])
+  for (const product of ['urb1101',job.clear ? 'urb3101' : 'urb3201','url0101']) {
+    assert(census.some(([t,id,x])=>t===717 && id===product && x==='1'),product)
+  }
+  assert(progress.some(([t,id,x])=>t===139 && id==='urb3201' && x>0 && x<1))
+  assert.equal(progress.some(([t,id,x])=>t===150 && id==='urb3201' && x>0 && x<1),!job.clear)
+  if (job.probe) {
+    assert.equal(readings.size,171)
+    for (const markers of readings.values()) {
+      assert(markers[0].startsWith('eco|') && markers[1].startsWith('contact|'))
+      for (let i=2; i<markers.length; i++) {
+        const [kind,entity,id] = markers[i].split('|')
+        assert.equal(kind,'work')
+        assert(markers[++i].startsWith('pose|'+entity+'|'))
+        if (id==='urb3101' || id==='urb3201') assert(markers[++i].startsWith('radar|'+entity+'|'))
+        for (const slot of worksSlots[id] ?? []) assert(markers[++i].startsWith('point|'+entity+'|'+slot+'|'))
+      }
+    }
+    assert(readings.get(12).some(s=>s.startsWith('work|5|url0101|') && s.endsWith('|3')))
+    assert(readings.get(42).some(s=>s.startsWith('work|5|url0101|1|') && s.endsWith('|5')))
+    assert(readings.get(7).includes('contact|1|-'))
+    assert(readings.get(610).includes(job.clear ? 'contact|1|-' : 'contact|1|1'))
+    assert.equal(readings.get(140).some(m=>m.startsWith('work|6|urb3201|')),!job.clear)
+  }
+  return owners
+}
+
+export function compareEvents(job, left, right) {
+  for (const rows of [left,right]) {
+    assert(rows.length && rows.at(-1).marker === 'end', 'missing end event')
+    assert.equal(rows.at(-1).tick, String(job.cap - 1))
+    for (const [i, { tick, marker }] of rows.entries()) {
+      assert(/^\d+$/.test(tick) && (!i || +tick >= +rows[i-1].tick) && marker)
+    }
+  }
+  const owners = {walk:validateWalk,ride:validateRide,works:validateWorks}[job.kind](job,left)
+  const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
+  for (let i=0; i<Math.max(left.length,right.length); i++) {
+    const a = left[i], b = right[i]
+    const [stage,key,slot,actor,projectile] = (a ?? b).marker.split('|')
+    assert(/^[a-z][a-z-]*$/.test(stage) && !Object.hasOwn(Object.prototype,stage))
+    const entity = job.kind==='works' ? (['eco','contact','end'].includes(stage) ? undefined : key) : stage==='pose' ? actor : stage==='birth' ? projectile :
+      ['launch','point'].includes(stage) ? [...owners.keys()][1] : key
+    const stats = summary.byStage[stage] ??= { rows: 0, different: 0 }
+    stats.rows++
+    const id = owners.get(entity)
+    const point = ['watch','point'].includes(stage) && id ?
+      (summary.points[id + '/' + slot] ??= { rows: 0, different: 0, first: null }) : null
+    if (point) point.rows++
+    if (a && b && a.tick === b.tick && a.marker === b.marker) continue
+    summary.different++
+    stats.different++
+    const v = a?.marker.split('|'), w = b?.marker.split('|')
+    const j = v && w ? v.findIndex((s,k) => s !== w[k]) : -1
+    const field = !a || !b ? 'presence' : a.tick !== b.tick ? 'tick' :
+      j === 0 ? 'stage' : ((job.kind==='works' && worksStages[stage]) || schema[stage])?.split(' ')[j-1] ?? 'field-' + j
+    const delta = {
+      tick: +(a ?? b).tick, stage, row: i+1, field, entity, id,
+      reference: a?.marker ?? null, candidate: b?.marker ?? null
+    }
+    if (field === 'tick') delta.actualTick = +b.tick
+    if (point) {
+      delta.slot = +slot
+      if (stage === 'watch') delta.selector = job.actors.find(u => u.id === id)?.slots.find(p => p.slot === +slot)?.name
+      point.different++
+      point.first ??= delta
+    }
+    summary.first ??= delta
+  }
+  return summary
+}
+
+export function compareStreams(reference, candidate, cap) {
+  validateStreams(reference, cap)
+  validateStreams(candidate, cap)
+  return Object.fromEntries(streams.map(name => [name, compareRows(reference[name],candidate[name],name,cap)]))
+}
+
+function readStreams(dir) {
+  return Object.fromEntries(streams.map(key => [key, lines(join(dir,key+'.txt'))]))
+}
+
+export function compareCase({ dir, ref, record }) {
+  const { job, observed, manifest, candidate, replay, native, reads, outcomes, reports } = record
+  const path = join(ref, 'manifest.json')
+  assert.equal(hashFile(path).sha256, manifest)
+  const source = readJSON(path)
+  assert.equal(source.id, job.id)
+  assert.equal(source.digest, job.digest)
+  assert.equal(source.replaySHA256, replay)
+  assert.equal(source.variant,job.field)
+  assert.equal(source.cap,job.cap)
+  for (const [root, hashes] of [[dir,observed],[ref,source.outputs]]) {
+    for (const k of ['state.txt','checks.txt','views.txt','entries.txt','events.tsv','order.txt']) {
+      assert.equal(hashFile(join(root,k)).sha256,hashes[k],k)
+    }
+  }
+  for (const k of ['access.tsv','results.tsv']) assert.equal(hashFile(join(ref,k)).sha256,source.outputs[k])
+  const left = readStreams(ref), right = readStreams(dir)
+  const comparison = compareStreams(left,right,job.cap)
+  const events = compareEvents(job,table(join(ref,'events.tsv')),table(join(dir,'events.tsv')))
+  assert.equal(events.reference, source.writer.events)
+  const results = table(join(ref,'results.tsv'))
+  const observedResults = outcomes.players.map(p => [p.army,p.result])
+  const expectedResults = results.filter(r => r.result !== '-').map(r => [+r.army,r.result])
+  const matchedResults = jsonEqual(observedResults,expectedResults)
+  const missingReports = left.checks.filter(s => parseInt(s) <= job.cap && !reports.some(r => r.beat === parseInt(s)))
+  const comparisonList = Object.values(comparison)
+  const live = comparisonList.every(r => !r.live.different) && native === 0 && matchedResults
+  const tails = comparisonList.every(r => !r.tail.different)
+  const first = comparisonList.map(r => r.live.first).filter(Boolean).sort((a,b) => a.tick-b.tick)[0] ?? null
+  const referenceReads = table(join(ref,'access.tsv')).filter(r => /\.(?:scm|sca)$/.test(r.path))
+  return {
+    job, candidate, replay, manifest, overlay: record.overlay ?? null, live, tails, native, events, streams: comparison,
+    strict: live && tails && !events.different && !missingReports.length,
+    first, scheduled: { received: reports.length, missing: missingReports.map(s => parseInt(s)) },
+    outcomes: { expectedResults, observedResults, matchedResults, unresolved: outcomes.missing },
+    reads: { reference: referenceReads, candidate: reads },
+    warnings: [source.writer.faults, source.reader.faults, record.warnings]
+  }
+}

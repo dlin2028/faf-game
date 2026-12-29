@@ -1,0 +1,643 @@
+id	index0	label	category	targetType	rangeCategory	minRadius	maxRadius	rateOfFire	damage	damageRadius	only	disallow	hasProjectile	turreted	manual	dummy	fireOnDeath	nuke	aboveWater	noGround	unpacks	beamLifetime	beamCollisionDelay	firingLayers
+daa0206	0	Suicide	Kamikaze	RULEWTT_Unit	UWRC_Undefined	0	25	10	350	3.5	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+daa0206	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	25	3	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+dal0310	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	65	0.5	5	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+dalk003	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	38	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+dalk003	1	Missile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	64	0.16666667163372	1200	1.5	-	UNTARGETABLE	1	0	0	0	?	0	0	1	1	?	?	Air>Air,Land>Air,Water>Air
+dea0202	0	LeftBeam	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	75	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+dea0202	1	RightBeam	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	75	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+dea0202	2	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	60	0.10000000149012	6	3	-	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	-
+dea0202	3	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	200	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+del0204	0	GatlingCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	34	1	15	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	1	?	?	-
+del0204	1	Grenade	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	34	0.14925372600555	50	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+delk002	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	38	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+delk002	1	GatlingCannon	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	1	100	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	1	?	?	Air>Air,Land>Air,Water>Air
+dra0202	0	AntiAirMissiles	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	38	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+dra0202	1	GroundMissile	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	40	0.10000000149012	150	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+dra0202	2	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	200	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+drl0204	0	RocketBackpack	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	37	0.25	60	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+drlk001	0	TargetPainter	?	RULEWTT_Unit	UWRC_Undefined	0	62	10	0	0	-	UNTARGETABLE	0	1	0	0	?	0	0	1	?	0	0.20000000298023	Land>Air
+drlk001	1	GroundGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	1.6666666269302	30	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+drlk001	2	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	62	1.6666666269302	100	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Land>Air
+dslk004	0	PhasonBeamGround	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	28	0.25	75	1	-	UNTARGETABLE	0	1	0	0	?	0	0	0	1	0.40000000596046	0.050000000745058	-
+dslk004	1	PhasonBeamAir	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	58	1	200	1	-	UNTARGETABLE	0	1	0	0	?	0	0	1	1	0.60000002384186	0	Land>Air
+srl0310	0	MainGun	Missile	RULEWTT_Unit	UWRC_IndirectFire	5	60	0.5	2	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uaa0101	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0102	0	SonicPulseBattery1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	25	1	8	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+uaa0102	1	SonicPulseBattery2	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	25	1	8	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+uaa0102	2	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	25	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0103	0	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	40	0.20000000298023	200	4	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+uaa0103	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0104	0	SonicPulseBattery1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	20	0.40000000596046	6	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+uaa0104	1	SonicPulseBattery2	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	20	0.40000000596046	6	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+uaa0104	2	SonicPulseBattery3	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	20	0.40000000596046	6	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+uaa0104	3	SonicPulseBattery4	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	20	0.40000000596046	6	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+uaa0104	4	GuidanceSystem	?	RULEWTT_Unit	UWRC_Undefined	0	22	1	0	0	-	UNTARGETABLE AIR	1	0	0	0	?	0	0	0	?	?	?	-
+uaa0104	5	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	250	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0107	0	GuidanceSystem	?	RULEWTT_Unit	UWRC_Undefined	0	22	1	0	0	-	UNTARGETABLE AIR	1	0	0	0	?	0	0	0	?	?	?	-
+uaa0107	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0203	0	Turret	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	20	0.20833332836628	78	2	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uaa0203	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0204	0	Bomb	Anti Navy	RULEWTT_Unit	UWRC_Undefined	4	42	0.10000000149012	150	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+uaa0204	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	150	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0302	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	150	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0303	0	AutoCannon1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	505	0	AIR	UNTARGETABLE,LAND,POD,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+uaa0303	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	200	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0304	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	64	0	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+uaa0304	1	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	90	0.125	3000	5.25	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+uaa0304	2	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	500	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uaa0310	0	QuantumBeamGeneratorWeapon	Direct Fire Experimental	RULEWTT_Unit	UWRC_Undefined	0	30	10	333	4	-	UNTARGETABLE	0	0	0	0	?	0	0	0	0	0	0	-
+uaa0310	1	SonicPulseBattery1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	120	0.83333331346512	300	2	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	0	0	0	?	0	0	1	0	?	?	-
+uaa0310	2	SonicPulseBattery2	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	120	0.83333331346512	300	2	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	0	0	0	?	0	0	1	0	?	?	-
+uaa0310	3	SonicPulseBattery3	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	120	0.83333331346512	300	2	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	0	0	0	?	0	0	1	0	?	?	-
+uaa0310	4	SonicPulseBattery4	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	120	0.83333331346512	300	2	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	0	0	0	?	0	0	1	0	?	?	-
+uaa0310	5	DepthCharge01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	50	0.25	150	1.5	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+uaa0310	6	DepthCharge02	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	50	0.25	150	1.5	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+uaa0310	7	AAFizz01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	2	240	3	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+uaa0310	8	AAFizz02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	2	240	3	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+uaa0310	9	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	8000	15	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uab1101	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	250	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uab1104	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	370	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uab1105	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	1000	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uab1201	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	1500	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uab1301	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	5500	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uab1303	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	5000	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uab2101	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	26	3.3333332538605	50	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uab2104	0	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	1.6666666269302	15	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+uab2108	0	CruiseMissile	Missile	RULEWTT_Unit	UWRC_IndirectFire	25	256	3.3333332538605	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+uab2108	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	750	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uab2109	0	Turret01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	50	0.25	180	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	?	?	?	-
+uab2204	0	AAFizz	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	50	1	150	3	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Air>Air,Land>Air,Water>Air
+uab2205	0	Turret01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	60	0.25	180	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	0	?	?	-
+uab2301	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	50	0.25	560	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+uab2302	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	150	825	0.050000000745058	6000	5	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uab2303	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	50	115	0.050000000745058	575	2.25	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+uab2304	0	AntiAirMissiles	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.27777779102325	600	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Land>Air,Water>Air
+uab2305	0	QuantumMissiles	Missile	RULEWTT_Unit	UWRC_IndirectFire	0	20000	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	1	?	?	-
+uab2305	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10000	6	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uab4201	0	AntiMissile	Defense	RULEWTT_Projectile	UWRC_Undefined	0	24	0.25	30	0	TACTICAL MISSILE	UNTARGETABLE	1	0	0	0	?	0	0	0	1	?	?	Land>Air,Water>Air
+uab4201	1	-	?	RULEWTT_Unit	UWRC_Countermeasure	0	20	1	0	0	-	-	0	0	0	0	?	0	0	0	?	?	?	-
+uab4302	0	MissileRack	Defense	RULEWTT_Projectile	UWRC_Countermeasure	0	90	0.58823531866074	30000	0	STRATEGIC MISSILE	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Land>Air,Seabed>Air
+ual0001	0	RightDisruptor	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	22	1	100	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+ual0001	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.30303031206131	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+ual0001	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.20000000298023	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+ual0001	3	ChronoDampener	Direct Fire	RULEWTT_Unit	UWRC_IndirectFire	0	35	0.20000000298023	0	0	-	UNTARGETABLE,AIR,EXPERIMENTAL,COMMAND	0	0	0	0	?	0	0	0	0	?	?	-
+ual0001	4	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	0	0	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+ual0001	5	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+ual0101	0	LaserTurret	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	33	0.5	2	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ual0103	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	5	30	0.5	200	0.5	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ual0104	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	28	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+ual0104	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	35	1	8	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+ual0106	0	ArmLaserTurret	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	14	1	9	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ual0111	0	MissileRack	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	65	0.10000000149012	600	1	-	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	-
+ual0201	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	26	0.58823531866074	40	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ual0202	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	20	0.33333334326744	360	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ual0205	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	33	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+ual0205	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	40	2	72	4	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Land>Air,Water>Air
+ual0301	0	RightReactonCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	30	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+ual0301	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+ual0301	2	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+ual0301_engineer	0	RightReactonCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	30	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+ual0301_engineer	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+ual0301_engineer	2	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+ual0301_nanocombat	0	RightReactonCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	30	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+ual0301_nanocombat	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+ual0301_nanocombat	2	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+ual0301_rambo	0	RightReactonCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	30	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+ual0301_rambo	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+ual0301_rambo	2	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+ual0301_ras	0	RightReactonCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	30	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+ual0301_ras	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+ual0301_ras	2	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+ual0301_shieldcombat	0	RightReactonCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	30	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+ual0301_shieldcombat	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+ual0301_shieldcombat	2	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+ual0301_simplecombat	0	RightReactonCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	30	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+ual0301_simplecombat	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+ual0301_simplecombat	2	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+ual0303	0	FrontTurret01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	27	2	160	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ual0304	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	25	90	0.050000000745058	95	3	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ual0307	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	26	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+ual0401	0	EyeWeapon	Direct Fire Experimental	RULEWTT_Unit	UWRC_DirectFire	2	40	10	250	0.5	-	UNTARGETABLE	0	1	0	0	?	0	1	0	0	0	0	-
+ual0401	1	RightArmTractor	Experimental	RULEWTT_Unit	UWRC_IndirectFire	2	30	2	0.0099999997764826	0	-	UNTARGETABLE,STRUCTURE,COMMAND,EXPERIMENTAL,NAVAL,SUBCOMMANDER	0	1	0	0	?	0	1	0	0	0	0.10000000149012	-
+ual0401	2	LeftArmTractor	Experimental	RULEWTT_Unit	UWRC_IndirectFire	2	30	2	0.0099999997764826	0	-	UNTARGETABLE,STRUCTURE,COMMAND,EXPERIMENTAL,NAVAL,SUBCOMMANDER	0	1	0	0	?	0	1	0	0	0	0.10000000149012	-
+ual0401	3	CollossusDeath	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	8000	7	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uas0102	0	MainGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	48	1.6666666269302	7.5	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Land>Air,Water>Air
+uas0103	0	MainGun	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	33	0.58823531866074	50	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uas0103	1	MainGun2	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	33	0.58823531866074	50	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uas0103	2	AntiTorpedo01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	5	32	0.14925372600555	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+uas0201	0	FrontTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	75	0.20000000298023	1060	1.3999999761581	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uas0201	1	DepthCharge	Anti Navy	RULEWTT_Unit	UWRC_IndirectFire	0	35	0.25	350	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+uas0201	2	Torpedo1	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	45	0.25	150	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+uas0201	3	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	15	45	0.13157895207405	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+uas0201	4	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	15	45	0.13157895207405	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+uas0202	0	FrontTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	60	0.25	140	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uas0202	1	AntiAirMissiles01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	70	1	375	0	-	UNTARGETABLE	1	0	0	0	?	0	0	1	?	?	?	Water>Air
+uas0202	2	AntiAirMissiles02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	70	1	375	0	-	UNTARGETABLE	1	0	0	0	?	0	0	1	?	?	?	Water>Air
+uas0202	3	AntiMissile	Defense	RULEWTT_Projectile	UWRC_Countermeasure	0	20	0.40000000596046	30	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	0	0	0	?	0	0	0	0	?	?	Water>Air
+uas0203	0	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	32	0.25	75	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+uas0302	0	FrontTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	110	0.16666667163372	1000	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uas0302	1	MidTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	110	0.16666667163372	1000	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uas0302	2	BackTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	110	0.16666667163372	1000	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uas0302	3	AntiMissile1	Defense	RULEWTT_Projectile	UWRC_Countermeasure	0	20	0.5	30	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	0	0	0	?	0	0	0	0	?	?	Water>Air
+uas0303	0	AntiAirMissiles01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	1	300	1	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+uas0303	1	AntiAirMissiles01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	1	300	1	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+uas0303	2	AntiMissile	Defense	RULEWTT_Projectile	UWRC_Countermeasure	0	20	0.40000000596046	30	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	0	0	0	?	0	0	0	0	?	?	Water>Air
+uas0304	0	CruiseMissiles	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	256	0.10000000149012	2000	3	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+uas0304	1	NukeMissiles	Missile	RULEWTT_Unit	UWRC_DirectFire	128	410	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	?	?	?	-
+uas0305	0	AntiTorpedo01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	5	32	0.14925372600555	1	0	TORPEDO	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	Water>Water
+uas0401	0	MainGun	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	150	10	10000	5	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uas0401	1	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	65	0.16666667163372	350	1.5	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	0	?	?	-
+uas0401	2	AntiTorpedo01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	10	45	0.71428573131561	3	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	Sub>Water,Water>Water
+uas0401	3	AntiTorpedo02	Defense	RULEWTT_Projectile	UWRC_Countermeasure	10	45	0.71428573131561	3	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	Sub>Water,Water>Water
+uea0001	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0003	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0101	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0102	0	LinkedRailGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	25	1	50	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+uea0102	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	25	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0103	0	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	40	0.20000000298023	4.5	3	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+uea0103	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0104	0	FrontRiotGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	3.3333332538605	3	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uea0104	1	BackRiotGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	3.3333332538605	3	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uea0104	2	FrontLinkedRailGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	20	1	12	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+uea0104	3	BackLinkedRailGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	20	1	12	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+uea0104	4	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	250	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0107	0	GuidanceSystem	?	RULEWTT_Unit	UWRC_Undefined	0	22	1	0	0	-	UNTARGETABLE AIR	1	0	0	0	?	0	0	0	?	?	?	-
+uea0107	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0203	0	Turret01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	3.3333332538605	16	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uea0203	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0204	0	Torpedo	Anti Navy	RULEWTT_Unit	UWRC_Undefined	4	42	0.10000000149012	150	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	0	?	?	-
+uea0204	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	150	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0302	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	150	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0303	0	LeftBeam	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	250	0	AIR	UNTARGETABLE,LAND,POD,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+uea0303	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	200	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0304	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	64	0	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+uea0304	1	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	90	0.125	3100	5.5	-	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	-
+uea0304	2	LinkedRailGun1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	1.4285714626312	16	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+uea0304	3	LinkedRailGun2	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	1.4285714626312	16	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+uea0304	4	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	500	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+uea0305	0	Plasma01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	2.5	100	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uea0305	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	0.76923078298569	8	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+uea0305	2	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	300	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ueb1101	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	250	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ueb1104	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	370	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ueb1105	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	1000	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ueb1201	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	1500	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ueb1301	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	5500	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ueb1303	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	5000	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ueb2101	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	26	3.3333332538605	50	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ueb2104	0	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	1.4285714626312	23	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Air>Air,Land>Air,Water>Air
+ueb2108	0	CruiseMissile	Missile	RULEWTT_Unit	UWRC_IndirectFire	25	256	3.3333332538605	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+ueb2108	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	750	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ueb2109	0	Turret01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	50	0.25	180	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	0	?	?	-
+ueb2204	0	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	50	1.25	125	3.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Air>Air,Land>Air,Water>Air
+ueb2205	0	Torpedo	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	60	0.25	180	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	0	?	?	-
+ueb2301	0	Gauss01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	50	0.58823531866074	70	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ueb2302	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	150	825	0.075187966227531	7840	6	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ueb2303	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	50	115	0.050000000745058	2000	3	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ueb2304	0	MissileRack01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.27777779102325	200	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Air>Air,Land>Air,Water>Air
+ueb2305	0	NukeMissiles	Missile	RULEWTT_Unit	UWRC_IndirectFire	0	20000	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	1	?	?	-
+ueb2305	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10000	6	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ueb2401	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	150	4000	0.125	16000	7	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ueb4201	0	Turret01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	0.55555558204651	1	0	TACTICAL MISSILE	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	Land>Air,Water>Air
+ueb4302	0	AntiNuke	Defense	RULEWTT_Projectile	UWRC_Countermeasure	0	90	0.58823531866074	30000	0	STRATEGIC MISSILE	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Land>Air,Seabed>Air
+uel0001	0	RightZephyr	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	22	1	100	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+uel0001	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.30303031206131	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+uel0001	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.20000000298023	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0001	3	TacMissile	Missile	RULEWTT_Unit	UWRC_IndirectFire	20	256	5	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+uel0001	4	TacNukeMissile	Missile	RULEWTT_Unit	UWRC_IndirectFire	20	256	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	1	?	?	-
+uel0001	5	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	0	0	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+uel0001	6	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+uel0101	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	26	0.5	4	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+uel0103	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	5	30	0.12048193067312	100	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uel0104	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	28	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+uel0104	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	32	1	13	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+uel0106	0	ArmCannonTurret	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	14	3.3333332538605	7	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+uel0111	0	MissileWeapon	Missile	RULEWTT_Unit	UWRC_IndirectFire	12	65	0.10000000149012	300	1	-	UNTARGETABLE	1	0	0	0	?	0	0	0	1	?	?	-
+uel0201	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	18	1	24	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+uel0202	0	FrontTurret01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.83333331346512	35	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+uel0203	0	Riotgun01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	18	3.3333332538605	13.5	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+uel0205	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	33	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+uel0205	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	40	2	36	4	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Land>Air,Water>Air
+uel0301	0	RightHeavyPlasmaCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0301	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+uel0301_bubbleshield	0	RightHeavyPlasmaCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0301_bubbleshield	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+uel0301_combat	0	RightHeavyPlasmaCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0301_combat	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+uel0301_engineer	0	RightHeavyPlasmaCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0301_engineer	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+uel0301_inteljammer	0	RightHeavyPlasmaCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0301_inteljammer	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+uel0301_rambo	0	RightHeavyPlasmaCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0301_rambo	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+uel0301_ras	0	RightHeavyPlasmaCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0301_ras	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+uel0303	0	HeavyPlasma01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	24	3.3333332538605	45	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0304	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	25	90	0.10000000149012	750	4	-	UNTARGETABLE	1	1	0	0	?	0	0	0	1	?	?	-
+uel0307	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	28	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+uel0401	0	RightTurret01	Indirect Fire	RULEWTT_Unit	UWRC_IndirectFire	0	100	1	250	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0401	1	RightTurret02	Indirect Fire	RULEWTT_Unit	UWRC_IndirectFire	0	100	1	250	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0401	2	LeftTurret01	Indirect Fire	RULEWTT_Unit	UWRC_IndirectFire	0	100	1	250	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0401	3	LeftTurret02	Indirect Fire	RULEWTT_Unit	UWRC_IndirectFire	0	100	1	250	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+uel0401	4	RightRiotgun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	45	3.3333332538605	150	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+uel0401	5	LeftRiotgun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	45	3.3333332538605	150	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+uel0401	6	RightAAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	55	1.4285714626312	40	0	-	UNTARGETABLE	1	1	0	0	?	0	1	1	0	?	?	Land>Air,Seabed>Air,Water>Air
+uel0401	7	LeftAAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	55	1.4285714626312	40	0	-	UNTARGETABLE	1	1	0	0	?	0	1	1	0	?	?	Land>Air,Seabed>Air,Water>Air
+uel0401	8	Torpedo	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	40	0.25	75	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+uel0401	9	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	4000	7	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ues0103	0	MainGun	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	28	0.58823531866074	85	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ues0103	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	48	1	5	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Water>Air
+ues0201	0	FrontTurret01	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	60	0.25	305	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ues0201	1	BackTurret01	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	60	0.25	305	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ues0201	2	FrontTurret02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.71428573131561	10	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Water>Air
+ues0201	3	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	45	0.25	60	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	0	?	?	-
+ues0201	4	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	15	30	0.10000000149012	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+ues0202	0	CruiseMissile	Missile	RULEWTT_Unit	UWRC_IndirectFire	20	150	0.10000000149012	300	2	-	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	-
+ues0202	1	FrontTurret01	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	60	0.25	200	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ues0202	2	BackTurret02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	70	0.5	250	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Water>Air
+ues0202	3	PhalanxGun01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	60	1	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	1	0	0	?	0	0	0	1	?	?	Water>Air
+ues0203	0	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	32	0.25	75	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	0	?	?	-
+ues0203	1	PlasmaGun	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	32	1	25	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ues0302	0	FrontTurret01	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	150	0.050000000745058	1000	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ues0302	1	FrontTurret02	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	150	0.050000000745058	1000	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ues0302	2	BackTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	150	0.050000000745058	1000	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ues0302	3	RightAAGun01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.58823531866074	12	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Water>Air
+ues0302	4	RightAAGun01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.58823531866074	12	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Water>Air
+ues0302	5	RightAAGun01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.58823531866074	12	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Water>Air
+ues0302	6	RightAAGun01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.58823531866074	12	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Water>Air
+ues0302	7	RightPhalanxGun01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	0.5	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	1	0	0	?	0	0	0	1	?	?	Water>Air
+ues0302	8	LeftPhalanxGun01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	0.5	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	1	0	0	?	0	0	0	1	?	?	Water>Air
+ues0304	0	CruiseMissiles	Missile	RULEWTT_Unit	UWRC_IndirectFire	20	256	0.10000000149012	2000	3	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+ues0304	1	NukeMissiles	Missile	RULEWTT_Unit	UWRC_DirectFire	128	410	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	?	?	?	-
+ues0305	0	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	45	0.25	75	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	0	?	?	-
+ues0401	0	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	80	0.5	200	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	0	?	?	-
+ues0401	1	MissileRack01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	0.5	280	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+ues0401	2	MissileRack02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	0.5	280	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+ues0401	3	MissileRack03	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	0.5	280	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+ues0401	4	MissileRack04	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	0.5	280	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+ura0101	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0102	0	AutoCannon	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	25	1	8	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+ura0102	1	AutoCannon2	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	25	1	8	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+ura0102	2	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	25	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0103	0	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	40	0.20000000298023	50	3	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+ura0103	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0104	0	EMPCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	20	3.3333332538605	4	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+ura0104	1	AAAutocannon	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	20	3.3333332538605	12	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+ura0104	2	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	250	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0107	0	GuidanceSystem	?	RULEWTT_Unit	UWRC_Undefined	0	22	1	0	0	-	UNTARGETABLE AIR	1	0	0	0	?	0	0	0	?	?	?	-
+ura0107	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0203	0	Missile01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	1	20	3	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ura0203	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0204	0	Bomb	Anti Navy	RULEWTT_Unit	UWRC_Undefined	4	42	0.10000000149012	30	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+ura0204	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	150	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0302	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	150	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0303	0	Missiles1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	250	0	AIR	UNTARGETABLE,LAND,POD,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+ura0303	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	200	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0304	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	64	0	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+ura0304	1	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	90	0.125	2750	6.5	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+ura0304	2	AAGun1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	1.4285714626312	5	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+ura0304	3	AAGun2	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	1.4285714626312	5	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+ura0304	4	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	500	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+ura0401	0	Missile01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	30	0.5	150	3	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ura0401	1	Missile02	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	30	0.5	150	3	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ura0401	2	AAMissile01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.40000000596046	150	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+ura0401	3	AAMissile02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.40000000596046	150	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+ura0401	4	HeavyBolter	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	30	1.4285714626312	325	3	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ura0401	5	HeavyBolterBack	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	30	1.4285714626312	325	3	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+ura0401	6	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	5000	8	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urb1101	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	250	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urb1104	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	370	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urb1105	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	1000	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urb1201	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	1500	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urb1301	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	5500	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urb1303	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	5000	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urb2101	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	26	3.3333332538605	50	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urb2104	0	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	2.5	14	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Air>Air,Land>Air,Water>Air
+urb2108	0	CruiseMissile	Missile	RULEWTT_Unit	UWRC_IndirectFire	25	256	3.3333332538605	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	?	?	?	-
+urb2108	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	750	3	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urb2109	0	Turret01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	50	0.25	30	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	?	?	?	-
+urb2204	0	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	2	38	5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+urb2205	0	Turret01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	60	0.25	60	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	?	?	?	-
+urb2301	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	50	3.3333332538605	10	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urb2302	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	150	825	0.13333334028721	3800	9	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urb2303	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	50	115	0.050000000745058	1750	4	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urb2304	0	Missile01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.27777779102325	300	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Land>Air,Water>Air
+urb2305	0	NukeMissiles	Missile	RULEWTT_Unit	UWRC_IndirectFire	0	20000	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	1	?	?	-
+urb2305	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10000	6	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urb4201	0	Turret01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	0.55555558204651	1	0	TACTICAL MISSILE	UNTARGETABLE	0	1	0	0	?	0	0	0	0	0.10000000149012	0.10000000149012	Land>Air,Water>Air
+urb4302	0	MissileRack	Defense	RULEWTT_Projectile	UWRC_Countermeasure	0	90	0.58823531866074	30000	0	STRATEGIC MISSILE	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Air>Air,Land>Air,Seabed>Air
+url0001	0	DummyWeapon	?	RULEWTT_Unit	UWRC_Undefined	0	22	0.5	0	0	-	UNTARGETABLE	0	1	0	0	?	0	0	0	?	?	?	-
+url0001	1	RightRipper	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	22	1	100	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0001	2	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.30303031206131	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	?	?	?	-
+url0001	3	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.20000000298023	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0001	4	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	0	0	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+url0001	5	MLG	Direct Fire Experimental	RULEWTT_Unit	UWRC_DirectFire	0	22	10	300	0.5	-	UNTARGETABLE	0	1	0	0	?	0	1	0	0	0	0	-
+url0001	6	Torpedo	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	60	0.25	45	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+url0001	7	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+url0101	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	26	0.10000000149012	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+url0103	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	5	30	0.16666667163372	230	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+url0104	0	GroundGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	18	2	9	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+url0104	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	32	2	14	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Land>Air
+url0106	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	14	1	7	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+url0107	0	LaserArms	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	18	3.3333332538605	8	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+url0111	0	MissileRack	Missile	RULEWTT_Unit	UWRC_IndirectFire	4	65	0.30303031206131	200	1	-	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	-
+url0202	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	24	1.6666666269302	25	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+url0203	0	Rocket	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.25	200	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+url0203	1	Bolter	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.5	50	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+url0203	2	Torpedo	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	32	0.25	30	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	?	?	?	-
+url0205	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	33	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+url0205	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	40	1.6666666269302	90	4	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Land>Air,Water>Air
+url0301	0	RightDisintegrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0301	1	NMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.30303031206131	400	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+url0301	2	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+url0301_antiair	0	RightDisintegrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0301_antiair	1	NMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.30303031206131	400	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+url0301_antiair	2	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+url0301_cloak	0	RightDisintegrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0301_cloak	1	NMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.30303031206131	400	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+url0301_cloak	2	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+url0301_combat	0	RightDisintegrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0301_combat	1	NMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.30303031206131	400	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+url0301_combat	2	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+url0301_engineer	0	RightDisintegrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0301_engineer	1	NMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.30303031206131	400	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+url0301_engineer	2	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+url0301_rambo	0	RightDisintegrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0301_rambo	1	NMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.30303031206131	400	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+url0301_rambo	2	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+url0301_ras	0	RightDisintegrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0301_ras	1	NMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.30303031206131	400	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+url0301_ras	2	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+url0301_stealth	0	RightDisintegrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	300	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0301_stealth	1	NMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.30303031206131	400	1.5	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+url0301_stealth	2	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+url0303	0	Disintigrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	20	0.30303031206131	150	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+url0303	1	HeavyBolter	Direct Fire	RULEWTT_Unit	UWRC_IndirectFire	0	24	2.5	28	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+url0303	2	RedirectMissile	Defense	RULEWTT_Projectile	UWRC_Countermeasure	4	14	0.20000000298023	0	0	TACTICAL MISSILE	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	Land>Air,Water>Air
+url0303	3	DeathStun	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	0	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+url0304	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	25	90	0.14925372600555	450	6	-	UNTARGETABLE	1	1	0	0	?	0	0	0	1	?	?	-
+url0306	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	38	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+url0401	0	Gun01	Artillery	RULEWTT_Unit	UWRC_IndirectFire	150	4000	0.050000000745058	1600	12	-	UNTARGETABLE	1	1	0	0	?	0	0	0	1	?	?	-
+url0402	0	MainGun	Direct Fire Experimental	RULEWTT_Unit	UWRC_DirectFire	4	30	10	400	0.5	-	UNTARGETABLE	0	1	0	0	?	0	1	0	0	0	0	-
+url0402	1	RightLaserTurret	Direct Fire	RULEWTT_Unit	UWRC_IndirectFire	0	64	1.4285714626312	150	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0402	2	LeftLaserTurret	Direct Fire	RULEWTT_Unit	UWRC_IndirectFire	0	64	1.4285714626312	150	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+url0402	3	RightAntiAirMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	64	0.5	40	0	-	UNTARGETABLE	1	0	0	0	?	0	0	1	?	?	?	Land>Air
+url0402	4	LeftAntiAirMissile	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	64	0.5	40	0	-	UNTARGETABLE	1	0	0	0	?	0	0	1	?	?	?	Land>Air
+url0402	5	Torpedo	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	45	0.25	50	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+url0402	6	SpiderDeath	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	4000	6	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+urs0103	0	ProtonCannon	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	28	1.4285714626312	45	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urs0103	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	48	2	4	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+urs0201	0	ParticleGun	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	85	1	115	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urs0201	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	55	1.4285714626312	5	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Land>Air,Water>Air
+urs0201	2	TorpedoL	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	45	0.25	40	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+urs0201	3	AntiTorpedoF	Defense	RULEWTT_Projectile	UWRC_Countermeasure	5	30	0.2631579041481	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+urs0202	0	ParticleGun	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	80	1	92	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urs0202	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	70	0.83333331346512	115	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+urs0202	2	RedirectMissile	Defense	RULEWTT_Projectile	UWRC_Countermeasure	6	44	0.5263158082962	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	0	1	0	0	?	0	0	0	?	?	?	Water>Air
+urs0202	3	GroundGun	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	80	1	40	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urs0203	0	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	32	0.25	10	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+urs0203	1	MainGun	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	32	2	10	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urs0302	0	FrontCannon01	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	128	0.25	900	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urs0302	1	BackCannon01	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	128	0.25	900	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+urs0302	2	AAGun01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	45	1.25	6	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+urs0302	3	AAGun02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	45	1.25	6	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+urs0302	4	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	60	0.10000000149012	10	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+urs0302	5	LeftZapper	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	1	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	0	1	0	0	?	0	0	0	?	0.10000000149012	0.10000000149012	Water>Air
+urs0302	6	RightZapper	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	1	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	0	1	0	0	?	0	0	0	?	0.10000000149012	0.10000000149012	Water>Air
+urs0303	0	AAGun01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	2	80	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+urs0303	1	AAGun02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	2	80	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+urs0303	2	AAGun03	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	2	80	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+urs0303	3	AAGun04	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	2	80	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+urs0303	4	RedirectMissile	Defense	RULEWTT_Projectile	UWRC_Countermeasure	8	44	0.5263158082962	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	0	1	0	0	?	0	0	0	?	?	?	Water>Air
+urs0304	0	CruiseMissile	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	256	0.10000000149012	2000	4	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+urs0304	1	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	80	0.5	45	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+urs0304	2	NukeMissile	Missile	RULEWTT_Unit	UWRC_DirectFire	128	410	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	?	?	?	-
+uxl0021	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	5	30	0.5	120	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xaa0202	0	AutoCannon1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	50	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+xaa0202	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xaa0305	0	Turret	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	1.25	28	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xaa0305	1	AAGun01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	1	71	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xaa0305	2	AAGun02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	1	71	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xaa0305	3	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	300	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xaa0306	0	Bomb	Anti Navy	RULEWTT_Unit	UWRC_Undefined	4	26	0.10000000149012	834	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+xaa0306	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	400	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xab1401	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	0	0	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xab2307	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	150	4000	0.32258063554764	220	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+xal0203	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	24	3.3333332538605	15	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xal0305	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	65	0.14925372600555	950	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+xas0204	0	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	45	0.25	90	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+xas0204	1	AntiTorpedo01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	10	32	0.064935065805912	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Sub>Water,Water>Water
+xas0204	2	AntiTorpedo01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	10	32	0.064935065805912	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Sub>Water,Water>Water
+xas0306	0	MissileRackFront	Missile	RULEWTT_Unit	UWRC_IndirectFire	80	200	0.050000000745058	200	3	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+xas0306	1	MissileRackBack	Missile	RULEWTT_Unit	UWRC_IndirectFire	80	200	0.050000000745058	200	3	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+xas0306	2	AntiTorpedoLeft1	Defense	RULEWTT_Projectile	UWRC_Countermeasure	15	45	0.2631579041481	3	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+xas0306	3	AntiTorpedoLeft2	Defense	RULEWTT_Projectile	UWRC_Countermeasure	15	45	0.2631579041481	3	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+xas0306	4	AntiTorpedoRight1	Defense	RULEWTT_Projectile	UWRC_Countermeasure	15	45	0.2631579041481	3	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+xas0306	5	AntiTorpedoRight2	Defense	RULEWTT_Projectile	UWRC_Countermeasure	15	45	0.2631579041481	3	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+xea0002	0	OrbitalDeathLaserWeapon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	32	0.050000000745058	90	0.5	-	UNTARGETABLE	0	1	0	0	?	0	0	0	0	5.3000001907349	0	-
+xea0002	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	1000	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xea0306	0	PlasmaLeft	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	2	15	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xea0306	1	PlasmaRight	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	2	15	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xea0306	2	MissleRackFrontLeft	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	50	3.3333332538605	20	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xea0306	3	MissleRackBackLeft	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	50	3.3333332538605	20	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xea0306	4	MissleRackBackRight	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	50	3.3333332538605	20	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xea0306	5	MissleRackFrontRight	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	50	3.3333332538605	20	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xea0306	6	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	500	4	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xea3204	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xeb2306	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	70	1	175	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	1	?	?	-
+xel0209	0	Riotgun01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	18	2	15	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xel0305	0	PlasmaCannon01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	34	0.23255814611912	1450	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+xel0306	0	MissileWeapon	Missile	RULEWTT_Unit	UWRC_IndirectFire	12	80	0.10000000149012	800	1	-	UNTARGETABLE	1	0	0	0	?	0	0	0	1	?	?	-
+xes0102	0	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	55	0.3125	80	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	0	?	?	-
+xes0102	1	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	10	25	0.40000000596046	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+xes0205	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	54	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+xes0205	1	-	?	RULEWTT_Unit	UWRC_DirectFire	0	34	1	0	0	-	-	0	0	0	0	?	0	0	0	?	?	?	-
+xes0307	0	HiroCannonFront	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	80	0.14925372600555	105	1	-	UNTARGETABLE	0	1	0	0	?	0	0	0	0	1	0	-
+xes0307	1	HiroCannonBack	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	80	0.14925372600555	105	1	-	UNTARGETABLE	0	1	0	0	?	0	0	0	0	1	0	-
+xes0307	2	TorpedoLeft01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	60	0.10000000149012	50	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	0	?	?	-
+xes0307	3	PhalanxGun	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	0.5	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	1	0	0	?	0	0	0	?	?	?	Water>Air
+xes0307	4	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	10	30	0.10000000149012	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+xra0105	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	20	3.3333332538605	15	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xra0105	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xra0305	0	Disintegrator01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	2	25	1.6666666269302	140	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xra0305	1	Missiles1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	38	1	6	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+xra0305	2	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	300	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xrb2308	0	Turret01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	70	0.25	50	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	?	?	?	-
+xrb2309	0	Turret01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	70	0.25	50	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	?	?	?	-
+xrl0302	0	Suicide	Kamikaze	RULEWTT_Unit	UWRC_Undefined	0	5	1	1	6.5	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+xrl0302	1	DeathWeapon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	5	0.5	1100	6.5	-	UNTARGETABLE, AIR	1	0	0	0	1	0	0	0	?	?	?	-
+xrl0302	2	ExplosionRadiusRingDummyWeapon	?	RULEWTT_Unit	UWRC_IndirectFire	0	6.5	1	0	0	-	UNTARGETABLE AIR	1	0	0	0	?	0	0	0	?	?	?	-
+xrl0305	0	Disintigrator	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	33	2.5	118	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xrl0305	1	Torpedo	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	33	0.25	15	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+xrl0305	2	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	15	33	0.050000000745058	3	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Seabed>Water
+xrl0403	0	ParticleGunRight	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	4	64	0.83333331346512	750	2	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xrl0403	1	ParticleGunLeft	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	4	64	0.83333331346512	750	2	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xrl0403	2	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	64	0.76923078298569	20	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+xrl0403	3	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	5	25	0.12987013161182	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Seabed>Water
+xrl0403	4	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	40	1.6666666269302	18	2	-	UNTARGETABLE	1	1	0	0	?	0	1	1	0	?	?	Land>Air,Seabed>Air,Water>Air
+xrl0403	5	HackPegLauncher	Artillery	RULEWTT_Unit	UWRC_Undefined	6	30	0.030030030757189	0	0	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+xrl0403	6	MegalithDeath	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	8000	9	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xrs0204	0	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	45	0.25	15	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+xrs0204	1	AntiTorpedo01	Defense	RULEWTT_Projectile	UWRC_Countermeasure	5	25	0.050000000745058	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Sub>Water,Water>Water
+xrs0205	0	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	15	30	0.2631579041481	2	0	TORPEDO	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Water>Water
+xsa0101	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0102	0	SonicPulseBattery	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	25	1	17	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+xsa0102	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	25	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0103	0	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	40	0.20000000298023	250	4	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+xsa0103	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0104	0	AALeft	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	20	2	5	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xsa0104	1	AARight	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	20	2	5	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xsa0104	2	AutoGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	3.3333332538605	2	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsa0104	3	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	250	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0107	0	GuidanceSystem	?	RULEWTT_Unit	UWRC_Undefined	0	22	1	0	0	-	UNTARGETABLE AIR	1	0	0	0	?	0	0	0	?	?	?	-
+xsa0107	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0202	0	ShleoAAGun01	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	25	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+xsa0202	1	ShleoAAGun02	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	25	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+xsa0202	2	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	60	0.10000000149012	1250	3	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+xsa0202	3	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	200	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0203	0	TurretLeft	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	24	1.25	20	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsa0203	1	TurretRight	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	24	1.25	20	0	-	HIGHALTAIR, UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsa0203	2	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	200	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0204	0	Bomb	Anti Navy	RULEWTT_Unit	UWRC_Undefined	4	42	0.10000000149012	375	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+xsa0204	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	150	1	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0302	0	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	150	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0303	0	AutoCannon1	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	30	1	505	0	AIR	UNTARGETABLE,LAND,POD,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	?	?	?	-
+xsa0303	1	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	200	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0304	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	64	0	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+xsa0304	1	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	90	0.125	3000	6	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+xsa0304	2	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	500	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsa0402	0	Bomb	Bomb	RULEWTT_Unit	UWRC_Undefined	0	90	0.071428574621677	11000	19	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+xsa0402	1	RightFrontAutocannon	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	64	1	450	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xsa0402	2	LeftFrontAutocannon	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	64	1	450	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xsa0402	3	RightRearAutocannon	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	64	1	450	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xsa0402	4	LeftRearAutocannon	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	64	1	450	0	AIR	UNTARGETABLE,LAND,STRUCTURE,NAVAL	1	1	0	0	?	0	0	1	0	?	?	-
+xsa0402	5	DeathImpact	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	8000	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsb1101	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	250	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsb1104	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	370	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsb1105	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	1000	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsb1201	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	1500	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsb1301	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	5500	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsb1303	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	5000	10	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsb2101	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	26	3.3333332538605	50	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsb2104	0	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	3.3333332538605	10	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+xsb2108	0	CruiseMissile	Missile	RULEWTT_Unit	UWRC_IndirectFire	25	256	3.3333332538605	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+xsb2108	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	750	2	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsb2109	0	Turret01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	50	0.25	120	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	?	?	?	-
+xsb2204	0	AAFizz	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	44	1.4285714626312	50	4	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+xsb2205	0	TorpedoTurrets	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	60	0.25	242	0	-	UNTARGETABLE, HOVER	1	1	0	0	?	0	0	0	0	?	?	-
+xsb2205	1	AjelluTorpedoDefense	Defense	RULEWTT_Projectile	UWRC_Countermeasure	0	32	0.5	2	0	TORPEDO	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	Water>Water
+xsb2301	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	50	0.25	50	0	-	UNTARGETABLE	0	1	0	0	?	0	0	0	0	1	0	-
+xsb2302	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	150	825	0.096153847873211	5800	7	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsb2303	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	50	115	0.050000000745058	2400	3	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+xsb2304	0	AntiAirMissiles	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	60	0.27777779102325	600	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	1	0	?	?	Land>Air,Water>Air
+xsb2305	0	InainoMissiles	Missile	RULEWTT_Unit	UWRC_IndirectFire	0	20000	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	1	?	?	-
+xsb2305	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	10000	6	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsb2401	0	ExperimentalNuke	Missile	RULEWTT_Unit	UWRC_IndirectFire	0	20000	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	1	?	?	-
+xsb2401	1	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	0	0	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xsb4201	0	AntiMissile	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	0.55555558204651	1	0	TACTICAL MISSILE	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	Land>Air,Water>Air
+xsb4302	0	MissileRack	Defense	RULEWTT_Projectile	UWRC_Countermeasure	0	90	0.58823531866074	30000	0	STRATEGIC MISSILE	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	Land>Air,Seabed>Air
+xsc9002	0	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	100	5	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsl0001	0	ChronotronCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	22	1	100	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0001	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.30303031206131	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+xsl0001	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	0.20000000298023	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+xsl0001	3	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	0	0	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xsl0001	4	Missile	Missile	RULEWTT_Unit	UWRC_IndirectFire	20	256	1	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+xsl0001	5	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+xsl0101	0	LaserTurret	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	19	3.3333332538605	4	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsl0103	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	8	30	0.34482759237289	45	1.5	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsl0104	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	28	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+xsl0104	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	32	2	13	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Air>Air,Land>Air,Water>Air
+xsl0111	0	MissileRack	Missile	RULEWTT_Unit	UWRC_IndirectFire	10	65	0.16666667163372	405	0.5	-	UNTARGETABLE	1	0	0	0	?	0	0	0	0	?	?	-
+xsl0201	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	18	0.76923078298569	32	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsl0202	0	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	26	3.3333332538605	35	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+xsl0203	0	TauCannon01	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	20	0.30303031206131	200	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsl0205	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	33	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+xsl0205	1	AAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	40	2	72	4	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Land>Air,Water>Air
+xsl0301	0	LightChronatronCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	400	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0301	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+xsl0301	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+xsl0301	3	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xsl0301	4	Missile	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	256	1	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+xsl0301	5	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+xsl0301_advancedcombat	0	LightChronatronCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	400	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0301_advancedcombat	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+xsl0301_advancedcombat	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+xsl0301_advancedcombat	3	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xsl0301_advancedcombat	4	Missile	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	256	1	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+xsl0301_advancedcombat	5	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+xsl0301_combat	0	LightChronatronCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	400	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0301_combat	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+xsl0301_combat	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+xsl0301_combat	3	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xsl0301_combat	4	Missile	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	256	1	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+xsl0301_combat	5	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+xsl0301_engineer	0	LightChronatronCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	400	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0301_engineer	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+xsl0301_engineer	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+xsl0301_engineer	3	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xsl0301_engineer	4	Missile	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	256	1	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+xsl0301_engineer	5	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+xsl0301_missile	0	LightChronatronCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	400	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0301_missile	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+xsl0301_missile	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+xsl0301_missile	3	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xsl0301_missile	4	Missile	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	256	1	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+xsl0301_missile	5	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+xsl0301_nanocombat	0	LightChronatronCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	400	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0301_nanocombat	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+xsl0301_nanocombat	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+xsl0301_nanocombat	3	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xsl0301_nanocombat	4	Missile	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	256	1	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+xsl0301_nanocombat	5	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+xsl0301_rambo	0	LightChronatronCannon	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	1	25	1	400	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0301_rambo	1	OverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	1	0	?	0	1	0	0	?	?	-
+xsl0301_rambo	2	AutoOverCharge	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	25	0.13333334028721	15000	2.5	-	UNTARGETABLE	1	1	0	0	?	0	1	0	0	?	?	-
+xsl0301_rambo	3	DeathWeapon	Death	RULEWTT_Unit	UWRC_Undefined	0	1	1	1000	10	-	UNTARGETABLE	1	0	0	0	1	0	0	0	?	?	?	-
+xsl0301_rambo	4	Missile	Missile	RULEWTT_Unit	UWRC_IndirectFire	15	256	1	6000	2	-	UNTARGETABLE	1	0	1	0	?	0	0	0	1	?	?	-
+xsl0301_rambo	5	TeleportWeapon	Teleport	RULEWTT_Unit	UWRC_Undefined	0	1	1	100	4	-	-	0	0	1	1	?	0	0	0	?	?	?	-
+xsl0303	0	RightTurret	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	2	57	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsl0303	1	LeftTurret	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	22	2	57	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsl0303	2	MainTurret	Direct Fire	RULEWTT_Unit	UWRC_IndirectFire	0	28	0.29411765933037	625	1.2000000476837	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xsl0303	3	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	28	0.25	60	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	0	?	?	-
+xsl0304	0	MainGun	Artillery	RULEWTT_Unit	UWRC_IndirectFire	25	90	0.10000000149012	700	5	-	UNTARGETABLE	1	1	0	0	?	0	0	0	1	?	?	-
+xsl0305	0	DummyWeapon	?	RULEWTT_Unit	UWRC_Undefined	0	55	0	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+xsl0305	1	MainGun	Direct Fire	RULEWTT_Unit	UWRC_DirectFire	0	60	0.2631579041481	580	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+xsl0305	2	SniperGun	Direct Fire	RULEWTT_Unit	UWRC_IndirectFire	0	70	0.065789476037025	2000	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	-
+xsl0307	0	-	?	RULEWTT_Unit	UWRC_Undefined	0	26	0.5	0	0	-	UNTARGETABLE	0	0	0	0	?	0	0	0	?	?	?	-
+xsl0401	0	EyeWeapon	Direct Fire Experimental	RULEWTT_Unit	UWRC_DirectFire	4	47	0.20000000298023	6000	4	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0401	1	LeftArm	Direct Fire Experimental	RULEWTT_Unit	UWRC_DirectFire	0	47	3.3333332538605	610	0	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0401	2	RightArm	Direct Fire Experimental	RULEWTT_Unit	UWRC_DirectFire	0	47	0.30303031206131	1850	6	-	UNTARGETABLE	1	1	0	0	?	0	1	0	?	?	?	-
+xsl0401	3	LeftAA	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	47	3.3333332538605	25	4	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+xsl0401	4	RightAA	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	47	3.3333332538605	25	4	-	UNTARGETABLE	1	1	0	0	?	0	1	1	?	?	?	Land>Air,Seabed>Air,Water>Air
+xsl0401	5	CollossusDeath	Death	RULEWTT_Unit	UWRC_Undefined	0	0	1	7000	6	-	-	0	0	0	1	?	0	0	0	?	?	?	-
+xsl0402	0	PhasonBeam	Direct Fire Experimental	RULEWTT_Unit	UWRC_DirectFire	5	20	3.3333332538605	1000	0.10000000149012	-	UNTARGETABLE,AIR	0	1	0	0	?	0	0	0	?	0.20000000298023	0.050000000745058	-
+xss0103	0	MainGun	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	28	0.90909093618393	20	1	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xss0103	1	AntiAir	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	48	2	3	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+xss0201	0	FrontTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	60	0.25	45	1	-	UNTARGETABLE	0	1	0	0	?	0	0	0	0	1	0	-
+xss0201	1	BackTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	60	0.25	26	1	-	UNTARGETABLE	0	1	0	0	?	0	0	0	0	1	0	-
+xss0201	2	Torpedo1	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	45	0.25	126	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+xss0201	3	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	5	45	0.33333334326744	2	0	TORPEDO	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	Sub>Water,Water>Water
+xss0202	0	Missile	Missile	RULEWTT_Unit	UWRC_IndirectFire	18	150	0.5	300	2	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+xss0202	1	LeftAAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	55	2	120	4	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+xss0202	2	RightAAGun	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	70	3.3333332538605	50	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+xss0202	3	AntiMissile	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	60	1	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	1	0	0	?	0	0	0	0	?	?	Water>Air
+xss0203	0	Torpedo01	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	32	0.25	75	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+xss0203	1	AntiTorpedo	Defense	RULEWTT_Projectile	UWRC_Countermeasure	5	32	0.076923079788685	2	0	TORPEDO	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	Sub>Water,Water>Water
+xss0203	2	Cannon	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	32	1.4285714626312	15	0	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xss0302	0	FrontTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	128	0.25	600	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xss0302	1	MidTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	128	0.25	600	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xss0302	2	BackTurret	Direct Fire Naval	RULEWTT_Unit	UWRC_DirectFire	0	128	0.25	600	2	-	UNTARGETABLE	1	1	0	0	?	0	0	0	?	?	?	-
+xss0302	3	AntiMissileLeft	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	0.5	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	1	0	0	?	0	0	0	0	?	?	Water>Air
+xss0302	4	AntiMissileRight	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	31	0.5	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	1	0	0	?	0	0	0	0	?	?	Water>Air
+xss0302	5	AntiAirLeft	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	40	0.90909093618393	8	2	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+xss0302	6	AntiAirRight	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	40	0.90909093618393	8	2	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+xss0302	7	InainoMissiles	Missile	RULEWTT_Unit	UWRC_IndirectFire	128	410	1	0	0	-	UNTARGETABLE	1	0	1	0	?	1	0	0	?	?	?	-
+xss0303	0	CruiseMissiles	Missile	RULEWTT_Unit	UWRC_IndirectFire	20	150	0.5	500	3	-	UNTARGETABLE	1	0	0	0	?	0	0	0	?	?	?	-
+xss0303	1	AntiAirRight	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	2	60	1	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+xss0303	2	AntiAirLeft	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	100	2	60	1	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air
+xss0303	3	AntiMissile	Defense	RULEWTT_Projectile	UWRC_Countermeasure	2	60	1	1	0	TACTICAL,MISSILE	UNTARGETABLE,STRATEGIC	1	1	0	0	?	0	0	0	0	?	?	Water>Air
+xss0304	0	TorpedoFront	Anti Navy	RULEWTT_Unit	UWRC_AntiNavy	0	65	0.20000000298023	375	0	-	UNTARGETABLE, HOVER	1	0	0	0	?	0	0	0	?	?	?	-
+xss0304	1	AntiTorpedoLeft	Defense	RULEWTT_Projectile	UWRC_Countermeasure	10	32	0.08333333581686	2	0	TORPEDO	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	Sub>Water,Water>Water
+xss0304	2	AntiTorpedoRight	Defense	RULEWTT_Projectile	UWRC_Countermeasure	10	32	0.08333333581686	2	0	TORPEDO	UNTARGETABLE	1	1	0	0	?	0	0	0	0	?	?	Sub>Water,Water>Water
+xss0304	3	AutoCannon	Anti Air	RULEWTT_Unit	UWRC_AntiAir	0	65	2	50	0	-	UNTARGETABLE	1	1	0	0	?	0	0	1	?	?	?	Water>Air

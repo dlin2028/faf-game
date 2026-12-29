@@ -1,0 +1,249 @@
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { once } from 'node:events'
+import { constants, copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import os from 'node:os'
+import { basename, join, resolve } from 'node:path'
+import pins from '../../spec/reproduction/pins.json' with { type: 'json' }
+import { checkedFile, fileMatches, freshDirectory, hashFile, sha256 } from '../files.mjs'
+import { recheck } from '../package.mjs'
+import { readReplay } from '../replay.mjs'
+import { readReplayResults } from '../replay/outcomes.mjs'
+import { actorLab, fieldPins } from './actor-lab.mjs'
+import { generate, lines, table } from './cases.mjs'
+import { report } from './report.mjs'
+
+const fixtures = resolve(import.meta.dirname, '../../spec/reference/fixtures')
+const trial = table(join(fixtures, 'T113/inputs.tsv')).find(r => r.trial === '40-urs0201-air-auto-34')
+const registry = table(join(fixtures, 'T02/registry.tsv')).map(r => r.ordinal + ' ' + r.identifier)
+const engine = '3478e1617c8d20e97d5ec1789c58b70ebf759406'
+const mountsDigest = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03ed49141'
+
+const field = 'maps/actor_lab.v0001/actor_lab'
+const stem = 'mount/' + field
+const scriptName = stem + '_script.lua'
+const outputs = ['state.txt','checks.txt','views.txt','entries.txt','order.txt','events.tsv','access.tsv','results.tsv']
+const norm = path => path.replaceAll('\\', '/').toLowerCase()
+const json = path => JSON.parse(readFileSync(path, 'utf8'))
+const put = (path, data) => writeFileSync(path, data, { flag: 'wx' })
+const save = (path, data) => put(path, JSON.stringify(data, null, 2) + '\n')
+
+function verify(root, name, sha) {
+  const p = checkedFile(root, name)
+  assert.equal(hashFile(p).sha256, sha, name)
+  return p
+}
+
+function reference(work, job) {
+  const { id, digest, cap } = job
+  const ref = join(work, 'screened', id)
+  const manifest = checkedFile(ref, 'manifest.json')
+  const identity = hashFile(manifest)
+  const m = json(manifest)
+  assert.equal(m.id, id)
+  assert.equal(m.trial, trial.trial)
+  assert.equal(m.variant, job.field)
+  assert.equal(m.cap, cap)
+  assert.equal(m.digest, digest)
+  assert.equal(m.seed, 9821)
+  assert.equal(m.commit, engine)
+  assert.deepEqual(m.tools, pins.tools)
+  assert.equal(sha256(JSON.stringify(m.mounts)), mountsDigest)
+  assert.deepEqual(m.files, {
+    'match.lua': trial.match,
+    [stem + '.scmap']: fieldPins[job.field],
+    [stem + '_scenario.lua']: trial.scenario,
+    [stem + '_save.lua']: trial.save,
+    [scriptName]: digest
+  })
+  assert.equal(m.writer.states, cap + 1)
+  assert.equal(m.writer.checks, Math.floor(cap / 50) + 1)
+  assert.equal(m.writer.stoppedBy, '--stop-beat')
+  assert.equal(m.reader.verdict, 'reference-clean')
+  for (const run of [m.writer, m.reader]) {
+    assert([0,1].includes(run.faults), 'unexpected reference traceback')
+    // Earlier reviewed records report this startup traceback only as a count.
+    if (Object.hasOwn(run,'startupWarnings')) assert.equal(run.faults,run.startupWarnings)
+  }
+  assert.equal(m.reader.registry, registry.length)
+  assert.equal(m.writer.events, m.reader.events)
+  assert.equal(m.replay, 'private/' + id + '/writer/output/game.scfareplay')
+  const replay = checkedFile(work, m.replay)
+  const check = () => {
+    fileMatches(manifest, identity)
+    fileMatches(replay, { sha256: m.replaySHA256, bytes: m.replayBytes })
+    for (const name of outputs) verify(ref, name, m.outputs[name])
+  }
+  check()
+  assert.deepEqual(lines(join(ref, 'order.txt')), registry)
+  // The lab has two synthetic OwnerIDs. This is an offline diagnostic reader.
+  const { header, reports, orders, stream } = readReplay(readFileSync(replay), { profile: 'advance-eof', diagnostic: true })
+  assert.equal(stream.sha256, m.replaySHA256)
+  assert.equal(header.seed, m.seed)
+  assert.equal(header.terrain, '/' + field + '.scmap')
+  assert.deepEqual(header.armies.map(a => [a.setup.ArmyName, a.setup.Team]), [['ARMY_1', 2], ['ARMY_2', 3]])
+  assert.equal(orders.length, 0)
+  const checks = lines(join(ref, 'checks.txt'))
+  for (const { beat, digest } of reports) {
+    assert.equal(checks[beat / 50], beat + ' ' + digest)
+  }
+  return { m, ref, check, identity, replay, reports }
+}
+
+function auditReads(log, replay, roots) {
+  const seen = new Set()
+  const reads = new Map()
+  for (const line of lines(log)) {
+    if (!/^(read|open|map) /.test(line)) continue
+    const path = norm(line.slice(line.indexOf(' ') + 1))
+    seen.add(path)
+    if (path === norm(replay)) continue
+    const root = roots.find(dir => path.startsWith(norm(dir) + '/'))
+    assert(root, 'unexpected read ' + path)
+    const name = path.slice(root.length)
+    if (!/\.(?:scm|sca)$/.test(name)) continue
+    const key = basename(root) + '|' + name
+    reads.set(key, (reads.get(key) ?? 0) + 1)
+  }
+  for (const path of [replay, ...['.scmap','_script.lua','_save.lua'].map(ext => join(roots[0], field + ext))]) {
+    assert(seen.has(norm(path)), 'missing read ' + path)
+  }
+  return [...reads].map(([key, count]) => {
+    const [provider, path] = key.split('|')
+    return { provider, path, reads: count }
+  })
+}
+
+async function play(dir, exe, replay, mounts) {
+  const p = name => join(dir, name)
+  const env = { SystemRoot: process.env.SystemRoot, windir: process.env.windir, SCFA_NET_LOCAL_ADDRESS: '127.0.0.1' }
+  for (const key of ['HOME','USERPROFILE','LOCALAPPDATA','TEMP','TMP','APPDATA','SCFA_ONLINE_VAULT']) {
+    env[key] = p(key)
+    mkdirSync(env[key])
+  }
+  const paths = mounts.map(path => ' {dir=' + JSON.stringify(norm(path)) + ',mountpoint="/"},')
+  const init = 'path={\n' + paths.join('\n') + '\n}\nhook={"/schook"}\nprotocols={}\n'
+  put(p('init.lua'), init)
+  const args = ['--replay',replay,'--focus','-1','--view-packets','0','views.txt',
+    '--view-packets-entries','entries.txt','--view-packets-entries-every','1',
+    '--blueprint-order','order.txt','--disk-trace','access.txt','--lane-sizes','lanes.csv','--sync-dump','sync.bin',
+    '/init',p('init.lua'),'/prefs',p('empty.prefs'),'/log',p('engine.log'),'/cachedir',p('cache'),
+    '/nosound','/nosteam','/notelemetry','/nobugreport','--digests',p('checks.txt'),'--state-digests',p('state.txt')]
+  const priority = os.constants.priority.PRIORITY_BELOW_NORMAL
+  save(p('launch.json'), { exe, args, env, mounts, priority, init: sha256(init) })
+  const child = spawn(exe, args, { cwd: dir, env, windowsHide: true, timeout: 900000, stdio: ['ignore','pipe','pipe'] })
+  const closed = once(child, 'close')
+  if (child.pid) os.setPriority(child.pid, priority)
+  let out = ''
+  for (const stream of [child.stdout, child.stderr]) stream.on('data', chunk => { out += chunk })
+  const [status, signal] = await closed
+  put(p('output.txt'), out)
+  const verdict = out.match(/VERDICT ended=False mismatches=(\d+) crash=False/)
+  assert(!signal && verdict && status === Number(+verdict[1] > 0), 'reader failure')
+  verify(dir, 'init.lua', sha256(init))
+  assert.deepEqual(lines(p('order.txt')), registry)
+  const log = lines(p('engine.log'))
+  const faults = log.filter(l => /Fault in file |Fault running lua script|Failed to run .* script/i.test(l))
+  assert(faults.length<=1 && faults.every(l => l.includes('SessionInit.lua') && l.includes('GetPreference')), 'unexpected script fault')
+  const markers = log.filter(l => l.startsWith('info: DIFF|')).map(l => l.slice(11))
+  put(p('events.tsv'), 'tick\tmarker\n' + markers.map(m => m.replace('|','\t')).join('\n') + '\n')
+  const state = lines(p('state.txt'))
+  const outcomes = await readReplayResults(p('sync.bin'), p('lanes.csv'), {
+    armies: [1,2], readerBeats: state.length, end: null
+  })
+  return { native: +verdict[1], warnings: faults.length, outcomes }
+}
+
+// Isolate a measured pilot or mutation in a fresh read path. The installed
+// package, match, scripts and scenario files are never eligible for changes.
+function prepareLayer(root, layer, install) {
+  if (!layer) return
+  const { path, digest } = layer
+  assert.match(digest,/^[a-f0-9]{64}$/)
+  const inventory = readFileSync(path + '.json')
+  assert.equal(sha256(inventory), digest)
+  const files = JSON.parse(inventory)
+  const installed = new Set(install.files.map(f => f.path))
+  assert(Array.isArray(files) && files.length)
+  const directory = freshDirectory(join(root,'diagnostic'))
+  const pins = []
+  for (const [name, bytes, sha256] of files) {
+    assert.match(name, /^\/units\/[a-z0-9_]+\/[a-z0-9_]+\.sc[am]$/)
+    assert(installed.has('content'+name))
+    assert(Number.isSafeInteger(bytes) && bytes > 0)
+    assert.match(sha256,/^[a-f0-9]{64}$/)
+    const rel = name.slice(1)
+    const src = checkedFile(path, rel)
+    fileMatches(src,{bytes,sha256})
+    const target = join(directory,rel)
+    mkdirSync(join(directory,rel,'..'), { recursive: true })
+    copyFileSync(src,target,constants.COPYFILE_EXCL)
+    pins.push({ path: rel, bytes, sha256 })
+  }
+  const check = () => {
+    for (const row of pins) fileMatches(checkedFile(directory,row.path),row)
+  }
+  check()
+  return { directory, check, digest, files: pins.length }
+}
+
+export async function runBatch({ work, kit, pin, bin, out, cases, layer }) {
+  const jobs = cases.map(generate)
+  assert(jobs.length > 0 && new Set(jobs.map(({ job }) => job.id)).size === jobs.length)
+  assert.match(pin, /^[a-f0-9]{64}$/)
+  const install = recheck(kit, pin)
+  assert.equal(install.engine, engine)
+  assert.equal(Number(install.faf), 3840)
+  const packages = install.files.filter(f => f.path.startsWith('packages/'))
+  const root = freshDirectory(out, [work, kit, bin, ...(layer ? [layer.path] : [])])
+  const tools = freshDirectory(join(root, 'bin'))
+  for (const tool of pins.tools) {
+    if (tool.name === 'server_x64.exe') continue
+    const src = checkedFile(bin, tool.name)
+    fileMatches(src, tool)
+    copyFileSync(src, join(tools, tool.name), constants.COPYFILE_EXCL)
+  }
+  const pilot = prepareLayer(root,layer,install)
+  const results = []
+  for (const { job, script } of jobs) {
+    const origin = reference(work, job)
+    const { m, replay, ref, identity } = origin
+    assert.equal(packages.length, 9)
+    assert.deepEqual(packages.map(f => [basename(f.path),f.sha256]), m.mounts.slice(1,10).map(f => [f.name,f.sha256]))
+    const dir = freshDirectory(join(root, job.id))
+    mkdirSync(join(dir,'mount/maps/actor_lab.v0001'), {recursive: true})
+    const { data } = actorLab(resolve(fixtures, '../../..'), job.field)
+    for (const name of Object.keys(m.files)) {
+      if (name !== 'match.lua') put(join(dir,name), name === scriptName ? script : data[name])
+    }
+    const check = () => {
+      origin.check()
+      pilot?.check()
+      for (const tool of pins.tools) {
+        if (tool.name !== 'server_x64.exe') fileMatches(checkedFile(tools, tool.name), tool)
+      }
+      for (const [name, digest] of Object.entries(m.files)) {
+        if (name !== 'match.lua') verify(dir,name,digest)
+      }
+    }
+    const mounts = [join(dir,'mount'), ...(pilot ? [pilot.directory] : []), ...packages.map(f => join(kit,f.path)), join(kit,'content')]
+    check()
+    const run = await play(dir, join(tools,'headless_x64.exe'), replay, mounts)
+    check()
+    const reads = auditReads(join(dir,'access.txt'), replay, [...mounts, tools, dir])
+    const record = {
+      job, overlay: pilot?.digest ?? null, manifest: identity.sha256, candidate: pin, replay: m.replaySHA256,
+      reports: origin.reports.map(({ beat, digest }) => ({ beat, digest })),
+      ...run, reads,
+      observed: Object.fromEntries(outputs.filter(n => !['access.tsv','results.tsv'].includes(n))
+        .map(name => [name, hashFile(join(dir,name)).sha256]))
+    }
+    save(join(dir,'record.json'),record)
+    console.log(job.id, record.native, 'native mismatches,', reads.length, 'model and action paths')
+    results.push({ dir, ref, record })
+  }
+  recheck(kit, pin)
+  const data = report(results)
+  save(join(root, 'verified.json'), { pin, overlay: pilot?.digest ?? null, engine, tools: pins.tools, cases: results.map(({ record }) => record.job.id) })
+  return data
+}
