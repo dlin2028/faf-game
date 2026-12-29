@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict'
+import { validateShield } from './shield-observations.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { hashFile } from '../files.mjs'
 import { lines, table } from './cases.mjs'
+import { commonEvents, describeProbe, fields, validateArms, validateSink, waterline } from './observations.mjs'
 
 const lanes = ['c','u','e','n','d']
 const streams = ['state','checks','views','entries']
@@ -288,6 +290,28 @@ function validateWorks(job, rows) {
   return owners
 }
 
+function difference(job,stage,i,a,b) {
+  const v = a?.marker.split('|'), w = b?.marker.split('|')
+  const j = v && w ? v.findIndex((s,k)=>s!==w[k]) : -1
+  const columns = fields[job.kind]?.[stage] ?? (job.kind==='works' ? worksStages[stage] : null) ?? schema[stage]
+  const field = !a || !b ? 'presence' : a.tick!==b.tick ? 'tick' : j===0 ? 'stage' :
+    j<0 ? 'presence' : columns?.split(' ')[j-1] ?? 'field-'+j
+  const delta = { tick:+(a ?? b).tick,stage,row:i+1,field,reference:a?.marker ?? null,candidate:b?.marker ?? null }
+  if (field==='tick') delta.actualTick = +b.tick
+  return delta
+}
+
+export function commonDifference(job,ordinary,probe) {
+  const shared = commonEvents(job,probe)
+  for (let i=0;i<Math.max(ordinary.length,shared.length);i++) {
+    const a = ordinary[i], b = shared[i]
+    if (a && b && a.tick===b.tick && a.marker===b.marker) continue
+    const [stage,entity] = (a ?? b).marker.split('|')
+    return { ...difference(job,stage,i,a,b),entity }
+  }
+  return null
+}
+
 export function compareEvents(job, left, right) {
   for (const rows of [left,right]) {
     assert(rows.length && rows.at(-1).marker === 'end', 'missing end event')
@@ -296,13 +320,18 @@ export function compareEvents(job, left, right) {
       assert(/^\d+$/.test(tick) && (!i || +tick >= +rows[i-1].tick) && marker)
     }
   }
-  const owners = {walk:validateWalk,ride:validateRide,works:validateWorks}[job.kind](job,left)
+  const owners = {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
+  const describe = fields[job.kind] && describeProbe(job,left)
+  if (job.kind==='sink') Object.assign(summary,{reads:{},helpers:{},callbacks:{}})
+  if (job.kind==='sink' && job.probe) summary.waterline = waterline(job,left,right)
   for (let i=0; i<Math.max(left.length,right.length); i++) {
     const a = left[i], b = right[i]
     const [stage,key,slot,actor,projectile] = (a ?? b).marker.split('|')
     assert(/^[a-z][a-z-]*$/.test(stage) && !Object.hasOwn(Object.prototype,stage))
-    const entity = job.kind==='works' ? (['eco','contact','end'].includes(stage) ? undefined : key) : stage==='pose' ? actor : stage==='birth' ? projectile :
+    const probe = describe?.(i)
+    const entity = probe ? probe.entity : fields[job.kind] ? key :
+      job.kind==='works' ? (['eco','contact','end'].includes(stage) ? undefined : key) : stage==='pose' ? actor : stage==='birth' ? projectile :
       ['launch','point'].includes(stage) ? [...owners.keys()][1] : key
     const stats = summary.byStage[stage] ??= { rows: 0, different: 0 }
     stats.rows++
@@ -310,18 +339,25 @@ export function compareEvents(job, left, right) {
     const point = ['watch','point'].includes(stage) && id ?
       (summary.points[id + '/' + slot] ??= { rows: 0, different: 0, first: null }) : null
     if (point) point.rows++
+    let observation
+    if (job.kind==='sink' && a) {
+      const group = stage==='read' ? summary.reads : stage==='random' ? summary.helpers :
+        stage==='stage' ? summary.callbacks : null
+      if (group) {
+        const name = stage==='read' ? id+'/'+slot : stage==='random' ? slot : key
+        observation = group[name] ??= { rows:0,different:0,first:null }
+        observation.rows++
+      }
+    }
     if (a && b && a.tick === b.tick && a.marker === b.marker) continue
     summary.different++
     stats.different++
-    const v = a?.marker.split('|'), w = b?.marker.split('|')
-    const j = v && w ? v.findIndex((s,k) => s !== w[k]) : -1
-    const field = !a || !b ? 'presence' : a.tick !== b.tick ? 'tick' :
-      j === 0 ? 'stage' : ((job.kind==='works' && worksStages[stage]) || schema[stage])?.split(' ')[j-1] ?? 'field-' + j
-    const delta = {
-      tick: +(a ?? b).tick, stage, row: i+1, field, entity, id,
-      reference: a?.marker ?? null, candidate: b?.marker ?? null
+    const delta = { ...difference(job,stage,i,a,b), entity, id, ...probe }
+    stats.first ??= delta
+    if (observation) {
+      observation.different++
+      observation.first ??= delta
     }
-    if (field === 'tick') delta.actualTick = +b.tick
     if (point) {
       delta.slot = +slot
       if (stage === 'watch') delta.selector = job.actors.find(u => u.id === id)?.slots.find(p => p.slot === +slot)?.name

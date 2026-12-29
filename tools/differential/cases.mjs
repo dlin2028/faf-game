@@ -5,6 +5,9 @@ import { sha256 } from '../files.mjs'
 import { walk } from './walk.mjs'
 import { ride, rideCases } from './ride.mjs'
 import { works, worksCases } from './works.mjs'
+import { arms, armsCases } from './arms.mjs'
+import { sink, sinkCases } from './sink.mjs'
+import { shield, shieldCases } from './shield.mjs'
 
 export const first = ['flat', 'slope', 'still'].flatMap(name =>
   [false, true].map(probe => ({
@@ -13,7 +16,13 @@ export const first = ['flat', 'slope', 'still'].flatMap(name =>
   })))
 
 export const standard = [...first, ...rideCases, ...worksCases]
-const generators = { walk, ride, works }
+const generators = { walk, ride, works, arms, sink, shield }
+const families = { arms:armsCases, sink:sinkCases, shield:shieldCases }
+
+export function familyCases(name) {
+  assert(Object.hasOwn(families,name),'choose --family arms, sink or shield')
+  return families[name]
+}
 
 export function generate(options) {
   const { id, kind } = options

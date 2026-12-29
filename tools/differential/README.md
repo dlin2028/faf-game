@@ -9,7 +9,8 @@ the reader exits successfully.
 
 Read the [contract](../../spec/changes/2026-12-29-differential-tests.md),
 [T305 results](../../spec/reference/fixtures/T305/method.md) and
-[T306 inputs](../../spec/reference/fixtures/T306/method.md).
+[T306 inputs](../../spec/reference/fixtures/T306/method.md). See also
+[T318 results](../../spec/reference/fixtures/T318/method.md).
 Use a fresh output path for each run. Keep the local captures private.
 
 ## Prepare the jobs
@@ -33,6 +34,19 @@ The standard plan includes flat, slope and idle controls, timed
 trials. The seed that chooses script variants is separate from the
 fixed sandbox seed 9821. Validate every generated job against its Lua
 bytes before running it.
+
+Generate the [construction and firing](ARMS.md), [sinking](SINK.md)
+and [shield and radar](SHIELD.md) pairs separately. Each uses its own reviewed work directory. Use each
+plan with its corresponding `--work` for `reference`, `run` and `compare`.
+The [test contract](../../spec/changes/2026-12-29-arms-sink-tests.md)
+describes the marker checks and the limits of the observations.
+
+```powershell
+node $tool plan --family arms --out C:/lab/arms
+node $tool plan --family sink --out C:/lab/sink
+node $tool plan --family shield --out C:/lab/shield
+node --test tests/differential-families.test.mjs tests/differential-shield.test.mjs
+```
 
 ## Reference reviewer
 
@@ -105,3 +119,8 @@ and action paths, sizes and hashes. The reader copies these into its
 own diagnostic directory. The original package stays intact. A run
 with an override has no installed coverage report. Treat surviving or
 unread mutations and failed controls separately.
+
+For the muzzle repeat with `--mutation 19` and the arms plan, using
+fresh paths for control, layer, variant and score. Compare the first
+slot sample and projectile birth with live stream differences. A change
+at a carried arm before firing alone does not establish a launch effect.

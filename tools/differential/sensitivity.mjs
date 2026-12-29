@@ -77,6 +77,9 @@ export function sensitivity(control, variant, change) {
     variant.events.different || variant.streams.entries.live.different || variant.streams.views.live.different
   const state = !active ? 'unobserved' : !control.live || control.events.different ? 'control-failed' :
     observed ? 'detected' : 'survived'
+  const point = variant.events.points?.['ual0301/'+change.slot]
+  const births = variant.job.kind==='arms' && change.slot===19 ? variant.events.byStage.birth : undefined
   return { case:control.job.id, state, unit:change.unit, slot:change.slot,
-    before:change.before, after:change.after, first:variant.events.first ?? variant.first }
+    before:change.before, after:change.after, first:variant.events.first ?? variant.first,
+    firstLive:variant.first ?? null, slotSamples:point ?? null, births:births ?? null }
 }

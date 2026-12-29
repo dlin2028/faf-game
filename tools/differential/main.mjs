@@ -4,7 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import { freshDirectory } from '../files.mjs'
-import { standard, generate, writeCases } from './cases.mjs'
+import { standard, generate, writeCases, familyCases } from './cases.mjs'
 import { guide, loadCases, reduceWalk } from './plan.mjs'
 import { runBatch } from './candidate.mjs'
 import { readBatch, report } from './report.mjs'
@@ -14,10 +14,14 @@ import { mutation, sensitivity } from './sensitivity.mjs'
 const save = (p,data) => writeFileSync(p,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
 const read = p => JSON.parse(readFileSync(p,'utf8'))
 const strings = ['out','cases','work','bin','kit','pin','game','faf','seed','feedback','reduce',
-  'layer','digest','change','control','mutation']
+  'layer','digest','change','control','mutation','family']
 const options = Object.fromEntries(strings.map(key=>[key,{type:'string'}]))
 const { values, positionals } = parseArgs({ options, allowPositionals:true })
 const [mode,...dirs] = positionals
+if (values.family !== undefined) {
+  assert(mode==='plan' && !values.feedback && !values.seed && !values.reduce,
+    'use --family only on a fixed plan, without --feedback, --seed or --reduce')
+}
 function required(key) {
   assert(values[key],'missing --'+key)
   return values[key]
@@ -48,7 +52,8 @@ function writeCoverage(dir, trials) {
 if (mode==='plan') {
   const previous = values.feedback ? read(root('feedback')).trials : []
   assert(!values.reduce || !values.seed)
-  const tasks = values.reduce ? reduceWalk(previous.find(t=>t.job.id===values.reduce)) :
+  const tasks = values.family !== undefined ? familyCases(values.family) :
+    values.reduce ? reduceWalk(previous.find(t=>t.job.id===values.reduce)) :
     values.seed ? guide(Number(values.seed),previous) : standard
   writeCases(root('out'),tasks)
   console.log(tasks.length+' cases generated')

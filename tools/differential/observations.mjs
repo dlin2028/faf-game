@@ -1,0 +1,271 @@
+import assert from 'node:assert/strict'
+import { describeShield, shieldFields, shieldProbes } from './shield-observations.mjs'
+
+const arms = {
+  spawn:'entity id army x y z', build:'entity product x y z canBuild place',
+  progress:'entity id fraction building', health:'entity health',
+  pose:'serial stage entity x y z w qx qy qz building focus',
+  point:'serial slot x y z forwardX forwardY forwardZ',
+  launch:'serial index selector argc', birth:'serial index selector entity x y z w qx qy qz vx vy vz'
+}
+const sink = {
+  spawn:'entity id layer x y z surface terrain', load:'entity carrier',
+  attach:'entity seat', detach:'entity seat', move:'entity cargo x y z',
+  kill:'entity layer x y z cargo surface terrain', gone:'entity', present:'entity',
+  random:'draw helper low high value', read:'serial slot x y z draw',
+  pose:'serial x y z w qx qy qz seconds rate duration', point:arms.point,
+  offset:'serial x y z draw', projectile:'slot entity x y z w qx qy qz draw',
+  stage:'callback serial draw'
+}
+
+export const fields = { arms, sink, shield:shieldFields }
+const probes = {
+  shield:shieldProbes,
+  walk:['body','watch','bounds'], ride:['pose','point','launch','birth','no-shot'],
+  works:['eco','contact','work','pose','radar','point'],
+  arms:['pose','point','launch','birth','no-shot'],
+  sink:['read','pose','point','offset','random','projectile','stage']
+}
+
+export function commonEvents(job, rows) {
+  return rows.filter(r=>!probes[job.kind].includes(r.marker.split('|',1)[0]))
+}
+
+function reader(job, rows) {
+  let i = 0
+  function take(tick, stage, ...expected) {
+    const row = rows[i++]
+    assert.equal(row?.tick,String(tick), 'missing '+stage+' at '+tick)
+    const [key,...args] = row.marker.split('|')
+    assert.equal(key,stage)
+    assert.deepEqual(args.slice(0,expected.length),expected.map(String))
+    const count = fields[job.kind][stage]?.split(' ').length ?? 0
+    const optional = job.kind==='sink' && (stage==='spawn' && job.subject==='drop' ? 2 :
+      stage==='kill' && job.subject==='ship' ? 3 : 0)
+    assert.equal(args.length,count-optional,row.marker)
+    return args.slice(expected.length)
+  }
+  function end() {
+    take(job.cap-1,'end')
+    assert.equal(i,rows.length)
+  }
+  return {take,end,peek:()=>rows[i]}
+}
+
+function numeric(values) {
+  assert(values.every(v=>v.trim() && Number.isFinite(+v)), 'expected finite probe components')
+}
+
+function point(take,tick,serial,slot) {
+  const values = take(tick,'point',serial,slot)
+  numeric(values)
+  return values.slice(0,3)
+}
+
+// These checks validate the reviewed reference. A different candidate must
+// still reach ordered comparison so its first unequal component is retained.
+export function validateArms(job, rows) {
+  const {take,end} = reader(job,rows)
+  const {idUnit,build,enemy,route} = job
+  take(5,'spawn',1,idUnit,1,100,16,96)
+  take(5,'spawn',2,'urb1201',1,56,16,88)
+  let serial = 0, health
+  for (let t=5;t<job.cap-1;t++) {
+    if (t===10) take(t,'build',1,build,104,16,96,true,true)
+    if (t===25) {
+      const [fraction,building] = take(t,'progress',3,build)
+      assert(+fraction>0 && +fraction<1 && building==='true')
+    }
+    if (t===70) take(t,'progress',3,build,1,false)
+    if (t===75) {
+      take(t,'spawn',1048577,enemy,2,114,16,112)
+      health = take(t,'health',1048577)[0]
+      numeric([health])
+    }
+    if (t===147) {
+      const [remaining] = take(t,'health',1048577)
+      numeric([remaining])
+      assert(+remaining < +health)
+    }
+    if (!job.probe) continue
+    function pose(stage) {
+      const data = take(t,'pose',++serial,stage,1)
+      numeric(data.slice(0,7))
+      assert(['false','true'].includes(data[7]) && /^(-1|\d+)$/.test(data[8]))
+      if (t===25) assert.deepEqual(data.slice(7),['true','3'])
+      let muzzle
+      for (const slot of route) {
+        const xyz = point(take,t,serial,slot)
+        if (slot===19) muzzle = xyz
+      }
+      return muzzle
+    }
+    pose('sample')
+    if (t>=85 && (t-85)%10===0) {
+      const xyz = pose('launch')
+      take(t,'launch',serial,1,'Arm_Left_Muzzle',0)
+      const [projectile,...birth] = take(t,'birth',serial,1,'Arm_Left_Muzzle')
+      assert.match(projectile,/^\d+$/)
+      numeric(birth)
+      assert.deepEqual(birth.slice(0,3),xyz)
+    }
+  }
+  end()
+  return new Map([['1',idUnit],['2','urb1201'],['3',build],['1048577',enemy]])
+}
+
+function sinkProbe(job, {peek,take}) {
+  const drop = job.subject==='drop'
+  let serial=0, draw=0, offsets=0, projectiles=0
+  const callbacks=[]
+  while (peek() && !/^(gone|present)\|/.test(peek().marker)) {
+    const {tick,marker} = peek()
+    const stage = marker.split('|',1)[0]
+    if (stage==='random') {
+      const [helper,low,high,value] = take(tick,stage,++draw)
+      assert(['GetRandomInt','GetRandomFloat'].includes(helper))
+      numeric([low,high,value])
+      assert(+low<=+value && +value<=+high)
+      if (helper==='GetRandomInt') assert(Number.isInteger(+value))
+    } else if (stage==='stage') {
+      const [name,seq,index] = take(tick,stage)
+      assert.deepEqual([seq,index],[String(serial),String(draw)])
+      callbacks.push(name)
+    } else if (stage==='projectile') {
+      const [entity,...pose] = take(tick,stage,0)
+      assert.match(entity,/^\d+$/)
+      assert.equal(pose.pop(),String(draw))
+      numeric(pose)
+      projectiles++
+    } else if (stage==='read') {
+      const [slot,...xyz] = take(tick,stage,++serial)
+      assert.equal(xyz.pop(),String(draw))
+      numeric(xyz)
+      assert(/^\d+$/.test(slot) && +slot<job.parents.length)
+      const pose = take(tick,'pose',serial)
+      numeric(pose.slice(0,7))
+      if (!pose.slice(7).every(x=>x==='-')) numeric(pose.slice(7))
+      const chain = []
+      for (let n=+slot;n>=0;n=job.parents[n]) {
+        assert(job.parents[n]<n)
+        chain.unshift(n)
+      }
+      let sample
+      for (const n of chain) sample = point(take,tick,serial,n)
+      assert.deepEqual(sample,xyz)
+      if (peek()?.marker.startsWith('offset|')) {
+        const v = take(tick,'offset',serial)
+        assert.equal(v.pop(),String(draw))
+        numeric(v)
+        offsets++
+      }
+    } else {
+      assert.fail('unexpected sinking observation '+marker)
+    }
+  }
+  assert.deepEqual([serial,draw,offsets,projectiles],drop ? [5,50,4,1] : [219,16,4,0])
+  assert.deepEqual(callbacks,drop ? ['StartSinking','SinkDestructionEffects'] :
+    ['SeabedWatcher','SinkDestructionEffects','CreateWreckage'])
+}
+
+export function validateSink(job,rows) {
+  const input = reader(job,rows)
+  const {take,end} = input
+  const drop = job.subject==='drop'
+  if (drop) {
+    take(5,'spawn',1,'ura0104','Air',112,25,108)
+    take(5,'spawn',2,job.unit,'Land',112,16,112)
+    take(10,'load',2,1)
+    take(50,'attach',2,'Right_Attachpoint05')
+    take(100,'move',1,1,112,12,204)
+    const [x,y,z,cargo,surface,terrain] = take(250,'kill',1,'Water')
+    numeric([x,y,z])
+    assert.deepEqual([cargo,surface,terrain],['1','12','4'])
+    take(250,'detach',2,'Right_Attachpoint05')
+  } else {
+    take(5,'spawn',1,job.unit,'Water',112,12,192,12,4)
+    take(10,'kill',1,'Water',112,12,192)
+  }
+  if (job.probe) sinkProbe(job,input)
+  if (drop) take(job.cap-1,'present',2)
+  else take(228,'gone',1)
+  end()
+  return drop ? new Map([['1','ura0104'],['2',job.unit]]) : new Map([['1',job.unit]])
+}
+
+function choice(rows,i) {
+  const a = rows[i-1], b = rows[i]
+  if (!a || !b || a.tick!==b.tick) return
+  const [kind,draw,helper,low,high,value] = a.marker.split('|')
+  const [stage,,slot,,,,index] = b.marker.split('|')
+  if (kind==='random' && helper==='GetRandomInt' && stage==='read' &&
+      value===slot && draw===index) return {helper,low,high,slot:+slot}
+}
+
+// This classification is derived from a sampled Y on the flat test strip.
+// It is not an observation of an effect branch or a floor contact.
+function waterSamples(job,rows) {
+  const at = job.subject==='drop' ? 'kill|' : 'spawn|'
+  const surfaceY = rows.find(r=>r.marker.startsWith(at))?.marker.split('|')[7]
+  const samples = new Map()
+  if (!surfaceY || !Number.isFinite(+surfaceY)) return samples
+  for (const [i,{tick,marker}] of rows.entries()) {
+    if (!marker.startsWith('read|') || !choice(rows,i)) continue
+    const [,serial,slot,,y,,draw] = marker.split('|')
+    if (!rows[i+1]?.marker.startsWith('pose|'+serial+'|')) continue
+    let j=i+2
+    while (rows[j]?.marker.startsWith('point|'+serial+'|')) j++
+    const offset = rows[j]
+    if (offset?.tick!==tick || !offset.marker.startsWith('offset|'+serial+'|') ||
+        !offset.marker.endsWith('|'+draw) || !y || !Number.isFinite(+y)) continue
+    const depth = +surfaceY - +y
+    const key = [tick,draw,serial,slot].join('/')
+    samples.set(key,{tick:+tick,draw:+draw,serial:+serial,slot:+slot,y,surfaceY,
+      derivedDepth:depth,derivedSide:depth<0 ? 'above' : 'submerged'})
+  }
+  return samples
+}
+
+export function waterline(job,left,right) {
+  const reference=waterSamples(job,left), candidate=waterSamples(job,right)
+  const samples=[...new Set([...reference.keys(),...candidate.keys()])].map(key=>{
+    const a=reference.get(key), b=candidate.get(key)
+    const state=!a || !b ? 'unobserved' : a.derivedSide===b.derivedSide ? 'matched' : 'different'
+    return {reference:a ?? null,candidate:b ?? null,state}
+  })
+  return {samples,bottomContact:'unobserved'}
+}
+
+// Preserve input spellings. In particular a global helper call does not
+// identify a unit unless it is paired with the observed numeric selector.
+export function describeProbe(job,rows) {
+  if (job.kind==='shield') return describeShield(job,rows)
+  const entity = job.subject==='drop' ? '2' : '1'
+  let sample
+  return i => {
+    const row = rows[i]
+    if (!row) return
+    const [stage,key,value,...rest] = row.marker.split('|')
+    if (!probes[job.kind].includes(stage)) return
+    if (job.kind==='arms') {
+      if (stage==='pose') sample = { serial:+key, phase:value, building:rest[8], focus:rest[9] }
+      const launch = ['launch','birth','no-shot'].includes(stage)
+      const slot = launch ? 19 : stage==='point' ? +value : undefined
+      return { entity, slot, selector:slot===19 ? 'Arm_Left_Muzzle' : undefined,
+        projectile:stage==='birth' ? rest[1] : undefined,
+        input:launch ? {...sample,weapon:+value,selector:rest[0]} : sample }
+    }
+    if (stage==='random') {
+      const paired = choice(rows,i+1)
+      return { entity:paired ? entity : undefined, slot:paired?.slot,
+        input:{draw:+key,helper:value,low:rest[0],high:rest[1]} }
+    }
+    if (stage==='stage') return {entity,input:{callback:key,serial:+value,draw:+rest[0]}}
+    if (stage==='projectile') return {entity,slot:+key,projectile:value,input:{draw:+rest.at(-1)}}
+    if (stage==='read') {
+      const [seconds,rate,duration] = rows[i+1].marker.split('|').slice(-3)
+      sample = { serial:+key, slot:+value, draw:+rest[3], seconds, rate, duration, ...choice(rows,i) }
+    }
+    return {entity,slot:stage==='point' ? +value : sample?.slot,input:sample}
+  }
+}

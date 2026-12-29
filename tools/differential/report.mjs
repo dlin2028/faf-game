@@ -2,12 +2,11 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
-import { compareCase, compareStreams } from './compare.mjs'
+import { commonDifference, compareCase, compareStreams } from './compare.mjs'
 import { lines, table } from './cases.mjs'
 
 const read = p => JSON.parse(readFileSync(p,'utf8'))
 const streams = ['state','checks','views','entries']
-const observations = /^(body|watch|bounds|pose|point|launch|birth|no-shot|eco|contact|radar|work)\|/
 
 export function readBatch(root, work) {
   const { cases, pin, overlay } = read(join(root,'verified.json'))
@@ -23,7 +22,7 @@ export function readBatch(root, work) {
   })
 }
 
-function activation(row) {
+export function activation(row) {
   const { job, events } = row
   const items = []
   // Each observation is scoped to this particular use. A watch read cannot
@@ -50,6 +49,49 @@ function activation(row) {
       add(job.rider,'weapons','birth','creation and velocity')
       for (const slot of job.route) add(job.rider,'attachment','point','slot '+slot,events.points[job.rider+'/'+slot])
     }
+  } else if (job.kind==='shield') {
+    add(job.enemy,'shields','checkpoint','stored charge, toggle setting and active shield')
+    add(job.enemy,'damage','checkpoint','hull and shield after automatic fire')
+    add(job.power,'economy','checkpoint','defending army energy and usage')
+    if (job.probe) {
+      add(job.enemy,'shields','shield',job.enabled?'collapse and recharge':'disabled maintenance')
+      add(job.station,'intel','contact','radar contact without direct vision')
+      add(job.actor,'targeting','contact','automatic selection and release')
+      add(job.actor,'weapons','launch','target on weapon 1 through final hold')
+      add(job.actor,'weapons','birth','muzzle position and projectile velocity')
+      for (const slot of job.route) add(job.actor,'attachment','point','slot '+slot,events.points[job.actor+'/'+slot])
+    }
+  } else if (job.kind==='arms') {
+    add(job.idUnit,'construction','build','order and build eligibility')
+    add(job.idUnit,'construction','progress','UAB1101 progress and completion')
+    add(job.enemy,'damage','health','target health at 75 and 147')
+    if (job.probe) {
+      add(job.idUnit,'weapons','launch','weapon 1 and muzzle selector')
+      add(job.idUnit,'weapons','birth','projectile identity, position, rotation and velocity')
+      for (const slot of job.route) add(job.idUnit,'attachment','point','slot '+slot,events.points[job.idUnit+'/'+slot])
+    }
+  } else if (job.kind==='sink') {
+    if (job.subject==='drop') {
+      add('ura0104','transport','attach','loaded seat and timing')
+      add('ura0104','crash','kill','cargo count and position over water')
+      add(job.unit,'rider','detach','seat and crash detachment')
+      add(job.unit,'presence','present','passenger observed before cap')
+    } else {
+      add(job.unit,'naval','kill','layer and position at kill')
+      add(job.unit,'destruction','gone','first removal observation')
+    }
+    if (job.probe) {
+      for (const [name,counts] of Object.entries(events.callbacks)) {
+        const mechanic = name==='SinkDestructionEffects' ? 'death-effects' : 'sinking'
+        add(job.unit,mechanic,'stage',name+' entry',counts)
+      }
+      add(job.unit,'death-effects','offset','actor offset triples')
+      if (job.subject==='drop') add(job.unit,'sinking','projectile','creation at slot 0')
+      for (const [key,counts] of Object.entries(events.reads))
+        add(job.unit,'attachment','read','numeric GetPosition slot '+key.split('/')[1],counts)
+      for (const [key,counts] of Object.entries(events.points))
+        add(job.unit,'attachment','point','diagnostic chain slot '+key.split('/')[1],counts)
+    }
   } else if (job.kind==='works') {
     add('url0105','construction','progress','product fractions in cohort')
     add('urb0101','factory','census','completed products in cohort')
@@ -68,13 +110,14 @@ function activation(row) {
   return items
 }
 
-function probeImpact(a,b,cap) {
+function probeImpact(a,b,job) {
   const load = path => Object.fromEntries(streams.map(k=>[k,lines(join(path,k+'.txt'))]))
-  const base = path => table(join(path,'events.tsv')).filter(r => !observations.test(r.marker))
-  const diffs = compareStreams(load(a),load(b),cap)
+  const markers = path => table(join(path,'events.tsv'))
+  const diffs = compareStreams(load(a),load(b),job.cap)
   const rows = Object.fromEntries(streams.map(k=>[k,diffs[k].live.rows]))
-  const events = JSON.stringify(base(a))===JSON.stringify(base(b))
-  return { matched:events && !Object.values(rows).some(Boolean),events,rows }
+  const firstEvent = commonDifference(job,markers(a),markers(b))
+  const first = streams.map(k=>diffs[k].live.first).filter(Boolean).sort((x,y)=>x.tick-y.tick)[0] ?? null
+  return { matched:!firstEvent && !first,events:!firstEvent,rows,firstEvent,first }
 }
 
 function family(job) {
@@ -103,7 +146,7 @@ export function report(batch) {
     if (clean && probe) {
       const a = records.get(pair.ordinary), b = records.get(pair.probe)
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
-        probeImpact(a[side],b[side],clean.job.cap)
+        probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
