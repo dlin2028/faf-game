@@ -1,0 +1,7 @@
+batch	attempt	id	cap	states	checks	views	entries	markers	missingMarkers	end	nativeMismatches	prefixDifferences
+r103-21	1	injury-3840-23-fbd3ed6168f4-a	240	241	5	241	3865	64	9	0	0	0
+r103-21	1	injury-3840-24-577a04524325-p	240	241	5	241	4262	2012	9	0	0	0
+r103-21	1	injury-3840-26-ac3fe73e4dac-p	240	241	5	241	4468	1592	9	0	0	0
+r103-21	1	injury-3840-27-3bef75824662-p	240	241	5	241	2420	726	4	0	0	0
+r103-19	2	crash405-xsa0402-3-p	100	101	3	101	4499	101	1	0	0	0
+r103-34	2b	water395-395-1-urs0302-p	450	451	10	451	3714	661	1	0	0	0

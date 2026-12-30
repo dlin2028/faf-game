@@ -647,6 +647,18 @@ const providers = new Map([
     manifest: '12c6f9552c51167028507795b11661ed6d00a3194218d51cb22e113e1373d58c',
     changes: 'eacb39fcff5ded62d6bcf54c7f78455f3b4c9aabe78cc7fea1123d9950e9a83a',
   }],
+  ['sim-103', {
+    actions: [
+      'content/units/uac1902/uac1902_lod0.scm',
+      'content/units/url0101/url0101_aagro.sca',
+      'content/units/uxb0000/uxb0000_lod0.scm',
+      'content/units/xrc1101/xrc1101_afloat.sca',
+    ],
+    parent: 'sim-102', bytes: 2690731057,
+    ledger: 'c0d4d8f65a14edbeafe84076218b2fda91788411ab738e0d6d94b7a3cdaf03a8',
+    manifest: '668dcfb31c5e87625ee74bbd40df0cc70e5e0f5391c398e3df7a574a8b43e487',
+    changes: '1756afb0c4ee49798266d026a90f43171d33cd5699a7a5ff845f43b9121d6ef7',
+  }],
 ])
 
 export function desktopArguments(values) {

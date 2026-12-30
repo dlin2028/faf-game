@@ -46,6 +46,19 @@ function scores(t) {
   }
 }
 
+// An earlier load failure did not produce a comparable trial. Retain the
+// full current score without inventing observations for the other side.
+export function firstComparison(after) {
+  const {byId,grouped}=indexed(after)
+  const rows=[]
+  for(const [id,t] of byId){
+    const counts=Object.fromEntries(Object.entries(t.streams).map(([k,s])=>[k,s.live.reference]))
+    rows.push({id,probe:t.job.probe,neutral:grouped.get(id).sameLiveBehavior===true,
+      counts,events:t.events.reference,before:null,after:scores(t),live:'new',ordered:'new',strict:'new'})
+  }
+  return {rows,totals:{jobs:rows.length,nonNeutral:rows.filter(r=>!r.neutral).length,new:rows.length}}
+}
+
 export function recheck(before,after) {
   const a=indexed(before),b=indexed(after)
   const first=before.verified,last=after.verified

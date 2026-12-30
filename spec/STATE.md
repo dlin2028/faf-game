@@ -9,12 +9,12 @@ changes what players can do.
 
 ## 30 December · Installed compatibility
 
-[Sim-102](reproduction/sim-102.md) recovers S28 and reduces
-S52 from 19 unequal states to four. The [separate satellite
-trial](reference/fixtures/T467/README.md) recovers all four.
-All 1,358 [systematic recordings](reference/fixtures/T466/README.md)
-match live and ordered comparisons. Six scheduled source reports
-are absent. Thirty-two match through both reader tails.
+[Sim-103](reproduction/sim-103.md) restores S52's last four
+unequal states and keeps S28 exact. All 1,418
+[systematic recordings](reference/fixtures/T477/README.md) agree
+through their live intervals on states, computed checks, ordered
+entries and events. Six scheduled source reports are missing.
+Twenty-nine match through both reader tails.
 The default stays at sim-32. Independent
 [stock fields](reference/fixtures/T353/findings.md), service play
 and ordinary replay exchange remain open.

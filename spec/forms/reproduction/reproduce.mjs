@@ -1241,6 +1241,27 @@ const structureEnds = new Map([
     'Right05','Center01','Center02','Right02'].map(side=>'Smoke_'+side)]
 ])
 
+// T473. The solitary roots and the flat hierarchies below are the only
+// additional compound frames. All unnamed children keep their numbered links.
+const landSingles = [
+  'uab5103','uac1201','uac1301','uac1501','uac1902','uec1101','uec1201','uec1301',
+  'urb5103','urc1101','urc1201','urc1301','urc1302','urc1901','urc1902','xac1101',
+  'xec1301','xec1401','xec1501','xsc1401','xsc9002',
+  ...[['uec19',7],['xec80',20],['xec90',11],['xrc80',20],['xrc81',20],['xsc80',20]]
+    .flatMap(([prefix,n])=>Array.from({length:n},(_,i)=>prefix+String(i+1).padStart(2,'0')))
+]
+const landEnds = new Map([
+  ...landSingles.map(id=>[id,[]]),
+  ['uec0001',4],['urc0001',2],['uxb0000',30],['xab1401',['Orb']],
+  ['xrc1101',7],['xrc1502',structureEnds.get('urc1501')],['xrc2201',9],
+  ['xsc0001',2],['xsc1201',1],['xsc1301',1],['xsc1501',1],['xsc1901',18],['xsc2201',6]
+].map(([id,links])=>[id,Array.isArray(links) ? links : Array.from({length:links},(_,i)=>'Lug'+(i+1))]))
+landEnds.get('xrc1101')[0]='Jammer'
+landEnds.get('xrc2201')[5]='TargetBone01'
+landEnds.get('xrc2201')[8]='TargetBone03'
+landEnds.get('xsc1901').splice(11,7,...[3,4,5,6,7,1,2].map(n=>'FX_0'+n))
+const landProps = new Set(['uef_condo01','uef_power01','uef_warehouse01'])
+
 function linkedLayout({ path, detail, joints, scale }) {
   const root = joints[0][0]
   const gun = path==='/units/uxl0021/uxl0021_lod0.scm' && Array.isArray(joints[0][3])
@@ -1257,7 +1278,8 @@ function linkedLayout({ path, detail, joints, scale }) {
   if (raisedRing) check(joints[1]?.[0]==='Axis' && joints[8][0]==='Ring', 'Invalid target selector')
   const measured = raisedRing ? prior.with(8,1) : prior
   const corrected = measured && measured.every((p,i)=>joints[i]?.[1]===p)
-  const endpoints = structureEnds.get(id)
+  const prop=landProps.has(id)
+  const endpoints = prop ? [] : structureEnds.get(id) ?? landEnds.get(id)
   const parents = endpoints ? [-1,...Array(endpoints.length).fill(0)]
     : gun ? [-1,0,1,2] : beam ? [-1,...Array(15).fill(0)]
     : measuredLayout ? measuredLayout[0] : corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
@@ -1289,7 +1311,8 @@ function linkedLayout({ path, detail, joints, scale }) {
   if (!parents || !Array.isArray(joints[0][3])) return false
   const expectedRoot = gun ? 'UEL0103' : id === 'xsb3202' ? 'XSB3102' : id === 'dal0310' ? 'DAL311' : id === 'xsb4201' ? 'xsb4202'
     : ['xrb0304','xss0302','xrb2308','xsb2305','xsb2108'].includes(id) ? id : id.toUpperCase()
-  check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
+  const linkedPath = prop ? '/env/structures/props/'+id+'_lod0.scm' : '/units/'+id+'/'+id+'_lod0.scm'
+  check(path === linkedPath && detail === 0 &&
     root === expectedRoot && joints.length === parents.length, 'Invalid linked model')
   if (id === 'url0101' || id === 'xrl0302') {
     const factor = id === 'url0101' ? .027 : .054

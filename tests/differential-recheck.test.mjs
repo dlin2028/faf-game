@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { recheck } from '../tools/differential/recheck.mjs'
+import { firstComparison, recheck } from '../tools/differential/recheck.mjs'
 
 function sample(id) {
   const pin=id.repeat(64)
@@ -83,4 +83,25 @@ test('Reject changed jobs, tooling, reference inputs, schedules and partial pair
     change(b)
     assert.throws(()=>recheck(a,b),undefined,String(change))
   }
+})
+
+test('T477 a first measurement preserves current failures and requires both arms',()=>{
+  const run=sample('b')
+  const [ordinary,probe]=run.batch.trials
+  ordinary.strict=false
+  probe.events.different=1
+  probe.events.first={tick:34,stage:'pose'}
+  probe.strict=false
+  run.batch.pairs[0].sameLiveBehavior=false
+  const {rows,totals}=firstComparison(run)
+  assert.deepEqual(totals,{jobs:2,nonNeutral:2,new:2})
+  assert(rows.every(r=>r.before===null&&r.strict==='new'&&r.live==='new'&&r.ordered==='new'))
+  assert.deepEqual(rows.map(r=>r.after.ordered),[true,false])
+  assert.equal(rows[1].counts.state,451)
+  assert.equal(rows[1].after.firstEvent.tick,34)
+  run.verified.overlay='diagnostic'
+  assert.throws(()=>firstComparison(run),/installed/)
+  run.verified.overlay=null
+  run.batch.trials.pop()
+  assert.throws(()=>firstComparison(run),/missing/)
 })

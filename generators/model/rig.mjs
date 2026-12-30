@@ -539,7 +539,7 @@ function forwardCradle({ bones }) {
   cradle.rest = [x,c*y-s*z,s*y+c*z]
 }
 
-function civicMount({ id, bones }) {
+export function civicMount({ id, bones }) {
   const root = bones[0]
   if (bones.length !== 1 || root.name !== id.toUpperCase()) throw Error('Invalid civilian mount '+id)
   const d = 2 ** -24

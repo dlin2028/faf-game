@@ -74,13 +74,14 @@ import flightControls from '../spec/forms/sim-99/edition.json' with {type:'json'
 import sharedTakeoff from '../spec/forms/sim-100/edition.json' with {type:'json'}
 import emitterControls from '../spec/forms/sim-101/edition.json' with {type:'json'}
 import deathActionControls from '../spec/forms/sim-102/edition.json' with {type:'json'}
+import landRootControls from '../spec/forms/sim-103/edition.json' with {type:'json'}
 import line from '../spec/forms/sim-50/edition.json' with {type:'json'}
 import heavy from '../spec/forms/sim-49/edition.json' with {type:'json'}
 import {checkPlayback} from './evidence.mjs'
 import {checkedFile,fileMatches,hashFile,requireFact} from './files.mjs'
 import {verifyReplayOutcomes} from './replay/outcomes.mjs'
 
-const releases=new Map([attachments,controls,effects,desktop,creation,paired,crossbar,steady,linked,firing,shoals,flight,commander,tide,screen,salvo,stride,infantry,support,heavy,line,cybran,movement,walkers,passengers,folds,moving,carriers,bays,engineers,balanced,diagonal,tandem,pivot,axle,elbows,seated,cargo,skid,flak,barrage,shore,poses,recon,arcs,sights,vessel,silos,grove,forest,upgrades,volley,airborne,origins,sorties,emplacements,impacts,contacts,rides,depth,detachments,heldActions,shorelines,fleetControls,productionControls,eventControls,waterImpactControls,transferControls,consumerControls,flightControls,sharedTakeoff,emitterControls,deathActionControls].map(receipt=>[receipt.name,receipt.manifest_sha256]))
+const releases=new Map([attachments,controls,effects,desktop,creation,paired,crossbar,steady,linked,firing,shoals,flight,commander,tide,screen,salvo,stride,infantry,support,heavy,line,cybran,movement,walkers,passengers,folds,moving,carriers,bays,engineers,balanced,diagonal,tandem,pivot,axle,elbows,seated,cargo,skid,flak,barrage,shore,poses,recon,arcs,sights,vessel,silos,grove,forest,upgrades,volley,airborne,origins,sorties,emplacements,impacts,contacts,rides,depth,detachments,heldActions,shorelines,fleetControls,productionControls,eventControls,waterImpactControls,transferControls,consumerControls,flightControls,sharedTakeoff,emitterControls,deathActionControls,landRootControls].map(receipt=>[receipt.name,receipt.manifest_sha256]))
 
 export function atlasManifest(label, edition='sim-26') {
   if (edition === 'sim-26') return baseline.manifest_sha256

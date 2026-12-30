@@ -6,7 +6,7 @@ import { runBatch, verifyBatchTools } from './candidate.mjs'
 import { loadCases } from './plan.mjs'
 import { generate } from './cases.mjs'
 import { readBatch, report } from './report.mjs'
-import { recheck } from './recheck.mjs'
+import { firstComparison, recheck } from './recheck.mjs'
 
 const read = path => JSON.parse(readFileSync(path,'utf8'))
 const save = (path,value) => writeFileSync(path,JSON.stringify(value,null,2)+'\n',{flag:'wx'})
@@ -22,21 +22,26 @@ export function batchPlan(plan,base,pin,launch) {
   assert.notEqual(plan.before,pin,'same installation')
   assert(Array.isArray(plan.batches) && plan.batches.length,'empty batch plan')
   const used = new Set()
-  const keys = ['work','cases','priorBatch']
-  if(!launch)keys.push('currentBatch')
-  return plan.batches.map(entry=>{
-    fields(entry,['name',...keys])
+  const batches=plan.batches.map(entry=>{
+    const added=Object.hasOwn(entry,'firstRun')
+    const keys=['work','cases']
+    if(!launch)keys.push('currentBatch')
+    fields(entry,['name',...keys,added?'firstRun':'priorBatch'])
+    if(added)assert.equal(entry.firstRun,true,'invalid first run')
+    else keys.push('priorBatch')
     const {name}=entry
     assert.match(name,/^[a-z][a-z0-9-]{0,63}$/)
     assert(!used.has(name),'duplicate batch '+name)
     used.add(name)
-    const paths={name}
+    const paths=added?{name,firstRun:true}:{name}
     for(const key of keys){
       assert(typeof entry[key]==='string' && entry[key].trim(),'missing '+key)
       paths[key]=resolve(base,entry[key])
     }
     return paths
   })
+  assert(batches.some(b=>!b.firstRun),'need a prior installation comparison')
+  return batches
 }
 
 export function progress(before,after,batches,completed) {
@@ -44,9 +49,13 @@ export function progress(before,after,batches,completed) {
   const incomplete=batches.slice(completed.length).map(({name,ids})=>({name,ids}))
   const totals={jobs:rows.length,nonNeutral:rows.filter(r=>!r.neutral).length,
     incomplete:incomplete.reduce((n,b)=>n+b.ids.length,0)}
+  const added=rows.filter(r=>r.before===null)
+  if(added.length)totals.new=added.length
   for(const metric of ['live','ordered','strict']){
     totals[metric]={matched:0,recovered:0,regressed:0,different:0}
+    if(added.length)totals[metric].new=0
     for(const r of rows){
+      assert.equal(r.before===null,r[metric]==='new','inconsistent first run')
       assert(Object.hasOwn(totals[metric],r[metric]))
       totals[metric][r[metric]]++
     }
@@ -82,19 +91,20 @@ export async function repeat({plan,kit,pin,bin,out}) {
   const source=read(plan)
   const batches=batchPlan(source,dirname(plan),pin,!!bin)
   inputs(batches)
-  const roots=batches.flatMap(b=>[b.cases,b.work,b.priorBatch,...(bin?[]:[b.currentBatch])])
+  const roots=batches.flatMap(b=>[b.cases,b.work,...(b.firstRun?[]:[b.priorBatch]),...(bin?[]:[b.currentBatch])])
   const dir=freshDirectory(out,[kit,...roots,...(bin?[bin]:[])])
   const completed=[],current=[]
   for(const batch of batches){
     const {name,work,options}=batch
     try {
-      const old=checked(batch,batch.priorBatch,source.before)
-      const first=report(old.data)
+      const old=batch.firstRun?null:checked(batch,batch.priorBatch,source.before)
+      const first=old&&report(old.data)
       const path=bin ? join(dir,'batch-'+name) : batch.currentBatch
       const run=bin && await runBatch({work,kit,pin,bin,out:path,cases:options})
       const next=checked(batch,path,pin)
       const last=run || report(next.data)
-      const delta=recheck({verified:old.verified,batch:first},{verified:next.verified,batch:last})
+      const after={verified:next.verified,batch:last}
+      const delta=batch.firstRun?firstComparison(after):recheck({verified:old.verified,batch:first},after)
       if(bin)save(join(path,'report.json'),last)
       current.push(...next.data)
       completed.push({name,delta})

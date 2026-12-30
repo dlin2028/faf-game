@@ -399,3 +399,19 @@ rest frame is also required for the sampled point. The
 accounts for the remaining 19 XSC1301 observations. These are
 diagnostic comparisons over sim-102. Check the ordinary installed
 provider separately and report any missing or additional tail records.
+
+### Include first measurements in a sweep
+
+If an earlier kit could not load a pair, keep that failed attempt.
+Use `"firstRun": true` in place of `"priorBatch": "..."` for
+that batch. Include at least one batch with a prior installation.
+An omitted or broken path on a regular batch remains an error.
+Use the same scripts, reference directories, installation checks
+and `currentBatch` rules as the other batches.
+
+The ordinary report and coverage include every completed trial.
+In `delta.json` a first measurement has a null previous score
+and the status `new` for all three metrics. Its `after` fields
+contain the actual results. Exclude these trials from both sides
+when comparing editions. Use the newly measured installation as
+the baseline for the next sweep.

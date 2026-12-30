@@ -73,3 +73,30 @@ test('Wrong or incomplete private receipts cannot turn missing observations into
     await assert.rejects(repeat({...config,out}),/EEXIST/)
   }
 })
+
+test('T477 a verified current batch can lack a prior score only when declared',()=>{
+  const root=join(tmpdir(),'first-comparison')
+  const extra={name:'entry',cases:'cases',work:'workspace',firstRun:true}
+  const next={...extra,currentBatch:'installed'}
+  const [a,b]=batchPlan(plan(batch,next),root,after,false)
+  assert.equal(a.priorBatch,join(root,'prior'))
+  assert.equal(b.priorBatch,undefined)
+  assert.equal(b.firstRun,true)
+  assert.equal(b.currentBatch,join(root,'installed'))
+  assert.equal(batchPlan(plan(spec,extra),root,after,true)[1].currentBatch,undefined)
+  for(const bad of [{...next,firstRun:1},{...next,firstRun:false},{...next,priorBatch:'prior'},
+    {...next,name:'pilot'},{...extra},{...next,layer:'diag'}])
+    assert.throws(()=>batchPlan(plan(batch,bad),root,after,false))
+  assert.throws(()=>batchPlan(plan(next),root,after,false),/prior installation/)
+  const first={id:'previously-blocked',before:null,neutral:true,live:'new',ordered:'new',strict:'new'}
+  const known={id:'already-measured',before:{},neutral:true,live:'matched',ordered:'recovered',strict:'different'}
+  const completed=[{name:'pilot',delta:{rows:[known]}},{name:'entry',delta:{rows:[first]}}]
+  const {totals}=progress(before,after,[a,b],completed)
+  assert.equal(totals.jobs,2)
+  assert.equal(totals.new,1)
+  assert.deepEqual(totals.live,{matched:1,recovered:0,regressed:0,different:0,new:1})
+  assert.equal(totals.ordered.recovered,1)
+  assert.equal(totals.strict.different,1)
+  first.ordered='recovered'
+  assert.throws(()=>progress(before,after,[a,b],completed),/inconsistent first run/)
+})

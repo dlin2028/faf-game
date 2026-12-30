@@ -251,6 +251,7 @@ const d11Sizes = new Map([
   ['sim-100', 2690528241],
   ['sim-101', 2690533837],
   ['sim-102', 2690566225],
+  ['sim-103', 2690731057],
 ])
 
 export function expectedProviderBytes(edition) {
@@ -397,7 +398,12 @@ async function plan(root, options) {
     readFormChanges(root, models))
   const artillery = Number(edition.slice(4)) >= 70
   const ferry = Number(edition.slice(4)) >= 99
-  assert.equal(meshes.length, 1436 + Number(artillery) + Number(ferry))
+  const land = Number(edition.slice(4)) >= 103
+  const landModels = ['/units/uac1902/uac1902_lod0.scm','/units/uxb0000/uxb0000_lod0.scm']
+  const addedModels = Number(artillery) + Number(ferry) + (land ? landModels.length : 0)
+  assert.equal(meshes.length, 1436 + addedModels)
+  for (const path of landModels)
+    assert.equal(meshes.some(line => JSON.parse(line).path === path), land, path)
   assert.equal(meshes.some(line => JSON.parse(line).path === '/meshes/game/ferry_lod0.scm'), ferry)
   const torpedo = '/projectiles/cankriltorpedo01/cankriltorpedo01_lod0.scm'
   assert.equal(meshes.some(line => JSON.parse(line).path === torpedo), artillery)
@@ -463,8 +469,10 @@ async function plan(root, options) {
     '/units/uab3102/uab3102_aopen.sca',
     '/units/urb3202/urb3202_aupgrade.sca',
     '/units/xea0002/xea0002_aopen02.sca',
+    '/units/url0101/url0101_aagro.sca',
+    '/units/xrc1101/xrc1101_afloat.sca',
   ]
-  const count = Number(edition.slice(4)) >= 95 ? 69 : Number(edition.slice(4)) >= 94 ? 68 : Number(edition.slice(4)) >= 93 ? 66 : Number(edition.slice(4)) >= 92 ? 60 : Number(edition.slice(4)) >= 87 ? 59 : Number(edition.slice(4)) >= 85 ? 51 : Number(edition.slice(4)) >= 84 ? 50 : Number(edition.slice(4)) >= 83 ? 47 : Number(edition.slice(4)) >= 81 ? 45 : Number(edition.slice(4)) >= 80 ? 43 : Number(edition.slice(4)) >= 77 ? 38 : artillery ? 31 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92','sim-93','sim-94','sim-95','sim-96','sim-97','sim-98','sim-99','sim-100','sim-101','sim-102'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
+  const count = land ? 71 : Number(edition.slice(4)) >= 95 ? 69 : Number(edition.slice(4)) >= 94 ? 68 : Number(edition.slice(4)) >= 93 ? 66 : Number(edition.slice(4)) >= 92 ? 60 : Number(edition.slice(4)) >= 87 ? 59 : Number(edition.slice(4)) >= 85 ? 51 : Number(edition.slice(4)) >= 84 ? 50 : Number(edition.slice(4)) >= 83 ? 47 : Number(edition.slice(4)) >= 81 ? 45 : Number(edition.slice(4)) >= 80 ? 43 : Number(edition.slice(4)) >= 77 ? 38 : artillery ? 31 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92','sim-93','sim-94','sim-95','sim-96','sim-97','sim-98','sim-99','sim-100','sim-101','sim-102','sim-103'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
   assert.equal(clips.length, 266 + count)
   const paths = new Set(clips.map(line => JSON.parse(line).path))
   for (const [index, path] of extra.entries()) assert.equal(paths.has(path), index < count, path)
@@ -480,7 +488,7 @@ async function plan(root, options) {
   const init = mount(read(root, 'reference/runtime-inputs.tsv'))
   jobs.push(['content/props/defaultwreckage/defaultwreckage_prop.bp', () => wreckage])
   jobs.push(['init.lua', () => init])
-  assert.equal(jobs.length, (d11Sizes.has(edition) ? 6295 : 6276) + count + Number(artillery) + Number(ferry))
+  assert.equal(jobs.length, (d11Sizes.has(edition) ? 6295 : 6276) + count + addedModels)
   return { jobs, expectedBytes: expectedProviderBytes(edition) }
 }
 

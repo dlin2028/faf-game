@@ -1,6 +1,8 @@
 // T428–435 and T437. Keep the authored surfaces and recompute inverse
 // binds under the measured gameplay transforms.
 import { frame } from './frames.mjs'
+import { civicMount } from './rig.mjs'
+import { hasLandRoots } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
 // T454. The shared clip belongs to UAB2204. Its named emitter paths
@@ -22,6 +24,43 @@ export function deathAndTargetInputs(table) {
   ])
   const plan=measuredEventPaths(table,files,names,expected)
   return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
+// T465, T467, T469–476. The positive loads select complete measured
+// channels, including active controls whose samples equal their rest.
+export function landActionInputs(table) {
+  const files=['T465/pair/all-','T462/target/305-','T468/pair/','T476/',
+    'T469/reference/dynamic-','T469/reference/open-','T469/reference/urb3103-','T475/']
+  const expected=new Map([
+    ['230',[0]],['286',[0]],
+    ['300',[12,14,17,18,20,21,22,23,25,91,94,95,96,97,98,99,100,101,102,
+      103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,119]],
+    ['305',[4]],['307',[1,4]],['309',[0,1,4,7,13]],
+    ['328',[0]],['329',[0]],['330',[0]],['375',[0]],['384',[0]],
+    ['400',[0]],['401',[0]],['402',[0]]
+  ])
+  const names=new Map([
+    ['305/4','B03'],['309/0','XEL0305'],['328/0','XRC1101'],['329/0','XRC1101'],
+    ['401/0','XSC1501'],['384/0','XSB2401'],['286/0','XAB1401'],
+    ['375/0','xsb2108'],['400/0','XSC1301']
+  ])
+  const actions=table('actions').filter(r=>expected.has(r.group))
+  const chosen=new Map(actions.map(r=>[r.clip,new Set(expected.get(r.group))]))
+  const samples=new Set()
+  function subset(name,root) {
+    const rows=table(name,root)
+    if (!root) return rows
+    if (name.endsWith('inputs')) return rows.filter(r=>{
+      if (!chosen.get(r.clip)?.has(+r.slot)) return false
+      samples.add(r.refSha256)
+      return true
+    })
+    if (!name.endsWith('values')) throw Error('Unexpected land data '+name)
+    return rows.filter(r=>samples.delete(r.refSha256))
+  }
+  const plan=measuredEventPaths(subset,files,names,expected)
+  const additions=new Set(['230','329'].map(group=>plan.actions.get(group).clip))
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions}
 }
 
 export function diveInputs(table) {
@@ -61,7 +100,85 @@ const structures=new Map([
   ['xsc1101',[15,'3d4ccccd',0,14]]
 ])
 
+// T470–473. Only confirmed level-zero loads, including shared models.
+// The effective scale belongs to the actor. Keep one unscaled pose per model.
+const landSingles = [
+  'uab5103','uac1201','uac1301','uac1501','uac1902','uec1101','uec1201','uec1301',
+  'urb5103','urc1101','urc1201','urc1301','urc1302','urc1901','urc1902','xac1101',
+  'xec1301','xec1401','xec1501','xsc1401','xsc9002',
+  ...[['uec19',7],['xec80',20],['xec90',11],['xrc80',20],['xrc81',20],['xsc80',20]]
+    .flatMap(([prefix,n])=>Array.from({length:n},(_,i)=>prefix+String(i+1).padStart(2,'0')))
+]
+const landUnits = [
+  ...landSingles.map(id=>[id,1]),['urc1401',1],['xac1401',1],
+  ['uec0001',5],['urc0001',3],['uxb0000',31],['xab1401',2],['xrc1101',8],
+  ['xrc1502',13],['xrc2201',10],['xsc0001',3],['xsc1201',2],['xsc1301',2],
+  ['xsc1501',2],['xsc1901',19],['xsc2201',7]
+]
+
+function landRoots(table) {
+  const models=Map.groupBy(table('roster'),r=>r.model)
+  const roots=Map.groupBy(table('controls').filter(r=>r.slot==='0'),r=>r.key)
+  const paths=[
+    ...landUnits.map(([id,n])=>['/units/'+id+'/'+id+'_lod0.scm',n,'units.scd']),
+    ...['uef_condo01','uef_power01','uef_warehouse01'].map(id=>['/env/structures/props/'+id+'_lod0.scm',1,'env.scd'])
+  ]
+  const data=new Map()
+  for (const [path,count,provider] of paths) {
+    const aliases=models.get(path)
+    if (!aliases || data.has(path)) throw Error('Invalid land model '+path)
+    let point
+    for (const actor of aliases) {
+      const key=aliases.find(a=>a.scaleBits===actor.scaleBits).id
+      const refs=roots.get(key)
+      if (actor.provider!==provider || actor.count!==String(count) || actor.root!=='0' ||
+          refs?.length!==1 || refs[0].parent!=='-1' ||
+          (point && point.XYZ_WXYZ!==refs[0].XYZ_WXYZ))
+        throw Error('Inconsistent land root '+actor.id)
+      if (!point || point.selector==='-') point=refs[0]
+      if (refs[0].selector!=='-' && point.selector!==refs[0].selector)
+        throw Error('Inconsistent land selector '+actor.id)
+    }
+    data.set(path,{count,selector:point.selector,...localPose(point)})
+  }
+  return data
+}
+
+function landModel(record,point,edition) {
+  const {design,path,lod}=record
+  const {id}=design
+  const bones=design.bones.slice()
+  const mounted=id==='urc1401' || id==='xac1401'
+  if (lod!==0 || design.path!==path || bones.length!==point.count || design.linked ||
+      design.structureBase || (mounted && (design.kind!=='civic' || bones.length!==1)) ||
+      (point.selector!=='-' && point.selector!==bones[0].name))
+    throw Error('Unexpected land provider '+path)
+  for (const [i,joint] of bones.entries()) {
+    if (joint.i!==i || joint.parent!==(i===0?-1:0) || joint.aft || joint.restRotation ||
+        (id!=='urc1401' && (joint.pitch || joint.rotation)))
+      throw Error('Unexpected land hierarchy '+id+' at '+i)
+    const local=(i===0 ? point.local : joint.local).slice()
+    if (mounted) {
+      // Keep the existing pitch-based civilian bind, including UAC1401 on XAC1401.
+      bones[0]={...joint,local,rest:local}
+      if (id==='xac1401') civicMount({id:'uac1401',bones})
+      if (!bones[0].pitch || !point.rotation.every((v,k)=>Object.is(v,bones[0].rotation[k])))
+        throw Error('Unexpected civilian root '+id)
+    } else {
+      const rotation=i===0 ? point.rotation.slice() : [1,0,0,0]
+      bones[i]={...joint,local,rotation,...frame(bones[joint.parent],local,rotation)}
+    }
+  }
+  return {...record,design:{...design,bones,edition,linked:true,structureBase:design,artwork:design.artwork??design}}
+}
+
+let land
 export function structureModel(record,table,edition) {
+  if (hasLandRoots(edition)) {
+    land??=landRoots(table)
+    const point=land.get(record.path)
+    if (point) return landModel(record,point,edition)
+  }
   const {design,lod,path}=record
   const id=design?.id
   const config=structures.get(id)

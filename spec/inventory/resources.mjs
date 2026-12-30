@@ -1,4 +1,4 @@
-import { hasFlightControls, base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls } from './edition.mjs'
+import { hasLandRoots, hasFlightControls, base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -212,6 +212,32 @@ function traceAccess(table, desktop, edition) {
           /^[0-9a-f]{64}$/.test(row.recording_sha256) && row.recording_sha256 === rows[i*2].recording_sha256,
           row.at+' invalid strategic launch')
         record(row,'T217',true,id)
+      }
+    }
+  }
+  if (hasLandRoots(edition)) {
+    const paths=[
+      ['T470',[
+        ['uac1902_lod0.scm',['uac1902','xsc1902']],
+        ['uxb0000_lod0.scm',['opc5007','opc5008','ope2001','ope2002']]
+      ]],
+      ['T474',[
+        ['url0101_aagro.sca',['urb3103']],
+        ['xrc1101_afloat.sca',['xrc1101']]
+      ]]
+    ]
+    for(const [stage,models]of paths) {
+      const expected=models.flatMap(([file,ids])=>{
+        const path='/units/'+file.split('_')[0]+'/'+file
+        requireFact(!evidence.has(path),'unexpected prior land record '+path)
+        return ids.map(id=>[path,id])
+      })
+      const fields='trial vpath provider recording_sha256 loaded'
+      for(const [i,row]of table('fixtures/'+stage+'/access.tsv',fields,expected.length).entries()) {
+        const [path,id]=expected[i]
+        requireFact(row.vpath===path && row.trial===id && row.provider==='units.scd' &&
+          row.loaded==='yes' && /^[a-f0-9]{64}$/.test(row.recording_sha256),row.at+' invalid land read')
+        record(row,stage,true,id)
       }
     }
   }
@@ -441,6 +467,8 @@ function exactDuration(decimal, at) {
 
 function models(table, files, evidence, edition) {
   const sources = measurements.slice()
+  if (hasLandRoots(edition)) sources.push(['fixtures/T470/models-extra.tsv','T470',2],
+    ['fixtures/T474/animation-timing.tsv','T474',2])
   if (hasFlightControls(edition)) sources.push(['fixtures/T445/models-extra.tsv','T445',1])
   if (hasNavalTargets(edition)) sources.push(['fixtures/T136/animation-timing.tsv','T136',1])
   if (hasActiveMounts(edition)) sources.push(['fixtures/T137/animation-timing.tsv','T137',2])
@@ -493,7 +521,7 @@ function models(table, files, evidence, edition) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237', 'T245', 'T259', 'T260', 'T355', 'T375', 'T388', 'T403', 'T445'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237', 'T245', 'T259', 'T260', 'T355', 'T375', 'T388', 'T403', 'T445', 'T470', 'T474'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {

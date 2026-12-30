@@ -1,11 +1,11 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
-import { aimModel, chargeInputs, deathAndTargetInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
+import { aimModel, chargeInputs, deathAndTargetInputs, landActionInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
 import { transferInputs, transferRoot } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -196,6 +196,7 @@ const receivingControls=measuredControls(receivingInputs)
 const flightControls=measuredControls(table=>receivingInputs(table,true))
 const chargeControls=measuredControls(chargeInputs)
 const deathAndTargetControls=measuredControls(deathAndTargetInputs)
+const landActions=measuredControls(landActionInputs)
 
 export function transferModel(record,edition) {
   if (!hasTransferControls(edition)) return record
@@ -207,6 +208,11 @@ export function transferModel(record,edition) {
 let active, fold
 export function contactMotion(path,frames,duration,edition) {
   if (!hasContactActions(edition)) return
+  if (hasLandRoots(edition) && landActions().additions.has(path)) {
+    const entry=landActions().actions.get(path)
+    if (entry.frames!==frames || entry.seconds!==duration) throw Error('Unexpected land clock on '+path)
+    return entry.motion
+  }
   const controls = hasEventControls(edition) && eventControls().additions.has(path)
     ? eventControls()
     : hasProductionControls(edition) && productionControls().additions.has(path)
@@ -461,7 +467,15 @@ export function movementAction(record,edition) {
   const actions=hasFlightControls(edition)?flightControls():receivingControls()
   const flight=apply(apply(transfer,diveControls()),actions)
   const emitters=hasEmitterControls(edition) ? apply(flight,chargeControls()) : flight
-  const updated=hasDeathAndTargetControls(edition) ? apply(emitters,deathAndTargetControls()) : emitters
+  const aimed=hasDeathAndTargetControls(edition) ? apply(emitters,deathAndTargetControls()) : emitters
+  let updated=aimed
+  if (hasLandRoots(edition)) {
+    if (aimed.path==='/units/xsb2108/xsb2108_adeath.sca') {
+      if (aimed.motion.length!==1 || aimed.motion[0].name!=='XSB2108') throw Error('Unexpected XSB2108 root')
+      updated={...aimed,motion:[{...aimed.motion[0],name:'xsb2108'}]}
+    }
+    updated=apply(updated,landActions())
+  }
   return hasSharedTakeoffFix(edition) && record.path==='/units/uea0104/uea0104_atakeoff01.sca'
     ? bindTakeoff(updated) : updated
 }
