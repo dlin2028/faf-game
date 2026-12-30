@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
+import { strikeFields, strikeReader } from './strike-observations.mjs'
 import { runtimeMounts } from './fire.mjs'
 
 export const fireFields={
+  ...strikeFields,
   spawn:'entity id army x y z w qx qy qz fire health',
   health:'entity target health dead gone',
   runtime:'entity count',bind:'entity index count bound',unbound:'entity index',
-  attack:'entity target','aim-pos':'serial x y z',victim:'serial target count',
+  automatic:'entity target',layer:'entity actual',attack:'entity target','aim-pos':'serial x y z',victim:'serial target count',
   launch:'serial entity index kind selector argc target',
   fund:'entity mass energy',task:'entity order item',upgrade:'entity installed work',
   'return':'target order x y z',cross:'target x y z','air-aim':'serial target layer x y z w qx qy qz',
@@ -15,7 +17,7 @@ export const fireFields={
   missing:'entity phase serial slot',
   birth:'serial projectile x y z w qx qy qz vx vy vz','no-shot':'serial'
 }
-export const fireProbes=Object.keys(fireFields).filter(k=>!['spawn','health','cross','return','fund','task','upgrade','attack'].includes(k))
+export const fireProbes=Object.keys(fireFields).filter(k=>!['spawn','health','cross','return','fund','task','upgrade','attack','automatic','layer'].includes(k))
 const finite=values=>assert(values.every(v=>v.trim() && Number.isFinite(+v)),'nonfinite fire sample')
 const integer=v=>assert.match(v,/^\d+$/)
 const bool=v=>assert(['true','false'].includes(v))
@@ -58,6 +60,7 @@ export function inspectFire(job,rows) {
   function group(obj,key) {
     return obj[key]??={rows:0,different:0,first:null}
   }
+  const strike=job.strike&&probe?strikeReader(job,fire,{take,observe,group,integer,finite,bool}):null
   function spawn(t,id,army,x,z,heading,state) {
     const [entity,unit,owner,...values]=take(t,'spawn')
     integer(entity)
@@ -66,7 +69,9 @@ export function inspectFire(job,rows) {
     assert.deepEqual([unit,owner],[id,String(army)])
     finite(values)
     const hp=+values.pop(), angle=heading*Math.PI/360
-    assert.deepEqual(values.map(Number),[x,job.air && army===2 ? 25 : 16,z,Math.fround(Math.cos(angle)),0,Math.fround(Math.sin(angle)),0,state])
+    const air=(job.air&&army===2)||(job.strike&&id===actors[0].id)
+    const elevation=air?25:job.strike?.water&&army===2?12:16
+    assert.deepEqual(values.map(Number),[x,elevation,z,Math.fround(Math.cos(angle)),0,Math.fround(Math.sin(angle)),0,state])
     assert(hp>0)
     return {entity,hp}
   }
@@ -97,6 +102,7 @@ export function inspectFire(job,rows) {
         observe({entity,input:{weapon:m.index}},group(m,'binding'))
         continue
       }
+      strike?.rack(a,m)
       const [count,bound]=take(5,'bind',entity,m.index)
       integer(count)
       bool(bound)
@@ -159,6 +165,7 @@ export function inspectFire(job,rows) {
     const stage=key=>group(s.events,key)
     const sequence=group(shot,'events')
     observe(info,sequence,stage('launch'),...(aim==='unknown'?[]:[stage('target')]))
+    strike?.link(t,shot)
     if(job.ground) {
       assert(t>=job.ground.order,'launch before ground attack')
       const pos=take(t,'aim-pos',serial)
@@ -220,7 +227,13 @@ export function inspectFire(job,rows) {
     pose(t,a,'after',shot)
   }
   function launches(t) {
-    while(rows[i]?.tick===String(t) && rows[i].marker.startsWith('launch|'))launch(t)
+    while(rows[i]?.tick===String(t)){
+      const stage=rows[i].marker.split('|',1)[0]
+      if(stage==='launch')launch(t)
+      else if(strike&&stage==='release')strike.release(t)
+      else if(strike&&stage==='closed')strike.close(t)
+      else break
+    }
   }
   if(job.nanite) {
     const a=fire[0]
@@ -245,9 +258,10 @@ export function inspectFire(job,rows) {
       const {entity,hp}=spawn(t,job.enemy,2,x+dx,z+dz,0,1)
       a.target=entity
       a.initialHealth=hp
+      if(job.strike?.water)take(t,'layer',entity,'Water')
       if(job.air) take(t,'cross',entity,x-dx,25,z+dz)
     }
-    if(t===job.ground?.order)take(t,'attack',fire[0].entity,fire[0].target)
+    if(t===job.ground?.order)take(t,job.strike?.auto?'automatic':'attack',fire[0].entity,fire[0].target)
     const check=job.health.includes(t)
     for(const a of fire) {
       if(check) {
@@ -264,7 +278,9 @@ export function inspectFire(job,rows) {
         if(hp!==null && hp<a.initialHealth)a.damaged=true
         observe({entity:a.entity,input:{target:a.target,initialHealth:a.initialHealth}},group(a.events,'health'))
       }
-      if(probe && (t===5 || t===start-1 || check || job.revisit && t>=90 && t<=132))pose(t,a,'sample')
+      const lost=strike&&rows[i]?.marker.startsWith('lost|')
+      strike?.motion(a,t,lost)
+      if(probe && !lost && (t===5 || t===start-1 || check || job.revisit && t>=90 && t<=132))pose(t,a,'sample')
       if(job.revisit && t===100) {
         const {x,z,dx,dz}=actors[a.index]
         a.revisit=a.health.at(-1).dead?'lost':job.revisit
@@ -275,7 +291,7 @@ export function inspectFire(job,rows) {
   }
   take(cap-1,'end')
   assert.equal(i,rows.length)
-  return {owners,fire,shots,describe:i=>context[i],difference(i,delta) {
+  return {owners,fire,shots,strike:strike?.finish(shots),describe:i=>context[i],difference(i,delta) {
     for(const g of groups[i]??[]) {
       g.different++
       g.first??=delta
@@ -286,11 +302,11 @@ export function inspectFire(job,rows) {
 // Keep the measured coordinate and every coincident declared slot. Two
 // coincident points do not justify assigning the shot to either selector.
 export function groundEvidence(job,fire,rows) {
-  const summarize=({shots})=>{
+  const summarize=({shots,strike})=>{
     const launched=shots.filter(s=>s.targetPose)
     const selected=launched.filter(s=>s.aimPosition)
     const matches=selected.map(s=>s.aimSlots)
-    return {requests:shots.length,births:shots.filter(s=>s.projectile).length,
+    return {...(strike?{strike}:{}),requests:shots.length,births:shots.filter(s=>s.projectile).length,
       onTarget:launched.length,position:selected.length,
       distinct:matches.filter(v=>v.length===1).length,
       ambiguous:matches.filter(v=>v.length>1).length,

@@ -1,0 +1,5 @@
+id	unit	selected	label	samples	airborne	firstMoved	lost	outerCalls	selectedCalls	births	proved	intended	inner	outerOnly	otherCalls	outlets	firstShot	lastShot	birthAtMuzzle	zeroBirthVelocity	firstHealthChange	firstGone
+fire-strike-uea0103-p	uea0103	1	Bomb	394	394	12	-	12	12	12	12	12	3	9	0	Projectile	37	280	12	12	80	-
+fire-strike-ura0103-p	ura0103	1	Bomb	394	394	12	-	18	18	18	18	18	18	0	0	Muzzle_L03,Muzzle_R03,Muzzle_L02,Muzzle_R02,Muzzle_L01,Muzzle_R01	37	298	18	18	80	-
+fire-strike-dea0202-p	dea0202	3	Bomb	394	394	12	-	60	60	60	60	60	3	57	0	Rear_Bomb,Left_Wing_Bomb,Right_Wing_Bomb	32	317	60	60	60	350
+fire-strike-uaa0304-p	uaa0304	2	Bomb	394	242	6	-	2	2	2	2	2	2	0	0	Muzzle	19	138	2	2	60	200

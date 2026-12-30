@@ -1,0 +1,28 @@
+id	event0	entity	actualCount	index	declaredLabel	runtimeLabel	releaseMethod	createMethod	status	launches
+fire-strike-uaa0103-p	3	2	1	1	Bomb	Bomb	true	true	bound	4
+fire-strike-uaa0103-p	5	2	1	2	DeathImpact	-	-	-	unbound	0
+fire-strike-uea0304-p	3	2	4	1	-		false	true	bound	0
+fire-strike-uea0304-p	5	2	4	2	Bomb	Bomb	true	true	bound	2
+fire-strike-uea0304-p	7	2	4	3	LinkedRailGun1	LinkedRailGun1	true	true	bound	0
+fire-strike-uea0304-p	9	2	4	4	LinkedRailGun2	LinkedRailGun2	true	true	bound	0
+fire-strike-uea0304-p	11	2	4	5	DeathImpact	-	-	-	unbound	0
+fire-strike-ura0304-p	3	2	4	1	-		false	true	bound	0
+fire-strike-ura0304-p	5	2	4	2	Bomb	Bomb	true	true	bound	2
+fire-strike-ura0304-p	7	2	4	3	AAGun1	AAGun1	true	true	bound	0
+fire-strike-ura0304-p	9	2	4	4	AAGun2	AAGun2	true	true	bound	0
+fire-strike-ura0304-p	11	2	4	5	DeathImpact	-	-	-	unbound	0
+fire-strike-xsa0103-p	3	2	1	1	Bomb	Bomb	true	true	bound	4
+fire-strike-xsa0103-p	5	2	1	2	DeathImpact	-	-	-	unbound	0
+fire-strike-xsa0202-p	3	2	3	1	ShleoAAGun01	ShleoAAGun01	true	true	bound	0
+fire-strike-xsa0202-p	5	2	3	2	ShleoAAGun02	ShleoAAGun02	true	true	bound	0
+fire-strike-xsa0202-p	7	2	3	3	Bomb	Bomb	true	true	bound	3
+fire-strike-xsa0202-p	9	2	3	4	DeathImpact	-	-	-	unbound	0
+fire-strike-xsa0304-p	3	2	2	1	-		false	true	bound	0
+fire-strike-xsa0304-p	5	2	2	2	Bomb	Bomb	true	true	bound	2
+fire-strike-xsa0304-p	7	2	2	3	DeathImpact	-	-	-	unbound	0
+fire-strike-xsa0402-p	3	2	5	1	Bomb	Bomb	true	true	bound	2
+fire-strike-xsa0402-p	5	2	5	2	RightFrontAutocannon	RightFrontAutocannon	true	true	bound	0
+fire-strike-xsa0402-p	7	2	5	3	LeftFrontAutocannon	LeftFrontAutocannon	true	true	bound	0
+fire-strike-xsa0402-p	9	2	5	4	RightRearAutocannon	RightRearAutocannon	true	true	bound	0
+fire-strike-xsa0402-p	11	2	5	5	LeftRearAutocannon	LeftRearAutocannon	true	true	bound	0
+fire-strike-xsa0402-p	13	2	5	6	DeathImpact	-	-	-	unbound	0

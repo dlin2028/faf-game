@@ -1,0 +1,8 @@
+id	cap	states	checks	views	entries	trailingOrdinaryStates	trailingProbeStates	startupOnly	differences
+fire-strike-uaa0103	400	401	9	401	4318	16	15	1	-
+fire-strike-uea0304	400	401	9	401	4223	17	14	1	-
+fire-strike-ura0304	400	401	9	401	11160	11	15	1	-
+fire-strike-xsa0103	400	401	9	401	4318	15	12	1	-
+fire-strike-xsa0202	400	401	9	401	4682	13	15	1	-
+fire-strike-xsa0304	400	401	9	401	4238	13	12	1	-
+fire-strike-xsa0402	400	401	9	401	6080	16	13	1	-

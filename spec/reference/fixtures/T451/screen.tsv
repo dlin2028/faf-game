@@ -1,0 +1,12 @@
+id	weapon	label	rack	muzzle	selector	path	minRadius	maxRadius	rateOfFire	firingLayers	order
+uaa0204	1	Bomb	1	1	Torpedo	0>1	4	42	0.10000000149012	-	attack
+uaa0204	1	Bomb	1	2	Torpedo	0>1	4	42	0.10000000149012	-	attack
+uaa0310	6	DepthCharge01	1	1	Harmonic_Muzzle01	0>16	0	50	0.25	-	auto
+uaa0310	7	DepthCharge02	1	1	Harmonic_Muzzle02	0>17	0	50	0.25	-	auto
+uea0204	1	Torpedo	1	1	Projectile	0>5	4	42	0.10000000149012	-	attack
+uea0204	1	Torpedo	1	2	Projectile	0>5	4	42	0.10000000149012	-	attack
+ura0204	1	Bomb	1	1	TorpedoL	0>3	4	42	0.10000000149012	-	attack
+ura0204	1	Bomb	1	2	TorpedoR	0>2	4	42	0.10000000149012	-	attack
+xaa0306	1	Bomb	1	1	Torpedo_Muzzle	0>1	4	26	0.10000000149012	-	attack
+xsa0204	1	Bomb	1	1	Torpedo	0>5	4	42	0.10000000149012	-	attack
+xsa0204	1	Bomb	1	2	Torpedo	0>5	4	42	0.10000000149012	-	attack

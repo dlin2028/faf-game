@@ -1,0 +1,8 @@
+id	unit	selected	label	samples	airborne	firstMoved	lost	outerCalls	selectedCalls	births	proved	intended	inner	outerOnly	otherCalls	outlets	firstShot	lastShot	birthAtMuzzle	zeroBirthVelocity	firstHealthChange	firstGone
+fire-strike-uaa0103-p	uaa0103	1	Bomb	394	394	12	-	4	4	4	4	4	4	0	0	UAA0103	37	386	4	4	80	-
+fire-strike-uea0304-p	uea0304	2	Bomb	394	242	12	-	2	2	2	2	2	2	0	0	Projectile02	19	137	2	2	60	200
+fire-strike-ura0304-p	ura0304	2	Bomb	394	243	12	-	2	2	2	2	2	2	0	0	Projectile01	19	139	2	2	60	200
+fire-strike-xsa0103-p	xsa0103	1	Bomb	394	394	12	-	4	4	4	4	4	4	0	0	Center_Projectile	37	386	4	4	80	-
+fire-strike-xsa0202-p	xsa0202	3	Bomb	394	394	12	-	3	3	3	3	3	3	0	0	Bomb_Muzzle	35	290	3	3	80	350
+fire-strike-xsa0304-p	xsa0304	2	Bomb	394	240	12	-	2	2	2	2	2	2	0	0	Center_Projectile	19	136	2	2	60	200
+fire-strike-xsa0402-p	xsa0402	1	Bomb	394	394	12	-	2	2	2	2	1	1	0	0	Center_Muzzle	14	283	2	2	60	150

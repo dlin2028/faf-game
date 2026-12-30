@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { table } from './tables.mjs'
 import { groundTarget, targetObservation } from './ground-targets.mjs'
+import { strikePlan, rackObserver, flightObserver } from './strike.mjs'
 import { indirectSupport } from './indirect.mjs'
 
 const pilot=['uel0106','url0107','ual0106','uel0202','xsl0202','uel0303','url0202','xsb2101']
@@ -52,12 +53,14 @@ export function fireActor(id) {
 
 // T342 seeded cases and their isolated reductions use the runtime inventory.
 // T338 has a frozen script and event schema.
-export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|indirect-[a-z0-9]+|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
+export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|strike-[a-z0-9]+|indirect-[a-z0-9]+|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
 
 export function fire(options={}) {
   const {id,actors,air=false,nanite,revisit,field='flat',probe=false,start=20,cap=200,health=[start+1,50,100,150,cap-2]}=options
-  const ground=groundTarget(options)
-  assert.equal(field,'flat')
+  const extra=strikePlan(options)
+  const ground=extra?.ground??groundTarget(options)
+  const water=extra?.strike.water
+  assert.equal(field,water?'beach':'flat')
   assert.equal(typeof probe,'boolean')
   const upgrade=/^fire-aa-(idle|issue)-[ap]$/.exec(id??'')?.[1]
   assert.equal(nanite,upgrade,'invalid enhancement control')
@@ -85,7 +88,7 @@ export function fire(options={}) {
   const sites=new Set(['24,124','32,32','224,32'])
   const radii=new Map()
   function site(x,z) {
-    assert(x>0 && x<256 && z>0 && z<144,'outside Actor Lab land')
+    assert(x>0 && x<256 && z>0 && (z<144 || water&&z===192),'outside Actor Lab field')
     const key=[x,z].join(',')
     assert(!sites.has(key),'overlapping fire sites')
     sites.add(key)
@@ -125,7 +128,8 @@ export function fire(options={}) {
   }
   const plan={kind:'fire',field,probe,start,cap,health:[...health],actors:ordered,enemy:air?'uea0107':'xel0305',power:'urb1201',...(air?{air}: {})}
   if(ground) {
-    assert.deepEqual([start,cap,health],[20,200,[21,50,100,150,198]])
+    if(extra)Object.assign(plan,extra)
+    else assert.deepEqual([start,cap,health],[20,200,[21,50,100,150,198]])
     Object.assign(plan,{ground,enemy:ground.enemy})
   }
   if(support)plan.support=support
@@ -134,9 +138,9 @@ export function fire(options={}) {
   return {plan,script:scenario(plan,runtimeMounts(id))}
 }
 
-function diagnostics(stop,air,ground) {
+function diagnostics(stop,air,ground,strike) {
   return `
-local calls=0
+local calls=0${strike?rackObserver:''}
 local function pose(row,phase,serial)
     local u,id=row.actor,row.id
     local x,y,z=u:GetPositionXYZ()
@@ -154,7 +158,7 @@ local function pose(row,phase,serial)
 end
 local function bind(row,index)
     local u,id=row.actor,row.id
-    local gun=u:GetWeapon(index)
+    local gun=u:GetWeapon(index)${strike?`\n    observeRack(row,index,gun)`:''}
     local create=gun and gun.CreateProjectileForWeapon
     mark('bind',id,index,row.count,create and true or false)
     if not create then return end
@@ -164,7 +168,7 @@ local function bind(row,index)
         local n=calls
         local target=self:GetCurrentTarget()
         local kind=type(selector)
-        mark('launch',n,id,index,kind,tostring(selector),table.getn(arg),target and target:GetEntityId() or -1)${air?`
+        mark('launch',n,id,index,kind,tostring(selector),table.getn(arg),target and target:GetEntityId() or -1)${strike?`\n        mark(\'source\',n,row.outer or 0)`:''}${air?`
         if target and not target:BeenDestroyed() then
             local a,b,c=target:GetPositionXYZ()
             local q=target:GetOrientation()
@@ -198,7 +202,7 @@ local function bind(row,index)
 end`
 }
 
-function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit,support,ground},runtime) {
+function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit,support,ground,strike},runtime) {
   const bindings=runtime?`local live=row.actor:GetWeaponCount()
         mark('runtime',row.id,live)
         for index=1,live do bind(row,index) end
@@ -221,13 +225,15 @@ local function mark(kind,...)
         table.insert(fields,tostring(v))
     end
     LOG(table.concat(fields,'|'))
-end${probe?diagnostics(cap-1,air,ground):''}
+end${probe?diagnostics(cap-1,air,ground,strike):''}
 local function place(key,army,x,z,qy,w,fire)
-    ${air?`local y=army==2 and 25 or 16
+    ${strike?`local flying=army==1 and key~='${power}'
+    local y=flying and 25 or ${strike.water?'(army==2 and 12 or 16)':'16'}
+    local u=CreateUnit(key,army,x,y,z,0,qy,0,w,flying and 'Air' or ${strike.water?"(army==2 and 'Water' or 'Land')":"'Land'"})`:air?`local y=army==2 and 25 or 16
     local layer=army==2 and 'Air' or 'Land'
     local u=CreateUnit(key,army,x,y,z,0,qy,0,w,layer)`:"local u=CreateUnit(key,army,x,16,z,0,qy,0,w,'Land')"}
     u:SetFireState(fire)
-    mark('spawn',u:GetEntityId(),key,army,x,${air?'y':16},z,w,0,qy,0,fire,u:GetHealth())
+    mark('spawn',u:GetEntityId(),key,army,x,${air||strike?'y':16},z,w,0,qy,0,fire,u:GetHealth())
     return u
 end
 local function run()
@@ -262,7 +268,8 @@ ${rows.join('\n')}
         if t==${start} then
             for _,row in ipairs(rows) do
                 row.enemy=place('${enemy}',2,row.tx,row.tz,0,1,'1')
-                row.target=row.enemy:GetEntityId()${air?`
+                row.target=row.enemy:GetEntityId()${strike?.water?`
+                mark('layer',row.target,row.enemy:GetCurrentLayer())`:''}${air?`
                 local x=row.x*2-row.tx
                 IssueMove({row.enemy},{x,25,row.tz})
                 mark('cross',row.target,x,25,row.tz)`:''}
@@ -271,8 +278,8 @@ ${rows.join('\n')}
         ${ground?`if t==${ground.order} then
             local row=rows[1]
             row.actor:SetFireState('2')
-            mark('attack',row.id,row.target)
-            IssueAttack({row.actor},row.enemy)
+            ${strike?.auto?"mark('automatic',row.id,row.target)":`mark('attack',row.id,row.target)
+            IssueAttack({row.actor},row.enemy)`}
         end
         `:''}local check=${health.map(t=>'t=='+t).join(' or ')}
         for _,row in ipairs(rows) do
@@ -284,7 +291,7 @@ ${rows.join('\n')}
                     mark('health',row.id,row.target,u:GetHealth(),u.Dead and true or false,false)
                 end
             end${probe?`
-            if t==5 or t==${start-1} or check${revisit?' or (t>=90 and t<=132)':''} then pose(row,'sample',0) end`:''}${revisit?`
+${strike?flightObserver+'\n':''}            if t==5 or t==${start-1} or check${revisit?' or (t>=90 and t<=132)':''} then ${strike?'if not row.actor:BeenDestroyed() then pose(row,\'sample\',0) end':"pose(row,'sample',0)"} end`:''}${revisit?`
             if t==100 then
                 if row.enemy:BeenDestroyed() or row.enemy.Dead then
                     mark('return',row.target,'lost',row.tx,25,row.tz)

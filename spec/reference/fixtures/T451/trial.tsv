@@ -1,0 +1,8 @@
+id	unit	selected	label	samples	airborne	firstMoved	lost	outerCalls	selectedCalls	births	proved	intended	inner	outerOnly	otherTarget	unknownTarget	ambiguousOrdinal	otherCalls	outlets	firstShot	lastShot	birthAtMuzzle	zeroBirthVelocity	firstHealthChange	firstGone
+fire-strike-sea-uaa0204-p	uaa0204	1	Bomb	394	394	12	-	20	20	20	20	20	20	0	0	0	20	0	Torpedo	15	371	20	20	60	-
+fire-strike-sea-uaa0310-p	uaa0310	6	DepthCharge01	394	394	-	-	10	10	10	10	10	10	0	0	0	0	0	Harmonic_Muzzle01	23	383	10	10	100	-
+fire-strike-sea-uaa0310-p	uaa0310	7	DepthCharge02	394	394	-	-	10	10	10	10	10	10	0	0	0	0	0	Harmonic_Muzzle02	23	383	10	10	100	-
+fire-strike-sea-uea0204-p	uea0204	1	Torpedo	394	394	12	-	16	16	16	16	16	16	0	0	0	16	0	Projectile	15	398	16	16	60	-
+fire-strike-sea-ura0204-p	ura0204	1	Bomb	394	394	12	-	20	20	20	20	20	20	0	0	0	0	0	TorpedoL,TorpedoR	15	376	20	20	60	-
+fire-strike-sea-xaa0306-p	xaa0306	1	Bomb	394	264	12	-	6	6	6	6	6	6	0	0	0	0	0	Torpedo_Muzzle	15	20	6	6	80	100
+fire-strike-sea-xsa0204-p	xsa0204	1	Bomb	394	394	12	-	8	8	8	8	8	8	0	0	0	8	0	Torpedo	15	351	8	8	60	-

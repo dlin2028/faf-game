@@ -1,0 +1,12 @@
+id	weapon	label	rack	muzzle	selector	path	launches	births	innerTarget	outerTargetOnly	airborne	muzzleForwardMatches	zeroBirthVelocity	launchTicks
+fire-strike-uea0103-p	1	Bomb	1	1	Projectile	0>3	12	12	3	9	12	12	12	37,39,41,43,148,150,152,154,274,276,278,280
+fire-strike-ura0103-p	1	Bomb	1	1	Muzzle_L03	0>8	3	3	3	0	3	3	3	37,170,288
+fire-strike-ura0103-p	1	Bomb	1	2	Muzzle_R03	0>4	3	3	3	0	3	3	3	39,172,290
+fire-strike-ura0103-p	1	Bomb	1	3	Muzzle_L02	0>7	3	3	3	0	3	3	3	41,174,292
+fire-strike-ura0103-p	1	Bomb	1	4	Muzzle_R02	0>3	3	3	3	0	3	3	3	43,176,294
+fire-strike-ura0103-p	1	Bomb	1	5	Muzzle_L01	0>6	3	3	3	0	3	3	3	45,178,296
+fire-strike-ura0103-p	1	Bomb	1	6	Muzzle_R01	0>2	3	3	3	0	3	3	3	47,180,298
+fire-strike-dea0202-p	3	Bomb	1	1	Rear_Bomb	0>6	21	21	3	18	21	0	21	32,35,38,41,44,47,50,156,159,162,165,168,171,174,298,301,304,307,310,313,316
+fire-strike-dea0202-p	3	Bomb	1	2	Left_Wing_Bomb	0>2>8>10	21	21	0	21	21	0	21	33,36,39,42,45,48,51,157,160,163,166,169,172,175,299,302,305,308,311,314,317
+fire-strike-dea0202-p	3	Bomb	1	3	Right_Wing_Bomb	0>1>7>9	18	18	0	18	18	0	18	34,37,40,43,46,49,158,161,164,167,170,173,300,303,306,309,312,315
+fire-strike-uaa0304-p	2	Bomb	1	1	Muzzle	0>1	2	2	2	0	2	2	2	19,138

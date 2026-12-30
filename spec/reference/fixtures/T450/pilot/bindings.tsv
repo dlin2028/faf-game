@@ -1,0 +1,12 @@
+id	event0	entity	actualCount	index	declaredLabel	runtimeLabel	releaseMethod	createMethod	status	launches
+fire-strike-uea0103-p	3	2	1	1	Bomb	Bomb	true	true	bound	12
+fire-strike-uea0103-p	5	2	1	2	DeathImpact	-	-	-	unbound	0
+fire-strike-ura0103-p	3	2	1	1	Bomb	Bomb	true	true	bound	18
+fire-strike-ura0103-p	5	2	1	2	DeathImpact	-	-	-	unbound	0
+fire-strike-dea0202-p	3	2	3	1	LeftBeam	LeftBeam	true	true	bound	0
+fire-strike-dea0202-p	5	2	3	2	RightBeam	RightBeam	true	true	bound	0
+fire-strike-dea0202-p	7	2	3	3	Bomb	Bomb	true	true	bound	60
+fire-strike-dea0202-p	9	2	3	4	DeathImpact	-	-	-	unbound	0
+fire-strike-uaa0304-p	3	2	2	1	-		false	true	bound	0
+fire-strike-uaa0304-p	5	2	2	2	Bomb	Bomb	true	true	bound	2
+fire-strike-uaa0304-p	7	2	2	3	DeathImpact	-	-	-	unbound	0

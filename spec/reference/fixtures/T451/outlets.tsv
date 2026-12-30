@@ -1,0 +1,9 @@
+id	weapon	label	rack	muzzle	selector	path	launches	births	innerTarget	outerTargetOnly	airborne	muzzleForwardMatches	zeroBirthVelocity	launchTicks
+fire-strike-sea-uaa0204-p	1	Bomb	1	1,2	Torpedo	0>1	20	20	20	0	20	0	20	15,17,19,21,23,115,117,119,121,123,243,245,247,249,251,363,365,367,369,371
+fire-strike-sea-uaa0310-p	6	DepthCharge01	1	1	Harmonic_Muzzle01	0>16	10	10	10	0	10	0	10	23,63,103,143,183,223,263,303,343,383
+fire-strike-sea-uaa0310-p	7	DepthCharge02	1	1	Harmonic_Muzzle02	0>17	10	10	10	0	10	0	10	23,63,103,143,183,223,263,303,343,383
+fire-strike-sea-uea0204-p	1	Torpedo	1	1,2	Projectile	0>5	16	16	16	0	16	0	16	15,17,19,21,23,137,139,141,143,145,256,258,260,262,264,398
+fire-strike-sea-ura0204-p	1	Bomb	1	1	TorpedoL	0>3	12	12	12	0	12	0	12	15,19,23,115,119,123,234,238,242,368,372,376
+fire-strike-sea-ura0204-p	1	Bomb	1	2	TorpedoR	0>2	8	8	8	0	8	0	8	17,21,117,121,236,240,370,374
+fire-strike-sea-xaa0306-p	1	Bomb	1	1	Torpedo_Muzzle	0>1	6	6	6	0	6	0	6	15,16,17,18,19,20
+fire-strike-sea-xsa0204-p	1	Bomb	1	1,2	Torpedo	0>5	8	8	8	0	8	0	8	15,16,115,116,230,231,350,351

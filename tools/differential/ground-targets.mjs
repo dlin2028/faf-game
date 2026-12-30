@@ -34,13 +34,17 @@ export function groundTarget(options) {
     assert.equal(options.actors.length,1)
   }
   const [,,enemy,approach]=id.split('-')
+  return targetRoute(enemy,approaches[approach].order)
+}
+
+export function targetRoute(enemy,order){
   controls??=Map.groupBy(read('controls'),r=>r.key)
   roster??=read('roster')
   const {model,scaleBits,count}=roster.find(r=>r.id===enemy)
   const rows=controls.get(enemy)
   assert.equal(rows.length,+count)
   const slots=rows.filter(r=>r.roles.split(',').includes('target')).map(r=>+r.slot)
-  assert.deepEqual(slots,targets[enemy])
+  assert.deepEqual(slots,enemy==='uab0103'?[6,13,33,54]:targets[enemy])
   const path=new Set()
   for(const slot of slots) {
     for(let n=slot;n>=0;n=+rows[n].parent) {
@@ -51,7 +55,7 @@ export function groundTarget(options) {
     }
   }
   const route=[...path].sort((a,b)=>a-b)
-  return {enemy,model,scaleBits,slots,route,order:approaches[approach].order}
+  return {enemy,model,scaleBits,slots,route,order}
 }
 
 // Observe the weapon separately from the target. A position sample by itself

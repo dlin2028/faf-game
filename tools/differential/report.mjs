@@ -94,6 +94,7 @@ export function activation(row,neutral=false) {
       for (const slot of job.route) add(job.rider,'attachment','point','slot '+slot,events.points[job.rider+'/'+slot])
     }
   } else if (job.kind==='fire') {
+    if(job.strike&&job.probe&&!neutral)return items
     for (const a of events.fire) {
       if(job.nanite==='issue') {
         const installed=a.upgrades.find(r=>r.tick===job.start-1)?.installed
@@ -104,6 +105,11 @@ export function activation(row,neutral=false) {
       const hp=a.events.health
       add(job.enemy,'damage','health','target '+a.target+' opposite '+a.id,a.damaged || hp.different ? hp : null)
       if (!job.probe) continue
+      if(job.strike){
+        const {reference,candidate}=events.ground
+        if(reference.strike.flight.firstMoved&&candidate?.strike.flight.firstMoved)
+          add(a.id,'movement','flight','actual airborne displacement during attack',a.events.flight)
+      }
       if(job.ground)for(const slot of job.ground.route)
         add(job.enemy,'attachment','point','target slot '+slot+' at launch',events.points[job.enemy+'/'+slot]??null)
       for (const slot of job.actors[a.index].route)
@@ -281,7 +287,7 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if (['plant','ferry'].includes(probe.job.kind) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.strike||['plant','ferry'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
         !clean.events.different && Object.entries(probe.events.byStage)
