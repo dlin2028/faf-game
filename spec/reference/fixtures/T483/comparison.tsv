@@ -1,0 +1,5 @@
+through	jobs	probes	withPrior	new	priorLive	priorOrdered	priorStrict	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorViewsUnequal	priorEntriesUnequal	priorEventsUnequal	priorPointsUnequal	statesUnequal	checksUnequal	viewsUnequal	entriesUnequal	eventsUnequal	pointsUnequal	states	checks	entries	missingReports
+T477	1418	709	1418	0	1418	1418	29	1418	1418	19	0	0	0	0	0	0	0	0	0	0	0	0	645438	14192	8475376	6
+T481-coastal	36	18	36	0	36	36	6	36	36	3	0	0	0	0	0	0	0	0	0	0	0	0	7236	180	95752	1
+T481-yards	8	4	8	0	8	6	0	8	8	0	0	0	0	0	574	574	0	0	0	0	0	0	2808	64	61040	0
+all	1462	731	1462	0	1462	1460	35	1462	1462	22	0	0	0	0	574	574	0	0	0	0	0	0	655482	14436	8632168	7

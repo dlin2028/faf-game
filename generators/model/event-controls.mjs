@@ -2,7 +2,7 @@
 // ordinary action clock, signed sample decoder and generated model.
 const fixtures = new URL('../../spec/reference/fixtures/',import.meta.url)
 
-export function measuredEventPaths(table,files,numeric,expected) {
+export function measuredEventPaths(table,files,numeric,expected,{ordered=false}={}) {
   const roster = new Map(table('roster').map(r=>[r.id,r]))
   const local = Map.groupBy(table('controls'),r=>r.key)
   const actions = new Map(table('actions').map(r=>[r.group,r]))
@@ -13,7 +13,12 @@ export function measuredEventPaths(table,files,numeric,expected) {
     if (!group || (r.group && r.group!==group) || (r.id && r.id!==actions.get(group).id))
       throw Error('Unknown event source '+r.clip)
     return {...r,group,id:actions.get(group).id}
-  }).sort((a,b)=>+a.group- +b.group || +a.slot- +b.slot)
+  })
+  const order=(a,b)=>+a.group- +b.group || +a.slot- +b.slot
+  if (ordered) {
+    if (inputs.some((r,i)=>i>0 && order(inputs[i-1],r)>=0))
+      throw Error('Unexpected event channel order')
+  } else inputs.sort(order)
   const sources = new Map()
   const bindings = []
   for (const r of inputs) {

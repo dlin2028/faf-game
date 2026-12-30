@@ -26,6 +26,18 @@ export function deathAndTargetInputs(table) {
   return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
 }
 
+// T481. The other release points inherit these controls from their parents.
+export function yardInputs(table) {
+  const path='T479/reference/products/minimal-'
+  const names=new Map([
+    ['91/1','Lug1'],['91/2','Lug2'],['91/4','Lug4'],
+    ['169/4','Lug4'],['169/6','Lug6']
+  ])
+  const expected=new Map([['91',[1,2,4]],['169',[4,5,6]]])
+  const plan=measuredEventPaths(table,[path],names,expected,{ordered:true})
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 // T465, T467, T469–476. The positive loads select complete measured
 // channels, including active controls whose samples equal their rest.
 export function landActionInputs(table) {
