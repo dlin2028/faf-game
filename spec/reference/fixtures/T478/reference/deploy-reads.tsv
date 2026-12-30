@@ -1,0 +1,5 @@
+case	provider	path	reads
+fire-coast-east-xrb2308-a	units.scd	/units/xrb2308/xrb2308_lod0.scm	1
+fire-coast-east-xrb2308-a	units.nx2	/units/xrb2308/xrb2308_aopen.sca	1
+fire-coast-east-xrb2308-a	projectiles.nx2	/projectiles/sinker/sinker_lod0.scm	1
+fire-coast-east-xrb2308-a	projectiles.scd	/projectiles/cankriltorpedo01/cankriltorpedo01_lod0.scm	1

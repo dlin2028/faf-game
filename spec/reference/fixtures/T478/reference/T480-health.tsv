@@ -1,0 +1,11 @@
+id	tick	target	initial	observed	dead	gone	belowInitial
+xrb2309-east	21	1048577	3700	3700	false	false	0
+xrb2309-east	50	1048577	3700	3700	false	false	0
+xrb2309-east	100	1048577	3700	2200	false	false	1
+xrb2309-east	150	1048577	3700	400	false	false	1
+xrb2309-east	198	1048577	3700	-	true	true	-
+xrb2309-west	21	1048577	3700	3700	false	false	0
+xrb2309-west	50	1048577	3700	3700	false	false	0
+xrb2309-west	100	1048577	3700	3550	false	false	1
+xrb2309-west	150	1048577	3700	1650	false	false	1
+xrb2309-west	198	1048577	3700	0	true	false	1

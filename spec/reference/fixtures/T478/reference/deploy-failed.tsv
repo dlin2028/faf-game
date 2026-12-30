@@ -1,0 +1,2 @@
+case	scriptSHA256	replaySHA256	spawnTick	original	originalLayer	hp	replacement	firstLive	lastLive	actorEntryCount	discardedOn	attemptedAttack	actualAttack	endMarker	status
+fire-coast-east-xrb2308-a	3293ab92de906114e5af4005e497cd59f7370cd81043bf356a40fed99a1592bc	70798c1b121385f35e3f14e0cddf2e0194cbf4375884313dc258fa544dc8e45a	5	2	Water	9000	3	5	200	196	10	10	0	0	blocked

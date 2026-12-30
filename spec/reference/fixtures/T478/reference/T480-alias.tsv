@@ -1,0 +1,9 @@
+unit	weapon	role	type	selector	inventorySlot	actualSlot	parent
+xrb2308	1	Yaw	name	Turret	1	1	0
+xrb2308	1	Pitch	name	Turret_Barrel	5	5	1
+xrb2308	1	Muzzle	name	Turret_Muzzle_03	10	10	5
+xrb2308	1	Rack1	name	Turret_Barrel	5	5	1
+xrb2309	1	Yaw	name	Turret	?	1	0
+xrb2309	1	Pitch	name	Turret_Barrel	?	5	1
+xrb2309	1	Muzzle	name	Turret_Muzzle_03	?	10	5
+xrb2309	1	Rack1	name	Turret_Barrel	?	5	1

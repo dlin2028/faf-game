@@ -1,0 +1,17 @@
+family	id	calls	observedTargets	pointRows	restExact	aimMatches	at6	at13	at33	at54
+coastal	uab2109	10	10	90	90	10	0	0	10	0
+coastal	uab2205	20	20	180	180	20	0	0	20	0
+coastal	ueb2109	10	10	90	90	10	0	0	10	0
+coastal	ueb2205	20	20	180	180	20	0	0	20	0
+coastal	urb2109	14	14	126	126	14	0	0	14	0
+coastal	urb2205	15	15	135	135	15	0	0	15	0
+coastal	xsb2109	15	15	135	135	15	0	0	15	0
+coastal	xsb2205	15	15	135	135	15	0	0	15	0
+coastalTurn	uab2109	8	8	72	72	8	0	8	0	0
+coastalTurn	uab2205	16	16	144	144	16	0	16	0	0
+coastalTurn	ueb2109	8	8	72	72	8	0	8	0	0
+coastalTurn	ueb2205	16	16	144	144	16	0	16	0	0
+coastalTurn	urb2109	12	12	108	108	12	0	12	0	0
+coastalTurn	urb2205	12	12	108	108	12	0	12	0	0
+coastalTurn	xsb2109	12	12	108	108	12	0	12	0	0
+coastalTurn	xsb2205	12	12	108	108	12	0	12	0	0

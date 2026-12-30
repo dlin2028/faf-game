@@ -1,12 +1,14 @@
 import assert from 'node:assert/strict'
 import { sha256 } from '../files.mjs'
-import { planIndustry, slotCounts } from './industry-plan.mjs'
+import { planIndustry, planYards, slotCounts } from './industry-plan.mjs'
 
 const {batches}=planIndustry()
+const yards=planYards()
 const pilot=new Set(['flat-1','beach-1','held'])
-const paired=batches.flatMap(({batch,field})=>[false,true].map(probe=>({
+const pairs=groups=>groups.flatMap(({batch,field})=>[false,true].map(probe=>({
   id:'industry-'+batch+'-'+(probe?'p':'a'),kind:'industry',batch,field,probe,
 })))
+const paired=pairs(batches)
 function isolate({batch,field},only,short){
   return [false,true].map(probe=>({
     id:'industry-'+batch+'-'+only+'-'+(short?'short-':'')+(probe?'p':'a'),
@@ -18,6 +20,7 @@ export const industryFamilies={
   industryPilot:paired.filter(o=>pilot.has(o.batch)),
   industryRest:paired.filter(o=>!pilot.has(o.batch)),
   industrySingle:batches[0].routes.flatMap(r=>isolate(batches[0],r.source,true)),
+  industryYards:pairs(yards),
 }
 
 export function reduceIndustry({job},source){
@@ -28,25 +31,28 @@ export function reduceIndustry({job},source){
 }
 
 export function industry({batch,field,probe,only,short}) {
-  const group=batches.find(g=>g.batch===batch)
+  const group=batches.find(g=>g.batch===batch)??yards.find(g=>g.batch===batch)
   assert(group && group.field===field && typeof probe==='boolean','unknown industry plan')
-  const {routes,held=false}=group
-  const sites=routes.map(({source,target,mechanic},i)=>({
-    source,target,mechanic,x:52+48*i,role:['steady','pause','pause',held?'held':'retry'][i],
+  const {routes,held=false,hqs=0}=group
+  let sites=routes.map(({source,target,mechanic,role},i)=>({
+    source,target,mechanic,x:52+48*i,role:role??['steady','pause','pause',held?'held':'retry'][i],
   }))
-  const [y,z,layer]=field==='flat'?[16,104,'Land']:[12,192,'Water']
-  const orders=[[12,1,'factory'],[12,2,'factory'],[12,3,'upgrade'],[12,4,'upgrade'],
-    [30,2,'pause'],[30,3,'pause'],[30,4,'pause'],[45,2,'resume'],[45,3,'resume']]
-  if(!held)orders.push([45,4,'clear'],[76,4,'upgrade'])
-  const cap=200+50*Math.ceil(Math.max(...routes.map(r=>r.ticks))/50)
-  const plan={kind:'industry',batch,field,probe,sites,y,z,layer,orders,cap,slots:slotCounts(sites)}
   if(only!==undefined){
     const i=sites.findIndex(s=>s.source===only)
-    assert(i>=0 && typeof short==='boolean','unknown isolated source')
-    const selected=[sites[i]]
-    Object.assign(plan,{only,short,sites:selected,slots:slotCounts(selected),cap:short?100:cap,
-      orders:orders.filter(([,n])=>n===i+1).map(([t,,op])=>[t,1,op])})
+    assert(i>=0 && typeof short==='boolean' && !(hqs && short),'unknown isolated source')
+    sites=sites.filter((_,n)=>n===i || (i>=hqs && n<hqs))
   }else assert.equal(short,undefined)
+  const [y,z,layer]=field==='flat'?[16,104,'Land']:[12,192,'Water']
+  const orders=sites.flatMap(({mechanic,role},i)=>{
+    const n=i+1,actions=[[12,n,mechanic]]
+    if(role!=='steady')actions.push([30,n,'pause'])
+    if(role==='pause')actions.push([45,n,'resume'])
+    if(role==='retry')actions.push([45,n,'clear'],[76,n,mechanic])
+    return actions
+  }).sort(([a],[b])=>a-b)
+  const cap=short?100:200+50*Math.ceil(Math.max(...routes.map(r=>r.ticks))/50)
+  const plan={kind:'industry',batch,field,probe,sites,y,z,layer,orders,cap,slots:slotCounts(sites)}
+  if(only!==undefined)Object.assign(plan,{only,short})
   return {plan,script:script(plan)}
 }
 

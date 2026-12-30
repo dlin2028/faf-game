@@ -1,0 +1,7 @@
+case	sample	mutation	from	to	controlCalls	result
+fire-coast-east-uab2109-p	marker	wrong-source-layer	Water	Land	10	rejected
+fire-coast-east-uab2109-p	marker	late-attack	10	11	10	rejected
+fire-coast-east-uab2109-p	marker	unknown-selector	Turret_Muzzle	not_an_exit	10	rejected
+fire-coast-east-uab2109-p	input	substitute-field	beach	flat	10	rejected
+fire-coast-east-uab2109-p	input	substitute-start	8	9	10	rejected
+fire-coast-east-uab2109-p	input	substitute-heading	90	91	10	rejected

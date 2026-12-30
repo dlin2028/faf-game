@@ -1,0 +1,4 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/xrb2308/xrb2308_lod0.scm	/units/xrb2308/xrb2308_aopen.sca	2	0	3d8f5c29	c122583e 40b90340 40d29d9c 3ef051be b3d3c6cb 3f620c44 33d3c6cb	B01	outsideExits	94dcffc4827551cab8b1e26bafffedabd4a513cc96daf1a1489b75d603b1c9ca
+/units/xrb2308/xrb2308_lod0.scm	/units/xrb2308/xrb2308_aopen.sca	3	0	3d8f5c29	3e35e6b2 40b9033e c16e2088 3f7fffe9 b33b9259 bad71a83 2e9d9b63	B03	outsideExits	e8572eb832bd2f197e52c786163a04f85e33512c31b0be29cb7773e00285e087
+/units/xrb2308/xrb2308_lod0.scm	/units/xrb2308/xrb2308_aopen.sca	4	0	3d8f5c29	4131c318 40b90343 40dc3d6b 3efcfec5 341f507a bf5e902b b27374d6	B02	outsideExits	b96cd5a300b0fbdc1b3a2cf2fa99b5781e34b15a57a6d38c8686ad2f635f84c6

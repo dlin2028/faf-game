@@ -6,6 +6,7 @@ export const fireFields={
   ...strikeFields,
   spawn:'entity id army x y z w qx qy qz fire health',
   health:'entity target health dead gone',
+  handoff:'source entity id owner x y z layer health','weapon-layer':'serial entity layer',
   runtime:'entity count',bind:'entity index count bound',unbound:'entity index',
   automatic:'entity target',layer:'entity actual',attack:'entity target','aim-pos':'serial x y z',victim:'serial target count',
   launch:'serial entity index kind selector argc target',
@@ -17,7 +18,7 @@ export const fireFields={
   missing:'entity phase serial slot',
   birth:'serial projectile x y z w qx qy qz vx vy vz','no-shot':'serial'
 }
-export const fireProbes=Object.keys(fireFields).filter(k=>!['spawn','health','cross','return','fund','task','upgrade','attack','automatic','layer'].includes(k))
+export const fireProbes=Object.keys(fireFields).filter(k=>!['spawn','handoff','health','cross','return','fund','task','upgrade','attack','automatic','layer'].includes(k))
 const finite=values=>assert(values.every(v=>v.trim() && Number.isFinite(+v)),'nonfinite fire sample')
 const integer=v=>assert.match(v,/^\d+$/)
 const bool=v=>assert(['true','false'].includes(v))
@@ -70,22 +71,41 @@ export function inspectFire(job,rows) {
     finite(values)
     const hp=+values.pop(), angle=heading*Math.PI/360
     const air=(job.air&&army===2)||(job.strike&&id===actors[0].id)
-    const elevation=air?25:job.strike?.water&&army===2?12:16
+    const afloat=job.coastal ? id!==job.power : job.strike?.water && army===2
+    const elevation=air?25:afloat?12:16
     assert.deepEqual(values.map(Number),[x,elevation,z,Math.fround(Math.cos(angle)),0,Math.fround(Math.sin(angle)),0,state])
     assert(hp>0)
     return {entity,hp}
+  }
+  const setup=job.entry?6:5
+  const sea=layer=>{
+    assert(['Water','Sub','Seabed'].includes(layer),'invalid deployment layer')
+    return layer
   }
   spawn(5,job.power,1,24,124,0,1)
   for (const {id,x,z} of job.support??[])spawn(5,id,1,x,z,0,1)
   for(const [index,actor] of actors.entries()) {
     const {id,x,z,heading}=actor
-    const {entity}=spawn(5,id,1,x,z,heading,job.ground?1:2)
+    let {entity}=spawn(5,job.entry??id,1,x,z,heading,job.ground?1:2)
+    if(job.coastal)take(5,'layer',entity,'Water')
+    let handoff
+    if(job.entry){
+      const [next,key,owner,px,py,pz,layer,hp]=take(setup,'handoff',entity)
+      integer(next)
+      finite([px,py,pz,hp])
+      assert(!owners.has(next)&&+hp>0,'invalid replacement')
+      assert.deepEqual([key,owner,+px,+pz],[id,'1',x,z])
+      handoff={source:entity,tick:setup,layer:sea(layer),position:[px,py,pz],hp}
+      owners.set(next,id)
+      entity=next
+    }
     const a={index,id,entity,health:[],damaged:false,samples:probe?0:null,
       mounts:mountsOf(actor,probe),...counts(probe),events:{}}
+    if(handoff)a.handoff=handoff
     byEntity.set(entity,a)
     fire.push(a)
     if(probe && runtimeMounts(job.id)) {
-      const [count]=take(5,'runtime',entity)
+      const [count]=take(setup,'runtime',entity)
       integer(count)
       assert(+count<=rows.length-i,'invalid runtime count')
       a.runtime=+count
@@ -96,14 +116,14 @@ export function inspectFire(job,rows) {
     }
     if(probe) for(const m of a.mounts) {
       if(a.runtime!==undefined && m.index>a.runtime) {
-        take(5,'unbound',entity,m.index)
+        take(setup,'unbound',entity,m.index)
         m.bound=false
         a.unbound.push(m.index)
         observe({entity,input:{weapon:m.index}},group(m,'binding'))
         continue
       }
       strike?.rack(a,m)
-      const [count,bound]=take(5,'bind',entity,m.index)
+      const [count,bound]=take(setup,'bind',entity,m.index)
       integer(count)
       bool(bound)
       assert(+count>0 && (a.count===undefined || a.count===+count))
@@ -165,6 +185,11 @@ export function inspectFire(job,rows) {
     const stage=key=>group(s.events,key)
     const sequence=group(shot,'events')
     observe(info,sequence,stage('launch'),...(aim==='unknown'?[]:[stage('target')]))
+    if(job.entry){
+      const [layer]=take(t,'weapon-layer',serial,entity)
+      shot.sourceLayer=sea(layer)
+      observe(info,sequence,stage('weapon-layer'))
+    }
     strike?.link(t,shot)
     if(job.ground) {
       assert(t>=job.ground.order,'launch before ground attack')
@@ -240,7 +265,7 @@ export function inspectFire(job,rows) {
     take(5,'fund',a.entity,2000,50000)
     a.upgrades=[]
   }
-  for(let t=5;t<cap-1;t++) {
+  for(let t=setup;t<cap-1;t++) {
     launches(t)
     if(job.nanite) {
       const a=fire[0]
@@ -258,10 +283,13 @@ export function inspectFire(job,rows) {
       const {entity,hp}=spawn(t,job.enemy,2,x+dx,z+dz,0,1)
       a.target=entity
       a.initialHealth=hp
-      if(job.strike?.water)take(t,'layer',entity,'Water')
+      if(job.coastal||job.strike?.water)take(t,'layer',entity,'Water')
       if(job.air) take(t,'cross',entity,x-dx,25,z+dz)
     }
-    if(t===job.ground?.order)take(t,job.strike?.auto?'automatic':'attack',fire[0].entity,fire[0].target)
+    if(t===job.ground?.order){
+      if(job.entry)fire[0].handoff.orderLayer=sea(take(t,'layer',fire[0].entity)[0])
+      take(t,job.strike?.auto?'automatic':'attack',fire[0].entity,fire[0].target)
+    }
     const check=job.health.includes(t)
     for(const a of fire) {
       if(check) {
@@ -280,7 +308,7 @@ export function inspectFire(job,rows) {
       }
       const lost=strike&&rows[i]?.marker.startsWith('lost|')
       strike?.motion(a,t,lost)
-      if(probe && !lost && (t===5 || t===start-1 || check || job.revisit && t>=90 && t<=132))pose(t,a,'sample')
+      if(probe && !lost && (t===setup || t===start-1 || check || job.revisit && t>=90 && t<=132))pose(t,a,'sample')
       if(job.revisit && t===100) {
         const {x,z,dx,dz}=actors[a.index]
         a.revisit=a.health.at(-1).dead?'lost':job.revisit

@@ -1,0 +1,17 @@
+pair	stream	ordinaryRows	probeRows	firstDifferentTailRow	identical
+industry-yards-aeon	state.txt	12	14	11	false
+industry-yards-aeon	checks.txt	0	0	-	true
+industry-yards-aeon	views.txt	16	15	12	false
+industry-yards-aeon	entries.txt	303	287	220	false
+industry-yards-cybran	state.txt	14	11	10	false
+industry-yards-cybran	checks.txt	0	0	-	true
+industry-yards-cybran	views.txt	23	11	11	false
+industry-yards-cybran	entries.txt	431	212	204	false
+industry-yards-seraphim	state.txt	16	14	13	false
+industry-yards-seraphim	checks.txt	0	0	-	true
+industry-yards-seraphim	views.txt	17	14	14	false
+industry-yards-seraphim	entries.txt	325	269	257	false
+industry-yards-uef	state.txt	10	16	9	false
+industry-yards-uef	checks.txt	0	0	-	true
+industry-yards-uef	views.txt	10	17	10	false
+industry-yards-uef	entries.txt	213	359	203	false

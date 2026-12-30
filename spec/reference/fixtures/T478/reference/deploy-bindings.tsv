@@ -1,0 +1,3 @@
+id	registeredLayer	model	modelProvider	modelSHA256	scaleBits	modelSlots	clip	clipProvider	clipSHA256	clipTracks	frames	secondsBits	yaw	pitch	exits
+xrb2308	Water	/units/xrb2308/xrb2308_lod0.scm	units.scd	a64d5a0c896c6d90036129cddaa721166cef144e858658c2cc8c115854088494	3d8f5c29	12	/units/xrb2308/xrb2308_aopen.sca	units.nx2	bd57332b4451139e5cc51fa0377f63606142af293ecffd447cec213d0230a019	6	101	40555555	Turret	Turret_Barrel	6,7,10,11,9,8
+xrb2309	?	/units/xrb2308/xrb2308_lod0.scm	units.scd	a64d5a0c896c6d90036129cddaa721166cef144e858658c2cc8c115854088494	3d8f5c29	12	/units/xrb2308/xrb2308_aopen.sca	units.nx2	bd57332b4451139e5cc51fa0377f63606142af293ecffd447cec213d0230a019	6	101	40555555	Turret	Turret_Barrel	6,7,10,11,9,8

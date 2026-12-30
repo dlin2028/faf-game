@@ -1,0 +1,13 @@
+id	weapon	label	class	bound	type	selector	slot	path	rackMuzzle	calls	births	noShot
+xrb2309-east	1	Turret01	Anti Navy	true	string	Turret_Muzzle_01	6	0>1>5>6	1.1	3	3	0
+xrb2309-east	1	Turret01	Anti Navy	true	string	Turret_Muzzle_02	7	0>1>5>7	1.2	3	3	0
+xrb2309-east	1	Turret01	Anti Navy	true	string	Turret_Muzzle_03	10	0>1>5>10	1.3	3	3	0
+xrb2309-east	1	Turret01	Anti Navy	true	string	Turret_Muzzle_04	11	0>1>5>11	1.4	3	3	0
+xrb2309-east	1	Turret01	Anti Navy	true	string	Turret_Muzzle_05	9	0>1>5>9	1.5	3	3	0
+xrb2309-east	1	Turret01	Anti Navy	true	string	Turret_Muzzle_06	8	0>1>5>8	1.6	3	3	0
+xrb2309-west	1	Turret01	Anti Navy	true	string	Turret_Muzzle_01	6	0>1>5>6	1.1	4	4	0
+xrb2309-west	1	Turret01	Anti Navy	true	string	Turret_Muzzle_02	7	0>1>5>7	1.2	4	3	1
+xrb2309-west	1	Turret01	Anti Navy	true	string	Turret_Muzzle_03	10	0>1>5>10	1.3	3	3	0
+xrb2309-west	1	Turret01	Anti Navy	true	string	Turret_Muzzle_04	11	0>1>5>11	1.4	3	3	0
+xrb2309-west	1	Turret01	Anti Navy	true	string	Turret_Muzzle_05	9	0>1>5>9	1.5	3	3	0
+xrb2309-west	1	Turret01	Anti Navy	true	string	Turret_Muzzle_06	8	0>1>5>8	1.6	3	3	0

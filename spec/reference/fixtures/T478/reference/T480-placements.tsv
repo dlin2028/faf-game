@@ -1,0 +1,5 @@
+family	id	requestedDeg	phase	tick	observedBodyXYZ_WXYZ	rootXYZ	rootForward
+coastalDeploy	xrb2309-east	90	sample	6	42a00000 41400000 43400000 3ea1e89d 32237bf3 3f72dcea 338ddebc	42a00000 41400000 43400000	3f19999b 2f028100 bf4cccce
+coastalDeploy	xrb2309-east	90	before	41	42a00000 40ecffff 43400000 3ea1e89d 32237bf2 3f72dce9 338ddebc	42a00000 40ecffff 43400000	3f199999 2f028480 bf4cccc6
+coastalDeploy	xrb2309-west	35	sample	6	43080000 41400000 43400000 3d7e83d6 b3102cc6 bf7f815c b377c66a	43080000 41400000 43400000	bdfe05ec 2f028190 bf7e05ea
+coastalDeploy	xrb2309-west	35	before	70	43080000 40ecffff 43400000 3d7e83d7 b3102cc7 bf7f815d b377c66c	43080000 40ecffff 43400000	bdfe05ec 2f0283b0 bf7e05ea

@@ -1,0 +1,7 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/ual0309/ual0309_lod0.scm	/units/ual0309/ual0309_aopen.sca	1	0	3d8f5c29	3c90205b b5ebaa79 c0926e98 338c68bd b3222168 beffffff bf5db3d8	Lug1	yard-product	e95bb9c6fd41a3f9efb280480f9d04efb15d7ff42a4e51b90550e1d75b132f04
+/units/ual0309/ual0309_lod0.scm	/units/ual0309/ual0309_aopen.sca	2	0	3d8f5c29	c07e30d1 b655d53c 401174f1 3eddb3d6 bf400000 be7ffffc beddb3da	Lug2	yard-product	8eb32aa8400fa1d2f0b4282f3864b80d5417018581b9a23cef77241f479a460b
+/units/ual0309/ual0309_lod0.scm	/units/ual0309/ual0309_aopen.sca	4	0	3d8f5c29	be0ed79c bee6393b 3da4efc8 3f3504f3 bf3504f3 b210dd0c 3210dd0d	Lug4	yard-product	ffd7c45e10af9b1e3594a7d5b542158410e2642f459289c9b0ffe36c1430f9d7
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_awheels.sca	4	3	3dcccccd	b372e59a 40664fce 3fdca694 3f800000 b3a22168 a76dcc6b b33bbd2c	Lug4	yard-product	e46e2559319602d1e7173d54f9c62dd0a84019533ca886a9b8bff5daccf176a2
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_awheels.sca	5	4	3dcccccd	b419ea76 bf1ee45c 402975e4 3f800000 00000000 00000000 b33bbd2f	Turret_Barrel	yard-product	b177382d30d50a3a5bf6e29ecbfb69a3a57fabd6d716262c99bbdfdebcfdcb9f
+/units/uel0309/uel0309_lod0.scm	/units/uel0309/uel0309_awheels.sca	6	5	3dcccccd	b542716e 401b1c2a 3fc7a67b 3f800000 b3ffffff a8c38f11 1d438f10	Lug6	yard-product	4d6fc5eab0b9972d3b410a18c84d4abc24e4806c610fbc259c9f0c26bdb9ff8e

@@ -22,6 +22,7 @@ import { industry, industryFamilies } from './industry.mjs'
 import { barrier, barrierFamilies } from './barrier.mjs'
 import { arms, armsCases } from './arms.mjs'
 import { airTargets, airUpgrade, airReturn } from './air-targets.mjs'
+import { coastalFamilies } from './coastal.mjs'
 import { strikeFamilies } from './strike.mjs'
 import { groundFamilies } from './ground-targets.mjs'
 import { fire, fireCases } from './fire.mjs'
@@ -62,7 +63,7 @@ generators.dive=dive
 generators.aim=aim
 generators.charge=charge
 families.charge=chargeCases
-Object.assign(families,strikeFamilies,plantFamilies,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,ferryFamilies,aimFamilies,groundFamilies)
+Object.assign(families,coastalFamilies,strikeFamilies,plantFamilies,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,ferryFamilies,aimFamilies,groundFamilies)
 
 export function familyCases(name) {
   if (name==='airTargets' || name==='airPilot' || name==='airRest') {

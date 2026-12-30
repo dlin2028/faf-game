@@ -1,0 +1,19 @@
+id	weapon	label	class	bound	type	selector	slot	path	rackMuzzle	calls	births	noShot
+uab2109	1	Turret01	Anti Navy	true	string	Turret_Muzzle	3	0>1>2>3	1.1	8	8	0
+uab2205	1	Turret01	Anti Navy	true	string	Turret_Muzzle_01	3	0>1>2>3	1.1	4	4	0
+uab2205	1	Turret01	Anti Navy	true	string	Turret_Muzzle_02	4	0>1>2>4	1.2	4	4	0
+uab2205	1	Turret01	Anti Navy	true	string	Turret_Muzzle_03	5	0>1>2>5	1.3	4	4	0
+uab2205	1	Turret01	Anti Navy	true	string	Turret_Muzzle_04	6	0>1>2>6	1.4	4	4	0
+ueb2109	1	Turret01	Anti Navy	true	string	Turret_Muzzle	2	0>1>2	1.1	8	8	0
+ueb2205	1	Torpedo	Anti Navy	true	string	Turret_Muzzle01	5	0>1>5	1.1	4	4	0
+ueb2205	1	Torpedo	Anti Navy	true	string	Turret_Muzzle03	4	0>1>4	1.2	4	4	0
+ueb2205	1	Torpedo	Anti Navy	true	string	Turret_Muzzle02	3	0>1>3	1.3	4	4	0
+ueb2205	1	Torpedo	Anti Navy	true	string	Turret_Muzzle04	2	0>1>2	1.4	4	4	0
+urb2109	1	Turret01	Anti Navy	true	string	Turret_Muzzle	2	0>1>2	1.1	12	12	0
+urb2205	1	Turret01	Anti Navy	true	string	Turret_Muzzle	2	0>1>2	1.1	12	12	0
+xsb2109	1	Turret01	Anti Navy	true	string	Muzzle01	1	0>1	1.1	6	6	0
+xsb2109	1	Turret01	Anti Navy	true	string	Muzzle02	2	0>2	2.1	6	6	0
+xsb2205	1	TorpedoTurrets	Anti Navy	true	string	Muzzle01	4	0>3>4	1.1	4	4	0
+xsb2205	1	TorpedoTurrets	Anti Navy	true	string	Muzzle02	6	0>3>6	1.2	4	4	0
+xsb2205	1	TorpedoTurrets	Anti Navy	true	string	Muzzle03	5	0>3>5	1.3	4	4	0
+xsb2205	2	AjelluTorpedoDefense	Defense	true	string	Muzzle04	2	0>1>2	1.1	0	0	0

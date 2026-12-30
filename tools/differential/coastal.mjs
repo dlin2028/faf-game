@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict'
+import { table } from './tables.mjs'
+import { targetRoute } from './ground-targets.mjs'
+
+const fixture=name=>table(new URL('../../spec/reference/fixtures/'+name+'.tsv',import.meta.url))
+const prior=new Map(fixture('T466/operations').map(r=>[r.id,r]))
+const weapons=new Map(fixture('T306/weapons').filter(w=>w.index0==='0').map(w=>[w.id,w]))
+const sources=fixture('T306/capabilities').filter(r=>{
+  const op=prior.get(r.id),w=weapons.get(r.id)
+  return r.variant==='base' && r.layer==='Water' && r.motion==='RULEUMT_None'
+    && op.matched==='-' && op.different==='-' && w?.category==='Anti Navy'
+    && w.hasProjectile==='1' && w.manual==='0'
+}).map(r=>r.id).sort()
+assert.equal(sources.length,9)
+
+function approach(name,x,heading,start){
+  return sources.flatMap(id=>[false,true].map(probe=>({
+    id:'fire-coast-'+name+'-'+id+'-'+(probe?'p':'a'),
+    kind:'fire',field:'beach',probe,start,cap:200,health:[21,50,100,150,198],
+    actors:[{id,x,z:192,dx:104-x,dz:0,heading}],
+  })))
+}
+
+const east=approach('east',80,90,8),west=approach('west',136,35,19)
+const fixed=r=>r.actors[0].id!=='xrb2308'
+const discarded=[...east,...west].filter(r=>!fixed(r))
+export const coastalFamilies={
+  coastal:east.filter(fixed),
+  coastalTurn:west.filter(fixed),
+  coastalDiscarded:discarded,
+  coastalDeploy:discarded.map(r=>({
+    ...r,id:r.id.replace('xrb2308','xrb2309'),actors:[{...r.actors[0],id:'xrb2309'}],
+  })),
+}
+
+export function coastalPlan(options){
+  if(!options.id?.startsWith('fire-coast-')){
+    assert.equal(options.coastal,undefined)
+    assert.equal(options.entry,undefined)
+    return
+  }
+  const {id,actors,probe,kind,field,start,cap,health}=options
+  const expected=Object.values(coastalFamilies).flat().find(r=>r.id===id)
+  assert(expected,'unknown coastal emplacement')
+  assert.equal(actors.length,1)
+  if(options.ground){
+    const {id:key,x,z,dx,dz,heading}=actors[0]
+    assert.deepEqual({id,actors:[{id:key,x,z,dx,dz,heading}],probe,kind,field,start,cap,health},expected)
+  }else assert.deepEqual(options,expected)
+  const entry=actors[0].id==='xrb2309'?{entry:'xrb2308'}:{}
+  return {coastal:true,...entry,ground:targetRoute('uab0103',start===8?10:37)}
+}
+
+// The original entity has no lifetime guarantee beyond the spawn tick.
+export const followDeployment=`
+        local previous=row.id
+        row.actor=nil
+        WaitTicks(1)
+        for _,unit in ipairs(GetArmyBrain(1):GetListOfUnits(categories.ALLUNITS,false,false)) do
+            if not unit:BeenDestroyed() and unit:GetUnitId()==row.key then
+                local x,y,z=unit:GetPositionXYZ()
+                if x==row.x and z==row.z then
+                    assert(not row.actor,'ambiguous deployment')
+                    row.actor=unit
+                end
+            end
+        end
+        assert(row.actor,'missing deployment')
+        row.id=row.actor:GetEntityId()
+        row.actor:SetFireState('1')
+        local x,y,z=row.actor:GetPositionXYZ()
+        mark('handoff',previous,row.id,row.actor:GetUnitId(),row.actor:GetArmy(),x,y,z,row.actor:GetCurrentLayer(),row.actor:GetHealth())`

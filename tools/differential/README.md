@@ -415,3 +415,27 @@ and the status `new` for all three metrics. Its `after` fields
 contain the actual results. Exclude these trials from both sides
 when comparing editions. Use the newly measured installation as
 the baseline for the next sweep.
+
+## Coastal firing and shipyard release
+
+Generate the 44 [T478–481 recordings](../../spec/reference/fixtures/T481/README.md)
+in four families. Use the reference and candidate commands above
+with fresh directories for each family. Keep the reference captures
+private. To compare with the first installed results use sim-103
+and its [manifest digest](../../spec/reproduction/sim-103.md).
+
+```powershell
+$tool = 'tools/differential/main.mjs'
+foreach ($family in 'coastal','coastalTurn','coastalDeploy','industryYards') {
+    node $tool plan --family $family --out "C:/lab/$family-cases"
+}
+node --test tests/differential-coastal.test.mjs tests/differential-yards.test.mjs tests/coastal-yard-ledger.test.mjs
+```
+
+`coastal` and `coastalTurn` test eight stationary weapons from
+opposite sides. `coastalDeploy` verifies the submerged replacement
+at tick 6 before targeting it with orders. `coastalDiscarded`
+preserves the blocked direct approach for diagnosis. Exclude
+that family from firing totals. [Shipyard release](YARDS.md)
+checks construction, interruption, resumption and product motion.
+Keep per-slot discrepancies separate from changes to live state.

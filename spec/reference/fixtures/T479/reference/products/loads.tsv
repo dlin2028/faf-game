@@ -1,0 +1,4 @@
+id	group	frames	secondsBits	role	readsPerArm	inactiveWorkSamples	absentClockSamples	sim103ActionSHA256
+ual0309	91	51	3fd55555	AnimationBuild	1	110	110	5e3ff33c819f37fda7cc23d9c0432b8721afca2747a04d9356cf35441b373750
+uel0309	168	61	40000000	AnimationBuild	1	112	112	869d3277d0f1fb9eac64dcc55cd713a00c96892a87a6eed4a4e4c476cf34e899
+uel0309	169	51	3fd55555	AnimationWater	1	112	112	7f1aeef849a3fd850c44fe0fd2f7b69c3984dea0527aca27fb9e9d0cb82ce1db

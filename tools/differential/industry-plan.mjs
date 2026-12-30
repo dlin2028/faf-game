@@ -103,6 +103,41 @@ export function planIndustry(rows=table('reference/fixtures/T376/screen')) {
   return {batches,decisions}
 }
 
+// T479. Keep HQs active while support yards build their own tier.
+export function planYards() {
+  const has=(r,tag)=>r.categories.split(',').includes(tag)
+  const sources=[...caps.values()].filter(s=>s.variant==='base' && s.layer==='Water' &&
+    +s.buildRate>0 && ['TECH2','TECH3'].includes(s.tech) &&
+    ['STRUCTURE','FACTORY','NAVAL'].every(tag=>has(s,tag)))
+  assert.equal(sources.length,16)
+  return ['AEON','CYBRAN','SERAPHIM','UEF'].map(faction=>{
+    function route(kind,tech,product,category,role='pause'){
+      const matches=sources.filter(s=>s.faction===faction && s.tech===tech && has(s,kind))
+      assert.equal(matches.length,1)
+      const [{id:source,buildRate}]=matches
+      const choices=[]
+      for(const {buildId:target} of builds.get(source)){
+        const p=caps.get(target)
+        const ticks=10*cost.get(target)/Number(buildRate)
+        if(p.variant==='base' && p.faction===faction && p.tech===product && has(p,'MOBILE') &&
+            has(p,category) && p.layers.split(',').includes('Water') &&
+            (category!=='NAVAL' || p.motion==='RULEUMT_Water') && ticks>0)choices.push({target,ticks})
+      }
+      assert(choices.length,source)
+      choices.sort((a,b)=>a.ticks-b.ticks || a.target.localeCompare(b.target))
+      return {source,mechanic:'factory',role,...choices[0]}
+    }
+    const routes=[
+      route('RESEARCH','TECH2','TECH1','ENGINEER',faction==='SERAPHIM'?'pause':'retry'),
+      route('RESEARCH','TECH3','TECH1','NAVAL'),
+      route('SUPPORTFACTORY','TECH2','TECH2','ENGINEER'),
+      route('SUPPORTFACTORY','TECH3','TECH3','ENGINEER'),
+    ]
+    assert.equal(new Set(routes.map(r=>r.target)).size,4)
+    return {batch:'yards-'+faction.toLowerCase(),field:'beach',routes,hqs:2}
+  })
+}
+
 export function slotCounts(sites) {
   return Object.fromEntries(sites.flatMap(s=>[s.source,s.target]).map(id=>{
     const n=+roster.get(id)?.count

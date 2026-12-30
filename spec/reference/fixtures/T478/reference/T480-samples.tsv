@@ -1,0 +1,15 @@
+id	tick	index
+xrb2309-east	6	deploy-1
+xrb2309-east	7	deploy-2
+xrb2309-east	21	deploy-3
+xrb2309-east	50	deploy-4
+xrb2309-east	100	deploy-5
+xrb2309-east	150	deploy-5
+xrb2309-east	198	deploy-5
+xrb2309-west	6	deploy-11
+xrb2309-west	18	deploy-12
+xrb2309-west	21	deploy-13
+xrb2309-west	50	deploy-14
+xrb2309-west	100	deploy-15
+xrb2309-west	150	deploy-15
+xrb2309-west	198	deploy-15

@@ -1,0 +1,4 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/xrb2308/xrb2308_lod0.scm	/units/xrb2308/xrb2308_aopen.sca	0	-1	3d8f5c29	00000000 00000000 00000000 3f7fffff 33800000 00000000 00000000	xrb2308	root	bc55a98eed0e1d744aba4ebe4c0ad18f581f01b964c731e4e86de7b577170c42
+/units/xrb2308/xrb2308_lod0.scm	/units/xrb2308/xrb2308_aopen.sca	1	0	3d8f5c29	3e9187a8 40c2bf28 3f451d38 3f800000 00000000 00000000 00000000	Turret	yaw	f5b135a4c27d6e72d1a7883e8409604bebf0d72fb6c134c74734bb891bd140c1
+/units/xrb2308/xrb2308_lod0.scm	/units/xrb2308/xrb2308_aopen.sca	5	1	3d8f5c29	be848031 410c67fd 3ecc35c0 3f3504f2 bf3504f4 00000000 00000000	Turret_Barrel	pitch	e345aede541a3519bdcc74f8901a336854fd4b0c1f52ce0e84a3ea0615b4d534

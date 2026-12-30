@@ -1,0 +1,4 @@
+scope	pairs	records	states	checks	views	entries	orderRows	outcomeRows	commonEvents	events	calls	births	removed	noReturn	activeSelectors	silentSelectors	healthLoss	invalidRejected	tailStates	tailChecks	tailViews	tailEntries
+w0	8	16	3216	80	3216	42008	85344	48	192	3674	119	119	102	0	17	1	8	6	200	0	254	3307
+w1	8	16	3216	80	3216	41428	85344	48	192	3061	96	96	82	0	17	1	8	6	207	0	237	3082
+T480	2	4	804	20	804	12316	21336	12	56	1558	38	37	37	1	12	0	2	24	50	0	57	1388
