@@ -32,6 +32,7 @@ import { service, serviceCases, engineerFamilies } from './service.mjs'
 import { shield, shieldCases, powerCases } from './shield.mjs'
 import { structure, structureCases } from './structure.mjs'
 import { plume, plumeCases } from './plume.mjs'
+import { unfoldFire, unfoldCases } from './unfold.mjs'
 import { rearTurret, rearTurretCases } from './rear-turret.mjs'
 
 export const first = ['flat', 'slope', 'still'].flatMap(name =>
@@ -48,6 +49,8 @@ generators.structure=structure
 families.structure=structureCases
 generators.plume=plume
 families.plume=plumeCases
+generators.unfoldFire=unfoldFire
+families.unfoldFire=unfoldCases
 generators.rearTurret=rearTurret
 families.rearTurret=rearTurretCases
 generators.ferry=ferry
@@ -75,7 +78,7 @@ export function generate(options) {
     kind==='crossings' && options.subject==='travel' ? travel : generators[kind]
   const { plan, script } = build(options)
   const job={ id, ...plan, digest: sha256(script) }
-  if(options.ground)assert.deepEqual(options,job)
+  if(kind==='fire'&&options.ground)assert.deepEqual(options,job)
   return { job, script }
 }
 

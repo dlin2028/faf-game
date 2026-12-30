@@ -74,6 +74,7 @@ T305 work root for these four recordings. Use fresh output directories.
 ```powershell
 $tool = 'tools/differential/main.mjs'
 node $tool plan --family rearTurret --out C:/lab/turret-cases
+node $tool plan --family unfoldFire --out C:/lab/unfold-cases
 node --test tests/differential-rear-turret.test.mjs
 node $tool run --cases C:/lab/turret-cases --work $work --kit $kit --pin $pin --bin $bin --out C:/lab/turret-run
 node $tool compare --work $work --out C:/lab/turret-report C:/lab/turret-run
@@ -337,3 +338,13 @@ and in the animation collision callback. Read `events.plant` alongside
 the ordered entry and state comparison. A local census alone cannot
 identify the destroyed entity. [T448](../../spec/reference/fixtures/T448/README.md)
 records a first-stride failure that passed every scheduled check.
+
+### Transport weapon deployment
+
+The `unfoldFire` pair releases six weapons against one ground and
+two air targets. Inspect `events.unfoldFire` for the actual selected
+exit, parent path, timing, aim, target, birth and returned velocity.
+The first differing launch in [T465](../../spec/reference/fixtures/T465/README.md)
+occurs between scheduled checks. Its numeric point and named
+creation call have different scopes. Keep the barrel observation
+separate from the exit that the weapon selected.

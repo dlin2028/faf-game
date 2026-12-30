@@ -1,0 +1,9 @@
+arm	case	positiveReads	launches	differentLaunches	births	differentBirths	untimedDifferences	timedDifferences	live	exactTail	missingReports	birth2XYZ_WXYZ	birth2Velocity
+sim-101	unfold465-a	1	0	0	0	0	0	0	0	0	0	-	-
+sim-101	unfold465-p	1	56	1	56	1	2	2	0	0	0	42e247e6 41e79b33 429d69a6 3f389ade bdce95fb 3f2dc777 3dc2795c	00000000 00000000 00000000
+muzzle	unfold465-a	1	0	0	0	0	0	0	1	0	0	-	-
+muzzle	unfold465-p	1	56	0	56	0	0	0	1	0	0	42e247e6 41e79b32 429d69a6 3f389ade bdce95fb 3f2dc777 3dc2795c	00000000 00000000 00000000
+all	unfold465-a	1	0	0	0	0	0	0	1	0	0	-	-
+all	unfold465-p	1	56	0	56	0	0	0	1	0	0	42e247e6 41e79b32 429d69a6 3f389ade bdce95fb 3f2dc777 3dc2795c	00000000 00000000 00000000
+ancestors	unfold465-a	1	0	0	0	0	0	0	0	0	0	-	-
+ancestors	unfold465-p	1	56	1	56	1	2	2	0	0	0	42e247e6 41e79b33 429d69a6 3f389ade bdce95fb 3f2dc777 3dc2795c	00000000 00000000 00000000

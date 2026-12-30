@@ -19,6 +19,7 @@ import { describeService, serviceFields, serviceProbes } from './service-observa
 import { describeShield, shieldFields, shieldProbes } from './shield-observations.mjs'
 import { structureFields, structureProbes } from './structure-observations.mjs'
 import { plumeFields, plumeProbes } from './plume-observations.mjs'
+import { unfoldFields, unfoldProbes } from './unfold-observations.mjs'
 import { rearTurretFields, rearTurretProbes } from './rear-turret-observations.mjs'
 
 const arms = {
@@ -44,6 +45,7 @@ const sink = {
 export const fields = { dock:dockFields, crash:crashFields, arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields, industry:industryFields }
 fields.structure=structureFields
 fields.plume=plumeFields
+fields.unfoldFire=unfoldFields
 fields.rearTurret=rearTurretFields
 fields.barrier=barrierFields
 fields.pods=podFields
@@ -58,6 +60,7 @@ const probes = {
   plant:plantProbes,
   structure:structureProbes,
   plume:plumeProbes,
+  unfoldFire:unfoldProbes,
   rearTurret:rearTurretProbes,
   ferry:ferryProbes,
   dive:diveProbes,
