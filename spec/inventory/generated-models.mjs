@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasUpgradeControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -134,6 +134,17 @@ const signedChannels = new Map([
 const sinkingRoots = new Map([
   ['/units/xss0103/xss0103_adeath01.sca', ['XSS0103','63c00d1fbb477acddd86566cc0fb57d33f2e014a9b5395ec3dd1a753b16a0f92']],
   ['/units/xss0103/xss0103_adeath02.sca', ['XSS0103','6b529bafd77e46eb3a47c156da957cf6d7f1981151d82751b7203b1c11cde0c6']],
+])
+
+// T486. A pump sign change is valid only for the complete measured channel.
+const upgradeRotations = new Map([
+  ['/units/uab1302/uab1302_apump.sca', [
+    ['Lug1','0030effaaac3dc8fbb0eea189f290a75b21fb7136631608ca8781ea42b524a5f'],
+  ]],
+  ['/units/urb1302/urb1302_apump.sca', [
+    ['Lug2','c7f1b3668ba70a9e36dc62deb3db1a541368f062bc19f33dfb5be192ccdf05e7'],
+    ['Lug3','ba314de79a48a65af0affdc22d372b6a4d533e4d4b10ce5ad003fa99496cb584'],
+  ]]
 ])
 
 // Only relax the sign check on individually verified signed paths.
@@ -305,7 +316,8 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasFlightControls(edition) && flightRotations.get(entry.vpath)) ||
+  const changes = (hasUpgradeControls(edition) && upgradeRotations.get(entry.vpath)) ||
+    (hasFlightControls(edition) && flightRotations.get(entry.vpath)) ||
     (hasConsumerControls(edition) && consumerRotations.get(entry.vpath)) ||
     (hasTransferControls(edition) && transferRotations.get(entry.vpath)) ||
     (hasEventControls(edition) && eventRotations.get(entry.vpath)) ||

@@ -1,0 +1,9 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T483	fire-air-390-9-p	regressed	a792e0af5318255bc799d9be54d22ffaa18f0c9782f8ace837c8159af296de7f	200	views	16	25	9	217	presence
+T483	fire-air-390-9-p	regressed	a792e0af5318255bc799d9be54d22ffaa18f0c9782f8ace837c8159af296de7f	200	entries	206	314	108	217	presence
+T483	dock-410-uab5202-uea0102-a	regressed	144e844421fc0b280ce869d76147d5196812bffd468a2309c67b726c876d79be	450	views	26	25	1	476	presence
+T483	dock-410-uab5202-uea0102-a	regressed	144e844421fc0b280ce869d76147d5196812bffd468a2309c67b726c876d79be	450	entries	171	165	6	476	presence
+T483	fire-ground-ueb2401-west-a	regressed	52be6112f8f3b2a2d65b1e73fb2189fdb16e383692c60c593f0a4d8ae1071f2b	200	views	13	18	5	214	presence
+T483	fire-ground-ueb2401-west-a	regressed	52be6112f8f3b2a2d65b1e73fb2189fdb16e383692c60c593f0a4d8ae1071f2b	200	entries	155	215	60	214	presence
+T483	carrier-444-ura0104-6-p	regressed	d1ad5f65f91ea9fd03e73998f24e49ce91c3fa4962f05b554a657fd7636ed521	500	views	22	13	9	514	presence
+T483	carrier-444-ura0104-6-p	regressed	d1ad5f65f91ea9fd03e73998f24e49ce91c3fa4962f05b554a657fd7636ed521	500	entries	55	37	18	514	presence

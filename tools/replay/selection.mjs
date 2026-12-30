@@ -219,7 +219,10 @@ const approved = [
   ['35f6f7f73655d3babf3226e92de44238a450280607a0e5d67158a013d2b98830', 'sim-103', 'Native negotiation'],
   ['a9c97ed18b5302f2f836c673a45d3a147e0d2e10113462ed4fe009b7ebc7fdc1', 'sim-104', 'Historical'],
   ['bc3c496da08ad6ba3e1f2b6a2912bab8f49eb17f2b609ddc11c3d6b2e95a6464', 'sim-104', 'Local'],
-  ['ae6bf294236995e47b645427553e8da39ff3da3e0ce95999b0a3d5d0a1b6624d', 'sim-104', 'Native negotiation']
+  ['ae6bf294236995e47b645427553e8da39ff3da3e0ce95999b0a3d5d0a1b6624d', 'sim-104', 'Native negotiation'],
+  ['b4d35b9e154818f3a586eafd20623a88f9954b978f2114ff56a46b11d28c5824', 'sim-105', 'Historical'],
+  ['fa3ee1799079e0242c4cc89888b4134fe778afa7065da5bc86512ce191fec115', 'sim-105', 'Local'],
+  ['e137250cc6fe9eed0efdd77b30b5d6e32226140fdf87a680f02508f4a2923975', 'sim-105', 'Native negotiation']
 ]
 const producers = new Set(['local','skirmish','lan','native-peer'])
 export const usage = 'Usage  node tools/compare-replay.mjs local|skirmish|lan|native-peer GAME.scfareplay FIRST SECOND NEW_FOLDER'

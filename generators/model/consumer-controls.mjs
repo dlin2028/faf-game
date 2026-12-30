@@ -2,7 +2,7 @@
 // binds under the measured gameplay transforms.
 import { frame } from './frames.mjs'
 import { civicMount } from './rig.mjs'
-import { hasLandRoots } from '../../spec/inventory/edition.mjs'
+import { hasLandRoots, hasUpgradeControls } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
 // T454. The shared clip belongs to UAB2204. Its named emitter paths
@@ -35,6 +35,50 @@ export function yardInputs(table) {
   ])
   const expected=new Map([['91',[1,2,4]],['169',[4,5,6]]])
   const plan=measuredEventPaths(table,[path],names,expected,{ordered:true})
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
+// T486. Each controller keeps its own playback clock and existing track order.
+export function upgradeInputs(table) {
+  const files=['T486/upgrade/local-','T486/url0101/parent-','T486/url0101/minimal-']
+  const expected=new Map([
+    ['53',[2,4]],['54',[1,2,3,4,6,7,8,9,10]],['56',[1,2,4,6,7,8,9,10]],
+    ['137',[0,1,2,3,4,5,6,7,8,9,10,11]],['138',[1,2,3,4,5,6,7,8,9,10,11]],
+    ['146',[0,1,2,6,7,8,9,10,11,12,13,14]],
+    ['225',[1,2,3,4,5,6,7,8,9]],['226',[1,2,3,4,5,6,7,8,9]],
+    ['243',[7,14]],['372',[1,2,3]]
+  ])
+  const names=new Map([['137/0','UEB1202'],['146/0','UEB4202']])
+  for (const [group,slots] of expected) {
+    for (const slot of slots) if (slot) names.set(group+'/'+slot,'Lug'+slot)
+  }
+  const roster=table('roster')
+  const scout=roster.find(r=>r.id==='url0101')
+  const shared=roster.find(r=>r.id==='urb3103')
+  if (scout?.model!=='/units/url0101/url0101_lod0.scm' || scout.count!=='16' ||
+      scout.scaleBits!=='3cdd2f1b' || shared?.model!==scout.model ||
+      shared.count!==scout.count || shared.scaleBits!==scout.scaleBits)
+    throw Error('Unexpected scout control owner')
+
+  function inputs(name,root) {
+    const rows=table(name,root)
+    // V2 indexes controls by shared model and scale, actions by actor.
+    if (name==='controls') {
+      const points=rows.filter(r=>r.key===shared.id)
+      if (points.length!==+scout.count || rows.some(r=>r.key===scout.id))
+        throw Error('Unexpected scout control count')
+      return rows.concat(points.map(r=>({...r,key:scout.id})))
+    }
+    if (name!=='T486/upgrade/local-values') return rows
+    const [reuse,...other]=table('T486/upgrade/local-reuse',root)
+    if (other.length || reuse?.group!=='56' || reuse.slot!=='6' ||
+        reuse.path!=='spec/reference/fixtures/T388/values.tsv')
+      throw Error('Unexpected shared pump control')
+    const sample=table('T388/values',root)[Number(reuse.line)-2]
+    if (sample?.refSha256!==reuse.refSha256) throw Error('Missing shared pump sample')
+    return rows.concat(sample)
+  }
+  const plan=measuredEventPaths(inputs,files,names,expected)
   return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
 }
 
@@ -184,6 +228,41 @@ function landModel(record,point,edition) {
   return {...record,design:{...design,bones,edition,linked:true,structureBase:design,artwork:design.artwork??design}}
 }
 
+const extractors=new Map([
+  ['uab1302',['3e19999a',[-1,0,0,0,0,0,0,1,1,1,1]]],
+  ['ueb1302',['3d75c28f',[-1,0,1,1,1,1,4,4,5,5,6,8]]],
+  ['urb1302',['3dcccccd',[-1,0,1,1,2,2,2,3,3,3]]],
+  ['xsb1302',['3d4ccccd',[-1,0,0,0]]]
+])
+
+function extractorModel(record,table,edition) {
+  const {design,path}=record
+  const {id}=design
+  const [scale,parents]=extractors.get(id)
+  const actor=table('roster').find(r=>r.id===id)
+  const points=table('controls').filter(r=>r.key===id)
+  if (actor?.model!==path || path!==design.path || path!=='/units/'+id+'/'+id+'_lod0.scm' ||
+      actor.scaleBits!==scale || +actor.count!==parents.length || points.length!==parents.length ||
+      design.bones.length!==parents.length || design.structureBase || !design.linked)
+    throw Error('Unexpected extractor model '+path)
+  const bones=design.bones.slice()
+  for (const [i,parent] of parents.entries()) {
+    const point=points[i],joint=bones[i]
+    if (point.slot!==String(i) || point.parent!==String(parent) || point.selector!=='-' ||
+        joint.i!==i || joint.parent!==(i?0:-1) || joint.name!==(i?'Lug'+i:id.toUpperCase()) ||
+        joint.pitch || joint.aft) throw Error('Invalid extractor control '+id+' at '+i)
+    const {local,rotation}=localPose(point)
+    if (i===0) {
+      if (local.some((v,j)=>!Object.is(v,joint.local[j])) ||
+          rotation.some((v,j)=>!Object.is(v,joint.rotation[j])))
+        throw Error('Unexpected extractor root '+id)
+      continue
+    }
+    bones[i]={...joint,parent,local,rotation,...frame(bones[parent],local,rotation)}
+  }
+  return {...record,design:{...design,bones,edition,linked:true,structureBase:design,artwork:design.artwork??design}}
+}
+
 let land
 export function structureModel(record,table,edition) {
   if (hasLandRoots(edition)) {
@@ -193,6 +272,8 @@ export function structureModel(record,table,edition) {
   }
   const {design,lod,path}=record
   const id=design?.id
+  if (lod===0 && hasUpgradeControls(edition) && extractors.has(id))
+    return extractorModel(record,table,edition)
   const config=structures.get(id)
   if (!config || lod!==0) return record
   const [count,scale,first,last]=config

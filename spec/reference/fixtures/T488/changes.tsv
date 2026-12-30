@@ -1,0 +1,12 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T483	water-3840-xas0306-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T483	fire-air-390-9-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T483	dock-410-uab5202-uea0102-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T483	dock-410-uel0401-xsa0204-long-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T483	fire-ground-ueb2401-west-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T483	dive-426-ues0401-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T483	carrier-444-ura0104-6-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T483	fire-coast-east-xsb2109-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T484	industry-advance-mass-p	matched	recovered	different	0	0	16479	16479	-	-	-	13	point	y	0	0	0	0	-	-	-	-	-	-
+T484	industry-advance-shield-p	matched	recovered	different	0	0	4785	4785	-	-	-	14	point	j	0	0	0	0	-	-	-	-	-	-
+T484	industry-advance-support-land-2-p	matched	recovered	different	0	0	40	40	-	-	-	25	point	x	0	0	0	0	-	-	-	-	-	-

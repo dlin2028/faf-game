@@ -1262,6 +1262,14 @@ landEnds.get('xrc2201')[8]='TargetBone03'
 landEnds.get('xsc1901').splice(11,7,...[3,4,5,6,7,1,2].map(n=>'FX_0'+n))
 const landProps = new Set(['uef_condo01','uef_power01','uef_warehouse01'])
 
+// T486. Keep the existing flat layouts available to the earlier editions.
+const extractorLayouts=new Map([
+  ['uab1302',[-1,0,0,0,0,0,0,1,1,1,1]],
+  ['ueb1302',[-1,0,1,1,1,1,4,4,5,5,6,8]],
+  ['urb1302',[-1,0,1,1,2,2,2,3,3,3]],
+  ['xsb1302',[-1,0,0,0]]
+].map(([id,path])=>[id,[path,path.map((_,i)=>i?'Lug'+i:id.toUpperCase())]]))
+
 function linkedLayout({ path, detail, joints, scale }) {
   const root = joints[0][0]
   const gun = path==='/units/uxl0021/uxl0021_lod0.scm' && Array.isArray(joints[0][3])
@@ -1270,7 +1278,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     : root === 'DAL311' ? 'dal0310' : root === 'xsb4202' ? 'xsb4201' : root.toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
-  const measuredLayout = [productionLayouts,navalLayouts].map(rows=>rows.get(id)).find(row=>
+  const measuredLayout = [productionLayouts,navalLayouts,extractorLayouts].map(rows=>rows.get(id)).find(row=>
     row && row[0].length===joints.length &&
     row[0].every((parent,i)=>parent===joints[i][1] && row[1][i]===joints[i][0]))
   const prior = waterParents.get(id)

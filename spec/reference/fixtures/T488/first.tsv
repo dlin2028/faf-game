@@ -1,0 +1,4 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T484	industry-advance-mass-p	prior	13	point	308	y	5	uab1302	1	16479	16479
+T484	industry-advance-shield-p	prior	14	point	521	j	2	ueb4202	0	4785	4785
+T484	industry-advance-support-land-2-p	prior	25	point	5014	x	5	url0101	14	40	40

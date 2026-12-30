@@ -9,14 +9,13 @@ changes what players can do.
 
 ## 30 December · Installed compatibility
 
-[Sim-104](reproduction/sim-104.md) restores all 574 unequal engineer
-point readings on shipyard release. All 1,462
-[systematic recordings](reference/fixtures/T483/README.md) agree
-through their live intervals on states, computed checks, ordered
-entries and events. Seven scheduled source reports are missing.
-Twenty-two match through both reader tails. The [two-way local
-exchange](reference/fixtures/T482/README.md) on sim-103 used one
-engine and an independent field.
+[Sim-105](reproduction/sim-105.md) restores all 21,304 unequal point
+readings in three upgrade cases. The [1,596 systematic recordings](reference/fixtures/T488/README.md)
+agree through their live intervals on states, computed checks,
+ordered entries and events. Seven scheduled source reports are
+missing. Twenty-four recordings match through both reader tails.
+The [two-way local exchange](reference/fixtures/T482/README.md) on
+sim-103 used one engine and an independent field.
 The default stays at sim-32. Independent
 [stock fields](reference/fixtures/T353/findings.md), service play
 and ordinary replay exchange remain open.
