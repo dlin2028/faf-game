@@ -1,0 +1,7 @@
+provider	frame	postTick	fittedReadZ	measuredPostZ	measuredReturnDecrement
+reference	11	12	00000000	3c449ba6	-
+reference	12	13	3c449ba6	3be56043	3ba3d709
+reference	13	14	3be56043	3b031274	3ba3d709
+sim101	11	12	00000000	3c449ba6	-
+sim101	12	13	3c449ba6	3be56043	3ba3d709
+sim101	13	14	3be56043	3b031274	3ba3d709

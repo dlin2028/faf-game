@@ -42,3 +42,19 @@ without playing the long game.
 Run `node --test tests/stock-death-windows.test.mjs` for the
 reference identities, paths, prefix comparisons and projectile keys.
 Only a complete ordinary replay can establish recovery through the end.
+
+## Full S28 playback
+
+The [three ordinary runs](replay.tsv) share the same native
+recording, sim-100 installation, orders and mounts apart from
+the isolated action layers. Both interventions recover all
+31,284 states and eight timed results. Group 341 alone leaves
+one check unequal at 8,150. The combined 341 and 411 layer recovers
+all 626 checks with zero native mismatches. Both interventions
+produce the same state and sync streams, including the two final
+reader states. The action reads are one for 341 and seven for 411
+in the combined run. No additional controller change was necessary
+on this recording.
+
+These are isolated content comparisons. Track the installed
+edition separately.

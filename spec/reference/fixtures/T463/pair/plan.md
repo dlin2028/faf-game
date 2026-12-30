@@ -1,0 +1,13 @@
+# T463 | URA0104 rear upper turret during transport
+
+Test whether the three unresolved group 192 tracks at slots 17, 25 and 57 change a real shot from Back_Up_Turret_Muzzle. Check parent order and signed transforms against T444, V2 and installed sim-101. Compare action availability, actual mask, active or held clocks, aim heading and pitch separately. Count 191 or 193 only where the actual motion includes them.
+
+Use existing screened T444 timer selections to check prior pose coverage, then look for a firing trial on this mount. If needed, run a deterministic paired flat-field case on the independent T305 lab with native seed 9821. Spawn a completed carrier and transportable ground rider. Issue a normal load, then move after boarding. Give the rear air weapon a legal airborne target within 20 on the rear side. Do not force the turret or projectile. Keep both arms identical except for passive observations. Compare the ordinary and observed state, scheduled check, view, entry and shared event streams. Then compare each ordinary and observed stream with the installed edition.
+
+Record the actual selector, owner, target, rack, action clocks, receipt, world chain, orientation and forward at release, projectile birth pose and velocity, and remaining controls on the same timeline. Separate direct reads from predicted values and missing evidence. Use prepared snapshots only at observed consumer stages if necessary. A binding difference alone does not establish a failure. Require a reproducible active contribution before recommending a changed binding. A blocked shot, absent controller and equal measured launch are separate outcomes.
+
+## Heading control
+
+Use URA0104 (112,25,108), UAL0303 (112,16,112) on army 1, UEA0107 (112,27,121) on army 2. All appear at tick 5 with identity body and free fire on the carrier only. Load the rider at tick 10, then move the carrier to (112,12,204) at tick 100. The live cap is 160. The first observed shot on the baseline is tick 11 at opening key 18, before recoil. The measured placement makes two versions of the pre-aim delta at slot 17 round to identical world coordinates.
+
+Change only the carrier starting yaw to +0.6 degrees, binary32 WXYZ 3f7fff1a 00000000 3bab9273 00000000. With the same body XYZ and opening clock, the pre-aim projection predicts world Z 42d819b0 versus 42d819af on slot 17 for the tick 11 shot. This is the smallest positive heading in hundredths of a degree with a unit-length rounded quaternion meeting the split in the checked sequence. Measure actual body, clock, aim, launch and states to test the prediction. Earlier and later shots remain controls.

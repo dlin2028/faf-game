@@ -64,6 +64,30 @@ For production, upgrades, pause and retry, use the
 [T383](../../spec/reference/fixtures/T383/results.md) records the
 first unequal updates, interventions and remaining observations.
 
+## T463 · Rear turret during transport
+
+Use the [paired firing regression](../../spec/changes/2026-12-30-turret-trials.md)
+to compare URA0104 at zero and +0.6 degrees. Set `$kit`, `$pin` and
+`$bin` for the installation under test. Set `$work` to the reviewer's
+T305 work root for these four recordings. Use fresh output directories.
+
+```powershell
+$tool = 'tools/differential/main.mjs'
+node $tool plan --family rearTurret --out C:/lab/turret-cases
+node --test tests/differential-rear-turret.test.mjs
+node $tool run --cases C:/lab/turret-cases --work $work --kit $kit --pin $pin --bin $bin --out C:/lab/turret-run
+node $tool compare --work $work --out C:/lab/turret-report C:/lab/turret-run
+```
+
+Only a specification reviewer prepares a new reference using the
+[reference procedure](REFERENCE.md). Keep the ordinary and observer
+cases together. In `report.json`, `summary.rearTurret` records observer
+neutrality, actual model and open-action loads, firing, live equality
+and ordered marker equality for each yaw. Check `trials[].events.first`
+and `byStage.launch` and `byStage.birth` for the first unequal operation.
+The sampled health loss cannot identify which projectile caused it.
+These trials end before an unload and do not establish a game result.
+
 ## T374 · Reproduce 51 pairs
 
 The [sonar](SONAR.md), [waterline](WATER.md) and [sensor](SENSORS.md)

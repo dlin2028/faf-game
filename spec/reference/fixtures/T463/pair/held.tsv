@@ -1,0 +1,4 @@
+case	tick	serial	actualSlot	path	openPhase	motionGroup	motionPhase	worldXYZ	forward
+carrier-444-ura0104-2-p	265	2	57	0/5/17/25/57	42700000	191	4286ffff	42dfd5a3 415a5ff4 435177b6	3dd60d3e 3e046fbb 3f7c6f96
+carrier-444-ura0104-5-p	280	4	57	0/5/17/25/57	42700000	191	43070002	42dff4e9 415a72d0 43517d3d	be238979 3ddd9ce6 3f7b30fd
+carrier-444-ura0104-14-p	292	6	17	0/5/17	42700000	191	43110000	42dfcfe7 4157f8b9 43514836	3d450de8 bd1ec7c4 3f7f82cd

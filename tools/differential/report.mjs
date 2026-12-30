@@ -14,6 +14,7 @@ import { activatePods } from './pod-observations.mjs'
 import { activatePlant } from './plant-observations.mjs'
 import { activateStructure, structureSummary } from './structure-observations.mjs'
 import { activatePlume, plumeSummary } from './plume-observations.mjs'
+import { activateRearTurret, rearTurretSummary } from './rear-turret-observations.mjs'
 import { activateFerry } from './ferry-observations.mjs'
 import { activateDive, diveSummary } from './dive-observations.mjs'
 import { activateAim, aimSummary } from './aim-observations.mjs'
@@ -59,6 +60,8 @@ export function activation(row,neutral=false) {
     if (job.probe&&neutral) activateStructure(job,events,add)
   } else if (job.kind==='plume') {
     if (!job.probe||neutral) activatePlume(job,events,add)
+  } else if (job.kind==='rearTurret') {
+    if (!job.probe||neutral) activateRearTurret(job,events,add)
   } else if (job.kind==='ferry') {
     if (!job.probe || neutral) activateFerry(job,events,add)
   } else if (job.kind==='pods') {
@@ -296,7 +299,7 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.strike||['plant','ferry','charge','structure','plume'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.strike||['plant','ferry','charge','structure','plume','rearTurret'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
         !clean.events.different && Object.entries(probe.events.byStage)
@@ -344,6 +347,8 @@ export function report(batch) {
   if(structure)summary.structure=structure
   const plume=plumeSummary(trials,pairs)
   if(plume)summary.plume=plume
+  const rearTurret=rearTurretSummary(trials,pairs)
+  if(rearTurret)summary.rearTurret=rearTurret
   const charge=chargeSummary(trials,pairs)
   if(charge)summary.charge=charge
   const engineers=engineerSummary(trials,pairs)

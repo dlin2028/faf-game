@@ -22,3 +22,11 @@ Keep the [installed mounts](sim-98-provider-reads.tsv),
 [warnings](sim-98-warnings.tsv) separate from the live verdict.
 These trials measure offline compatibility with this roster and seed on
 each field. They do not provide redistributable stock maps.
+
+## Sim-100 recheck
+
+[Sim-100](sim-100.tsv) reproduces the same six live verdicts.
+The first states, checks, unequal rows, missing rows and timed
+result counts agree with sim-98 in each case. See the
+[installed provider reads](sim-100-provider-reads.tsv) and
+[observed intervals](sim-100-windows.tsv).

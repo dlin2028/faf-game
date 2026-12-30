@@ -32,6 +32,7 @@ import { service, serviceCases, engineerFamilies } from './service.mjs'
 import { shield, shieldCases, powerCases } from './shield.mjs'
 import { structure, structureCases } from './structure.mjs'
 import { plume, plumeCases } from './plume.mjs'
+import { rearTurret, rearTurretCases } from './rear-turret.mjs'
 
 export const first = ['flat', 'slope', 'still'].flatMap(name =>
   [false, true].map(probe => ({
@@ -47,6 +48,8 @@ generators.structure=structure
 families.structure=structureCases
 generators.plume=plume
 families.plume=plumeCases
+generators.rearTurret=rearTurret
+families.rearTurret=rearTurretCases
 generators.ferry=ferry
 generators.dive=dive
 generators.aim=aim
