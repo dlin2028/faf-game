@@ -9,13 +9,15 @@ changes what players can do.
 
 ## 30 December · Installed compatibility
 
-[Sim-100](reproduction/sim-100.md) restores S34 at 26,421 and
-retains S24. It matches all 1,348 live and ordered
-[differential tests](reference/fixtures/T452/README.md).
-Six scheduled source reports are absent. Thirty-four trials match
-through both reader tails. The default stays at sim-32.
-The [stock fields](reference/fixtures/T353/findings.md), service
-play and ordinary replay exchange remain open.
+[Sim-102](reproduction/sim-102.md) recovers S28 and reduces
+S52 from 19 unequal states to four. The [separate satellite
+trial](reference/fixtures/T467/README.md) recovers all four.
+All 1,358 [systematic recordings](reference/fixtures/T466/README.md)
+match live and ordered comparisons. Six scheduled source reports
+are absent. Thirty-two match through both reader tails.
+The default stays at sim-32. Independent
+[stock fields](reference/fixtures/T353/findings.md), service play
+and ordinary replay exchange remain open.
 
 ## Working baseline
 

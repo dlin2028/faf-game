@@ -4,7 +4,8 @@ import { edition as forms } from '../spec/forms/editions.mjs'
 import { encodeMesh } from '../spec/forms/reproduction/reproduce.mjs'
 import { compile, fromTables, readReference } from '../spec/inventory/catalog.mjs'
 import { audit } from '../spec/v2/weapons.mjs'
-import { rotate, compose } from '../spec/v2/evaluate.mjs'
+import { compose } from '../spec/v2/evaluate.mjs'
+import { relativeRack } from './helpers/rack-orientation.mjs'
 import { decode, ref, table, weaponModels } from './helpers/weapon-models.mjs'
 
 const edition = 'sim-84'
@@ -30,21 +31,7 @@ function rackOrientation(primary,secondary) {
     current = compose([f(Math.cos(h/2)),0,f(Math.sin(h/2)),0],current)
     current = compose([f(Math.cos(-p/2)),f(Math.sin(-p/2)),0,0],current)
   }
-  const axes = [[1,0,0],[0,1,0],[0,0,1]]
-  const base = axes.map(v=>rotate(v,rest))
-  const c = axes.map(v=>{
-    const active = rotate(v,current)
-    return base.map((axis,i)=>{
-      const [x,y,z] = axis.map((a,j)=>f(a*active[j]))
-      return i===0 ? f(f(x+y)+z) : f(f(y+z)+x)
-    })
-  })
-  const trace = f(f(c[0][0]+c[1][1])+c[2][2])
-  assert.ok(trace>0)
-  const root = f(Math.sqrt(f(1+trace)))
-  const factor = f(.5/root)
-  const component = (i,j)=>f(f(c[i][j]-c[j][i])*factor)
-  return [f(.5*root),component(1,2),component(2,0),component(0,1)]
+  return relativeRack(rest,current)
 }
 
 function axes(yaw,elevation,values) {

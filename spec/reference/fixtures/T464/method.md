@@ -1,0 +1,23 @@
+# T464 · S52 ground missile orientation
+
+This follows the T462 S52 diagnostic prefix through 15,058 advances. No new simulation was run. The reference arm uses the recorded FAF 3840 inputs. The comparison arm uses sim-100. T462.tsv pins the corresponding target, links, trajectory, and signed correction tables from that inspection. source.tsv identifies the four paired native snapshots used here. All transform and angle words are signed binary32, in XYZ and WXYZ order. Times are completed states, angles radians. Each odd snapshot also has the preceding pose.
+
+## Earliest changed control
+
+All eight CIFCorsairMissile01 births from DRA0202 0010012c select target 0040006c, zero-based target index 11, URL0402 Exhaust02 slot 31 under root 0. The separate stored index 2 is slot 3 and agrees. T462 measures the target's AActivate group 265 held at phase, seconds and rate zero, all 44 mask positions enabled. Slot 31 world XYZ at the previous and current sampled updates is 4501482c 41cc0b70 43cace24 on the reference vs 4501482c 41cc0b71 43cace24 on sim-100. No sub-tick time or exact internal lead calculation is inferred. Test the measured group 265 channel at slot 31 alone. The shooter inputs below agree at bind and require no replacement.
+
+On the firing unit, weapon 2 GroundMissile uses the two racks, four launches first at Projectile 5 then four at Projectile01 6. It shares Projectile_Aim 8 with weapon 1 AntiAirMissiles. Slots 5, 6 and 8 are all direct children of 0. Scale translations only once by 3da3d70a. The bindings, unscaled rests and applied scale agree on both providers. No DRA0202 action read, animation mask or moving clip is needed for these paths.
+
+## Independent calculation
+
+Use the screened T239 relative rack rule and V2 binary32 compose, rotate and join. At priority 10 start slot 8 from its signed bind WXYZ. Apply the anti-air controller first, then the ground controller. For each heading h, pitch p, form Y = (cos(h/2), 0, sin(h/2), 0) and X = (cos(-p/2), sin(-p/2), 0, 0), components rounded to binary32. Use compose(Y, prior) then compose(X, result). aim.tsv checks the signed saved axis rotations and records the intermediate result of each multiplication. The inactive-target AA pitch 388dc000 is nonzero. All eight sampled combined rotations match exactly. The ground heading and pitch at 15,037 differ, agree at 15,039, differ at 15,041 and agree at 15,043.
+
+At priority 9 use the previous local slot 8 and its bind rotation. Rotate each unit axis by each rotation. For current axis i and bind axis j compute dot Cij, summing X, Y, Z for j = 0 and Y, Z, X for j = 1 or 2. Round each operation in binary32. Let t = (C00 + C11) + C22, r = sqrt(1 + t) and a = 0.5 / r. All observed traces are positive. Use (r/2, (C12 - C21)a, (C20 - C02)a, (C01 - C10)a) at both 5 and 6, retaining each exit's own scaled bind XYZ. No further normalization. relative.tsv verifies 14 consecutive transfers on two arms, 28 signed rotations. stages.tsv joins each local to its parent and records the resulting XYZ, WXYZ and forward. All 64 locals and worlds agree with the corresponding T462 measurements.
+
+## Release
+
+The birth origin uses the preceding exit pose. Thus 15,037 sight changes 15,038 rack 5, feeding the first changed entry 10100003 at 15,039. The second observed transfer uses 15,041 sight, 15,042 rack 6 and 10100007 at 15,043. Both birth origins still agree. The unchanged direct controls are births 10100001 and 10100005. Even births lack a direct birth pose in these snapshots. See the T462 trajectory rows for velocity and integration.
+
+transfer.tsv tests whether a single angular perturbation per shot can explain both measured birth rotations. This is a bounded fit only. For each observed reference birth B and prior world muzzle M, form D = compose(B, conjugate(M)). Around binary32 2 atan2(Dx, Dw) and 2 atan2(Dy, Dw), test 100 adjacent binary32 words in each direction and the center. For angles x and y use R = compose(X(x), Y(y)) with positive half-angle sines. Predict compose(R, M). Retain exact reference fits, then evaluate those same fits on the comparison arm. One compatible witness per shot is shown. The two changed shots admit 7 of 21 and 54 of 165 common solutions. This establishes consistency with identical perturbations, without identifying the unique random draws or their scaling. The paired MT states and cursors agree. The fitted angles are unsuitable as implementation inputs.
+
+The diagnostic tests only the first S52 interval. Use ordinary uninstrumented playback to judge the isolated correction. Attribute other intervals independently.

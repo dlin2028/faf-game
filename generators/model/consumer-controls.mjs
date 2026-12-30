@@ -10,6 +10,20 @@ export function chargeInputs(table) {
   return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
 }
 
+// T458, T460, T462 and T463. Preserve existing track positions during replacement.
+export function deathAndTargetInputs(table) {
+  const files=['T444/land/ura0104-192-unresolved-','T462/target/265-','T458/paths/341-','T458/target/411-']
+  const names=new Map([['192/25','Lug25'],['411/1','Torso']])
+  const expected=new Map([
+    ['192',[17,25,57]],
+    ['265',[31]],
+    ['341',[0,1,2,4,5,7,8,10,11,26,27,30,33]],
+    ['411',[1,2]]
+  ])
+  const plan=measuredEventPaths(table,files,names,expected)
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 export function diveInputs(table) {
   const expected=new Map([['186',[1,2,3,4]],['187',[9,10,44]]])
   const files=[...expected.keys()].map(group=>'T430/ues0401-'+group+'-dive-')

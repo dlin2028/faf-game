@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/xeb2402/xeb2402_lod0.scm	/units/xeb2402/xeb2402_aopen01.sca	4	0	3d4ccccd	3e5bda01 41f21739 41a77afa 3f3504f4 bf3504f4 00000000 00000000	B03	launch	0f6256946ec75bcb947141b5557d08d54e7ccf0a852585d89638be7096e9e93a
+/units/xeb2402/xeb2402_lod0.scm	/units/xeb2402/xeb2402_aopen01.sca	5	4	3d4ccccd	3d65a09c bc7471e4 c002f00e 3f800000 b4000000 00000000 00000000	Attachpoint01	launch	f861696ed808eb62e0f13badcd6e5fb6bcbb04bc374c49eedec67abca49332c5

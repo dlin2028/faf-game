@@ -1,11 +1,11 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
-import { aimModel, chargeInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
+import { aimModel, chargeInputs, deathAndTargetInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
 import { transferInputs, transferRoot } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -195,6 +195,7 @@ const diveControls=measuredControls(diveInputs)
 const receivingControls=measuredControls(receivingInputs)
 const flightControls=measuredControls(table=>receivingInputs(table,true))
 const chargeControls=measuredControls(chargeInputs)
+const deathAndTargetControls=measuredControls(deathAndTargetInputs)
 
 export function transferModel(record,edition) {
   if (!hasTransferControls(edition)) return record
@@ -459,7 +460,8 @@ export function movementAction(record,edition) {
   if (!hasConsumerControls(edition)) return transfer
   const actions=hasFlightControls(edition)?flightControls():receivingControls()
   const flight=apply(apply(transfer,diveControls()),actions)
-  const updated=hasEmitterControls(edition) ? apply(flight,chargeControls()) : flight
+  const emitters=hasEmitterControls(edition) ? apply(flight,chargeControls()) : flight
+  const updated=hasDeathAndTargetControls(edition) ? apply(emitters,deathAndTargetControls()) : emitters
   return hasSharedTakeoffFix(edition) && record.path==='/units/uea0104/uea0104_atakeoff01.sca'
     ? bindTakeoff(updated) : updated
 }

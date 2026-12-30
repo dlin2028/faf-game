@@ -1,0 +1,15 @@
+trial	start	last	states	unequalStates	checks	unequalChecks	firstState	firstCheck	recoveredStates	lostStates	recoveredChecks	lostChecks
+sim-102	0	15038	15039	0	301	0	-	-	0	0	0	0
+sim-102	15039	15053	15	0	1	0	-	-	0	0	0	0
+sim-102	15054	21501	6448	0	129	0	-	-	0	0	0	0
+sim-102	21502	21503	2	2	0	0	21502	-	0	0	0	0
+sim-102	21504	28087	6584	0	131	0	-	-	0	0	0	0
+sim-102	28088	28089	2	2	0	0	28088	-	0	0	0	0
+sim-102	28090	34459	6370	0	128	0	-	-	0	0	0	0
+sight467all-sim-102	0	15038	15039	0	301	0	-	-	0	0	0	0
+sight467all-sim-102	15039	15053	15	0	1	0	-	-	0	0	0	0
+sight467all-sim-102	15054	21501	6448	0	129	0	-	-	0	0	0	0
+sight467all-sim-102	21502	21503	2	0	0	0	-	-	2	0	0	0
+sight467all-sim-102	21504	28087	6584	0	131	0	-	-	0	0	0	0
+sight467all-sim-102	28088	28089	2	0	0	0	-	-	2	0	0	0
+sight467all-sim-102	28090	34459	6370	0	128	0	-	-	0	0	0	0

@@ -1,0 +1,7 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T461	fire-one-uel0106-486ff87ecd11-a	regressed	3d9eba904ed54ac5b136ab601d9744dfe2aac4c5ecf35b356e403f5840c83f87	200	views	11	12	1	212	presence
+T461	fire-one-uel0106-486ff87ecd11-a	regressed	3d9eba904ed54ac5b136ab601d9744dfe2aac4c5ecf35b356e403f5840c83f87	200	entries	140	151	11	212	presence
+T461	water395-395-5-ues0202-p	regressed	538f7d2a0c950ae5068f9723fe9150015ed00c6c14c800ee726a4d610fb4c629	450	views	20	22	2	471	presence
+T461	water395-395-5-ues0202-p	regressed	538f7d2a0c950ae5068f9723fe9150015ed00c6c14c800ee726a4d610fb4c629	450	entries	51	55	4	471	presence
+T461	pods-419-xeb0204-p	regressed	c6ca20ca05e9361da2c507d81fb5fba7e0ea6004ab19cb517dd1c6fb6a8df7d1	500	views	17	25	8	518	presence
+T461	pods-419-xeb0204-p	regressed	c6ca20ca05e9361da2c507d81fb5fba7e0ea6004ab19cb517dd1c6fb6a8df7d1	500	entries	269	389	120	518	presence
