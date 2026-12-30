@@ -54,7 +54,7 @@ export function fireActor(id) {
 
 // T342 seeded cases and their isolated reductions use the runtime inventory.
 // T338 has a frozen script and event schema.
-export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|coast-(?:east|west)-[a-z0-9]+|strike-[a-z0-9]+|indirect-[a-z0-9]+|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
+export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|coast-(?:east|west)-[a-z0-9]+|fleet-(?:east|turn)-[a-z0-9]+|strike-[a-z0-9]+|indirect-[a-z0-9]+|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
 
 export function fire(options={}) {
   const {id,actors,air=false,nanite,revisit,field='flat',probe=false,start=20,cap=200,health=[start+1,50,100,150,cap-2]}=options
@@ -203,7 +203,7 @@ local function bind(row,index)
 end`
 }
 
-function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit,support,ground,strike,coastal,entry},runtime) {
+function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit,support,ground,strike,coastal,entry,submerged},runtime) {
   const bindings=runtime?`local live=row.actor:GetWeaponCount()
         mark('runtime',row.id,live)
         for index=1,live do bind(row,index) end
@@ -228,7 +228,9 @@ local function mark(kind,...)
     LOG(table.concat(fields,'|'))
 end${probe?diagnostics(cap-1,air,ground,strike,entry):''}
 local function place(key,army,x,z,qy,w,fire)
-    ${coastal?`local water=key~='${power}'
+    ${submerged?`local sub=army==1 and key~='${power}'
+    local y=sub and 8 or (army==2 and 12 or 16)
+    local u=CreateUnit(key,army,x,y,z,0,qy,0,w,sub and 'Sub' or (army==2 and 'Water' or 'Land'))`:coastal?`local water=key~='${power}'
     local y=water and 12 or 16
     local u=CreateUnit(key,army,x,y,z,0,qy,0,w,water and 'Water' or 'Land')`:strike?`local flying=army==1 and key~='${power}'
     local y=flying and 25 or ${strike.water?'(army==2 and 12 or 16)':'16'}

@@ -138,6 +138,63 @@ export function planYards() {
   })
 }
 
+// T484. A support upgrade requires its faction's higher-tier HQ on the field.
+export function planUpgrades(rows=table('reference/fixtures/T477/operations')) {
+  assert.equal(rows.length,675)
+  assert.equal(new Set(rows.map(r=>r.id)).size,675)
+  assert(rows.every(r=>caps.has(r.id)))
+  const has=(r,tag)=>r.categories.split(',').includes(tag)
+  const selected=rows.filter(r=>r.untested.split(',').includes('upgrade'))
+    .map(r=>caps.get(r.id)).sort((a,b)=>a.id.localeCompare(b.id))
+  assert.equal(selected.length,32)
+  const duration=(s,id)=>10*cost.get(id)/Number(s.buildRate)
+  function edge(s,target,mechanic,role){
+    const ticks=duration(s,target)
+    assert(Number.isFinite(ticks)&&ticks>0,s.id+' cost')
+    assert.equal(builds.get(s.id)?.filter(b=>b.buildId===target).length,1,s.id+' edge')
+    return {source:s.id,target,mechanic,role,ticks}
+  }
+  function headquarters(s,domain){
+    const hits=[...caps.values()].filter(r=>r.variant==='base' && r.faction===s.faction &&
+      r.tech==='TECH3' && has(r,'FACTORY') && has(r,'RESEARCH') && has(r,domain))
+    assert.equal(hits.length,1,s.id+' headquarters')
+    const [hq]=hits
+    const products=builds.get(hq.id).map(r=>caps.get(r.buildId)).filter(p=>
+      p.variant==='base' && p.faction===s.faction && p.tech==='TECH1' && has(p,'MOBILE') &&
+      has(p,domain) && (domain!=='NAVAL'||p.motion==='RULEUMT_Water'))
+    assert(products.length>0 && products.every(p=>duration(hq,p.id)>0),hq.id+' products')
+    products.sort((a,b)=>duration(hq,a.id)-duration(hq,b.id)||a.id.localeCompare(b.id))
+    return edge(hq,products[0].id,'factory','steady')
+  }
+  const groups=[]
+  const add=(name,sources,domain,controls=[])=>{
+    const field=domain==='NAVAL'?'beach':'flat'
+    const routes=[...controls,...sources.map(s=>edge(s,s.upgradeTo,'upgrade','pause'))]
+    assert.equal(routes.length,4,name)
+    assert.equal(new Set(routes.flatMap(r=>[r.source,r.target])).size,8,name)
+    assert(routes.every(r=>caps.get(r.source).layer===(field==='beach'?'Water':'Land')))
+    groups.push({batch:'advance-'+name,field,routes,hqs:controls.length})
+  }
+  const domains=['LAND','AIR','NAVAL']
+  for(const domain of domains){
+    add(domain.toLowerCase(),selected.filter(s=>has(s,'RESEARCH') && has(s,domain)),domain)
+  }
+  add('mass',selected.filter(s=>has(s,'MASSEXTRACTION')))
+  add('shield',[...selected.filter(s=>has(s,'SHIELD')),
+    ...selected.filter(s=>s.tech==='TECH1' && has(s,'FACTORY') && has(s,'AIR'))])
+  for(const domain of domains){
+    const pairs=selected.filter(s=>has(s,'SUPPORTFACTORY') && has(s,domain))
+    assert.equal(pairs.length,4,domain)
+    for(const i of [0,2]){
+      const pair=pairs.slice(i,i+2)
+      add('support-'+domain.toLowerCase()+'-'+(i/2+1),pair,domain,pair.map(s=>headquarters(s,domain)))
+    }
+  }
+  const upgrades=groups.flatMap(g=>g.routes.slice(g.hqs).map(r=>r.source)).sort()
+  assert.deepEqual(upgrades,selected.map(s=>s.id))
+  return groups
+}
+
 export function slotCounts(sites) {
   return Object.fromEntries(sites.flatMap(s=>[s.source,s.target]).map(id=>{
     const n=+roster.get(id)?.count

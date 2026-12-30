@@ -72,7 +72,7 @@ export function inspectFire(job,rows) {
     const hp=+values.pop(), angle=heading*Math.PI/360
     const air=(job.air&&army===2)||(job.strike&&id===actors[0].id)
     const afloat=job.coastal ? id!==job.power : job.strike?.water && army===2
-    const elevation=air?25:afloat?12:16
+    const elevation=air?25:job.submerged&&army===1&&afloat?8:afloat?12:16
     assert.deepEqual(values.map(Number),[x,elevation,z,Math.fround(Math.cos(angle)),0,Math.fround(Math.sin(angle)),0,state])
     assert(hp>0)
     return {entity,hp}
@@ -87,7 +87,7 @@ export function inspectFire(job,rows) {
   for(const [index,actor] of actors.entries()) {
     const {id,x,z,heading}=actor
     let {entity}=spawn(5,job.entry??id,1,x,z,heading,job.ground?1:2)
-    if(job.coastal)take(5,'layer',entity,'Water')
+    if(job.coastal)take(5,'layer',entity,job.submerged?'Sub':'Water')
     let handoff
     if(job.entry){
       const [next,key,owner,px,py,pz,layer,hp]=take(setup,'handoff',entity)

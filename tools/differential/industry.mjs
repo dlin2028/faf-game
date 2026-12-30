@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict'
 import { sha256 } from '../files.mjs'
-import { planIndustry, planYards, slotCounts } from './industry-plan.mjs'
+import { planIndustry, planUpgrades, planYards, slotCounts } from './industry-plan.mjs'
 
 const {batches}=planIndustry()
 const yards=planYards()
+const upgrades=planUpgrades()
 const pilot=new Set(['flat-1','beach-1','held'])
 const pairs=groups=>groups.flatMap(({batch,field})=>[false,true].map(probe=>({
   id:'industry-'+batch+'-'+(probe?'p':'a'),kind:'industry',batch,field,probe,
@@ -21,6 +22,7 @@ export const industryFamilies={
   industryRest:paired.filter(o=>!pilot.has(o.batch)),
   industrySingle:batches[0].routes.flatMap(r=>isolate(batches[0],r.source,true)),
   industryYards:pairs(yards),
+  industryUpgrades:pairs(upgrades),
 }
 
 export function reduceIndustry({job},source){
@@ -31,7 +33,7 @@ export function reduceIndustry({job},source){
 }
 
 export function industry({batch,field,probe,only,short}) {
-  const group=batches.find(g=>g.batch===batch)??yards.find(g=>g.batch===batch)
+  const group=[...batches,...yards,...upgrades].find(g=>g.batch===batch)
   assert(group && group.field===field && typeof probe==='boolean','unknown industry plan')
   const {routes,held=false,hqs=0}=group
   let sites=routes.map(({source,target,mechanic,role},i)=>({

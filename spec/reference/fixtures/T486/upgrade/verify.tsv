@@ -1,0 +1,9 @@
+id	entity	samples	points	sim104Diff	firstTick	firstSlot	restOnlyDiff	required	heldOut	projectedDiff	reversedDiff	reversedTick	reversedSlot	reversedLast
+uab1202	1	267	2937	1572	14	1	1572	6	8	0	0	-	-	-
+ueb1202	2	267	3204	3144	14	0	3144	10	2	0	0	-	-	-
+urb1202	3	267	2670	2358	14	1	2358	7	2	0	249	130	7	1940
+uab1302	5	285	3135	2850	13	1	126	5	6	0	-	-	-	-
+ueb1302	6	285	3420	3135	13	1	231	11	0	0	-	-	-	-
+urb1302	7	285	2850	2565	13	1	2556	7	2	0	-	-	-	-
+xsb1302	8	285	1140	855	13	1	63	3	0	0	-	-	-	-
+ueb4202	2	327	4905	4785	14	0	4785	12	3	0	1742	24	2	2440

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { sha256 } from '../files.mjs'
 import { table } from './tables.mjs'
 import { targetRoute } from './ground-targets.mjs'
 
@@ -24,6 +25,34 @@ function approach(name,x,heading,start){
 const east=approach('east',80,90,8),west=approach('west',136,35,19)
 const fixed=r=>r.actors[0].id!=='xrb2308'
 const discarded=[...east,...west].filter(r=>!fixed(r))
+
+const gaps=new Set(fixture('T477/operations')
+  .filter(r=>r.untested.split(',').includes('weapons')).map(r=>r.id))
+const mobile=fixture('T306/capabilities').filter(r=>gaps.has(r.id) && r.variant==='base' &&
+  ['Water','Sub'].includes(r.layer) && r.categories.split(',').includes('MOBILE'))
+assert.equal(mobile.length,38)
+const guns=Map.groupBy(fixture('T306/weapons').filter(w=>w.manual==='0'),w=>w.id)
+const fleet=mobile.filter(({id})=>{
+  const mounts=guns.get(id)??[]
+  const clear=mounts.every(w=>+w.maxRadius<Math.hypot(224-128,192-32))
+  return clear && mounts.some(w=>w.hasProjectile==='1' && w.dummy==='0' &&
+    !['Anti Air','Defense'].includes(w.category) && +w.damage>0 && +w.minRadius<=24 && +w.maxRadius>=24)
+})
+assert.equal(fleet.length,28)
+
+function fleetApproach(turn){
+  const x=turn?128:80
+  return fleet.flatMap(({id})=>{
+    const [a,b]=Buffer.from(sha256('3840/'+id),'hex')
+    const heading=turn?a%121-60:90
+    return [false,true].map(probe=>({
+      id:'fire-fleet-'+(turn?'turn':'east')+'-'+id+'-'+(probe?'p':'a'),
+      kind:'fire',field:'beach',probe,start:turn?8+b%12:8,cap:200,health:[21,50,100,150,198],
+      actors:[{id,x,z:192,dx:104-x,dz:0,heading}],
+    }))
+  })
+}
+
 export const coastalFamilies={
   coastal:east.filter(fixed),
   coastalTurn:west.filter(fixed),
@@ -31,12 +60,15 @@ export const coastalFamilies={
   coastalDeploy:discarded.map(r=>({
     ...r,id:r.id.replace('xrb2308','xrb2309'),actors:[{...r.actors[0],id:'xrb2309'}],
   })),
+  fleetEast:fleetApproach(false),
+  fleetTurn:fleetApproach(true),
 }
 
 export function coastalPlan(options){
-  if(!options.id?.startsWith('fire-coast-')){
+  if(!/^fire-(coast|fleet)-/.test(options.id)){
     assert.equal(options.coastal,undefined)
     assert.equal(options.entry,undefined)
+    assert.equal(options.submerged,undefined)
     return
   }
   const {id,actors,probe,kind,field,start,cap,health}=options
@@ -47,6 +79,12 @@ export function coastalPlan(options){
     const {id:key,x,z,dx,dz,heading}=actors[0]
     assert.deepEqual({id,actors:[{id:key,x,z,dx,dz,heading}],probe,kind,field,start,cap,health},expected)
   }else assert.deepEqual(options,expected)
+  if(id.startsWith('fire-fleet-')){
+    const actor=fleet.find(s=>s.id===actors[0].id)
+    const c=Buffer.from(sha256('3840/'+actor.id),'hex')[2]
+    const order=start+2+(id.startsWith('fire-fleet-turn-')?c%17:0)
+    return {coastal:true,submerged:actor.layer==='Sub',ground:targetRoute('uab0103',order)}
+  }
   const entry=actors[0].id==='xrb2309'?{entry:'xrb2308'}:{}
   return {coastal:true,...entry,ground:targetRoute('uab0103',start===8?10:37)}
 }
