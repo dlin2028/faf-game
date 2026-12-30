@@ -96,3 +96,11 @@ The [acceptance goals](../GOAL.md) still require standalone stock
 fields, service play, original-client replay exchange, complete
 coverage and distribution review. This edition does not establish
 those results.
+
+## Completed independent fields
+
+The [54 independently authored fields](../reference/fixtures/T288/sim-98.tsv)
+also matched 606,376 live states, 12,150 computed checks and
+277 timed results. Of the 54 selected recordings, 46 satisfy
+the source report condition. Four lack a report and four have
+one extra. The comparison excludes the superseded A30 window.

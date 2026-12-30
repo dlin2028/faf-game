@@ -1,4 +1,4 @@
-import { base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls } from './edition.mjs'
+import { hasFlightControls, base, desktop as original, measurements, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls } from './edition.mjs'
 import { checkedPath, requireFact, sameSet, uint, unique } from './tables.mjs'
 
 const wreck = '/props/defaultwreckage/defaultwreckage_prop.bp'
@@ -213,6 +213,17 @@ function traceAccess(table, desktop, edition) {
           row.at+' invalid strategic launch')
         record(row,'T217',true,id)
       }
+    }
+  }
+  if (hasFlightControls(edition)) {
+    const path='/meshes/game/ferry_lod0.scm'
+    const ids=['uaa0104','uaa0107','uea0104','uea0107','uea0203','ura0104','ura0107','xea0306','xsa0104','xsa0107']
+    requireFact(!evidence.has(path),'unexpected prior ferry data')
+    const fields='trial vpath provider recording_sha256 loaded'
+    for (const [i,row] of table('fixtures/T445/access.tsv',fields,ids.length).entries()) {
+      requireFact(row.trial===ids[i] && row.vpath===path && row.provider==='meshes.scd' &&
+        row.loaded==='yes' && /^[a-f0-9]{64}$/.test(row.recording_sha256),row.at+' invalid ferry marker')
+      record(row,'T445',true,row.trial)
     }
   }
   if (hasBatteries(edition)) {
@@ -430,6 +441,7 @@ function exactDuration(decimal, at) {
 
 function models(table, files, evidence, edition) {
   const sources = measurements.slice()
+  if (hasFlightControls(edition)) sources.push(['fixtures/T445/models-extra.tsv','T445',1])
   if (hasNavalTargets(edition)) sources.push(['fixtures/T136/animation-timing.tsv','T136',1])
   if (hasActiveMounts(edition)) sources.push(['fixtures/T137/animation-timing.tsv','T137',2])
   if (hasLineMounts(edition)) sources.push(['fixtures/T162/animation-timing.tsv','T162',1])
@@ -481,7 +493,7 @@ function models(table, files, evidence, edition) {
       const cases = events.filter(e => stage === 'base' ? base.includes(e.tag) : e.tag === stage)
       const loads = events.filter(e => e.data)
       requireFact(cases.length && presence === !cases.some(e => e.data), `${at} wrong access class`)
-      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237', 'T245', 'T259', 'T260', 'T355', 'T375', 'T388', 'T403'].includes(stage) ? e.seat : e.tag)
+      const tests = cases.filter(e => presence || e.data).map(e => ['T23', 'T40', 'T47', 'T136', 'T137', 'T162', 'T166', 'T167', 'T168', 'T169', 'T170', 'T188', 'T217', 'T218', 'T221', 'T224', 'T232', 'T233', 'T237', 'T245', 'T259', 'T260', 'T355', 'T375', 'T388', 'T403', 'T445'].includes(stage) ? e.seat : e.tag)
       sameSet(row[list].split(','), new Set(tests), at)
       if (stage !== 'base') requireFact(events[0].tag === stage, `${at} duplicate prior path`)
       if (stage === 'D04' || stage === 'D07') {

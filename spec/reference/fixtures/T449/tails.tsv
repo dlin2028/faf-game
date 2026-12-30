@@ -1,0 +1,17 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T442	contact405-xsa0402-2-p	regressed	1e6e6a327f7cc9e3fbf39340e1717fd1f1cfc11c26a6cb879ce4aebfca11f0f3	100	views	17	20	3	118	presence
+T442	contact405-xsa0402-2-p	regressed	1e6e6a327f7cc9e3fbf39340e1717fd1f1cfc11c26a6cb879ce4aebfca11f0f3	100	entries	83	95	12	118	presence
+T442	crash405-uaa0310-2-a	regressed	f7a49a8fee7b7984bc00898e5712e5e17e5cc2bc4568e59d7a15b8dfcd31a152	100	views	21	22	1	122	presence
+T442	crash405-uaa0310-2-a	regressed	f7a49a8fee7b7984bc00898e5712e5e17e5cc2bc4568e59d7a15b8dfcd31a152	100	entries	95	99	4	122	presence
+T442	water-3840-urs0302-p	regressed	6e7e1d65cd4952d6e182ce975555f4fe0733343bf76a963f6f058e4280aa53c3	450	views	23	17	6	468	presence
+T442	water-3840-urs0302-p	regressed	6e7e1d65cd4952d6e182ce975555f4fe0733343bf76a963f6f058e4280aa53c3	450	entries	58	46	12	468	presence
+T442	fire-air-390-5-a	regressed	0503852047ca51048a13624c1b9dd1776120d1b1b8c32c203de7f1d8811c0880	200	views	22	21	1	222	presence
+T442	fire-air-390-5-a	regressed	0503852047ca51048a13624c1b9dd1776120d1b1b8c32c203de7f1d8811c0880	200	entries	275	263	12	222	presence
+T442	water395-395-3-ues0202-p	regressed	289b3c37d587716f05e467193f99d3686b824c523764e651d81f8834b2be35e1	450	views	24	25	1	475	presence
+T442	water395-395-3-ues0202-p	regressed	289b3c37d587716f05e467193f99d3686b824c523764e651d81f8834b2be35e1	450	entries	62	64	2	475	presence
+T442	cargo-424-url0306-1-a	regressed	7327b00f1a4cf21b07a1a98543460ab7e4b0fe826cd504d70b9cc675e9789dbf	500	views	25	26	1	526	presence
+T442	cargo-424-url0306-1-a	regressed	7327b00f1a4cf21b07a1a98543460ab7e4b0fe826cd504d70b9cc675e9789dbf	500	entries	65	67	2	526	presence
+T442	service-416-ual0301-shieldcombat-clear20-p	regressed	f95eb9761385b9e9cb7804f5bc30b56daef3776224315fb6d1e4cae8836b82a8	400	views	14	22	8	415	presence
+T442	service-416-ual0301-shieldcombat-clear20-p	regressed	f95eb9761385b9e9cb7804f5bc30b56daef3776224315fb6d1e4cae8836b82a8	400	entries	212	308	96	415	presence
+T442	dive-426-xss0201-a	regressed	8a717c271274eab4b9335a04eff46dc565a126f49a47ed6b51fb85487229d8c1	300	views	25	26	1	326	presence
+T442	dive-426-xss0201-a	regressed	8a717c271274eab4b9335a04eff46dc565a126f49a47ed6b51fb85487229d8c1	300	entries	210	216	6	326	presence

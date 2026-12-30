@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasCreationBindings, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions } from './edition.mjs'
+import { hasFlightControls, hasCreationBindings, hasNavalTargets, hasActiveMounts, hasLineMounts, hasLightWalkers, hasPassengerFolds, hasMovingPassengers, hasBatteries, hasStrategicLaunches, hasStructureUpgrades, hasFiringPaths, hasAirSeaFire, hasBeamOrigins, hasSorties, hasFixedFire, hasContactActions } from './edition.mjs'
 import { requireFact } from './tables.mjs'
 
 const tables = [
@@ -87,6 +87,9 @@ export function reviewedTrails(read, edition) {
     review('T170/', ['access','animation-timing'],
       'f34284d1ceab221bc090611ba052fa70f5efe577ff1bf4967b99a8b1ab8161c5', 'T170 transport evidence')
   }
+  if (hasFlightControls(edition))
+    review('T445/', ['access','models-extra'],
+      '6989c9120c6a6051b947fef06784b5b72441b1515a6b3d9fd04d934d0fed8320', 'T445 ferry marker evidence')
   if (hasBatteries(edition)) {
     review('T188/', ['access','animation-timing','models-extra'],
       'dca246b4465893d1b5dd50c51caedd7400f14969ff0a9281a2a6925c53cfb7a1', 'T188 weapon evidence')

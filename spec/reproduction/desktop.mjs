@@ -622,6 +622,13 @@ const providers = new Map([
     manifest: 'ff36f00137543f8af1a052eb917fb95aaf2cac99de2b20a836353ef161eed9bf',
     changes: 'd89536eda30fa55648fba907fb2e9548a8fc902a3ebf712da8655737dbe6304c',
   }],
+  ['sim-99', {
+    parent: 'sim-98', bytes: 2690528189,
+    ledger: 'e19dfa0a537b2ffaa4558f7b43cca2d34df4e847a5a0ea1da1adfd5f4d69059a',
+    manifest: 'f27bdde8f03788a0d6f36ffdbea566f47420dfaab3eb34f2107583f546d018cf',
+    changes: 'e1b991e51bc3cdecd61079ecded0c72644d9982d0e5072e5c6c6b89cd56c50d2',
+    actions: ['content/meshes/game/ferry_lod0.scm'],
+  }],
 ])
 
 export function desktopArguments(values) {

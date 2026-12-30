@@ -62,7 +62,7 @@ export function aimModel(record,table) {
 
 // Include the T433 target controls and the T432 water point in the
 // existing movement hierarchy. Keep the action slots in numeric order.
-export function receivingInputs(table) {
+export function receivingInputs(table,flight=false) {
   const roster=new Map(table('roster').map(r=>[r.id,r]))
   const points=Map.groupBy(table('controls'),r=>r.key)
   function anchor(id,scale,count,slot,parent,name) {
@@ -99,6 +99,22 @@ export function receivingInputs(table) {
     'T435/ual0303-87-siblings-',
     'T435/ual0303-88-timer-','T435/ual0303-88-siblings-',
     'T434/ura0401-198-timer-','T431/urs0201-273-transform-','T431/xsl0205-423-sink-']
+  if (flight) {
+    expected.set('265',[4,6,7,9,13,14,15,16,17,18,20,21,22,23,24,25,38,39,40,41,42,43])
+    files.push('T447/url0402-265-foot-')
+    const landing=[1,2,19,23,27,31,33,34,35,37,38]
+    for(const [group,slots,path] of [
+      ['89',[4,5,9,10,13,14],'ual0303-89-walk-'],
+      ['120',[6,7,25,32,33,37],'uea0104-120-timer-'],
+      ['191',landing,'ura0104-191-timer-'],
+      ['192',[...landing,39],'ura0104-192-timer-']
+    ]) {
+      if (expected.has(group)) throw Error('Duplicate flight group '+group)
+      expected.set(group,slots)
+      for(const slot of slots) names.set(group+'/'+slot,'Lug'+slot)
+      files.push('T444/'+path)
+    }
+  }
   const {bindings,values,sources}=measuredEventPaths(table,files,names,expected)
   return {anchors,bindings,values,sources,reads:new Set(sources.keys()),additions:new Set()}
 }

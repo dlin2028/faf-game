@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -137,6 +137,12 @@ const sinkingRoots = new Map([
 ])
 
 // Only relax the sign check on individually verified signed paths.
+const flightRotations = new Map([
+  ['/units/uea0104/uea0104_atakeoff01.sca',[
+    ['Lug6','1cc56dad841ad2e51e5f73d720ed53da466dc8f0d38cef0ba7e86646705361cf'],
+    ['Lug7','e5835d6ad368452f27b3d37691d7cb37913a76a6e161e14dc863e478f395c78e'],
+  ]]
+])
 const consumerRotations = new Map([
   ['/units/ual0303/ual0303_adeath01.sca',[
     ['Lug3','9ce95b41ed7048a4ef40397cfe17e73a30290472a2b181a8b9b019efcea2e0c1'],
@@ -299,7 +305,8 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasConsumerControls(edition) && consumerRotations.get(entry.vpath)) ||
+  const changes = (hasFlightControls(edition) && flightRotations.get(entry.vpath)) ||
+    (hasConsumerControls(edition) && consumerRotations.get(entry.vpath)) ||
     (hasTransferControls(edition) && transferRotations.get(entry.vpath)) ||
     (hasEventControls(edition) && eventRotations.get(entry.vpath)) ||
     (hasProductionControls(edition) && productionRotations.get(entry.vpath)) ||

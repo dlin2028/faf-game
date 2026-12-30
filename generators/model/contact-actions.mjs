@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
@@ -193,6 +193,7 @@ const waterImpactControls=measuredControls(waterImpactInputs)
 const transferControls=measuredControls(transferInputs)
 const diveControls=measuredControls(diveInputs)
 const receivingControls=measuredControls(receivingInputs)
+const flightControls=measuredControls(table=>receivingInputs(table,true))
 
 export function transferModel(record,edition) {
   if (!hasTransferControls(edition)) return record
@@ -435,7 +436,8 @@ export function movementAction(record,edition) {
   if (!hasTransferControls(edition)) return water
   const transfer=apply(water,transferControls())
   if (!hasConsumerControls(edition)) return transfer
-  return apply(apply(transfer,diveControls()),receivingControls())
+  const actions=hasFlightControls(edition)?flightControls():receivingControls()
+  return apply(apply(transfer,diveControls()),actions)
 }
 
 function movementLayersFor(record,edition) {
