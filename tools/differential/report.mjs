@@ -12,9 +12,12 @@ import { activateIndustry } from './industry-observations.mjs'
 import { activateEngineers, engineerSummary } from './service-observations.mjs'
 import { activatePods } from './pod-observations.mjs'
 import { activatePlant } from './plant-observations.mjs'
+import { activateStructure, structureSummary } from './structure-observations.mjs'
+import { activatePlume, plumeSummary } from './plume-observations.mjs'
 import { activateFerry } from './ferry-observations.mjs'
 import { activateDive, diveSummary } from './dive-observations.mjs'
 import { activateAim, aimSummary } from './aim-observations.mjs'
+import { activateCharge, chargeSummary } from './charge-observations.mjs'
 import { activateBarrier } from './barrier-observations.mjs'
 import { activateEnhancement } from './enhancement-observations.mjs'
 
@@ -44,12 +47,18 @@ export function activation(row,neutral=false) {
     const state = !counts ? 'unobserved' : counts.different ? 'different' : 'matched'
     items.push({id,mechanic,stage,scope,state,case:job.id, ...counts})
   }
-  if (job.kind==='aim') {
+  if (job.kind==='charge') {
+    if (job.probe&&neutral) activateCharge(job,events,add)
+  } else if (job.kind==='aim') {
     activateAim(job,events,add)
   } else if (job.kind==='dive') {
     activateDive(job,events,add)
   } else if (job.kind==='plant') {
     if (!job.probe || neutral) activatePlant(job,events,add)
+  } else if (job.kind==='structure') {
+    if (job.probe&&neutral) activateStructure(job,events,add)
+  } else if (job.kind==='plume') {
+    if (!job.probe||neutral) activatePlume(job,events,add)
   } else if (job.kind==='ferry') {
     if (!job.probe || neutral) activateFerry(job,events,add)
   } else if (job.kind==='pods') {
@@ -287,11 +296,12 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.strike||['plant','ferry'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.strike||['plant','ferry','charge','structure','plume'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
         !clean.events.different && Object.entries(probe.events.byStage)
-          .every(([stage,v])=>!v.different || ['pose','point','watch'].includes(stage))
+          .every(([stage,v])=>!v.different || ['pose','point','watch'].includes(stage) ||
+            ['charge','structure'].includes(probe.job.kind)&&stage==='named')
     }
     pairs.push(pair)
   }
@@ -330,6 +340,12 @@ export function report(batch) {
   if(dive)summary.dive=dive
   const aim=aimSummary(trials,pairs)
   if(aim)summary.aim=aim
+  const structure=structureSummary(trials,pairs)
+  if(structure)summary.structure=structure
+  const plume=plumeSummary(trials,pairs)
+  if(plume)summary.plume=plume
+  const charge=chargeSummary(trials,pairs)
+  if(charge)summary.charge=charge
   const engineers=engineerSummary(trials,pairs)
   if(engineers){
     const {actors,...counts}=engineers

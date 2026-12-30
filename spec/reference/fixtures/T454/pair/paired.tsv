@@ -1,0 +1,2 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+charge-454-uab2204	160	160	4	160	1406	158	1,1,1,1	1,1,1,1	-	spawn=2,health=154,order=1,end=1	96682cbee10c12327139812c16af8e95ae87956d62f309f1a77a3aa96224c408	2627a8a5e679eea31f0cb75cd74c1d26f985a56cc76a2b5cd51d99f26327b85c

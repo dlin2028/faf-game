@@ -1,0 +1,4 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uab2204/uab2204_lod0.scm	/units/uab2204/uab2204_aactivate.sca	15	14	3e0f5c29	3f1fdf80 3496eabd b5050dcc 3f800000 00000000 00000000 00000000	Barrel_Left	charge-effect	83c9135416d49699e4e7874c105bbae950c9cbfcee36ad72ce90b18b32c8d3f4
+/units/uab2204/uab2204_lod0.scm	/units/uab2204/uab2204_aactivate.sca	16	14	3e0f5c29	400b53f7 3b57f13b 4079429d 3f800000 00000000 a5c479e4 00000000	Turret_Right_Muzzle	charge-effect	df7ab4b6352d43e9cb726a31e3dc9cbd7534c87df4ceb1ea80d9abeef7d99a33
+/units/uab2204/uab2204_lod0.scm	/units/uab2204/uab2204_aactivate.sca	18	15	3e0f5c29	3495d794 3b57f488 4079429f 3f800000 b14f0a94 a51972ae 16f83424	Turret_Left_Muzzle	charge-effect	ca4c351ab0e4fe651b24a62fe53a6dcbd7c5fe212c08fb291fe873e91c620ed4

@@ -5,6 +5,7 @@ import { plantFields, plantProbes } from './plant-observations.mjs'
 import { ferryFields, ferryProbes } from './ferry-observations.mjs'
 import { diveFields, diveProbes } from './dive-observations.mjs'
 import { aimFields, aimProbes } from './aim-observations.mjs'
+import { chargeFields, chargeProbes } from './charge-observations.mjs'
 import { podFields, podProbes } from './pod-observations.mjs'
 import { crashFields, crashProbes } from './crash-observations.mjs'
 import { fireFields, fireProbes, inspectFire } from './fire-observations.mjs'
@@ -16,6 +17,8 @@ import { enhancementFields, enhancementProbes } from './enhancement-observations
 import { describeInjury, injuryFields, injuryProbes } from './injury-observations.mjs'
 import { describeService, serviceFields, serviceProbes } from './service-observations.mjs'
 import { describeShield, shieldFields, shieldProbes } from './shield-observations.mjs'
+import { structureFields, structureProbes } from './structure-observations.mjs'
+import { plumeFields, plumeProbes } from './plume-observations.mjs'
 
 const arms = {
   spawn:'entity id army x y z', build:'entity product x y z canBuild place',
@@ -38,15 +41,21 @@ const sink = {
 }
 
 export const fields = { dock:dockFields, crash:crashFields, arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields, industry:industryFields }
+fields.structure=structureFields
+fields.plume=plumeFields
 fields.barrier=barrierFields
 fields.pods=podFields
 fields.plant=plantFields
 fields.ferry=ferryFields
 fields.dive=diveFields
 fields.aim=aimFields
+fields.charge=chargeFields
 const probes = {
+  charge:chargeProbes,
   aim:aimProbes,
   plant:plantProbes,
+  structure:structureProbes,
+  plume:plumeProbes,
   ferry:ferryProbes,
   dive:diveProbes,
   pods:podProbes,

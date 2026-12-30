@@ -1,0 +1,2 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+structure-457	100	100	2	100	1397	11	1,1,1,1	1,1,1,1	-	place=5,spawn=5,end=1	4b0ae4f2af89ee1738c21a04993eaeb2cfd430188ad1026e7fe0f4e83b9b04c7	00797050821974f185848bb229a87f98584697099b6a1d37eec75a926f1b276a

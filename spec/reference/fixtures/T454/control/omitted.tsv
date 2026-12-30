@@ -1,0 +1,13 @@
+group	id	slot	parent	installedParent	sameRest	route	installedSelector	peer	newTrackWouldAlsoBindPeerSlot	use	roles	refSha256
+58	uab2204	3	0	0	0	0/3	Lug3	38	-	conditional-only	conditional:chrono,conditional:damage	cd608e5edc09c162dc8fabcf941aa6dcb7c378cbd1dd6b1ad47402b075379850
+58	uab2204	4	0	0	0	0/4	Lug4	38	-	conditional-only	conditional:chrono,conditional:damage	d095386ebe02bdc798326ffc53e51407c24ec722b2a8e92eb9bb48c60d5617ec
+58	uab2204	5	0	0	0	0/5	Lug5	38	-	conditional-only	conditional:chrono,conditional:damage	317a54b1f8455d58c8ca4e6a1b92e7eae2face6b3a81764bd2488697b0e1ea07
+58	uab2204	8	1	0	0	0/1/8	Lug8	38	-	conditional-only	conditional:chrono,conditional:damage	e3333593120e7b035aeb95c9fd82fe09e056aeb2b76ec8d6724b78fab1f457a9
+58	uab2204	9	1	0	0	0/1/9	Lug9	38	9	conditional-only	conditional:chrono,conditional:damage	3fff57a18db37f85562bb0f61fadbf9a8b2ebcde272c3552bddad394c4b56cf9
+58	uab2204	12	11	0	0	0/1/7/10/11/12	Lug12	38	-	conditional-only	conditional:chrono,conditional:damage	8b060fbdb55221e788ce81df4105b7f8c20b0ed417a591ccd55ecffe8dc0a9bb
+58	uab2204	13	11	0	0	0/1/7/10/11/13	Lug13	38	-	conditional-only	conditional:chrono,conditional:damage	6c4803d08e0b48b88d91d3605b9c7b06ce9eb36bf76a9f31c94454c1e4b5a442
+58	uab2204	15	14	14	1	0/1/7/10/11/14/15	Barrel_Left	38	-	charge-parent	auxiliary:charge,conditional:chrono,conditional:damage,parent	83c9135416d49699e4e7874c105bbae950c9cbfcee36ad72ce90b18b32c8d3f4
+58	uab2204	16	14	14	1	0/1/7/10/11/14/16	Turret_Right_Muzzle	38	-	charge-read	auxiliary:charge,charge-effect,conditional:chrono,conditional:damage	df7ab4b6352d43e9cb726a31e3dc9cbd7534c87df4ceb1ea80d9abeef7d99a33
+58	uab2204	18	15	15	1	0/1/7/10/11/14/15/18	Turret_Left_Muzzle	38	-	charge-read	auxiliary:charge,charge-effect,conditional:chrono,conditional:damage	ca4c351ab0e4fe651b24a62fe53a6dcbd7c5fe212c08fb291fe873e91c620ed4
+120	uea0104	26	4	4	1	0/4/26	Lug26	299	-	conditional-only	conditional:chrono,conditional:damage	ab8c1c29a580e364388d9aadc609f2ad268f3a37f4e73842b57620c043686da0
+120	uea0104	38	26	26	1	0/4/26/38	Lug38	299	-	conditional-only	conditional:chrono,conditional:damage	ef520d082454b600ee79bd449a6c43298b45ef83db00ab185065aed0114c8fb1

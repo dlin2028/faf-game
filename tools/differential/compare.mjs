@@ -10,9 +10,12 @@ import { validateInjury, injuryFacts } from './injury-observations.mjs'
 import { inspectEngineers, validateService } from './service-observations.mjs'
 import { inspectPods } from './pod-observations.mjs'
 import { inspectPlant } from './plant-observations.mjs'
+import { inspectStructure } from './structure-observations.mjs'
+import { inspectPlume } from './plume-observations.mjs'
 import { inspectFerry } from './ferry-observations.mjs'
 import { inspectDive } from './dive-observations.mjs'
 import { inspectAim } from './aim-observations.mjs'
+import { inspectCharge } from './charge-observations.mjs'
 import { validateShield } from './shield-observations.mjs'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -346,21 +349,27 @@ export function compareEvents(job, left, right) {
   const dock = job.kind==='dock' ? inspectDock(job,left,right,difference) : null
   const pods = job.kind==='pods' ? inspectPods(job,left,right) : null
   const plant = job.kind==='plant' ? inspectPlant(job,left,right) : null
+  const structure = job.kind==='structure' ? inspectStructure(job,left,right) : null
+  const plume = job.kind==='plume' ? inspectPlume(job,left,right) : null
   const ferry = job.kind==='ferry' ? inspectFerry(job,left,right) : null
   const dive = job.kind==='dive' ? inspectDive(job,left,right) : null
   const aim = job.kind==='aim' ? inspectAim(job,left,right) : null
+  const charge = job.kind==='charge' ? inspectCharge(job,left,right) : null
   const engineer = job.kind==='service'&&job.engineer ? inspectEngineers(job,left,right) : null
   const crash = job.kind==='crash' ? inspectCrash(job,left,right,difference) : null
-  const owners = plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const owners = plume?.owners ?? structure?.owners ?? charge?.owners ?? plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   if (crash) Object.assign(summary,{crash:crash.summary,points:crash.points,alignedStages:crash.stages})
   if (dock) Object.assign(summary,{dock:dock.summary,points:dock.points,alignedStages:dock.stages})
   if (pods) summary.pods=pods.summary
   if (plant) summary.plant=plant.summary
+  if (structure) summary.structure=structure.summary
+  if (plume) summary.plume=plume.summary
   if (ferry) summary.ferry=ferry.summary
   if (dive) summary.dive=dive.summary
   if(aim)summary.aim=aim.summary
-  const describe = plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
+  if(charge)summary.charge=charge.summary
+  const describe = plume?.describe ?? structure?.describe ?? charge?.describe ?? plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (job.ground&&job.probe)summary.ground=groundEvidence(job,firing,right)
   if (job.water) summary.water=waterFacts(job,left)
@@ -432,6 +441,8 @@ export function compareEvents(job, left, right) {
       if(stage==='contact')delta.selector=(a ?? b).marker.split('|')[3]
     }
     firing?.difference(i,delta)
+    structure?.difference(i,delta)
+    charge?.difference(i,delta)
     stats.first ??= delta
     if (observation) {
       observation.different++

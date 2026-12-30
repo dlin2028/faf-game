@@ -7,6 +7,7 @@ import { plant, plantFamilies } from './plant.mjs'
 import { ferry, ferryFamilies } from './ferry.mjs'
 import { dive, diveFamilies } from './dive.mjs'
 import { aim, aimFamilies } from './aim.mjs'
+import { charge, chargeCases } from './charge.mjs'
 import { pods, podFamilies } from './pods.mjs'
 import { crash, crashCases, crashContact } from './crash.mjs'
 import { walk } from './walk.mjs'
@@ -29,6 +30,8 @@ import { sink, sinkCases } from './sink.mjs'
 import { injury, injuryCases } from './injury.mjs'
 import { service, serviceCases, engineerFamilies } from './service.mjs'
 import { shield, shieldCases, powerCases } from './shield.mjs'
+import { structure, structureCases } from './structure.mjs'
+import { plume, plumeCases } from './plume.mjs'
 
 export const first = ['flat', 'slope', 'still'].flatMap(name =>
   [false, true].map(probe => ({
@@ -40,9 +43,15 @@ export const standard = [...first, ...rideCases, ...worksCases]
 const generators = { plant, pods, dock, crash, walk, crossings, ride, works, industry, barrier, arms, sink, shield, service, injury, fire, enhancement, sonar }
 const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
+generators.structure=structure
+families.structure=structureCases
+generators.plume=plume
+families.plume=plumeCases
 generators.ferry=ferry
 generators.dive=dive
 generators.aim=aim
+generators.charge=charge
+families.charge=chargeCases
 Object.assign(families,strikeFamilies,plantFamilies,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,ferryFamilies,aimFamilies,groundFamilies)
 
 export function familyCases(name) {

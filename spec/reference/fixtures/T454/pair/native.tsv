@@ -1,0 +1,3 @@
+id	nativeSHA256	scriptSHA256	writerStates	readerStates	changedStates	writerChecks	readerChecks	changedChecks	reports	distinct	missing	wrong	lastReport	writerFaults	readerFaults
+charge-454-uab2204-a	54567673184dac871ea196a828e6a5d01a0279e2d00aa45b3c61e977e279b440	3df338444f71dd431f1a250a2feb5bd252eb0a195f1b97f07aab4d3bfc117a6d	161	174	0	4	4	0	4	4	-	0	150	1	1
+charge-454-uab2204-p	ed6d77800e98f178fbb231f65be1ea55ded8fc0ac4dab451a94cf953a391f91a	8357a2a796c3f2dc955cce499e655332d362cd1928a16de83abf2542db644014	161	176	0	4	4	0	4	4	-	0	150	1	1

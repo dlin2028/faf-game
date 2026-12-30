@@ -1,0 +1,3 @@
+id	nativeSHA256	scriptSHA256	writerStates	readerStates	changedStates	writerChecks	readerChecks	changedChecks	reports	distinct	missing	wrong	lastReport	writerFaults	readerFaults
+structure-457-a	d8dd76b0c6db14fbb1b90ad905100521215f936adeac2e38e058ee24a8941dec	67a903e933256f2c4e9ecf499c897a6396508b97371f5b5de297fe0efc363eea	101	114	0	3	3	0	3	3	-	0	100	1	1
+structure-457-p	17e93afc52dde8471d91e307dd37a5b730bf6a70c83cc9c936b5580b5cf8ae95	b9a3a193fa97085216c20a8cada4ad43aed4115c2c402db409aba3b20b2eb140	101	112	0	3	3	0	3	3	-	0	100	1	1
