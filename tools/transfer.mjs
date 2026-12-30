@@ -6,12 +6,12 @@ import pins from '../spec/reproduction/pins.json' with {type:'json'}
 import {auditAccess,auditRegistry} from './access.mjs'
 import {outcomeReceipt} from './atlas-batch.mjs'
 import {verifyReplayOutcomes} from './replay/outcomes.mjs'
-import {relayPair,validateRelay,validateTransfer,validateTrial} from './evidence.mjs'
+import {arsenicPeer,relayPair,validateArsenic,validateRelay,validateTransfer,validateTrial} from './evidence.mjs'
 import {checkedFile,fileMatches,hashFile,isWithin} from './files.mjs'
 import {matchPlan} from './match.mjs'
 import {generators,recheck,verify} from './package.mjs'
 import {readReplay} from './replay.mjs'
-import {notices,reopenOnPeer,reopenRelay} from './trial.mjs'
+import {notices,reopenArsenic,reopenOnPeer,reopenRelay} from './trial.mjs'
 
 const text=(dir,name)=>readFileSync(checkedFile(dir,name),'utf8')
 const json=(dir,name)=>JSON.parse(text(dir,name+'.json'))
@@ -47,18 +47,21 @@ export function targetFor(source) {
 }
 
 export function validatedCapture(root,dir) {
-  return checkCapture(root,dir,false)
+  return checkCapture(root,dir)
 }
 
-function checkCapture(root,dir,local) {
+const relay={field:'relay_plain',plan:[{}],peer:id=>relayPair(id).other,reopen:reopenRelay,validate:validateRelay}
+const arsenic={field:'arsenic_ford',plan:[{scenario:'arsenic_ford'}],peer:arsenicPeer,reopen:reopenArsenic,validate:validateArsenic}
+
+function checkCapture(root,dir,profile) {
   const request=json(dir,'request')
   const {manifestSha256,replaySha256,map}=request
-  const target=local ? relayPair(manifestSha256).other : targetFor(manifestSha256)
+  const target=profile ? profile.peer(manifestSha256) : targetFor(manifestSha256)
   const manifest=recheck(root,manifestSha256)
   const field=manifest.scenarios.find(f=>f.scenarioFile===request.scenarioFile)
-  const fields=local?['relay_plain']:['arsenic_ford','albatross_cut']
+  const fields=profile?[profile.field]:['arsenic_ford','albatross_cut']
   assert.ok(field && fields.includes(field.id),'Unexpected reconstruction scenario')
-  const [item]=matchPlan([local?{}:{scenario:field.id}],manifest.scenarios)
+  const [item]=matchPlan(profile?.plan??[{scenario:field.id}],manifest.scenarios)
   const match=checkedFile(dir,'match.lua')
   assert.ok(item.match.equals(readFileSync(match)),'Match bytes changed')
   assert.deepEqual(json(dir,'input'),{...item.request,manifestSha256})
@@ -81,14 +84,14 @@ function checkCapture(root,dir,local) {
   const own=captured(reader,toolDir,'reader',[
     '--replay',replay,'--focus','-1','--disk-trace',join(reader,'access.txt'),
     '--blueprint-order',join(reader,'registry.txt'),
-    ...(local?['--sync-dump',join(reader,'sync.bin'),'--lane-sizes',join(reader,'lanes.csv')]:[])
+    ...(profile?['--sync-dump',join(reader,'sync.bin'),'--lane-sizes',join(reader,'lanes.csv')]:[])
   ],root,request)
   const evidence=audit(root,manifest,replay,toolDir,reader,map)
   const result=validateTrial(request,live,own,recording)
   const logs={server:notices(text(server,'game.log')),reader:notices(text(reader,'game.log'))}
   const original=json(dir,'verdict')
   const common={label:basename(dir),scenario:map}
-  if(local) assert.equal(original.passed,true,'Missing successful source trial')
+  if(profile) assert.equal(original.passed,true,'Missing successful source trial')
   if (original.passed) {
     assert.deepEqual(original,{...common,passed:true,...result,...evidence,logs,replaySha256})
   } else {
@@ -121,29 +124,38 @@ export function transfer(root,dir,other,output) {
 }
 
 export async function relayTransfer(root,dir,other,output) {
-  const run=dirname(dir)
-  for (const path of [root,run,other]) assert.ok(!isWithin(path,output),'Overlapping output')
   const {manifestSha256}=json(dir,'request')
   const pair=relayPair(manifestSha256)
   for (const [path,edition,pin] of [[root,pair.source,manifestSha256],[other,pair.target,pair.other]]) {
     const recipe=await generators(edition,false,true)
     assert.equal(verify(path,recipe).manifest,pin,'Unexpected relocated installation')
   }
-  assert.deepEqual(json(run,'plan'),[{}])
-  const {request,replay,receipt,recording,live,own,target,source}=checkCapture(root,dir,true)
+  return measuredTransfer(root,dir,other,output,relay)
+}
+
+export function arsenicTransfer(root,dir,other,output) {
+  return measuredTransfer(root,dir,other,output,arsenic)
+}
+
+async function measuredTransfer(root,dir,other,output,profile) {
+  const run=dirname(dir)
+  for (const path of [root,run,other]) assert.ok(!isWithin(path,output),'Overlapping output')
+  assert.deepEqual(json(run,'plan'),profile.plan)
+  const {request,replay,receipt,recording,live,own,target,source}=checkCapture(root,dir,profile)
+  const {manifestSha256}=request
   const match=checkedFile(dir,'match.lua')
   const matchReceipt=hashFile(match)
   assert.equal(matchReceipt.sha256,request.matchSha256)
   const ownOutcomes=await outcomeReceipt(dir,request,manifestSha256)
   assert.deepEqual(json(dir,'outcomes'),{label:basename(dir),passed:true,...ownOutcomes})
-  const {playback,reader,manifest,toolDir}=reopenRelay({
+  const {playback,reader,manifest,toolDir}=profile.reopen({
     root:other,output,replay,receipt,manifestSha256:target
   })
   const consumer={...request,manifestSha256:target}
   write(output,'identities',{request,consumer,receipt})
   const log=notices(text(reader,'game.log'))
   const evidence=audit(other,manifest,replay,toolDir,reader,request.map)
-  const result=validateRelay(request,live,{...playback,request:consumer},recording)
+  const result=profile.validate(request,live,{...playback,request:consumer},recording)
   const sync=checkedFile(reader,'sync.bin'),csv=checkedFile(reader,'lanes.csv')
   const dump=hashFile(sync),lanes=hashFile(csv)
   const observed=await verifyReplayOutcomes(sync,csv,live.result)

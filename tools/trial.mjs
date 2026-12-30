@@ -8,7 +8,7 @@ import { generators, recheck, verify } from './package.mjs'
 import { project } from './runtime.mjs'
 import { selection } from '../spec/inventory/edition.mjs'
 import { auditAccess, auditRegistry } from './access.mjs'
-import { diagnosePlayback, relayPair, validateTrial, verifyResultBoundary } from './evidence.mjs'
+import { arsenicPeer, checkArsenicPlan, diagnosePlayback, relayPair, validateTrial, verifyResultBoundary } from './evidence.mjs'
 import { matchPlan } from './match.mjs'
 import { atlas } from '../generators/map/atlas.mjs'
 import { atlasTrialPlan, atlasManifest, batchPasses, outcomeReceipt } from './atlas-batch.mjs'
@@ -109,6 +109,11 @@ export function reopenOnPeer({root,output,replay,receipt,manifestSha256}) {
 
 export function reopenRelay(input) {
   relayPair(input.manifestSha256)
+  return reopen(input,true)
+}
+
+export function reopenArsenic(input) {
+  arsenicPeer(input.manifestSha256)
   return reopen(input,true)
 }
 
@@ -235,6 +240,17 @@ export async function runReproductionPlan({root,output,plan,leadMs,timeoutSecond
   const cases = matchPlan(plan,manifest.scenarios)
   const run = prepareRun(root,output,plan,leadMs,timeoutSeconds)
   return executeTrials(run,cases,{root,manifest,manifestSha256,leadMs,timeoutSeconds})
+}
+
+export async function runArsenic(root,output,manifestSha256) {
+  arsenicPeer(manifestSha256)
+  const manifest=recheck(root,manifestSha256)
+  const plan=[{scenario:'arsenic_ford'}]
+  const cases=matchPlan(plan,manifest.scenarios)
+  checkArsenicPlan(cases[0].request)
+  const timeoutSeconds=1800
+  const run=prepareRun(root,output,plan,undefined,timeoutSeconds)
+  return executeTrials(run,cases,{root,manifest,manifestSha256,timeoutSeconds,measure:true})
 }
 
 function prepareRun(root,output,plan,leadMs,timeoutSeconds) {

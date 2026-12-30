@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util'
 import { distinct, requireFact, sha256 } from './files.mjs'
+import { arsenicBuilds } from './evidence.mjs'
 import { loadReconstruction } from './reconstruction.mjs'
 import { inputList, prop, readTable } from './runtime.mjs'
 
@@ -106,9 +107,14 @@ export function auditAccess(text, { root, replay, toolDir, local, manifest, map 
   }
   for (const name of requiredPackages) requireFact(packages.has(name), 'Missing package data for ' + name)
   const content = [...data].filter(name => name.startsWith('content/'))
-  const independent = manifest.revision === 'reproduction-sim-24'
-  if (independent) requireFact(isDeepStrictEqual(manifest,loadReconstruction().manifest), 'Invalid reproduction manifest')
-  const source = independent ? 'reproduction' : 'models'
+  let source='models'
+  if (manifest.revision === 'reproduction-sim-24') {
+    requireFact(isDeepStrictEqual(manifest,loadReconstruction().manifest), 'Invalid reproduction manifest')
+    source='reproduction'
+  } else if (manifest.revision === 'reproduction-sim-103') {
+    requireFact(sha256(JSON.stringify(manifest,null,2)+'\n')===arsenicBuilds.independent,'Invalid reproduction manifest')
+    source='reproduction'
+  }
   const models = content.filter(name => name.endsWith('.scm') && files.get(name).source === source)
   requireFact(models.length, 'Missing generated SCM data')
   return { operations, packages: [...packages].sort(), generation, content: content.length, models: models.length }

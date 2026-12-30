@@ -5,6 +5,7 @@ import assert from 'node:assert/strict'
 import { auditAccess, auditRegistry } from '../tools/access.mjs'
 import { inputList, readTable } from '../tools/runtime.mjs'
 import { loadReconstruction } from '../tools/reconstruction.mjs'
+import { catalog } from '../spec/reproduction/desktop.mjs'
 
 const root = 'C:\\Private Demo'
 const replay = 'D:\\Runs\\One\\game.scfareplay'
@@ -67,6 +68,19 @@ test('only the exact independent edition can count its own positive mesh reads',
   const falseLabel = structuredClone(manifest)
   falseLabel.files.find(r=>r.path===model).source='reproduction'
   assert.throws(()=>auditAccess(trace,{...options,manifest:falseLabel}), /Missing generated SCM/)
+})
+
+test('T482 requires the pinned independent manifest and a positive sim-103 model read',()=>{
+  const kit=catalog('sim-103')
+  const path=kit.files.find(r=>r.source==='reproduction' && r.path.endsWith('.scm')).path
+  const sample=operation=>[...data.slice(0,-1),operation+' '+installed(path)].join('\n')
+  const check=(manifest,op='map')=>auditAccess(sample(op),{...options,manifest})
+  for(const op of ['map','open','read'])assert.equal(check(kit,op).models,1)
+  assert.throws(()=>check(kit,'stat'),/Missing generated SCM/)
+  const older=loadReconstruction().manifest
+  assert.throws(()=>check({...older,revision:kit.revision}),/Invalid reproduction manifest/)
+  kit.files.find(r=>r.path===path).bytes++
+  assert.throws(()=>check(kit),/Invalid reproduction manifest/)
 })
 
 test('counts searches and stats separately from resolved data without requiring a scenario read', () => {

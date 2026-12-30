@@ -341,6 +341,35 @@ export function validateRelay(request,live,playback,recording) {
   return {...evaluate(request,live,recording,playback,strictAdvances,expected),sourceManifest,targetManifest}
 }
 
+// T482 production and specification builds have different manifests.
+export const arsenicBuilds=Object.freeze({
+  production:'5fc57b9d25600a66b9797011311d20a02c4243e0e7623fb7b9297387d5037d0d',
+  independent:'668dcfb31c5e87625ee74bbd40df0cc70e5e0f5391c398e3df7a574a8b43e487'
+})
+
+export function arsenicPeer(source) {
+  const {production,independent}=arsenicBuilds
+  requireEvidence(source===production || source===independent,'Unknown sim-103 installation')
+  return source===production?independent:production
+}
+
+export function checkArsenicPlan(request) {
+  requireEvidence(request.map==='/maps/arsenic_ford.v0001/arsenic_ford.scmap' &&
+    request.matchSha256==='daa06065414fd6aaef812d8542e5c1c14ea2728d3a676e7545393f69530a98b1' &&
+    request.seed===4165 && request.players?.length===2 &&
+    request.limit===28000 && request.focus===-1,'Unexpected Arsenic Ford plan')
+}
+
+export function validateArsenic(request,live,playback,recording) {
+  checkArsenicPlan(request)
+  const sourceManifest=request.manifestSha256
+  const targetManifest=arsenicPeer(sourceManifest)
+  requireEvidence(typeof playback?.stdout==='string' &&
+    playback.request?.manifestSha256===targetManifest,'Unexpected Arsenic Ford peer')
+  const expected={...request,manifestSha256:targetManifest}
+  return {...evaluate(request,live,recording,playback,strictAdvances,expected),sourceManifest,targetManifest}
+}
+
 export function validateTrial(request, live, playback, recording) {
   requireEvidence(typeof playback?.stdout === 'string', 'Missing native replay stdout')
   return evaluate(request, live, recording, playback)
