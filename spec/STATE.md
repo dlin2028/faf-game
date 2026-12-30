@@ -1,23 +1,21 @@
 # Resume faf-game
 
-Checkpoint on 29 December 2026. **[GOAL.md](GOAL.md) controls scope and
+Checkpoint on 30 December 2026. **[GOAL.md](GOAL.md) controls scope and
 acceptance.** Read this page, [KNOWLEDGE.md](KNOWLEDGE.md) and
 [RESEARCH.md](RESEARCH.md) after it. These pages are for orientation. For implementation, follow the
 reading order in GOAL.md and use the relevant domain references. The [README table](../README.md#project-status)
 is the public release summary. Update that one table when a result
 changes what players can do.
 
-## 29 December · Installed compatibility
+## 30 December · Installed compatibility
 
-[Sim-97](reproduction/sim-97.md) matches all 1,086 live and
-ordered comparisons through [T425](reference/fixtures/T425/README.md).
-It recovers 12,094 states and 310 checks and keeps both natural
-54-game campaigns aligned. Three T411 games recover their earlier
-differences. The longer S51 game first differs at 38,958.
-**S50 regresses at 21,174** on the installed build. The [six additional
-fields](reference/fixtures/T423/sim-97.tsv) still have two failures.
-A post-limit firing probe loses strict agreement. The default stays
-at sim-32. The [stock fields](reference/fixtures/T353/findings.md),
+[Sim-98](reproduction/sim-98.md) matches all 1,202 live and
+ordered [differential tests](reference/fixtures/T442/README.md).
+It recovers the longer S50, S51, S48 and S30 recordings.
+A new S24 game first differs at 15,022. [T448](reference/fixtures/T448/README.md)
+isolates early removal after construction. Six scheduled reports
+are absent and 20 jobs also match through both reader tails.
+The default stays at sim-32. The [stock fields](reference/fixtures/T353/findings.md),
 service play and ordinary replay exchange remain open.
 
 ## Working baseline

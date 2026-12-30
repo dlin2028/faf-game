@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -137,6 +137,22 @@ const sinkingRoots = new Map([
 ])
 
 // Only relax the sign check on individually verified signed paths.
+const consumerRotations = new Map([
+  ['/units/ual0303/ual0303_adeath01.sca',[
+    ['Lug3','9ce95b41ed7048a4ef40397cfe17e73a30290472a2b181a8b9b019efcea2e0c1'],
+  ]],
+  ['/units/ura0401/ura0401_afoldup.sca',[
+    ['Lug3','fd2b02716984ac88bf25d64ca2ce2d59f62925bde6b19980476af5cb0657f201'],
+    ['Lug4','cd04d128c354873db4c0af53bcc83520e0aa133ae0448b00cade659e237087d9'],
+  ]],
+  ['/units/ues0401/ues0401_aopen.sca',[
+    ['B03','ae661555152ed2d54b7788aec561f2b7e2f61d8db7bb326cc8a29fbdbf9dbd3e'],
+  ]],
+  ['/units/ues0401/ues0401_aopen02.sca',[
+    ['Back_Panel','7d1598b2c55e970d4f2a8c16c7fcd0f7960b99fede860287876e8c6698aa654e'],
+  ]],
+])
+
 const transferRotations = new Map([
   ['/units/uel0303/uel0303_adeath01.sca', [
     ['PisR_01','c8b4d09c250c9a111494b4920fc16a7c4cd09f7acf16729d2d9803ee22345598'],
@@ -283,7 +299,8 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasTransferControls(edition) && transferRotations.get(entry.vpath)) ||
+  const changes = (hasConsumerControls(edition) && consumerRotations.get(entry.vpath)) ||
+    (hasTransferControls(edition) && transferRotations.get(entry.vpath)) ||
     (hasEventControls(edition) && eventRotations.get(entry.vpath)) ||
     (hasProductionControls(edition) && productionRotations.get(entry.vpath)) ||
     (hasNavalControls(edition) && navalRotations.get(entry.vpath)) ||

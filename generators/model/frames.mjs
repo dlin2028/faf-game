@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util'
-import { boardingLayout, contactLayout, contactPoints, movementPoints, hasBoardingModel, hasContactModel } from './contact-actions.mjs'
+import { transferModel, boardingLayout, contactLayout, contactPoints, movementPoints, hasBoardingModel, hasContactModel } from './contact-actions.mjs'
 import { impactLayout } from './impact-frames.mjs'
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
 import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
@@ -426,6 +426,14 @@ export function attachMovement(record,edition) {
 
 export function checkFrames(design,count,output=false) {
   const { id, path, bones, edition, artwork } = design
+  if (design.aimBase) {
+    const prior=design.aimBase
+    const rebuilt=transferModel({design:prior,path,lod:0},edition).design
+    if (prior.linked || prior.path!==path || prior.edition!==edition || count!==bones.length ||
+        !rebuilt.linked || !isDeepStrictEqual(rebuilt,design))
+      throw Error('Invalid weapon controls on '+id)
+    return
+  }
   if (design.movementBase) {
     const base = design.movementBase, plan = movementPoints(base,edition)
     if (!plan || base.id!==id || base.path!==path || base.bones.length!==count ||

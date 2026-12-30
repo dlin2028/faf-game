@@ -1,10 +1,11 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
+import { aimModel, diveInputs, receivingInputs } from './consumer-controls.mjs'
 import { transferInputs, transferRoot } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -190,10 +191,13 @@ const productionControls=measuredControls(productionInputs)
 const eventControls=measuredControls(eventInputs)
 const waterImpactControls=measuredControls(waterImpactInputs)
 const transferControls=measuredControls(transferInputs)
+const diveControls=measuredControls(diveInputs)
+const receivingControls=measuredControls(receivingInputs)
 
 export function transferModel(record,edition) {
   if (!hasTransferControls(edition)) return record
-  return transferRoot(record,transferControls().roots)
+  const next=transferRoot(record,transferControls().roots)
+  return hasConsumerControls(edition) ? aimModel(next,table) : next
 }
 
 let active, fold
@@ -405,9 +409,10 @@ export function movementPoints(design,edition) {
     const events = hasEventControls(edition) ? eventControls().anchors.get(design.id) ?? [] : []
     const impact = hasWaterImpactControls(edition) ? waterImpactControls().anchors.get(design.id) ?? [] : []
     const transfer = hasTransferControls(edition) ? transferControls().anchors.get(design.id) ?? [] : []
-    if (crossing.length || events.length || impact.length || transfer.length) {
+    const receiving = hasConsumerControls(edition) ? receivingControls().anchors.get(design.id) ?? [] : []
+    if (crossing.length || events.length || impact.length || transfer.length || receiving.length) {
       const prior = movement.anchors.get(design.id) ?? []
-      const anchors=[...prior,...crossing,...events,...impact,...transfer].sort((a,b)=>a[0]-b[0])
+      const anchors=[...prior,...crossing,...events,...impact,...transfer,...receiving].sort((a,b)=>a[0]-b[0])
       return {names:names ?? [],anchors}
     }
   }
@@ -427,7 +432,10 @@ export function movementAction(record,edition) {
   const event=apply(production,eventControls())
   if (!hasWaterImpactControls(edition)) return event
   const water=apply(event,waterImpactControls())
-  return hasTransferControls(edition) ? apply(water,transferControls()) : water
+  if (!hasTransferControls(edition)) return water
+  const transfer=apply(water,transferControls())
+  if (!hasConsumerControls(edition)) return transfer
+  return apply(apply(transfer,diveControls()),receivingControls())
 }
 
 function movementLayersFor(record,edition) {

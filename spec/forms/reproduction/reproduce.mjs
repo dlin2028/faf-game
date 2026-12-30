@@ -1232,16 +1232,22 @@ const productionLayouts = new Map([
 
 function linkedLayout({ path, detail, joints, scale }) {
   const root = joints[0][0]
-  const id = root === 'XSB3102' && path==='/units/xsb3202/xsb3202_lod0.scm' ? 'xsb3202'
+  const gun = path==='/units/uxl0021/uxl0021_lod0.scm' && Array.isArray(joints[0][3])
+  const beam = path==='/units/xsl0402/xsl0402_lod0.scm' && Array.isArray(joints[0][3])
+  const id = gun ? 'uxl0021' : root === 'XSB3102' && path==='/units/xsb3202/xsb3202_lod0.scm' ? 'xsb3202'
     : root === 'DAL311' ? 'dal0310' : root === 'xsb4202' ? 'xsb4201' : root.toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
   const measuredLayout = [productionLayouts,navalLayouts].map(rows=>rows.get(id)).find(row=>
     row && row[0].length===joints.length &&
     row[0].every((parent,i)=>parent===joints[i][1] && row[1][i]===joints[i][0]))
-  const measured = waterParents.get(id)
+  const prior = waterParents.get(id)
+  const raisedRing = id==='uab1104' && joints[8]?.[1]===1
+  if (raisedRing) check(joints[1]?.[0]==='Axis' && joints[8][0]==='Ring', 'Invalid target selector')
+  const measured = raisedRing ? prior.with(8,1) : prior
   const corrected = measured && measured.every((p,i)=>joints[i]?.[1]===p)
-  const parents = measuredLayout ? measuredLayout[0] : corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
+  const parents = gun ? [-1,0,1,2] : beam ? [-1,...Array(15).fill(0)]
+    : measuredLayout ? measuredLayout[0] : corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
     : id === 'xel0209' && joints[6]?.[0] === 'Arm02' && joints[6][1] === 0 &&
       joints[8]?.[0] === 'Lug8' && joints[8][1] === 6 && joints[14]?.[0] === 'Arm_Muzzle' && joints[14][1] === 8 &&
       joints[11]?.[0] === 'Dust02' && joints[12]?.[0] === 'Dust01'
@@ -1268,7 +1274,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     ? [-1,...Array(14).fill(0),1]
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
-  const expectedRoot = id === 'xsb3202' ? 'XSB3102' : id === 'dal0310' ? 'DAL311' : id === 'xsb4201' ? 'xsb4202'
+  const expectedRoot = gun ? 'UEL0103' : id === 'xsb3202' ? 'XSB3102' : id === 'dal0310' ? 'DAL311' : id === 'xsb4201' ? 'xsb4202'
     : ['xrb0304','xss0302','xrb2308','xsb2305','xsb2108'].includes(id) ? id : id.toUpperCase()
   check(path === '/units/'+id+'/'+id+'_lod0.scm' && detail === 0 &&
     root === expectedRoot && joints.length === parents.length, 'Invalid linked model')
@@ -1276,7 +1282,9 @@ function linkedLayout({ path, detail, joints, scale }) {
     const factor = id === 'url0101' ? .027 : .054
     check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')
   }
-  let names = oldPod ? undefined
+  let names = gun ? ['UEL0103','Turret','Turret_Barrel','Turret_Muzzle']
+    : beam ? ['XSL0402','Outer_Tentaclebase',...Array.from({length:13},(_,i)=>'Lug'+(i+2)),'Muzzle']
+    : oldPod ? undefined
     : id === 'xsa0104' && joints[41]?.[1] === 7
     ? { ...linkedSelectors.get(id),
         2:'Left_Turret',3:'Right_Turret',4:'Center_Turret',
