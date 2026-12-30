@@ -1,0 +1,292 @@
+{
+  "pin": "c2579a4cb74e090bac70175b7a5e6aecd11f0d444854b0b9c633c3aa53603a7b",
+  "a-ordinary": {
+    "completed": 59,
+    "states": 27199,
+    "checks": 590,
+    "views": 27199,
+    "entries": 330705,
+    "markers": 468,
+    "partial": 0,
+    "missingEnd": 59,
+    "retried": [],
+    "finalBeats": [
+      471,
+      472,
+      473,
+      474,
+      475,
+      476
+    ],
+    "tails": {
+      "states": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "checks": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "views": {
+        "cases": 47,
+        "beats": 96,
+        "first": 473
+      },
+      "entries": {
+        "cases": 47,
+        "beats": 96,
+        "first": 473
+      }
+    },
+    "reads": 59,
+    "fullStateHashes": 59,
+    "fullCheckHashes": 59
+  },
+  "a-observer": {
+    "completed": 9,
+    "states": 4149,
+    "checks": 90,
+    "views": 4149,
+    "entries": 40743,
+    "markers": 54,
+    "partial": 0,
+    "missingEnd": 9,
+    "retried": [],
+    "finalBeats": [
+      472,
+      473,
+      474,
+      475,
+      476
+    ],
+    "tails": {
+      "states": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "checks": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "views": {
+        "cases": 6,
+        "beats": 7,
+        "first": 474
+      },
+      "entries": {
+        "cases": 6,
+        "beats": 7,
+        "first": 474
+      }
+    },
+    "reads": 9,
+    "fullStateHashes": 9,
+    "fullCheckHashes": 9,
+    "observations": {
+      "refPoints": 1879,
+      "points": 1879,
+      "diffPoints": 0,
+      "extraPoints": 0,
+      "refBirths": 22,
+      "births": 22,
+      "diffBirths": 0,
+      "extraBirths": 0
+    }
+  },
+  "mixed-ordinary": {
+    "completed": 3,
+    "states": 1383,
+    "checks": 30,
+    "views": 1383,
+    "entries": 30075,
+    "markers": 45,
+    "partial": 0,
+    "missingEnd": 3,
+    "retried": [],
+    "finalBeats": [
+      472,
+      476
+    ],
+    "tails": {
+      "states": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "checks": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "views": {
+        "cases": 2,
+        "beats": 11,
+        "first": 474
+      },
+      "entries": {
+        "cases": 2,
+        "beats": 11,
+        "first": 474
+      }
+    },
+    "reads": 3,
+    "fullStateHashes": 3,
+    "fullCheckHashes": 3
+  },
+  "mixed-observer": {
+    "completed": 2,
+    "states": 922,
+    "checks": 20,
+    "views": 922,
+    "entries": 20634,
+    "markers": 30,
+    "partial": 0,
+    "missingEnd": 2,
+    "retried": [],
+    "finalBeats": [
+      472,
+      476
+    ],
+    "tails": {
+      "states": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "checks": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "views": {
+        "cases": 2,
+        "beats": 9,
+        "first": 474
+      },
+      "entries": {
+        "cases": 2,
+        "beats": 9,
+        "first": 474
+      }
+    },
+    "reads": 2,
+    "fullStateHashes": 2,
+    "fullCheckHashes": 2,
+    "observations": {
+      "refPoints": 546,
+      "points": 546,
+      "diffPoints": 0,
+      "extraPoints": 0,
+      "refBirths": 21,
+      "births": 21,
+      "diffBirths": 0,
+      "extraBirths": 0
+    }
+  },
+  "release-ordinary": {
+    "completed": 9,
+    "states": 4149,
+    "checks": 90,
+    "views": 4149,
+    "entries": 40891,
+    "markers": 54,
+    "partial": 0,
+    "missingEnd": 9,
+    "retried": [],
+    "finalBeats": [
+      471,
+      472,
+      474,
+      475
+    ],
+    "tails": {
+      "states": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "checks": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "views": {
+        "cases": 7,
+        "beats": 41,
+        "first": 473
+      },
+      "entries": {
+        "cases": 7,
+        "beats": 41,
+        "first": 473
+      }
+    },
+    "reads": 9,
+    "fullStateHashes": 9,
+    "fullCheckHashes": 9
+  },
+  "release-observer": {
+    "completed": 9,
+    "states": 4149,
+    "checks": 90,
+    "views": 4149,
+    "entries": 40891,
+    "markers": 54,
+    "partial": 0,
+    "missingEnd": 9,
+    "retried": [],
+    "finalBeats": [
+      471,
+      472,
+      474,
+      475
+    ],
+    "tails": {
+      "states": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "checks": {
+        "cases": 0,
+        "beats": 0,
+        "first": null
+      },
+      "views": {
+        "cases": 7,
+        "beats": 24,
+        "first": 473
+      },
+      "entries": {
+        "cases": 7,
+        "beats": 24,
+        "first": 473
+      }
+    },
+    "reads": 9,
+    "fullStateHashes": 9,
+    "fullCheckHashes": 9,
+    "observations": {
+      "refPoints": 1960,
+      "points": 1960,
+      "diffPoints": 0,
+      "extraPoints": 0,
+      "refBirths": 29,
+      "births": 29,
+      "diffBirths": 0,
+      "extraBirths": 0
+    }
+  },
+  "uniqueOrdinary": {
+    "recordings": 69,
+    "states": 31809,
+    "checks": 690,
+    "views": 31809,
+    "entries": 387534,
+    "markers": 546
+  }
+}

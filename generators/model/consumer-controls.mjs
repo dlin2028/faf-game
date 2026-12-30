@@ -3,6 +3,13 @@
 import { frame } from './frames.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
+// T454. The shared clip belongs to UAB2204. Its named emitter paths
+// do not bind on the UAA0310 which also plays it.
+export function chargeInputs(table) {
+  const plan=measuredEventPaths(table,['T454/control/'],new Map(),new Map([['58',[15,16,18]]]))
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 export function diveInputs(table) {
   const expected=new Map([['186',[1,2,3,4]],['187',[9,10,44]]])
   const files=[...expected.keys()].map(group=>'T430/ues0401-'+group+'-dive-')
@@ -28,6 +35,39 @@ function localPose(point) {
       Math.abs(Math.hypot(...values.slice(3))-1)>1e-5)
     throw Error('Invalid aim pose')
   return {local:values.slice(0,3),rotation:values.slice(3)}
+}
+
+// T457. The creation callbacks consume these static roots and children.
+// URB1301 already has its root, first light and four targeting slots.
+const structures=new Map([
+  ['urb1301',[41,'3db851ec',2,36]],
+  ['uac1101',[15,'3e0f5c29',0,14]],
+  ['uec1501',[12,'3dcccccd',0,11]],
+  ['urc1501',[13,'3dcccccd',0,12]],
+  ['xsc1101',[15,'3d4ccccd',0,14]]
+])
+
+export function structureModel(record,table,edition) {
+  const {design,lod,path}=record
+  const id=design?.id
+  const config=structures.get(id)
+  if (!config || lod!==0) return record
+  const [count,scale,first,last]=config
+  const actor=table('roster').find(r=>r.id===id)
+  const points=table('controls').filter(r=>r.key===id)
+  if (actor?.model!==path || path!==design.path || actor.scaleBits!==scale ||
+      points.length!==count || design.bones.length!==count || design.structureBase ||
+      !!design.linked!==(first!==0)) throw Error('Unexpected structure model '+path)
+  const bones=design.bones.slice()
+  for (let i=first;i<=last;i++) {
+    const point=points[i],joint=bones[i],parent=i===0?-1:0
+    if (point.slot!==String(i) || point.parent!==String(parent) ||
+        point.selector!==(i===0?'-':joint.name) || joint.i!==i || joint.parent!==parent ||
+        joint.pitch || joint.aft) throw Error('Invalid structure control '+id+' at '+i)
+    const {local,rotation}=localPose(point)
+    bones[i]={...joint,local,rotation,...frame(bones[parent],local,rotation)}
+  }
+  return {...record,design:{...design,bones,edition,linked:true,structureBase:design,artwork:design.artwork??design}}
 }
 
 export function aimModel(record,table) {

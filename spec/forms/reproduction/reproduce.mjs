@@ -1230,6 +1230,17 @@ const productionLayouts = new Map([
   ['xac2101',[[-1,0,0,0,0],['XAC2101','Lug1','Lug2','Lug3','Lug4']]],
 ])
 
+// The two beam layouts have different scales and identical slot order.
+const beamEnds = [6,1,3,5,2,7,4,8,11,10,9,14,13,12].map(i=>'Energy_Beam_'+String(i).padStart(2,'0'))
+const structureEnds = new Map([
+  ['uac1101',beamEnds],
+  ['xsc1101',beamEnds],
+  ['uec1501',['Left02','Left04','Right02','Right03','Left01','Left03','Right01','Right04',
+    'Left_05','Right05','Right06'].map(side=>'Smoke_'+side)],
+  ['urc1501',['Left01','Left02','Left03','Right01','Left04','Right03','Right04','Left05',
+    'Right05','Center01','Center02','Right02'].map(side=>'Smoke_'+side)]
+])
+
 function linkedLayout({ path, detail, joints, scale }) {
   const root = joints[0][0]
   const gun = path==='/units/uxl0021/uxl0021_lod0.scm' && Array.isArray(joints[0][3])
@@ -1246,7 +1257,9 @@ function linkedLayout({ path, detail, joints, scale }) {
   if (raisedRing) check(joints[1]?.[0]==='Axis' && joints[8][0]==='Ring', 'Invalid target selector')
   const measured = raisedRing ? prior.with(8,1) : prior
   const corrected = measured && measured.every((p,i)=>joints[i]?.[1]===p)
-  const parents = gun ? [-1,0,1,2] : beam ? [-1,...Array(15).fill(0)]
+  const endpoints = structureEnds.get(id)
+  const parents = endpoints ? [-1,...Array(endpoints.length).fill(0)]
+    : gun ? [-1,0,1,2] : beam ? [-1,...Array(15).fill(0)]
     : measuredLayout ? measuredLayout[0] : corrected ? measured : oldPod ? [-1,0,0,0,1,2,0,0,0,0,3,4,5,0,0,3,3,0,0,3,0,0,0,16,15]
     : id === 'xel0209' && joints[6]?.[0] === 'Arm02' && joints[6][1] === 0 &&
       joints[8]?.[0] === 'Lug8' && joints[8][1] === 6 && joints[14]?.[0] === 'Arm_Muzzle' && joints[14][1] === 8 &&
@@ -1282,7 +1295,8 @@ function linkedLayout({ path, detail, joints, scale }) {
     const factor = id === 'url0101' ? .027 : .054
     check(vector(scale).every(v => v === 1/factor), 'Invalid walker scale')
   }
-  let names = gun ? ['UEL0103','Turret','Turret_Barrel','Turret_Muzzle']
+  let names = endpoints ? [root,...endpoints]
+    : gun ? ['UEL0103','Turret','Turret_Barrel','Turret_Muzzle']
     : beam ? ['XSL0402','Outer_Tentaclebase',...Array.from({length:13},(_,i)=>'Lug'+(i+2)),'Muzzle']
     : oldPod ? undefined
     : id === 'xsa0104' && joints[41]?.[1] === 7

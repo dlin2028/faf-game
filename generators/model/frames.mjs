@@ -426,6 +426,15 @@ export function attachMovement(record,edition) {
 
 export function checkFrames(design,count,output=false) {
   const { id, path, bones, edition, artwork } = design
+  if (design.structureBase) {
+    const prior=design.structureBase
+    const rebuilt=transferModel({design:prior,path,lod:0},edition).design
+    if (prior.path!==path || prior.edition!==undefined && prior.edition!==edition || count!==bones.length ||
+        !rebuilt.structureBase || !isDeepStrictEqual(rebuilt,design))
+      throw Error('Invalid structure controls on '+id)
+    if (prior.linked) checkFrames(prior,count,output)
+    return
+  }
   if (design.aimBase) {
     const prior=design.aimBase
     const rebuilt=transferModel({design:prior,path,lod:0},edition).design

@@ -1,0 +1,5 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T454	charge-454-uab2204-p	prior	10	point	79	forwardY	1	uab2204	15	462	438
+T457	structure-457-p	prior	5	point	31	x	1	urb1301	6	589	471
+T460	plume-460-p	prior	66	point	196	x	1	xrl0403	0	573	541
+T460	plume-460-p	current	66	point	196	x	1	xrl0403	0	573	541
