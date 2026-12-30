@@ -1,0 +1,3 @@
+role	snapshot	actor	id	model	group	bodyXYZ_WXYZ	slots	maskOn	positiveModel	positiveClip	clips	clipIndex0	inferredDispatchSeconds	inferredDispatchPhase	rate	savedSeconds	savedPhase	mtIndex
+reference	23958	00400087	xrl0403	xrl0404	341	44aec307 419106aa 4441480c bdd9aa3b bceabe3d 3f7e640e 3ca6f063	43	43	1	1	1717	1715	3fe66669	42580002	3f800000	3ff33336	42640003	517
+sim-100	23958	00400087	xrl0403	xrl0404	341	44aec307 419106aa 4441480c bdd9aa3b bceabe3d 3f7e640e 3ca6f063	43	43	1	1	1717	1715	3fe66669	42580002	3f800000	3ff33336	42640003	517

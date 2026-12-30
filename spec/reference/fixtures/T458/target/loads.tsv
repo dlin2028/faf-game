@@ -1,0 +1,13 @@
+variant	member	group	count	provider	sha256
+reference	/units/xsl0104/xsl0104_lod0.scm	-	1	units.scd	789bb88f6b367b9a627f2db9865773a385693c3a567efb0df3a1fba25a6bd690
+reference	/units/xsl0104/xsl0104_awalk01.sca	415	12	units.nx2	5374f6865bd0daa0a697aec2000e7df302030b359d68ed5e598c076ba53bb762
+reference	/units/xsl0104/xsl0104_adeath.sca	411	1	units.scd	9c50169d79a5b1a0c8812ea2c2b73e085cb28bf1bec9176e839a926fd3e29722
+reference	/units/xsl0104/xsl0104_adeath02.sca	412	0	-	-
+reference	/units/xsl0104/xsl0104_adeath03.sca	413	0	-	-
+reference	/units/xsl0104/xsl0104_afold01.sca	414	0	-	-
+sim100	/units/xsl0104/xsl0104_lod0.scm	-	1	content	aeb9984321f1e78457240d06b0be50991ea4e067a666323406c7d9f0eb9732ea
+sim100	/units/xsl0104/xsl0104_awalk01.sca	415	12	units.nx2	5374f6865bd0daa0a697aec2000e7df302030b359d68ed5e598c076ba53bb762
+sim100	/units/xsl0104/xsl0104_adeath.sca	411	1	content	e9394b999a92daf8b152f070957df92549fb399351c6211b91d6e4d495802c93
+sim100	/units/xsl0104/xsl0104_adeath02.sca	412	0	-	-
+sim100	/units/xsl0104/xsl0104_adeath03.sca	413	0	-	-
+sim100	/units/xsl0104/xsl0104_afold01.sca	414	0	-	-

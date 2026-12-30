@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/xsl0104/xsl0104_lod0.scm	/units/xsl0104/xsl0104_adeath.sca	1	0	3d0f5c29	00000000 40bc3c5f bfd7b7ec 3f800000 00000000 00000000 00000000	Torso	target	beefd0f84d55a3a99a89f735fff0a243f568c3705dd58068362701ad9cad3a43
+/units/xsl0104/xsl0104_lod0.scm	/units/xsl0104/xsl0104_adeath.sca	2	1	3d0f5c29	00000000 3fddef7c 3c33f600 3f800000 00000000 00000000 00000000	Turret	target	a4403a3c06bfa400a890f32c1164ff151bd890807f1095a475b0beef1779beac

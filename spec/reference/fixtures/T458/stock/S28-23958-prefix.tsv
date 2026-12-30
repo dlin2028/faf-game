@@ -1,0 +1,2 @@
+case	beat	prefixSHA256	matchingOwnStates	matchingOwnChecks	refEntries	simEntries	differingKeys	refCursor	simCursor	sameRandomTable	firstCheck	firstState	firstView
+S28	23958	7ec9774b353fe8387e2bd3adb885fa877efe43adf8715e8a5bf191e5201ef94a	23959	480	5045	5045	3	517	517	1	8150	23958	23958
