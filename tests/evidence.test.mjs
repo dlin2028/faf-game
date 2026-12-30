@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { diagnosePlayback, validateLive, validateTrial, validateTransfer, verifyResultBoundary } from '../tools/evidence.mjs'
+import { matchPlan } from '../tools/match.mjs'
+import { scenarios } from '../generators/maps.mjs'
+import { diagnosePlayback, relayPair, validateRelay, validateLive, validateTrial, validateTransfer, verifyResultBoundary } from '../tools/evidence.mjs'
 import pins from '../spec/reproduction/pins.json' with { type:'json' }
 import { sha256 } from '../tools/files.mjs'
 import { readReplay } from '../tools/replay.mjs'
@@ -475,4 +477,44 @@ test('full-game verifier distinguishes declared map labels from numeric start sl
     Object.fromEntries(slots(labels)),undefined]) assert.throws(()=>run(input),/Declared/)
   assert.throws(()=>run(slots(labels),labels.toReversed()),/setup/)
   assert.throws(()=>run(slots(labels),[labels[0],labels[0]]),/setup/)
+})
+
+test('Local Relay Plain pairs keep assignment and replay checks separate from historical reproductions',()=>{
+  const writer='fd9aa90dd17672f08323cd62acd3b6efe7547c71ba333ef1ebe20561aa491641',reader='305ab14b540f425bd291553395c1ae81d6ae7c6444d5e39865b034693fb8f6e2'
+  assert.throws(()=>relayPair(pins.production))
+  assert.throws(()=>relayPair(pins.reproduction))
+  for (const [source,target] of [[writer,reader],[reader,writer]]) {
+    const {live,playback}=trial()
+    const [{request}]=matchPlan([{}],scenarios)
+    request.manifestSha256=source
+    const recording=recorded(request,3,51)
+    request.replaySha256=recording.stream.sha256
+    live.request=structuredClone(request)
+    playback.request={...structuredClone(request),manifestSha256:target}
+    live.result.map=request.map
+    for (const p of request.players) {
+      const row=live.result.players.find(r=>r.army===p.army)
+      const stat=live.result.stats.find(s=>s.name===row.name)
+      Object.assign(stat,{name:p.name,faction:p.faction})
+      Object.assign(row,{name:p.name,team:p.team})
+    }
+    const result=validateRelay(request,live,playback,recording)
+    assert.equal(result.states,99)
+    assert.equal(result.sourceManifest,source)
+    assert.equal(result.targetManifest,target)
+    assert.throws(()=>validateTransfer(request,live,playback,recording),/provider pair/)
+    for (const change of [
+      q=>q.request.matchSha256='9'.repeat(64),
+      q=>q.live.request.manifestSha256=target,
+      q=>q.playback.request.manifestSha256=source,
+      q=>q.playback.request.players[1].team++,
+      q=>q.playback.request.replaySha256='0'.repeat(64),
+      q=>q.playback.states=q.playback.states.replace('f','e'),
+      q=>q.recording.reports.pop()
+    ]) {
+      const q=structuredClone({request,live,playback,recording})
+      change(q)
+      assert.throws(()=>validateRelay(q.request,q.live,q.playback,q.recording))
+    }
+  }
 })

@@ -4,12 +4,14 @@ import {basename,dirname,join,resolve} from 'node:path'
 import {isDeepStrictEqual} from 'node:util'
 import pins from '../spec/reproduction/pins.json' with {type:'json'}
 import {auditAccess,auditRegistry} from './access.mjs'
-import {validateTransfer,validateTrial} from './evidence.mjs'
+import {outcomeReceipt} from './atlas-batch.mjs'
+import {verifyReplayOutcomes} from './replay/outcomes.mjs'
+import {relayPair,validateRelay,validateTransfer,validateTrial} from './evidence.mjs'
 import {checkedFile,fileMatches,hashFile,isWithin} from './files.mjs'
 import {matchPlan} from './match.mjs'
-import {recheck} from './package.mjs'
+import {generators,recheck,verify} from './package.mjs'
 import {readReplay} from './replay.mjs'
-import {notices,reopenOnPeer} from './trial.mjs'
+import {notices,reopenOnPeer,reopenRelay} from './trial.mjs'
 
 const text=(dir,name)=>readFileSync(checkedFile(dir,name),'utf8')
 const json=(dir,name)=>JSON.parse(text(dir,name+'.json'))
@@ -45,13 +47,18 @@ export function targetFor(source) {
 }
 
 export function validatedCapture(root,dir) {
+  return checkCapture(root,dir,false)
+}
+
+function checkCapture(root,dir,local) {
   const request=json(dir,'request')
   const {manifestSha256,replaySha256,map}=request
-  const target=targetFor(manifestSha256)
+  const target=local ? relayPair(manifestSha256).other : targetFor(manifestSha256)
   const manifest=recheck(root,manifestSha256)
   const field=manifest.scenarios.find(f=>f.scenarioFile===request.scenarioFile)
-  assert.ok(field && ['arsenic_ford','albatross_cut'].includes(field.id),'Unexpected reconstruction scenario')
-  const [item]=matchPlan([{scenario:field.id}],manifest.scenarios)
+  const fields=local?['relay_plain']:['arsenic_ford','albatross_cut']
+  assert.ok(field && fields.includes(field.id),'Unexpected reconstruction scenario')
+  const [item]=matchPlan([local?{}:{scenario:field.id}],manifest.scenarios)
   const match=checkedFile(dir,'match.lua')
   assert.ok(item.match.equals(readFileSync(match)),'Match bytes changed')
   assert.deepEqual(json(dir,'input'),{...item.request,manifestSha256})
@@ -73,13 +80,15 @@ export function validatedCapture(root,dir) {
   live.result=json(server,'result')
   const own=captured(reader,toolDir,'reader',[
     '--replay',replay,'--focus','-1','--disk-trace',join(reader,'access.txt'),
-    '--blueprint-order',join(reader,'registry.txt')
+    '--blueprint-order',join(reader,'registry.txt'),
+    ...(local?['--sync-dump',join(reader,'sync.bin'),'--lane-sizes',join(reader,'lanes.csv')]:[])
   ],root,request)
   const evidence=audit(root,manifest,replay,toolDir,reader,map)
   const result=validateTrial(request,live,own,recording)
   const logs={server:notices(text(server,'game.log')),reader:notices(text(reader,'game.log'))}
   const original=json(dir,'verdict')
   const common={label:basename(dir),scenario:map}
+  if(local) assert.equal(original.passed,true,'Missing successful source trial')
   if (original.passed) {
     assert.deepEqual(original,{...common,passed:true,...result,...evidence,logs,replaySha256})
   } else {
@@ -111,9 +120,58 @@ export function transfer(root,dir,other,output) {
   return report
 }
 
+export async function relayTransfer(root,dir,other,output) {
+  const run=dirname(dir)
+  for (const path of [root,run,other]) assert.ok(!isWithin(path,output),'Overlapping output')
+  const {manifestSha256}=json(dir,'request')
+  const pair=relayPair(manifestSha256)
+  for (const [path,edition,pin] of [[root,pair.source,manifestSha256],[other,pair.target,pair.other]]) {
+    const recipe=await generators(edition,false,true)
+    assert.equal(verify(path,recipe).manifest,pin,'Unexpected relocated installation')
+  }
+  assert.deepEqual(json(run,'plan'),[{}])
+  const {request,replay,receipt,recording,live,own,target,source}=checkCapture(root,dir,true)
+  const match=checkedFile(dir,'match.lua')
+  const matchReceipt=hashFile(match)
+  assert.equal(matchReceipt.sha256,request.matchSha256)
+  const ownOutcomes=await outcomeReceipt(dir,request,manifestSha256)
+  assert.deepEqual(json(dir,'outcomes'),{label:basename(dir),passed:true,...ownOutcomes})
+  const {playback,reader,manifest,toolDir}=reopenRelay({
+    root:other,output,replay,receipt,manifestSha256:target
+  })
+  const consumer={...request,manifestSha256:target}
+  write(output,'identities',{request,consumer,receipt})
+  const log=notices(text(reader,'game.log'))
+  const evidence=audit(other,manifest,replay,toolDir,reader,request.map)
+  const result=validateRelay(request,live,{...playback,request:consumer},recording)
+  const sync=checkedFile(reader,'sync.bin'),csv=checkedFile(reader,'lanes.csv')
+  const dump=hashFile(sync),lanes=hashFile(csv)
+  const observed=await verifyReplayOutcomes(sync,csv,live.result)
+  assert.equal(dump.bytes,observed.syncBytes+8*observed.frames)
+  assert.deepEqual(observed.players,ownOutcomes.players)
+  assert.equal(observed.lastBeat,ownOutcomes.lastBeat)
+  for(const [key,value] of Object.entries(source.result)) assert.deepEqual(result[key],value,key)
+  fileMatches(sync,dump)
+  fileMatches(csv,lanes)
+  fileMatches(match,matchReceipt)
+  fileMatches(replay,receipt)
+  recheck(root,manifestSha256)
+  recheck(other,target)
+  const includingShutdown={
+    states:own.states===playback.states,checks:own.digests===playback.digests,
+    sync:isDeepStrictEqual(ownOutcomes.dump,dump),lanes:isDeepStrictEqual(ownOutcomes.lanes,lanes)
+  }
+  const report={source:{...source,outcomes:ownOutcomes},
+    other:{result,...evidence,log,outcomes:{...observed,dump,lanes}},includingShutdown}
+  write(output,'report',report)
+  return report
+}
+
 if(import.meta.main) {
   const args=process.argv.slice(2)
-  assert.equal(args.length,4,'Expected <producer tree> <saved case> <other tree> <new output>')
-  const report=transfer(...args.map(name=>resolve(name)))
+  const local=args[0]==='--relay'
+  if(local)args.shift()
+  assert.equal(args.length,4,'Expected [--relay] <producer tree> <saved case> <other tree> <new output>')
+  const report=await (local?relayTransfer:transfer)(...args.map(name=>resolve(name)))
   console.log(report.other.result,report.includingShutdown)
 }

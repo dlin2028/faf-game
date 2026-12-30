@@ -317,6 +317,30 @@ export function validateTransfer(request, live, playback, recording) {
   return {...evaluate(request,live,recording,playback,strictAdvances,expected),sourceManifest,targetManifest}
 }
 
+// Relocated local packages are a distinct test from the sim-24 pair.
+const relayEditions = new Map([
+  ['fd9aa90dd17672f08323cd62acd3b6efe7547c71ba333ef1ebe20561aa491641','sim-99'],
+  ['305ab14b540f425bd291553395c1ae81d6ae7c6444d5e39865b034693fb8f6e2','sim-100']
+])
+
+export function relayPair(source) {
+  requireEvidence(relayEditions.has(source),'Unknown local Relay Plain edition')
+  const other = [...relayEditions.keys()].find(key=>key!==source)
+  return {source:relayEditions.get(source),other,target:relayEditions.get(other)}
+}
+
+export function validateRelay(request,live,playback,recording) {
+  const sourceManifest=request.manifestSha256
+  const {other:targetManifest}=relayPair(sourceManifest)
+  requireEvidence(request.map==='/maps/relay_plain.v0001/relay_plain.scmap' &&
+    request.matchSha256==='0d2b0274e5f3fb8f2b3a1a0bf05feab144117a2c9302182b35cef29790ca3e23' &&
+    request.seed===4165 && request.players?.length===2,'Unexpected Relay Plain plan')
+  requireEvidence(typeof playback?.stdout==='string' &&
+    playback.request?.manifestSha256===targetManifest,'Unexpected local Relay Plain peer')
+  const expected={...request,manifestSha256:targetManifest}
+  return {...evaluate(request,live,recording,playback,strictAdvances,expected),sourceManifest,targetManifest}
+}
+
 export function validateTrial(request, live, playback, recording) {
   requireEvidence(typeof playback?.stdout === 'string', 'Missing native replay stdout')
   return evaluate(request, live, recording, playback)

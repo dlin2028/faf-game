@@ -8,7 +8,7 @@ import { generators, recheck, verify } from './package.mjs'
 import { project } from './runtime.mjs'
 import { selection } from '../spec/inventory/edition.mjs'
 import { auditAccess, auditRegistry } from './access.mjs'
-import { diagnosePlayback, validateTrial, verifyResultBoundary } from './evidence.mjs'
+import { diagnosePlayback, relayPair, validateTrial, verifyResultBoundary } from './evidence.mjs'
 import { matchPlan } from './match.mjs'
 import { atlas } from '../generators/map/atlas.mjs'
 import { atlasTrialPlan, atlasManifest, batchPasses, outcomeReceipt } from './atlas-batch.mjs'
@@ -35,9 +35,10 @@ function checkTimeout(timeoutSeconds) {
 export function parseArgs(input) {
   const { edition, args } = selection(input)
   const options = new Map()
-  while (args.at(-1)==='--outcomes' || ['--lead-ms','--timeout-seconds'].includes(args.at(-2))) {
-    if (args.at(-1)==='--outcomes') {
-      requireFact(!options.has('--outcomes'),'Repeated option --outcomes')
+  const switches = new Set(['--outcomes','--local-launcher'])
+  while (switches.has(args.at(-1)) || ['--lead-ms','--timeout-seconds'].includes(args.at(-2))) {
+    if (switches.has(args.at(-1))) {
+      requireFact(!options.has(args.at(-1)),'Repeated option '+args.at(-1))
       options.set(args.pop(),true)
       continue
     }
@@ -51,17 +52,20 @@ export function parseArgs(input) {
   checkTimeout(timeoutSeconds)
   checkLead(leadMs)
   requireFact((args.length === 2 || args.length === 3) && args.every(x=>x && !x.startsWith('-')),
-    'Use node tools/trial.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38|sim-39|sim-40|sim-41|sim-42|sim-43|sim-44|sim-45|sim-46|sim-47|sim-48|sim-49|sim-50|sim-51|sim-52|sim-53|sim-54|sim-55|sim-56|sim-57|sim-58|sim-59|sim-60|sim-61|sim-62|sim-63|sim-64|sim-65|sim-66|sim-67|sim-68|sim-69|sim-70|sim-71|sim-72|sim-73|sim-74|sim-75|sim-76|sim-77|sim-78|sim-79|sim-80|sim-81|sim-82|sim-83|sim-84|sim-85|sim-86|sim-87|sim-88|sim-89|sim-90|sim-91|sim-92|sim-93|sim-94|sim-95|sim-96|sim-97|sim-98|sim-99|sim-100] <installation> <new-run-folder> [plan.json] [--lead-ms N] [--timeout-seconds N] [--outcomes]')
+    'Use node tools/trial.mjs [--edition sim-32|sim-33|sim-34|sim-35|sim-36|sim-37|sim-38|sim-39|sim-40|sim-41|sim-42|sim-43|sim-44|sim-45|sim-46|sim-47|sim-48|sim-49|sim-50|sim-51|sim-52|sim-53|sim-54|sim-55|sim-56|sim-57|sim-58|sim-59|sim-60|sim-61|sim-62|sim-63|sim-64|sim-65|sim-66|sim-67|sim-68|sim-69|sim-70|sim-71|sim-72|sim-73|sim-74|sim-75|sim-76|sim-77|sim-78|sim-79|sim-80|sim-81|sim-82|sim-83|sim-84|sim-85|sim-86|sim-87|sim-88|sim-89|sim-90|sim-91|sim-92|sim-93|sim-94|sim-95|sim-96|sim-97|sim-98|sim-99|sim-100] <installation> <new-run-folder> [plan.json] [--lead-ms N] [--timeout-seconds N] [--outcomes] [--local-launcher]')
   const [root,output,plan] = args
   return {root:resolve(root),output:resolve(output),plan:plan ? JSON.parse(readFileSync(plan,'utf8')) : [{}],
-    leadMs, timeoutSeconds,...(input[0] === '--edition'?{edition}:{}),...(options.has('--outcomes')?{measure:true}:{})}
+    leadMs, timeoutSeconds,...(input[0] === '--edition'?{edition}:{}),
+    ...(options.has('--local-launcher')?{localLauncher:true}:{}),
+    ...(options.has('--outcomes')?{measure:true}:{})}
 }
 
 export function childEnv(dir,parents=process.env) {
   const env = Object.fromEntries(Object.entries(parents)
-    .filter(([key])=>!/^SCFA_|^(LOCALAPPDATA|APPDATA|TEMP|TMP)$/i.test(key)))
+    .filter(([key])=>!/^SCFA_|^(HOME|USERPROFILE|HOMEDRIVE|HOMEPATH|LOCALAPPDATA|APPDATA|TEMP|TMP)$/i.test(key)))
   const temp = join(dir,'temp')
-  return { ...env, LOCALAPPDATA:join(dir,'local'), APPDATA:join(dir,'roaming'),
+  const home = join(dir,'home')
+  return { ...env, HOME:home, USERPROFILE:home, LOCALAPPDATA:join(dir,'local'), APPDATA:join(dir,'roaming'),
     SCFA_ONLINE_VAULT:join(dir,'vault'), TEMP:temp, TMP:temp }
 }
 
@@ -81,7 +85,7 @@ function stage(run) {
 
 function launch(dir,exe,init,timeoutSeconds,params) {
   const env = childEnv(dir)
-  for (const name of ['local','roaming','vault','temp']) freshDirectory(join(dir,name))
+  for (const name of ['home','local','roaming','vault','temp']) freshDirectory(join(dir,name))
   const args = [...params, '/init',init, '/prefs',join(dir,'empty.prefs'), '/log',join(dir,'game.log'),
     '/nosound','/notelemetry','/nobugreport','/nosteam','--digests',join(dir,'digests.txt'),
     '--state-digests',join(dir,'state.txt')]
@@ -100,6 +104,15 @@ function launch(dir,exe,init,timeoutSeconds,params) {
 
 export function reopenOnPeer({root,output,replay,receipt,manifestSha256}) {
   requireFact(manifestSha256===pins.production || manifestSha256===pins.reproduction, 'Unrecognized transfer installation')
+  return reopen({root,output,replay,receipt,manifestSha256},false)
+}
+
+export function reopenRelay(input) {
+  relayPair(input.manifestSha256)
+  return reopen(input,true)
+}
+
+function reopen({root,output,replay,receipt,manifestSha256},measure) {
   const manifest = recheck(root,manifestSha256)
   fileMatches(replay,receipt)
   const dir = freshDirectory(output,[root,source])
@@ -108,7 +121,8 @@ export function reopenOnPeer({root,output,replay,receipt,manifestSha256}) {
   const reader = freshDirectory(join(dir,'reader'))
   const playback = launch(reader,join(toolDir,toolNames[1]),checkedFile(root,'init.lua'),7200,[
     '--replay',replay,'--focus','-1','--disk-trace',join(reader,'access.txt'),
-    '--blueprint-order',join(reader,'registry.txt')
+    '--blueprint-order',join(reader,'registry.txt'),
+    ...(measure?['--sync-dump',join(reader,'sync.bin'),'--lane-sizes',join(reader,'lanes.csv')]:[])
   ])
   for (const tool of tools) fileMatches(checkedFile(toolDir,tool.name),tool)
   fileMatches(replay,receipt)
@@ -199,11 +213,12 @@ function runPair(base,{request,match},{root,manifest,manifestSha256,toolDir,tool
   }
 }
 
-export async function runPlan({root,output,plan,leadMs,timeoutSeconds=defaultTimeout,measure=false,edition}) {
+export async function runPlan({root,output,plan,leadMs,timeoutSeconds=defaultTimeout,measure=false,edition,localLauncher=false}) {
+  requireFact(typeof localLauncher==='boolean','Expected boolean local launcher option')
   requireFact(typeof measure==='boolean','Expected boolean measure option')
   checkTimeout(timeoutSeconds)
   checkLead(leadMs)
-  const recipe = await generators(edition)
+  const recipe = await generators(edition,false,localLauncher)
   const cases = matchPlan(plan,recipe.scenarios)
   const run = prepareRun(root,output,plan,leadMs,timeoutSeconds)
   const {manifest:manifestSha256} = verify(root,recipe)

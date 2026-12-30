@@ -139,3 +139,36 @@ test('trial inputs and child profiles are explicit and isolated', () => {
   assert.match(env.LOCALAPPDATA,/fresh[\\/]child[\\/]local$/)
   assert.match(env.SCFA_ONLINE_VAULT,/fresh[\\/]child[\\/]vault$/)
 })
+
+test('a local installation is an explicit boolean choice independent of lead and outcome options',async()=>{
+  const base=['--edition','sim-100','Flight 100','fresh output']
+  const options=parseArgs(base)
+  assert.equal(Object.hasOwn(options,'localLauncher'),false)
+  const on={...options,localLauncher:true,leadMs:0,measure:true}
+  for(const flags of [
+    ['--local-launcher','--lead-ms','0','--outcomes'],
+    ['--outcomes','--local-launcher','--lead-ms','0'],
+    ['--lead-ms','0','--outcomes','--local-launcher']
+  ]){
+    assert.deepEqual(parseArgs([...base,...flags]),on)
+  }
+  for(const flags of [['--local-launcher','true'],['--local-launcher','--outcomes','--local-launcher']]){
+    assert.throws(()=>parseArgs([...base,...flags]))
+  }
+  for(const localLauncher of [1,'true',null,{}])await assert.rejects(runPlan({localLauncher}),/local launcher/)
+})
+
+test('native writer and reader do not inherit a different Windows home or cache',()=>{
+  const parent={Home:'A',userprofile:'B',homedrive:'C',HOMEPATH:'D',Scfa_Cache:'E',TEMP:'F',Path:'G'}
+  const writer=childEnv('writer',parent),reader=childEnv('reader',parent)
+  assert.deepEqual(Object.keys(parent).map(k=>parent[k]),['A','B','C','D','E','F','G'])
+  for(const o of [writer,reader]){
+    for(const k of ['Home','userprofile','homedrive','HOMEPATH','Scfa_Cache'])assert(!Object.hasOwn(o,k))
+    assert.equal(o.USERPROFILE,o.HOME)
+    assert.equal(o.Path,'G')
+  }
+  for(const k of ['HOME','USERPROFILE','APPDATA','LOCALAPPDATA','TEMP','TMP','SCFA_ONLINE_VAULT']){
+    assert(writer[k].startsWith('writer'))
+    assert(reader[k].startsWith('reader'))
+  }
+})

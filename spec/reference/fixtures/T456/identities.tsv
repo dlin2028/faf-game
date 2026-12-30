@@ -1,0 +1,3 @@
+trial	installedSeat	availability	bytes	nativeSHA256	headerBytes	commands	commandsSHA256	advances	reports	seed	destructSource	priorAdvances	entity	readerEndBeat	endState	packets	results
+guest	host	not-located	11963	17811ee85bcdeedaa78bb8d6f3546ed15fc7e045c38a52516b3369fd579df2b8	1691	844	10e6f4bb80b6e21c6b526cca012de5997e47c538f1059b0763420e258489abdb	272	12	25708949	1	107	1048576	263	ae91a2e4a96d7443	266	2 defeat -10,1 victory 10
+host	guest	not-located	12023	0bcc6ab6f8d3f5dcbef631bc625786d58118c2f542be2fb614729ee8cc7a29fc	1691	856	c3c99b42b01341316aa081666ae4be195e3ac599db8b4b0e5d17d0bfe1545e6b	276	12	15424330	0	111	0	267	3f3097afaf7419de	270	1 defeat -10,2 victory 10
