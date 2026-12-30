@@ -1,0 +1,9 @@
+case	index	beat	army	result	throughEnd
+S01	0	19625	2	defeat -10	1
+S01	1	19625	4	defeat -10	1
+S01	2	19625	5	defeat -10	1
+S01	3	19625	7	defeat -10	1
+S01	4	19677	3	victory 10	1
+S01	5	19677	6	victory 10	1
+S01	6	19677	8	victory 10	1
+S01	7	19677	1	victory 10	1

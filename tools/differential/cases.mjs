@@ -3,6 +3,7 @@ import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
 import { dock, dockFamilies } from './dock.mjs'
+import { plant, plantFamilies } from './plant.mjs'
 import { ferry, ferryFamilies } from './ferry.mjs'
 import { dive, diveFamilies } from './dive.mjs'
 import { aim, aimFamilies } from './aim.mjs'
@@ -35,13 +36,13 @@ export const first = ['flat', 'slope', 'still'].flatMap(name =>
   })))
 
 export const standard = [...first, ...rideCases, ...worksCases]
-const generators = { pods, dock, crash, walk, crossings, ride, works, industry, barrier, arms, sink, shield, service, injury, fire, enhancement, sonar }
+const generators = { plant, pods, dock, crash, walk, crossings, ride, works, industry, barrier, arms, sink, shield, service, injury, fire, enhancement, sonar }
 const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
 generators.ferry=ferry
 generators.dive=dive
 generators.aim=aim
-Object.assign(families,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,ferryFamilies,aimFamilies,groundFamilies)
+Object.assign(families,plantFamilies,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,ferryFamilies,aimFamilies,groundFamilies)
 
 export function familyCases(name) {
   if (name==='airTargets' || name==='airPilot' || name==='airRest') {

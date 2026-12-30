@@ -1,0 +1,2 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+plant-448-north	1000	1000	20	1000	77635	1004	1,1,1,1	1,1,1,1	-	spawn=8,build=1,guard=7,walker=1,progress=986,end=1	8fd7fbd3f55a2ff8efbc063d7faf4d37123b0028f1864fd3c2bd9a2b4b96230f	4ea915be80ff383b26f82571718c1e65cb7a337f37cca11e9666dbdca9b21a88

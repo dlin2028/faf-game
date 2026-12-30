@@ -1,0 +1,7 @@
+variant	through	group	path	stats	positiveReads
+reference	15022	265	/units/url0402/url0402_aactivate.sca	1	1
+reference	15022	263	/units/url0402/url0402_a001.sca	1	1
+reference	15022	264	/units/url0402/url0402_a005.sca	1	0
+sim98	15022	265	/units/url0402/url0402_aactivate.sca	1	1
+sim98	15022	263	/units/url0402/url0402_a001.sca	1	1
+sim98	15022	264	/units/url0402/url0402_a005.sca	1	0

@@ -1,0 +1,2 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+plant-448-funded	1000	1000	20	1000	57964	1534	1,1,1,1	1,1,1,1	-	spawn=8,supply=99,build=1,guard=7,walker=1,progress=986,obstacle=1,census=429,move=1,end=1	292247da16e4b14bb9e8082d51ab7bbfd7fdc87173f9dc19732db6ad8e028f82	05a32071a754d0e78a82ad19f1bee7608aa1d94be223ff783001a22d5eb2cd4a

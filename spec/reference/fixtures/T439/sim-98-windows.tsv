@@ -1,0 +1,13 @@
+case	scope	field	kind	first	last	count	firstReference	firstObserved
+S24	live	state	unequal	15022	15022	1	ff72bd8c543c920a	1ca5ba063825646f
+S24	live	state	unequal	15028	15028	1	7652a4b54886bc75	7d9eb838ad09e811
+S24	live	state	unequal	15138	18329	3192	8a4688595da68232	005f4c738a154aee
+S24	live	state	missing	18330	19419	1090	4e4e398b7aac39c9	-
+S24	live	check	unequal	15150	18300	64	539e7d4a32b35946bf94679ce817e508	ab070954fc34f560b89b1dcd060e29ec
+S24	live	check	missing	18350	19400	22	7a99a59b3a195adfc381fa88681bd0cc	-
+S24	reader	state	unequal	15022	15022	1	ff72bd8c543c920a	1ca5ba063825646f
+S24	reader	state	unequal	15028	15028	1	7652a4b54886bc75	7d9eb838ad09e811
+S24	reader	state	unequal	15138	18329	3192	8a4688595da68232	005f4c738a154aee
+S24	reader	state	missing	18330	19421	1092	4e4e398b7aac39c9	-
+S24	reader	check	unequal	15150	18300	64	539e7d4a32b35946bf94679ce817e508	ab070954fc34f560b89b1dcd060e29ec
+S24	reader	check	missing	18350	19400	22	7a99a59b3a195adfc381fa88681bd0cc	-

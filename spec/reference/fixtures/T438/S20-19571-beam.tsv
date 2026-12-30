@@ -1,0 +1,5 @@
+variant	frame	key	owner	unit	weapon	slot	beamXYZ_WXYZ	forwardXYZ	cursor
+reference	19571	5040002e	00400049	xsl0402	PhasonBeam	15	440722d5 41b3d6e1 445cf61a 3f12cecc bd291e5b 3f50750e bda36e65	3f70c62a bda92ceb bea8b894	616
+reference	19573	5040002e	00400049	xsl0402	PhasonBeam	15	440721d9 41b3d783 445cf79c 3f6e6501 3d3e17c2 bead52db 3e01c6c3	bf1e647e be305fde 3f443926	25
+sim-97	19571	5040002e	00400049	xsl0402	PhasonBeam	15	4407361a 41a65bb9 445d00da 3f13b51b bd81aca5 3f501e1a bd3f3a61	3f71ac7e bb3a4580 bea8deb0	616
+sim-97	19573	5040002e	00400049	xsl0402	PhasonBeam	15	4407366d 41a65da5 445d0019 3f6ec2fc 3ac16a32 beafdbb5 3de1e126	bf23eedf bda0cde4 3f4398a8	25

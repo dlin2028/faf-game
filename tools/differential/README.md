@@ -302,3 +302,14 @@ on both editions. Read `report.json` and `coverage.json` for the new
 installation. A failed playback or batch comparison produces a nonzero
 exit and `incomplete.json`. Complete batches retain their results. Recheck
 a failed run in a fresh directory after resolving the local error.
+
+### First stride after construction
+
+Generate `--family plantPilot` for the storage-limited control and
+`--family plantFunded` to sample and replenish resources during assist.
+Each pair issues the same orders, including a move only after real
+completion. The probe records positions separately at the script pose
+and in the animation collision callback. Read `events.plant` alongside
+the ordered entry and state comparison. A local census alone cannot
+identify the destroyed entity. [T448](../../spec/reference/fixtures/T448/README.md)
+records a first-stride failure that passed every scheduled check.

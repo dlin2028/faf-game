@@ -1,0 +1,9 @@
+case	index	beat	army	result	throughEnd
+S21	0	21533	1	defeat -10	1
+S21	1	22341	7	defeat -10	1
+S21	2	24581	6	defeat -10	1
+S21	3	30097	4	defeat -10	1
+S21	4	36129	3	defeat -10	1
+S21	5	36181	2	victory 10	1
+S21	6	36181	5	victory 10	1
+S21	7	36181	8	victory 10	1

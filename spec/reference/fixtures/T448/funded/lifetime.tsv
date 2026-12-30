@@ -1,0 +1,9 @@
+id	state	event	index0	lane	key	digest
+plant-448-funded-a	570	scout-born	0	u	00000022	9e68de7a958a32f5
+plant-448-funded-a	571	reclaimable-born	3	c	2ff00000	83cebccee145cc16
+plant-448-funded-a	572	scout-deleted	77	d	00000022	8dc54d858381faf7
+plant-448-funded-a	641	reclaimable-deleted	69	d	2ff00000	4a62b77f9b75bab8
+plant-448-funded-p	570	scout-born	0	u	00000022	9e68de7a958a32f5
+plant-448-funded-p	571	reclaimable-born	3	c	2ff00000	83cebccee145cc16
+plant-448-funded-p	572	scout-deleted	77	d	00000022	8dc54d858381faf7
+plant-448-funded-p	641	reclaimable-deleted	69	d	2ff00000	4a62b77f9b75bab8

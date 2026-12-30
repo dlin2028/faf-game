@@ -1,0 +1,17 @@
+comparison	id	states	checks	views	entries	events	resultRows	registryRows	additionalProbeEvents	firstDifferenceZeroBasedRow
+repeat	ride-late-a	361	8	361	3709	9	3	5334	0	-
+repeat	ride-late-p	361	8	361	3709	781	3	5334	0	-
+T425-pair	ride	361	8	361	3709	9	3	5334	772	-
+T443-pair	ride	361	8	361	3709	9	3	5334	772	-
+repeat	shield-on-a	301	7	301	3889	14	3	5334	0	-
+repeat	shield-on-p	301	7	301	3889	665	3	5334	0	-
+T425-pair	shield	301	7	301	3889	14	3	5334	651	-
+T443-pair	shield	301	7	301	3889	14	3	5334	651	-
+repeat	barrier-air-on-a	401	9	401	7987	1197	3	5334	0	-
+repeat	barrier-air-on-p	401	9	401	7987	19387	3	5334	0	-
+T425-pair	barrier	401	9	401	7987	1197	3	5334	18190	-
+T443-pair	barrier	401	9	401	7987	1197	3	5334	18190	-
+repeat	service-416-uel0208-resume-a	401	9	401	6432	30	3	5334	0	-
+repeat	service-416-uel0208-resume-p	401	9	401	6432	11062	3	5334	0	-
+T425-pair	service	401	9	401	6432	30	3	5334	11032	-
+T443-pair	service	401	9	401	6432	30	3	5334	11032	-

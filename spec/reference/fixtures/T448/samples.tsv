@@ -1,0 +1,9 @@
+arm	id	bodies	points	callbacks	first40	near40	sampled	same	next	created	removed	entryKey	activationReads	walkReads	pairNeutral
+sim-98	plant-448-north-a	0	0	0	-	-	0	0	0	-	-	-	1	0	1
+sim-98	plant-448-north-p	0	0	0	-	-	0	0	0	-	-	-	1	0	1
+sim-99	plant-448-north-a	0	0	0	-	-	0	0	0	-	-	-	1	0	1
+sim-99	plant-448-north-p	0	0	0	-	-	0	0	0	-	-	-	1	0	1
+sim-98	plant-448-funded-a	0	0	0	-	-	0	0	0	571	635	2ff00000	1	1	1
+sim-98	plant-448-funded-p	92	2300	64	635	635	25	0	25	571	635	2ff00000	1	1	1
+sim-99	plant-448-funded-a	0	0	0	-	-	0	0	0	571	641	2ff00000	1	1	1
+sim-99	plant-448-funded-p	92	2300	69	641	641	30	0	30	571	641	2ff00000	1	1	1

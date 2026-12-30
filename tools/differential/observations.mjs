@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { cargoFields, cargoProbes, ordinaryDropRows } from './cargo-observations.mjs'
 import { dockFields, dockProbes } from './dock-observations.mjs'
+import { plantFields, plantProbes } from './plant-observations.mjs'
 import { ferryFields, ferryProbes } from './ferry-observations.mjs'
 import { diveFields, diveProbes } from './dive-observations.mjs'
 import { aimFields, aimProbes } from './aim-observations.mjs'
@@ -39,11 +40,13 @@ const sink = {
 export const fields = { dock:dockFields, crash:crashFields, arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields, industry:industryFields }
 fields.barrier=barrierFields
 fields.pods=podFields
+fields.plant=plantFields
 fields.ferry=ferryFields
 fields.dive=diveFields
 fields.aim=aimFields
 const probes = {
   aim:aimProbes,
+  plant:plantProbes,
   ferry:ferryProbes,
   dive:diveProbes,
   pods:podProbes,

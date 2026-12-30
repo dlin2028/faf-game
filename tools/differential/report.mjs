@@ -11,6 +11,7 @@ import { activateSonar } from './sonar-observations.mjs'
 import { activateIndustry } from './industry-observations.mjs'
 import { activateEngineers, engineerSummary } from './service-observations.mjs'
 import { activatePods } from './pod-observations.mjs'
+import { activatePlant } from './plant-observations.mjs'
 import { activateFerry } from './ferry-observations.mjs'
 import { activateDive, diveSummary } from './dive-observations.mjs'
 import { activateAim, aimSummary } from './aim-observations.mjs'
@@ -47,6 +48,8 @@ export function activation(row,neutral=false) {
     activateAim(job,events,add)
   } else if (job.kind==='dive') {
     activateDive(job,events,add)
+  } else if (job.kind==='plant') {
+    if (!job.probe || neutral) activatePlant(job,events,add)
   } else if (job.kind==='ferry') {
     if (!job.probe || neutral) activateFerry(job,events,add)
   } else if (job.kind==='pods') {
@@ -278,7 +281,7 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if (probe.job.kind==='ferry' && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if (['plant','ferry'].includes(probe.job.kind) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
         !clean.events.different && Object.entries(probe.events.byStage)

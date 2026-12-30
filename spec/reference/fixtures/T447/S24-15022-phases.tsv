@@ -1,0 +1,7 @@
+variant	beat	entity	group	frames	durationBits	rate_seconds_phase	phase	enabledSlots	evidence
+reference	15022	000000cf	265	131	408aaaab	3f800000 3e99999a 41100000	9	44	saved
+reference	15022	000000cf	263	135	408eeeef	406ccccd 3d2b590c 3fa0a37b	1.2549890279769897	44	saved
+reference	15021	000000cf	265	131	408aaaab	-	6	-	fitted
+sim98	15022	000000cf	265	131	408aaaab	3f800000 3e99999a 41100000	9	44	saved
+sim98	15022	000000cf	263	135	408eeeef	406ccccd 3d2b590c 3fa0a37b	1.2549890279769897	44	saved
+sim98	15021	000000cf	265	131	408aaaab	-	6	-	fitted

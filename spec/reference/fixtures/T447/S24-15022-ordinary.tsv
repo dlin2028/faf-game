@@ -1,0 +1,2 @@
+case	field	recordingSHA256	manifestSHA256	states	firstState	stateDiff	stateMissing	checks	firstCheck	checkDiff	checkMissing	referenceEnd	end	referenceResults	matchedBeatResult	verifiedReports	differingReports	uncomputedReports
+S24	SCMP_024	b87450a37d3361f197bf3c6e527a55f9b78d8e165fb0fb83a4bdd0071e6af382	9630f8df8f267a0be221d8406a5caf199bcfc36fb2ced64353683be78651995e	19420	15022	3194	1090	389	15150	64	22	19419	18327	6	0	303	64	22
