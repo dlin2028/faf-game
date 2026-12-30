@@ -1,0 +1,9 @@
+id	tick	serial	selectorDraw	slot	route	XYZ	forwardXYZ	depth	side	offsetXYZ	scaleDraw	scaleRangeResult	lifetimeDraw	lifetime	waitDraw	wait	nextTickDelta	foldTimeRateDuration	deathTimeRateDuration	foldGroup	foldPhase	deathGroup	deathPhase
+air-water-437-ura0302-0-p	11	2	2	2	0/2	42ff917f 41435702 433fab46	bc3130ad bca11d16 bf7fef80	be55c080	above	3e899220 3db940f4 bde88d31	3	3e800000 3f000000 3e817f71	-	-	4	3f6e64d4	9	-	-	-	-	-	-
+air-water-437-ura0302-0-p	20	4	6	2	0/2	42ff9188 414356fb 433fab50	bc31089f bc9b34ee bf7ff068	be55bec0	above	3d040826 3dd35eb8 bd2a2b76	7	3e800000 3f000000 3efdba2e	-	-	8	3f2da53f	9	-	-	-	-	-	-
+air-water-437-ura0302-0-p	29	5	9	4	0/4	42fd95e8 413f7719 434068f8	bc2f79e8 bc4c0f81 bf7ff728	3d08e700	shallow	3e62df84 3bbacb97 3c6db798	10	3e800000 3f000000 3effefec	11	121	12	3eefdae0	10	-	-	-	-	-	-
+air-water-437-ura0302-0-p	39	6	13	1	0/1	43003496 414185ac 433faae5	bc2d6f1c bbabc575 bf7ffb6e	bdc2d600	above	3e10ea9d 3de3b0df bdadc13e	14	3e800000 3f000000 3e94cd47	-	-	15	3f3f9303	-	-	-	-	-	-	-
+air-water-437-ura0302-1-p	11	2	3	0	0	43000000 41400000 43400000	3c2a9da7 bc33463d 3f7ff886	00000000	shallow	be47ffd5 3dc36f98 3cc655a6	4	3e800000 3f000000 3ec352f6	5	137	6	3ece8f87	4	-	-	-	-	-	-
+air-water-437-ura0302-1-p	15	3	7	1	0/1	4300347e 41438f5c 433fabd1	bc2a9da9 3c3346df bf7ff884	be63d700	above	be153783 3d9f16c6 3d8d7556	8	3e800000 3f000000 3eae8d81	-	-	9	3f045b6e	8	-	-	-	-	-	-
+air-water-437-ura0302-1-p	23	5	11	0	0	43000000 413ff012 43400000	3c25c747 bc449fa3 3f7ff7ed	3b7ee000	shallow	3c83a9dd 3dc2a31a bd6ac7f5	12	3e800000 3f000000 3edc2bca	13	91	14	3ed9899b	10	-	-	-	-	-	-
+air-water-437-ura0302-1-p	33	6	15	2	0/2	42ff9746 4142eb6d 433fad16	bc18b3ed 3c6fb7bc bf7ff61e	be3adb40	above	bd296454 3de5d82a 3de41b30	16	3e800000 3f000000 3e967361	-	-	17	3f16af6d	-	-	-	-	-	-	-

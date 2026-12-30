@@ -1,0 +1,5 @@
+id	unit	prelude	probe	cap	scouts	scoutTick	load	attach	callback	carries	kill	detach	impact	kind	gone	present	stages	actions	selectors	jobSHA256	manifestSHA256
+air-water-437-ura0302-0-a	ura0302	0	0	450	0	-	-	-	-	-	5	-	-	-	184	-	-	-	0	d5961c91b976bc4d19f2eae229fb365ac49fa0a8690625e08196b3b06d61dc54	f12b23eeee90449d0001ecb5ca4da4909512b0d9b4dfb944484e9c2faea3a528
+air-water-437-ura0302-0-p	ura0302	0	1	450	0	-	-	-	-	-	5	-	9	Water	184	-	11/StartSinking,11/SinkDestructionEffects,182/CreateWreckage	-	4	e2cf8f47ae2af90d5644310235dfd8729b8bf4c2322f2207e7b498eba81e0497	1c863141364c43716fe2e46e92142596849be140c5d781304840d298f0dcff01
+air-water-437-ura0302-1-a	ura0302	1	0	450	1	5	-	-	-	-	5	-	-	-	203	-	-	-	0	f2b44d558d5c0c2979d2e2f87d14d84cdfe01297dd4bf97324a27bf8cc8475a5	95b3ee0f32aa9571c39f5289db22e99309e6cf2d888e244c5057a55100fb5017
+air-water-437-ura0302-1-p	ura0302	1	1	450	1	5	-	-	-	-	5	-	9	Water	203	-	11/StartSinking,11/SinkDestructionEffects,201/CreateWreckage	-	4	4987477f36e67361e5afecf3206cc479a1628503013e18914e591c3efd59efa4	0b2212442a840aea1094215c55121c0aa53630ca03c3753ba8d9989619d5242a

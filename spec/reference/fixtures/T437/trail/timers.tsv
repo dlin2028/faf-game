@@ -1,0 +1,3 @@
+id	prelude	impact	kind	prior	stages	timers	incidental	random	offsets	gone	present	actions	eventsSHA256
+air-water-437-ura0302-0-p	0	9	Water	0	11/StartSinking,11/SinkDestructionEffects,182/CreateWreckage	11/2,20/2,29/4,39/1	5/0,18/0	17	4	184	-	-	e5d84cd410d5c961839878626f4cbc4fcae7c07c9996dd95a3f7cd1917d8fa40
+air-water-437-ura0302-1-p	1	9	Water	0	11/StartSinking,11/SinkDestructionEffects,201/CreateWreckage	11/0,15/1,23/0,33/2	5/0,18/0	19	4	203	-	-	7b3b7f972edaf9051361784c2864d20b407bebfaa9b99b2611eb9d4a8d4390b6

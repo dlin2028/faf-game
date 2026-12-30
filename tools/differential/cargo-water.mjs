@@ -19,7 +19,9 @@ function pair(unit,prelude,seed=422){
   }))
 }
 const staticPair=n=>pair('url0306',n,424)
+const folds=Array.from({length:17},(_,i)=>pair('ual0303',i,437))
 export const cargoFamilies={
+  foldPilot:folds.slice(0,2).flat(),foldTimers:folds.slice(2).flat(),
   staticPilot:[...staticPair(0),...staticPair(1)],
   staticScouts:Array.from({length:11},(_,i)=>staticPair(2+i)).flat(),
   cargoPilot:[...pair('uel0303',0),...pair('uel0303',1)],
@@ -29,17 +31,19 @@ export const cargoFamilies={
 }
 
 export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
-  const staticRider=seed===424
+  const staticRider=seed===424,held=seed===437
   assert(field==='flat'&&subject==='drop')
-  assert(staticRider?unit==='url0306':seed===422&&Object.hasOwn(requests,unit))
+  if(held)assert.equal(unit,'ual0303')
+  else assert(staticRider?unit==='url0306':seed===422&&Object.hasOwn(requests,unit))
   assert.equal(typeof probe,'boolean')
-  assert(Number.isSafeInteger(prelude)&&prelude>=0&&prelude<=(staticRider?12:8))
+  assert(Number.isSafeInteger(prelude)&&prelude>=0&&prelude<=(held?16:staticRider?12:8))
   assert.equal(id,pair(unit,prelude,seed)[+probe].id)
   const carrier=staticRider?'ura0107':'ura0104'
   const size=+transports.get(unit).transportClass
   assert([1,2,3].includes(size)&&+transports.get(carrier)[['small','medium','large'][size-1]]>0)
   const slots=new Set()
-  for(const target of staticRider?parents.keys():requests[unit]){
+  const targets=held?[13,14]:staticRider?parents.keys():requests[unit]
+  for(const target of targets){
     for(let n=target;n!==-1;n=parents[n]){
       assert(Number.isInteger(parents[n])&&parents[n]<n)
       slots.add(n)
@@ -47,6 +51,7 @@ export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
   }
   const route=[...slots].sort((a,b)=>a-b)
   assert.equal(route[0],0)
+  if(held)assert.deepEqual(route,[0,4,5,9,10,13,14])
   const clips=actions.filter(r=>r.id===unit&&/AnimationDeath|TransportAnimation/.test(r.roles))
     .map(({group,clip,frames,secondsBits,roles})=>({
       group:+group,clip,frames:+frames,secondsBits,role:roles.includes('TransportAnimation')?'fold':'death'

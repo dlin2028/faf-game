@@ -56,13 +56,14 @@ const air421Parents=new Map([
   ['xsa0304',[-1,0,0,0,0,0]],
   ['ura0401',[-1,...Array(12).fill(0),1,2,3,4,5,6,7,8,9,10,11,12,...Array(8).fill(0),19,20,20,21,22,23,24,24]]
 ])
-function variations(unit,first,last) {
+function variations(unit,first,last,seed=421) {
   return Array.from({length:last-first+1},(_,i)=>i+first).flatMap(prelude=>[false,true].map(probe=>({
-    id:'air-water-421-'+unit+'-'+prelude+'-'+(probe?'p':'a'),kind:'sink',subject:'aircraft',
-    water:true,unit,field:'beach',seed:421,probe,prelude
+    id:'air-water-'+seed+'-'+unit+'-'+prelude+'-'+(probe?'p':'a'),kind:'sink',subject:'aircraft',
+    water:true,unit,field:'beach',seed,probe,prelude
   })))
 }
 export const airWaterFamilies={
+  trailPilot:variations('ura0302',0,1,437),trailTimers:variations('ura0302',2,16,437),
   airWaterPilot:airCases[0],airWaterScouts:airCases.slice(1).flat(),
   impactPilot:[...air421Parents.keys()].flatMap(unit=>variations(unit,0,1)),
   impactXsa:variations('xsa0304',2,16),
@@ -70,19 +71,20 @@ export const airWaterFamilies={
 }
 
 export function water({unit,seed,probe,field,prelude,subject,id}) {
-  if(id?.startsWith('cargo-422-')||id?.startsWith('cargo-424-')){
+  if(/^cargo-(422|424|437)-/.test(id)){
     const plan=cargoPlan({unit,seed,probe,field,prelude,subject,id},parents(unit))
     return {plan,script:waterScript(plan)}
   }
   if(subject==='aircraft'){
     const legacy=seed===407 && unit==='xsa0303'
-    assert(field==='beach' && (legacy || seed===421 && air421Parents.has(unit)))
-    if(!legacy)assert.equal(id,'air-water-421-'+unit+'-'+prelude+'-'+(probe?'p':'a'))
+    const trail=seed===437 && unit==='ura0302'
+    assert(field==='beach' && (legacy || trail || seed===421 && air421Parents.has(unit)))
+    if(!legacy)assert.equal(id,'air-water-'+seed+'-'+unit+'-'+prelude+'-'+(probe?'p':'a'))
     assert(Number.isInteger(prelude)&&prelude>=0&&prelude<=(legacy?aircraftLimit:scoutLimit))
     assert.equal(typeof probe,'boolean')
     const plan={kind:'sink',water:true,subject,unit,seed,field,probe,prelude,parents:parents(unit),
       cap:450,at:5,x:128,y:12.5,z:192,heading:0}
-    assert.deepEqual(plan.parents,legacy ? [-1,0,0,0,0,0,0] : air421Parents.get(unit))
+    assert.deepEqual(plan.parents,legacy ? [-1,0,0,0,0,0,0] : trail ? [-1,0,0,0,0] : air421Parents.get(unit))
     return {plan,script:waterScript(plan)}
   }
   assert(eligible.has(unit),'unsupported water actor')
