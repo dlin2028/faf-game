@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -317,7 +317,10 @@ export function checkSca(entry, b, edition) {
     (hasMovementControls(edition) && movementRotations.get(entry.vpath)) ||
     (hasWaterlineControls(edition) && effectRotations.get(entry.vpath))
   for (const [name,pin] of (changes || (signed ? [signed] : []))) {
-    const track = names.indexOf(name)
+    const shared=hasSharedTakeoffFix(edition) && entry.vpath==='/units/uea0104/uea0104_atakeoff01.sca'
+    const selector=shared&&name==='Lug6' ? 'Back_Right_Leg_B01'
+      : shared&&name==='Lug7' ? 'Back_Left_Leg_B01' : name
+    const track = names.indexOf(selector)
     check(track >= 0, 'missing signed rotation track')
     const digest = createHash('sha256')
     for (let p = A + 36 + track*28; p < end; p += stride)

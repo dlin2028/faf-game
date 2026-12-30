@@ -1,0 +1,8 @@
+through	jobs	probes	priorLive	priorOrdered	priorStrict	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorViewsUnequal	priorEntriesUnequal	priorEventsUnequal	priorPointsUnequal	statesUnequal	checksUnequal	viewsUnequal	entriesUnequal	eventsUnequal	pointsUnequal	states	checks	entries	missingReports
+T449	1270	635	1270	1268	19	1270	1270	32	0	0	0	0	2920	2920	0	0	0	0	0	0	580050	12782	7408908	6
+T445	20	10	20	20	1	20	20	1	0	0	0	0	0	0	0	0	0	0	0	0	12020	260	116184	0
+T446	20	10	20	20	0	20	20	0	0	0	0	0	0	0	0	0	0	0	0	0	20020	420	223444	0
+T448	4	2	4	4	0	4	4	1	0	0	0	0	0	0	0	0	0	0	0	0	4004	84	271390	0
+T450	22	11	22	22	0	22	22	0	0	0	0	0	0	0	0	0	0	0	0	0	8822	198	117966	0
+T451	12	6	12	12	0	12	12	0	0	0	0	0	0	0	0	0	0	0	0	0	4812	108	66626	0
+all	1348	674	1348	1346	20	1348	1348	34	0	0	0	0	2920	2920	0	0	0	0	0	0	629728	13852	8204518	6

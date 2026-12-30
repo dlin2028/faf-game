@@ -65,3 +65,9 @@ These are pinned same-engine comparisons, with private stock fields
 where required. Standalone stock fields, ordinary FAF service
 play, cross-client replay exchange, untested simulation behavior
 and release permissions remain [open](../GOAL.md).
+
+## Independent fields
+
+The [independent campaign](../reference/fixtures/T288/sim-99.tsv)
+matches 54 games, 606,376 states, 12,150 checks and 277 timed
+results. Forty-six recordings have strict report coverage.

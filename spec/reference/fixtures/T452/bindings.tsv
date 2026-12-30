@@ -1,0 +1,7 @@
+variant	slot	ueaParent	ueaSelector	xeaParent	xeaSelector	track120	track299	track300	sharedLabels	bound299	digest120	digest300	correctUeaName
+reference	6	1	Back_Right_Leg_B01	4	Section3_Left	6	-1	6	0	0	1cc56dad841ad2e51e5f73d720ed53da466dc8f0d38cef0ba7e86646705361cf	da9256bfe52f5601a225a007179b2eddf2d3501420e045160486e3f0bb8b21da	Back_Right_Leg_B01
+reference	7	1	Back_Left_Leg_B01	4	Section1_Left	7	-1	7	0	0	e5835d6ad368452f27b3d37691d7cb37913a76a6e161e14dc863e478f395c78e	02b2ddee37ce98a01b03d768e1a1325025c3e9b0102ba513cc21442c6031ae27	Back_Left_Leg_B01
+sim98	6	1	Lug6	4	Lug6	-1	-1	5	2	0	-	da9256bfe52f5601a225a007179b2eddf2d3501420e045160486e3f0bb8b21da	Back_Right_Leg_B01
+sim98	7	1	Lug7	4	Lug7	-1	-1	6	2	0	-	02b2ddee37ce98a01b03d768e1a1325025c3e9b0102ba513cc21442c6031ae27	Back_Left_Leg_B01
+sim99	6	1	Lug6	4	Lug6	62	62	5	2	2	1cc56dad841ad2e51e5f73d720ed53da466dc8f0d38cef0ba7e86646705361cf	da9256bfe52f5601a225a007179b2eddf2d3501420e045160486e3f0bb8b21da	Back_Right_Leg_B01
+sim99	7	1	Lug7	4	Lug7	63	63	6	2	2	e5835d6ad368452f27b3d37691d7cb37913a76a6e161e14dc863e478f395c78e	02b2ddee37ce98a01b03d768e1a1325025c3e9b0102ba513cc21442c6031ae27	Back_Left_Leg_B01

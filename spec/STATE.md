@@ -9,14 +9,13 @@ changes what players can do.
 
 ## 30 December · Installed compatibility
 
-[Sim-98](reproduction/sim-98.md) matches all 1,202 live and
-ordered [differential tests](reference/fixtures/T442/README.md).
-It recovers the longer S50, S51, S48 and S30 recordings.
-A new S24 game first differs at 15,022. [T448](reference/fixtures/T448/README.md)
-isolates early removal after construction. Six scheduled reports
-are absent and 20 jobs also match through both reader tails.
-The default stays at sim-32. The [stock fields](reference/fixtures/T353/findings.md),
-service play and ordinary replay exchange remain open.
+[Sim-100](reproduction/sim-100.md) restores S34 at 26,421 and
+retains S24. It matches all 1,348 live and ordered
+[differential tests](reference/fixtures/T452/README.md).
+Six scheduled source reports are absent. Thirty-four trials match
+through both reader tails. The default stays at sim-32.
+The [stock fields](reference/fixtures/T353/findings.md), service
+play and ordinary replay exchange remain open.
 
 ## Working baseline
 

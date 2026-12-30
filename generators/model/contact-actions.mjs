@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
@@ -399,11 +399,30 @@ function crossingControls() {
   return crossings
 }
 
+// T452. The takeoff action also plays on XEA0306. Its unrelated slots
+// 6 and 7 must remain under AUnfold throughout that playback.
+const takeoffLegs = [
+  {slot:6,before:'Lug6',name:'Back_Right_Leg_B01'},
+  {slot:7,before:'Lug7',name:'Back_Left_Leg_B01'},
+]
+
+function bindTakeoff(record) {
+  const motion = record.motion.slice()
+  for (const {before,name} of takeoffLegs) {
+    const i=motion.findIndex(t=>t.name===before)
+    if(i<0 || motion.some(t=>t.name===name))throw Error('Unexpected takeoff selector '+before)
+    motion[i]={...motion[i],name}
+  }
+  return {...record,motion}
+}
+
 let movement
 export function movementPoints(design,edition) {
   if (!hasMovementControls(edition)) return
   movement ??= movementTables()
-  const names = movement.names.get(design.path)
+  const existing = movement.names.get(design.path)
+  const names = hasSharedTakeoffFix(edition) && design.id==='uea0104'
+    ? [...(existing??[]),...takeoffLegs] : existing
   if (hasCrossingControls(edition)) {
     // Extent selectors can be assigned by the movement name transfer itself.
     const crossing = crossingControls().anchors.get(design.id) ?? []
@@ -437,7 +456,9 @@ export function movementAction(record,edition) {
   const transfer=apply(water,transferControls())
   if (!hasConsumerControls(edition)) return transfer
   const actions=hasFlightControls(edition)?flightControls():receivingControls()
-  return apply(apply(transfer,diveControls()),actions)
+  const updated=apply(apply(transfer,diveControls()),actions)
+  return hasSharedTakeoffFix(edition) && record.path==='/units/uea0104/uea0104_atakeoff01.sca'
+    ? bindTakeoff(updated) : updated
 }
 
 function movementLayersFor(record,edition) {
