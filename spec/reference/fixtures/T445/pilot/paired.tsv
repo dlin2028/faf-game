@@ -1,0 +1,3 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+ferry-445-ura0104	600	601	13	601	5739	602	1,1,1,1	1,1,1,1	-	spawn=2,frame=594,order=3,attach=1,detach=1,end=1	a3b969f9dc518ab9928c1b104a0f2782827296d8399fb928f8ae4d452145f7ea	603e3dd0500779992bee1110fe57fce84554eccd8597f6deba64f673f82d0f51
+ferry-445-uea0203	600	601	13	601	5739	602	1,1,1,1	1,1,1,1	-	spawn=2,frame=594,order=3,attach=1,detach=1,end=1	7f1d1d73ced8c61b3f8fe2cc2d5e00cad9ad7de31b586416060af159fa9134cf	431a307d33da926d6747488aa4e0994a296e98407d35606408346ad64d7499b7

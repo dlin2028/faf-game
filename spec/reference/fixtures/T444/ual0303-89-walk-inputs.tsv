@@ -1,0 +1,7 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/ual0303/ual0303_lod0.scm	/units/ual0303/ual0303_awalk.sca	4	0	3f333333	be199703 bc70fcf9 3e196e1f 3f6c835f 348a8bd4 bec3ef15 348a8bd4	Lug4	walk	2877f5e78bf562d9a2bfbfcd84d32be17636a9269d2a65412c8c73f10bcd959c
+/units/ual0303/ual0303_lod0.scm	/units/ual0303/ual0303_awalk.sca	5	0	3f333333	be199705 bc70fd07 be196e1d 3ec3ef15 34ad2ec9 bf6c835e 34ad2ec9	Lug5	walk	20f26d76ad55fb29a464e442157fbc14a20f6f1869de1860bf6c2f3c7d06743b
+/units/ual0303/ual0303_lod0.scm	/units/ual0303/ual0303_awalk.sca	9	4	3f333333	b10cf54a be755c54 3ea32e2e 3f7f069e 3db27eb4 00000000 00000000	Lug9	walk	896f2deeaad014b8adfb40c50b778c8acdabc9a5a9358c1838a320bc8a6aae54
+/units/ual0303/ual0303_lod0.scm	/units/ual0303/ual0303_awalk.sca	10	5	3f333333	316bcf68 be755c57 3ea32e2e 3f7f069e 3db27eb4 00000000 00000000	Lug10	walk	cf0cd01ef63a069831d77d7d169e37c96fdf640ad88ee0ac56fb936566126850
+/units/ual0303/ual0303_lod0.scm	/units/ual0303/ual0303_awalk.sca	13	9	3f333333	b4033603 3ec01f28 3e180da7 3f7dcf55 be05a8a5 00000000 00000000	Lug13	walk	5da42aefad1b44f9b1cd1c6eb020900df8bf5328d449aaa3e6da89712f1c4b53
+/units/ual0303/ual0303_lod0.scm	/units/ual0303/ual0303_awalk.sca	14	10	3f333333	b3f5fd8e 3ec01f26 3e180da3 3f7dcf55 be05a8a5 00000000 00000000	Lug14	walk	7ae73f0e22c126b3d498ca41242d044a6aad2cd32db9ce9c964e0c765ddfb965

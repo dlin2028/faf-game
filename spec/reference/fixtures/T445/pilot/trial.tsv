@@ -1,0 +1,5 @@
+id	frames	seat	path	attach	loadedAt100	api	queueAt100	typeAt100	changedAt	newType	moved4	arrival8	detach	landEmpty	delivery8	return8	clear	firstEmptyQueueAfterClear	closestCarrierTick	closestCarrierXZ	closestLandRiderTick	closestLandRiderXZ
+ferry-445-ura0104-a	594	Right_Attachpoint05	0/3/7/47	41	1	issued	0	-1	101	17	110	-	156	170	-	-	issued	551	142	15.838645251133594	170	19.250080440625563
+ferry-445-ura0104-p	594	Right_Attachpoint05	0/3/7/47	41	1	issued	0	-1	101	17	110	-	156	170	-	-	issued	551	142	15.838645251133594	170	19.250080440625563
+ferry-445-uea0203-a	594	Attachpoint_Med	0/4	67	1	issued	0	-1	101	17	114	-	166	170	-	-	issued	551	175	9.368048911412536	170	9.527610034672518
+ferry-445-uea0203-p	594	Attachpoint_Med	0/4	67	1	issued	0	-1	101	17	114	-	166	170	-	-	issued	551	175	9.368048911412536	170	9.527610034672518

@@ -1,0 +1,11 @@
+case	beacon	equalResults	equalRegistry	equalThresholds	neutralThrough600	loadedAt100	api	queueChanged	type	single17Rows	moved4	arrival8	release	landed	delivery8	return8	clearSeen	occupiedTicks	posePoints	writerStates	computed	stored
+ferry-445-ura0104	urb5102	1	1	1	1	1	issued	101	17	450	110	-	156	170	-	-	551	115	460	1202	26	26
+ferry-445-uea0203	ueb5102	1	1	1	1	1	issued	101	17	450	114	-	166	170	-	-	551	99	198	1202	26	26
+ferry-445-uaa0104	uab5102	1	1	1	1	1	issued	101	17	450	110	-	155	168	-	-	551	114	456	1202	26	26
+ferry-445-uaa0107	uab5102	1	1	1	1	1	issued	101	17	450	111	148	172	184	184	-	551	132	264	1202	26	26
+ferry-445-uea0104	ueb5102	1	1	1	1	1	issued	101	17	450	110	-	157	170	-	-	551	116	464	1202	26	26
+ferry-445-uea0107	ueb5102	1	1	1	1	1	issued	101	17	450	111	-	168	181	-	-	551	127	254	1202	26	26
+ferry-445-ura0107	urb5102	1	1	1	1	1	issued	101	17	450	111	-	167	180	-	-	551	126	378	1202	26	26
+ferry-445-xea0306	ueb5102	1	1	1	1	1	issued	101	17	450	109	-	151	167	-	-	551	111	222	1202	26	26
+ferry-445-xsa0104	xsb5102	1	1	1	1	1	issued	101	17	450	111	144	162	175	-	-	551	122	244	1202	26	26
+ferry-445-xsa0107	xsb5102	1	1	1	1	1	issued	101	17	450	112	155	171	184	-	-	551	131	262	1202	26	26

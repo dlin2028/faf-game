@@ -173,10 +173,20 @@ const industryAdditions=[
   ['/units/urb3202/urb3202_aupgrade.sca',36312,'7f8264a09b781d3171ef9fcfcca289f811739f1ae00e2308bc06cf1590c0530b'],
 ]
 
+// T445. Only the shared beacon read when the ferry order takes effect.
+const ferryMarker=['/meshes/game/ferry_lod0.scm',24204,
+  'ce4ca0fc9a3841d3817d5ce2a51e77f960477c6f74d8392b2abdeec2309988dc']
+
 // T362, T372 and T385 compare missing actions against measured inputs.
 // Keep ordinary runs and unrelated interventions on installed paths.
 export function checkLayerPaths(files,installed,jobs) {
   const added=files.filter(([name])=>!installed.has('content'+name))
+  if (files.some(([path])=>path===ferryMarker[0])) {
+    assert(jobs.length && jobs.every(({job})=>job.kind==='ferry'))
+    assert.deepEqual(files,[ferryMarker])
+    assert.equal(added.length,1)
+    return
+  }
   if (!added.length) return
   if (jobs.length && jobs.every(({job})=>job.kind==='industry')) {
     const sources=new Set(jobs.flatMap(({job})=>job.sites.map(site=>site.source)))
@@ -211,7 +221,7 @@ function prepareLayer(root, layer, install, jobs) {
   const directory = freshDirectory(join(root,'diagnostic'))
   const pins = []
   for (const [name, bytes, sha256] of files) {
-    assert.match(name, /^\/units\/[a-z0-9_]+\/[a-z0-9_]+\.sc[am]$/)
+    if (name!==ferryMarker[0]) assert.match(name, /^\/units\/[a-z0-9_]+\/[a-z0-9_]+\.sc[am]$/)
     assert(Number.isSafeInteger(bytes) && bytes > 0)
     assert.match(sha256,/^[a-f0-9]{64}$/)
     const rel = name.slice(1)

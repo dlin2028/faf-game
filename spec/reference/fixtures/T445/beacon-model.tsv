@@ -1,0 +1,5 @@
+beacon	carriers	binding	model	provider	modelSHA256	scaleBits	slot	parent	selector	signedLocalXYZ_WXYZ
+uab5102	uaa0104,uaa0107	/units/uab5102/uab5102_mesh	/meshes/game/ferry_lod0.scm	meshes.scd	23cd4fd55d862a94bd1c30c18b15f114f26d5f186c30e1cd4b05255da1a802c8	3e99999a	0	-1	Ferry	00000000 00000000 00000000 3f7fffff 33800000 00000000 00000000
+ueb5102	uea0104,uea0107,uea0203,xea0306	/units/ueb5102/ueb5102_mesh	/meshes/game/ferry_lod0.scm	meshes.scd	23cd4fd55d862a94bd1c30c18b15f114f26d5f186c30e1cd4b05255da1a802c8	3e99999a	0	-1	Ferry	00000000 00000000 00000000 3f7fffff 33800000 00000000 00000000
+urb5102	ura0104,ura0107	/units/urb5102/urb5102_mesh	/meshes/game/ferry_lod0.scm	meshes.scd	23cd4fd55d862a94bd1c30c18b15f114f26d5f186c30e1cd4b05255da1a802c8	3e99999a	0	-1	Ferry	00000000 00000000 00000000 3f7fffff 33800000 00000000 00000000
+xsb5102	xsa0104,xsa0107	/units/xsb5102/xsb5102_mesh	/meshes/game/ferry_lod0.scm	meshes.scd	23cd4fd55d862a94bd1c30c18b15f114f26d5f186c30e1cd4b05255da1a802c8	3e99999a	0	-1	Ferry	00000000 00000000 00000000 3f7fffff 33800000 00000000 00000000

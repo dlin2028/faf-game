@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { cargoFields, cargoProbes, ordinaryDropRows } from './cargo-observations.mjs'
 import { dockFields, dockProbes } from './dock-observations.mjs'
+import { ferryFields, ferryProbes } from './ferry-observations.mjs'
 import { diveFields, diveProbes } from './dive-observations.mjs'
 import { aimFields, aimProbes } from './aim-observations.mjs'
 import { podFields, podProbes } from './pod-observations.mjs'
@@ -38,10 +39,12 @@ const sink = {
 export const fields = { dock:dockFields, crash:crashFields, arms, sink, shield:shieldFields, service:serviceFields, injury:injuryFields, fire:fireFields, crossings:crossingFields, enhancement:enhancementFields, sonar:sonarFields, industry:industryFields }
 fields.barrier=barrierFields
 fields.pods=podFields
+fields.ferry=ferryFields
 fields.dive=diveFields
 fields.aim=aimFields
 const probes = {
   aim:aimProbes,
+  ferry:ferryProbes,
   dive:diveProbes,
   pods:podProbes,
   dock:dockProbes, crash:crashProbes,
@@ -145,6 +148,7 @@ export function validateArms(job, rows) {
 }
 
 function sinkProbe(job, {peek,take},seat) {
+  const parents=job.carrierParents??job.parents
   const drop = job.subject==='drop'
   let serial=0, draw=0, offsets=0, projectiles=0
   const callbacks=[]
@@ -171,7 +175,7 @@ function sinkProbe(job, {peek,take},seat) {
       callbacks.push(name)
     } else if (stage==='projectile') {
       const [slot,entity,...pose] = take(tick,stage)
-      if (job.water) assert(/^(?:-1|\d+)$/.test(slot) && +slot<job.parents.length)
+      if (job.water) assert(/^(?:-1|\d+)$/.test(slot) && +slot<parents.length)
       else assert.equal(slot,'0')
       assert.match(entity,/^\d+$/)
       assert.equal(pose.pop(),String(draw))
@@ -181,13 +185,13 @@ function sinkProbe(job, {peek,take},seat) {
       const [slot,...xyz] = take(tick,stage,++serial)
       assert.equal(xyz.pop(),String(draw))
       numeric(xyz)
-      assert((job.water && slot==='-1' || /^\d+$/.test(slot)) && +slot<job.parents.length)
+      assert((job.water && slot==='-1' || /^\d+$/.test(slot)) && +slot<parents.length)
       const pose = take(tick,'pose',serial)
       numeric(pose.slice(0,7))
       if (!pose.slice(7).every(x=>x==='-')) numeric(pose.slice(7))
       const chain = []
-      for (let n=+slot;n>=0;n=job.parents[n]) {
-        assert(job.parents[n]<n)
+      for (let n=+slot;n>=0;n=parents[n]) {
+        assert(parents[n]<n)
         chain.unshift(n)
       }
       let sample
@@ -330,6 +334,7 @@ function waterSamples(job,rows) {
     const [,serial,slot,,y,,draw] = marker.split('|')
     if (!rows[i+1]?.marker.startsWith('pose|'+serial+'|')) continue
     let j=i+2
+    if(job.carrierParents&&rows[j]?.marker.startsWith('flight|1|'+serial+'|'))j++
     while (rows[j]?.marker.startsWith('point|'+serial+'|')) j++
     const offset = rows[j]
     if (offset?.tick!==tick || !offset.marker.startsWith('offset|'+serial+'|') ||
@@ -362,7 +367,7 @@ export function describeProbe(job,rows) {
   if (job.kind==='injury') return describeInjury(job,rows)
   if (job.kind==='service') return describeService(job,rows)
   if (job.kind==='shield') return describeShield(job,rows)
-  const entity = job.subject==='drop' ? '2' : '1'
+  const entity = job.subject==='drop'&&!job.carrierParents ? '2' : '1'
   let sample,rider
   return i => {
     const row = rows[i]
@@ -372,13 +377,14 @@ export function describeProbe(job,rows) {
     if(job.carried&&stage==='rider'){
       rider={parent:value,attached:rest[0],layer:rest[1],body:rest.slice(2,9),
         death:rest.slice(9,12),fold:rest.slice(12,15)}
-      return {entity,input:rider}
+      return {entity:'2',input:rider}
     }
     if(job.carried&&stage==='control'){
       const path=[]
       for(let n=+value;n>=0;n=job.parents[n])path.unshift(n)
-      return {entity,slot:+value,input:rider,path}
+      return {entity:'2',slot:+value,input:rider,path}
     }
+    if(stage==='flight')return {entity:'1',input:{serial:+value,clocks:rest}}
     if (job.kind==='arms') {
       if (stage==='pose') sample = { serial:+key, phase:value, building:rest[8], focus:rest[9] }
       const launch = ['launch','birth','no-shot'].includes(stage)
@@ -398,10 +404,11 @@ export function describeProbe(job,rows) {
       const pose=rows[i+1].marker.split('|')
       const [seconds,rate,duration] = pose.slice(-3)
       sample = { serial:+key, slot:+value, draw:+rest[3], seconds, rate, duration, ...choice(rows,i) }
-      if(job.staticModel){
+      if(job.staticModel||job.carrierParents){
+        if(job.carrierParents)sample.clocks=rows[i+2].marker.split('|').slice(3)
         sample.body=pose.slice(2,9)
         sample.path=[]
-        for(let n=+value;n>=0;n=job.parents[n])sample.path.unshift(n)
+        for(let n=+value;n>=0;n=(job.carrierParents??job.parents)[n])sample.path.unshift(n)
       }
     }
     return {entity,slot:stage==='point' ? +value : sample?.slot,input:sample}

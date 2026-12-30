@@ -11,6 +11,7 @@ import { activateSonar } from './sonar-observations.mjs'
 import { activateIndustry } from './industry-observations.mjs'
 import { activateEngineers, engineerSummary } from './service-observations.mjs'
 import { activatePods } from './pod-observations.mjs'
+import { activateFerry } from './ferry-observations.mjs'
 import { activateDive, diveSummary } from './dive-observations.mjs'
 import { activateAim, aimSummary } from './aim-observations.mjs'
 import { activateBarrier } from './barrier-observations.mjs'
@@ -33,7 +34,7 @@ export function readBatch(root, work) {
   })
 }
 
-export function activation(row) {
+export function activation(row,neutral=false) {
   const { job, events } = row
   const items = []
   // Each observation is scoped to this particular use. A watch read cannot
@@ -46,6 +47,8 @@ export function activation(row) {
     activateAim(job,events,add)
   } else if (job.kind==='dive') {
     activateDive(job,events,add)
+  } else if (job.kind==='ferry') {
+    if (!job.probe || neutral) activateFerry(job,events,add)
   } else if (job.kind==='pods') {
     activatePods(job,events,add)
   } else if (job.kind==='dock') {
@@ -205,18 +208,19 @@ export function activation(row) {
       else add(job.unit,'destruction','gone','first removal observation')
     }
     if (job.probe) {
+      const owner=job.carrierParents?job.carrier:job.unit
       for (const [name,counts] of Object.entries(events.callbacks)) {
         const mechanic = name==='SinkDestructionEffects' ? 'death-effects' : 'sinking'
-        add(job.unit,mechanic,'stage',name+' entry',counts)
+        add(owner,mechanic,'stage',name+' entry',counts)
       }
-      add(job.unit,'death-effects','offset','actor offset triples')
+      add(owner,'death-effects','offset','actor offset triples')
       if (job.water && events.water.projectileSlots.length)
-        add(job.unit,'sinking','projectile','creation at slots '+events.water.projectileSlots.join(','))
+        add(owner,'sinking','projectile','creation at slots '+events.water.projectileSlots.join(','))
       else if (!job.water && job.subject==='drop') add(job.unit,'sinking','projectile','creation at slot 0')
       for (const [key,counts] of Object.entries(events.reads))
-        add(job.unit,'attachment','read','numeric GetPosition slot '+key.split('/')[1],counts)
+        add(owner,'attachment','read','numeric GetPosition slot '+key.split('/')[1],counts)
       for (const [key,counts] of Object.entries(events.points))
-        add(job.unit,'attachment','point','diagnostic chain slot '+key.split('/')[1],counts)
+        add(owner,'attachment','point','diagnostic chain slot '+key.split('/')[1],counts)
     }
   } else if (job.kind==='works') {
     add('url0105','construction','progress','product fractions in cohort')
@@ -274,6 +278,7 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
+      if (probe.job.kind==='ferry' && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
         !clean.events.different && Object.entries(probe.events.byStage)

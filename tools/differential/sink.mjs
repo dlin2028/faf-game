@@ -19,11 +19,11 @@ export function sink({subject='drop',probe=false,field='flat'}={}) {
   return {plan,script:subject==='drop'?cargo(plan):scenario(plan)}
 }
 
-function observation({parents}) {
-  return `
+function observation({parents,carrierParents}) {
+  return `${carrierParents?'\n    do\n    local unit=plane':''}
     local sequence=0
     local draw=0
-    local parents={${parents.join(',')}}
+    local parents={${(carrierParents??parents).join(',')}}
     local utility=import('/lua/utilities.lua')
     local function observeRandom(name)
         local original=utility[name]
@@ -51,7 +51,7 @@ function observation({parents}) {
             if ok then seconds,rate,duration=t,r,d end
         end
         mark('read',sequence,slot,x,y,z,draw)
-        mark('pose',sequence,a,b,c,q[4],q[1],q[2],q[3],seconds,rate,duration)
+        mark('pose',sequence,a,b,c,q[4],q[1],q[2],q[3],seconds,rate,duration)${carrierParents?'\n        observeFlight(sequence)':''}
         local chain={}
         local index=slot
         while index and index>=0 do
@@ -101,7 +101,7 @@ function observation({parents}) {
     event('StartSinking')
     event('SeabedWatcher')
     event('CreateWreckage')
-    event('SinkDestructionEffects')
+    event('SinkDestructionEffects')${carrierParents?'\n    end':''}
 `
 }
 

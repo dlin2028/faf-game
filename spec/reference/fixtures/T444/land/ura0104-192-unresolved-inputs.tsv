@@ -1,0 +1,4 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_aopen.sca	17	5	3d75c28f	00000000 403dd156 3f4a90d0 3f800000 00000000 00000000 00000000	Back_Up_Turret	sink	1a3de70d9cdda376ffc991e72eb6d173903b91f97bd3b6de341c31fd822cc0df
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_aopen.sca	25	17	3d75c28f	b3ce8000 4024afe1 40530bd7 3f800000 00000000 00000000 00000000	Lug25	sink	a20913bf69ddec2174eb743193d4f5048ae771c92313533003c843da4b8fafe0
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_aopen.sca	57	25	3d75c28f	b98f7915 388fc95e 408e6728 3f800000 00000000 00000000 00000000	Back_Up_Turret_Muzzle	sink	bb725984bc157ecbc94ad84f65d46cc82447a75baf88cb55821bdc09a5e9c386

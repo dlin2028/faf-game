@@ -192,6 +192,15 @@ function prop(g) {
   if (path === '/meshes/game/crosshair02d_lod0.scm') return panel([0,.03,0],1,[0,0,-1])
   if (path === '/meshes/game/move_lod0.scm') return panel([0,.042,0],.9,[0,0,-.9])
   if (path === '/meshes/game/rally_lod0.scm') return panel([0,.57,0],1,[0,1,0])
+  if (path === '/meshes/game/ferry_lod0.scm') {
+    for (const side of sides) {
+      const x = side * .375
+      block([x,.055,0],[.23,.11,.39],iron)
+      block([x,.435,0],[.12,.69,.16],paint)
+      block([x,.91,0],[.135,.1,.17],light)
+    }
+    return block([0,.8,0],[.98,.12,.19],alloy)
+  }
   if (path === '/meshes/game/flag02d_lod0.scm') {
     cylinder([0,0,0],[0,1.025,0],.026,mast,0,1,mast,10,'start')
     cylinder([0,1.025,0],[0,1.09,0],.045,finial,0,.63)

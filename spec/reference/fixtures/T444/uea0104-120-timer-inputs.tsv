@@ -1,0 +1,7 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/uea0104/uea0104_lod0.scm	/units/uea0104/uea0104_atakeoff01.sca	6	1	3d71a9fc	40b63802 c005fd00 c0bd4e87 3ec0f511 3d88182f 3f68eb84 be2447b4	Lug6	sink	1cc56dad841ad2e51e5f73d720ed53da466dc8f0d38cef0ba7e86646705361cf
+/units/uea0104/uea0104_lod0.scm	/units/uea0104/uea0104_atakeoff01.sca	7	1	3d71a9fc	c0b5ddde c005fd00 c0bd5017 3ec0f4fa 3d881a2e bf68eb80 3e244814	Lug7	sink	e5835d6ad368452f27b3d37691d7cb37913a76a6e161e14dc863e478f395c78e
+/units/uea0104/uea0104_lod0.scm	/units/uea0104/uea0104_atakeoff01.sca	25	4	3d71a9fc	c0b3f249 c01586e2 3f32568b 3f68eb85 3e2447bf bec0f50b 3d881831	Lug25	sink	77cd77ffa4358ca17d9871164b285e3329e88fbbffdbe786f1b38cba5f4c004c
+/units/uea0104/uea0104_lod0.scm	/units/uea0104/uea0104_atakeoff01.sca	32	6	3d71a9fc	34e3b9b8 bf4d0579 409b6ed9 3f7746eb 3e8483e5 b4106c69 b3eff404	Lug32	sink	cf1fe67b4efa29455f20297626b4c697dec0670cfe55485b964e10a58d610b45
+/units/uea0104/uea0104_lod0.scm	/units/uea0104/uea0104_atakeoff01.sca	33	7	3d71a9fc	b7da83a6 bf4d04ec 409b6ecb 3f7746ec 3e8483dd 3521dbdf b4db060c	Lug33	sink	cf5e7faa78ab9d79b405c9494a97baa7005a2925e1b6b1b551935c11c5672417
+/units/uea0104/uea0104_lod0.scm	/units/uea0104/uea0104_atakeoff01.sca	37	25	3d71a9fc	38047131 bf4d04c7 409b6f3e 3f7746ea 3e8483ec 00000000 00000000	Lug37	sink	3dd0d04b89d6900c4c642fa793b2c717458e3e2f89ff8b4f1bc75034313b1bcb

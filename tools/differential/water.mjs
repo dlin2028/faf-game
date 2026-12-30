@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { waterScript } from './sink.mjs'
-import { cargoFamilies, cargoPlan } from './cargo-water.mjs'
+import { cargoFamilies, cargoPlan, carrierPlan } from './cargo-water.mjs'
 
 function table(file) {
   const rows=readFileSync(new URL('../../spec/'+file+'.tsv',import.meta.url),'utf8').trimEnd().split(/\r?\n/)
@@ -70,7 +70,12 @@ export const airWaterFamilies={
   impactUra:variations('ura0401',2,16)
 }
 
-export function water({unit,seed,probe,field,prelude,subject,id}) {
+export function water(options) {
+  const {unit,seed,probe,field,prelude,subject,id}=options
+  if(seed===444&&subject==='drop'&&id.startsWith('carrier-')){
+    const plan=carrierPlan(options,parents)
+    return {plan,script:waterScript(plan)}
+  }
   if(/^cargo-(422|424|437)-/.test(id)){
     const plan=cargoPlan({unit,seed,probe,field,prelude,subject,id},parents(unit))
     return {plan,script:waterScript(plan)}

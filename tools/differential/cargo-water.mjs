@@ -20,7 +20,16 @@ function pair(unit,prelude,seed=422){
 }
 const staticPair=n=>pair('url0306',n,424)
 const folds=Array.from({length:17},(_,i)=>pair('ual0303',i,437))
+function carriers(carrier,losses){
+  return losses.flatMap(n=>pair('ual0303',n,444).map(p=>({
+    ...p,carrier,id:'carrier-444-'+carrier+'-'+n+'-'+(p.probe?'p':'a')
+  })))
+}
+const losses=folds.map((_,i)=>i)
 export const cargoFamilies={
+  carrierPilot:[...carriers('ura0104',[9,6]),...carriers('uea0104',[0,1])],
+  carrierReverse:carriers('uea0104',losses.slice(2)),
+  carrierLand:carriers('ura0104',losses.filter(n=>n!==6&&n!==9)),
   foldPilot:folds.slice(0,2).flat(),foldTimers:folds.slice(2).flat(),
   staticPilot:[...staticPair(0),...staticPair(1)],
   staticScouts:Array.from({length:11},(_,i)=>staticPair(2+i)).flat(),
@@ -66,8 +75,19 @@ export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
     carrier,size,priorSeat:priorSeats[unit]??null,route,clips,cap:500,at:250,x:112,z:204,heading:0}
 }
 
-export function cargoHooks({probe,prelude,route}){
-  const hooks=`
+export function carrierPlan(options,parents) {
+  const {carrier,prelude,probe}=options
+  assert(['ura0104','uea0104'].includes(carrier))
+  assert.deepEqual(options,carriers(carrier,[prelude])[+probe])
+  const base=cargoPlan(pair('ual0303',prelude,437)[+probe],parents('ual0303'))
+  const carrierParents=parents(carrier)
+  assert.equal(carrierParents.length,carrier==='ura0104'?59:76)
+  assert(+transports.get(carrier).large>0)
+  return {...base,carrier,carrierParents,seed:444,priorSeat:carrier==='ura0104'?base.priorSeat:null}
+}
+
+export function cargoHooks({probe,prelude,route,carrierParents,carrier}){
+  let hooks=`
     local function checkCargo()
         local member=false
         for _,r in ipairs(plane:GetCargo()) do
@@ -100,8 +120,14 @@ export function cargoHooks({probe,prelude,route}){
             mark('control',id,s,x,y,z,dx,dy,dz)
         end
     end`:'')
+  if(probe&&carrierParents)hooks+=`
+    local function observeFlight(serial)
+        local a,b,c=timing(plane.${carrier==='ura0104'?'OpenAnim':'LandingAnimManip'})
+        local d,e,f=timing(${carrier==='ura0104'?'plane.AnimManip':'nil'})
+        mark('flight',plane:GetEntityId(),serial,a,b,c,d,e,f)
+    end`
   const site=prelude>8?'80+16*(n>8 and n-8 or n),16,n>8 and 80 or 64':'80+16*n,16,64'
-  const before=(prelude?`
+  let before=(prelude?`
         if t==6 then
             for n=1,${prelude} do
                 local scout=CreateUnit('uel0101',1,${site},0,0,0,1,'Land')
@@ -112,5 +138,6 @@ export function cargoHooks({probe,prelude,route}){
                 mark('prelude',actor,'uel0101',layer,x,y,z)
             end
         end`:'')+(probe?'\n        if not unit:BeenDestroyed() then watch() end':'')
+  if(probe&&carrierParents)before+='\n        if not plane:BeenDestroyed() then observeFlight(0) end'
   return {hooks,before,check:'\n            checkCargo()'}
 }

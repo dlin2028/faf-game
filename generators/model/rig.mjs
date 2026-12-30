@@ -594,6 +594,14 @@ export function rig(path, id, count, scale, obs, builder, articulated = false, l
     end.parent = slot
   }
   if (kind === 'civic' && ['uec1401','urc1401','uac1401','uac1901'].includes(id)) civicMount(result)
+  if (path === '/meshes/game/ferry_lod0.scm') {
+    const [root] = bones
+    if (id !== 'ferry' || kind !== 'prop' || count !== 1 || root.parent !== -1 ||
+        root.local.some(v => v !== 0)) throw Error('Unexpected ferry marker')
+    root.name = 'Ferry'
+    root.rotation = [1 - 2**-24, 2**-24, 0, 0]
+    root.pitch = 2 * Math.atan2(root.rotation[1],root.rotation[0])
+  }
   if (id === 'url0001') beamBearing(result)
   if (id === 'uel0001') cantBearing(result)
   if (id === 'uaa0310') forwardCradle(result)

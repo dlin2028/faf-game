@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 
 export const cargoFields={
+  flight:'entity serial firstTime firstRate firstDuration secondTime secondRate secondDuration',
   carry:'entity parent attached layer member health complete',
   rider:'entity parent attached layer x y z w qx qy qz seconds rate duration foldTime foldRate foldDuration',
   control:'entity slot x y z forwardX forwardY forwardZ'
 }
-export const cargoProbes=['rider','control']
-const extras=/^(carry|rider|control|prelude)\|/
+export const cargoProbes=['rider','control','flight']
+const extras=/^(carry|rider|control|prelude|flight)\|/
 export const ordinaryDropRows=rows=>rows.filter(r=>!extras.test(r.marker))
 
 const numeric=values=>assert(values.every(x=>x!==''&&Number.isFinite(+x)))
@@ -35,7 +36,7 @@ function observeClock(clocks,t,values){
 
 function inspect(job,rows){
   const carry=[],death={},fold={},scouts=new Set()
-  let next=5,controls=0,deathReads=0,overlap=0
+  let next=5,controls=0,deathReads=0,overlap=0,flightTick=5,flightReads=0
   for(let i=0;i<rows.length;i++){
     const {tick,marker}=rows[i],t=+tick
     const [stage,entity,...v]=marker.split('|')
@@ -52,6 +53,22 @@ function inspect(job,rows){
       assert(rows[i+1]?.marker.startsWith(carry.length?'kill|1|':'move|1|'))
       numeric([parent,health,complete])
       carry.push({tick:t,parent,attached:bool(attached),layer,member:bool(member),health,complete})
+    }else if(stage==='flight'){
+      assert(job.probe&&job.carrierParents)
+      assert.equal(entity,'1')
+      assert.equal(v.length,7)
+      if(v[0]==='0')assert.equal(t,flightTick++)
+      else{
+        assert.equal(+v[0],++flightReads)
+        const pose=rows[i-1]
+        assert.equal(pose.tick,tick)
+        assert(pose.marker.startsWith('pose|'+v[0]+'|'))
+      }
+      for(const clock of [v.slice(1,4),v.slice(4)])if(clock.some(x=>x!=='-')){
+        numeric(clock)
+        assert(+clock[2]>0)
+      }
+      if(job.carrier==='uea0104')assert.deepEqual(v.slice(4),['-','-','-'])
     }else if(stage==='rider'){
       assert(job.probe)
       assert.equal(entity,'2')
@@ -72,8 +89,12 @@ function inspect(job,rows){
         controls++
       }
     }else if(stage==='control')assert.fail('orphan rider control')
-    else if(stage==='pose'&&v.at(-1)!=='-')deathReads++
+    else if(stage==='pose'){
+      if(job.carrierParents)assert(rows[i+1]?.marker.startsWith('flight|1|'+entity+'|'))
+      else if(v.at(-1)!=='-')deathReads++
+    }
   }
+  if(job.carrierParents&&job.probe)assert(flightTick>job.at)
   assert.equal(scouts.size,job.prelude)
   assert.equal(carry.length,2)
   const event=name=>rows.find(r=>r.marker.startsWith(name+'|'))
@@ -84,8 +105,9 @@ function inspect(job,rows){
   const loaded=!!seat&&carry.every(c=>c.parent==='1'&&c.attached&&c.member&&+c.complete===1&&+c.health>0)
     &&event('move').marker.split('|')[2]==='1'&&kill[6]==='1'
   const released=loaded&&!!detached&&+detached.tick>=job.at&&detached.marker==='detach|2|'+seat
-  const sink=rows.some(r=>r.marker.startsWith('stage|StartSinking|'))
+  const sink=!job.carrierParents&&rows.some(r=>r.marker.startsWith('stage|StartSinking|'))
   return {carry,seat,loaded,released,lost:released&&+kill[7]>+kill[8]&&(!!gone||sink),
+    ...(job.carrierParents?{flightReads,flightTicks:flightTick-5}:{}),
     sink,removed:!!gone,death,fold,frames:next-5,controls,deathReads,overlap}
 }
 
@@ -157,6 +179,7 @@ export function cargoSummary(trials,pairs){
     attempts.push({unit:job.unit,prelude:job.prelude,ordinary:p.ordinary,probe:p.probe,neutral,exact,
       ...(job.staticModel?{static:staticSummary(job,paths,timing,line,neutral&&seat&&lost)}:{}),
       seat,priorSeat,carried:all('loaded'),released:all('released'),lost,sinking,removed:all('removed'),
+      ...(job.carrierParents?{timerOwner:job.carrier}:{}),
       selected,heldDuringDeath,isolated:isolated?.group??null,
       actions,unknown,controls:timing?.byStage.control?.rows??0,reads:timing?.byStage.read?.rows??0,
       waterSamples:line.length,sideFlips:line.filter(s=>s.state==='different').length,
