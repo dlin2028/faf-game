@@ -15,6 +15,7 @@ import { activatePlant } from './plant-observations.mjs'
 import { activateStructure, structureSummary } from './structure-observations.mjs'
 import { activatePlume, plumeSummary } from './plume-observations.mjs'
 import { activateUnfold } from './unfold-observations.mjs'
+import { activateDeathTarget, loadedDeathTarget } from './death-target-observations.mjs'
 import { activateRearTurret, rearTurretSummary } from './rear-turret-observations.mjs'
 import { activateFerry } from './ferry-observations.mjs'
 import { activateDive, diveSummary } from './dive-observations.mjs'
@@ -63,6 +64,8 @@ export function activation(row,neutral=false) {
     if (!job.probe||neutral) activatePlume(job,events,add)
   } else if (job.kind==='unfoldFire') {
     if(job.probe&&neutral) activateUnfold(job,events,add)
+  } else if (job.kind==='deathTarget') {
+    if(job.probe&&neutral) activateDeathTarget(row,add)
   } else if (job.kind==='rearTurret') {
     if (!job.probe||neutral) activateRearTurret(job,events,add)
   } else if (job.kind==='ferry') {
@@ -303,10 +306,13 @@ export function report(batch) {
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
       if ((probe.job.strike||['plant','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
+        probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
         !clean.events.different && Object.entries(probe.events.byStage)
           .every(([stage,v])=>!v.different || ['pose','point','watch'].includes(stage) ||
+            probe.job.kind==='deathTarget'&&stage==='control' ||
             ['charge','structure'].includes(probe.job.kind)&&stage==='named')
     }
     pairs.push(pair)

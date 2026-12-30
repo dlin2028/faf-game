@@ -46,6 +46,13 @@ export const fields = { dock:dockFields, crash:crashFields, arms, sink, shield:s
 fields.structure=structureFields
 fields.plume=plumeFields
 fields.unfoldFire=unfoldFields
+const projectile='serial projectile x y z w qx qy qz vx vy vz targetX targetY targetZ'
+fields.deathTarget={
+  spawn:'id entity layer x y z',attack:'entity victim',kill:'entity health',gone:'entity',
+  binding:'entity weapon create',launch:'serial muzzle victim x y z',empty:'serial',
+  target:'entity x y z w qx qy qz seconds rate duration',control:cargoFields.control,
+  birth:projectile,flight:projectile
+}
 fields.rearTurret=rearTurretFields
 fields.barrier=barrierFields
 fields.pods=podFields
@@ -77,6 +84,7 @@ const probes = {
   arms:['pose','point','launch','birth','no-shot'],
   sink:['read','pose','point','offset','random','projectile','stage','impact',...cargoProbes]
 }
+probes.deathTarget=[...probes.sink,'binding','launch','birth','empty','target']
 
 export function commonEvents(job, rows) {
   return rows.filter(r=>!probes[job.kind].includes(r.marker.split('|',1)[0]))

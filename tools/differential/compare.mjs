@@ -13,6 +13,7 @@ import { inspectPlant } from './plant-observations.mjs'
 import { inspectStructure } from './structure-observations.mjs'
 import { inspectPlume } from './plume-observations.mjs'
 import { inspectUnfold, unfoldActor } from './unfold-observations.mjs'
+import { inspectDeathTarget, deathActor } from './death-target-observations.mjs'
 import { inspectRearTurret, rearTurretActor } from './rear-turret-observations.mjs'
 import { inspectFerry } from './ferry-observations.mjs'
 import { inspectDive } from './dive-observations.mjs'
@@ -314,7 +315,8 @@ function validateWorks(job, rows) {
 function difference(job,stage,i,a,b) {
   const v = a?.marker.split('|'), w = b?.marker.split('|')
   const j = v && w ? v.findIndex((s,k)=>s!==w[k]) : -1
-  const columns = fields[job.kind]?.[stage] ?? (job.kind==='works' ? worksStages[stage] : null) ?? schema[stage]
+  const kind=job.kind==='deathTarget'&&job.group===309?'sink':job.kind
+  const columns = fields[kind]?.[stage] ?? (job.kind==='works' ? worksStages[stage] : null) ?? schema[stage]
   const field = !a || !b ? 'presence' : a.tick!==b.tick ? 'tick' : j===0 ? 'stage' :
     j<0 ? 'presence' : columns?.split(' ')[j-1] ?? 'field-'+j
   const delta = { tick:+(a ?? b).tick,stage,row:i+1,field,reference:a?.marker ?? null,candidate:b?.marker ?? null }
@@ -330,6 +332,7 @@ export function commonDifference(job,ordinary,probe) {
     const [stage,entity] = (a ?? b).marker.split('|')
     const delta={ ...difference(job,stage,i,a,b),entity }
     if(job.kind==='unfoldFire')Object.assign(delta,unfoldActor(job,ordinary,delta))
+    if(job.kind==='deathTarget')Object.assign(delta,deathActor(job,ordinary[i]??shared[i]))
     if(job.kind==='rearTurret')Object.assign(delta,rearTurretActor(job,ordinary,delta))
     return delta
   }
@@ -357,6 +360,7 @@ export function compareEvents(job, left, right) {
   const structure = job.kind==='structure' ? inspectStructure(job,left,right) : null
   const plume = job.kind==='plume' ? inspectPlume(job,left,right) : null
   const unfold = job.kind==='unfoldFire' ? inspectUnfold(job,left,right) : null
+  const death = job.kind==='deathTarget' ? inspectDeathTarget(job,left,right) : null
   const rearTurret = job.kind==='rearTurret' ? inspectRearTurret(job,left,right) : null
   const ferry = job.kind==='ferry' ? inspectFerry(job,left,right) : null
   const dive = job.kind==='dive' ? inspectDive(job,left,right) : null
@@ -364,7 +368,7 @@ export function compareEvents(job, left, right) {
   const charge = job.kind==='charge' ? inspectCharge(job,left,right) : null
   const engineer = job.kind==='service'&&job.engineer ? inspectEngineers(job,left,right) : null
   const crash = job.kind==='crash' ? inspectCrash(job,left,right,difference) : null
-  const owners = unfold?.owners ?? rearTurret?.owners ?? plume?.owners ?? structure?.owners ?? charge?.owners ?? plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const owners = death?.owners ?? unfold?.owners ?? rearTurret?.owners ?? plume?.owners ?? structure?.owners ?? charge?.owners ?? plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   if (crash) Object.assign(summary,{crash:crash.summary,points:crash.points,alignedStages:crash.stages})
   if (dock) Object.assign(summary,{dock:dock.summary,points:dock.points,alignedStages:dock.stages})
@@ -373,12 +377,13 @@ export function compareEvents(job, left, right) {
   if (structure) summary.structure=structure.summary
   if (plume) summary.plume=plume.summary
   if (unfold) summary.unfoldFire=unfold.summary
+  if (death) summary.deathTarget=death.summary
   if (rearTurret) summary.rearTurret=rearTurret.summary
   if (ferry) summary.ferry=ferry.summary
   if (dive) summary.dive=dive.summary
   if(aim)summary.aim=aim.summary
   if(charge)summary.charge=charge.summary
-  const describe = unfold?.describe ?? rearTurret?.describe ?? plume?.describe ?? structure?.describe ?? charge?.describe ?? plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
+  const describe = death?.describe ?? unfold?.describe ?? rearTurret?.describe ?? plume?.describe ?? structure?.describe ?? charge?.describe ?? plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (firing&&job.ground&&job.probe)summary.ground=groundEvidence(job,firing,right)
   if (job.water) summary.water=waterFacts(job,left)

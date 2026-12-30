@@ -1,0 +1,9 @@
+calculation	samples	wrongRows	wrongPositions	wrongDirections	firstTick	firstSlot	firstField	referenceWord	testWord
+fixed	42	0	0	0	-	-	-	-	-
+targetsOnly	42	42	42	42	265	7	x	42df4066	42df4469
+add7	42	10	5	8	267	13	fy	3e2dae60	3e2dae5e
+add13	42	42	42	42	265	7	x	42df4066	42df4469
+noPitch	42	42	21	42	265	7	fx	3f08fe65	3f08fbda
+postmultiply	42	42	21	42	265	7	fx	3f08fe65	3f08f601
+pitchThenDeath	42	42	42	42	265	7	y	412df8e3	412df8ca
+sim102	42	42	42	42	265	7	x	42df4066	42df4063

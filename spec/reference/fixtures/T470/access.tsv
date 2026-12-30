@@ -1,0 +1,7 @@
+trial	vpath	provider	recording_sha256	loaded
+uac1902	/units/uac1902/uac1902_lod0.scm	units.scd	861086c10c55b7f4745421c5020bd63316b9ae1ec6868accd41b44167ab756a1	yes
+xsc1902	/units/uac1902/uac1902_lod0.scm	units.scd	c4a2ee7edb171ead6a360f45b96e5caa709d9d47c706e6ac888b057aec0700f1	yes
+opc5007	/units/uxb0000/uxb0000_lod0.scm	units.scd	861086c10c55b7f4745421c5020bd63316b9ae1ec6868accd41b44167ab756a1	yes
+opc5008	/units/uxb0000/uxb0000_lod0.scm	units.scd	b4f2008aea7938c790e014bddad8542c7253af60530d726336bc818b28f4a78f	yes
+ope2001	/units/uxb0000/uxb0000_lod0.scm	units.scd	861086c10c55b7f4745421c5020bd63316b9ae1ec6868accd41b44167ab756a1	yes
+ope2002	/units/uxb0000/uxb0000_lod0.scm	units.scd	c269ed8a9c41fc13cdaa50447ac774d2657e79fe108383afd6f896d7f2fbfa98	yes

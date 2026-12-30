@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/xel0305/xel0305_lod0.scm	/units/xel0305/xel0305_adeath03.sca	7	4	3d810625	c0c89e6c 409e4d92 bfc93f7d 3f800000 00000000 00000000 00000000	Turret_Barrel	rack	f5d80eda636f3758ea2be40104ae8de34b2c24471ffdcfeb3aa00cf37ef0435f
+/units/xel0305/xel0305_lod0.scm	/units/xel0305/xel0305_adeath03.sca	13	7	3d810625	00000000 00000000 4181be5e 3f800000 00000000 00000000 00000000	Muzzle	muzzle	f06365e48822ca25737febded65adab5bca76e0d639cbdfd17961f60799d6b0d

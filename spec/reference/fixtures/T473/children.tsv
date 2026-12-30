@@ -1,0 +1,13 @@
+model	key	children	preservedChildLocals	preservedParents	changedMeasuredSelectors	referenceParentGaps	referenceLocalPoseGaps
+/units/uec0001/uec0001_lod0.scm	ope6003	4	4	4	0	-	4
+/units/urc0001/urc0001_lod0.scm	urc0001	2	2	2	0	-	2
+/units/xab1401/xab1401_lod0.scm	xab1401	1	1	1	0	-	1
+/units/xrc1101/xrc1101_lod0.scm	xrc1101	7	7	7	0	2->1,3->2,4->3,5->4,6->1,7->1	7
+/units/xrc1502/xrc1502_lod0.scm	xrc1502	12	12	12	0	-	12
+/units/xrc2201/xrc2201_lod0.scm	xrc2201	9	9	9	0	6->1,7->1,8->2,9->2	9
+/units/xsc0001/xsc0001_lod0.scm	xsc0001	2	2	2	0	-	2
+/units/xsc1201/xsc1201_lod0.scm	xsc1201	1	1	1	0	-	1
+/units/xsc1301/xsc1301_lod0.scm	xsc1301	1	1	1	0	-	1
+/units/xsc1501/xsc1501_lod0.scm	xsc1501	1	1	1	0	-	1
+/units/xsc1901/xsc1901_lod0.scm	xsc1901	18	18	18	0	-	18
+/units/xsc2201/xsc2201_lod0.scm	xsc2201	6	6	6	0	-	6

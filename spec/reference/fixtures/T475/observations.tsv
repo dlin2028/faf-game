@@ -1,0 +1,17 @@
+version	id	actor	model	samples	different	firstTick	field	hit	second	skipped	gone	reads
+T475	land-gap-3840-0-b33a09782f83-p	xec8006	/units/xec8006/xec8006_lod0.scm	66	0	-	-	20	57	-	71	0
+T475	land-gap-3840-0-b33a09782f83-p	uec1904	/units/uec1904/uec1904_lod0.scm	70	0	-	-	22	59	-	75	0
+T475	land-gap-3840-0-b33a09782f83-p	xec9008	/units/xec9008/xec9008_lod0.scm	58	0	-	-	24	61	-	63	0
+T475	land-gap-3840-0-b33a09782f83-p	xrc8004	/units/xrc8004/xrc8004_lod0.scm	69	0	-	-	26	63	-	74	0
+T475	land-gap-3840-0-b33a09782f83-p	uec1906	/units/uec1906/uec1906_lod0.scm	74	0	-	-	28	65	-	79	0
+T475	land-gap-3840-0-b33a09782f83-p	xsc1301	/units/xsc1301/xsc1301_lod0.scm	82	0	-	-	30	67	-	87	0
+T475	land-gap-3840-0-b33a09782f83-p	xrc8012	/units/xrc8012/xrc8012_lod0.scm	75	0	-	-	32	69	-	80	0
+T475	land-gap-3840-0-b33a09782f83-p	xrc8116	/units/xrc8116/xrc8116_lod0.scm	82	0	-	-	34	71	-	87	0
+T475	land-gap-3840-1-fb62fefbff5f-p	xrc8117	/units/xrc8117/xrc8117_lod0.scm	57	0	-	-	17	51	-	62	0
+T475	land-gap-3840-1-fb62fefbff5f-p	xrc8001	/units/xrc8001/xrc8001_lod0.scm	62	0	-	-	20	54	-	67	0
+T475	land-gap-3840-1-fb62fefbff5f-p	xrc8018	/units/xrc8018/xrc8018_lod0.scm	65	0	-	-	23	57	-	70	0
+T475	land-gap-3840-1-fb62fefbff5f-p	xec9011	/units/xec9011/xec9011_lod0.scm	57	0	-	-	26	60	-	62	0
+T475	land-gap-3840-1-fb62fefbff5f-p	xsc8015	/units/xsc8015/xsc8015_lod0.scm	73	0	-	-	29	63	-	78	0
+T475	land-gap-3840-1-fb62fefbff5f-p	xsc8018	/units/xsc8018/xsc8018_lod0.scm	72	0	-	-	32	66	-	77	0
+T475	land-gap-3840-1-fb62fefbff5f-p	xsc9002	/units/xsc9002/xsc9002_lod0.scm	67	0	-	-	35	69	-	72	0
+T475	land-gap-3840-1-fb62fefbff5f-p	uac1401	/units/uac1401/uac1401_lod0.scm	83	0	-	-	38	72	-	88	0

@@ -80,7 +80,8 @@ export function validateInjury(job,rows) {
     assert.equal(id,job.actors[i].id)
     assert.match(entity,/^\d+$/)
     assert(Number.isFinite(maxHp) && maxHp>0)
-    const [hp]=take(5,'spawn',entity,id,1,64+40*(i%4),16,84+40*Math.floor(i/4))
+    const cell=job.actors[i].cell??i
+    const [hp]=take(5,'spawn',entity,id,1,64+40*(cell%4),16,84+40*Math.floor(cell/4))
     assert.equal(+hp,maxHp)
   }
   function observe(t,stage,entity,phase){
@@ -93,8 +94,8 @@ export function validateInjury(job,rows) {
     callbacks(t)
     for(const actor of facts){
       const {entity,index:i,maxHp,gone}=actor
-      const first=job.start+job.stride*i
-      for(const phase of ['injure','lethal']){
+      const first=job.start+job.stride*(job.actors[i].cell??i)
+      for(const phase of job.passive?[]:['injure','lethal']){
         const h=actor[phase],at=phase==='injure'?first:first+job.span
         if(t===at){
           if(h.skipped!==undefined) take(t,'skip',entity,phase)

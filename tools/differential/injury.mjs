@@ -19,21 +19,33 @@ export const injuryCases=teams.flatMap((actors,i)=>[false,true].map(probe=>({
   start:20,span:35,stride:3,cap:240,
 })))
 
-export function injury({actors,probe=false,field='flat',start=20,span=35,stride=3,cap=240}={}) {
+// Isolate the idle controller from the reference wreckage fault in T469.
+export const passiveCases=[false,true].map(probe=>({
+  id:'passive-474-'+(probe?'p':'a'),kind:'injury',field:'flat',probe,
+  actors:[{id:'urb3103',route:[0],cell:3}],start:18,span:35,stride:4,
+  cap:240,bounded:true,passive:true
+}))
+
+export function injury({actors,probe=false,field='flat',start=20,span=35,stride=3,cap=240,bounded=false,passive=false}={}) {
+  assert.equal(typeof passive,'boolean')
+  assert.equal(typeof bounded,'boolean')
   assert.equal(field,'flat')
   assert.equal(typeof probe,'boolean')
   assert(Array.isArray(actors) && actors.length>=1 && actors.length<=8)
   assert([start,span,stride,cap].every(Number.isSafeInteger))
   assert(start>5 && span>=2 && stride>=0 && start+span+(actors.length-1)*stride+1<cap-1)
   assert.equal(new Set(actors.map(a=>a.id)).size,actors.length,'duplicate injury actor')
-  const ordered=actors.map(({id,route,selector})=>{
+  const ordered=actors.map(({id,route,selector,cell},i)=>{
+    if(cell!==undefined)assert(Number.isSafeInteger(cell) && cell>=0 && cell<8,'invalid cell')
+    if(i)assert((cell??i)>(actors[i-1].cell??i-1),'out of order cell')
     assert.match(id,/^[a-z][a-z0-9_]*$/)
     assert(Array.isArray(route) && route[0]===0 && new Set(route).size===route.length)
     assert(route.every((i,k)=>Number.isSafeInteger(i) && (!k || i>route[k-1])))
     if(selector!==undefined)assert(typeof selector==='string' && selector.length)
-    return {id,route:[...route],...(selector===undefined?{}:{selector})}
+    return {id,route:[...route],...(selector===undefined?{}:{selector}),...(cell===undefined?{}:{cell})}
   })
-  const plan={kind:'injury',actors:ordered,probe,field,start,span,stride,cap}
+  assert(start+span+(ordered.at(-1).cell??ordered.length-1)*stride+1<cap-1)
+  const plan={kind:'injury',actors:ordered,probe,field,start,span,stride,cap,...(bounded?{bounded}:{}),...(passive?{passive}:{})}
   return {plan,script:scenario(plan)}
 }
 
@@ -93,10 +105,15 @@ local function sample(row)
     end
 end`
 
-function scenario({actors,probe,start,span,stride,cap}) {
-  const cells=actors.map(({id,route},i)=>
+function scenario({actors,probe,start,span,stride,cap,bounded,passive}) {
+  const observe=bounded ? diagnostics.replace("mark('stage',id,name)",
+    "if GetGameTick()<="+cap+" then mark('stage',id,name) end") : diagnostics
+  const cells=actors.map(({id,route,cell},index)=>{
+    const i=cell??index
+    return (
     "        {key='"+id+"',x="+(64+40*(i%4))+",z="+(84+40*Math.floor(i/4))+
     ",hit="+(start+i*stride)+",route={"+route.join(',')+"}},")
+  })
   return `local setup=import('/lua/sim/ScenarioUtilities.lua')
 function OnPopulate()
     setup.InitializeArmies()
@@ -108,7 +125,7 @@ local function mark(kind,...)
         table.insert(fields,tostring(v))
     end
     LOG(table.concat(fields,'|'))
-end${probe?diagnostics:''}
+end${probe?observe:''}
 local function result(row,phase,kind)
     local u=row.unit
     if u:BeenDestroyed() then
@@ -151,13 +168,13 @@ ${cells.join('\n')}
     end
     while GetGameTick()<${cap-1} do
         local t=GetGameTick()
-        for _,row in ipairs(rows) do
+        for _,row in ipairs(rows) do${passive?'':`
             local a=row.hit
             local b=a+${span}
             if t==a then apply(row,source,'injure')
             elseif t==a+1 then result(row,'injure','follow')
             elseif t==b then apply(row,source,'lethal')
-            elseif t==b+1 then result(row,'lethal','follow') end
+            elseif t==b+1 then result(row,'lethal','follow') end`}
             if not row.gone then
                 if row.unit:BeenDestroyed() then
                     row.gone=true

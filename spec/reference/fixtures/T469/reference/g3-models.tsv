@@ -1,0 +1,3 @@
+role	provider	lod0	sha256	version	slots	bindSelector	rootSlot	parent	scaleBits	rootXYZ_WXYZ	ordinaryModel	probeModel	ordinaryDefinition	probeDefinition
+parent	units.scd	/units/xac1401/xac1401_lod0.scm	c415841091bd458ae7a0fc2b16b15d6f16a1d2607980e356c1d26305129e5ec9	5	1	UAC1401	0	-1	3dcccccd	00000000 00000000 00000000 3f7fffff 33b504f3 00000000 00000000	1	1	1	1
+child	effects.scd	/effects/entities/uac1401-dome_m001/uac1401-dome_lod0.scm	d2310c6ca61ff91bea665a36c095fdcf37566acd79cc99d193431816122ba2d1	5	1	-1	0	-1	3dcccccd	00000000 00000000 00000000 3f7fffff 35a9b4a4 00000000 00000000	1	1	2	2

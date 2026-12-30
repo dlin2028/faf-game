@@ -1,0 +1,13 @@
+arm	case	group	neutral	births	empty	flight	unequalMotion	postLethalGetters	unequalGoals	firstGetterTick	firstGetterField	firstGetterSlot	controls	unequalControls	draws	sinkingReads	firstMarkerField	firstMarkerSlot	untimedDifferences	timedDifferences	tailViews	tailEntries	firstTail
+baseline	drop468-a	309	1	0	0	0	0	0	0	-	-	-	0	0	0	0	-	-	0	0	9	36	515
+baseline	drop468-p	309	1	0	0	0	0	0	0	-	-	-	1405	105	28	0	x	0	105	105	10	40	517
+baseline	aim468-a	307	1	0	0	0	0	0	0	-	-	-	0	0	0	0	-	-	0	0	3	24	121
+baseline	aim468-p	307	1	3	0	42	0	39	39	31	targetX	4	87	42	0	0	x	1	81	81	2	16	125
+baseline	guide468-a	307	1	0	0	0	0	0	0	-	-	-	0	0	0	0	-	-	0	0	9	72	117
+baseline	guide468-p	307	1	2	2	13	0	9	9	54	targetX	1	90	42	0	0	x	1	51	51	8	64	113
+targets	drop468-a	309	1	0	0	0	0	0	0	-	-	-	0	0	0	0	-	-	0	0	9	36	515
+targets	drop468-p	309	1	0	0	0	0	0	0	-	-	-	1405	42	28	0	x	7	42	42	10	40	517
+targets	aim468-a	307	1	0	0	0	0	0	0	-	-	-	0	0	0	0	-	-	0	0	3	24	121
+targets	aim468-p	307	1	3	0	42	0	39	0	-	-	-	87	0	0	0	-	-	0	0	2	16	125
+targets	guide468-a	307	1	0	0	0	0	0	0	-	-	-	0	0	0	0	-	-	0	0	9	72	117
+targets	guide468-p	307	1	2	2	13	0	9	0	-	-	-	90	0	0	0	-	-	0	0	4	32	113

@@ -1,0 +1,12 @@
+version	id	stage	calls	different	firstTick	actor	selector	field
+sim-102	land-gap-3840-12-7934fe3430b2-p	read	10	5	91	xrc2201	XRC2201	x
+sim-102	land-gap-3840-21-5c2255ea41af-p	read	1	0	-	-	-	-
+sim-102	land-gap-3840-12-4e2357e570e4-p	read	10	5	91	xrc2201	XRC2201	x
+T472-action	land-gap-3840-12-7934fe3430b2-p	read	10	0	-	-	-	-
+T472-action	land-gap-3840-12-4e2357e570e4-p	read	10	0	-	-	-	-
+T472-rest	land-gap-3840-12-7934fe3430b2-p	read	10	5	91	xrc2201	XRC2201	x
+T472-rest	land-gap-3840-12-4e2357e570e4-p	read	10	5	91	xrc2201	XRC2201	x
+T472-both	land-gap-3840-12-7934fe3430b2-p	read	10	0	-	-	-	-
+T472-both	land-gap-3840-12-4e2357e570e4-p	read	10	0	-	-	-	-
+T474	land-gap-3840-12-7934fe3430b2-p	read	10	0	-	-	-	-
+T474	land-gap-3840-21-5c2255ea41af-p	read	1	0	-	-	-	-

@@ -1,0 +1,5 @@
+# T469 g12 ? Teardown diagnostic
+
+The known first unequal entry is live projectile 10000060 at completed state 91 in the ordinary injury replay. Verify the existing ordinary replay hash and isolate a temporary reader with the same inputs, seed, commands, engine and field. Use a byte-identical prefix, include completed states 71, 91 and 103, and compare its common state, checks, views, ordered entries, command effects and registry to the retained uninstrumented reference. Leave the on-disk capture and runner intact.
+
+Track source 00000008 and all ten XRC2201 requests witnessed by the companion probe. Compare current and previous poses to the signed model and action recipe through the root and effect attachment chains. Inspect only the needed native snapshots and record first-step XYZ WXYZ, ballistic terms, velocities and matching random indices. Distinguish reported values from inferred direction arithmetic and fitted random draw identities. Keep snapshots private and return only the minimal screened measurements.

@@ -1,0 +1,9 @@
+version	id	stream	reference	candidate	rows	firstTick	field
+T475	land-gap-3840-0-b33a09782f83-a	views	14	23	9	255	presence
+T475	land-gap-3840-0-b33a09782f83-a	entries	68	104	36	255	presence
+T475	land-gap-3840-0-b33a09782f83-p	views	12	21	9	253	presence
+T475	land-gap-3840-0-b33a09782f83-p	entries	58	94	36	253	presence
+T475	land-gap-3840-1-fb62fefbff5f-a	views	16	25	9	257	presence
+T475	land-gap-3840-1-fb62fefbff5f-a	entries	78	114	36	257	presence
+T475	land-gap-3840-1-fb62fefbff5f-p	views	25	26	1	266	presence
+T475	land-gap-3840-1-fb62fefbff5f-p	entries	115	119	4	266	presence

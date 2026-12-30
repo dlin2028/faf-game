@@ -1,0 +1,3 @@
+# T468 · Active guidance contrast
+
+The three DRA0202 ground missiles kept reading slot 4 after death but followed ballistic trajectories. Change to one known automatic tracking weapon using the T239 XSA0203 schedule. Both left and right guns emit guided projectiles with nominal turn rate 15. Use the same ground victim, attack order, spotter and heading, aircraft Y 26. Kill the target at tick 53 just after the 50/52 nominal burst while projectiles can still be airborne. Sample both firing mounts. Require a retained target and compare actual projectile position, rotation, velocity and simulation consumers. The arm with its getters omitted must reproduce any live difference. Single paired trial, unchanged seed.

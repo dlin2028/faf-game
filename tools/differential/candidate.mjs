@@ -177,6 +177,27 @@ const industryAdditions=[
 const ferryMarker=['/meshes/game/ferry_lod0.scm',24204,
   'ce4ca0fc9a3841d3817d5ce2a51e77f960477c6f74d8392b2abdeec2309988dc']
 
+// T470 and T474. Two shared models and two idle controls. Restrict each additional
+// file to the observed aliases and the independent provider's exact bytes.
+const landAdditions=[
+  [['uac1902','xsc1902'],['/units/uac1902/uac1902_lod0.scm',67980,
+    '8d11f0684bc6ceb2b7157fedbdfdf4382ef03834a2eb6b83cd16d794aca2d050']],
+  [['urb3103'],['/units/url0101/url0101_aagro.sca',4424,
+    'caf0bd2293824ee48cebd8ddcbb64c1e61302266406efcb095a494c448c31422']],
+  [['opc5007','opc5008','ope2001','ope2002'],['/units/uxb0000/uxb0000_lod0.scm',74824,
+    'a6ed4008aec2b65c748696bb9fb61aae20dcc3ed6c72f69cc7e8023b1680c0c7']],
+  [['xrc1101'],['/units/xrc1101/xrc1101_afloat.sca',7304,
+    'fa7b89409093a573c112437e11f60678a1ed77db37f7a992c2dbf0ba84dca27a']],
+]
+
+// T473. These are already installed. Scope their observable numeric
+// roots to the same actors that loaded each model in the reference.
+const landProps=new Map([
+  ['/env/structures/props/uef_condo01_lod0.scm',['opc2001','ope6002']],
+  ['/env/structures/props/uef_power01_lod0.scm',['ope6004']],
+  ['/env/structures/props/uef_warehouse01_lod0.scm',['opc1001','ope6005']],
+])
+
 // T362, T372 and T385 compare missing actions against measured inputs.
 // Keep ordinary runs and unrelated interventions on installed paths.
 export function checkLayerPaths(files,installed,jobs) {
@@ -185,6 +206,18 @@ export function checkLayerPaths(files,installed,jobs) {
     assert(jobs.length && jobs.every(({job})=>job.kind==='ferry'))
     assert.deepEqual(files,[ferryMarker])
     assert.equal(added.length,1)
+    return
+  }
+  const props=files.filter(([name])=>landProps.has(name))
+  if (props.length || (added.length && jobs.length && jobs.every(({job})=>job.kind==='injury'))) {
+    assert(jobs.length && jobs.every(({job})=>job.kind==='injury'))
+    const actors=new Set(jobs.flatMap(({job})=>job.actors.map(a=>a.id)))
+    for(const [path] of props)
+      assert(installed.has('content'+path) && landProps.get(path).some(id=>actors.has(id)))
+    if (!added.length) return
+    const allowed=landAdditions.filter(([aliases,[path]])=>
+      !installed.has('content'+path) && aliases.some(id=>actors.has(id)))
+    assert.deepEqual(added,allowed.map(([,file])=>file))
     return
   }
   if (!added.length) return
@@ -221,7 +254,7 @@ function prepareLayer(root, layer, install, jobs) {
   const directory = freshDirectory(join(root,'diagnostic'))
   const pins = []
   for (const [name, bytes, sha256] of files) {
-    if (name!==ferryMarker[0]) assert.match(name, /^\/units\/[a-z0-9_]+\/[a-z0-9_]+\.sc[am]$/)
+    if (name!==ferryMarker[0] && !landProps.has(name)) assert.match(name, /^\/units\/[a-z0-9_]+\/[a-z0-9_]+\.sc[am]$/)
     assert(Number.isSafeInteger(bytes) && bytes > 0)
     assert.match(sha256,/^[a-f0-9]{64}$/)
     const rel = name.slice(1)

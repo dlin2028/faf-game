@@ -348,3 +348,54 @@ The first differing launch in [T465](../../spec/reference/fixtures/T465/README.m
 occurs between scheduled checks. Its numeric point and named
 creation call have different scopes. Keep the barrel observation
 separate from the exit that the weapon selected.
+
+### Destruction, target tracking and deployment
+
+Generate `--family deathTarget` for three ordinary and observed
+pairs. [T468](../../spec/changes/2026-12-30-death-targets.md)
+separates a target point read from the projectile that used it.
+[T476](../../spec/changes/2026-12-30-drop-controls.md) records
+the additional pitch controls. The target-only intervention leaves
+42 unequal observations across the six trials. The final control
+set closes those observations. No trial read group 308.
+
+### Cover untested land actors
+
+Use the [T469 procedure](../../spec/changes/2026-12-30-uncovered-land.md)
+with an earlier operations table to keep the selection reproducible.
+Run from the project directory. Use the installation digest for
+`$pin` and a fresh directory for each plan.
+
+```powershell
+$plan = @('tools/differential/main.mjs','plan','--family','injuryGaps',
+  '--operations','spec/reference/fixtures/T461/operations.tsv',
+  '--seed','3840','--kit','out/sim-102','--pin',$pin)
+node @plan --out "$lab/groups"
+node @plan --offset 18 --batches 2 --bounded --out "$lab/bounded"
+node @plan --offset 18 --batches 1 --bounded --except urb3103 --out "$lab/omit"
+node @plan --offset 3 --batches 1 --bounded --only xac1401 --out "$lab/mount"
+node @plan --offset 12 --batches 1 --bounded --only xrc2201 --out "$lab/plume"
+node tools/differential/main.mjs plan --family passive --out "$lab/passive"
+```
+
+The first plan selects 173 actors in 23 groups. Pick disjoint windows
+with `--offset` and `--batches` to run them separately. For groups
+18 and 19 use the bounded observers. They stop reporting at the live
+limit. The [boundary checks](../../spec/reference/fixtures/T469/reference/boundary.tsv)
+preserve earlier attempts and compare overlapping observations.
+
+Run the reference and installed procedures above on the same plans.
+Keep the [URB3103 failure](../../spec/reference/fixtures/T469/reference/reduced-summary.md)
+in the reference record. Its wreckage callback fails even when it is
+the only actor. The omission keeps the other actors in their original
+cells. The passive pair establishes idle pose and control reads for
+URB3103. It gives no damage or destruction coverage for that actor.
+
+Compare the reduced trials with [the land results](../../spec/reference/fixtures/T469/trials.tsv).
+A model fix recovers the first unequal state for XAC1401 at tick 5.
+The XRC2201 action alone recovers live state at tick 91, while its
+rest frame is also required for the sampled point. The
+[terminal control](../../spec/changes/2026-12-30-land-terminal.md)
+accounts for the remaining 19 XSC1301 observations. These are
+diagnostic comparisons over sim-102. Check the ordinary installed
+provider separately and report any missing or additional tail records.

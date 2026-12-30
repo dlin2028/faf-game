@@ -1,0 +1,5 @@
+# T469 · Numeric root verification
+
+Read only the model selected for an explicit T469 actor on the verified FAF 3840 reference. Supply numeric slot zero, parent, scale, signed local and scaled local XYZ WXYZ, and predicted forward. Match the V2 roster and actual model read in that actor's specific ordinary and observer case before assigning coverage. Preserve shared file reads as shared loads. Compare each observer root sample to its reconstructed position and forward using the measured body and the signed rest transform. Keep any animation or controller residual unresolved without further data.
+
+The injury scripts install callbacks after creation. Distinguish polled point rows from actual position-query callbacks and compare the common observations on both scripts. Neither actor creation nor a positive file read is evidence of an ordinary root query. Any pre-hook placement, call routed outside the two methods or uninstrumented cause lacking an actual observed consumer stays unverified. Retain direct query timing and results without private traces.

@@ -1,0 +1,11 @@
+window	actor	originalProbe	originalIndex	probe	index	placement	firstTick	firstAmount	secondTick	secondAmount	firstAction	secondAction	afterFirstHP	afterSecondHP	secondDead	onKilled	wreckage	onDestroy	gone	exactRootRows	selectorReads
+wmin3	xac1401	land-gap-3840-3-553fb2f38db4-p	7	land-gap-3840-3-1df54039b765-p	1	144,16,124	49	2700	89	1801	hit	hit	1800	0	true	89	107	108	109	104	0
+wmin12	xrc2201	land-gap-3840-12-7934fe3430b2-p	8	land-gap-3840-12-4e2357e570e4-p	1	184,16,124	30	18000	71	12083	hit	hit	12000	0	true	71	118	118	119	114	10
+womit18	xsb5102	land-gap-3840-18-e0bc0b11febe-p	1	land-gap-3840-18-c0e05e8a3960-p	1	64,16,84	18	6	53	11	hit	hit	10	10	false	-	-	-	-	234	0
+womit18	opc2001	land-gap-3840-18-e0bc0b11febe-p	2	land-gap-3840-18-c0e05e8a3960-p	2	104,16,84	22	10800	57	7201	hit	hit	7200	0	true	57	59	60	61	56	0
+womit18	ope6002	land-gap-3840-18-e0bc0b11febe-p	3	land-gap-3840-18-c0e05e8a3960-p	3	144,16,84	26	300	61	201	hit	hit	200	0	true	61	63	64	65	60	0
+womit18	ope6001	land-gap-3840-18-e0bc0b11febe-p	5	land-gap-3840-18-c0e05e8a3960-p	4	64,16,124	34	6000	69	4001	hit	hit	4000	0	true	69	70	71	72	67	0
+womit18	xro4001	land-gap-3840-18-e0bc0b11febe-p	6	land-gap-3840-18-c0e05e8a3960-p	5	104,16,124	38	600	73	401	hit	hit	400	0	true	73	73	74	75	70	0
+womit18	ueb5102	land-gap-3840-18-e0bc0b11febe-p	7	land-gap-3840-18-c0e05e8a3960-p	6	144,16,124	42	6	77	11	hit	hit	10	10	false	-	-	-	-	234	0
+womit18	ope6003	land-gap-3840-18-e0bc0b11febe-p	8	land-gap-3840-18-c0e05e8a3960-p	7	184,16,124	46	158	81	107	hit	hit	106	0	true	81	82	83	84	79	0
+wmin18	urb3103	land-gap-3840-18-e0bc0b11febe-p	4	land-gap-3840-18-f457db8741da-p	1	184,16,84	30	1	65	-	hit	skip	0	-	true	30	34	-	-	234	0

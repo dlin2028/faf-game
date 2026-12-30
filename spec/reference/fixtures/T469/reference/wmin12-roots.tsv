@@ -1,0 +1,2 @@
+id	probe	actor	key	model	expectedProvider	scaleBits	parent	restXYZ_WXYZ	scaledRestXYZ_WXYZ	ordinaryModelReads	probeModelReads	ordinaryProvider	probeProvider	samples	exactPointAndForward	exactPoint	exactForward	hookReads	hookZero	declaredOps
+xrc2201	land-gap-3840-12-4e2357e570e4-p	1	xrc2201	/units/xrc2201/xrc2201_lod0.scm	units.scd	3d4ccccd	-1	00000000 00000000 00000000 3f7fffff 33800000 00000000 00000000	00000000 00000000 00000000 3f7fffff 33800000 00000000 00000000	1	1	units.scd	units.scd	114	67	114	67	10	0	attach-effect,damage-effects,effect-point,plume-origin

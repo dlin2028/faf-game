@@ -1,0 +1,3 @@
+vpath	provider	read_in	version	frame_count	duration_seconds
+/units/url0101/url0101_aagro.sca	units.scd	urb3103	5	121	4
+/units/xrc1101/xrc1101_afloat.sca	units.scd	xrc1101	5	201	6.666666507720947265625

@@ -1,0 +1,2 @@
+id	probe	actor	key	model	expectedProvider	scaleBits	parent	restXYZ_WXYZ	scaledRestXYZ_WXYZ	ordinaryModelReads	probeModelReads	ordinaryProvider	probeProvider	samples	exactPointAndForward	exactPoint	exactForward	hookReads	hookZero	declaredOps
+xac1401	land-gap-3840-3-1df54039b765-p	1	xac1401	/units/xac1401/xac1401_lod0.scm	units.scd	3dcccccd	-1	00000000 00000000 00000000 3f7fffff 33b504f3 00000000 00000000	00000000 00000000 00000000 3f7fffff 33b504f3 00000000 00000000	1	1	units.scd	units.scd	104	104	104	104	0	0	damage-effects,effect-point,parent

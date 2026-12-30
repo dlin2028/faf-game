@@ -21,21 +21,26 @@ import { mutation, sensitivity } from './sensitivity.mjs'
 const save = (p,data) => writeFileSync(p,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
 const read = p => JSON.parse(readFileSync(p,'utf8'))
 const strings = ['out','cases','work','bin','kit','pin','game','faf','seed','feedback','reduce',
-  'layer','digest','change','control','mutation','family','offset','batches','actor','plan']
+  'layer','digest','change','control','mutation','family','offset','batches','actor','plan','operations','only','except']
 const options = Object.fromEntries(strings.map(key=>[key,{type:'string'}]))
 options.work.multiple = true
+options.bounded={type:'boolean'}
 const { values, positionals } = parseArgs({ options, allowPositionals:true })
 const [mode,...dirs] = positionals
 if (values.plan!==undefined) assert(['rerun','delta'].includes(mode),'use --plan with rerun or delta')
-const rosterPlan = mode==='plan' && ['injury','fire','travel','water'].includes(values.family) && values.seed!==undefined
-if(['travel','water'].includes(values.family))assert(rosterPlan,values.family+' requires --seed')
+const rosterPlan = mode==='plan' && ['injury','injuryGaps','fire','travel','water'].includes(values.family) && values.seed!==undefined
+if (values.only!==undefined || values.except!==undefined)
+  assert(rosterPlan&&values.family==='injuryGaps','use --only or --except with a seeded injuryGaps plan')
+if(values.bounded)assert(rosterPlan&&values.family==='injuryGaps','use --bounded with a seeded injuryGaps plan')
+if(values.operations!==undefined)assert(rosterPlan&&values.family==='injuryGaps','use --operations with a seeded injuryGaps plan')
+if(['travel','water','injuryGaps'].includes(values.family))assert(rosterPlan,values.family+' requires --seed')
 if (values.actor!==undefined && mode!=='mutate')
   assert(mode==='plan' && values.feedback && values.reduce,'use --actor with mutate or a firing, travel or industry case in --feedback and --reduce')
 if (values.offset!==undefined || values.batches!==undefined)
-  assert(rosterPlan,'use --offset and --batches on a seeded injury, fire, travel or water plan')
+  assert(rosterPlan,'use --offset and --batches on a seeded injury, injuryGaps, fire, travel or water plan')
 if (values.family !== undefined) {
   assert(mode==='plan' && !values.feedback && !values.reduce && (rosterPlan || values.seed===undefined),
-    'use --family on a fixed plan, or --family injury, fire, travel or water with a roster seed')
+    'use --family on a fixed plan, or --family injury, injuryGaps, fire, travel or water with a roster seed')
 }
 function required(key) {
   assert(values[key],'missing --'+key)
@@ -74,9 +79,12 @@ if (rosterPlan) {
     assert(/^\d+$/.test(values[key]),'integer required for --'+key)
     return Number(values[key])
   }
-  const select={injury:planInjury,fire:planFire,travel:planTravel,water:planWater}[values.family]
+  const select={injury:planInjury,injuryGaps:planInjury,fire:planFire,travel:planTravel,water:planWater}[values.family]
   const {cases,selection}=select(auditInstallation(kit,pin,[]),pin,number('seed'),{
-    offset:number('offset'),batches:number('batches')
+    offset:number('offset'),batches:number('batches'),
+    ...(values.family==='injuryGaps'?{
+      operations:readFileSync(root('operations')),bounded:values.bounded,only:values.only,except:values.except
+    }:{})
   })
   const out=root('out')
   writeCases(out,cases)

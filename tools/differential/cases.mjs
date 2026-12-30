@@ -27,12 +27,13 @@ import { groundFamilies } from './ground-targets.mjs'
 import { fire, fireCases } from './fire.mjs'
 import { indirectFamilies } from './indirect.mjs'
 import { sink, sinkCases } from './sink.mjs'
-import { injury, injuryCases } from './injury.mjs'
+import { injury, injuryCases, passiveCases } from './injury.mjs'
 import { service, serviceCases, engineerFamilies } from './service.mjs'
 import { shield, shieldCases, powerCases } from './shield.mjs'
 import { structure, structureCases } from './structure.mjs'
 import { plume, plumeCases } from './plume.mjs'
 import { unfoldFire, unfoldCases } from './unfold.mjs'
+import { deathTarget, deathTargetCases } from './death-target.mjs'
 import { rearTurret, rearTurretCases } from './rear-turret.mjs'
 
 export const first = ['flat', 'slope', 'still'].flatMap(name =>
@@ -45,12 +46,15 @@ export const standard = [...first, ...rideCases, ...worksCases]
 const generators = { plant, pods, dock, crash, walk, crossings, ride, works, industry, barrier, arms, sink, shield, service, injury, fire, enhancement, sonar }
 const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
+families.passive=passiveCases
 generators.structure=structure
 families.structure=structureCases
 generators.plume=plume
 families.plume=plumeCases
 generators.unfoldFire=unfoldFire
 families.unfoldFire=unfoldCases
+generators.deathTarget=deathTarget
+families.deathTarget=deathTargetCases
 generators.rearTurret=rearTurret
 families.rearTurret=rearTurretCases
 generators.ferry=ferry
