@@ -1,0 +1,5 @@
+id	leg	rider	seat	path	attach	confirmed	start	moved4	origin4	arrival8	release	landed	delivery8	return8	commandAt	command	firstWait	lastWait	loadedFrames	closestTick	closestXZ	returnedAfterLand	trueWaitFrames	unknownWaitFrames
+route-446-uaa0107-a	1	2	Attachpoint_Small_01	0/1	40	40	100	112	112	148	177	189	189	221	11	22	-	-	137	189	0.3639850318158545	221	0	0
+route-446-uaa0107-a	2	4	Attachpoint_Small_01	0/1	265	265	265	277	279	315	339	351	351	379	141	22	141	345	74	351	5.590818886985764	379	205	0
+route-446-uaa0107-p	1	2	Attachpoint_Small_01	0/1	40	40	100	112	112	148	177	189	189	221	11	22	-	-	137	189	0.3639850318158545	221	0	0
+route-446-uaa0107-p	2	4	Attachpoint_Small_01	0/1	265	265	265	277	279	315	339	351	351	379	141	22	141	345	74	351	5.590818886985764	379	205	0

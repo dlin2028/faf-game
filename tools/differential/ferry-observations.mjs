@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 
+import { routeFields, inspectRoute, activateRoute } from './ferry-route.mjs'
+
 export const ferryFields={
+  ...routeFields,
   spawn:'entity unit x y z',
   frame:'entity x y z queue first cargo member parent attached layer riderX riderY riderZ',
   order:'entity action status',
@@ -100,12 +103,15 @@ function inspect(job,rows){
 }
 
 export function inspectFerry(job,left,right){
-  const reference=inspect(job,left),candidate=inspect(job,right)
-  const owners=new Map([['1',job.carrier],['2',job.rider]])
+  const get=rows=>job.route?inspectRoute(job,rows,ferryFields):{summary:inspect(job,rows)}
+  const a=get(left),b=get(right)
+  const reference=a.summary,candidate=b.summary
+  const owners=a.actors??new Map([['1',job.carrier],['2',job.rider]])
   const describe=i=>{
     const row=left[i]??right[i]
     const [stage,entity,seat,slot]=row.marker.split('|')
     const input={dispatch:job.dispatch,destination:job.destination,carrier:job.carrier,rider:job.rider}
+    if(job.route)Object.assign(input,{origin:job.origin,request:job.request,target:reference.target})
     if(stage==='socket'){
       const route=job.routes.find(r=>r.selector===seat)
       return {entity,slot:+slot,selector:seat,path:route.chain.slice(0,route.chain.indexOf(+slot)+1),input}
@@ -116,6 +122,7 @@ export function inspectFerry(job,left,right){
 }
 
 export function activateFerry(job,events,add){
+  if(job.route)return activateRoute(job,events,add)
   const {carrier,rider}=job
   const {reference:a,candidate:b}=events.ferry
   if(a.loaded&&b.loaded){
