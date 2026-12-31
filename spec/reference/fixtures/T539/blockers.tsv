@@ -1,0 +1,9 @@
+run	prop	placements	prop_ordinal	mesh_ordinal	definition_maps	lod0_reads	texture_payloads
+refSelf	/env/redrocks/props/rock03_prop.bp	4	4794	883	2	1	0
+refSelf	/env/redrocks/props/searock02_prop.bp	2	4803	901	2	1	0
+refOnPlayer	/env/redrocks/props/rock03_prop.bp	4	4794	883	2	1	0
+refOnPlayer	/env/redrocks/props/searock02_prop.bp	2	4803	901	2	1	0
+playerOnRef	/env/redrocks/props/rock03_prop.bp	4	4794	883	2	1	0
+playerOnRef	/env/redrocks/props/searock02_prop.bp	2	4803	901	2	1	0
+playerSelf	/env/redrocks/props/rock03_prop.bp	4	4794	883	2	1	0
+playerSelf	/env/redrocks/props/searock02_prop.bp	2	4803	901	2	1	0

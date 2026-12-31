@@ -1,0 +1,93 @@
+case	run	ordinal	beat	event	army	instigator	timestamp_seconds	recipient	reason
+sixseed	refSelf	1	9095	commander-lost	6	3	909.5	-	-
+sixseed	refSelf	2	9121	defeat -10	6	-	-	-	-
+sixseed	refSelf	3	10229	commander-lost	2	5	1022.9000244140625	-	-
+sixseed	refSelf	4	10257	defeat -10	2	-	-	-	-
+sixseed	refSelf	5	13232	commander-lost	4	5	1323.2000732421875	-	-
+sixseed	refSelf	6	13257	defeat -10	4	-	-	-	-
+sixseed	refSelf	7	13309	victory 10	1	-	-	-	-
+sixseed	refSelf	8	13309	victory 10	3	-	-	-	-
+sixseed	refSelf	9	13309	victory 10	5	-	-	-	-
+sixseed	refSelf	10	13339	end	-	-	-	-	-
+sixseed	refOnPlayer	1	9095	commander-lost	6	3	909.5	-	-
+sixseed	refOnPlayer	2	9121	defeat -10	6	-	-	-	-
+sixseed	refOnPlayer	3	10229	commander-lost	2	5	1022.9000244140625	-	-
+sixseed	refOnPlayer	4	10257	defeat -10	2	-	-	-	-
+sixseed	refOnPlayer	5	13232	commander-lost	4	5	1323.2000732421875	-	-
+sixseed	refOnPlayer	6	13257	defeat -10	4	-	-	-	-
+sixseed	refOnPlayer	7	13309	victory 10	1	-	-	-	-
+sixseed	refOnPlayer	8	13309	victory 10	3	-	-	-	-
+sixseed	refOnPlayer	9	13309	victory 10	5	-	-	-	-
+sixseed	refOnPlayer	10	13339	end	-	-	-	-	-
+sixseed	playerOnRef	1	9095	commander-lost	6	3	909.5	-	-
+sixseed	playerOnRef	2	9121	defeat -10	6	-	-	-	-
+sixseed	playerOnRef	3	10229	commander-lost	2	5	1022.9000244140625	-	-
+sixseed	playerOnRef	4	10257	defeat -10	2	-	-	-	-
+sixseed	playerOnRef	5	13232	commander-lost	4	5	1323.2000732421875	-	-
+sixseed	playerOnRef	6	13257	defeat -10	4	-	-	-	-
+sixseed	playerOnRef	7	13309	victory 10	1	-	-	-	-
+sixseed	playerOnRef	8	13309	victory 10	3	-	-	-	-
+sixseed	playerOnRef	9	13309	victory 10	5	-	-	-	-
+sixseed	playerOnRef	10	13339	end	-	-	-	-	-
+sixseed	playerSelf	1	9095	commander-lost	6	3	909.5	-	-
+sixseed	playerSelf	2	9121	defeat -10	6	-	-	-	-
+sixseed	playerSelf	3	10229	commander-lost	2	5	1022.9000244140625	-	-
+sixseed	playerSelf	4	10257	defeat -10	2	-	-	-	-
+sixseed	playerSelf	5	13232	commander-lost	4	5	1323.2000732421875	-	-
+sixseed	playerSelf	6	13257	defeat -10	4	-	-	-	-
+sixseed	playerSelf	7	13309	victory 10	1	-	-	-	-
+sixseed	playerSelf	8	13309	victory 10	3	-	-	-	-
+sixseed	playerSelf	9	13309	victory 10	5	-	-	-	-
+sixseed	playerSelf	10	13339	end	-	-	-	-	-
+five	refSelf	1	15360	commander-lost	4	3	1536	-	-
+five	refSelf	2	15385	defeat -10	4	-	-	-	-
+five	refSelf	3	15488	army-transfer	4	-	-	2	FullShare
+five	refSelf	4	19785	commander-lost	2	1	1978.5	-	-
+five	refSelf	5	19809	defeat -10	2	-	-	-	-
+five	refSelf	6	19861	victory 10	1	-	-	-	-
+five	refSelf	7	19861	victory 10	3	-	-	-	-
+five	refSelf	8	19861	victory 10	5	-	-	-	-
+five	refSelf	9	19891	end	-	-	-	-	-
+five	refOnPlayer	1	15360	commander-lost	4	3	1536	-	-
+five	refOnPlayer	2	15385	defeat -10	4	-	-	-	-
+five	refOnPlayer	3	15488	army-transfer	4	-	-	2	FullShare
+five	refOnPlayer	4	19785	commander-lost	2	1	1978.5	-	-
+five	refOnPlayer	5	19809	defeat -10	2	-	-	-	-
+five	refOnPlayer	6	19861	victory 10	1	-	-	-	-
+five	refOnPlayer	7	19861	victory 10	3	-	-	-	-
+five	refOnPlayer	8	19861	victory 10	5	-	-	-	-
+five	refOnPlayer	9	19891	end	-	-	-	-	-
+five	playerOnRef	1	15360	commander-lost	4	3	1536	-	-
+five	playerOnRef	2	15385	defeat -10	4	-	-	-	-
+five	playerOnRef	3	15488	army-transfer	4	-	-	2	FullShare
+five	playerOnRef	4	19785	commander-lost	2	1	1978.5	-	-
+five	playerOnRef	5	19809	defeat -10	2	-	-	-	-
+five	playerOnRef	6	19861	victory 10	1	-	-	-	-
+five	playerOnRef	7	19861	victory 10	3	-	-	-	-
+five	playerOnRef	8	19861	victory 10	5	-	-	-	-
+five	playerOnRef	9	19891	end	-	-	-	-	-
+five	playerSelf	1	15360	commander-lost	4	3	1536	-	-
+five	playerSelf	2	15385	defeat -10	4	-	-	-	-
+five	playerSelf	3	15488	army-transfer	4	-	-	2	FullShare
+five	playerSelf	4	19785	commander-lost	2	1	1978.5	-	-
+five	playerSelf	5	19809	defeat -10	2	-	-	-	-
+five	playerSelf	6	19861	victory 10	1	-	-	-	-
+five	playerSelf	7	19861	victory 10	3	-	-	-	-
+five	playerSelf	8	19861	victory 10	5	-	-	-	-
+five	playerSelf	9	19891	end	-	-	-	-	-
+open	refSelf	1	18168	commander-lost	2	1	1816.800048828125	-	-
+open	refSelf	2	18193	defeat -10	2	-	-	-	-
+open	refSelf	3	18245	victory 10	1	-	-	-	-
+open	refSelf	4	18275	end	-	-	-	-	-
+open	refOnPlayer	1	18168	commander-lost	2	1	1816.800048828125	-	-
+open	refOnPlayer	2	18193	defeat -10	2	-	-	-	-
+open	refOnPlayer	3	18245	victory 10	1	-	-	-	-
+open	refOnPlayer	4	18275	end	-	-	-	-	-
+open	playerOnRef	1	18168	commander-lost	2	1	1816.800048828125	-	-
+open	playerOnRef	2	18193	defeat -10	2	-	-	-	-
+open	playerOnRef	3	18245	victory 10	1	-	-	-	-
+open	playerOnRef	4	18275	end	-	-	-	-	-
+open	playerSelf	1	18168	commander-lost	2	1	1816.800048828125	-	-
+open	playerSelf	2	18193	defeat -10	2	-	-	-	-
+open	playerSelf	3	18245	victory 10	1	-	-	-	-
+open	playerSelf	4	18275	end	-	-	-	-	-

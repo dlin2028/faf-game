@@ -1,0 +1,45 @@
+{
+  "count": 154,
+  "min": 0,
+  "max": 30,
+  "lastTen": [
+    2,
+    3,
+    5,
+    6,
+    6,
+    1,
+    2,
+    2,
+    5,
+    5
+  ],
+  "end": 7679,
+  "finalComputed": 7650,
+  "finalCheck": "866bab8099e57cde2d6e73646ba2fd0a",
+  "finalStored": "866bab8099e57cde2d6e73646ba2fd0a",
+  "advances": 7693,
+  "lastPermittedLag": 42,
+  "serverLogOrder": [
+    [
+      1,
+      5500,
+      "Test2-defeat"
+    ],
+    [
+      2,
+      6000,
+      "AI-GetLocationCoords-unavailable"
+    ],
+    [
+      3,
+      7500,
+      "Test3-defeat"
+    ],
+    [
+      4,
+      7500,
+      "Test1-victory"
+    ]
+  ]
+}

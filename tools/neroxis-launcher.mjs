@@ -11,10 +11,8 @@ function once(text, before, after) {
 
 // Embed the measurements in the launcher. The editable manifest alone
 // cannot establish that a generated field still has the agreed contents.
-const check = [
-  "$generatedId='" + fieldName + "'",
-  "$generatedScenario='" + scenario + "'",
-  'function Confirm-GeneratedMap([string]$Folder) {',
+function checkEntries(files) {
+  return [
   '    $expected=[Collections.Generic.Dictionary[string,string]]::new([StringComparer]::Ordinal)',
   ...files.map(r => "    $expected.Add('" + r.path + "','" + r.bytes + '/' + r.sha256 + "')"),
   '    $mapRoot=Join-Path $Folder ("content/maps/"+$generatedId)',
@@ -33,8 +31,59 @@ const check = [
   '        }',
   '    }',
   '    if ($expected.Count) { throw "Incomplete Neroxis map" }',
+  ]
+}
+
+const check = [
+  "$generatedId='" + fieldName + "'",
+  "$generatedScenario='" + scenario + "'",
+  'function Confirm-GeneratedMap([string]$Folder) {',
+  ...checkEntries(files),
   '}'
 ].join('\n')
+
+// Keep the measured one-map launchers byte-for-byte reproducible.
+export function libraryLauncher(bytes, role, fields) {
+  assert(['Play.ps1','Maps.ps1'].includes(role))
+  assert.equal(fields.length,2)
+  const lines = [
+    "$generatedNames=@(" + fields.map(f => "'" + f.id + "'").join(',') + ')',
+    'function Confirm-GeneratedMap([string]$Folder) {',
+    ...fields.flatMap(({id}) => [
+      "    $generatedId='" + id + "'",
+      ...checkEntries(fieldRecipe(id).files),
+    ]),
+    '}',
+    'function Confirm-GeneratedScenarios($Package) {',
+    '    if ($Package.scenarios.Count -ne 63) { throw "Unexpected scenario count" }',
+    ...fields.flatMap(({id,scenarioFile,title,slots}, i) => [
+      '    $entry=$Package.scenarios[' + (61 + i) + ']',
+      "    if ($entry.id -cne '" + id + "' -or $entry.slots -ne " + slots + " -or",
+      "        $entry.title -cne '" + title + "' -or $entry.scenarioFile -cne '" + scenarioFile + "') {",
+      '        throw "Invalid Neroxis scenario"',
+      '    }',
+    ]),
+    '}',
+  ]
+  let text = once(bytes.toString('utf8'),check,lines.join('\n'))
+  if (role === 'Play.ps1') {
+    const anchor = "if ($manifest.format -ne 1"
+    text = once(text,anchor,'Confirm-GeneratedScenarios $manifest\n'+anchor)
+    text = once(text,'$Map -cne $generatedId','$Map -cnotin $generatedNames')
+    text = once(text,
+      "if ($Map -ceq $generatedId) {\n        if ($scenario -cne $generatedScenario) { throw 'Invalid Neroxis path.' }\n    } elseif ($scenario -cnotmatch",
+      'if ($Map -cnotin $generatedNames -and $scenario -cnotmatch')
+  } else {
+    const anchor = '    $index=Read-GameCatalog'
+    text = once(text,anchor,'    Confirm-GeneratedScenarios $manifest\n'+anchor)
+    text = once(text,'($field.id -ceq $generatedId -and $item.scenarioFile -cne $generatedScenario) -or\n            ','')
+    text = text.replaceAll('$field.id -cne $generatedId','$field.id -cnotin $generatedNames')
+    text = once(text,'$Field.id -ceq $generatedId','$Field.id -cin $generatedNames')
+    text = once(text,'+$generatedId+"/"+$generatedId+','+$Field.id+"/"+$Field.id+')
+  }
+  assert(!text.includes('$generatedScenario'))
+  return Buffer.from(text)
+}
 
 export function playWithField(bytes) {
   const start = '$manifest = [IO.File]::ReadAllText'

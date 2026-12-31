@@ -1,0 +1,5 @@
+case	run	list	listed	stat	open	map	read	unique_payloads	meshes	unit_meshes	unexpected_sources	missing_field_inputs
+six	refSelf	24	4791	11167	2	10042	1085	5717	177	143	0	0
+six	refOnPlayer	24	4786	11162	2	10037	1086	5712	177	143	0	0
+six	playerOnRef	24	4791	11168	2	10042	1079	5717	177	143	0	0
+six	playerSelf	24	4786	11163	2	10037	1083	5712	177	143	0	0

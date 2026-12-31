@@ -29,7 +29,14 @@ explicit mounts. Two [AI cases](reference/fixtures/T531/README.md)
 matched every live state and check, including on the [relocated
 installation](reference/fixtures/T534/README.md). Report timing varied.
 [Neroxis Host](reference/fixtures/T535/README.md) supplies menu
-choice 01. [Java replay intake](changes/2026-12-31-java-replay.md)
+choice 01. The [sim-112 Player](reference/fixtures/T536/README.md)
+supports a [second private generation](reference/fixtures/T538/README.md).
+[Three Plateau cases](reference/fixtures/T537/README.md) and
+[four Six cases](reference/fixtures/T539/README.md) agree across
+86,252 live states, including the [FullShare transfer](reference/fixtures/T541/README.md)
+at 15,488. Both recordings lack a report in two games. All 28
+completed playbacks agree through shutdown. Shared AI faults remain.
+[Java replay intake](changes/2026-12-31-java-replay.md)
 accepts explicit null for legacy compression. Ordinary service
 play, automatic delivery and full standalone coverage remain open.
 Keep [stock map observations](reference/fixtures/T353/findings.md)

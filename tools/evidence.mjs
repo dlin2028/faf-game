@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import pins from '../spec/reproduction/pins.json' with { type:'json' }
 import { atlas } from '../generators/map/atlas.mjs'
-import { isGenerated, syrtisPins } from './neroxis-field.mjs'
+import { generatedField, generatedTerrain, isGenerated, syrtisPins } from './neroxis-field.mjs'
 import { readReplay, scrKeys } from './replay.mjs'
 import catalog from '../spec/reference/fixtures/T01/settings.json' with { type: 'json' }
 
@@ -92,7 +92,8 @@ function checkResult(request, result) {
 function declaredArmies(request, scenario) {
   if (isGenerated(request.map)) {
     const config = scenario.Configurations?.standard
-    const order = ['ARMY_1','ARMY_2','ARMY_3','ARMY_4']
+    const {slots} = generatedField(request.map)
+    const order = Array.from({length:slots},(_,i) => 'ARMY_'+(i+1))
     const armies = Object.fromEntries(order.map((name,i) => [i+1,name]))
     requireEvidence(config?.customprops?.ExtraArmies === 'ARMY_17 NEUTRAL_CIVILIAN' &&
       isDeepStrictEqual(config.teams, {1:{name:'FFA',armies}}, true), 'Generated start or civilian order differs')
@@ -425,7 +426,7 @@ export function validateArsenic(request,live,playback,recording) {
 export function validateSyrtisTransfer(request, live, playback, recording) {
   const sourceManifest = request.manifestSha256
   const { player, independent } = syrtisPins
-  requireEvidence(isGenerated(request.map) && (sourceManifest === player || sourceManifest === independent),
+  requireEvidence(request.map === generatedTerrain && (sourceManifest === player || sourceManifest === independent),
     'Unexpected Syrtis writer')
   const targetManifest = sourceManifest === player ? independent : player
   requireEvidence(typeof playback?.stdout === 'string' && playback.request?.manifestSha256 === targetManifest,

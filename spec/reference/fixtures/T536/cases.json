@@ -1,0 +1,94 @@
+[
+  {
+    "id": "default",
+    "manifest": "bc4e8fc9fb2480a20e3c0bb8f2b718324efa7574b2ae5983db5a0d95862168af",
+    "seed": 4165,
+    "matchSHA256": "965f9af0359579267b3310ccc3b3dcde05c64b53d04c6ec9295a913a8dd931b6",
+    "serverStates": 6256,
+    "serverChecks": 126,
+    "stateSHA256": "75f5562c2565623b7ab52fe38e48c9a56f16a00650c06d7a25b98415c3536c20",
+    "checkSHA256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6",
+    "end": 6255,
+    "built": [
+      409,
+      109
+    ],
+    "rawHeaderSHA256": "b10d7591539adc5b41cfe7ce347133362e078d0a64df3e6b11c0981d18a25e09",
+    "replay": {
+      "bytes": 50309,
+      "sha256": "d0dabb053856d48edf3f850f66be2dee2fe647407ebae904e86128354fef5c35"
+    },
+    "advances": 6269,
+    "advancesBeyondEnd": 13,
+    "storedReports": 126,
+    "sameBeatReports": 20,
+    "reader": {
+      "states": 6258,
+      "checks": 126,
+      "stateSHA256": "f1e5a1c272bededb9bc61486d0200dcb64976c71255716e998ba8b7978928052",
+      "checkSHA256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6",
+      "syncSHA256": "c346db0d4b5123591d5d8637fffff1f184a7d62df88e5cc64ff58e0f805d35a2",
+      "lanesSHA256": "2d092aec15cf9d41e9cc5434d043af5f3d1550b17521bae62a0b19560430de59",
+      "registrations": 5334,
+      "registrySHA256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+      "players": [
+        {
+          "army": 1,
+          "result": "victory 10",
+          "beat": 6225
+        },
+        {
+          "army": 2,
+          "result": "defeat -10",
+          "beat": 6173
+        }
+      ]
+    }
+  },
+  {
+    "id": "norush",
+    "manifest": "bc4e8fc9fb2480a20e3c0bb8f2b718324efa7574b2ae5983db5a0d95862168af",
+    "seed": 4165,
+    "matchSHA256": "2fec2a28085f8253b36c79d7f2f829c7308a905b60db88931920094346775f21",
+    "serverStates": 6632,
+    "serverChecks": 133,
+    "stateSHA256": "d0fe8ce5f82b52f338a8483d6c3c70a657ebe0648885b2953d43194b396b52f0",
+    "checkSHA256": "8560852bf9eee95cfc61083cdbde629ff7898dbffdea7b5213b731cad5a4d138",
+    "end": 6631,
+    "built": [
+      426,
+      114
+    ],
+    "rawHeaderSHA256": "4d0a399365f67798f54ace7f6ea5fbc6e1ab3f1ee28d5ad75cf55ca9207b092b",
+    "replay": {
+      "bytes": 53093,
+      "sha256": "b8fa3ea76fe03bbd6b99d8874e884c9217d91ce69f130c4a36dfb205302b5ac6"
+    },
+    "advances": 6644,
+    "advancesBeyondEnd": 12,
+    "storedReports": 133,
+    "sameBeatReports": 14,
+    "reader": {
+      "states": 6634,
+      "checks": 133,
+      "stateSHA256": "f3129c1cab0d34884a3028259410108ae733ed9b9426e79db4ac83d99ff12238",
+      "checkSHA256": "8560852bf9eee95cfc61083cdbde629ff7898dbffdea7b5213b731cad5a4d138",
+      "syncSHA256": "480c195859f3cdbaf645d4b019b6db45ce6be70a7a8c17e291666738a2daa104",
+      "lanesSHA256": "743411b47af5b5bc1117a094282a91351a4c37741d558cf0724b464039005036",
+      "registrations": 5334,
+      "registrySHA256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+      "players": [
+        {
+          "army": 1,
+          "result": "victory 10",
+          "beat": 6601
+        },
+        {
+          "army": 2,
+          "result": "defeat -10",
+          "beat": 6549
+        }
+      ]
+    }
+  }
+]

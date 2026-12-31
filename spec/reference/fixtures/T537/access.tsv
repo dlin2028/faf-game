@@ -1,0 +1,13 @@
+case	run	list	listed	stat	open	map	read	unique_payloads	meshes	unit_meshes	unexpected_sources	missing_field_inputs
+teams	refSelf	22	4791	11964	2	9973	628	5588	134	103	0	0
+teams	refOnPlayer	22	4786	11959	2	9968	632	5583	134	103	0	0
+teams	playerOnRef	22	4791	11965	2	9973	632	5588	134	103	0	0
+teams	playerSelf	22	4786	11961	2	9968	632	5583	134	103	0	0
+ffa	refSelf	21	4791	11757	2	9848	322	5389	86	58	0	0
+ffa	refOnPlayer	21	4786	11752	2	9843	322	5384	86	58	0	0
+ffa	playerOnRef	21	4791	11757	2	9848	322	5389	86	58	0	0
+ffa	playerSelf	21	4786	11753	2	9843	322	5384	86	58	0	0
+rematch	refSelf	22	4791	11914	2	9955	522	5540	120	87	0	0
+rematch	refOnPlayer	22	4786	11909	2	9950	522	5535	120	87	0	0
+rematch	playerOnRef	22	4791	11915	2	9955	522	5540	120	87	0	0
+rematch	playerSelf	22	4786	11910	2	9950	522	5535	120	87	0	0

@@ -1,4 +1,4 @@
-import { fieldName } from './neroxis.mjs'
+import { fieldName, sixName } from './neroxis.mjs'
 
 export const syrtisPins = Object.freeze({
   player: '05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84',
@@ -8,4 +8,14 @@ export const syrtisPins = Object.freeze({
 export const generatedName = fieldName
 export const generatedTerrain = '/maps/' + generatedName + '/' + generatedName + '.scmap'
 export const generatedScenario = generatedTerrain.slice(0,-6) + '_scenario.lua'
-export const isGenerated = map => map === generatedTerrain
+function descriptor(id,title,slots) {
+  const scenarioFile = '/maps/' + id + '/' + id + '_scenario.lua'
+  return Object.freeze({id,title,scenarioFile,slots})
+}
+
+export const plateau = descriptor(fieldName,'Syrtis Plateau',4)
+export const six = descriptor(sixName,'Syrtis Six',6)
+export const fields = Object.freeze([plateau,six])
+const byMap = new Map(fields.map(field => [field.scenarioFile.replace(/_scenario\.lua$/,'.scmap'),field]))
+export const generatedField = map => byMap.get(map)
+export const isGenerated = map => byMap.has(map)

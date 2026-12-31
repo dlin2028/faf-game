@@ -3,7 +3,7 @@ import { join, resolve } from "node:path"
 import { meshTables, clipTables, profile } from "../spec/inventory/edition.mjs"
 import { records } from "../spec/reference/audit.mjs"
 import { checkedFile, distinct, fileMatches, requireFact } from "./files.mjs"
-import { generatedName, generatedScenario } from './neroxis-field.mjs'
+import { fields as generatedFields } from './neroxis-field.mjs'
 
 export const project = resolve(import.meta.dirname,"..")
 export const reference = join(project,"spec/reference")
@@ -59,8 +59,9 @@ export function validateScenarios(scenarios) {
   requireFact(first.id === duel.id && first.title === duel.title && first.scenarioFile === duel.expected.scenarioFile &&
     first.slots === duel.starts.length, "First scenario must match the duel")
   return scenarios.map(({id,title,scenarioFile,slots}) => {
-    if (id === generatedName) {
-      requireFact(scenarioFile === generatedScenario && slots === 4 && title === 'Syrtis Plateau',
+    const generated = generatedFields.find(field => field.id === id)
+    if (generated) {
+      requireFact(scenarioFile === generated.scenarioFile && slots === generated.slots && title === generated.title,
         'Invalid Neroxis scenario')
       return {id,title,scenarioFile,slots}
     }
