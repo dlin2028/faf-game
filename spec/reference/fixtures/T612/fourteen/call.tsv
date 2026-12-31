@@ -1,0 +1,3 @@
+provider	lua_tick	observed_status	entity	unit	selector	slot	body_xyz_wxyz	heading	callback_local_xyz	tread_xyz	cell_x	cell_z	cell_code	choice	terrain_y	splat_slot	size_xz	seconds	offset_xyz
+reference	12250	no-contact	6291456	url0001	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+player	12250	observed	6291456	url0001	Right_Footprint	23	42db6088 42170004 41fa0f12 3f70d09f 37e3c3bb beadb6de b966b87e	bf313b90	be1ef916 3c0e8963 3f31221c	42da4136 42170910 41fd86f0	109	31	6	Default	42134800	0	3f000000 3f000000	4	be19999a 00000000 3ee66666

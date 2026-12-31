@@ -1,0 +1,68 @@
+[
+  {
+    "test": "ride14b",
+    "role": "reference",
+    "ordinary": "refSelf",
+    "inputSha256": "6e0e77cbafd8f5b063361c6b22ecf1cdb496fec6e6e3565c544cad17861893a4",
+    "exeSha256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+    "hookSha256": "5f6a9f563bf99075214a3b076fe768bdcbe67795eda99448ad1e026253fcd53c",
+    "initSha256": "10b07b27287241019ed497fa44a5d4202f4356bdfcd182d0f068baf04f340478",
+    "launchSha256": "9747fac110c8933778753944a8db4e048b9281100f55f0f21f9f27f9cf4cfe30",
+    "filesSha256": "a6381a8a778903f6ea45871fb247e707cf8b95679072f17403f26481ff603cd2",
+    "processSha256": "2e498477c750a6fe5404b5d847d5c06c1f3d1da13021cebf6fae6f4f357b4281",
+    "elapsedMs": 649876,
+    "minDiskBytes": 6021439488,
+    "status": 0,
+    "ended": true,
+    "mismatches": 0,
+    "crash": false,
+    "scriptFaults": 16,
+    "observerErrors": 0,
+    "ordinaryMountCount": 22,
+    "oneAddedObserver": true,
+    "proof": {
+      "state": {
+        "ordinary": "e1834f5b19d4136bcfbceb8ca09a929b3dc09be69c6cc38ef345c4c92833e57c",
+        "diagnostic": "e1834f5b19d4136bcfbceb8ca09a929b3dc09be69c6cc38ef345c4c92833e57c",
+        "identical": true,
+        "firstDifferentBeat": null,
+        "prefixBytes": 409994,
+        "prefixSha256": "e1834f5b19d4136bcfbceb8ca09a929b3dc09be69c6cc38ef345c4c92833e57c"
+      },
+      "check": {
+        "ordinary": "f7fb28ef1ddd1446b9118cd8130a592258634f1df5d6726778faeb6a59c9312d",
+        "diagnostic": "f7fb28ef1ddd1446b9118cd8130a592258634f1df5d6726778faeb6a59c9312d",
+        "identical": true,
+        "firstDifferentBeat": null,
+        "prefixBytes": 13817,
+        "prefixSha256": "f7fb28ef1ddd1446b9118cd8130a592258634f1df5d6726778faeb6a59c9312d"
+      },
+      "lanes": {
+        "ordinary": "705c630437a64bdcc80b3ad5b5277415a8380e9584691dbb7cc97be1c4211f0c",
+        "diagnostic": "705c630437a64bdcc80b3ad5b5277415a8380e9584691dbb7cc97be1c4211f0c",
+        "identical": true,
+        "firstDifferentBeat": null,
+        "prefixBytes": 1496730,
+        "prefixSha256": "705c630437a64bdcc80b3ad5b5277415a8380e9584691dbb7cc97be1c4211f0c"
+      },
+      "registry": {
+        "ordinary": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+        "diagnostic": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+        "identical": true,
+        "firstDifferentBeat": null,
+        "prefixBytes": 233415,
+        "prefixSha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      },
+      "sync": {
+        "ordinary": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6",
+        "diagnostic": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6",
+        "identical": true,
+        "firstDifferentBeat": null,
+        "prefixBytes": 15761733,
+        "prefixSha256": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6"
+      }
+    },
+    "neutralCompletely": true,
+    "neutralThroughContact": true
+  }
+]

@@ -1,0 +1,9 @@
+sample	tick	event	entity	unit	selector	local_xyz
+73	12211	trigger	6291456	url0001	Left_Footprint	3e3b7ed4 3db37800 3f495f6b
+126	12219	trigger	6291456	url0001	Right_Footprint	bd784858 3d292800 3f4265c4
+167	12225	trigger	6291456	url0001	Left_Footprint	3e3b8f0a 3dc95200 3f4ce77e
+212	12232	trigger	6291456	url0001	Right_Footprint	be381694 3dcb0400 3f4e3779
+265	12239	trigger	6291456	url0001	Left_Footprint	3e3b918c 3db60200 3f4e371d
+311	12245	beam	6291701	ura0104	42	-
+416	12255	stop	-	-	-	-
+424	12255	attached	6291701	ura0104	Attachpoint_Lrg_01	-

@@ -4,6 +4,8 @@ import { cargoFields, cargoProbes, ordinaryDropRows } from './cargo-observations
 import { dockFields, dockProbes } from './dock-observations.mjs'
 import { plantFields, plantProbes } from './plant-observations.mjs'
 import { mobileFields, mobileProbes } from './mobile-observations.mjs'
+import { boardingFields, boardingProbes } from './boarding-observations.mjs'
+import { landFields, landProbes } from './land-effect-observations.mjs'
 import { ferryFields, ferryProbes } from './ferry-observations.mjs'
 import { diveFields, diveProbes } from './dive-observations.mjs'
 import { aimFields, aimProbes } from './aim-observations.mjs'
@@ -78,6 +80,8 @@ fields.personal=personalFields
 fields.economy=economyFields
 fields.plant=plantFields
 fields.mobileBuilders=mobileFields
+fields.boardingContact=boardingFields
+fields.landEffects=landFields
 fields.ferry=ferryFields
 fields.dive=diveFields
 fields.aim=aimFields
@@ -93,6 +97,8 @@ const probes = {
   economy:economyProbes,
   plant:plantProbes,
   mobileBuilders:mobileProbes,
+  boardingContact:boardingProbes,
+  landEffects:landProbes,
   structure:structureProbes,
   plume:plumeProbes,
   unfoldFire:unfoldProbes,

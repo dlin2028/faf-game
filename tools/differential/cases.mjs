@@ -5,6 +5,8 @@ import { sha256 } from '../files.mjs'
 import { dock, dockFamilies } from './dock.mjs'
 import { plant, plantFamilies } from './plant.mjs'
 import { mobileBuilder, mobileFamilies } from './mobile-builders.mjs'
+import { landEffects, landCases, activeCases } from './land-effects.mjs'
+import { boardingContact, boardingCases, approachCases } from './boarding-contact.mjs'
 import { ferry, ferryFamilies } from './ferry.mjs'
 import { dive, diveFamilies } from './dive.mjs'
 import { aim, aimFamilies } from './aim.mjs'
@@ -57,6 +59,12 @@ const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:cra
 
 families.passive=passiveCases
 generators.mobileBuilders=mobileBuilder
+generators.landEffects=landEffects
+generators.boardingContact=boardingContact
+families.boardingContact=boardingCases
+families.boardingApproach=approachCases
+families.landEffects=landCases
+families.activeEffects=activeCases
 Object.assign(families,mobileFamilies)
 generators.economy=economy
 families.economyStores=economyStores

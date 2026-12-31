@@ -1,0 +1,134 @@
+[
+  {
+    "test": "diag14",
+    "role": "reference",
+    "ordinary": "refSelf",
+    "inputSha256": "6e0e77cbafd8f5b063361c6b22ecf1cdb496fec6e6e3565c544cad17861893a4",
+    "exeSha256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+    "hookSha256": "153ab91739ed63cf683a180a98f97569858dc6bddf961c957dc84093f7ab216d",
+    "initSha256": "90575cfddd8fe784c95375dab0b82c346e4ddf688c9768e5916837cf22764b64",
+    "launchSha256": "4381563d05fb7fed6f8cfd7d636ba767ed325c53306ca3ce905cf3a9d4c53583",
+    "filesSha256": "902321bd143a3aa2b16d57c94b3ca10b50275a7c8e6d52d0634306487587ee91",
+    "processSha256": "9d3a815e3c8b22fb42edc5c967fc4fc35dfcced0e12424e8b9d0fab44146d32b",
+    "elapsedMs": 738891,
+    "minDiskBytes": 1511202816,
+    "status": 1,
+    "ended": false,
+    "mismatches": 105,
+    "crash": false,
+    "scriptFaults": 16,
+    "observerErrors": 0,
+    "ordinaryMountCount": 22,
+    "oneAddedObserver": true,
+    "proof": {
+      "state": {
+        "ordinary": "e1834f5b19d4136bcfbceb8ca09a929b3dc09be69c6cc38ef345c4c92833e57c",
+        "diagnostic": "d5f812f22e163cf2404be469e4052dbade2db65ac402ab966c8b71303e9d9b23",
+        "identical": false,
+        "firstDifferentBeat": 12287,
+        "prefixBytes": 283778,
+        "prefixSha256": "30a8813acaf3cb8268b62e2b6d57af488f737b6b409e9429583fbe3f1de20356"
+      },
+      "check": {
+        "ordinary": "f7fb28ef1ddd1446b9118cd8130a592258634f1df5d6726778faeb6a59c9312d",
+        "diagnostic": "d93ba0e0a6a430769a89a9ab07bfb30cf3998348d418599635f2c8e24dbe0614",
+        "identical": false,
+        "firstDifferentBeat": 12300,
+        "prefixBytes": 9617,
+        "prefixSha256": "5ab8bebbff81d73d1756c6d42539a5a150ab951055848db8a5beeeb992d857b8"
+      },
+      "lanes": {
+        "ordinary": "705c630437a64bdcc80b3ad5b5277415a8380e9584691dbb7cc97be1c4211f0c",
+        "diagnostic": "634250b95ee822c587df46d63959baf980fd939ab251969f4428d559d2197dab",
+        "identical": false,
+        "firstDifferentBeat": 12306,
+        "prefixBytes": 1033543,
+        "prefixSha256": "eccece7c5c971c5c93b92064bd252e23b553dd124b34cf054f636c2d0636858a"
+      },
+      "registry": {
+        "ordinary": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+        "diagnostic": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+        "identical": true,
+        "firstDifferentBeat": null,
+        "prefixBytes": 233415,
+        "prefixSha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      },
+      "sync": {
+        "ordinary": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6",
+        "diagnostic": "9d5fdd844e0ad82e8bd5d98864532a2f9f5fcac91608166bce2bf03ec92febe0",
+        "identical": false,
+        "firstDifferentBeat": 12415,
+        "prefixBytes": 10527604,
+        "prefixSha256": "2da91c130e0fd10b999235722efc22d074b6157d99f0200ce1b543fe6e40db77"
+      }
+    },
+    "neutralCompletely": false,
+    "neutralThroughContact": true
+  },
+  {
+    "test": "diag14",
+    "role": "player",
+    "ordinary": "refOnPlayer",
+    "inputSha256": "6e0e77cbafd8f5b063361c6b22ecf1cdb496fec6e6e3565c544cad17861893a4",
+    "exeSha256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+    "hookSha256": "153ab91739ed63cf683a180a98f97569858dc6bddf961c957dc84093f7ab216d",
+    "initSha256": "969a0686489b4e2a1783ac2e385dc895ebf67c34917a77aac4644cd4c28ee3f6",
+    "launchSha256": "0c2af09bcb68694a34a3b9c3234f006f593be45a8f4163d454118a7293a03c89",
+    "filesSha256": "c9bcdca07e890204dafe6af94bbc55ca0ac603e5da3f89ac116acec0b64afbcf",
+    "processSha256": "49e24936e7b721e41c4168ae57f6821df7c97fee7eb7a049e48d594fcf0eed76",
+    "elapsedMs": 759453,
+    "minDiskBytes": 1517400064,
+    "status": 1,
+    "ended": false,
+    "mismatches": 105,
+    "crash": false,
+    "scriptFaults": 16,
+    "observerErrors": 0,
+    "ordinaryMountCount": 11,
+    "oneAddedObserver": true,
+    "proof": {
+      "state": {
+        "ordinary": "e1834f5b19d4136bcfbceb8ca09a929b3dc09be69c6cc38ef345c4c92833e57c",
+        "diagnostic": "d5f812f22e163cf2404be469e4052dbade2db65ac402ab966c8b71303e9d9b23",
+        "identical": false,
+        "firstDifferentBeat": 12287,
+        "prefixBytes": 283778,
+        "prefixSha256": "30a8813acaf3cb8268b62e2b6d57af488f737b6b409e9429583fbe3f1de20356"
+      },
+      "check": {
+        "ordinary": "f7fb28ef1ddd1446b9118cd8130a592258634f1df5d6726778faeb6a59c9312d",
+        "diagnostic": "d93ba0e0a6a430769a89a9ab07bfb30cf3998348d418599635f2c8e24dbe0614",
+        "identical": false,
+        "firstDifferentBeat": 12300,
+        "prefixBytes": 9617,
+        "prefixSha256": "5ab8bebbff81d73d1756c6d42539a5a150ab951055848db8a5beeeb992d857b8"
+      },
+      "lanes": {
+        "ordinary": "5c260d067d3ae34c58296cb7864c2e70fe8dc30857156edfa6678169af7de8be",
+        "diagnostic": "852aff9ca6a1c069c2205423ef4e2005b1eb118a9c3d27e41e6be16a335a20b1",
+        "identical": false,
+        "firstDifferentBeat": 12306,
+        "prefixBytes": 1033543,
+        "prefixSha256": "919ec120ff70952d75a0aba636a65fe9d80775a5c59031a63c8b7eb9fc57735c"
+      },
+      "registry": {
+        "ordinary": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+        "diagnostic": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+        "identical": true,
+        "firstDifferentBeat": null,
+        "prefixBytes": 233415,
+        "prefixSha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      },
+      "sync": {
+        "ordinary": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6",
+        "diagnostic": "9d5fdd844e0ad82e8bd5d98864532a2f9f5fcac91608166bce2bf03ec92febe0",
+        "identical": false,
+        "firstDifferentBeat": 12415,
+        "prefixBytes": 10527604,
+        "prefixSha256": "2da91c130e0fd10b999235722efc22d074b6157d99f0200ce1b543fe6e40db77"
+      }
+    },
+    "neutralCompletely": false,
+    "neutralThroughContact": true
+  }
+]
