@@ -1,14 +1,66 @@
 import assert from 'node:assert/strict'
+import { isLift } from './lift.mjs'
 
 export const cargoFields={
+  carrierbody:'serial x y z w qx qy qz',
+  carrierpoint:'serial slot x y z forwardX forwardY forwardZ',
+  effect:'serial name slot scale',
+  effectbody:'serial x y z w qx qy qz firstTime firstRate firstDuration secondTime secondRate secondDuration',
+  effectpoint:'serial slot x y z forwardX forwardY forwardZ',
   flight:'entity serial firstTime firstRate firstDuration secondTime secondRate secondDuration',
   carry:'entity parent attached layer member health complete',
   rider:'entity parent attached layer x y z w qx qy qz seconds rate duration foldTime foldRate foldDuration',
   control:'entity slot x y z forwardX forwardY forwardZ'
 }
-export const cargoProbes=['rider','control','flight']
-const extras=/^(carry|rider|control|prelude|flight)\|/
-export const ordinaryDropRows=rows=>rows.filter(r=>!extras.test(r.marker))
+const liftStages = ['carrierbody','carrierpoint','effect','effectbody','effectpoint']
+
+// The numeric sink selectors pass through the same damage helper as names.
+// Only the separate sink probe resolves their chain. A failed name lookup
+// here is never a root observation.
+function checkLift(job, rows) {
+  let next=100, previous=-1
+  for(let i=0;i<rows.length;i++){
+    const {tick,marker}=rows[i]
+    const [stage,serial,...values]=marker.split('|')
+    if(!liftStages.includes(stage))continue
+    assert(isLift(job.seed) && job.probe && job.carrierParents)
+    const take=(key,...args)=>{
+      const r=rows[++i]
+      assert.equal(r?.tick,tick)
+      const cells=r.marker.split('|')
+      assert.deepEqual(cells.slice(0,args.length+2),[key,serial,...args.map(String)])
+      assert.equal(cells.length,1+cargoFields[key].split(' ').length)
+      return cells.slice(2+args.length)
+    }
+    if(stage==='carrierbody'){
+      assert.equal(+tick,next++)
+      assert.equal(serial,'0')
+      assert.equal(values.length,7)
+      numeric(values)
+      for(const slot of [0,6,42,1,39])numeric(take('carrierpoint',slot))
+    }else{
+      assert.equal(stage,'effect')
+      assert.equal(values.length,3)
+      const [name,slot,scale]=values
+      assert(+tick>=job.at && Number.isSafeInteger(+serial) && +serial>previous)
+      previous=+serial
+      assert(name && +scale>0 && Number.isFinite(+scale))
+      const named=!/^\d+$/.test(name)
+      assert(named ? Number.isInteger(+slot) && +slot>=0 && +slot<job.carrierParents.length : slot==='-1')
+      const body=take('effectbody')
+      numeric(body.slice(0,7))
+      for(const t of [body.slice(7,10),body.slice(10)])if(!t.every(v=>v==='-'))numeric(t)
+      const route=[]
+      for(let n=+slot;n>=0;n=job.carrierParents[n])route.unshift(n)
+      for(const n of route)numeric(take('effectpoint',n))
+    }
+  }
+  if(isLift(job.seed) && job.probe)assert.equal(next,job.at+1)
+}
+
+export const cargoProbes=['rider','control','flight',...liftStages]
+const extras=new Set(['carry','prelude',...cargoProbes])
+export const ordinaryDropRows=rows=>rows.filter(r=>!extras.has(r.marker.split('|',1)[0]))
 
 const numeric=values=>assert(values.every(x=>x!==''&&Number.isFinite(+x)))
 function bool(value){
@@ -35,6 +87,7 @@ function observeClock(clocks,t,values){
 }
 
 function inspect(job,rows){
+  checkLift(job,rows)
   const carry=[],death={},fold={},scouts=new Set()
   let next=5,controls=0,deathReads=0,overlap=0,flightTick=5,flightReads=0
   for(let i=0;i<rows.length;i++){

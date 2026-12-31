@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { isLift, liftCounts } from './lift.mjs'
 import { table } from './tables.mjs'
 
 const spec=p=>table(new URL('../../spec/'+p+'.tsv',import.meta.url))
@@ -41,7 +42,14 @@ function carrierSelections(){
   })))
 }
 const losses=folds.map((_,i)=>i)
+function liftJobs(seed) {
+  return carriers('ura0104',liftCounts(seed)).map(row=>({
+    ...row,seed,id:row.id.replace('carrier-444-','lift-'+seed+'-')
+  }))
+}
 export const cargoFamilies={
+  carrierLift:liftJobs(604),
+  liftTimers:liftJobs(607),
   carrierSelection:carrierSelections(),
   carrierPilot:[...carriers('ura0104',[9,6]),...carriers('uea0104',[0,1])],
   carrierReverse:carriers('uea0104',losses.slice(2)),
@@ -117,6 +125,11 @@ export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
 export function carrierPlan(options,parents) {
   const {carrier,prelude,probe}=options
   assert(['ura0104','uea0104'].includes(carrier))
+  if(isLift(options.seed)){
+    assert.deepEqual(options,liftJobs(options.seed).find(r=>r.id===options.id))
+    const base=carrierPlan(carriers(carrier,[prelude])[+probe],parents)
+    return {...base,seed:options.seed,at:136}
+  }
   const selection=options.seed===584
   const expected=selection?carrierSelections().find(r=>r.id===options.id):carriers(carrier,[prelude])[+probe]
   assert.deepEqual(options,expected)

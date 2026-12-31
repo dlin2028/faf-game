@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { isLift } from './lift.mjs'
 import { waterScript } from './sink.mjs'
 import { cargoFamilies, cargoPlan, carrierPlan } from './cargo-water.mjs'
 
@@ -94,7 +95,7 @@ export function water(options) {
     assert.deepEqual(plan.parents,[-1,0,0,1,1,1,2,2,2,5,8,0,9,9,10,10,10])
     return {plan,script:waterScript(plan)}
   }
-  if((seed===444||seed===584)&&subject==='drop'&&id.startsWith('carrier-')){
+  if(subject==='drop'&&(isLift(seed)||(seed===444||seed===584)&&id.startsWith('carrier-'))){
     const plan=carrierPlan(options,parents)
     return {plan,script:waterScript(plan)}
   }

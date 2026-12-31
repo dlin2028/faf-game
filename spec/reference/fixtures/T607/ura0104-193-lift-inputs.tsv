@@ -1,0 +1,6 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_atakeoff.sca	19	6	3d75c28f	41214ffe c11d2296 3f423c1b 3f3b07ec be6be1d8 3f1cf005 3e45edd6	Lug19	sink	4bdc316756c2b5c9de3cfa9fcd1d358f98fbb4947489fd3f7cb15ef8cb5ceab2
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_atakeoff.sca	22	6	3d75c28f	c12286f2 c11d2296 3f423c1b 3f3b07ec be6be1d0 bf1cf009 be45edb9	Lug22	sink	e7d948aed1fd4457e5a41c0986ce08bca40dbb894102458040b230f64f157aca
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_atakeoff.sca	27	19	3d75c28f	b702da28 beef15e5 4117252a 3f441b7f 3f248db9 31acb715 b1cdd57f	Lug27	sink	78eb2e24b8b2a5efd34d92b5b021d099be8372e661c5b346f12652f95f7bf30f
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_atakeoff.sca	30	22	3d75c28f	b714bbe6 beef1581 4117252c 3f441b7c 3f248dbc 33c1c6f7 b3e6ef44	Lug30	sink	a5e7dcb4395095b47ff360a2a6915a5c833f4769d400edfcbbd777febfe4783f
+/units/ura0104/ura0104_lod0.scm	/units/ura0104/ura0104_atakeoff.sca	37	30	3d75c28f	b59850d9 3e3d5507 40ffc81c 3f7dcf55 3e05a8a6 00000000 00000000	Lug37	sink	cc17c432d34170d26c79fdba064b22c2b1695ebd96610ef5e5d9b1f6802005f9

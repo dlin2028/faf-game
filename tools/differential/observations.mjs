@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict'
+import { isLift } from './lift.mjs'
 import { cargoFields, cargoProbes, ordinaryDropRows } from './cargo-observations.mjs'
 import { dockFields, dockProbes } from './dock-observations.mjs'
 import { plantFields, plantProbes } from './plant-observations.mjs'
+import { mobileFields, mobileProbes } from './mobile-observations.mjs'
 import { ferryFields, ferryProbes } from './ferry-observations.mjs'
 import { diveFields, diveProbes } from './dive-observations.mjs'
 import { aimFields, aimProbes } from './aim-observations.mjs'
@@ -75,6 +77,7 @@ fields.sockets=socketFields
 fields.personal=personalFields
 fields.economy=economyFields
 fields.plant=plantFields
+fields.mobileBuilders=mobileFields
 fields.ferry=ferryFields
 fields.dive=diveFields
 fields.aim=aimFields
@@ -89,6 +92,7 @@ const probes = {
   personal:personalProbes,
   economy:economyProbes,
   plant:plantProbes,
+  mobileBuilders:mobileProbes,
   structure:structureProbes,
   plume:plumeProbes,
   unfoldFire:unfoldProbes,
@@ -422,12 +426,28 @@ export function describeProbe(job,rows) {
   if (job.kind==='service') return describeService(job,rows)
   if (job.kind==='shield') return describeShield(job,rows)
   const entity = job.subject==='drop'&&!job.carrierParents ? '2' : '1'
-  let sample,rider
+  let sample,rider,carrier,effect
   return i => {
     const row = rows[i]
     if (!row) return
     const [stage,key,value,...rest] = row.marker.split('|')
     if (!probes[job.kind].includes(stage)) return
+    if(isLift(job.seed)){
+      if(stage==='effect'){
+        effect={draw:+key,selector:value,namedSlot:rest[0]==='-1'?null:+rest[0],scale:rest[1]}
+        return {entity,input:effect}
+      }
+      if(stage==='carrierbody'||stage==='effectbody'){
+        const pose=[value,...rest]
+        carrier={...(stage==='effectbody'?effect:{}),body:pose.slice(0,7),clocks:pose.slice(7)}
+        return {entity,input:carrier}
+      }
+      if(stage==='carrierpoint'||stage==='effectpoint'){
+        const path=[]
+        for(let n=+value;n>=0;n=job.carrierParents[n])path.unshift(n)
+        return {entity,slot:+value,input:carrier,path}
+      }
+    }
     if(job.carried&&stage==='rider'){
       rider={parent:value,attached:rest[0],layer:rest[1],body:rest.slice(2,9),
         death:rest.slice(9,12),fold:rest.slice(12,15)}

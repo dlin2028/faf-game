@@ -4,6 +4,7 @@ import { join } from 'node:path'
 import { sha256 } from '../files.mjs'
 import { dock, dockFamilies } from './dock.mjs'
 import { plant, plantFamilies } from './plant.mjs'
+import { mobileBuilder, mobileFamilies } from './mobile-builders.mjs'
 import { ferry, ferryFamilies } from './ferry.mjs'
 import { dive, diveFamilies } from './dive.mjs'
 import { aim, aimFamilies } from './aim.mjs'
@@ -55,6 +56,8 @@ const generators = { plant, pods, dock, crash, walk, crossings, ride, works, ind
 const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
 families.passive=passiveCases
+generators.mobileBuilders=mobileBuilder
+Object.assign(families,mobileFamilies)
 generators.economy=economy
 families.economyStores=economyStores
 generators.defense=defense

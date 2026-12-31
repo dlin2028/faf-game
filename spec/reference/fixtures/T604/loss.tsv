@@ -1,0 +1,9 @@
+id	provider	kill	firstUnattachedRider	firstWaterRider	riderGone	lastCarrier	firstCarrierAbsent	draws	stages
+lift-604-ura0104-9-p	reference	136	137	159	367	365	366	51	161@StartSinking,161@SinkDestructionEffects,364@CreateWreckage
+lift-604-ura0104-9-p	sim118	136	137	159	367	365	366	51	161@StartSinking,161@SinkDestructionEffects,364@CreateWreckage
+lift-604-ura0104-6-p	reference	136	137	159	349	395	396	50	161@StartSinking,161@SinkDestructionEffects
+lift-604-ura0104-6-p	sim118	136	137	159	349	395	396	50	161@StartSinking,161@SinkDestructionEffects
+lift-604-ura0104-11-p	reference	136	137	159	335	373	374	50	161@StartSinking,161@SinkDestructionEffects
+lift-604-ura0104-11-p	sim118	136	137	159	335	417	418	51	161@StartSinking,161@SinkDestructionEffects
+lift-604-ura0104-0-p	reference	136	137	159	330	366	367	52	161@StartSinking,161@SinkDestructionEffects
+lift-604-ura0104-0-p	sim118	136	137	159	330	366	367	52	161@StartSinking,161@SinkDestructionEffects

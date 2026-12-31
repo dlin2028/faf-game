@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { isLift, liftEffects, liftOccupancy } from './lift.mjs'
 import { cargoHooks } from './cargo-water.mjs'
 
 const cases = {
@@ -19,7 +20,7 @@ export function sink({subject='drop',probe=false,field='flat'}={}) {
   return {plan,script:subject==='drop'?cargo(plan):scenario(plan)}
 }
 
-function observation({parents,carrierParents}) {
+function observation({parents,carrierParents,seed}) {
   return `${carrierParents?'\n    do\n    local unit=plane':''}
     local sequence=0
     local draw=0
@@ -101,7 +102,7 @@ function observation({parents,carrierParents}) {
     event('StartSinking')
     event('SeabedWatcher')
     event('CreateWreckage')
-    event('SinkDestructionEffects')${carrierParents?'\n    end':''}
+    event('SinkDestructionEffects')${isLift(seed)?'\n'+liftEffects+'    end':carrierParents?'\n    end':''}
 `
 }
 
@@ -222,7 +223,7 @@ local function run()
     local active=false${hooks}
 ${probe?observation(plan):''}
     while GetGameTick()<${cap-1} do
-        local t=GetGameTick()${before}
+        local t=GetGameTick()${before}${probe&&isLift(plan.seed)?'\n'+liftOccupancy:''}
         if t==10 then
             mark('load',id,plane:GetEntityId())
             IssueTransportLoad({unit},plane)

@@ -1,0 +1,9 @@
+id	tick	patched193	projectedXYZ	projectedForward	surfaceMinusY	side	xyzMatch	forwardMatch
+lift-604-ura0104-11-p	175	-	42de472f 413fdf8e 433cea9b	beefd9c8 bf5e7fce 3e226168	3c01c800	below	0	0
+lift-604-ura0104-11-p	175	23	42e04145 4142f8bd 433c055c	3eb9c54c 3f6e63e3 bd0da2e0	be3e2f40	above	1	0
+lift-604-ura0104-11-p	175	31	42de472f 413fdf8e 433cea9b	beefd9c9 bf5e7fce 3e226168	3c01c800	below	0	0
+lift-604-ura0104-11-p	175	23,31	42e04145 4142f8bd 433c055c	3eb9c54c 3f6e63e3 bd0da2c0	be3e2f40	above	1	0
+lift-604-ura0104-11-p	175	38	42de472f 413fdf8e 433cea9b	3f23d7e4 be8d4ff0 bf3792aa	3c01c800	below	0	0
+lift-604-ura0104-11-p	175	23,38	42e04145 4142f8bd 433c055c	bf317bcd 3de17e46 3f365242	be3e2f40	above	1	0
+lift-604-ura0104-11-p	175	31,38	42de472f 413fdf8e 433cea9b	3f23d7e6 be8d4ff0 bf3792aa	3c01c800	below	0	0
+lift-604-ura0104-11-p	175	23,31,38	42e04145 4142f8bd 433c055c	bf317bcb 3de17e45 3f365244	be3e2f40	above	1	1

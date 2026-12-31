@@ -1,0 +1,9 @@
+id	load	attach	seat	move	kill	killXYZ	cargoAtLoss	detachCallback	firstUnattachedRider	firstWaterRider	riderGone	takeoffRestart	takeoffHold	lastTakeoff	stages	timerTickDrawSlot	draws	riderReadings	riderPoints
+lift-604-ura0104-9-a	10	41	Attachpoint_Lrg_01	100	136	42e00000 41c77c0e 43195d14	1	-	-	-	367	-	-	-	-	-	0	0	0
+lift-604-ura0104-9-p	10	41	Attachpoint_Lrg_01	100	136	42e00000 41c77c0e 43195d14	1	-	137	159	367	102	148	365	161/StartSinking,161/SinkDestructionEffects,364/CreateWreckage	161/22/57,170/34/4,179/42/11,193/49/53	51	362	2534
+lift-604-ura0104-6-a	10	41	Attachpoint_Lrg_01	100	136	42e00000 41c77c0e 43195d14	1	-	-	-	349	-	-	-	-	-	0	0	0
+lift-604-ura0104-6-p	10	41	Attachpoint_Lrg_01	100	136	42e00000 41c77c0e 43195d14	1	-	137	159	349	102	148	395	161/StartSinking,161/SinkDestructionEffects	161/17/23,165/26/40,172/33/48,183/44/8	50	344	2408
+lift-604-ura0104-11-a	10	41	Attachpoint_Lrg_01	100	136	42e00000 41c77c0e 43195d14	1	-	-	-	335	-	-	-	-	-	0	0	0
+lift-604-ura0104-11-p	10	41	Attachpoint_Lrg_01	100	136	42e00000 41c77c0e 43195d14	1	-	137	159	335	102	148	373	161/StartSinking,161/SinkDestructionEffects	161/17/1,166/23/9,175/35/38,187/44/17	50	330	2310
+lift-604-ura0104-0-a	10	41	Attachpoint_Lrg_01	100	136	42e00000 41c77c0e 43195d14	1	-	-	-	330	-	-	-	-	-	0	0	0
+lift-604-ura0104-0-p	10	41	Attachpoint_Lrg_01	100	136	42e00000 41c77c0e 43195d14	1	-	137	159	330	102	148	366	161/StartSinking,161/SinkDestructionEffects	161/13/58,166/22/8,176/36/11,187/46/9	52	325	2275

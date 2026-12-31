@@ -1,0 +1,8 @@
+id	products	motion	rate	role	T06Land
+uea0001	ueb1101	RULEUMT_Air	5	pod	?
+uea0003	ueb1101	RULEUMT_Air	35	pod	?
+ura0001	urb1101	RULEUMT_Air	9.9999997473788e-05	bot	?
+ura0001o	urb1101	RULEUMT_Air	9.9999997473788e-05	unspawnable-bot	?
+ura0002o	urb1101	RULEUMT_Air	9.9999997473788e-05	unspawnable-bot	?
+ura0003o	urb1101	RULEUMT_Air	9.9999997473788e-05	unspawnable-bot	?
+zxa0001	uab1101,ueb1101,urb1101,xsb1101	RULEUMT_Air	0	zero-rate-helper	?

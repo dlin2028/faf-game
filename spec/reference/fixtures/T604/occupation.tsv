@@ -1,0 +1,17 @@
+id	kind	firstTick	lastTick	reference	sim118	unequal	firstUnequalTick
+lift-604-ura0104-9-p	rider	100	136	37	37	0	-
+lift-604-ura0104-9-p	control	100	136	259	259	0	-
+lift-604-ura0104-9-p	carrierpoint	100	136	185	185	70	102
+lift-604-ura0104-9-p	carrierbody	100	136	37	37	0	-
+lift-604-ura0104-6-p	rider	100	136	37	37	0	-
+lift-604-ura0104-6-p	control	100	136	259	259	0	-
+lift-604-ura0104-6-p	carrierpoint	100	136	185	185	70	102
+lift-604-ura0104-6-p	carrierbody	100	136	37	37	0	-
+lift-604-ura0104-11-p	rider	100	136	37	37	0	-
+lift-604-ura0104-11-p	control	100	136	259	259	0	-
+lift-604-ura0104-11-p	carrierpoint	100	136	185	185	70	102
+lift-604-ura0104-11-p	carrierbody	100	136	37	37	0	-
+lift-604-ura0104-0-p	rider	100	136	37	37	0	-
+lift-604-ura0104-0-p	control	100	136	259	259	0	-
+lift-604-ura0104-0-p	carrierpoint	100	136	185	185	70	102
+lift-604-ura0104-0-p	carrierbody	100	136	37	37	0	-

@@ -1,0 +1,13 @@
+id	tick	terminal	patched193	projectedXYZ	projectedForward	surfaceMinusY	side	xyzMatch	forwardMatch
+lift-607-ura0104-13-p	161	27	-	42e1fd0d 41508c2c 433c0e4b	3f78ac8d be6a327e bd833e30	bf846160	above	0	0
+lift-607-ura0104-13-p	161	27	19	42e0cf14 41413d62 433beebf	bf6a6d2a 3ec8e360 3db14c40	bd9eb100	above	1	0
+lift-607-ura0104-13-p	161	27	27	42e1fd0d 41508c2c 433c0e4b	3f78ac8b be6a329d bd833e30	bf846160	above	0	0
+lift-607-ura0104-13-p	161	27	19,27	42e0cf14 41413d62 433beebf	bf6a6d25 3ec8e36e 3db14c50	bd9eb100	above	1	1
+lift-607-ura0104-4-p	169	37	-	42df3857 4150185a 433c608d	bf5f9d6c bed78cdc 3e7a56ac	bf80c2d0	above	0	0
+lift-607-ura0104-4-p	169	37	22	42e1e498 4143ece9 433bc7d6	3f4c6284 3f11ec49 be46c448	be7b3a40	above	1	0
+lift-607-ura0104-4-p	169	37	30	42df3857 4150185a 433c608d	bf5f9d6c bed78cdc 3e7a56b0	bf80c2d0	above	0	0
+lift-607-ura0104-4-p	169	37	22,30	42e1e498 4143ece9 433bc7d6	3f4c6284 3f11ec49 be46c448	be7b3a40	above	1	0
+lift-607-ura0104-4-p	169	37	37	42df3857 4150185a 433c608d	3f009f7b bf4eeaff be9d3018	bf80c2d0	above	0	0
+lift-607-ura0104-4-p	169	37	22,37	42e1e498 4143ece9 433bc7d6	bf2228f8 3f326f68 3eac0ed4	be7b3a40	above	1	0
+lift-607-ura0104-4-p	169	37	30,37	42df3857 4150185a 433c608d	3f009f7b bf4eeaff be9d3014	bf80c2d0	above	0	0
+lift-607-ura0104-4-p	169	37	22,30,37	42e1e498 4143ece9 433bc7d6	bf2228f6 3f326f68 3eac0ed8	be7b3a40	above	1	1

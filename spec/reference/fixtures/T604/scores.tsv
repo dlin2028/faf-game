@@ -1,0 +1,9 @@
+id	cap	live	markerMatch	strict	refStates	sim118States	differentStates	firstStates	tailStates	refChecks	sim118Checks	differentChecks	firstChecks	tailChecks	refViews	sim118Views	differentViews	firstViews	tailViews	refEntries	sim118Entries	differentEntries	firstEntries	tailEntries	refMarkers	sim118Markers	differentMarkers	firstMarkerTick
+lift-604-ura0104-9-a	500	1	1	0	501	501	0	-	0	11	11	0	-	0	501	501	0	-	1	5571	5571	0	-	2	19	19	0	-
+lift-604-ura0104-9-p	500	1	0	0	501	501	0	-	0	11	11	0	-	0	501	501	0	-	1	5571	5571	0	-	2	3653	3653	84	102
+lift-604-ura0104-6-a	500	1	1	0	501	501	0	-	0	11	11	0	-	0	501	501	0	-	8	5311	5311	0	-	16	16	16	0	-
+lift-604-ura0104-6-p	500	1	0	0	501	501	0	-	0	11	11	0	-	0	501	501	0	-	7	5311	5311	0	-	14	3525	3525	79	102
+lift-604-ura0104-11-a	500	0	1	0	501	501	239	179	0	11	11	5	200	0	501	501	239	179	9	5716	5804	380	179	18	21	21	0	-
+lift-604-ura0104-11-p	500	0	0	0	501	501	239	179	0	11	11	5	200	0	501	501	239	179	8	5716	5804	380	179	16	3399	3440	1630	102
+lift-604-ura0104-0-a	500	1	1	0	501	501	0	-	0	11	11	0	-	0	501	501	0	-	6	4507	4507	0	-	12	10	10	0	-
+lift-604-ura0104-0-p	500	1	0	0	501	501	0	-	0	11	11	0	-	0	501	501	0	-	6	4507	4507	0	-	12	3342	3342	80	102

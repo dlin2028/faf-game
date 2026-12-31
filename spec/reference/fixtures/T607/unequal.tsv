@@ -1,0 +1,7 @@
+profile	id	stage	rows	different
+base	lift-607-ura0104-13-p	read	6	1
+base	lift-607-ura0104-13-p	point	18	2
+base	lift-607-ura0104-4-p	read	6	1
+base	lift-607-ura0104-4-p	point	14	3
+parent	lift-607-ura0104-13-p	point	18	1
+parent	lift-607-ura0104-4-p	point	14	1

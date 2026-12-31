@@ -18,6 +18,7 @@ import { activateIndustry } from './industry-observations.mjs'
 import { activateEngineers, engineerSummary } from './service-observations.mjs'
 import { activatePods } from './pod-observations.mjs'
 import { activatePlant } from './plant-observations.mjs'
+import { activateMobile, mobileSummary } from './mobile-observations.mjs'
 import { activateStructure, structureSummary } from './structure-observations.mjs'
 import { activatePlume, plumeSummary } from './plume-observations.mjs'
 import { activateUnfold } from './unfold-observations.mjs'
@@ -76,6 +77,8 @@ export function activation(row,neutral=false) {
     if (!job.probe || neutral) activateEconomy(job,events,add)
   } else if (job.kind==='plant') {
     if (!job.probe || neutral) activatePlant(job,events,add)
+  } else if (job.kind==='mobileBuilders') {
+    if (!job.probe || neutral) activateMobile(job,events,add)
   } else if (job.kind==='structure') {
     if (job.probe&&neutral) activateStructure(job,events,add)
   } else if (job.kind==='plume') {
@@ -328,7 +331,7 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
@@ -385,6 +388,8 @@ export function report(batch) {
   if(rearTurret)summary.rearTurret=rearTurret
   const charge=chargeSummary(trials,pairs)
   if(charge)summary.charge=charge
+  const mobile=mobileSummary(trials,pairs)
+  if(mobile)summary.mobileBuilders=mobile
   const engineers=engineerSummary(trials,pairs)
   if(engineers){
     const {actors,...counts}=engineers

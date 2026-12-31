@@ -1,0 +1,9 @@
+id	role	states	checks	views	entries	commonMarkers	tailStates	tailChecks	tailViews	tailEntries
+lift-604-ura0104-9	ref	501	11	501	5571	19	4	0	4	8
+lift-604-ura0104-6	ref	501	11	501	5311	16	0	0	1	2
+lift-604-ura0104-11	ref	501	11	501	5716	21	7	0	7	16
+lift-604-ura0104-0	ref	501	11	501	4507	10	5	0	6	12
+lift-604-ura0104-9	candidate	501	11	501	5571	19	4	0	4	8
+lift-604-ura0104-6	candidate	501	11	501	5311	16	0	0	0	0
+lift-604-ura0104-11	candidate	501	11	501	5804	21	7	0	10	20
+lift-604-ura0104-0	candidate	501	11	501	4507	10	5	0	6	12

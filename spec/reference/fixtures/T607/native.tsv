@@ -1,0 +1,5 @@
+id	writerStates	readerStates	unequalWriterStates	writerChecks	readerChecks	unequalWriterChecks	stored	sim119Mismatches	writerWarnings	readerWarnings	sim119Warnings	writerMarkers	readerMarkers	stoppedBy	sim119Outcomes
+lift-607-ura0104-13-a	501	513	0	11	11	0	11	0	1	1	1	23	23	--stop-beat	0
+lift-607-ura0104-13-p	501	516	0	11	11	0	11	0	1	1	1	3336	3336	--stop-beat	0
+lift-607-ura0104-4-a	501	516	0	11	11	0	11	0	1	1	1	14	14	--stop-beat	0
+lift-607-ura0104-4-p	501	517	0	11	11	0	11	0	1	1	1	3773	3773	--stop-beat	0
