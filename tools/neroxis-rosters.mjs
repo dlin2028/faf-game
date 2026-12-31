@@ -6,7 +6,7 @@ import { runHeadlessReader, runHeadlessWriter, stage } from './headless-match.mj
 import { matchPlan } from './match.mjs'
 import { generatedPlan } from './neroxis-ai.mjs'
 import { generatedName, six, eight } from './neroxis-field.mjs'
-import { libraryPin, verifyLibrary, eightPin, verifyEight } from './neroxis-library.mjs'
+import { libraryPin, verifyLibrary, eightPin, verifyEight, neroxis114, verify114 } from './neroxis-library.mjs'
 import { neroxis112, verifyPlayer } from './neroxis-player.mjs'
 import { inputList, mountFile } from './runtime.mjs'
 import { notices } from './trial.mjs'
@@ -83,7 +83,8 @@ function snapshot(writer) {
 export async function runRoster(root,dir,variant,review=false) {
   const data = readFileSync(checkedFile(root,'manifest.json'))
   const manifestSha256 = sha256(data)
-  const verify = manifestSha256 === eightPin ? () => verifyEight(root)
+  const verify = manifestSha256 === neroxis114 ? () => verify114(root)
+    : manifestSha256 === eightPin ? () => verifyEight(root)
     : manifestSha256 === libraryPin ? () => verifyLibrary(root) : () => verifyPlayer(root,neroxis112)
   verify()
   const manifest = JSON.parse(data)
@@ -120,6 +121,6 @@ export async function runRoster(root,dir,variant,review=false) {
 if (import.meta.main) {
   const [root,dir,variant,mode,...extra] = process.argv.slice(2)
   assert(root && dir && variant && !extra.length && (!mode || mode==='--review'),
-    'Use <sim-112 Neroxis installation> <run directory> <default|norush|' + Object.keys(games).join('|') + '> [--review]')
+    'Use <Neroxis installation> <run directory> <default|norush|' + Object.keys(games).join('|') + '> [--review]')
   await runRoster(resolve(root),resolve(dir),variant,mode==='--review')
 }

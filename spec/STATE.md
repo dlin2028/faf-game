@@ -43,6 +43,9 @@ All four reads per game match through shutdown, including the
 extra check at 16,900. The two boulders with different root rotations
 have identical observed reclaim histories. Both providers report
 the same 11 and 16 script faults.
+The [sim-114 Player](reference/fixtures/T552/README.md) changes
+six models. Its relocated specification build matches all 6,624
+shared files on the three fields.
 [Java replay intake](changes/2026-12-31-java-replay.md)
 accepts explicit null for legacy compression. Ordinary service
 play, automatic delivery and full standalone coverage remain open.

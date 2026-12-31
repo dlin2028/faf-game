@@ -18,6 +18,7 @@ const desktopPlayer = '05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7
 const hostPlayer = '1a8bdb90eff79c46720794c6491de7bd649ed0bdf2dd76eec65ca8f5315f1e34'
 const base112 = '9119213b7e00b4e11be017fa13db9e051b96e73e14894b2455162d29798ea8b4'
 export const base113 = '29b79698d2d565193b94a16660ed9e12917510c3340651e8be74150e8cf7b1a6'
+export const base114 = '63c8109f91e9b61eec0f06379ff4eaa72f8c203d948d3d27a6ff9974e260e054'
 export const neroxis112 = 'bc4e8fc9fb2480a20e3c0bb8f2b718324efa7574b2ae5983db5a0d95862168af'
 const measured = new URL('../spec/reference/fixtures/T525/markers.tsv', import.meta.url)
 const { version, files } = fieldRecipe(fieldName)
@@ -189,13 +190,16 @@ export function install112(output, base, fields) {
   return verifyPlayer(output,neroxis112)
 }
 
-// T547 extends this in-memory plan before sorting and pinning the final catalog.
-export function plateau113Plan(base) {
-  const { manifest, updates } = addDesktop(fieldPlan(base, base113))
+// The three-field installer extends this plan before pinning the final catalog.
+export function plateauPlan(base, pin) {
+  assert(pin === base113 || pin === base114, 'Unsupported three-field base')
+  const { manifest, updates } = addDesktop(fieldPlan(base, pin))
   const { path, image } = hostImage(manifest)
   updates.set(path,image)
   return { manifest, updates }
 }
+
+export const plateau113Plan = base => plateauPlan(base, base113)
 
 function writePlayer(output,base,fields,plan) {
   const folder = join(fields, fieldName)

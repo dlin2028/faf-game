@@ -5,6 +5,11 @@ export const syrtisPins = Object.freeze({
   independent: '69181eab65511c35a35ab091d0a0d7448773ad0083cbc18317b8b8603ab52db4',
 })
 
+export const syrtis114Pins = Object.freeze({
+  player: '770511f5e07204a2df14ad20bfd4d9b490c0e1b7c3b7d1214d9f27287ef6fe3f',
+  independent: 'afd5536e0fb91d785558325f51f9e94c66833fcca16c576f6ca20c1a1b953766',
+})
+
 export const generatedName = fieldName
 export const generatedTerrain = '/maps/' + generatedName + '/' + generatedName + '.scmap'
 export const generatedScenario = generatedTerrain.slice(0,-6) + '_scenario.lua'

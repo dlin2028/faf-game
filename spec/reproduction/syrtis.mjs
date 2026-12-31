@@ -1,5 +1,3 @@
-// T534. Extend the Independent sim-108 installation using only the T525
-// field output and the specification's drawing programs and DDS encoder.
 import assert from 'node:assert/strict'
 import { hash } from 'node:crypto'
 import {
@@ -8,26 +6,46 @@ import {
 } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { neroxisSurfaces } from '../paint/neroxis/index.mjs'
+import { hostSurfaces } from '../paint/neroxis/host.mjs'
 import { guestScorch, playerSurfaces } from '../paint/neroxis/player.mjs'
 import { encodeDDS, Raster } from '../paint/reproduction/reproduce.mjs'
 import { catalog as desktop, physical, pinned, separate, verify } from './desktop.mjs'
 
 const spec = dirname(import.meta.dirname)
-const revision = 'reproduction-sim-108-syrtis'
-const mapFile = 'reference/fixtures/T525/map.json'
-const manifestHash = '69181eab65511c35a35ab091d0a0d7448773ad0083cbc18317b8b8603ab52db4'
 const serialize = value => JSON.stringify(value, null, 2) + '\n'
 const digest = data => hash('sha256', data)
+const plateau = {
+  file: 'reference/fixtures/T525/map.json', title: 'Syrtis Plateau',
+  pin: '5c7e11de9c2f80cd5436e832df281aca1fb1418ca001f30a425e7086a8034fc9',
+}
+const six = {
+  file: 'reference/fixtures/T538/map.json', title: 'Syrtis Six',
+  pin: 'ddb34657f51bd7d1cdf2fc9fa4ba4fb675a74fe16476c3ea30bcd5ba1e449b57',
+}
+const eight = {
+  file: 'reference/fixtures/T547/map.json', title: 'Syrtis Eight',
+  pin: '2e519297e447382d6667375f2e24c8fd2beca244795d36eb593c37040f636c50',
+}
+const original = {
+  edition: 'sim-108', fields: [plateau], images: 41, imageBytes: 21741940,
+  manifestHash: '69181eab65511c35a35ab091d0a0d7448773ad0083cbc18317b8b8603ab52db4',
+}
+const library = {
+  edition: 'sim-114', fields: [plateau, six, eight], images: 42, imageBytes: 22528500,
+  manifestHash: 'afd5536e0fb91d785558325f51f9e94c66833fcca16c576f6ca20c1a1b953766',
+}
 
-function field() {
-  return JSON.parse(pinned(mapFile, '5c7e11de9c2f80cd5436e832df281aca1fb1418ca001f30a425e7086a8034fc9'))
+function field({file, pin}) {
+  return JSON.parse(pinned(file, pin))
 }
 
 // Validate exact directory listings as well as file identities. Opening a
 // known path alone would accept case aliases on Windows and miss extra data.
-export function readField(directory) {
+export const readField = directory => readMap(directory, plateau)
+
+function readMap(directory, descriptor) {
   const root = physical(directory)
-  const { mapName, files } = field()
+  const { mapName, files } = field(descriptor)
   const expected = new Map(files.map(file => [mapName + '/' + file.path, file]))
   const directories = new Set([mapName, mapName + '/env', mapName + '/env/decals'])
   const data = new Map()
@@ -52,60 +70,83 @@ export function readField(directory) {
   return data
 }
 
-function paint() {
+function paint(profile) {
   const rows = [
     ...neroxisSurfaces(encodeDDS),
     ...playerSurfaces(encodeDDS, Raster),
     ...guestScorch(encodeDDS, Raster),
   ]
+  if (profile === library) rows.push(...hostSurfaces(encodeDDS, Raster))
   const images = new Map(rows.map(([path, bytes]) => ['content' + path, bytes]))
-  assert.equal(rows.length, 41)
-  assert.equal(images.size, 41)
-  assert.equal(rows.reduce((sum, [, bytes]) => sum + bytes.length, 0), 21741940)
+  assert.equal(rows.length, profile.images)
+  assert.equal(images.size, profile.images)
+  assert.equal(rows.reduce((sum, [, bytes]) => sum + bytes.length, 0), profile.imageBytes)
   return images
 }
 
-function extend(base, images) {
-  const { mapName: id, parameters, files: map } = field()
-  const folder = '/maps/' + id + '/'
+function extend(profile, base, images) {
+  const revision = 'reproduction-' + profile.edition + '-syrtis'
   const files = base.files.slice()
+  const scenarios = base.scenarios.slice()
   function add(path, bytes, sha256, reference) {
     files.push({ path, bytes, sha256, source: 'reproduction', reference, revision })
   }
-  for (const { path, bytes, sha256 } of map) add('content' + folder + path, bytes, sha256, 'spec/' + mapFile)
+  for (const row of profile.fields) {
+    const { mapName: id, parameters, files: map } = field(row)
+    const folder = '/maps/' + id + '/'
+    for (const { path, bytes, sha256 } of map) add('content' + folder + path, bytes, sha256, 'spec/' + row.file)
+    scenarios.push({
+      id, title: row.title, scenarioFile: folder + id + '_scenario.lua', slots: parameters.spawnCount,
+    })
+  }
   for (const [path, data] of images) add(path, data.length, digest(data), 'spec/paint/neroxis')
   files.sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
-  assert.equal(files.length, 6609)
+  assert.equal(files.length, 6561 + profile.fields.length * 7 + profile.images)
   assert.equal(new Set(files.map(f => f.path.toLowerCase())).size, files.length)
-  const scenario = {
-    id, title: 'Syrtis Plateau', scenarioFile: folder + id + '_scenario.lua', slots: parameters.spawnCount,
-  }
-  const manifest = { ...base, revision, scenarios: [...base.scenarios, scenario], files }
-  assert.equal(digest(serialize(manifest)), manifestHash, 'Wrong Syrtis installation manifest')
+  const manifest = { ...base, revision, scenarios, files }
+  assert.equal(digest(serialize(manifest)), profile.manifestHash, 'Wrong Syrtis installation manifest')
   return manifest
 }
 
 export function catalog() {
-  return extend(desktop('sim-108'), paint())
+  return extend(original, desktop(original.edition), paint(original))
 }
 
-export function check(directory) {
+export function libraryCatalog() {
+  return extend(library, desktop(library.edition), paint(library))
+}
+
+function checkProfile(profile, directory) {
   const root = physical(directory)
   const bytes = readFileSync(physical(join(root, 'manifest.json'), 'file'))
-  assert.equal(digest(bytes), manifestHash, 'Wrong Syrtis installation manifest')
+  assert.equal(digest(bytes), profile.manifestHash, 'Wrong Syrtis installation manifest')
   return verify(JSON.parse(bytes), root, false)
 }
 
+export const check = directory => checkProfile(original, directory)
+export const checkThree = directory => checkProfile(library, directory)
+
 export function install(independent, fields, output) {
+  return build(original, independent, [fields], output)
+}
+
+export function installThree(independent, first, second, third, output) {
+  return build(library, independent, [first, second, third], output)
+}
+
+function build(profile, independent, roots, output) {
   const source = physical(independent)
-  const maps = physical(fields)
+  const maps = roots.map(path => physical(path))
   const target = physical(output, 'new')
-  separate(spec, source, maps, target)
-  const base = desktop('sim-108')
+  separate(spec, source, ...maps, target)
+  const base = desktop(profile.edition)
   verify(base, source, false)
-  const data = readField(maps)
-  const images = paint()
-  const manifest = extend(base, images)
+  const data = new Map()
+  for (const [i, root] of maps.entries()) {
+    for (const [path, bytes] of readMap(root, profile.fields[i])) data.set(path, bytes)
+  }
+  const images = paint(profile)
+  const manifest = extend(profile, base, images)
   using stage = mkdtempDisposableSync(join(dirname(target), '.syrtis-'))
   const tree = join(stage.path, 'tree')
   mkdirSync(tree)
@@ -122,7 +163,7 @@ export function install(independent, fields, output) {
     else copyFileSync(join(source, path), file, constants.COPYFILE_EXCL)
   }
   writeFileSync(join(tree, 'manifest.json'), serialize(manifest), { flag: 'wx' })
-  const result = check(tree)
+  const result = checkProfile(profile, tree)
   for (let attempt = 0; ; ++attempt) {
     physical(target, 'new')
     try {
@@ -139,9 +180,14 @@ export function install(independent, fields, output) {
 if (import.meta.main) {
   try {
     const [mode, ...args] = process.argv.slice(2)
-    assert((mode === 'install' && args.length === 3) || (mode === 'check' && args.length === 1),
-      'Usage: node syrtis.mjs install INDEPENDENT FIELDS NEW_FOLDER | check FOLDER')
-    process.stdout.write(serialize(mode === 'install' ? install(...args) : check(...args)))
+    const commands = new Map([
+      ['install', install], ['install-three', installThree],
+      ['check', check], ['check-three', checkThree],
+    ])
+    const run = commands.get(mode)
+    assert(run && run.length === args.length,
+      'Expected install INDEPENDENT PLATEAU OUTPUT, install-three INDEPENDENT PLATEAU SIX EIGHT OUTPUT or check[-three] FOLDER')
+    process.stdout.write(serialize(run(...args)))
   } catch (error) {
     console.error(error.message)
     process.exitCode = 1
