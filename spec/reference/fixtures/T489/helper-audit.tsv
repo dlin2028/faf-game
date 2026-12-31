@@ -1,0 +1,15 @@
+case	poses	pointPairs	pointDifferences	firstDifference	firstBodyRootXYZDiff	firstHelperParentXYZDiff
+industry-mobile-uas0303-still-p	244	244	0	-	-	5
+industry-mobile-uel0401-still-p	244	244	0	-	-	5
+industry-mobile-uas0303-move-p	394	394	0	-	-	5
+industry-mobile-uel0401-move-p	394	394	0	-	-	5
+industry-mobile-uaa0310-still-p	244	244	0	-	-	5
+industry-mobile-uas0401-still-p	244	244	0	-	-	5
+industry-mobile-ues0401-still-p	244	244	0	-	-	5
+industry-mobile-urs0303-still-p	244	244	0	-	-	5
+industry-mobile-xss0303-still-p	244	244	0	-	-	5
+industry-mobile-uaa0310-move-p	394	394	0	-	-	5
+industry-mobile-uas0401-move-p	394	394	0	-	-	5
+industry-mobile-ues0401-move-p	394	394	0	-	-	5
+industry-mobile-urs0303-move-p	394	394	0	-	-	5
+industry-mobile-xss0303-move-p	394	394	0	-	-	5

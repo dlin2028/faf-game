@@ -1,0 +1,15 @@
+block	source	target	neutral	tail	census	anchor	sockets	positions	orders	birth	attached	work	done	stored	released	hold	clip	outcomes
+mobileStill-pilot	uas0303	uaa0101	true	entries,views	uas0303,uas0303ef,uaa0101	2	488	1	factory	13	14	15	31	31	-	-	-	-,-
+mobileStill-pilot	uel0401	uel0101	true	state,entries,views	uel0401,uel0401ef,uel0101	2	488	1	factory	13	14	15	19	-	64	-	ready	-,-
+mobileMove-pilot	uas0303	uaa0204	true	entries,views	uas0303,uas0303ef,uaa0204	2	788	231	move,factory,pause,resume	13	14	15	163	163	-	31-45/0.12000000476837158	-	-,-
+mobileMove-pilot	uel0401	uel0203	true	state,entries,views	uel0401,uel0401ef,uel0203	2	788	384	move,factory,pause,resume	13	14	15	135	-	157	31-45/0.1521126925945282	ready	-,-
+mobileStill-other	uaa0310	uaa0101	true	state,entries,views	uaa0310,uaa0310ef,uaa0101	2	488	185	factory	13	14	15	26	26	-	-	-	-,-
+mobileStill-other	uas0401	ual0105	true	state,entries,views	uas0401,uas0401ef,ual0105	2	488	1	factory	13	14	15	26	-	27	-	-	-,-
+mobileStill-other	ues0401	uea0101	true	state,entries,views	ues0401,ues0401ef,uea0101	2	488	1	factory	13	14	15	26	26	-	-	-	-,-
+mobileStill-other	urs0303	ura0101	true	state,entries,views	urs0303,urs0303ef,ura0101	2	488	1	factory	13	14	15	31	31	-	-	-	-,-
+mobileStill-other	xss0303	xsa0101	true	entries,views	xss0303,xss0303ef,xsa0101	2	488	1	factory	13	14	15	31	31	-	-	-	-,-
+mobileMove-other	uaa0310	uaa0204	true	entries,views	uaa0310,uaa0310ef,uaa0204	2	788	300	move,factory,pause,resume	13	14	15	118	118	-	31-45/0.17999999225139618	-	-,-
+mobileMove-other	uas0401	ual0309	true	state,entries,views	uas0401,uas0401ef,ual0309	2	788	273	move,factory,pause,resume	13	14	15	99	-	100	31-45/0.23076920211315155	-	-,-
+mobileMove-other	ues0401	uea0204	true	state,entries,views	ues0401,ues0401ef,uea0204	2	788	224	move,factory,pause,resume	13	14	15	118	118	-	31-45/0.17999999225139618	-	-,-
+mobileMove-other	urs0303	ura0204	true	state,entries,views	urs0303,urs0303ef,ura0204	2	788	231	move,factory,pause,resume	13	14	15	163	163	-	31-45/0.12000000476837158	-	-,-
+mobileMove-other	xss0303	xsa0204	true	entries,views	xss0303,xss0303ef,xsa0204	2	788	231	move,factory,pause,resume	13	14	15	163	163	-	31-45/0.12000000476837158	-	-,-

@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { sha256 } from '../files.mjs'
-import { planIndustry, planUpgrades, planYards, slotCounts } from './industry-plan.mjs'
+import { planIndustry, planMobileFactories, planUpgrades, planYards, slotCounts } from './industry-plan.mjs'
+import { mobileFactory } from './mobile-factory.mjs'
 
 const {batches}=planIndustry()
 const yards=planYards()
 const upgrades=planUpgrades()
+const mobile=planMobileFactories()
 const pilot=new Set(['flat-1','beach-1','held'])
 const pairs=groups=>groups.flatMap(({batch,field})=>[false,true].map(probe=>({
   id:'industry-'+batch+'-'+(probe?'p':'a'),kind:'industry',batch,field,probe,
@@ -23,16 +25,21 @@ export const industryFamilies={
   industrySingle:batches[0].routes.flatMap(r=>isolate(batches[0],r.source,true)),
   industryYards:pairs(yards),
   industryUpgrades:pairs(upgrades),
+  mobileStill:pairs(mobile.filter(r=>!r.moving)),
+  mobileMove:pairs(mobile.filter(r=>r.moving)),
 }
 
 export function reduceIndustry({job},source){
   const {plan,script}=industry(job)
   assert.deepEqual(job,{id:job.id,...plan,digest:sha256(script)},'stale industry feedback')
+  assert(!job.mobile,'mobile factory case already has one site')
   assert(job.sites.some(s=>s.source===source),'select a source in the prior job')
   return isolate(job,source,false)
 }
 
 export function industry({batch,field,probe,only,short}) {
+  const site=mobile.find(g=>g.batch===batch)
+  if(site)return mobileFactory(site,{field,probe,only,short})
   const group=[...batches,...yards,...upgrades].find(g=>g.batch===batch)
   assert(group && group.field===field && typeof probe==='boolean','unknown industry plan')
   const {routes,held=false,hqs=0}=group

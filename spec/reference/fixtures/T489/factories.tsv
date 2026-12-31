@@ -1,0 +1,8 @@
+parent	product	buildRate	mass	energy	work	factoryName	factorySlot	buildName	buildSlot	productSlot	storageSlots	parentSizeY
+uaa0310	uaa0101	180	40	580	200	Attachpoint02	14	Attachpoint01	15	-2	150	3
+uas0303	uaa0101	120	40	580	200	ExternalFactoryPoint	14	Attachpoint02	11	0	60	2.9
+uas0401	ual0105	225	52	260	260	ExternalFactoryPoint	26	Attachpoint01	15	-2	0	4.3
+uel0401	uel0101	135	12	80	60	ExternalFactoryPoint	65	Build_Attachpoint	76	-2	0	1.4
+ues0401	uea0101	180	40	580	200	ExternalFactoryPoint	43	Attachpoint08	32	0	150	2.07
+urs0303	ura0101	120	40	580	200	ExternalFactoryPoint	19	Launchpoint	14	0	50	1.7
+xss0303	xsa0101	120	40	580	200	ExternalFactoryPoint	16	Attachpoint02	8	0	60	2.3

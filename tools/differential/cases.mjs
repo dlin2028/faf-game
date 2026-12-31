@@ -19,6 +19,8 @@ import { enhancement, enhancementCases } from './enhancement.mjs'
 import { ride, rideCases } from './ride.mjs'
 import { works, worksCases } from './works.mjs'
 import { industry, industryFamilies } from './industry.mjs'
+import { economy, economyStores } from './economy.mjs'
+import { personal, personalShields } from './personal.mjs'
 import { barrier, barrierFamilies } from './barrier.mjs'
 import { arms, armsCases } from './arms.mjs'
 import { airTargets, airUpgrade, airReturn } from './air-targets.mjs'
@@ -48,6 +50,10 @@ const generators = { plant, pods, dock, crash, walk, crossings, ride, works, ind
 const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:crashCases, crashPilot:crashCases.slice(0,2), crashRest:crashCases.slice(2), airUpgrade, airReturn, crossings:crossingCases, beach:beachCases, arms:armsCases, sink:sinkCases, shield:shieldCases, power:powerCases, service:serviceCases, injury:injuryCases, fire:fireCases, enhancement:enhancementCases, sonar:sonarCases, sensors:sensorCases, ...waterFamilies, ...industryFamilies, ...barrierFamilies }
 
 families.passive=passiveCases
+generators.economy=economy
+families.economyStores=economyStores
+generators.personal=personal
+families.personalShields=personalShields
 generators.structure=structure
 families.structure=structureCases
 generators.plume=plume

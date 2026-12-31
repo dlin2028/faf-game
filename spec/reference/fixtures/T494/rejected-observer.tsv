@@ -1,0 +1,3 @@
+id	role	cap	scriptSHA256	recordingSHA256	lastTick	lastMark	actor	lookup	failedSelector	legalRange	endPresent
+personal-494-ual0001-retry-p	writer	1600	828d65f841cebcec0d01bf66cc57c17adc49814b8659809b5872b0b57d010e38	f837804c76ab80a7022d70547f18937481a8d2e337bba262bdd35f46aa7929ed	5	pose	ual0001	GetPositionXYZ	-1	0..23	no
+personal-494-ual0001-retry-p	reader	1600	828d65f841cebcec0d01bf66cc57c17adc49814b8659809b5872b0b57d010e38	f837804c76ab80a7022d70547f18937481a8d2e337bba262bdd35f46aa7929ed	5	pose	ual0001	GetPositionXYZ	-1	0..23	no

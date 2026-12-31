@@ -195,8 +195,56 @@ export function planUpgrades(rows=table('reference/fixtures/T477/operations')) {
   return groups
 }
 
+export function planMobileFactories() {
+  const controls=Map.groupBy(table('v2/attachments/controls'),r=>r.key)
+  const inherited=Map.groupBy(t306('build-options').filter(r=>r.evidence==='extra'),r=>r.id)
+  const choices={
+    uaa0310:['uaa0101','uaa0204',14,15],
+    uas0303:['uaa0101','uaa0204',14,11],
+    uas0401:['ual0105','ual0309',26,15],
+    uel0401:['uel0101','uel0203',65,76],
+    ues0401:['uea0101','uea0204',43,32],
+    urs0303:['ura0101','ura0204',19,14],
+    xss0303:['xsa0101','xsa0204',16,8],
+  }
+  const helpers=[...caps.values()].filter(r=>r.variant==='external')
+  assert.deepEqual(helpers.map(h=>h.base).sort(),Object.keys(choices).sort())
+  return helpers.flatMap(({id:helper,base:source,buildRate})=>{
+    const base=caps.get(source)
+    assert.equal(helper,source+'ef')
+    assert(base.categories.split(',').includes('EXTERNALFACTORY'))
+    assert(base.commands.split(',').includes('RULEUCC_Move'))
+    assert.equal(buildRate,base.buildRate)
+    assert.deepEqual(inherited.get(helper).map(r=>r.buildId).sort(),builds.get(source).map(r=>r.buildId).sort())
+    const [small,large,a,b]=choices[source]
+    const layer=base.motion==='RULEUMT_Air'?'Air':base.layer
+    assert(['Water','Land','Air'].includes(layer))
+    const points=controls.get(source)
+    const sockets=[a,b].map(slot=>{
+      const point=points[slot],route=[]
+      assert.equal(+point.slot,slot)
+      assert.match(point.selector,/^[A-Za-z][A-Za-z0-9_]+$/)
+      for(let i=slot;i>=0;i=+points[i].parent){
+        assert(+points[i].parent<i)
+        route.unshift(i)
+      }
+      assert.equal(route[0],0)
+      return {name:point.selector,slot,route}
+    })
+    return [false,true].map(moving=>{
+      const target=moving?large:small
+      assert(builds.get(source).some(r=>r.buildId===target))
+      const ticks=Math.ceil(10*cost.get(target)/Number(buildRate))
+      assert(ticks>0 && ticks<=150)
+      const field=layer==='Water'?'beach':'flat'
+      return {source,helper,target,layer,field,moving,sockets,ticks,
+        batch:'mobile-'+source+(moving?'-move':'-still')}
+    })
+  })
+}
+
 export function slotCounts(sites) {
-  return Object.fromEntries(sites.flatMap(s=>[s.source,s.target]).map(id=>{
+  return Object.fromEntries(sites.flatMap(s=>s.helper?[s.source,s.helper,'zxa0003',s.target]:[s.source,s.target]).map(id=>{
     const n=+roster.get(id)?.count
     assert(Number.isInteger(n) && n>0,id)
     return [id,n]

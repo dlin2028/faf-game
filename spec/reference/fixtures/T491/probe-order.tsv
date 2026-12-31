@@ -1,0 +1,10 @@
+id	slot	exact	ifPriorBeforeDebit	ifCurrentBeforeDebit	ifInitialPoseUsedTick5Ratio	earliestPrior	earliestCurrent	earliestInitial
+uab1105	1	194	8	1	91	13	6	5
+uab1105	2	194	8	1	91	13	6	5
+uab1106	1	194	8	1	85	13	6	5
+xsb1105	1	194	8	1	77	13	6	5
+xsb1106	1	194	8	1	78	13	6	5
+ueb1105	2	194	8	1	87	13	6	5
+ueb1106	1	194	8	1	92	13	6	5
+urb1105	1	194	8	1	77	13	6	5
+urb1106	1	194	8	1	78	13	6	5
