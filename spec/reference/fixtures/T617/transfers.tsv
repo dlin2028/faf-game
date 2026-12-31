@@ -1,0 +1,7 @@
+rider	plane	seat	slot	beam	attach	loaded	detach	confirmedFree	damageStart	damageEnd	health
+3	1	Attachpoint_Lrg_02	46	65	75	135,160	203	245	276	279	540
+9	7	Attachpoint_Lrg_01	42	66	76	135,160	203	245	276	279	540
+2	1	Attachpoint_Lrg_01	42	67	77	135,160	203	245	24	27	540
+5	4	Attachpoint_Lrg_01	42	68	78	135,160	203	245	24	27	540
+6	4	Attachpoint_Lrg_02	46	92	102	135,160	203	245	276	279	540
+8	7	Attachpoint_Lrg_02	46	117	127	135,160	203	245	24	27	540

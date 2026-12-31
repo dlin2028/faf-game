@@ -32,6 +32,8 @@ import { structureFields, structureProbes } from './structure-observations.mjs'
 import { plumeFields, plumeProbes } from './plume-observations.mjs'
 import { unfoldFields, unfoldProbes } from './unfold-observations.mjs'
 import { rearTurretFields, rearTurretProbes } from './rear-turret-observations.mjs'
+import { riderFields,riderProbes } from './rider-damage.mjs'
+import { damageFields,damageProbes } from './socket-damage.mjs'
 
 const arms = {
   spawn:'entity id army x y z', build:'entity product x y z canBuild place',
@@ -80,6 +82,8 @@ fields.personal=personalFields
 fields.economy=economyFields
 fields.plant=plantFields
 fields.mobileBuilders=mobileFields
+fields.riderDamage=riderFields
+fields.structureDamage=damageFields
 fields.boardingContact=boardingFields
 fields.landEffects=landFields
 fields.ferry=ferryFields
@@ -97,6 +101,8 @@ const probes = {
   economy:economyProbes,
   plant:plantProbes,
   mobileBuilders:mobileProbes,
+  riderDamage:riderProbes,
+  structureDamage:damageProbes,
   boardingContact:boardingProbes,
   landEffects:landProbes,
   structure:structureProbes,
