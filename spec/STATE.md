@@ -14,8 +14,12 @@ and relocated Independent installation match all 6,652 shared
 files. [Four new generated fields](reference/fixtures/T599/README.md)
 extend the local picker to sixteen starts. Both Windows shells
 passed setup checks for the last human slot. Use the exact map
-name, seed and seven input files per case. Record matches
-separately from picker results.
+name, seed and seven input files per case. The [eight T602
+games](reference/fixtures/T602/README.md) agree across both
+writers and all four reads on 136,452 live states, 2,732 checks
+and 100 timed results per route. Fourteen has an extra decal
+addition and removal on Player. Preserve the difference, the
+extra advances in Thirteen and all shared script errors.
 
 [Sim-118](reproduction/sim-118.md) corrects the URL0402 activation
 and target path and the UAL0205 contact points. All [1,874 recordings

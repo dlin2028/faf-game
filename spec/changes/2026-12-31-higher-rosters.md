@@ -49,3 +49,27 @@ and available inputs in the event of divergence. Check the join
 against a swapped field, an invalid final slot, a missing army
 and a changed report. Agreement of an original self-read alone
 establishes only the reference measurements.
+
+## Compact observations
+
+For each comparison keep one row per scheduled beat. Store the
+common 16-byte check as hexadecimal and the number of preceding
+advances per writer. Append each equal live state in order as 16 hex
+digits, at most 50 per row. The last block stops at game end.
+Check all six state and check streams before collapsing them.
+Keep post-game states separate. Reject a gap, duplicate, missing
+source, misplaced report or invalid state even if totals agree.
+
+Recover command offsets from the native header size, the four-byte
+source selection, seven bytes per advance and 23 bytes per prior
+report. Compare report placement separately from payload. Rebuild
+each command region and verify its own hash. Count excess advances
+after the game for each writer separately. Compare all live results
+and ordered updates using the timing of the observed read.
+
+Record mount order and identities per provider, all six launch
+receipts, and all four actual terrain inputs. Preserve multiple
+matches at a blocking location. Compare ordered publications before
+collapsing equal samples. Keep path search counts by phase. A phase
+with no checked searches supplies no per-query result. Count warnings
+and script faults by run even when their sequence agrees.

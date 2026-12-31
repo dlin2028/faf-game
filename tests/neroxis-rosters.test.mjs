@@ -9,7 +9,7 @@ import { eight, plateau, six, threeFields } from '../tools/neroxis-field.mjs'
 import { eightPin, libraryPin } from '../tools/neroxis-library.mjs'
 import { neroxis112 } from '../tools/neroxis-player.mjs'
 import { rosterPlan } from '../tools/neroxis-rosters.mjs'
-import { checkCommands } from './helpers/neroxis-commands.mjs'
+import { checkCommands, checkRoster } from './helpers/neroxis-commands.mjs'
 
 const file = name => new URL('../spec/reference/fixtures/' + name,import.meta.url)
 const json = name => JSON.parse(readFileSync(file(name + '.json')))
@@ -21,7 +21,6 @@ const manifest = { scenarios: [
 const registry = tableOf('T02/registry')
 const registryHash = sha256(registry.map(r => r.ordinal + ' ' + r.identifier + '\r\n').join(''))
 const providers = tableOf('T289/providers')
-const fixes = 'AimLeadOncePerTick,TargetPointCollisionCentre,ProjectileImpactBelowZero,RefuelUndockAboveMaxHealth,ShieldRepair'
 const writers = ['reference','player']
 const paths = {
   refSelf:['reference','reference'], refOnPlayer:['reference','player'],
@@ -84,25 +83,6 @@ function checkInputs(game, field, manifestRows, plan, rows) {
       operations.push([row.run,ext === '.scmap' ? 'open':'map',source,request.map.slice(0,-6)+ext])
   }
   assert.deepEqual(rows('field-operations').map(r => [r.run,r.operation,r.provider,r.vpath]),operations)
-}
-
-function checkRoster(w, request, built, winners) {
-  const n = built.length
-  assert.equal(w.seed,request.seed)
-  assert.deepEqual(w.options,{ ...request.options,ScenarioFile:request.scenarioFile,ScfaSimFixes:fixes })
-  assert.deepEqual([w.fixes,w.source,w.armies.length],[fixes,0,n+2])
-  assert.equal(request.players.length,n)
-  assert.deepEqual(w.armies.slice(0,n),request.players.map(({ army,name,faction,team,personality }) => ({
-    id:army-1, ownerIDPresent:false, human:false, ready:true, armyColor:army, playerColor:army,
-    name:'ARMY_' + army, player:name, team, faction, start:army, civilian:false, personality, sources:[]
-  })))
-  assert.deepEqual(w.armies.slice(n),['ARMY_17','NEUTRAL_CIVILIAN'].map((name,i) => ({
-    id:n+i, ownerIDPresent:false, human:false, ready:false, armyColor:1, playerColor:1,
-    name, player:'civilian', team:1, faction:5, start:1, civilian:true, personality:'', sources:[]
-  })))
-  assert.deepEqual(w.players,request.players.map(({ army,name,team },i) => ({
-    name,army,team,human:false,built:built[i],result:winners.includes(army) ? 'victory 10':'defeat -10'
-  })))
 }
 
 test('Neroxis rosters require a registered game and its full field descriptor', () => {

@@ -1,0 +1,174 @@
+{
+  "case": "fourteen",
+  "field": "neroxis_map_generator_1.23.0_avkd35zjyaaa4_byeaeaajcucqagkz",
+  "simulationSeed": 4165,
+  "source": "sealed ordinary readers",
+  "summarySHA256": "65719cd1d2d4675319cf1c62c6555a5ae4cd6b635c87e6f0e79b7ae0abef606e",
+  "firstLaneDifference": 1028583,
+  "exactLiveStateCheckReportSyncRegistryAndOutcome": true,
+  "exactLaneCounts": false,
+  "comparisonScope": "The strict composite in summary.json also checks lane bytes. Every other listed stream agrees. Lane counts contain no object keys or locations. Same-beat reclaim positions are separate publications.",
+  "readers": [
+    {
+      "reader": "refSelf",
+      "states": {
+        "live": 17544,
+        "tail": 2,
+        "differences": 0,
+        "first": null
+      },
+      "checks": {
+        "live": 351,
+        "tail": 0,
+        "differences": 0,
+        "first": null
+      },
+      "covered": 351,
+      "results": 14,
+      "tail": 2,
+      "orderedLaneBytes": 1496730,
+      "firstLaneDifference": null,
+      "lanesSHA256": "705c630437a64bdcc80b3ad5b5277415a8380e9584691dbb7cc97be1c4211f0c",
+      "orderedSyncBytes": 15761733,
+      "syncSHA256": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6",
+      "registryBytes": 233415,
+      "registrySHA256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+    },
+    {
+      "reader": "refOnPlayer",
+      "states": {
+        "live": 17544,
+        "tail": 2,
+        "differences": 0,
+        "first": null
+      },
+      "checks": {
+        "live": 351,
+        "tail": 0,
+        "differences": 0,
+        "first": null
+      },
+      "covered": 351,
+      "results": 14,
+      "tail": 2,
+      "orderedLaneBytes": 1496730,
+      "firstLaneDifference": 1028583,
+      "lanesSHA256": "5c260d067d3ae34c58296cb7864c2e70fe8dc30857156edfa6678169af7de8be",
+      "orderedSyncBytes": 15761733,
+      "syncSHA256": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6",
+      "registryBytes": 233415,
+      "registrySHA256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+    },
+    {
+      "reader": "playerOnRef",
+      "states": {
+        "live": 17544,
+        "tail": 2,
+        "differences": 0,
+        "first": null
+      },
+      "checks": {
+        "live": 351,
+        "tail": 0,
+        "differences": 0,
+        "first": null
+      },
+      "covered": 351,
+      "results": 14,
+      "tail": 2,
+      "orderedLaneBytes": 1496730,
+      "firstLaneDifference": null,
+      "lanesSHA256": "705c630437a64bdcc80b3ad5b5277415a8380e9584691dbb7cc97be1c4211f0c",
+      "orderedSyncBytes": 15761733,
+      "syncSHA256": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6",
+      "registryBytes": 233415,
+      "registrySHA256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+    },
+    {
+      "reader": "playerSelf",
+      "states": {
+        "live": 17544,
+        "tail": 2,
+        "differences": 0,
+        "first": null
+      },
+      "checks": {
+        "live": 351,
+        "tail": 0,
+        "differences": 0,
+        "first": null
+      },
+      "covered": 351,
+      "results": 14,
+      "tail": 2,
+      "orderedLaneBytes": 1496730,
+      "firstLaneDifference": 1028583,
+      "lanesSHA256": "5c260d067d3ae34c58296cb7864c2e70fe8dc30857156edfa6678169af7de8be",
+      "orderedSyncBytes": 15761733,
+      "syncSHA256": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6",
+      "registryBytes": 233415,
+      "registrySHA256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+    }
+  ],
+  "differences": [
+    {
+      "beat": 12250,
+      "state": "e08d47451027919a",
+      "check": "a2753ef9477fa168773cdd35f4d5a37f",
+      "field": "decals_add",
+      "reference": 576,
+      "player": 577,
+      "playerMinusReference": 1,
+      "cumulativeExcessAddedMinusRemoved": 1,
+      "sameBeatReclaimPublications": [
+        {
+          "id": 804258314,
+          "mass": 25.660797119140625,
+          "xyz": [
+            284.8420104980469,
+            29.20060920715332,
+            313.95269775390625
+          ]
+        }
+      ]
+    },
+    {
+      "beat": 12290,
+      "state": "ea58267c931fdb43",
+      "check": null,
+      "field": "decals_remove",
+      "reference": 561,
+      "player": 562,
+      "playerMinusReference": 1,
+      "cumulativeExcessAddedMinusRemoved": 0,
+      "sameBeatReclaimPublications": [
+        {
+          "id": 804257836,
+          "mass": 42.32900619506836,
+          "xyz": [
+            366.1624755859375,
+            36.967926025390625,
+            327.648193359375
+          ]
+        }
+      ]
+    }
+  ],
+  "excessCount": {
+    "firstBeat": 12250,
+    "firstRestoredBeat": 12290,
+    "durationBeats": 40
+  },
+  "neighboringChecks": [
+    {
+      "beat": 12200,
+      "state": "0337334e270f94a7",
+      "check": "f57a8c7fc596043f31150c9f6b79e712"
+    },
+    {
+      "beat": 12300,
+      "state": "736d5ca6c6fc7fd2",
+      "check": "dbbfb521f7a7abd9d838121496ebe8a7"
+    }
+  ]
+}

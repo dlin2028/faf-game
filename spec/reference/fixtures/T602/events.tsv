@@ -1,0 +1,156 @@
+case	ordinal	beat	event	army	instigator	timestamp_seconds	recipient	reason
+nine	1	7505	defeat -10	6	-	-	-	-
+nine	2	14627	commander-lost	2	5	1462.7000732421875	-	-
+nine	3	14653	defeat -10	2	-	-	-	-
+nine	4	16035	commander-lost	4	5	1603.5	-	-
+nine	5	16061	defeat -10	4	-	-	-	-
+nine	6	17595	commander-lost	8	1	1759.5	-	-
+nine	7	17621	defeat -10	8	-	-	-	-
+nine	8	17673	victory 10	1	-	-	-	-
+nine	9	17673	victory 10	3	-	-	-	-
+nine	10	17673	victory 10	5	-	-	-	-
+nine	11	17673	victory 10	7	-	-	-	-
+nine	12	17673	victory 10	9	-	-	-	-
+nine	13	17703	end	-	-	-	-	-
+ten	1	16492	commander-lost	2	5	1649.2000732421875	-	-
+ten	2	16517	defeat -10	2	-	-	-	-
+ten	3	16961	commander-lost	6	9	1696.0999755859375	-	-
+ten	4	16989	defeat -10	6	-	-	-	-
+ten	5	17213	commander-lost	10	5	1721.300048828125	-	-
+ten	6	17241	defeat -10	10	-	-	-	-
+ten	7	17794	commander-lost	8	5	1779.4000244140625	-	-
+ten	8	17821	defeat -10	8	-	-	-	-
+ten	9	18079	commander-lost	4	7	1807.9000244140625	-	-
+ten	10	18105	defeat -10	4	-	-	-	-
+ten	11	18157	victory 10	1	-	-	-	-
+ten	12	18157	victory 10	3	-	-	-	-
+ten	13	18157	victory 10	5	-	-	-	-
+ten	14	18157	victory 10	7	-	-	-	-
+ten	15	18157	victory 10	9	-	-	-	-
+ten	16	18187	end	-	-	-	-	-
+eleven	1	9994	commander-lost	8	5	999.4000244140625	-	-
+eleven	2	10017	defeat -10	8	-	-	-	-
+eleven	3	11628	commander-lost	6	5	1162.800048828125	-	-
+eleven	4	11653	defeat -10	6	-	-	-	-
+eleven	5	13771	commander-lost	2	5	1377.0999755859375	-	-
+eleven	6	13797	defeat -10	2	-	-	-	-
+eleven	7	14589	commander-lost	10	3	1458.9000244140625	-	-
+eleven	8	14617	defeat -10	10	-	-	-	-
+eleven	9	14631	commander-lost	4	7	1463.0999755859375	-	-
+eleven	10	14657	defeat -10	4	-	-	-	-
+eleven	11	14709	victory 10	1	-	-	-	-
+eleven	12	14709	victory 10	3	-	-	-	-
+eleven	13	14709	victory 10	5	-	-	-	-
+eleven	14	14709	victory 10	7	-	-	-	-
+eleven	15	14709	victory 10	9	-	-	-	-
+eleven	16	14709	victory 10	11	-	-	-	-
+eleven	17	14739	end	-	-	-	-	-
+twelve	1	14267	commander-lost	6	3	1426.7000732421875	-	-
+twelve	2	14293	defeat -10	6	-	-	-	-
+twelve	3	16635	commander-lost	12	7	1663.5	-	-
+twelve	4	16661	defeat -10	12	-	-	-	-
+twelve	5	17000	commander-lost	8	7	1700	-	-
+twelve	6	17025	defeat -10	8	-	-	-	-
+twelve	7	17256	commander-lost	2	7	1725.5999755859375	-	-
+twelve	8	17285	defeat -10	2	-	-	-	-
+twelve	9	17487	commander-lost	10	7	1748.7000732421875	-	-
+twelve	10	17513	defeat -10	10	-	-	-	-
+twelve	11	17825	commander-lost	4	5	1782.5	-	-
+twelve	12	17849	defeat -10	4	-	-	-	-
+twelve	13	17901	victory 10	1	-	-	-	-
+twelve	14	17901	victory 10	3	-	-	-	-
+twelve	15	17901	victory 10	5	-	-	-	-
+twelve	16	17901	victory 10	7	-	-	-	-
+twelve	17	17901	victory 10	9	-	-	-	-
+twelve	18	17901	victory 10	11	-	-	-	-
+twelve	19	17931	end	-	-	-	-	-
+thirteen	1	6320	commander-lost	12	3	632	-	-
+thirteen	2	6345	defeat -10	12	-	-	-	-
+thirteen	3	7077	commander-lost	2	11	707.7000122070312	-	-
+thirteen	4	7105	defeat -10	2	-	-	-	-
+thirteen	5	11140	commander-lost	4	11	1114	-	-
+thirteen	6	11165	defeat -10	4	-	-	-	-
+thirteen	7	11993	commander-lost	10	1	1199.300048828125	-	-
+thirteen	8	12017	defeat -10	10	-	-	-	-
+thirteen	9	15597	commander-lost	6	11	1559.7000732421875	-	-
+thirteen	10	15621	defeat -10	6	-	-	-	-
+thirteen	11	16072	commander-lost	8	13	1607.2000732421875	-	-
+thirteen	12	16097	defeat -10	8	-	-	-	-
+thirteen	13	16149	victory 10	1	-	-	-	-
+thirteen	14	16149	victory 10	3	-	-	-	-
+thirteen	15	16149	victory 10	5	-	-	-	-
+thirteen	16	16149	victory 10	7	-	-	-	-
+thirteen	17	16149	victory 10	9	-	-	-	-
+thirteen	18	16149	victory 10	11	-	-	-	-
+thirteen	19	16149	victory 10	13	-	-	-	-
+thirteen	20	16179	end	-	-	-	-	-
+fourteen	1	9930	commander-lost	14	11	993	-	-
+fourteen	2	9936	commander-lost	4	1	993.6000366210938	-	-
+fourteen	3	9957	defeat -10	14	-	-	-	-
+fourteen	4	9961	defeat -10	4	-	-	-	-
+fourteen	5	11827	commander-lost	2	1	1182.7000732421875	-	-
+fourteen	6	11853	defeat -10	2	-	-	-	-
+fourteen	7	15946	commander-lost	10	3	1594.5999755859375	-	-
+fourteen	8	15969	defeat -10	10	-	-	-	-
+fourteen	9	15978	commander-lost	12	3	1597.800048828125	-	-
+fourteen	10	16005	defeat -10	12	-	-	-	-
+fourteen	11	17159	commander-lost	6	3	1715.9000244140625	-	-
+fourteen	12	17185	defeat -10	6	-	-	-	-
+fourteen	13	17435	commander-lost	8	13	1743.5	-	-
+fourteen	14	17461	defeat -10	8	-	-	-	-
+fourteen	15	17513	victory 10	1	-	-	-	-
+fourteen	16	17513	victory 10	3	-	-	-	-
+fourteen	17	17513	victory 10	5	-	-	-	-
+fourteen	18	17513	victory 10	7	-	-	-	-
+fourteen	19	17513	victory 10	9	-	-	-	-
+fourteen	20	17513	victory 10	11	-	-	-	-
+fourteen	21	17513	victory 10	13	-	-	-	-
+fourteen	22	17543	end	-	-	-	-	-
+fifteen	1	7640	commander-lost	2	1	764	-	-
+fifteen	2	7665	defeat -10	2	-	-	-	-
+fifteen	3	14330	commander-lost	10	15	1433	-	-
+fifteen	4	14357	defeat -10	10	-	-	-	-
+fifteen	5	15055	commander-lost	14	15	1505.5	-	-
+fifteen	6	15081	defeat -10	14	-	-	-	-
+fifteen	7	15259	commander-lost	8	15	1525.9000244140625	-	-
+fifteen	8	15285	defeat -10	8	-	-	-	-
+fifteen	9	15445	commander-lost	12	15	1544.5	-	-
+fifteen	10	15469	defeat -10	12	-	-	-	-
+fifteen	11	15964	commander-lost	6	15	1596.4000244140625	-	-
+fifteen	12	15989	defeat -10	6	-	-	-	-
+fifteen	13	16332	commander-lost	4	15	1633.2000732421875	-	-
+fifteen	14	16361	defeat -10	4	-	-	-	-
+fifteen	15	16413	victory 10	1	-	-	-	-
+fifteen	16	16413	victory 10	3	-	-	-	-
+fifteen	17	16413	victory 10	5	-	-	-	-
+fifteen	18	16413	victory 10	7	-	-	-	-
+fifteen	19	16413	victory 10	9	-	-	-	-
+fifteen	20	16413	victory 10	11	-	-	-	-
+fifteen	21	16413	victory 10	13	-	-	-	-
+fifteen	22	16413	victory 10	15	-	-	-	-
+fifteen	23	16443	end	-	-	-	-	-
+sixteen	1	11429	commander-lost	2	13	1142.9000244140625	-	-
+sixteen	2	11453	defeat -10	2	-	-	-	-
+sixteen	3	14127	commander-lost	10	15	1412.7000732421875	-	-
+sixteen	4	14153	defeat -10	10	-	-	-	-
+sixteen	5	14836	commander-lost	16	9	1483.5999755859375	-	-
+sixteen	6	14861	defeat -10	16	-	-	-	-
+sixteen	7	16239	commander-lost	14	1	1623.9000244140625	-	-
+sixteen	8	16265	defeat -10	14	-	-	-	-
+sixteen	9	16841	commander-lost	8	15	1684.0999755859375	-	-
+sixteen	10	16865	defeat -10	8	-	-	-	-
+sixteen	11	16908	commander-lost	12	15	1690.800048828125	-	-
+sixteen	12	16933	defeat -10	12	-	-	-	-
+sixteen	13	17346	commander-lost	6	15	1734.5999755859375	-	-
+sixteen	14	17369	defeat -10	6	-	-	-	-
+sixteen	15	17611	commander-lost	4	15	1761.0999755859375	-	-
+sixteen	16	17637	defeat -10	4	-	-	-	-
+sixteen	17	17689	victory 10	1	-	-	-	-
+sixteen	18	17689	victory 10	3	-	-	-	-
+sixteen	19	17689	victory 10	5	-	-	-	-
+sixteen	20	17689	victory 10	7	-	-	-	-
+sixteen	21	17689	victory 10	9	-	-	-	-
+sixteen	22	17689	victory 10	11	-	-	-	-
+sixteen	23	17689	victory 10	13	-	-	-	-
+sixteen	24	17689	victory 10	15	-	-	-	-
+sixteen	25	17719	end	-	-	-	-	-

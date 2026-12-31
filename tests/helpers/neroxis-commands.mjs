@@ -30,3 +30,24 @@ export function checkCommands(side, w, reports) {
   assert.equal(sha256(region), w.rawCommandRegionSHA256)
   return delivered
 }
+
+const fixes = 'AimLeadOncePerTick,TargetPointCollisionCentre,ProjectileImpactBelowZero,RefuelUndockAboveMaxHealth,ShieldRepair'
+
+export function checkRoster(w, request, built, winners) {
+  const n = built.length
+  assert.equal(w.seed,request.seed)
+  assert.deepEqual(w.options,{ ...request.options,ScenarioFile:request.scenarioFile,ScfaSimFixes:fixes })
+  assert.deepEqual([w.fixes,w.source,w.armies.length],[fixes,0,n+2])
+  assert.equal(request.players.length,n)
+  assert.deepEqual(w.armies.slice(0,n),request.players.map(({ army,name,faction,team,personality }) => ({
+    id:army-1, ownerIDPresent:false, human:false, ready:true, armyColor:army, playerColor:army,
+    name:'ARMY_' + army, player:name, team, faction, start:army, civilian:false, personality, sources:[]
+  })))
+  assert.deepEqual(w.armies.slice(n),['ARMY_17','NEUTRAL_CIVILIAN'].map((name,i) => ({
+    id:n+i, ownerIDPresent:false, human:false, ready:false, armyColor:1, playerColor:1,
+    name, player:'civilian', team:1, faction:5, start:1, civilian:true, personality:'', sources:[]
+  })))
+  assert.deepEqual(w.players,request.players.map(({ army,name,team },i) => ({
+    name,army,team,human:false,built:built[i],result:winners.includes(army) ? 'victory 10':'defeat -10'
+  })))
+}
