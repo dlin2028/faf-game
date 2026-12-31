@@ -470,3 +470,21 @@ preserves the blocked direct approach for diagnosis. Exclude
 that family from firing totals. [Shipyard release](YARDS.md)
 checks construction, interruption, resumption and product motion.
 Keep per-slot discrepancies separate from changes to live state.
+
+## Defense and station pod damage
+
+Use the same reference and candidate commands with a separate
+directory per family. The ten recordings cover [defense transfer](../../spec/reference/fixtures/T573/README.md)
+and [replacement pods](../../spec/reference/fixtures/T577/README.md).
+
+```powershell
+$tool = 'tools/differential/main.mjs'
+foreach ($family in 'defense','podBands','podRepeat','podAirborne') {
+    node $tool plan --family $family --out "C:/lab/$family-cases"
+}
+node --test tests/differential-defense.test.mjs tests/differential-pod-damage.test.mjs tests/differential-emitter-ledgers.test.mjs
+```
+
+Use sim-115 for the first installed comparison. Before crediting
+a selected damage point, check the call, its ancestors and the
+resolved unit or wreck. Preserve adjacent polls separately.

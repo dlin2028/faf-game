@@ -13,6 +13,7 @@ import { crossingFields, crossingProbes } from './crossing-observations.mjs'
 import { sonarFields, sonarProbes } from './sonar-observations.mjs'
 import { wreckFields, wreckProbes } from './wreck-observations.mjs'
 import { generationFields, generationProbes } from './power-observations.mjs'
+import { defenseFields, defenseStage, defenseProbes } from './defense-observations.mjs'
 import { strategicFields, strategicProbes } from './strategic-observations.mjs'
 import { socketFields, socketProbes } from './socket-observations.mjs'
 import { personalFields, personalProbes } from './personal-observations.mjs'
@@ -69,6 +70,7 @@ fields.pods=podFields
 fields.wreck=wreckFields
 fields.generation=generationFields
 fields.strategic=strategicFields
+fields.defense=defenseFields
 fields.sockets=socketFields
 fields.personal=personalFields
 fields.economy=economyFields
@@ -109,6 +111,7 @@ const probes = {
 probes.deathTarget=[...probes.sink,'binding','launch','birth','empty','target','victim','absent']
 
 export function commonEvents(job, rows) {
+  if (job.kind==='defense')return rows.filter(r=>!defenseProbes.has(defenseStage(r.marker)))
   return rows.filter(r=>!probes[job.kind].includes(r.marker.split('|',1)[0]))
 }
 

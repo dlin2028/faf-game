@@ -14,11 +14,11 @@ export const wreckCases=[false,true].map(probe=>({
 
 export function wreck(request) {
   assert.deepEqual(request,wreckCases.find(r=>r.id===request.id))
-  const {plan,script}=injury(request,request.probe?{source:probe,spawn:'bindWreck(row)',update:'resample(t)'}:undefined)
+  const {plan,script}=injury(request,request.probe?{source:wreckProbe,spawn:'bindWreck(row)',update:'resample(t)'}:undefined)
   return {plan:{...plan,id:request.id,kind:'wreck',seed:9821},script}
 }
 
-const probe=`
+export const wreckProbe=`
 local sources={}
 local byProp={}
 local transfers={}

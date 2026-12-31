@@ -1,0 +1,11 @@
+tick	victim	source	type	amount	priorHP	afterHP	previousBand	nextBand	bandMarker	parent	attached	layer	priorDead	afterDead	afterDestroyed	selectors	lifetime
+110	4	1048576	Normal	6	50	44	1	0.75	1997	4	false	Air	false	false	false	-	1
+111	4	1048576	Normal	12	44	32	0.75	0.5	2021	4	false	Air	false	false	false	0	1
+112	4	1048576	Normal	13	32	19	0.5	0.25	2048	4	false	Air	false	false	false	7,7,7	1
+113	4	1048576	Normal	12	19	7	0.25	0	2090	4	false	Air	false	false	false	0	1
+114	4	1048576	Normal	8	7	0	0	0	-	4	false	Air	false	true	false	-	1
+372	4	1048576	Normal	6	50	44	1	0.75	5515	4	false	Air	false	false	false	-	2
+373	4	1048576	Normal	12	44	32	0.75	0.5	5539	4	false	Air	false	false	false	5	2
+374	4	1048576	Normal	13	32	19	0.5	0.25	5568	4	false	Air	false	false	false	4,4,4	2
+375	4	1048576	Normal	12	19	7	0.25	0	5607	4	false	Air	false	false	false	7,7	2
+376	4	1048576	Normal	8	7	0	0	0	-	4	false	Air	false	true	false	-	2

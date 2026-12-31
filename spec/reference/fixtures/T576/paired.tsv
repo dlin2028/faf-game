@@ -1,0 +1,2 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+pods-576-xeb0104	900	900	18	900	10037	62	1,1,1,1	1,1,1,1	-	spawn=3,site=6,damage=1,repair=2,clear=1,hit=15,prior=15,after=15,gone=3,end=1	311d0a558adc1a3d4c10dc2f899592cef4646fffdd9c18b55b5500ec5a45af08	3cd45172080d16eb2b87eee307111822b062bd9afb8f9a0aa39bfdac06d214a5

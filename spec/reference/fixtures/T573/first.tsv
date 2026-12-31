@@ -1,0 +1,11 @@
+profile	id	stage	row	tick	entity	unit	slot	field	reason
+base	defense-570-tactical-p	point	15	5	1048577	ueb2108	1	x	poll
+base	defense-570-tactical-p	wreck-point	614	24	4	ueb4302	2	x	source
+base	defense-570-strategic-p	point	13	5	1	ueb4302	2	x	poll
+base	defense-570-strategic-p	wreck-point	10099	3303	1	ueb4302	2	x	source
+owners	defense-570-tactical-p	point	75	6	4	ueb4302	2	forwardX	poll
+owners	defense-570-tactical-p	wreck-point	614	24	4	ueb4302	2	forwardX	source
+owners	defense-570-strategic-p	point	35	6	1	ueb4302	2	forwardX	poll
+owners	defense-570-strategic-p	wreck-point	10099	3303	1	ueb4302	2	forwardX	source
+motion	defense-570-tactical-p	wreck-point	619	24	4	ueb4302	1	forwardY	prop
+motion	defense-570-strategic-p	wreck-point	10104	3303	1	ueb4302	1	forwardY	prop

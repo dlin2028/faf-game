@@ -49,7 +49,7 @@ export function injury({actors,probe=false,field='flat',start=20,span=35,stride=
   return {plan,script:scenario(plan,extra)}
 }
 
-const diagnostics=`
+export const injuryProbe=`
 local function observe(row)
     local u,id=row.unit,row.id
     local function hook(name)
@@ -105,28 +105,7 @@ local function sample(row)
     end
 end`
 
-function scenario({actors,probe,start,span,stride,cap,bounded,passive},extra) {
-  const observe=bounded ? diagnostics.replace("mark('stage',id,name)",
-    "if GetGameTick()<="+cap+" then mark('stage',id,name) end") : diagnostics
-  const cells=actors.map(({id,route,cell},index)=>{
-    const i=cell??index
-    return (
-    "        {key='"+id+"',x="+(64+40*(i%4))+",z="+(84+40*Math.floor(i/4))+
-    ",hit="+(start+i*stride)+",route={"+route.join(',')+"}},")
-  })
-  return `local setup=import('/lua/sim/ScenarioUtilities.lua')
-function OnPopulate()
-    setup.InitializeArmies()
-end
-local function mark(kind,...)
-    local fields={'DIFF',tostring(GetGameTick()),kind}
-    for _,v in ipairs(arg) do
-        if type(v)=='number' then v=string.format('%.17g',v) end
-        table.insert(fields,tostring(v))
-    end
-    LOG(table.concat(fields,'|'))
-end${probe?observe:''}${extra?.source??''}
-local function result(row,phase,kind)
+export const injuryActions=`local function result(row,phase,kind)
     local u=row.unit
     if u:BeenDestroyed() then
         mark(kind,row.id,phase,'-',true,true)
@@ -153,7 +132,30 @@ local function census(row)
     local props=GetReclaimablesInRect(box) or {}
     mark('site',row.id,table.getn(units),table.getn(props))
 end
-local function run(source)
+`
+
+function scenario({actors,probe,start,span,stride,cap,bounded,passive},extra) {
+  const observe=bounded ? injuryProbe.replace("mark('stage',id,name)",
+    "if GetGameTick()<="+cap+" then mark('stage',id,name) end") : injuryProbe
+  const cells=actors.map(({id,route,cell},index)=>{
+    const i=cell??index
+    return (
+    "        {key='"+id+"',x="+(64+40*(i%4))+",z="+(84+40*Math.floor(i/4))+
+    ",hit="+(start+i*stride)+",route={"+route.join(',')+"}},")
+  })
+  return `local setup=import('/lua/sim/ScenarioUtilities.lua')
+function OnPopulate()
+    setup.InitializeArmies()
+end
+local function mark(kind,...)
+    local fields={'DIFF',tostring(GetGameTick()),kind}
+    for _,v in ipairs(arg) do
+        if type(v)=='number' then v=string.format('%.17g',v) end
+        table.insert(fields,tostring(v))
+    end
+    LOG(table.concat(fields,'|'))
+end${probe?observe:''}${extra?.source??''}
+${injuryActions}local function run(source)
     WaitTicks(5)
     local rows={
 ${cells.join('\n')}

@@ -1,0 +1,7 @@
+case	unit	owner	tick	event	source	type	amount	initialHP	HP	dead	destroyed	nextHP	nextDead	nextDestroyed
+tactical	ueb4302	4	10	injure	1048576	Normal	2280	3800	1520	false	false	1520	false	false
+tactical	ueb4302	4	15	lethal	1048576	Normal	1521	1520	0	true	false	0	true	false
+tactical	ueb2108	1048577	350	injure	0	Normal	540	900	360	false	false	360	false	false
+tactical	ueb2108	1048577	412	lethal	0	Normal	361	360	0	true	false	0	true	false
+strategic	ueb4302	1	3260	injure	1048576	Normal	2280	3800	1520	false	false	1520	false	false
+strategic	ueb4302	1	3295	lethal	1048576	Normal	1521	1520	0	true	false	0	true	false

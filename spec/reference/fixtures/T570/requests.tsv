@@ -1,0 +1,75 @@
+case	marker	unit	tick	owner	operation	type	selector	slot	computedWorldXYZWXYZ	observedXYZForward	projectedDifference
+tactical	44	ueb2108	5	1048577	ShowBone	number	0	0	42e00000 41800000 41000000 3f7fffff 33b504f3 00000000 00000000	42e00000 41800000 41000000 00000000 b43504f2 3f800000	0
+tactical	47	ueb4302	5	4	ShowBone	number	0	0	42800000 41800000 42a80000 33a2216a b33bbd2e bf7fffff 00000000	42800000 41800000 42a80000 b4222169 27edcc70 bf7ffffc	0
+tactical	50	ueb4302	5	4	HideBone	string	Floatation	3	42800000 417ffe72 42a80000 b42eef4a b33bbd2e bf7fffff 283bbd2e	42800000 417ffe72 42a80000 34aeef49 a91e039f bf7ffffc	1
+tactical	194	ueb4302	10	4	CreateAttachedEmitter	number	2	2	42808b89 41853c49 42a803ca bf339e3a bdb3d64a bf339e3a 3db3d679	42808b89 41853c49 42a803ca 3f781aa2 be7c5c1a 34e00000	1
+tactical	343	ueb4302	15	4	CreateAttachedEmitter	number	1	1	427eed71 41853c49 42a803ca 3f23a3b3 3e9aca98 bf23a3bc 3e9aca9f	427eed71 41853c49 42a803ca bf226797 bf45e3fe b4800000	0
+tactical	427	ueb4302	18	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	428	ueb4302	18	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	429	ueb4302	18	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	430	ueb4302	18	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	431	ueb4302	18	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	432	ueb4302	18	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	433	ueb4302	18	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	434	ueb4302	18	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	461	ueb4302	19	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	462	ueb4302	19	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	463	ueb4302	19	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	464	ueb4302	19	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	465	ueb4302	19	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	466	ueb4302	19	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	467	ueb4302	19	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	468	ueb4302	19	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	495	ueb4302	20	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	496	ueb4302	20	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	497	ueb4302	20	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	498	ueb4302	20	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	499	ueb4302	20	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	500	ueb4302	20	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	501	ueb4302	20	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	502	ueb4302	20	4	CreateEmitterAtBone	number	-1	-1	-	-	-
+tactical	2358	ueb2108	376	1048577	CreateAttachedEmitter	string	Muzzle	3	42e00000 4180b7ce 41000000 3f3504f1 bf3504f1 00000000 00000000	42e00000 4180b7ce 41000000 00000000 3f7ffffa 34c00000	0
+tactical	2360	ueb2108	376	1048577	CreateAttachedEmitter	string	Muzzle	3	42e00000 4180b7ce 41000000 3f3504f1 bf3504f1 00000000 00000000	42e00000 4180b7ce 41000000 00000000 3f7ffffa 34c00000	0
+tactical	2362	ueb2108	376	1048577	CreateAttachedEmitter	string	Muzzle	3	42e00000 4180b7ce 41000000 3f3504f1 bf3504f1 00000000 00000000	42e00000 4180b7ce 41000000 00000000 3f7ffffa 34c00000	0
+tactical	3101	ueb2108	412	1048577	CreateAttachedEmitter	number	4	4	42e0ca51 4181fa99 41064b63 3f6c835c 33a73d74 3ec3ef10 330a8bd1	42e0ca51 4181fa99 41064b63 3f3504ec b3fffffd 3f3504f7	1
+tactical	3103	ueb2108	412	1048577	CreateAttachedEmitter	number	4	4	42e0ca51 4181fa99 41064b63 3f6c835c 33a73d74 3ec3ef10 330a8bd1	42e0ca51 4181fa99 41064b63 3f3504ec b3fffffd 3f3504f7	1
+tactical	3105	ueb2108	412	1048577	CreateAttachedEmitter	number	4	4	42e0ca51 4181fa99 41064b63 3f6c835c 33a73d74 3ec3ef10 330a8bd1	42e0ca51 4181fa99 41064b63 3f3504ec b3fffffd 3f3504f7	1
+strategic	26	ueb4302	5	1	ShowBone	number	0	0	43440000 41800000 42c40000 33a2216a b33bbd2e bf7fffff 00000000	43440000 41800000 42c40000 b4222169 27edcc70 bf7ffffc	0
+strategic	29	ueb4302	5	1	HideBone	string	Floatation	3	43440000 417ffe72 42c40000 b42eef4a b33bbd2e bf7fffff 283bbd2e	43440000 417ffe72 42c40000 34aeef49 a91e039f bf7ffffc	1
+strategic	9072	ueb4302	3238	1	CreateAttachedEmitter	string	Turret_Muzzle01	4	43440000 41816911 42c40000 3f3504f0 bf3504f2 3304c066 b304c05e	43440000 41816911 42c40000 33bbbd2a 3f7ffffa 34400000	0
+strategic	9422	ueb4302	3260	1	CreateAttachedEmitter	number	4	4	43440000 41816911 42c40000 3f3504f0 bf3504f2 3304c066 b304c05e	43440000 41816911 42c40000 33bbbd2a 3f7ffffa 34400000	0
+strategic	9954	ueb4302	3295	1	CreateAttachedEmitter	number	3	3	43440000 41800000 42c40000 b42eef48 b33bbd2d bf7ffffd 283bbd2d	43440000 41800000 42c40000 34aeef46 a91e039d bf7ffff4	1
+strategic	9956	ueb4302	3295	1	CreateAttachedEmitter	number	3	3	43440000 41800000 42c40000 b42eef48 b33bbd2d bf7ffffd 283bbd2d	43440000 41800000 42c40000 34aeef46 a91e039d bf7ffff4	1
+strategic	9958	ueb4302	3295	1	CreateAttachedEmitter	number	3	3	43440000 41800000 42c40000 b42eef48 b33bbd2d bf7ffffd 283bbd2d	43440000 41800000 42c40000 34aeef46 a91e039d bf7ffff4	1
+strategic	9976	ueb4302	3296	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9977	ueb4302	3296	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9978	ueb4302	3296	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9979	ueb4302	3296	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9980	ueb4302	3296	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9981	ueb4302	3296	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9982	ueb4302	3296	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9983	ueb4302	3296	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9996	ueb4302	3297	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9997	ueb4302	3297	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9998	ueb4302	3297	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	9999	ueb4302	3297	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10000	ueb4302	3297	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10001	ueb4302	3297	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10002	ueb4302	3297	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10003	ueb4302	3297	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10016	ueb4302	3298	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10017	ueb4302	3298	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10018	ueb4302	3298	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10019	ueb4302	3298	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10020	ueb4302	3298	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10021	ueb4302	3298	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10022	ueb4302	3298	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10023	ueb4302	3298	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10036	ueb4302	3299	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10037	ueb4302	3299	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10038	ueb4302	3299	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10039	ueb4302	3299	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10040	ueb4302	3299	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10041	ueb4302	3299	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10042	ueb4302	3299	1	CreateEmitterAtBone	number	-1	-1	-	-	-
+strategic	10043	ueb4302	3299	1	CreateEmitterAtBone	number	-1	-1	-	-	-

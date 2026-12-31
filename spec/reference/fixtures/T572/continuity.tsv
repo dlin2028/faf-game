@@ -1,0 +1,17 @@
+firstTick	lastTick	lifetime	entity	parent	focus	repairing	attached	layer	podHP	rootEqualsSeat	initialTargetHP	finalTargetHP
+5	6	0	-	-	-	-	-	-	-	-	2500	2500
+7	38	1	4	4	-1	false	false	Air	50	-	2500	2500
+39	39	1	4	1	-1	false	true	Air	50	0	2500	2500
+40	84	1	4	1	-1	false	true	Land	50	1	2500	2150
+85	85	1	4	4	-1	false	false	Air	50	-	2150	2150
+86	109	1	4	4	2	true	false	Air	50	-	2150	2218.811767578125
+110	110	1	4	4	2	true	false	Air	44	-	2221.6552734375	2221.6552734375
+111	111	1	4	4	2	true	false	Air	32	-	2224.498779296875	2224.498779296875
+112	112	1	4	4	2	true	false	Air	19	-	2227.34228515625	2227.34228515625
+113	113	1	4	4	2	true	false	Air	7	-	2230.185791015625	2230.185791015625
+114	365	0	-	-	-	-	-	-	-	-	2233.029296875	2356.416259765625
+366	366	2	4	4	-1	false	false	Air	50	-	2356.98486328125	2356.98486328125
+367	409	2	4	4	2	true	false	Air	50	-	2357.553466796875	2498.0185546875
+410	474	2	4	4	-1	false	false	Air	50	-	2500	2500
+475	475	2	4	1	-1	false	true	Air	50	0	2500	2500
+476	898	2	4	1	-1	false	true	Land	50	1	2500	2500

@@ -21,6 +21,7 @@ import { works, worksCases } from './works.mjs'
 import { industry, industryFamilies } from './industry.mjs'
 import { economy, economyStores } from './economy.mjs'
 import { wreck, wreckCases } from './wreck.mjs'
+import { defense, defenseCases } from './defense.mjs'
 import { generatePower, generatorCases } from './power.mjs'
 import { strategic, strategicCases, strategicExtended } from './strategic.mjs'
 import { socketCase, sockets } from './sockets.mjs'
@@ -56,6 +57,8 @@ const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:cra
 families.passive=passiveCases
 generators.economy=economy
 families.economyStores=economyStores
+generators.defense=defense
+families.defense=defenseCases
 generators.wreck=wreck
 families.wreck=wreckCases
 generators.generation=generatePower

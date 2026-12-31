@@ -9,6 +9,7 @@ import { lines, table } from './cases.mjs'
 import { activateCrossings, travelSummary } from './crossing-observations.mjs'
 import { activateSonar } from './sonar-observations.mjs'
 import { activateGeneration } from './power-observations.mjs'
+import { activateDefense } from './defense-observations.mjs'
 import { activateStrategic } from './strategic-observations.mjs'
 import { activateSockets } from './socket-observations.mjs'
 import { activatePersonal } from './personal-observations.mjs'
@@ -63,6 +64,8 @@ export function activation(row,neutral=false) {
     activateDive(job,events,add)
   } else if (job.kind==='generation') {
     if (job.probe && neutral) activateGeneration(job,events,add)
+  } else if (job.kind==='defense') {
+    if (job.probe && neutral) activateDefense(job,events,add)
   } else if (job.kind==='strategic') {
     if (job.probe && neutral) activateStrategic(job,events,add)
   } else if (job.kind==='sockets') {
@@ -86,7 +89,7 @@ export function activation(row,neutral=false) {
   } else if (job.kind==='ferry') {
     if (!job.probe || neutral) activateFerry(job,events,add)
   } else if (job.kind==='pods') {
-    activatePods(job,events,add)
+    if (!job.amounts||!job.probe||neutral) activatePods(job,events,add)
   } else if (job.kind==='dock') {
     activateDock(job,events,add)
   } else if (job.kind==='crash') {
@@ -325,15 +328,16 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.strike||['wreck','generation','strategic','sockets','personal','economy','plant','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
         !clean.events.different && Object.entries(probe.events.byStage)
           .every(([stage,v])=>!v.different || ['pose','point','watch'].includes(stage) ||
-            probe.job.kind==='wreck'&&['wreck-point','wreck-body'].includes(stage) ||
+            ['defense','wreck'].includes(probe.job.kind)&&['wreck-point','wreck-body'].includes(stage) ||
             probe.job.kind==='deathTarget'&&stage==='control' ||
+            probe.job.kind==='pods'&&stage==='effect-point' ||
             ['charge','structure','economy'].includes(probe.job.kind)&&stage==='named')
     }
     pairs.push(pair)

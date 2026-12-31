@@ -42,10 +42,13 @@ const pair=owner=>[false,true].map(probe=>({
 export const podFamilies={
   podPilot:['uel0301_engineer','xeb0104'].flatMap(pair),
   podOwners:['uel0001','xeb0204'].flatMap(pair),
+  podAirborne:pair('xeb0104').map(j=>({...j,id:j.id.replace('419-','576-'),loss:true,bands:true,repeat:true,airborne:true})),
+  podRepeat:pair('xeb0104').map(j=>({...j,id:j.id.replace('419-','575-'),loss:true,bands:true,repeat:true})),
+  podBands:pair('xeb0104').map(j=>({...j,id:j.id.replace('419-','572-'),loss:true,bands:true})),
   podReplacement:pair('xeb0104').map(j=>({...j,id:j.id.replace('0104-','0104-replace-'),loss:true}))
 }
 
-export function pods({field,owner,probe,loss=false}){
+export function pods({field,owner,probe,loss=false,bands=false,repeat=false,airborne=false}){
   assert.equal(field,'flat')
   assert.equal(typeof probe,'boolean')
   assert.equal(typeof loss,'boolean')
@@ -65,11 +68,95 @@ export function pods({field,owner,probe,loss=false}){
       r.slot==='Back'&&r.prerequisite==='-'&&r.removal==='0'))
     Object.assign(plan,{item,issue:15,start:500,clear:540,resume:620,cap:1000})
   }
+  assert(typeof bands==='boolean'&&(!bands||loss))
+  assert(typeof repeat==='boolean'&&(!repeat||bands))
+  assert(typeof airborne==='boolean'&&(!airborne||repeat))
   if(loss){
     assert.equal(owner,'xeb0104')
-    Object.assign(plan,{hit:110,damage:100,cap:900})
+    if(bands) {
+      Object.assign(plan,{hit:110,cap:900,amounts:[6,12,13,12,8]})
+      if(repeat)plan.again=372
+      if(airborne)plan.third=632
+    } else Object.assign(plan,{hit:110,damage:100,cap:900})
   }
   return {plan,script:scenario(plan)}
+}
+
+
+function bandDamage({hit,again,third,amounts,probe}){
+  const begin=[hit,again,third].filter(Boolean)
+  const ready=begin.map(t=>'t=='+t).join(' or ')
+  const active=begin.map(t=>'t>='+t+' and t<'+(t+amounts.length)).join(' or ')
+  const first=begin.slice(1).reduce((previous,t)=>'(t>='+t+' and '+t+' or '+previous+')',hit)
+  const hook=probe?`
+                local function wrap(name)
+                    local old=victim[name]
+                    if not old then return end
+                    victim[name]=function(self,...)
+                        if open then
+                            if name=='OnHealthChanged' then
+                                mark('band',victimId,arg[1],arg[2])
+                            elseif name=='OnKilled' then
+                                mark('killed',victimId)
+                            else
+                                mark('callback',victimId,name)
+                            end
+                        end
+                        return old(self,unpack(arg))
+                    end
+                end
+                wrap('OnDamage')
+                wrap('OnHealthChanged')
+                wrap('CreateDamageEffects')
+                wrap('OnKilled')
+                local sourceUnit=victim
+                local parent={-1,0,0,0,2,1,3,4}
+                local function visit(unit,chosen,slot)
+                    local up=parent[slot+1]
+                    if up>=0 then visit(unit,chosen,up) end
+                    local x,y,z=unit:GetPositionXYZ(slot)
+                    local a,b,c=unit:GetBoneDirection(slot)
+                    mark('effect-point',victimId,chosen,slot,x,y,z,a,b,c)
+                end
+                local attach=CreateAttachedEmitter
+                _G.CreateAttachedEmitter=function(unit,slot,...)
+                    if open and unit==sourceUnit then
+                        mark('emitter',victimId,type(slot),slot)
+                        if type(slot)=='number' and parent[slot+1] then
+                            local x,y,z=unit:GetPositionXYZ()
+                            local q=unit:GetOrientation()
+                            mark('effect-body',victimId,slot,x,y,z,q[4],q[1],q[2],q[3])
+                            visit(unit,slot,slot)
+                        end
+                    end
+                    return attach(unit,slot,unpack(arg))
+                end`:''
+  return `
+        if ${ready} then
+            victim=children()[1]
+            if victim then
+                victimId=entity(victim)${hook}
+            end
+        end
+        if ${active} then
+            if victim and not victim:BeenDestroyed() and not victim.Dead then
+                local source=GetArmyBrain(2):GetListOfUnits(categories.COMMAND,false,true)[1]
+                local amounts={${amounts.join(',')}}
+                local amount=amounts[t-${first}+1]
+                mark('hit',victimId,entity(source),'Normal',amount,victim:GetHealth())
+                mark('prior',victimId,entity(victim:GetParent()),victim:IsUnitState('Attached'),
+                    victim:GetCurrentLayer(),not not victim.Dead)
+                Damage(source,victim:GetPosition(),victim,amount,'Normal')
+                local gone=victim:BeenDestroyed()
+                mark('after',victimId,gone and '-' or victim:GetHealth(),gone or not not victim.Dead,gone)
+            else
+                mark('absent',entity(owner))
+            end
+        end
+        if victim and victim:BeenDestroyed() then
+            mark('gone',victimId)
+            victim=nil
+        end`
 }
 
 function replacement({hit,damage,probe}){
@@ -186,7 +273,7 @@ ${create.join('\n')}
         return list
     end${probe?observation(plan):''}${plan.hit?'\n    local victim,victimId':''}
     while GetGameTick()<${cap-1} do
-        local t=GetGameTick()${enhance}${plan.hit?replacement(plan):''}
+        local t=GetGameTick()${enhance}${plan.amounts?bandDamage(plan):plan.hit?replacement(plan):''}
         if t==${start} then
             target:SetHealth(worker,2150)
             mark('damage',entity(target),target:GetHealth())

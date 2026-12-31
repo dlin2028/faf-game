@@ -1,0 +1,4 @@
+case	unit	owner	valid	firstMoving	clamp	reverse	launches	reads	specialMinusOne	attachedEmitters	propEmitters	finalProps
+tactical	ueb2108	1048577	string|Floatation|false	342	361	407	376	0	0	376=Muzzle,376=Muzzle,376=Muzzle,412=4,412=4,412=4	416=2	1
+tactical	ueb4302	4	string|Floatation|true	6	-	-	-	0	24	10=2,15=1	24=3	1
+strategic	ueb4302	1	string|Floatation|true	6	32	-	3238	0	32	3238=Turret_Muzzle01,3260=4,3295=3,3295=3,3295=3	3303=3	1

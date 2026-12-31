@@ -12,7 +12,7 @@ export const wreckFields={...injuryFields,...extra}
 export const wreckProbes=[...injuryProbes,...Object.keys(extra)]
 const extraRow=row=>Object.hasOwn(extra,row.marker.split('|',1)[0])
 
-function transfers(job,rows,owners) {
+export function transfers(job,rows,owners) {
   // The injury hook runs inside the outer factory call, before prop creation.
   const trace=rows.filter(r=>extraRow(r)||/^stage\|\d+\|CreateWreckage$/.test(r.marker))
   if(!job.probe) {

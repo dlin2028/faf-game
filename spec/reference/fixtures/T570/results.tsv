@@ -1,0 +1,4 @@
+case	unit	owner	injury	lethal	copy	prop	accepted	gone	poll	pollDiff	launchPath	launchPathDiff	liveRequest	liveRequestDiff	ownerTransfer	ownerTransferDiff	propSamples	propDiff	propEmit	propEmitDiff
+tactical	ueb4302	4	10	15	24	804257792	true	26	105	42	0	0	4	2	10	4	25	20	1	1
+tactical	ueb2108	1048577	350	412	416	804257793	true	418	1048	786	8	6	7	3	16	12	40	35	1	1
+strategic	ueb4302	1	3260	3295	3303	804257792	true	3305	1290	516	5	2	7	4	10	4	25	20	1	1

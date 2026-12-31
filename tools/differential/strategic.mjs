@@ -51,7 +51,7 @@ export function strategic({id,kind,field,variant,probe}) {
   return {plan,script:scenario(plan)}
 }
 
-const clocks = `
+export const clocks = `
     local function clock(name,a)
         if a then
             mark('clock',site.id,stage,name,a:GetAnimationTime(),a:GetAnimationDuration(),a:GetAnimationFraction(),a:GetRate())
@@ -61,6 +61,19 @@ const clocks = `
     end
     clock('unpack',u:GetWeapon(1).UnpackAnimator)
     clock('construction',u.PermOpenAnimManipulator)`
+
+export const projectileProbe=`local function entity(o)
+    if o and o.GetEntityId then return o:GetEntityId() end
+    return -1
+end
+local function projectile(site,stage,o)
+    local x,y,z=o:GetPositionXYZ()
+    local q=o:GetOrientation()
+    local a,b,c=o:GetVelocity()
+    local t=o:GetCurrentTargetPosition()
+    mark(stage,site.id,o:GetEntityId(),x,y,z,q[4],q[1],q[2],q[3],a,b,c,t[1],t[2],t[3])
+end
+`
 
 function observer(variant) {
   const full = Object.hasOwn(extended,variant) && variant!=='restart'
@@ -86,18 +99,7 @@ local function observeFactory(key)
 end
 observeFactory('CreateSlider')
 observeFactory('CreateAttachedEmitter')
-local function entity(o)
-    if o and o.GetEntityId then return o:GetEntityId() end
-    return -1
-end
-local function projectile(site,stage,o)
-    local x,y,z=o:GetPositionXYZ()
-    local q=o:GetOrientation()
-    local a,b,c=o:GetVelocity()
-    local t=o:GetCurrentTargetPosition()
-    mark(stage,site.id,o:GetEntityId(),x,y,z,q[4],q[1],q[2],q[3],a,b,c,t[1],t[2],t[3])
-end
-local function path(site,stage)
+${projectileProbe}local function path(site,stage)
     local u=site.unit
     local x,y,z=u:GetPositionXYZ()
     local q=u:GetOrientation()

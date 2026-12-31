@@ -1,0 +1,4 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/ueb2108/ueb2108_lod0.scm	/units/ueb2108/ueb2108_aopen.sca	1	0	3d23d70a	35000000 41335249 3646c01f 3f3504f2 b2e54985 3f3504f4 b2e54985	Door_Left	WeaponUnpackAnimation	eeaad89c128cd1aca84776f7d1b769f53b0c49491181618048c517932b25f3d2
+/units/ueb2108/ueb2108_lod0.scm	/units/ueb2108/ueb2108_aopen.sca	2	0	3d23d70a	35000000 41332485 3646c01f 3f3504f3 b3ee5755 bf3504f3 33ee5755	Door_Right	WeaponUnpackAnimation	af9234aa02a962140ea215c0bfff78ceec6eeb40f429f95df67cf1a0d1540d95
+/units/ueb4302/ueb4302_lod0.scm	/units/ueb4302/ueb4302_aopen.sca	2	0	3fb33333	be475684 3eef3294 bbad2caa 3f350469 bb5e1946 bf35046d bb5df5eb	B02	AnimationPermOpen	238a30c973d68cc5f1ea02d61ddb06ae26e632b8f4507be0c3954a24c980bd93

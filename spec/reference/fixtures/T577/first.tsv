@@ -1,0 +1,5 @@
+profile	id	stage	row	tick	entity	unit	slot	field	reason
+base	pods-575-xeb0104-p	effect-point	5543	373	4	xea3204	1	x	ancestor
+engine	pods-575-xeb0104-p	effect-point	5544	373	4	xea3204	5	x	selected
+base	pods-576-xeb0104-p	effect-point	5543	373	4	xea3204	1	x	ancestor
+engine	pods-576-xeb0104-p	effect-point	5544	373	4	xea3204	5	x	selected

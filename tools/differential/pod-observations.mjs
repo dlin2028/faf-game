@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { activatePodDamage, inspectPodDamage, podDamageFields, podDamageProbes } from './pod-damage.mjs'
 
 export const podFields={
+  ...podDamageFields,
   spawn:'entity id army x y z',site:'entity health count first',damage:'entity health',
   issue:'entity item',equipped:'entity item active',repair:'entity target',clear:'entity',
   frame:'entity health count mass energy massUse energyUse',
@@ -9,7 +11,7 @@ export const podFields={
   hit:'entity source type amount health',absent:'entity',gone:'entity',killed:'entity',
   attach:'entity owner socket',detach:'entity owner socket',end:''
 }
-export const podProbes=['frame','unit','pose','point','attach','detach','killed']
+export const podProbes=[...podDamageProbes,'frame','unit','pose','point','attach','detach','killed']
 const numeric=v=>assert(v.every(x=>x!==''&&Number.isFinite(+x)))
 const flag=s=>{assert(s==='true'||s==='false');return s==='true'}
 const equalPoint=(a,b)=>a.every((v,i)=>Object.is(+v,+b[i]))
@@ -66,12 +68,15 @@ function inspect(job,rows){
     return {...state,points,body:body.slice(0,3)}
   }
   let previous,firstFull=null
-  const loss=job.hit?{hit:job.hit,entity:null,killed:null,gone:null,replacedBy:null}:null
+  const losses=[job.hit,job.again,job.third].filter(Boolean).map(hit=>({hit,entity:null,killed:null,gone:null,replacedBy:null}))
+  let loss=null
   const equipped=[]
   for(let t=5;t<cap-1;t++){
     listen()
     if(t===job.issue)take(t,'issue',station,job.item)
-    if(t===job.hit){
+    if(losses.some(r=>r.hit===t)){
+      if (loss) assert(loss.gone&&loss.gone<t,'Prior handle still present')
+      loss=losses.find(r=>r.hit===t)
       if(rows[i]?.marker.startsWith('absent|'))take(t,'absent',station)
       else{
         const [entity,source,type,amount,hp]=take(t,'hit')
@@ -113,7 +118,7 @@ function inspect(job,rows){
     const active=[]
     for(let j=0;j<+n;j++){
       const pod=unit(t,child)
-      const life=loss?.gone&&t>loss.gone&&pod.entity===loss.entity?2:1
+      const life=1+losses.filter(r=>r.gone&&t>r.gone&&pod.entity===r.entity).length
       const key=pod.entity+'/'+life
       if(!series.has(key))series.set(key,{entity:pod.entity,life,samples:[]})
       const {samples}=series.get(key)
@@ -161,7 +166,12 @@ function inspect(job,rows){
       gapGainTicks:gap.filter(r=>r.gain).length,soleGapGains:idleGains.length,
       stopped,postGain,interrupted:continuous&&before&&stopped&&postGain!==null}
   })
-  if(loss?.gone&&series.has(loss.entity+'/1')){
+  if(job.again) {
+    for (const r of losses) {
+      const next=children.find(c=>c.first>r.gone)
+      if(r.gone&&next)r.replacedBy={entity:next.entity,life:next.life,first:next.first}
+    }
+  } else if(loss?.gone&&series.has(loss.entity+'/1')){
     const original=children.find(c=>c.entity===loss.entity&&c.life===1)
     const next=children.find(c=>c.first>loss.gone&&c.first>original.last+1&&c.joined!==null)
     if(original.joined!==null&&original.last<=loss.gone&&next){
@@ -170,15 +180,18 @@ function inspect(job,rows){
   }
   const facts={station,builder,site,children,callbacks,sites,equipped,loss,firstFull,complete:sites.at(-1).hp===2500,
     directPodOrders:false}
+  if(job.again)facts.losses=losses
   return {owners,contexts,facts}
 }
 
 export function inspectPods(job,left,right){
+  if(job.amounts)return inspectPodDamage(job,left,right,inspect)
   const a=inspect(job,left),b=inspect(job,right)
   return {owners:a.owners,describe:i=>a.contexts.get(i),summary:{reference:a.facts,candidate:b.facts}}
 }
 
 export function activatePods(job,events,add){
+  if(job.amounts)activatePodDamage(job,events,add)
   const {reference,candidate}=events.pods
   const match=(stage,a,b)=>{
     const counts=events.byStage[stage]

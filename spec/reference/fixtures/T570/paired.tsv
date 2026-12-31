@@ -1,0 +1,3 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+defense-570-tactical	560	560	12	560	7227	42	1,1,1,1	1,1,1,1	-	bank=1,spawn=5,hp=9,stock=7,hit=4,result=4,follow=4,order=2,gone=2,ground=1,site=2,end=1	c9173c9c2c3346bdd6def6cd51c67c4a594566aa26775222ee663b55fbd11e2a	e88b7873baefe159d6bf0528ce41e6979667e9bb6e132bd950772f1a2ac8ce7a
+defense-570-strategic	3450	3450	69	3450	17987	104	1,1,1,1	1,1,1,1	-	bank=2,spawn=2,hp=4,stock=18,order=8,supply=60,ground=1,hit=2,result=2,follow=2,gone=1,site=1,end=1	d4943b46e9b35c3b4e77c71e8a807ad58663d4b0febea0e6e7146623a5c91d18	5447769e8a92d6d0c4f9634c44ac0628cf44fc434c5b6b5f50fa4b2ef5368419
