@@ -27,10 +27,10 @@ test('each D11 assembly size agrees with its independent desktop ledger', () => 
     .filter(name => /^sim-\d+-(additions|changes)\.tsv$/.test(name))
     .map(name => name.split('-')[1]).filter(n => Number(n) >= 33)
     .map(n => 'sim-' + n)
-  for (let n = 33; n <= 106; n++) assert(editions.includes('sim-' + n))
+  for (let n = 33; n <= 107; n++) assert(editions.includes('sim-' + n))
   for (const edition of editions) {
     const files = catalog(edition).files.filter(f => f.source === 'reproduction')
-    assert.equal(files.length, Number(edition.slice(4)) >= 103 ? 6370 : Number(edition.slice(4)) >= 99 ? 6366 : Number(edition.slice(4)) >= 95 ? 6365 : Number(edition.slice(4)) >= 94 ? 6364 : Number(edition.slice(4)) >= 93 ? 6362 : Number(edition.slice(4)) >= 92 ? 6356 : Number(edition.slice(4)) >= 87 ? 6355 : Number(edition.slice(4)) >= 85 ? 6347 : Number(edition.slice(4)) >= 84 ? 6346 : Number(edition.slice(4)) >= 83 ? 6343 : Number(edition.slice(4)) >= 81 ? 6341 : Number(edition.slice(4)) >= 80 ? 6339 : Number(edition.slice(4)) >= 77 ? 6334 : Number(edition.slice(4)) >= 70 ? 6327 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92','sim-93','sim-94','sim-95','sim-96','sim-97','sim-98','sim-99','sim-100','sim-101','sim-102','sim-103','sim-104','sim-105','sim-106'].includes(edition) ? 6325 : edition === 'sim-55' ? 6308 : edition === 'sim-54' ? 6300 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 6299 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 6298 : edition === 'sim-43' || edition === 'sim-44' ? 6296 : 6295, edition)
+    assert.equal(files.length, Number(edition.slice(4)) >= 103 ? 6370 : Number(edition.slice(4)) >= 99 ? 6366 : Number(edition.slice(4)) >= 95 ? 6365 : Number(edition.slice(4)) >= 94 ? 6364 : Number(edition.slice(4)) >= 93 ? 6362 : Number(edition.slice(4)) >= 92 ? 6356 : Number(edition.slice(4)) >= 87 ? 6355 : Number(edition.slice(4)) >= 85 ? 6347 : Number(edition.slice(4)) >= 84 ? 6346 : Number(edition.slice(4)) >= 83 ? 6343 : Number(edition.slice(4)) >= 81 ? 6341 : Number(edition.slice(4)) >= 80 ? 6339 : Number(edition.slice(4)) >= 77 ? 6334 : Number(edition.slice(4)) >= 70 ? 6327 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92','sim-93','sim-94','sim-95','sim-96','sim-97','sim-98','sim-99','sim-100','sim-101','sim-102','sim-103','sim-104','sim-105','sim-106','sim-107'].includes(edition) ? 6325 : edition === 'sim-55' ? 6308 : edition === 'sim-54' ? 6300 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 6299 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 6298 : edition === 'sim-43' || edition === 'sim-44' ? 6296 : 6295, edition)
     assert.equal(expectedProviderBytes(edition), files.reduce((sum,f) => sum+f.bytes,0), edition)
   }
 })
@@ -68,7 +68,7 @@ test('D11 editions explicitly extend only the sim-32 brief', () => {
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-36']))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-35']))
   assert.throws(() => selectEdition('sim-31', ['--edition', 'sim-34']))
-  for (const options of [['--edition', 'sim-107'], ['--edition', 'sim-033'],
+  for (const options of [['--edition', 'sim-108'], ['--edition', 'sim-033'],
     ['--edition', 'sim-33', '--edition', 'sim-32']]) {
     assert.throws(() => selectEdition('sim-32', options))
   }
@@ -329,7 +329,7 @@ if (process.argv.length > 2) {
     assert.equal(header, 'path\tbytes\tsha256')
     assert.equal(rows.pop(), '')
     const d11 = expectedProviderBytes(edition) !== undefined
-    assert.equal(rows.length, (d11 ? 6295 : 6276) + (Number(edition.slice(4)) >= 70 ? 32 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92','sim-93','sim-94','sim-95','sim-96','sim-97','sim-98','sim-99','sim-100','sim-101','sim-102','sim-103','sim-104','sim-105','sim-106'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')))
+    assert.equal(rows.length, (d11 ? 6295 : 6276) + (Number(edition.slice(4)) >= 70 ? 32 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92','sim-93','sim-94','sim-95','sim-96','sim-97','sim-98','sim-99','sim-100','sim-101','sim-102','sim-103','sim-104','sim-105','sim-106','sim-107'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')))
     const additions = new Set(extra.slice(1).map(line => 'content' + line.split('\t')[0]))
     let total = 0, added = 0
     let previous = ''

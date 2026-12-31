@@ -1,0 +1,13 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T493	fire-3840-19-0c232167a8d7-p	regressed	7ce6c73dfbcd6d75d16a64e037bbe408c9c9f5c3a7d575de373358e57aa2137e	200	views	11	13	2	212	presence
+T493	fire-3840-19-0c232167a8d7-p	regressed	7ce6c73dfbcd6d75d16a64e037bbe408c9c9f5c3a7d575de373358e57aa2137e	200	entries	151	175	24	212	presence
+T493	travel-3840-18-83e42a61ec75-p	regressed	790747d82576bde8cd9e47f0c60b222752cbaabfba7a4789fdf3e1da2da422ea	300	views	16	21	5	317	presence
+T493	travel-3840-18-83e42a61ec75-p	regressed	790747d82576bde8cd9e47f0c60b222752cbaabfba7a4789fdf3e1da2da422ea	300	entries	202	262	60	317	presence
+T493	fire-3840-2-9b94c0c18c02-p	regressed	de501f54b98480301e0c2f2c6f805ee08f499f28006329c8628d9ce6368143ec	200	views	14	17	3	215	presence
+T493	fire-3840-2-9b94c0c18c02-p	regressed	de501f54b98480301e0c2f2c6f805ee08f499f28006329c8628d9ce6368143ec	200	entries	760	904	144	215	presence
+T493	air-water-421-ura0401-6-p	regressed	6e4b1e2bc84044ef10971dacc0ba8d09b0d85085f576c11bd7665eed4d365bc1	450	views	24	25	1	475	presence
+T493	air-water-421-ura0401-6-p	regressed	6e4b1e2bc84044ef10971dacc0ba8d09b0d85085f576c11bd7665eed4d365bc1	450	entries	62	64	2	475	presence
+T493	air-water-421-ura0401-14-a	regressed	2cd4f598b97691a24f2dfa3a6f168525b4a81c82d88c6973a06a403fbbb7963a	450	views	21	23	2	472	presence
+T493	air-water-421-ura0401-14-a	regressed	2cd4f598b97691a24f2dfa3a6f168525b4a81c82d88c6973a06a403fbbb7963a	450	entries	54	58	4	472	presence
+T493	service-416-ual0301-nanocombat-clear20-a	regressed	47c32e1bd43a4b59d9e3fd8e39959b9b5a2fdd54f932bb0b780ab0aeaedafc9b	400	views	20	26	6	421	presence
+T493	service-416-ual0301-nanocombat-clear20-a	regressed	47c32e1bd43a4b59d9e3fd8e39959b9b5a2fdd54f932bb0b780ab0aeaedafc9b	400	entries	255	327	72	421	presence

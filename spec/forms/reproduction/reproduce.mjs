@@ -1289,7 +1289,9 @@ function linkedLayout({ path, detail, joints, scale }) {
   const prior = waterParents.get(id)
   const raisedRing = id==='uab1104' && joints[8]?.[1]===1
   if (raisedRing) check(joints[1]?.[0]==='Axis' && joints[8][0]==='Ring', 'Invalid target selector')
-  const measured = raisedRing ? prior.with(8,1) : prior
+  const cargoSlot = id==='url0303' && joints[21]?.[1]===13
+  if (cargoSlot) check(joints[21][0]==='Lug21' && joints[20]?.[1]===12, 'Invalid transport loss layout')
+  const measured = raisedRing ? prior.with(8,1) : cargoSlot ? prior.with(21,13) : prior
   const corrected = measured && measured.every((p,i)=>joints[i]?.[1]===p)
   const prop=landProps.has(id)
   const endpoints = prop ? [] : structureEnds.get(id) ?? landEnds.get(id)
@@ -1364,6 +1366,17 @@ function linkedLayout({ path, detail, joints, scale }) {
     for (const [i,label,parent] of movement) {
       names[i] = label
       if (parent!==undefined) supports.set(i,parent)
+    }
+  }
+  // T499 commanders change each set of upgrade parents as one layout.
+  const upgrades = id==='ual0001' ? [[16,14,'Left_Upgrade'],[18,15,'Right_Upgrade']]
+    : id==='uel0001' ? [[17,15,'Left_Upgrade'],[27,17,'Left_Upgrade_Muzzle']]
+    : id==='url0001' ? [[17,15,'Right_Upgrade']]
+    : id==='xsl0001' ? [[16,12,'Right_Upgrade']] : []
+  if (upgrades.some(([i,p])=>joints[i]?.[1]===p)) {
+    for (const [slot,parent,label] of upgrades) {
+      check(joints[slot][0]===label && joints[slot][1]===parent, 'Invalid commander upgrade layout')
+      supports.set(slot,parent)
     }
   }
   // T356 reparents these two pairs together. Previous layouts keep

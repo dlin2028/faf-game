@@ -2,7 +2,7 @@
 // binds under the measured gameplay transforms.
 import { frame } from './frames.mjs'
 import { civicMount } from './rig.mjs'
-import { hasLandRoots, hasUpgradeControls, hasResourceControls } from '../../spec/inventory/edition.mjs'
+import { hasLandRoots, hasUpgradeControls, hasResourceControls, hasSinkingControls } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
 // T454. The shared clip belongs to UAB2204. Its named emitter paths
@@ -337,7 +337,46 @@ function backUpgrade(record,table,edition) {
   return {...record,design:{...design,bones,edition,structureBase:design,artwork:design.artwork??design}}
 }
 
+// T499 and T501. Each record replaces a previously generated leaf.
+// The UEF emitter at 27 inherits the revised attachment at 17.
+const leaves = new Map([
+  ['ual0001',[[16,5],[18,6]]],
+  ['uel0001',[[12,7],[17,1],[27,0]]],
+  ['url0001',[[17,2]]],
+  ['xsl0001',[[6,3],[16,8]]],
+  ['url0303',[[21,0]]]
+])
+
+function attachmentModel(record,table,edition) {
+  const {path,design}=record, id=design.id
+  const actor=table('roster').find(r=>r.id===id)
+  const points=table('controls').filter(r=>r.key===id)
+  const bones=design.bones.slice()
+  if (!design.linked || path!==design.path || actor?.model!==path ||
+      actor.provider!=='units.scd' || +actor.count!==bones.length || points.length!==bones.length)
+    throw Error('Unexpected attachment model '+path)
+  for (const [slot,previous] of leaves.get(id)) {
+    const joint=bones[slot], point=points[slot], parent=+point.parent
+    const name=point.selector==='-'?'Lug'+slot:point.selector
+    if (joint.i!==slot || joint.name!==name || joint.parent!==previous ||
+        +point.slot!==slot || parent<0 || parent>=slot || !joint.restRotation ||
+        bones.some(b=>b.parent===slot))
+      throw Error('Unexpected attachment on '+id+' at '+slot)
+    const {local,rotation}=localPose(point)
+    bones[slot]={...joint,parent,local,rotation,...frame(bones[parent],local,rotation)}
+  }
+  return {...record,design:{...design,bones,edition,
+    structureBase:design.structureBase??design,artwork:design.artwork??design}}
+}
+
 export function structureModel(record,table,edition) {
+  const result=structureRest(record,table,edition)
+  if (record.lod===0 && hasSinkingControls(edition) && leaves.has(result.design?.id))
+    return attachmentModel(result,table,edition)
+  return result
+}
+
+function structureRest(record,table,edition) {
   if (record.lod===0 && hasResourceControls(edition) && record.design?.id==='ual0001')
     return backUpgrade(record,table,edition)
   if (record.lod===0 && hasResourceControls(edition) && resources.has(record.design?.id))

@@ -1,0 +1,12 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T498	sockets-498-heat-p	prior	5	point	17	x	1	ual0001	16	1208	1208
+T498	sockets-498-tactical-p	prior	5	point	15	x	1	uel0001	12	5323	5322
+T498	sockets-498-crysalis-p	prior	5	point	17	x	1	ual0001	16	1208	1208
+T498	sockets-498-stabilize-p	prior	5	point	14	x	1	uel0001	12	3012	3012
+T498	sockets-498-cooling-p	prior	5	point	13	x	1	url0001	17	1004	1004
+T498	sockets-498-regen-p	prior	5	point	12	y	1	xsl0001	6	4008	4008
+T498	sockets-498-rate-p	prior	5	point	12	y	1	xsl0001	6	2008	2008
+T500	cargo-422-url0303-0-p	prior	5	control	25	x	2	url0303	21	5948	9
+T500	cargo-422-url0303-1-a	prior	499	present	11	tick	2	url0303	-	1	0
+T500	cargo-422-url0303-1-p	prior	5	control	25	x	2	url0303	21	8197	13
+T500	cargo-422-url0303-3-p	prior	5	control	25	x	2	url0303	21	8184	16

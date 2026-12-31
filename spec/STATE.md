@@ -9,14 +9,14 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-106](reproduction/sim-106.md) restores 21,040 unequal markers
-on factory, economy and shield trials. All [1,652 recordings](reference/fixtures/T493/README.md)
+[Sim-107](reproduction/sim-107.md) recovers four live cargo failures
+at beats 273 and 274. All [1,672 recordings](reference/fixtures/T502/README.md)
 match live states, computed checks, ordered entries and observations.
-Seven stored reports are missing and 27 recordings pass the full
-comparison through the reader tails. Separate cargo losses first
-diverge at beats 273 and 274 on this edition. The earlier
-[two-way exchange](reference/fixtures/T482/README.md) used sim-103 on
-an independent field.
+Nine stored reports are missing. Twenty-four recordings pass the
+full comparison through the reader tails. Separate aircraft water
+tests on this edition first diverge at beats 19, 31 and 39.
+The [two-way exchange](reference/fixtures/T497/README.md) used sim-106
+on an independent field.
 The default stays at sim-32. Independent
 [stock fields](reference/fixtures/T353/findings.md), service play
 and ordinary replay exchange remain open.
