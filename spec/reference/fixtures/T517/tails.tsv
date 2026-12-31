@@ -1,0 +1,3 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T515	water395-395-1-xes0205-a	regressed	d97bd9cd432635f69f2b440a2eb26f0f34b4a6ec85648b0bf8c895b10523247c	450	views	20	26	6	471	presence
+T515	water395-395-1-xes0205-a	regressed	d97bd9cd432635f69f2b440a2eb26f0f34b4a6ec85648b0bf8c895b10523247c	450	entries	55	67	12	471	presence

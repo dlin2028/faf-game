@@ -1,0 +1,5 @@
+id	side	tick	serial	draw	slot	path	measuredXYZ	surface	depth	offsetXYZ	scaleDraw	scale	derivedSide	lifeDraw	lifetime	waitDraw	wait
+cargo-422-url0106-6-p	root110	265	1	11	4	0/1/4	42e110b1 413e4f09 43501156	41400000	3dd87b80	bcf5de59 3e03476b 3d70d422	12	3e8a2959	shallow	13	119	14	3f4aa6fe
+cargo-422-url0106-6-p	root110	272	2	20	7	0/1/4/7	42e16b48 4139768e 434fc798	41400000	3ed12e40	bdd276cb 3e326af6 bda49f6f	21	3ed74a00	shallow	22	180	23	3f023e86
+cargo-422-url0106-6-p	root110	280	4	32	7	0/1/4/7	42e19d33 4137a454 434fe8aa	41400000	3f05bac0	3c5da18c 3d6dd989 3cb9d735	33	3ee16b9e	shallow	34	61	35	3f2a4ac6
+cargo-422-url0106-6-p	root110	292	5	44	9	0/3/6/9	42e24c18 413bad8a 434ff722	41400000	3e8a4ec0	3d01de1f 3e30fbd0 3c970e45	45	3ef6840e	shallow	46	91	47	3f58ca33

@@ -9,7 +9,19 @@ existing fixture and admission criteria when they apply. For a new trial,
 state the inputs, the outcomes that distinguish the alternatives and
 when to stop. Link the result once, including a rejection or missing fact.
 
-## 1. What do the original multiplayer maps supply?
+## 1. Do both clients reproduce the same Neroxis map?
+
+Start with one [Neroxis case](GOAL.md#neroxis-maps). Record the full
+map name, version, seed and options. Compare the inputs resolved by a
+relocated faf-game installation and an ordinary FAF 3840 peer. If they
+differ, isolate the first simulation difference. If they agree, test
+both host roles and reciprocal replay playback. Report local and service
+results separately.
+
+### Earlier controls
+
+Use the following observations for relevant regressions. Skip original
+map reproduction and use generated maps for new compatibility claims.
 
 **M1 · Does the live alert require a separate image?**
 [L31](reference/fixtures/L31/findings.md) qualified the observed menu

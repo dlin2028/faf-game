@@ -1,0 +1,8 @@
+id	side	tick	ordinal	helper	lowBits	highBits	valueBits	decimal
+cargo-422-xal0305-2-p	reference	267	16	GetRandomInt	00000000	41880000	41300000	11
+cargo-422-xal0305-2-p	reference	267	17	GetRandomFloat	3e800000	3f000000	3e90fa0d	0.28315773606300354
+cargo-422-xal0305-2-p	reference	267	18	GetRandomFloat	3ecccccd	3f800000	3f2dbd88	0.67867326736450195
+cargo-422-xal0305-2-p	sim110-root289	267	16	GetRandomInt	00000000	41880000	41300000	11
+cargo-422-xal0305-2-p	sim110-root289	267	17	GetRandomFloat	3e800000	3f000000	3e90fa0d	0.28315773606300354
+cargo-422-xal0305-2-p	sim110-root289	267	18	GetRandomInt	42480000	43480000	42ca0000	101
+cargo-422-xal0305-2-p	sim110-root289	267	19	GetRandomFloat	3ecccccd	3f800000	3f210f4c	0.62913966178894043

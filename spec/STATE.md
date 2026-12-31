@@ -9,20 +9,23 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-109](reproduction/sim-109.md) restores the measured XEL0305
-target positions after death. All [1,734 recordings](reference/fixtures/T515/README.md)
+[Sim-110](reproduction/sim-110.md) restores XSL0104 motion during
+carrier loss. All [1,738 recordings](reference/fixtures/T517/README.md)
 match live states, computed checks, ordered entries and observations.
-Ten stored reports are missing. Twenty-two recordings agree through
-shutdown. The [new XSL0104 test](reference/fixtures/T516/README.md)
-differs at beat 274 with two prior scouts on both sim-108 and sim-109.
+Ten stored reports are missing. Twenty-six recordings agree through
+shutdown. The [URL0106 and XAL0305 tests](reference/fixtures/T519/README.md)
+diverge from beat 272. [Earlier AI checks](reference/fixtures/T520/README.md)
+remain available as regression controls.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted
 and joined a custom game. The [Independent and Player readers](reference/fixtures/T513/README.md)
 agree on the current Relay Plain skirmish through beat 2487.
 The sim-32 recording still diverges at 62 on sim-108.
-The default stays at sim-32. Independent
-[stock fields](reference/fixtures/T353/findings.md), service play
-and ordinary replay exchange remain open.
+The default stays at sim-32. [Neroxis maps](GOAL.md#neroxis-maps)
+are now the target for standalone play, service matches and replay
+exchange. All three still need verification on generated maps.
+Keep [stock map observations](reference/fixtures/T353/findings.md)
+for regression work only.
 
 ## Working baseline
 

@@ -1,0 +1,10 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T515	water-3840-ues0305-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T515	water395-395-1-xes0205-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T515	fire-return-hold-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T515	service-416-uel0301-bubbleshield-power-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T515	ferry-445-ura0107-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T515	fire-coast-east-uab2205-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T516	cargo-422-xsl0104-2-a	recovered	recovered	different	167	3	1	0	274	state	digest	441	gone	tick	0	0	0	0	-	-	-	-	-	-
+T516	cargo-422-xsl0104-2-p	recovered	recovered	different	167	3	1075	16	274	state	digest	265	control	x	0	0	0	0	-	-	-	-	-	-
+T516	cargo-422-xsl0104-3-p	matched	recovered	different	0	0	515	1	-	-	-	265	control	forwardX	0	0	0	0	-	-	-	-	-	-

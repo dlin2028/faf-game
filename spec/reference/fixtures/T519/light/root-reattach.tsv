@@ -1,0 +1,2 @@
+id	side	birthTick	helper	rootTick	serial	draw	measuredRootXYZ	calculatedRootXYZ_WXYZ	measuredBodyXYZ_WXYZ	accelerationDraw	perturbation	nextTick	parent	attached	layer	nextBodyXYZ_WXYZ
+cargo-422-url0106-6-p	root110	265	268435460	272	3	23	42e19887 413be921 434ffa1f	42e19887 413be921 434ffa1f 3eff30f2 3e92024b 3f4ce7e9 3e3025f6	42e13c6a 41400000 43501f00 3f3504f2 399839be 3f3504f4 399839bf	24	3ba72510	273	268435460	true	Water	42e12415 413f9058 434fdb34 3f4cf435 be91bc63 3eff498e be2f9a24

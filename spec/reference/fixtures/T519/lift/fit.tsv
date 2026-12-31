@@ -1,0 +1,13 @@
+id	phase	firstTick	lastTick	rows	currentFit	priorFit	selectedFit	selectedXYZ	selectedForward
+cargo-422-xsl0104-2-p	still	5	15	55	55	55	55	55	55
+cargo-422-xsl0104-2-p	approach	16	30	75	0	0	0	0	0
+cargo-422-xsl0104-2-p	stationary	31	32	10	10	10	10	10	10
+cargo-422-xsl0104-2-p	hoist	33	36	20	0	20	20	20	20
+cargo-422-xsl0104-2-p	fold-in-hoist	37	40	20	0	10	10	20	10
+cargo-422-xsl0104-2-p	later	41	440	2000	2000	65	2000	2000	2000
+cargo-422-xsl0104-3-p	still	5	15	55	55	55	55	55	55
+cargo-422-xsl0104-3-p	approach	16	30	75	0	0	0	0	0
+cargo-422-xsl0104-3-p	stationary	31	32	10	10	10	10	10	10
+cargo-422-xsl0104-3-p	hoist	33	36	20	0	20	20	20	20
+cargo-422-xsl0104-3-p	fold-in-hoist	37	40	20	0	10	10	20	10
+cargo-422-xsl0104-3-p	later	41	435	1975	1975	65	1975	1975	1975

@@ -3,6 +3,24 @@ import { measuredEventPaths } from './event-controls.mjs'
 
 const fixtures = new URL('../../spec/reference/fixtures/',import.meta.url)
 
+// T516. The held fold precedes the selected death action on the rider.
+export function cargoLossInputs(table) {
+  const expected=new Map([
+    ['411',[4,6,11,18]],
+    ['412',[0,1,3,6,8,11,15,18]],
+    ['414',[3,4,8,15]]
+  ])
+  const names=new Map([
+    [0,'XSL0104'],[1,'Torso'],[3,'Leg_Upper_04'],[4,'Leg_Upper_03'],
+    [6,'Leg_Upper_01'],[8,'Leg_Lower_04'],[11,'Leg_Lower_01']
+  ])
+  const numeric=new Map()
+  for(const [group,slots] of expected)
+    for(const slot of slots) if(names.has(slot))numeric.set(group+'/'+slot,names.get(slot))
+  const {bindings,values,sources}=measuredEventPaths(table,['T516/'],numeric,expected,{ordered:true})
+  return {bindings,values,sources,anchors:[],reads:new Set(sources.keys()),additions:new Set()}
+}
+
 export function transferInputs(table) {
   const expected = new Map([
     ['87',[0,1,2,3,6,7,8,11,12]],['88',[2,3,7,8,11,12]],

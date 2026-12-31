@@ -11,7 +11,7 @@ const priorSeats = {
 const actions=spec('v2/attachments/actions')
 const requests={
   uel0303:[14],xsl0101:[8],xsl0104:[18],del0204:[12,17],ual0303:[11],
-  url0303:[16,17,18,19,20,21,22,23]
+  url0303:[16,17,18,19,20,21,22,23],url0106:[4],xal0305:[14]
 }
 const second=['xsl0101','xsl0104','del0204','ual0303']
 
@@ -21,6 +21,8 @@ function pair(unit,prelude,seed=422){
     kind:'sink',water:true,subject:'drop',unit,field:'flat',seed,prelude,probe
   }))
 }
+const alternateRiders=(prefix,unit)=>Object.fromEntries(
+  Array.from({length:9},(_,n)=>[prefix+n,pair(unit,n)]))
 const staticPair=n=>pair('url0306',n,424)
 const folds=Array.from({length:17},(_,i)=>pair('ual0303',i,437))
 function carriers(carrier,losses){
@@ -39,6 +41,8 @@ export const cargoFamilies={
   cargoPilot:[...pair('uel0303',0),...pair('uel0303',1)],
   cargoSeraphim:[2,3].flatMap(n=>pair('xsl0104',n)),
   ...Object.fromEntries([4,5,6,7,8].map(n=>['cargoSeraphim'+n,pair('xsl0104',n)])),
+  ...alternateRiders('cargoLight','url0106'),
+  ...alternateRiders('cargoHeavy','xal0305'),
   cargoCybranThree:pair('url0303',3),
   cargoCybran:[...pair('url0303',0),...pair('url0303',1)],
   cargoLand:second.flatMap(unit=>pair(unit,0)),

@@ -380,6 +380,16 @@ state on sim-109 occurs at 274. Families `cargoSeraphim4` through
 `cargoSeraphim8` are available for further trials and have no T516
 result.
 
+For [T519](../../spec/reference/fixtures/T519/README.md), generate
+`--family cargoLight6` for URL0106 or `--family cargoHeavy2` for
+XAL0305. Vary the final digit from 0 through 8 while retaining the
+seed and orders. Light 0–6 and Heavy 0–3 cover all five observed
+death choices. Use the loaded paths to classify them. Compare the
+rider before boarding, held fold, death, helper birth, reattachment
+and calls after each slot read. A correction to the root can change
+a waterline branch before the next unequal completed state. Keep
+all scout counts used to find each selection in the regression plan.
+
 ### Cover untested land actors
 
 Use the [T469 procedure](../../spec/changes/2026-12-30-uncovered-land.md)
