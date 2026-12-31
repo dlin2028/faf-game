@@ -1,0 +1,11 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T578	crash405-uaa0310-3-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T578	fire-air-390-5-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T578	water395-395-4-ues0202-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T578	fire-3840-9-dea7505a7c6e-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T578	fire-3840-2-9b94c0c18c02-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T578	aim468-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T585	carrier-584-ura0104-url0106-0-p	matched	recovered	different	0	0	1	1	-	-	-	274	point	forwardX	0	0	0	0	-	-	-	-	-	-
+T585	carrier-584-uea0104-xsl0101-0-p	matched	recovered	different	0	0	6	4	-	-	-	265	read	x	0	0	0	0	-	-	-	-	-	-
+T590	pods-589-xeb0104-9822-p	matched	recovered	different	0	0	1	0	-	-	-	111	effect-point	x	0	0	0	0	-	-	-	-	-	-
+T590	pods-589-xeb0104-9824-p	matched	recovered	different	0	0	7	0	-	-	-	112	effect-point	x	0	0	0	0	-	-	-	-	-	-

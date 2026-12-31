@@ -1,9 +1,11 @@
+import { hasCarrierTimers } from '../../spec/inventory/edition.mjs'
 import { frame } from './frames.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 import { wreckage } from './power-controls.mjs'
 
 const fixtures=new URL('../../spec/reference/fixtures/',import.meta.url)
 const slots=new Map([['ueb2108',[1,2,4,5,6,7]],['ueb4302',[2,3]],['xea3204',[1,5]]])
+const podNames=new Map([[1,'Engine_Right'],[3,'Engine_Left'],[5,'Exhaust01'],[6,'Exhaust02']])
 const moving=new Map([['139/1','Door_Left'],['139/2','Door_Right'],['147/2','B02']])
 
 export function openingInputs(table) {
@@ -29,8 +31,12 @@ function measurements(table) {
 let data
 export function emitterModel(record,edition,table,value) {
   const {path,lod,design}=record
-  const id=design.id,selected=slots.get(id)
-  if(lod!==0||!selected)return record
+  if(lod!==0)return record
+  const id=design.id,pod=id==='xea3204',current=hasCarrierTimers(edition)
+  if(current&&id==='xea0306'&&design.bones.some(b=>b.name==='Lug26'||b.name==='Lug38'))
+    throw Error('Carrier takeoff controls would bind on XEA0306')
+  const selected=pod&&current?[...podNames.keys()]:slots.get(id)
+  if(!selected)return record
   data??=measurements(table)
   const actor=data.actors.get(id),points=data.controls.get(id),route=data.routes.get(id)
   if(design.path!==path||actor?.model!==path||+actor.count!==design.bones.length||
@@ -40,9 +46,9 @@ export function emitterModel(record,edition,table,value) {
   const bones=design.bones.slice()
   for(const i of selected) {
     const row=route.find(r=>r.slot===String(i)),control=points[i],old=bones[i]
-    const label=i===3?'Floatation':'Lug'+i
-    const parent=id==='xea3204'&&i===5?1:0
-    if(id==='xea3204'&&row?.selector!==(i===5?'Exhaust01':'Engine_Right'))
+    const label=!pod&&i===3?'Floatation':'Lug'+i
+    const parent=pod&&i===5?1:pod&&i===6?3:0
+    if(pod&&row?.selector!==podNames.get(i))
       throw Error('Invalid pod binding at '+i)
     if(old.name!==label||old.parent!==0||!row||row.scaleBits!==actor.scaleBits||
         control.slot!==row.slot||control.parent!==String(parent)||control.parent!==row.parent||

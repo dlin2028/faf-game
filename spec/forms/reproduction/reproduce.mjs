@@ -1331,6 +1331,8 @@ function linkedLayout({ path, detail, joints, scale }) {
     ? [-1,0,1,2,0,0,0,2]
     : id === 'xsa0107' && joints[15]?.[1] === 1
     ? [-1,...Array(14).fill(0),1]
+    : id === 'xea3204' && joints[6]?.[1] === 3
+    ? [-1,0,0,0,2,1,3,4]
     : id === 'xea3204' && joints[5]?.[1] === 1
     ? [-1,0,0,0,2,1,0,4]
     : linkedParents.get(id)

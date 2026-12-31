@@ -1,0 +1,209 @@
+id	unit	mechanic	stage	scope	rows	state
+carrier-584-ura0104-url0106-0-a	url0106	rider	carry	verified passenger before move and carrier loss	2	matched
+carrier-584-ura0104-url0106-0-a	ura0104	transport	attach	loaded seat and timing	1	matched
+carrier-584-ura0104-url0106-0-a	ura0104	crash	kill	cargo count and position over water	1	matched
+carrier-584-ura0104-url0106-0-a	url0106	rider	detach	seat and crash detachment	1	matched
+carrier-584-ura0104-url0106-0-a	url0106	presence	present	passenger observed before cap	1	matched
+carrier-584-ura0104-url0106-0-p	url0106	rider	carry	verified passenger before move and carrier loss	2	matched
+carrier-584-ura0104-url0106-0-p	url0106	attachment	control	scheduled parent controls	1482	matched
+carrier-584-ura0104-url0106-0-p	url0106	pose	rider	observed body and controller clocks	494	matched
+carrier-584-ura0104-url0106-0-p	ura0104	transport	attach	loaded seat and timing	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	crash	kill	cargo count and position over water	1	matched
+carrier-584-ura0104-url0106-0-p	url0106	rider	detach	seat and crash detachment	1	matched
+carrier-584-ura0104-url0106-0-p	url0106	presence	present	passenger observed before cap	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	sinking	stage	StartSinking entry	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	death-effects	stage	SinkDestructionEffects entry	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	sinking	stage	CreateWreckage entry	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	death-effects	offset	actor offset triples	4	matched
+carrier-584-ura0104-url0106-0-p	ura0104	sinking	projectile	creation at slots 0	2	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	read	numeric GetPosition slot 0	2	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	read	numeric GetPosition slot 12	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	read	numeric GetPosition slot 36	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	read	numeric GetPosition slot 47	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	read	numeric GetPosition slot 55	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 0	6	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 5	2	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 12	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 6	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 21	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 29	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 36	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 3	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 7	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 47	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 15	1	matched
+carrier-584-ura0104-url0106-0-p	ura0104	attachment	point	diagnostic chain slot 55	1	matched
+carrier-584-ura0104-url0303-1-a	url0303	rider	carry	verified passenger before move and carrier loss	2	matched
+carrier-584-ura0104-url0303-1-a	ura0104	transport	attach	loaded seat and timing	1	matched
+carrier-584-ura0104-url0303-1-a	ura0104	crash	kill	cargo count and position over water	1	matched
+carrier-584-ura0104-url0303-1-a	url0303	rider	detach	seat and crash detachment	1	matched
+carrier-584-ura0104-url0303-1-a	url0303	presence	present	passenger observed before cap	1	matched
+carrier-584-ura0104-url0303-1-p	url0303	rider	carry	verified passenger before move and carrier loss	2	matched
+carrier-584-ura0104-url0303-1-p	url0303	attachment	control	scheduled parent controls	11856	matched
+carrier-584-ura0104-url0303-1-p	url0303	pose	rider	observed body and controller clocks	494	matched
+carrier-584-ura0104-url0303-1-p	ura0104	transport	attach	loaded seat and timing	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	crash	kill	cargo count and position over water	1	matched
+carrier-584-ura0104-url0303-1-p	url0303	rider	detach	seat and crash detachment	1	matched
+carrier-584-ura0104-url0303-1-p	url0303	presence	present	passenger observed before cap	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	sinking	stage	StartSinking entry	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	death-effects	stage	SinkDestructionEffects entry	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	sinking	stage	CreateWreckage entry	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	death-effects	offset	actor offset triples	4	matched
+carrier-584-ura0104-url0303-1-p	ura0104	sinking	projectile	creation at slots 0	2	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	read	numeric GetPosition slot 0	2	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	read	numeric GetPosition slot 40	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	read	numeric GetPosition slot 57	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	read	numeric GetPosition slot 10	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	read	numeric GetPosition slot 24	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 0	6	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 2	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 40	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 5	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 17	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 25	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 57	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 4	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 10	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 6	1	matched
+carrier-584-ura0104-url0303-1-p	ura0104	attachment	point	diagnostic chain slot 24	1	matched
+carrier-584-uea0104-xsl0101-0-a	xsl0101	rider	carry	verified passenger before move and carrier loss	2	matched
+carrier-584-uea0104-xsl0101-0-a	uea0104	transport	attach	loaded seat and timing	1	matched
+carrier-584-uea0104-xsl0101-0-a	uea0104	crash	kill	cargo count and position over water	1	matched
+carrier-584-uea0104-xsl0101-0-a	xsl0101	rider	detach	seat and crash detachment	1	matched
+carrier-584-uea0104-xsl0101-0-a	xsl0101	destruction	gone	first rider removal observation	1	matched
+carrier-584-uea0104-xsl0101-0-p	xsl0101	rider	carry	verified passenger before move and carrier loss	2	matched
+carrier-584-uea0104-xsl0101-0-p	xsl0101	attachment	control	scheduled parent controls	1940	matched
+carrier-584-uea0104-xsl0101-0-p	xsl0101	pose	rider	observed body and controller clocks	485	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	transport	attach	loaded seat and timing	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	crash	kill	cargo count and position over water	1	matched
+carrier-584-uea0104-xsl0101-0-p	xsl0101	rider	detach	seat and crash detachment	1	matched
+carrier-584-uea0104-xsl0101-0-p	xsl0101	destruction	gone	first rider removal observation	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	sinking	stage	StartSinking entry	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	death-effects	stage	SinkDestructionEffects entry	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	sinking	stage	CreateWreckage entry	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	death-effects	offset	actor offset triples	4	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	sinking	projectile	creation at slots 0	2	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	read	numeric GetPosition slot 0	2	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	read	numeric GetPosition slot 38	2	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	read	numeric GetPosition slot 50	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	read	numeric GetPosition slot 32	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	point	diagnostic chain slot 0	6	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	point	diagnostic chain slot 4	2	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	point	diagnostic chain slot 26	2	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	point	diagnostic chain slot 38	2	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	point	diagnostic chain slot 3	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	point	diagnostic chain slot 50	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	point	diagnostic chain slot 1	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	point	diagnostic chain slot 6	1	matched
+carrier-584-uea0104-xsl0101-0-p	uea0104	attachment	point	diagnostic chain slot 32	1	matched
+pods-589-xeb0104-9822-a	xea3204	damage	after	Five hits per deployed pod	5	matched
+pods-589-xeb0104-9822-a	ueb1201	outcome	site	full health at final census	6	matched
+pods-589-xeb0104-9822-p	xea3204	damage	after	Five hits per deployed pod	5	matched
+pods-589-xeb0104-9822-p	xea3204	damage	band	Health band transitions	4	matched
+pods-589-xeb0104-9822-p	xea3204	damage	emitter	Actual attached emitter arguments	3	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	selected slot 0	-	unobserved
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	ancestor slot 0	3	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	selected slot 1	-	unobserved
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	ancestor slot 1	-	unobserved
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	selected slot 2	1	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	ancestor slot 2	1	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	selected slot 3	1	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	ancestor slot 3	-	unobserved
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	selected slot 4	1	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	ancestor slot 4	-	unobserved
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	selected slot 5	-	unobserved
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	selected slot 6	-	unobserved
+pods-589-xeb0104-9822-p	xea3204	attachment	effect-point	selected slot 7	-	unobserved
+pods-589-xeb0104-9822-p	ueb1201	outcome	site	full health at final census	6	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	unit	attached to observed owner	2428	matched
+pods-589-xeb0104-9822-p	xea3204	repair	unit	pod focus and repair during target health increase	2428	matched
+pods-589-xeb0104-9822-p	xea3204	interruption	unit	pod stopped and resumed repair	-	unobserved
+pods-589-xeb0104-9822-p	xea3204	work	unit	pod repair continued while helper was cleared	2428	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	unit	same pod returned after repair	-	unobserved
+pods-589-xeb0104-9822-p	xea3204	replacement	unit	new lifetime attached after destruction	2428	matched
+pods-589-xeb0104-9822-p	xeb0104	attachment	point	sampled slot 0	894	matched
+pods-589-xeb0104-9822-p	xeb0104	attachment	point	sampled slot 1	894	matched
+pods-589-xeb0104-9822-p	xeb0104	attachment	point	sampled slot 5	894	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	point	sampled slot 0	640	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	point	sampled slot 2	640	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	point	sampled slot 4	640	matched
+pods-589-xeb0104-9822-p	xea3204	attachment	point	sampled slot 7	640	matched
+pods-589-xeb0104-9822-p	uel0105	attachment	point	sampled slot 0	894	matched
+pods-589-xeb0104-9822-p	uel0105	attachment	point	sampled slot 3	894	matched
+pods-589-xeb0104-9822-p	uel0105	attachment	point	sampled slot 4	894	matched
+pods-589-xeb0104-9822-p	uel0105	attachment	point	sampled slot 5	894	matched
+pods-589-xeb0104-9822-p	uel0105	attachment	point	sampled slot 12	894	matched
+pods-589-xeb0104-9823-a	xea3204	damage	after	Five hits per deployed pod	5	matched
+pods-589-xeb0104-9823-a	ueb1201	outcome	site	full health at final census	6	matched
+pods-589-xeb0104-9823-p	xea3204	damage	after	Five hits per deployed pod	5	matched
+pods-589-xeb0104-9823-p	xea3204	damage	band	Health band transitions	4	matched
+pods-589-xeb0104-9823-p	xea3204	damage	emitter	Actual attached emitter arguments	3	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	selected slot 0	1	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	ancestor slot 0	2	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	selected slot 1	1	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	ancestor slot 1	-	unobserved
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	selected slot 2	-	unobserved
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	ancestor slot 2	1	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	selected slot 3	-	unobserved
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	ancestor slot 3	-	unobserved
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	selected slot 4	-	unobserved
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	ancestor slot 4	1	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	selected slot 5	-	unobserved
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	selected slot 6	-	unobserved
+pods-589-xeb0104-9823-p	xea3204	attachment	effect-point	selected slot 7	1	matched
+pods-589-xeb0104-9823-p	ueb1201	outcome	site	full health at final census	6	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	unit	attached to observed owner	2428	matched
+pods-589-xeb0104-9823-p	xea3204	repair	unit	pod focus and repair during target health increase	2428	matched
+pods-589-xeb0104-9823-p	xea3204	interruption	unit	pod stopped and resumed repair	-	unobserved
+pods-589-xeb0104-9823-p	xea3204	work	unit	pod repair continued while helper was cleared	2428	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	unit	same pod returned after repair	-	unobserved
+pods-589-xeb0104-9823-p	xea3204	replacement	unit	new lifetime attached after destruction	2428	matched
+pods-589-xeb0104-9823-p	xeb0104	attachment	point	sampled slot 0	894	matched
+pods-589-xeb0104-9823-p	xeb0104	attachment	point	sampled slot 1	894	matched
+pods-589-xeb0104-9823-p	xeb0104	attachment	point	sampled slot 5	894	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	point	sampled slot 0	640	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	point	sampled slot 2	640	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	point	sampled slot 4	640	matched
+pods-589-xeb0104-9823-p	xea3204	attachment	point	sampled slot 7	640	matched
+pods-589-xeb0104-9823-p	uel0105	attachment	point	sampled slot 0	894	matched
+pods-589-xeb0104-9823-p	uel0105	attachment	point	sampled slot 3	894	matched
+pods-589-xeb0104-9823-p	uel0105	attachment	point	sampled slot 4	894	matched
+pods-589-xeb0104-9823-p	uel0105	attachment	point	sampled slot 5	894	matched
+pods-589-xeb0104-9823-p	uel0105	attachment	point	sampled slot 12	894	matched
+pods-589-xeb0104-9824-a	xea3204	damage	after	Five hits per deployed pod	5	matched
+pods-589-xeb0104-9824-a	ueb1201	outcome	site	full health at final census	6	matched
+pods-589-xeb0104-9824-p	xea3204	damage	after	Five hits per deployed pod	5	matched
+pods-589-xeb0104-9824-p	xea3204	damage	band	Health band transitions	4	matched
+pods-589-xeb0104-9824-p	xea3204	damage	emitter	Actual attached emitter arguments	5	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	selected slot 0	1	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	ancestor slot 0	4	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	selected slot 1	-	unobserved
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	ancestor slot 1	-	unobserved
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	selected slot 2	-	unobserved
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	ancestor slot 2	-	unobserved
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	selected slot 3	1	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	ancestor slot 3	3	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	selected slot 4	-	unobserved
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	ancestor slot 4	-	unobserved
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	selected slot 5	-	unobserved
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	selected slot 6	3	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	effect-point	selected slot 7	-	unobserved
+pods-589-xeb0104-9824-p	ueb1201	outcome	site	full health at final census	6	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	unit	attached to observed owner	2428	matched
+pods-589-xeb0104-9824-p	xea3204	repair	unit	pod focus and repair during target health increase	2428	matched
+pods-589-xeb0104-9824-p	xea3204	interruption	unit	pod stopped and resumed repair	-	unobserved
+pods-589-xeb0104-9824-p	xea3204	work	unit	pod repair continued while helper was cleared	2428	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	unit	same pod returned after repair	-	unobserved
+pods-589-xeb0104-9824-p	xea3204	replacement	unit	new lifetime attached after destruction	2428	matched
+pods-589-xeb0104-9824-p	xeb0104	attachment	point	sampled slot 0	894	matched
+pods-589-xeb0104-9824-p	xeb0104	attachment	point	sampled slot 1	894	matched
+pods-589-xeb0104-9824-p	xeb0104	attachment	point	sampled slot 5	894	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	point	sampled slot 0	640	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	point	sampled slot 2	640	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	point	sampled slot 4	640	matched
+pods-589-xeb0104-9824-p	xea3204	attachment	point	sampled slot 7	640	matched
+pods-589-xeb0104-9824-p	uel0105	attachment	point	sampled slot 0	894	matched
+pods-589-xeb0104-9824-p	uel0105	attachment	point	sampled slot 3	894	matched
+pods-589-xeb0104-9824-p	uel0105	attachment	point	sampled slot 4	894	matched
+pods-589-xeb0104-9824-p	uel0105	attachment	point	sampled slot 5	894	matched
+pods-589-xeb0104-9824-p	uel0105	attachment	point	sampled slot 12	894	matched

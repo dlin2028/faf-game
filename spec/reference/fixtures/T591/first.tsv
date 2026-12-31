@@ -1,0 +1,5 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T585	carrier-584-ura0104-url0106-0-p	prior	274	point	1408	forwardX	1	ura0104	36	1	1
+T585	carrier-584-uea0104-xsl0101-0-p	prior	265	read	1598	x	1	uea0104	38	6	4
+T590	pods-589-xeb0104-9822-p	prior	111	effect-point	2025	x	4	xea3204	3	1	0
+T590	pods-589-xeb0104-9824-p	prior	112	effect-point	2052	x	4	xea3204	3	7	0

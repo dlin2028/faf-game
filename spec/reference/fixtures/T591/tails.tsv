@@ -1,0 +1,9 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T578	fire-air-390-5-a	regressed	0503852047ca51048a13624c1b9dd1776120d1b1b8c32c203de7f1d8811c0880	200	views	22	21	1	222	presence
+T578	fire-air-390-5-a	regressed	0503852047ca51048a13624c1b9dd1776120d1b1b8c32c203de7f1d8811c0880	200	entries	275	263	12	222	presence
+T578	fire-3840-9-dea7505a7c6e-a	regressed	a5236a006fb7abafe764b5244198c444ca4c55f52c83a968f3c1c76aa44187af	200	views	13	22	9	214	presence
+T578	fire-3840-9-dea7505a7c6e-a	regressed	a5236a006fb7abafe764b5244198c444ca4c55f52c83a968f3c1c76aa44187af	200	entries	149	248	99	214	presence
+T578	fire-3840-2-9b94c0c18c02-a	regressed	de501f54b98480301e0c2f2c6f805ee08f499f28006329c8628d9ce6368143ec	200	views	14	16	2	215	presence
+T578	fire-3840-2-9b94c0c18c02-a	regressed	de501f54b98480301e0c2f2c6f805ee08f499f28006329c8628d9ce6368143ec	200	entries	760	856	96	215	presence
+T578	aim468-p	regressed	7301abc0e882b1bec12bfab3cb43f80e56f749cbbb42d06fab8b121d4fdc71d0	100	views	24	26	2	125	presence
+T578	aim468-p	regressed	7301abc0e882b1bec12bfab3cb43f80e56f749cbbb42d06fab8b121d4fdc71d0	100	entries	207	223	16	125	presence

@@ -1,0 +1,17 @@
+id	path	reads
+carrier-584-ura0104-url0106-0-a	/units/ura0104/ura0104_aopen.sca	1
+carrier-584-ura0104-url0106-0-a	/units/ura0104/ura0104_aland.sca	2
+carrier-584-ura0104-url0106-0-p	/units/ura0104/ura0104_aopen.sca	1
+carrier-584-ura0104-url0106-0-p	/units/ura0104/ura0104_aland.sca	2
+carrier-584-ura0104-url0303-1-a	/units/ura0104/ura0104_aopen.sca	1
+carrier-584-ura0104-url0303-1-a	/units/ura0104/ura0104_aland.sca	2
+carrier-584-ura0104-url0303-1-p	/units/ura0104/ura0104_aopen.sca	1
+carrier-584-ura0104-url0303-1-p	/units/ura0104/ura0104_aland.sca	2
+carrier-584-uea0104-xsl0101-0-a	/units/uea0104/uea0104_atakeoff01.sca	1
+carrier-584-uea0104-xsl0101-0-p	/units/uea0104/uea0104_atakeoff01.sca	1
+pods-589-xeb0104-9822-a	/units/xea3204/xea3204_lod0.scm	2
+pods-589-xeb0104-9822-p	/units/xea3204/xea3204_lod0.scm	2
+pods-589-xeb0104-9823-a	/units/xea3204/xea3204_lod0.scm	2
+pods-589-xeb0104-9823-p	/units/xea3204/xea3204_lod0.scm	2
+pods-589-xeb0104-9824-a	/units/xea3204/xea3204_lod0.scm	2
+pods-589-xeb0104-9824-p	/units/xea3204/xea3204_lod0.scm	2

@@ -26,6 +26,15 @@ export function deathAndTargetInputs(table) {
   return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
 }
 
+// T584. The URA0104 landing and held opening share a numeric joint.
+export function carrierTimerInputs(table) {
+  const files=['T584/uea0104-120-timer-','T584/ura0104-191-timer-','T584/ura0104-192-timer-']
+  const names=new Map([['120/26','Lug26'],['120/38','Lug38'],['191/36','Lug36'],['192/36','Lug36']])
+  const expected=new Map([['120',[26,38]],['191',[36]],['192',[36,40]]])
+  const plan=measuredEventPaths(table,files,names,expected,{ordered:true})
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 // T481. The other release points inherit these controls from their parents.
 export function yardInputs(table) {
   const path='T479/reference/products/minimal-'
