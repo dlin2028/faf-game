@@ -2,13 +2,13 @@
 // ordinary action clock, signed sample decoder and generated model.
 const fixtures = new URL('../../spec/reference/fixtures/',import.meta.url)
 
-export function measuredEventPaths(table,files,numeric,expected,{ordered=false}={}) {
+export function measuredEventPaths(table,files,numeric,expected,{ordered=false,extraInputs=[],extraValues=[]}={}) {
   const roster = new Map(table('roster').map(r=>[r.id,r]))
   const local = Map.groupBy(table('controls'),r=>r.key)
   const actions = new Map(table('actions').map(r=>[r.group,r]))
   const channels = new Map(table('channels').map(r=>[r.group+'/'+r.slot,r.refSha256]))
   const byClip = new Map([...expected.keys()].map(group=>[actions.get(group).clip,group]))
-  const inputs = files.flatMap(source=>table(source+'inputs',fixtures)).map(r=>{
+  const inputs = files.flatMap(source=>table(source+'inputs',fixtures)).concat(extraInputs).map(r=>{
     const group=byClip.get(r.clip)
     if (!group || (r.group && r.group!==group) || (r.id && r.id!==actions.get(group).id))
       throw Error('Unknown event source '+r.clip)
@@ -40,7 +40,7 @@ export function measuredEventPaths(table,files,numeric,expected,{ordered=false}=
   if (sources.size!==expected.size || [...expected.values()].some(v=>v.length))
     throw Error('Incomplete event controls')
   const used = new Set(bindings.map(r=>r.sha256))
-  const values = files.flatMap(source=>table(source+'values',fixtures)).map(r=>{
+  const values = files.flatMap(source=>table(source+'values',fixtures)).concat(extraValues).map(r=>{
     if (!used.delete(r.refSha256)) throw Error('Unbound event samples')
     return {...r,sha256:r.refSha256}
   })

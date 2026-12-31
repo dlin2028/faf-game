@@ -1,0 +1,7 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T607	lift-607-ura0104-13-p	prior	161	read	1699	x	1	ura0104	27	3	2
+T607	lift-607-ura0104-4-p	prior	169	read	1803	x	1	ura0104	37	4	3
+T610	effects-610-land-p	prior	5	point	19	x	1	url0402	30	35	35
+T611	effects-611-active-p	prior	5	socket	48	x	1	url0401	1	2353	35
+T612	foot-612-ride-p2	prior	37	point	360	x	2	url0001	1	2373	2162
+T612	foot-612-approach-p	prior	56	point	1096	x	2	url0001	1	5232	4196

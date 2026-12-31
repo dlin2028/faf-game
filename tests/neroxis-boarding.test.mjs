@@ -90,6 +90,8 @@ test('T612 projects 1,620 measured components through walking, folding, hold and
   const frames=simulationFrames('sim-119'),id='url0001'
   const fold={reference:screenedFold(frames.rig(id)),player:frames.action(id,'afold')}
   const walk=frames.action(id,'awalk02'),passage=lab('passage')
+  const installed=simulationFrames('sim-120')
+  const playback=new Map([[walk,installed.action(id,'awalk02')],[fold.reference,installed.action(id,'afold')]])
   const pickup=lab('pickup').filter(t=>t.stage==='high')
   const samples=[...lab('stages'),...lab('attachment')]
   assert.equal(new Set(samples.map(t=>[t.tick,t.provider,t.slot].join('/'))).size,270)
@@ -110,6 +112,10 @@ test('T612 projects 1,620 measured components through walking, folding, hold and
       layers.push([fold[provider],scalar(phase)])
     }
     const result=frames.evaluate(id,slot,parent,layers)
+    if(provider==='reference'){
+      const active=layers.map(([action,phase])=>[playback.get(action),phase])
+      assert.deepEqual(installed.evaluate(id,slot,parent,active),result,r.tick+'/'+r.slot)
+    }
     assert.equal(hex(result.local),r.after_fold??r.local_xyz_wxyz)
     assert.equal(hex(result.world),r.computed_world_xyz_wxyz)
     assert.equal(hex(result.observed),r.measured_xyz_forward??r.observed_xyz_forward)

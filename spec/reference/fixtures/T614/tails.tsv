@@ -1,0 +1,3 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T606	personal-494-uel0001-retry-a	regressed	2244da2addb2b51bf0d4634a4ce9a40f594621ccfaed79d6600266680d5a857e	2400	views	24	25	1	2425	presence
+T606	personal-494-uel0001-retry-a	regressed	2244da2addb2b51bf0d4634a4ce9a40f594621ccfaed79d6600266680d5a857e	2400	entries	254	264	10	2425	presence

@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -8,7 +8,7 @@ import { eventInputs } from './event-controls.mjs'
 import { emitterModel, openingInputs } from './unit-emitters.mjs'
 import { powerModel, powerLossInputs } from './power-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
-import { aimModel, activationTargetInputs, carrierLiftInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
+import { aimModel, activationTargetInputs, carrierLiftInputs, boardingEffectInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
 import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs, walkerLossInputs, extraRiderInputs } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -216,6 +216,7 @@ const openingActions=measuredControls(openingInputs)
 const carrierTimers=measuredControls(carrierTimerInputs)
 const activationTargets=measuredControls(activationTargetInputs)
 const carrierLift=measuredControls(carrierLiftInputs)
+const boardingEffects=measuredControls(boardingEffectInputs)
 
 export function productionModel(record,edition) {
   if (!hasPowerControls(edition)) return record
@@ -477,9 +478,10 @@ export function movementPoints(design,edition) {
     const receiving = hasConsumerControls(edition) ? receivingControls().anchors.get(design.id) ?? [] : []
     const rider = hasExtraRiderControls(edition) ? extraRiderControls().anchors.get(design.id) ?? [] : []
     const fixed = hasStaticRiderControls(edition) ? staticRiderPoints(design.id) : []
-    if (crossing.length || events.length || impact.length || transfer.length || receiving.length || rider.length || fixed.length) {
+    const landing = hasBoardingEffects(edition) ? boardingEffects().anchors.get(design.id) ?? [] : []
+    if (landing.length || crossing.length || events.length || impact.length || transfer.length || receiving.length || rider.length || fixed.length) {
       const prior = movement.anchors.get(design.id) ?? []
-      const anchors=[...prior,...crossing,...events,...impact,...transfer,...receiving,...rider,...fixed].sort((a,b)=>a[0]-b[0])
+      const anchors=[...prior,...crossing,...events,...impact,...transfer,...receiving,...rider,...fixed,...landing].sort((a,b)=>a[0]-b[0])
       return {names:names ?? [],anchors}
     }
   }
@@ -487,7 +489,29 @@ export function movementPoints(design,edition) {
 }
 
 let movementLayers, heldLayers
+function applyBoardingEffects(record,edition) {
+  if (!hasBoardingEffects(edition)) return record
+  const patch=boardingEffects().actions.get(record.path)
+  if (!patch) return record
+  if (record.path.startsWith('/units/url0001/')) {
+    const prior=record.motion, changed=patch.motion
+    if (prior.length!==14 || changed.length!==6 || prior[0].name!=='URL0001' ||
+        changed.some((track,i)=>track.name!==prior[i+1].name) ||
+        prior[7].name!=='Left_Footprint' || prior[8].name!=='Right_Footprint')
+      throw Error('Unexpected boarding controls on '+record.path)
+    return reviseMotion({...record,motion:[...prior.slice(0,7),...prior.slice(9)]},patch)
+  }
+  const extended=reviseMotion(record,patch)
+  if (extended.motion.length!==record.motion.length+patch.motion.length)
+    throw Error('Control already present on '+record.path)
+  return extended
+}
+
 export function movementAction(record,edition) {
+  return applyBoardingEffects(earlierMotion(record,edition),edition)
+}
+
+function earlierMotion(record,edition) {
   const result=movementLayersFor(record,edition)
   if (!hasNavalControls(edition)) return result
   const apply=(record,{actions,additions})=>additions.has(record.path)

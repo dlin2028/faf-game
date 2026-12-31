@@ -1,0 +1,10 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T606	dock-410-uel0401-uea0305-long-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T606	personal-494-uel0001-retry-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T606	plant-594-locks-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T607	lift-607-ura0104-13-p	matched	recovered	different	0	0	3	2	-	-	-	161	read	x	0	0	0	0	-	-	-	-	-	-
+T607	lift-607-ura0104-4-p	matched	recovered	different	0	0	4	3	-	-	-	169	read	x	0	0	0	0	-	-	-	-	-	-
+T610	effects-610-land-p	matched	recovered	different	0	0	35	35	-	-	-	5	point	x	0	0	0	0	-	-	-	-	-	-
+T611	effects-611-active-p	matched	recovered	different	0	0	2353	35	-	-	-	5	socket	x	0	0	0	0	-	-	-	-	-	-
+T612	foot-612-ride-p2	matched	recovered	different	0	0	2373	2162	-	-	-	37	point	x	0	0	0	0	-	-	-	-	-	-
+T612	foot-612-approach-p	matched	recovered	different	0	0	5232	4196	-	-	-	56	point	x	0	0	0	0	-	-	-	-	-	-

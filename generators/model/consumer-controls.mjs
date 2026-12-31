@@ -26,6 +26,69 @@ export function deathAndTargetInputs(table) {
   return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
 }
 
+// T607, T611 and T612 share the event decoder. The signed bindings
+// below are simulation controls. Preserve the existing shape and clock.
+export function boardingEffectInputs(table) {
+  const root=new URL('../../spec/reference/fixtures/',import.meta.url)
+  const legs=[1,3,4,12,13,16]
+  const additions=new Map([
+    ['193',[19,22,27,30,37]],
+    ['239',legs.slice()],['240',legs.slice()],
+    ['262',[1,3,6,7,10,11,12,13,16,17,18,19,22,23,30,33,34]],
+    ['265',[30,32,34]]
+  ])
+  const joints=new Map([
+    ['262',[1,3,12,13,16,17,18,19,22,23,30,33,34]],
+    ['265',[30,32,34]]
+  ])
+  const numeric=new Map()
+  for (const [group,slots] of [['193',additions.get('193')],['262',[1,3,30,33,34]]])
+    for (const slot of slots) numeric.set(group+'/'+slot,'Lug'+slot)
+
+  const controls=['T611','T612'].flatMap(k=>table(k+'/controls',root))
+  const samples=['T611','T612'].flatMap(k=>table(k+'/channels',root))
+  const selected=controls.filter(r=>r.status==='moving' && r.trackExact==='0')
+  const actions=new Map(table('actions').map(r=>[r.group,r]))
+  const inputs=[], values=[], anchors=[]
+  for (const r of selected) {
+    const {id,group,slot,parent,scale,restXYZ_WXYZ,refSha256}=r
+    const action=actions.get(group)
+    const name=numeric.get(group+'/'+slot) ?? r.selector
+    const hit=samples.filter(v=>v.group===group && v.slot===slot)
+    const [sample]=hit
+    if (action?.id!==id || action.frames!==r.frames || action.secondsBits!==r.duration ||
+        hit.length!==1 || sample.id!==id || sample.track!==r.track ||
+        sample.refSha256!==refSha256 || sample.frames!==r.frames ||
+        (numeric.has(group+'/'+slot) && r.selector!=='-'))
+      throw Error('Invalid contribution on '+group+'/'+slot)
+    inputs.push({id,clip:action.clip,model:'/units/'+id+'/'+id+'_lod0.scm',group,slot,
+      parent,scaleBits:scale,restXYZ_WXYZ,selector:name,refSha256})
+    values.push(sample)
+    const bind=joints.get(group)?.includes(+slot) ?? false
+    if (r.bindExact!==(bind?'0':'1')) throw Error('Unexpected joint change on '+group+'/'+slot)
+    if (bind) anchors.push({id,key:id,slot,parent,name})
+  }
+  anchors.sort((a,b)=>+a.slot- +b.slot)
+  // Reuse the same checks against the action, model, parent, local and
+  // channel inventories as the other measured controls.
+  const plan=measuredEventPaths(table,['T607/ura0104-193-lift-'],numeric,additions,
+    {extraInputs:inputs,extraValues:values})
+  const channels=table('channels')
+  for (const group of ['239','240']) {
+    const ends=controls.filter(r=>r.group===group && r.status==='none')
+    if (ends.length!==2 || ends.some((r,i)=>{
+      const point=plan.local.get('url0001')[+r.slot]
+      return +r.slot!==[20,23][i] || r.id!=='url0001' || r.parent!==point.parent ||
+        r.selector!==point.selector || r.restXYZ_WXYZ!==point.XYZ_WXYZ ||
+        r.scale!==plan.roster.get('url0001').scaleBits || r.refSha256!=='-' ||
+        r.track!=='-1' || +r.sim119Track!==7+i ||
+        !channels.some(v=>v.group===group && v.slot===r.slot &&
+          v.reference==='none' && v.refSha256==='-')
+    })) throw Error('Unexpected foot channel on '+group)
+  }
+  return {...plan,anchors,reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 // T604. Retain the existing flight clock. The opening below slot 1
 // must keep contributing when the takeoff starts.
 export function carrierLiftInputs(table) {

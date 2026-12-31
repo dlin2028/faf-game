@@ -1362,6 +1362,10 @@ function linkedLayout({ path, detail, joints, scale }) {
     : linkedSelectors.get(id)
   const [socket,socketParent] = passengerSockets.get(id) ?? []
   const supports = new Map()
+  if (id==='url0401' && joints[12]?.[1]===6) {
+    for (const [slot,parent] of [[3,1],[12,6],[13,7],[16,10],[17,11],[18,12],
+      [19,13],[22,16],[23,17],[30,19],[33,22],[34,23]]) supports.set(slot,parent)
+  }
   // T509 and T510 use the complete observed hierarchy or its predecessor.
   const aircraft = id==='xea0002' ? [[2,1],[8,1],[9,1],[10,2],[12,9],[13,10],[14,12],[15,3],[16,4]]
     : id==='daa0206' ? [[2,1],[3,1]]

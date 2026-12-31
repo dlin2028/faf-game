@@ -1,0 +1,234 @@
+id	unit	mechanic	stage	scope	rows	state
+lift-607-ura0104-13-a	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-607-ura0104-13-a	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-607-ura0104-13-a	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-607-ura0104-13-a	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-607-ura0104-13-a	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-607-ura0104-13-p	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-607-ura0104-13-p	ual0303	attachment	control	scheduled parent controls	2275	matched
+lift-607-ura0104-13-p	ual0303	pose	rider	observed body and controller clocks	325	matched
+lift-607-ura0104-13-p	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-607-ura0104-13-p	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-607-ura0104-13-p	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-607-ura0104-13-p	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-607-ura0104-13-p	ura0104	sinking	stage	StartSinking entry	1	matched
+lift-607-ura0104-13-p	ura0104	death-effects	stage	SinkDestructionEffects entry	1	matched
+lift-607-ura0104-13-p	ura0104	death-effects	offset	actor offset triples	4	matched
+lift-607-ura0104-13-p	ura0104	sinking	projectile	creation at slots 0	2	matched
+lift-607-ura0104-13-p	ura0104	attachment	read	numeric GetPosition slot 0	2	matched
+lift-607-ura0104-13-p	ura0104	attachment	read	numeric GetPosition slot 27	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	read	numeric GetPosition slot 28	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	read	numeric GetPosition slot 25	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	read	numeric GetPosition slot 54	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 0	6	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 6	2	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 19	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 27	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 20	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 28	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 5	2	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 17	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 25	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 14	1	matched
+lift-607-ura0104-13-p	ura0104	attachment	point	diagnostic chain slot 54	1	matched
+lift-607-ura0104-4-a	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-607-ura0104-4-a	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-607-ura0104-4-a	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-607-ura0104-4-a	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-607-ura0104-4-a	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-607-ura0104-4-p	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-607-ura0104-4-p	ual0303	attachment	control	scheduled parent controls	2667	matched
+lift-607-ura0104-4-p	ual0303	pose	rider	observed body and controller clocks	381	matched
+lift-607-ura0104-4-p	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-607-ura0104-4-p	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-607-ura0104-4-p	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-607-ura0104-4-p	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-607-ura0104-4-p	ura0104	sinking	stage	StartSinking entry	1	matched
+lift-607-ura0104-4-p	ura0104	death-effects	stage	SinkDestructionEffects entry	1	matched
+lift-607-ura0104-4-p	ura0104	sinking	stage	CreateWreckage entry	1	matched
+lift-607-ura0104-4-p	ura0104	death-effects	offset	actor offset triples	4	matched
+lift-607-ura0104-4-p	ura0104	sinking	projectile	creation at slots 0	2	matched
+lift-607-ura0104-4-p	ura0104	attachment	read	numeric GetPosition slot 0	3	matched
+lift-607-ura0104-4-p	ura0104	attachment	read	numeric GetPosition slot 21	1	matched
+lift-607-ura0104-4-p	ura0104	attachment	read	numeric GetPosition slot 37	1	matched
+lift-607-ura0104-4-p	ura0104	attachment	read	numeric GetPosition slot 9	1	matched
+lift-607-ura0104-4-p	ura0104	attachment	point	diagnostic chain slot 0	6	matched
+lift-607-ura0104-4-p	ura0104	attachment	point	diagnostic chain slot 6	2	matched
+lift-607-ura0104-4-p	ura0104	attachment	point	diagnostic chain slot 21	1	matched
+lift-607-ura0104-4-p	ura0104	attachment	point	diagnostic chain slot 22	1	matched
+lift-607-ura0104-4-p	ura0104	attachment	point	diagnostic chain slot 30	1	matched
+lift-607-ura0104-4-p	ura0104	attachment	point	diagnostic chain slot 37	1	matched
+lift-607-ura0104-4-p	ura0104	attachment	point	diagnostic chain slot 4	1	matched
+lift-607-ura0104-4-p	ura0104	attachment	point	diagnostic chain slot 9	1	matched
+helpers-609-07-a	zxa0003	pod-anchor	link	pod anchor during flight and return	352	matched
+helpers-609-07-a	ura0001o	build-bot	link	guard, focus, return and removal	40	matched
+helpers-609-07-a	ura0002o	build-bot	link	guard, focus, return and removal	52	matched
+helpers-609-07-a	ura0003o	build-bot	link	guard, focus, return and removal	40	matched
+helpers-609-07-p	zxa0003	pod-anchor	link	pod anchor during flight and return	352	matched
+helpers-609-07-p	ura0001o	build-bot	link	guard, focus, return and removal	40	matched
+helpers-609-07-p	ura0002o	build-bot	link	guard, focus, return and removal	52	matched
+helpers-609-07-p	ura0003o	build-bot	link	guard, focus, return and removal	40	matched
+effects-610-land-p	url0402	attachment	point	parent at emitter call 0	21	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 30	2	matched
+effects-610-land-p	url0402	attachment	point	named at emitter call Exhaust01	2	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 31	3	matched
+effects-610-land-p	url0402	attachment	point	named at emitter call Exhaust02	2	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 32	2	matched
+effects-610-land-p	url0402	attachment	point	named at emitter call Exhaust03	2	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 34	2	matched
+effects-610-land-p	url0402	attachment	point	named at emitter call Exhaust06	2	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 33	2	matched
+effects-610-land-p	url0402	attachment	point	named at emitter call Exhaust05	2	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 28	1	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 5	1	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 0	16	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 2	10	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 5	10	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 7	4	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 13	4	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 19	4	matched
+effects-610-land-p	url0401	attachment	point	selected at emitter call 30	4	matched
+effects-610-land-p	url0401	attachment	point	selected at emitter call 7	1	matched
+effects-610-land-p	url0401	attachment	point	selected at emitter call 6	1	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 0	13	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 1	13	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 5	2	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 11	2	matched
+effects-610-land-p	xsl0401	attachment	point	selected at emitter call 16	1	matched
+effects-610-land-p	xsl0401	attachment	point	selected at emitter call 6	1	matched
+effects-610-land-p	xsl0401	attachment	point	selected at emitter call 5	1	matched
+effects-610-land-p	ual0205	attachment	point	parent at emitter call 0	5	matched
+effects-610-land-p	ual0205	attachment	point	selected at emitter call 2	1	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 4	1	matched
+effects-610-land-p	url0402	attachment	point	parent at emitter call 5	3	matched
+effects-610-land-p	url0402	attachment	point	parent at emitter call 14	3	matched
+effects-610-land-p	url0402	attachment	point	parent at emitter call 21	3	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 39	3	matched
+effects-610-land-p	url0402	attachment	point	parent at emitter call 2	1	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 11	1	matched
+effects-610-land-p	url0401	attachment	point	selected at emitter call 26	3	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 6	3	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 12	3	matched
+effects-610-land-p	url0401	attachment	point	selected at emitter call 18	3	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 6	3	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 12	3	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 18	3	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 24	3	matched
+effects-610-land-p	xsl0401	attachment	point	selected at emitter call 30	3	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 16	1	matched
+effects-610-land-p	xsl0401	attachment	point	parent at emitter call 21	1	matched
+effects-610-land-p	xsl0401	attachment	point	selected at emitter call 29	1	matched
+effects-610-land-p	xsl0401	attachment	point	selected at emitter call 2	4	matched
+effects-610-land-p	ual0205	attachment	point	parent at emitter call 2	4	matched
+effects-610-land-p	ual0205	attachment	point	parent at emitter call 8	4	matched
+effects-610-land-p	ual0205	attachment	point	parent at emitter call 10	3	matched
+effects-610-land-p	ual0205	attachment	point	selected at emitter call 14	3	matched
+effects-610-land-p	url0402	attachment	point	parent at emitter call 6	1	matched
+effects-610-land-p	url0402	attachment	point	parent at emitter call 15	1	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 22	1	matched
+effects-610-land-p	url0402	attachment	point	parent at emitter call 9	2	matched
+effects-610-land-p	url0402	attachment	point	selected at emitter call 18	2	matched
+effects-610-land-p	url0401	attachment	point	selected at emitter call 1	2	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 11	1	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 17	1	matched
+effects-610-land-p	url0401	attachment	point	parent at emitter call 23	1	matched
+effects-610-land-p	url0401	attachment	point	selected at emitter call 34	1	matched
+effects-610-land-p	url0401	attachment	point	selected at emitter call 2	1	matched
+effects-610-land-p	xsl0401	attachment	point	selected at emitter call 8	2	matched
+effects-610-land-p	ual0205	attachment	point	selected at emitter call 10	1	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 0	4	matched
+effects-611-active-p	url0401	attachment	point	named at emitter call URL0401	4	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 0	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 1	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 2	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 4	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 5	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 6	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 7	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 8	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 11	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 12	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 13	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 17	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 18	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 19	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 23	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 28	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 30	174	matched
+effects-611-active-p	url0401	attachment	socket	independent poll 34	174	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 0	11	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 2	9	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 4	1	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 28	1	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 5	8	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 11	1	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 24	1	matched
+effects-611-active-p	url0402	attachment	socket	independent poll 0	116	matched
+effects-611-active-p	url0402	attachment	socket	independent poll 30	116	matched
+effects-611-active-p	url0402	attachment	socket	independent poll 31	116	matched
+effects-611-active-p	url0402	attachment	socket	independent poll 32	116	matched
+effects-611-active-p	url0402	attachment	socket	independent poll 34	116	matched
+effects-611-active-p	url0402	attachment	socket	independent poll 33	116	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 6	3	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 12	3	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 18	3	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 11	1	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 17	1	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 23	1	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 34	1	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 10	1	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 16	1	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 22	1	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 33	1	matched
+effects-611-active-p	url0402	attachment	point	parent at emitter call 0	22	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 30	2	matched
+effects-611-active-p	url0402	attachment	point	named at emitter call Exhaust01	2	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 31	2	matched
+effects-611-active-p	url0402	attachment	point	named at emitter call Exhaust02	2	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 32	2	matched
+effects-611-active-p	url0402	attachment	point	named at emitter call Exhaust03	2	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 34	2	matched
+effects-611-active-p	url0402	attachment	point	named at emitter call Exhaust06	2	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 33	2	matched
+effects-611-active-p	url0402	attachment	point	named at emitter call Exhaust05	2	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 28	1	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 2	1	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 7	1	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 7	1	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 13	1	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 19	1	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 7	1	matched
+effects-611-active-p	url0401	attachment	point	parent at emitter call 1	1	matched
+effects-611-active-p	url0401	attachment	point	selected at emitter call 3	1	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 1	4	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 0	1	matched
+effects-611-active-p	url0402	attachment	point	parent at emitter call 3	4	matched
+effects-611-active-p	url0402	attachment	point	parent at emitter call 12	4	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 37	4	matched
+effects-611-active-p	url0402	attachment	point	selected at emitter call 8	1	matched
+foot-612-ride-p2	url0001	attachment	point	sampled footprint chain url0001/0	292	matched
+foot-612-ride-p2	url0001	attachment	point	sampled footprint chain url0001/1	292	matched
+foot-612-ride-p2	url0001	attachment	point	sampled footprint chain url0001/3	292	matched
+foot-612-ride-p2	url0001	attachment	point	sampled footprint chain url0001/4	292	matched
+foot-612-ride-p2	url0001	attachment	point	sampled footprint chain url0001/12	292	matched
+foot-612-ride-p2	url0001	attachment	point	sampled footprint chain url0001/13	292	matched
+foot-612-ride-p2	url0001	attachment	point	sampled footprint chain url0001/16	292	matched
+foot-612-ride-p2	url0001	attachment	point	sampled footprint chain url0001/20	292	matched
+foot-612-ride-p2	url0001	attachment	point	sampled footprint chain url0001/23	292	matched
+foot-612-ride-p2	url0001	collision	collision	OnAnimCollision owner-local foot coordinates	11	matched
+foot-612-ride-p2	url0001	attachment	read	GetPosition inside foot callback	22	matched
+foot-612-ride-p2	url0001	effect	tread	CreateSplatOnBone arguments at foot callback	11	matched
+foot-612-ride-p2	url0001	animation	clock	walk and transport clock samples	292	matched
+foot-612-approach-p	url0001	attachment	point	sampled footprint chain url0001/0	552	matched
+foot-612-approach-p	url0001	attachment	point	sampled footprint chain url0001/1	552	matched
+foot-612-approach-p	url0001	attachment	point	sampled footprint chain url0001/3	552	matched
+foot-612-approach-p	url0001	attachment	point	sampled footprint chain url0001/4	552	matched
+foot-612-approach-p	url0001	attachment	point	sampled footprint chain url0001/12	552	matched
+foot-612-approach-p	url0001	attachment	point	sampled footprint chain url0001/13	552	matched
+foot-612-approach-p	url0001	attachment	point	sampled footprint chain url0001/16	552	matched
+foot-612-approach-p	url0001	attachment	point	sampled footprint chain url0001/20	552	matched
+foot-612-approach-p	url0001	attachment	point	sampled footprint chain url0001/23	552	matched
+foot-612-approach-p	url0001	collision	collision	OnAnimCollision owner-local foot coordinates	134	matched
+foot-612-approach-p	url0001	attachment	read	GetPosition inside foot callback	100	matched
+foot-612-approach-p	url0001	effect	tread	CreateSplatOnBone arguments at foot callback	50	matched
+foot-612-approach-p	url0001	animation	clock	walk and transport clock samples	552	matched
