@@ -11,7 +11,7 @@ const priorSeats = {
 const actions=spec('v2/attachments/actions')
 const requests={
   uel0303:[14],xsl0101:[8],xsl0104:[18],del0204:[12,17],ual0303:[11],
-  url0303:[16,17,18,19,20,21,22,23],url0106:[4],xal0305:[14]
+  url0303:[16,17,18,19,20,21,22,23],url0106:[4],xal0305:[14],xsl0304:[12,13]
 }
 const second=['xsl0101','xsl0104','del0204','ual0303']
 
@@ -43,6 +43,7 @@ export const cargoFamilies={
   ...Object.fromEntries([4,5,6,7,8].map(n=>['cargoSeraphim'+n,pair('xsl0104',n)])),
   ...alternateRiders('cargoLight','url0106'),
   ...alternateRiders('cargoHeavy','xal0305'),
+  ...alternateRiders('cargoWalker','xsl0304'),
   cargoCybranThree:pair('url0303',3),
   cargoCybran:[...pair('url0303',0),...pair('url0303',1)],
   cargoLand:second.flatMap(unit=>pair(unit,0)),

@@ -21,6 +21,26 @@ export function cargoLossInputs(table) {
   return {bindings,values,sources,anchors:[],reads:new Set(sources.keys()),additions:new Set()}
 }
 
+// T519. Observe the rider before the loss and through each selected death.
+export function alternateRiderInputs(table) {
+  const expected=new Map([
+    ['245',[0,1,2,4,5,7]],
+    ['288',[1,3,4,5,6,9,10,11,14,15]],
+    ['289',[0,1,4,5,6,9,10,11,14]],
+    ['290',[0,1,3,4,5,8,9,10,12,14]],
+    ['291',[3,4,5,6,8,9,10,11,12,14,15]]
+  ])
+  const light=new Map([[0,'URL0106'],[7,'Leg_Right_B02']])
+  const heavy=new Map([[0,'XAL0305'],[1,'Torso']])
+  const numeric=new Map()
+  for(const [group,slots] of expected) {
+    const names=group==='245'?light:heavy
+    for(const slot of slots)numeric.set(group+'/'+slot,names.get(slot)??'Lug'+slot)
+  }
+  const {bindings,values,sources}=measuredEventPaths(table,['T519/'],numeric,expected,{ordered:true})
+  return {bindings,values,sources,anchors:[],reads:new Set(sources.keys()),additions:new Set()}
+}
+
 export function transferInputs(table) {
   const expected = new Map([
     ['87',[0,1,2,3,6,7,8,11,12]],['88',[2,3,7,8,11,12]],

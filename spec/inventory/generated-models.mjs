@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasUpgradeControls, hasResourceControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasUpgradeControls, hasResourceControls, hasAlternateRiderControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -322,7 +322,9 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasResourceControls(edition) && resourceRotations.get(entry.vpath)) ||
+  const changes = (hasAlternateRiderControls(edition) && entry.vpath==='/units/xal0305/xal0305_adeath02.sca' &&
+    [['Lug5','8fc443bf7fae9ff5371f551160bae72ee2c12fdc039091fd29313bd75982ef0e']]) ||
+    (hasResourceControls(edition) && resourceRotations.get(entry.vpath)) ||
     (hasUpgradeControls(edition) && upgradeRotations.get(entry.vpath)) ||
     (hasFlightControls(edition) && flightRotations.get(entry.vpath)) ||
     (hasConsumerControls(edition) && consumerRotations.get(entry.vpath)) ||

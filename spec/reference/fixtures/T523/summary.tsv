@@ -1,0 +1,5 @@
+id	deathGroup	firstRider	firstControl	firstProjectile	firstRead	firstPoint	firstRandom	firstStage	firstXYZ	firstForward	firstRest	firstAfterFold	firstAfterDeath	firstBody	sameHelper	sameRootAtReattach	sameNextBody	timers	unequalTimerXYZ	unequalOffsets	unequalSides	refDraws	sim111Draws	refGone	sim111Gone
+cargo-422-xsl0304-0-p	429	273	265	265	265	265	265	-	265/0	265/0	-	-	265/0	273/0	0	0	0	4	4	3	1	48	49	463	present
+cargo-422-xsl0304-1-p	429	273	265	265	265	265	273	-	265/0	265/0	-	-	265/0	273/0	0	0	0	4	4	3	2	49	49	472	472
+cargo-422-xsl0304-2-p	428	-	265	-	267	267	294	439	265/1	265/1	-	-	265/1	-	1	1	1	4	4	0	1	49	48	441	441
+cargo-422-xsl0304-3-p	427	275	265	267	267	267	296	441	265/0	265/0	-	-	265/0	275/0	0	0	0	4	4	2	1	51	50	443	442

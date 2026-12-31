@@ -1,0 +1,15 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T517	water-3840-ues0305-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T517	fire-return-hold-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T517	service-416-uel0301-bubbleshield-power-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T517	fire-coast-east-uab2205-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T517	fire-fleet-east-uas0202-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T519	cargo-422-xal0305-2-a	recovered	recovered	different	188	4	1	0	274	state	digest	462	gone	tick	0	0	0	0	-	-	-	-	-	-
+T519	cargo-422-xal0305-2-p	recovered	recovered	different	188	4	1886	17	274	state	digest	37	control	x	0	0	0	0	-	-	-	-	-	-
+T519	cargo-422-url0106-6-a	recovered	recovered	different	229	5	1	0	272	state	digest	427	gone	tick	0	0	0	0	-	-	-	-	-	-
+T519	cargo-422-url0106-6-p	recovered	recovered	different	229	5	699	14	272	state	digest	265	control	x	0	0	0	0	-	-	-	-	-	-
+T519	cargo-422-xal0305-0-a	recovered	recovered	different	171	3	1	0	272	state	digest	443	gone	tick	0	0	0	0	-	-	-	-	-	-
+T519	cargo-422-xal0305-0-p	recovered	recovered	different	171	3	1775	18	272	state	digest	37	control	x	0	0	0	0	-	-	-	-	-	-
+T519	cargo-422-xal0305-1-a	recovered	matched	different	223	4	0	0	272	state	digest	-	-	-	0	0	0	0	-	-	-	-	-	-
+T519	cargo-422-xal0305-1-p	recovered	recovered	different	223	4	2089	17	272	state	digest	37	control	x	0	0	0	0	-	-	-	-	-	-
+T519	cargo-422-xal0305-3-p	matched	recovered	different	0	0	1635	11	-	-	-	37	control	x	0	0	0	0	-	-	-	-	-	-

@@ -6,11 +6,12 @@ import { familyCases, generate } from '../tools/differential/cases.mjs'
 
 const setups=[
   ['Light','url0106',1,[0,1,4],[[245,15],[246,15],[247,12]]],
-  ['Heavy','xal0305',3,[0,1,5,10,14],[[288,91],[289,91],[290,121],[291,66]]]
+  ['Heavy','xal0305',3,[0,1,5,10,14],[[288,91],[289,91],[290,121],[291,66]]],
+  ['Walker','xsl0304',3,[0,1,4,9,12,13],[[427,61],[428,61],[429,81],[430,76]]]
 ]
 
 for(const [kind,unit,size,route,actions] of setups){
-  test('T519 varies only the scout count for '+unit.toUpperCase()+' on URA0104',()=>{
+  test((kind==='Walker'?'T523':'T519')+' varies only the scout count for '+unit.toUpperCase()+' on URA0104',()=>{
     const names=new Set(),templates=[]
     for(let n=0;n<=8;n++){
       const pair=familyCases('cargo'+kind+n)

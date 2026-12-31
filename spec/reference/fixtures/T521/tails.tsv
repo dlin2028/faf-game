@@ -1,0 +1,9 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T517	water-3840-ues0305-a	regressed	48937988dfabc4fba3548d0397caf341f778ade3763e5057d2970b895ff47686	450	views	19	21	2	470	presence
+T517	water-3840-ues0305-a	regressed	48937988dfabc4fba3548d0397caf341f778ade3763e5057d2970b895ff47686	450	entries	48	52	4	470	presence
+T517	fire-return-hold-a	regressed	05a8fd4808293f71f3c5ca76f0cc91845db70ac4e4baa9ac399620ff25612044	200	views	19	23	4	220	presence
+T517	fire-return-hold-a	regressed	05a8fd4808293f71f3c5ca76f0cc91845db70ac4e4baa9ac399620ff25612044	200	entries	164	196	32	220	presence
+T517	service-416-uel0301-bubbleshield-power-a	regressed	fe84b85e7818be16c16754dfcad5c08b072c86c6228b39d8f640259ce7ce2d71	400	views	14	23	9	415	presence
+T517	service-416-uel0301-bubbleshield-power-a	regressed	fe84b85e7818be16c16754dfcad5c08b072c86c6228b39d8f640259ce7ce2d71	400	entries	322	475	153	415	presence
+T517	fire-coast-east-uab2205-p	regressed	702c0e24d346c1bf3e2707953eb3a06aae23f1b8d0eaf0187cef2331e0a1d347	200	views	21	22	1	222	presence
+T517	fire-coast-east-uab2205-p	regressed	702c0e24d346c1bf3e2707953eb3a06aae23f1b8d0eaf0187cef2331e0a1d347	200	entries	279	291	12	222	presence

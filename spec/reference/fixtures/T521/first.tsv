@@ -1,0 +1,9 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T519	cargo-422-xal0305-2-a	prior	462	gone	12	tick	2	xal0305	-	1	0
+T519	cargo-422-xal0305-2-p	prior	37	control	201	x	2	xal0305	5	1886	17
+T519	cargo-422-url0106-6-a	prior	427	gone	16	tick	2	url0106	-	1	0
+T519	cargo-422-url0106-6-p	prior	265	control	1067	x	2	url0106	0	699	14
+T519	cargo-422-xal0305-0-a	prior	443	gone	10	tick	2	xal0305	-	1	0
+T519	cargo-422-xal0305-0-p	prior	37	control	199	x	2	xal0305	5	1775	18
+T519	cargo-422-xal0305-1-p	prior	37	control	200	x	2	xal0305	5	2089	17
+T519	cargo-422-xal0305-3-p	prior	37	control	202	x	2	xal0305	5	1635	11

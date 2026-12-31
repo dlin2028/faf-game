@@ -9,13 +9,14 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-110](reproduction/sim-110.md) restores XSL0104 motion during
-carrier loss. All [1,738 recordings](reference/fixtures/T517/README.md)
-match live states, computed checks, ordered entries and observations.
-Ten stored reports are missing. Twenty-six recordings agree through
-shutdown. The [URL0106 and XAL0305 tests](reference/fixtures/T519/README.md)
-diverge from beat 272. [Earlier AI checks](reference/fixtures/T520/README.md)
-remain available as regression controls.
+[Sim-111](reproduction/sim-111.md) restores URL0106 and XAL0305
+motion after carrier loss. All [1,760 recordings](reference/fixtures/T521/README.md)
+match live states, checks, entries and observed behavior through their caps.
+Ten stored reports are missing. Twenty-three runs also meet the strict
+conditions. [XSL0304](reference/fixtures/T523/README.md) loses state agreement
+at beat 272. The [next correction](changes/2026-12-31-walker-controls.md)
+covers three death actions and their shared torso.
+[Earlier AI checks](reference/fixtures/T520/README.md) remain available.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted
 and joined a custom game. The [Independent and Player readers](reference/fixtures/T513/README.md)

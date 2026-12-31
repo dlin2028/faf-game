@@ -1,0 +1,9 @@
+id	side	tick	serial	draw	path	measuredXYZ	surface	depth	derivedSide	offsetXYZ	scaleDraw	scale	changedDraw	helper	lowBits	highBits	valueBits	waitDraw	wait
+cargo-422-xsl0304-0-p	reference	265	1	11	0	42dffeff 41400026 4351eedd	41400000	b8180000	above	bdbb14d5 3e0d0b92 bdb3d182	12	3eaa6d88	13	GetRandomFloat	3ecccccd	3f800000	3f05aba2	13	3f05aba2
+cargo-422-xsl0304-0-p	sim111	265	1	11	0	42dfff24 413ffefe 4351ee77	41400000	39810000	shallow	bdbb14d5 3e0d0b92 bdb3d182	12	3eaa6d88	13	GetRandomInt	42480000	43480000	43220000	14	3f337564
+cargo-422-xsl0304-1-p	reference	273	3	23	0	42dffeff 41400027 4351eedc	41400000	b81c0000	above	bd89cccd 3dda3ad2 bd2fbd7a	24	3ecc1dd1	25	GetRandomFloat	3ecccccd	3f800000	3effbf48	25	3effbf48
+cargo-422-xsl0304-1-p	sim111	273	3	23	0	42e00590 413fb3ca 4351ebcd	41400000	3c986c00	shallow	bd89c493 3dda3ad2 bd2fd745	24	3ecc1dd1	25	GetRandomInt	42480000	43480000	433c0000	26	3f18cc58
+cargo-422-xsl0304-2-p	reference	294	5	43	0/1/5	42df8c4c 413f3d25 4352522b	41400000	3d42db00	shallow	3d9c6835 3dc578c0 3e1418c4	44	3e992ace	45	GetRandomInt	42480000	43480000	43190000	46	3f1bceba
+cargo-422-xsl0304-2-p	sim111	294	5	43	0/1/5	42df838a 4143d296 43524784	41400000	be74a580	above	3d9c6835 3dc578c0 3e1418c4	44	3e992ace	45	GetRandomFloat	3ecccccd	3f800000	3f6ba522	45	3f6ba522
+cargo-422-xsl0304-3-p	reference	296	5	45	0/1/2	42e0dce8 413fabf3 4351ddf3	41400000	3ca81a00	shallow	bddf12f3 3d74310c bc34ae46	46	3e9b4036	47	GetRandomInt	42480000	43480000	42ee0000	48	3ecef732
+cargo-422-xsl0304-3-p	sim111	296	5	45	0/1/2	42e0fda2 41418efb 4351e472	41400000	bdc77d80	above	bddf12f3 3d74310c bc34ae4a	46	3e9b4036	47	GetRandomFloat	3ecccccd	3f800000	3f0b4661	47	3f0b4661

@@ -1,0 +1,9 @@
+id	side	tick	entity	slot	draw	measuredXYZ_WXYZ	calculatedXYZ_WXYZ	same
+cargo-422-xsl0304-0-p	reference	265	268435462	0	10	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	1
+cargo-422-xsl0304-0-p	sim111	265	268435462	0	10	42dfff24 413ffefe 4351ee77 3f7ff5d1 3b203a2c bc8e6def bac6c338	42dfff24 413ffefe 4351ee77 3f7ff5d1 3b203a2c bc8e6def bac6c338	1
+cargo-422-xsl0304-1-p	reference	265	268435463	0	8	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	1
+cargo-422-xsl0304-1-p	sim111	265	268435463	0	8	42dfff1e 413fff32 4351ee80 3f7ff5d9 3b1141b8 bc8e6d34 bac74881	42dfff1e 413fff32 4351ee80 3f7ff5d9 3b1141b8 bc8e6d34 bac74881	1
+cargo-422-xsl0304-2-p	reference	267	268435478	0	15	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	1
+cargo-422-xsl0304-2-p	sim111	267	268435478	0	15	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	1
+cargo-422-xsl0304-3-p	reference	267	268435485	0	14	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	42dffeff 41400026 4351eedd 3f7ff5f7 3a94e9aa bc8e69bc bac9becf	1
+cargo-422-xsl0304-3-p	sim111	267	268435485	0	14	42e0038e 413fcdd1 4351ec43 3f7fa9ca 398d4be7 bc8eb320 3d4586a5	42e0038e 413fcdd1 4351ec43 3f7fa9ca 398d4be7 bc8eb320 3d4586a5	1
