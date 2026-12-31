@@ -9,13 +9,14 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-113](reproduction/sim-113.md) corrects the transforms of four
-riders. All [1,784 recordings](reference/fixtures/T542/README.md)
-match live states, checks, entries and observed events through their caps.
-Ten stored reports are absent. Twenty-six runs meet the strict conditions.
-[Seven probes](reference/fixtures/T540/README.md) recovered 2,652
-observations. Keep XRL0302 outside the clean totals because both
-providers reproduce the same activation error.
+[Sim-114](reproduction/sim-114.md) restores the measured transforms
+on six models. Two [sinking riders](reference/fixtures/T544/README.md)
+first affected state at 276 on sim-113. All [1,816 recordings](reference/fixtures/T545/README.md)
+now agree on states, checks, entries and ordered events through
+their limits. Eleven stored reports are absent. Twenty-three
+recordings pass every strict check. The [shutdown repeat](reference/fixtures/T545/tail-repeat.tsv)
+changed two strict results on the same build. XRL0302 still
+reproduces a shared activation fault in a separate diagnostic.
 [Earlier AI checks](reference/fixtures/T520/README.md) remain available.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted

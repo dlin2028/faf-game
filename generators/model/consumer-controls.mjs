@@ -2,7 +2,7 @@
 // binds under the measured gameplay transforms.
 import { frame } from './frames.mjs'
 import { civicMount } from './rig.mjs'
-import { hasLandRoots, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects } from '../../spec/inventory/edition.mjs'
+import { hasLandRoots, hasStaticRiderControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
 // T454. The shared clip belongs to UAB2204. Its named emitter paths
@@ -178,7 +178,8 @@ const landUnits = [
 
 function landRoots(table) {
   const models=Map.groupBy(table('roster'),r=>r.model)
-  const roots=Map.groupBy(table('controls').filter(r=>r.slot==='0'),r=>r.key)
+  const controls=table('controls')
+  const roots=Map.groupBy(controls.filter(r=>r.slot==='0'),r=>r.key)
   const paths=[
     ...landUnits.map(([id,n])=>['/units/'+id+'/'+id+'_lod0.scm',n,'units.scd']),
     ...['uef_condo01','uef_power01','uef_warehouse01'].map(id=>['/env/structures/props/'+id+'_lod0.scm',1,'env.scd'])
@@ -199,7 +200,16 @@ function landRoots(table) {
       if (refs[0].selector!=='-' && point.selector!==refs[0].selector)
         throw Error('Inconsistent land selector '+actor.id)
     }
-    data.set(path,{count,selector:point.selector,...localPose(point)})
+    // T544. OPE6003 shares the unscaled UEC0001 model.
+    const id=path.split('/')[2]
+    let children
+    if (id==='uec0001' || id==='urc0001') {
+      const rows=controls.filter(r=>r.key===id)
+      if (rows.length!==count || rows.some((r,i)=>+r.slot!==i || (i && r.parent!=='0')))
+        throw Error('Invalid static rider layout '+id)
+      children=rows.map(localPose)
+    }
+    data.set(path,{count,selector:point.selector,children,...localPose(point)})
   }
   return data
 }
@@ -217,7 +227,9 @@ function landModel(record,point,edition) {
     if (joint.i!==i || joint.parent!==(i===0?-1:0) || joint.aft || joint.restRotation ||
         (id!=='urc1401' && (joint.pitch || joint.rotation)))
       throw Error('Unexpected land hierarchy '+id+' at '+i)
-    const local=(i===0 ? point.local : joint.local).slice()
+    const child=i && hasStaticRiderControls(edition) && point.children?.[i]
+    if (child && joint.name!=='Lug'+i) throw Error('Unexpected rider selector '+id+' at '+i)
+    const local=(i===0 ? point.local : child ? child.local : joint.local).slice()
     if (mounted) {
       // Keep the existing pitch-based civilian bind, including UAC1401 on XAC1401.
       bones[0]={...joint,local,rest:local}
@@ -225,7 +237,7 @@ function landModel(record,point,edition) {
       if (!bones[0].pitch || !point.rotation.every((v,k)=>Object.is(v,bones[0].rotation[k])))
         throw Error('Unexpected civilian root '+id)
     } else {
-      const rotation=i===0 ? point.rotation.slice() : [1,0,0,0]
+      const rotation=i===0 ? point.rotation.slice() : child ? child.rotation.slice() : [1,0,0,0]
       bones[i]={...joint,local,rotation,...frame(bones[joint.parent],local,rotation)}
     }
   }

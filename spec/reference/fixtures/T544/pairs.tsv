@@ -1,0 +1,17 @@
+id	seat	attached	detached	gone	callbacks	timers	watched	hit	missing	clocks	clips	directExact	directTotal	draws	states	checks	views	entries	startupOnly
+cargo-422-ope6003-0-p	Attachpoint_Med_01	41	250	253	251/CreateWreckage	-	1,2,3,4	-	1,2,3,4	0	0	0	0	3	501	11	501	4087	1
+cargo-422-ual0104-0-p	Right_Attachpoint05	41	250	457	268/StartSinking,268/SinkDestructionEffects,455/CreateWreckage	268/2,275/2,287/1,299/2	4	-	4	0	0	12	12	48	501	11	501	4829	1
+cargo-422-ual0104-1-p	Right_Attachpoint05	41	250	495	265/StartSinking,265/SinkDestructionEffects,493/CreateWreckage	265/0,272/0,282/2,292/4	4	4	-	0	0	8	8	50	501	11	501	4762	1
+cargo-422-ual0111-0-p	Attachpoint_Med_01	41	250	457	268/StartSinking,268/SinkDestructionEffects,455/CreateWreckage	268/4,275/4,287/2,298/6	2,5,6	2,6	5	0	0	9	9	50	501	11	501	4829	1
+cargo-422-ual0111-1-p	Attachpoint_Med_01	41	250	472	265/StartSinking,265/SinkDestructionEffects,470/CreateWreckage	265/1,273/0,281/4,291/1	2,5,6	-	2,5,6	0	0	8	8	51	501	11	501	4716	1
+cargo-422-ual0111-2-p	Attachpoint_Med_01	41	250	487	266/StartSinking,266/SinkDestructionEffects,485/CreateWreckage	266/9,270/3,281/8,291/9	2,5,6	-	2,5,6	0	0	10	10	48	501	11	501	4900	1
+cargo-422-ual0111-3-p	Attachpoint_Med_01	41	250	453	266/StartSinking,266/SinkDestructionEffects,451/CreateWreckage	266/0,270/8,279/4,291/1	2,5,6	-	2,5,6	0	0	9	9	52	501	11	501	4985	1
+cargo-422-ual0111-4-p	Attachpoint_Med_01	41	250	453	265/StartSinking,265/SinkDestructionEffects,451/CreateWreckage	265/5,273/8,284/8,299/3	2,5,6	5	2,6	0	0	11	11	49	501	11	501	5107	1
+cargo-422-ual0304-0-p	Attachpoint_Lrg_01	41	250	457	268/StartSinking,268/SinkDestructionEffects,455/CreateWreckage	268/2,275/2,287/1,299/2	4	-	4	0	0	12	12	48	501	11	501	4829	1
+cargo-422-ual0304-1-p	Attachpoint_Lrg_01	41	250	490	265/StartSinking,265/SinkDestructionEffects,488/CreateWreckage	265/5,269/0,279/1,291/2	4	-	4	0	0	9	9	49	501	11	501	4686	1
+cargo-422-ual0304-2-p	Attachpoint_Lrg_01	41	250	487	266/StartSinking,266/SinkDestructionEffects,485/CreateWreckage	266/6,270/2,281/5,291/6	4	-	4	0	0	14	14	48	501	11	501	4900	1
+cargo-422-ual0304-3-p	Attachpoint_Lrg_01	41	250	452	266/StartSinking,266/SinkDestructionEffects,450/CreateWreckage	266/6,274/5,286/4,300/3	4	4	-	0	0	11	11	50	501	11	501	5006	1
+cargo-422-uec0001-0-p	Attachpoint_Med_01	41	250	477	268/StartSinking,268/SinkDestructionEffects,475/CreateWreckage	268/4,275/2,287/1,299/4	1,2,3,4	1,2,4	3	0	0	9	9	51	501	11	501	4816	1
+cargo-422-urc0001-0-p	Attachpoint_Med_01	41	250	454	268/StartSinking,268/SinkDestructionEffects,452/CreateWreckage	268/2,277/0,286/0,297/1	1,2	1,2	-	0	0	7	7	52	501	11	501	4738	1
+cargo-422-url0111-0-p	Attachpoint_Med_01	41	250	457	268/StartSinking,268/SinkDestructionEffects,455/CreateWreckage	268/2,275/2,287/1,299/2	6	-	6	0	0	12	12	48	501	11	501	4829	1
+cargo-422-url0111-1-p	Attachpoint_Med_01	41	250	497	265/StartSinking,265/SinkDestructionEffects,495/CreateWreckage	265/4,272/5,284/6,294/3	6	6	-	0	0	11	11	49	501	11	501	4545	1

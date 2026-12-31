@@ -9,7 +9,10 @@ const priorSeats = {
   xsl0101:'Right_Attachpoint05',xsl0104:'Right_Attachpoint05',url0303:'Attachpoint_Lrg_01'
 }
 const actions=spec('v2/attachments/actions')
+const staticLand = new Map(spec('reference/fixtures/T544/plan').map(r => [r.id,r]))
+const numbers = values => values.split(',').map(Number)
 const requests={
+  ...Object.fromEntries([...staticLand].map(([unit,r]) => [unit,numbers(r.endpoints)])),
   uel0303:[14],xsl0101:[8],xsl0104:[18],del0204:[12,17],ual0303:[11],
   url0303:[16,17,18,19,20,21,22,23],url0106:[4],xal0305:[14],xsl0304:[12,13],
   xsl0305:[2,3],xrl0305:[11,12,13,14,15,16,17,18],xrl0302:[6,7,8,9,10]
@@ -45,6 +48,8 @@ export const cargoFamilies={
   ...alternateRiders('cargoLight','url0106'),
   ...alternateRiders('cargoHeavy','xal0305'),
   ...alternateRiders('cargoWalker','xsl0304'),
+  ...Object.fromEntries([...staticLand.keys()].flatMap(unit =>
+    Object.entries(alternateRiders('cargo'+unit.toUpperCase(),unit)))),
   ...alternateRiders('cargoXSL0305','xsl0305'),
   ...alternateRiders('cargoXRL0305','xrl0305'),
   ...alternateRiders('cargoXRL0302','xrl0302'),
@@ -82,7 +87,13 @@ export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
     .map(({group,clip,frames,secondsBits,roles})=>({
       group:+group,clip,frames:+frames,secondsBits,role:roles.includes('TransportAnimation')?'fold':'death'
     }))
-  if(staticRider){
+  const land=staticLand.get(unit)
+  if(land){
+    assert.deepEqual(parents,numbers(land.refParents))
+    assert.deepEqual(route,numbers(land.route))
+    assert.equal(size,+land.class)
+    assert.equal(clips.length,0)
+  }else if(staticRider){
     assert.deepEqual(parents,[-1,0,1,1,1,2,3,4,0,0,0,1])
     assert.equal(clips.length,0)
     assert.equal(size,2)
@@ -91,6 +102,7 @@ export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
     assert.equal(size,1)
   }else assert(clips.some(c=>c.role==='death'))
   return {kind:'sink',water:true,carried:true,subject,unit,seed,field,probe,prelude,parents,
+    ...(land?{staticModel:land.model,watchedSlots:numbers(land.differentSlots)}:{}),
     ...(staticRider?{staticModel:'/units/url0306/url0306_lod0.scm'}:{}),
     carrier,size,priorSeat:priorSeats[unit]??null,route,clips,cap:500,at:250,x:112,z:204,heading:0}
 }

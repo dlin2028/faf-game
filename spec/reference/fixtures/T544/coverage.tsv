@@ -1,0 +1,17 @@
+id	class	slot	attemptedPairs	refCountTick	sim113CountTick	alignedReads	status
+ual0104	1	4	2	1/292	1/292	1	point
+ual0111	2	2	5	0/287	0/287	1	branch
+ual0111	2	5	5	4/265	4/265	1	point
+ual0111	2	6	5	0/298	-	0	unaligned
+url0111	2	6	2	1/284	1/284	1	point
+ual0304	3	4	4	3/286	3/286	1	branch
+ope6003	2	1	1	-	-	0	no-timer
+ope6003	2	2	1	-	-	0	no-timer
+ope6003	2	3	1	-	-	0	no-timer
+ope6003	2	4	1	-	-	0	no-timer
+uec0001	2	1	1	0/287	-	0	unaligned
+uec0001	2	2	1	0/275	0/275,0/286,0/296	1	branch
+uec0001	2	3	1	-	-	0	unobserved
+uec0001	2	4	1	0/268,0/299	0/268	1	point
+urc0001	2	1	1	0/297	0/275,0/286,0/296	0	unaligned
+urc0001	2	2	1	0/268	0/268	1	branch

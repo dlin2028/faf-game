@@ -1,0 +1,6 @@
+id	run	tick	draw	reference	candidate
+cargo-422-ual0111-0-p	base	287	42	random|42|GetRandomInt|50|200|120	random|42|GetRandomFloat|0.40000000596046448|1|0.63017457723617554
+cargo-422-ual0304-3-p	base	286	38	random|38|GetRandomInt|50|200|139	random|38|GetRandomFloat|0.40000000596046448|1|0.81923472881317139
+cargo-422-uec0001-0-p	base	275	28	random|28|GetRandomInt|50|200|182	random|28|GetRandomFloat|0.40000000596046448|1|0.83985567092895508
+cargo-422-uec0001-0-p	single	287	43	random|43|GetRandomInt|50|200|112	random|43|GetRandomFloat|0.40000000596046448|1|0.93721151351928711
+cargo-422-urc0001-0-p	base	268	18	random|18|GetRandomInt|50|200|140	random|18|GetRandomFloat|0.40000000596046448|1|0.77776932716369629

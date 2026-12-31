@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -437,6 +437,17 @@ function bindTakeoff(record) {
   return {...record,motion}
 }
 
+// T544. Existing articulated models keep their named anchors.
+let staticRiders
+function staticRiderPoints(id) {
+  if (!staticRiders) {
+    const slots = {ual0104:[4],ual0111:[2,5,6],ual0304:[4],url0111:[6]}
+    staticRiders = boarding(Object.entries(slots).flatMap(([key,indices]) =>
+      indices.map(slot => ({id:key,key,slot:String(slot),name:'Lug'+slot,parent:key==='url0111'?'2':'0'}))))
+  }
+  return staticRiders.get(id) ?? []
+}
+
 let movement
 export function movementPoints(design,edition) {
   if (!hasMovementControls(edition)) return
@@ -452,9 +463,10 @@ export function movementPoints(design,edition) {
     const transfer = hasTransferControls(edition) ? transferControls().anchors.get(design.id) ?? [] : []
     const receiving = hasConsumerControls(edition) ? receivingControls().anchors.get(design.id) ?? [] : []
     const rider = hasExtraRiderControls(edition) ? extraRiderControls().anchors.get(design.id) ?? [] : []
-    if (crossing.length || events.length || impact.length || transfer.length || receiving.length || rider.length) {
+    const fixed = hasStaticRiderControls(edition) ? staticRiderPoints(design.id) : []
+    if (crossing.length || events.length || impact.length || transfer.length || receiving.length || rider.length || fixed.length) {
       const prior = movement.anchors.get(design.id) ?? []
-      const anchors=[...prior,...crossing,...events,...impact,...transfer,...receiving,...rider].sort((a,b)=>a[0]-b[0])
+      const anchors=[...prior,...crossing,...events,...impact,...transfer,...receiving,...rider,...fixed].sort((a,b)=>a[0]-b[0])
       return {names:names ?? [],anchors}
     }
   }

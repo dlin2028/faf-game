@@ -1,0 +1,9 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T542	water395-395-1-uas0302-p	regressed	44c201bca45d3d4dc5175be41f166b4e2e9120cedb75a98d03c91cfce57aec94	450	views	17	23	6	468	presence
+T542	water395-395-1-uas0302-p	regressed	44c201bca45d3d4dc5175be41f166b4e2e9120cedb75a98d03c91cfce57aec94	450	entries	46	58	12	468	presence
+T542	fire-fleet-east-xas0204-a	regressed	e26bcbae475ba45b5085364beccbb586417fead8c41f2d6413ac2744b2332d3e	200	views	21	26	5	222	presence
+T542	fire-fleet-east-xas0204-a	regressed	e26bcbae475ba45b5085364beccbb586417fead8c41f2d6413ac2744b2332d3e	200	entries	261	316	55	222	presence
+T542	fire-fleet-east-xas0204-p	regressed	a581c0686a4094b989aa218a5e6c5c24d3294da45234d7b8b7190def8d441f5b	200	views	17	24	7	218	presence
+T542	fire-fleet-east-xas0204-p	regressed	a581c0686a4094b989aa218a5e6c5c24d3294da45234d7b8b7190def8d441f5b	200	entries	213	290	77	218	presence
+T542	fire-fleet-east-xes0102-a	regressed	e42cdb76c3592862564d498506570caf70ca2ad08110960a174ea5926cb560d9	200	views	18	23	5	219	presence
+T542	fire-fleet-east-xes0102-a	regressed	e42cdb76c3592862564d498506570caf70ca2ad08110960a174ea5926cb560d9	200	entries	244	304	60	219	presence

@@ -54,7 +54,7 @@ export function checkRiderTrials(ledger, previous, additions, arm) {
   const all = ledger.rows('comparison').at(-1)
   const summary = ledger.report.comparison
   assert.equal(summary.nativeMismatches, 0)
-  assert.deepEqual([+all.withPrior,+all.new,+all.missingReports], [cases.length,0,10])
+  assert.deepEqual([+all.withPrior,+all.new,+all.missingReports], [cases.length,0,sum(cases,'checks')-sum(cases,'stored')])
   assert.equal(summary.matchedEvents, cases.length)
   assert.equal(summary.matchedLive, cases.length)
   const operations = ledger.rows('operations')

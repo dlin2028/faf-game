@@ -135,10 +135,15 @@ function staticSummary(job,paths,timing,samples,eligible){
       reference:a?.xyz??null,candidate:b?.xyz??null})
   }
   timers.sort((a,b)=>a.tick-b.tick||a.draw-b.draw||a.serial-b.serial)
-  const target=timers.filter(r=>r.slot===8)
+  function counts(slot) {
+    const target=timers.filter(r=>r.slot===slot)
+    return {reference:target.filter(r=>r.reference).length,candidate:target.filter(r=>r.candidate).length,
+      paired:target.filter(r=>r.reference&&r.candidate).length,different:target.filter(r=>r.state==='different').length}
+  }
   return {models,clips,clocks,action,timers,first:timers.find(r=>r.state!=='matched')??null,
-    slot8:{reference:target.filter(r=>r.reference).length,candidate:target.filter(r=>r.candidate).length,
-      paired:target.filter(r=>r.reference&&r.candidate).length,different:target.filter(r=>r.state==='different').length}}
+    ...(job.watchedSlots
+      ? {watched:job.watchedSlots.map(slot=>({slot,...counts(slot)}))}
+      : {slot8:counts(8)})}
 }
 
 export function cargoSummary(trials,pairs){
