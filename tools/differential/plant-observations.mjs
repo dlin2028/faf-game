@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
+import {inspectLocks,lockFields,lockProbes} from './plant-lock-observations.mjs'
 
-export const plantFields={
+const construction={
   spawn:'entity unit x y z', build:'entity unit allowed site', guard:'entity target',
   supply:'entity mass incomeMass requestedMass energy incomeEnergy requestedEnergy',
   walker:'entity unit x y z', progress:'entity x y z progress building',
@@ -8,7 +9,8 @@ export const plantFields={
   body:'entity x y z w qx qy qz', point:'entity slot x y z forwardX forwardY forwardZ terrain',
   contact:'entity selector slot offsetX offsetY offsetZ x y z terrain', unobserved:'entity selector'
 }
-export const plantProbes=['body','point','contact','unobserved']
+export const plantFields={...construction,...lockFields}
+export const plantProbes=['body','point','contact','unobserved',...lockProbes]
 
 function collect(job,rows){
   const owners=new Map(), calls=[], poses=new Map(), starts=[], guards=[]
@@ -18,7 +20,7 @@ function collect(job,rows){
   const distance=(a,b)=>Math.hypot(a[0]-b[0],a[2]-b[2])
   for(const row of rows.slice(0,-1)){
     const t=+row.tick,[stage,entity,...v]=row.marker.split('|')
-    assert(Object.hasOwn(plantFields,stage)&&t<job.cap-1,row.marker)
+    assert(Object.hasOwn(construction,stage)&&t<job.cap-1,row.marker)
     const keys=plantFields[stage].split(' ').slice(1)
     assert.equal(keys.length,v.length,row.marker)
     assert(/^\d+$/.test(entity))
@@ -105,6 +107,7 @@ function collect(job,rows){
 }
 
 export function inspectPlant(job,left,right){
+  if(job.label==='locks')return inspectLocks(job,left,right,collect)
   const {owners,summary:reference}=collect(job,left)
   const {summary:candidate}=collect(job,right)
   const describe=i=>{
@@ -128,6 +131,12 @@ export function activatePlant(job,events,add){
   if(a.obstacle&&b.obstacle)add(job.scout,'destruction','census','local reclaimable counts after commanded death')
   if(a.points&&b.points)for(const {slot} of job.controls)
     add(job.unit,'attachment','point','post-build slot '+slot,events.points[job.unit+'/'+slot])
+  if(a.locks&&b.locks){
+    if(a.locks.shooters&&b.locks.shooters)add(job.enemy,'stimulus','attack','ordinary entity orders after completion')
+    if(job.targets.some(slot=>a.locks.poll[slot]&&b.locks.poll[slot]))
+      add(job.enemy,'targeting','lock','observed weapon targets during activation')
+    if(a.locks.births&&b.locks.births)add(job.enemy,'weapons','birth','returned projectile pose and target position')
+  }
   if(Object.keys(a.contacts).length&&Object.keys(b.contacts).length)
     add(job.unit,'collision','contact','animation collision callbacks with queried world positions')
 }

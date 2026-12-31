@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {table} from './tables.mjs'
+import {lockPlan, lockProbe, orders} from './plant-locks.mjs'
 
 const points=table(new URL('../../spec/v2/attachments/controls.tsv',import.meta.url)).filter(r=>r.key==='url0402')
 const slots=[0,4,5,6,7,8,9,13,14,15,16,17,18,20,21,22,23,24,25,38,39,40,41,42,43]
@@ -10,17 +11,22 @@ const seat=slots.map(n=>{
   assert.match(r.selector,/^[a-zA-Z0-9_]+$/)
   return {slot:n,parent:+r.parent,name:r.selector}
 })
-const plans=label=>[false,true].map(probe=>({
-  id:'plant-448-'+label+'-'+(probe?'p':'a'),kind:'plant',field:'flat',seed:448,label,probe
+const plans=(label,seed=448)=>[false,true].map(probe=>({
+  id:'plant-'+seed+'-'+label+'-'+(probe?'p':'a'),kind:'plant',field:'flat',seed,label,probe
 }))
-export const plantFamilies={plantPilot:plans('north'),plantFunded:plans('funded')}
+export const plantFamilies={plantPilot:plans('north'),plantFunded:plans('funded'),plantLocks:plans('locks',594)}
 export function plant(request){
-  const family=request.label==='funded'?plantFamilies.plantFunded:plantFamilies.plantPilot
+  const family=request.label==='locks'?plantFamilies.plantLocks:
+    request.label==='funded'?plantFamilies.plantFunded:plantFamilies.plantPilot
   assert.deepEqual(request,family[+request.probe])
   const plan={...request,unit:'url0402',builder:'url0301',scout:'uel0101',site:[112.5,16,112.5],
     helpers:[[0,-7],[5,-5],[7,0],[5,5],[0,7],[-5,5],[-7,0],[-5,-5]],obstacle:[-1.4,2],
     build:10,assist:12,travel:[0,32],cap:1000,controls:seat}
-  if(request.label==='funded')plan.grant=[1000,10000]
+  if(request.label!=='north')plan.grant=[1000,10000]
+  if(request.label==='locks'){
+    delete plan.travel
+    Object.assign(plan,lockPlan(points))
+  }
   return {plan,script:scenario(plan)}
 }
 
@@ -59,6 +65,7 @@ end`
 
 function scenario(p){
   const offsets=p.helpers.map(pair=>'{'+pair.join(',')+'}').join(',')
+  const locks=p.label==='locks'
   return `local setup=import('/lua/sim/ScenarioUtilities.lua')
 function OnPopulate()
     setup.InitializeArmies()
@@ -70,7 +77,7 @@ local function mark(kind,...)
         table.insert(row,tostring(v))
     end
     LOG(table.concat(row,'|'))
-end${p.probe?probe(p.controls):''}
+end${p.probe?(locks?lockProbe(p):probe(p.controls)):''}
 local function run()
     WaitTicks(5)
     local army=GetArmyBrain(1)
@@ -113,7 +120,7 @@ local function run()
                     actor=u
                     actor:SetFireState('1')
                     local x,y,z=u:GetPositionXYZ()
-                    mark('walker',actor:GetEntityId(),actor:GetUnitId(),x,y,z)${p.probe?`
+                    mark('walker',actor:GetEntityId(),actor:GetUnitId(),x,y,z)${p.probe&&!locks?`
                     observe(actor)`:''}
                     break
                 end
@@ -135,13 +142,13 @@ local function run()
                 scout:Kill()
             end
             if progress>=1 and not building and not departed then
-                departed=t
+                departed=t${locks?orders(p):`
                 local a,c=x+${p.travel[0]},z+${p.travel[1]}
                 local b=GetTerrainHeight(a,c)
                 mark('move',id,a,b,c)
                 IssueMove({actor},{a,b,c})
             end${p.probe?`
-            if progress>=0.95 and (not departed or t<=departed+60) then observePose(actor) end`:''}
+            if progress>=0.95 and (not departed or t<=departed+60) then observePose(actor) end`:''}`}
         end
         if rect then
             local items=GetReclaimablesInRect(rect) or {}

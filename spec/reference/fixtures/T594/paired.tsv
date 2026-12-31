@@ -1,0 +1,2 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+plant-594-locks	700	700	14	700	55786	939	1,1,1,1	1,1,1,1	-	spawn=8,supply=69,build=1,guard=7,walker=1,progress=686,obstacle=1,census=129,shooter=18,attack=18,end=1	1bbdce591484d7adc74b0c057b20e2f7690a38a4c3203a66a076e05ec3fbd069	84ff7b0b6201a170354529ae845be4d49cc9e87e1c3fbbf7789b7954456adc5d

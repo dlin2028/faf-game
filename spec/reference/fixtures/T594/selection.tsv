@@ -1,0 +1,13 @@
+index	slot	selector	parent	firstInclusive	lastInclusive
+0	0	URL0402	-1	00000000	15555555
+1	10	Center_Turret	1	15555556	2aaaaaaa
+2	3	Left_Turret	0	2aaaaaab	3fffffff
+3	2	Right_Turret	0	40000000	55555555
+4	5	Left_Leg02_B01	0	55555556	6aaaaaaa
+5	8	Right_Leg02_B01	0	6aaaaaab	7fffffff
+6	27	Right_Projectile01	0	80000000	95555555
+7	29	Left_Projectile01	0	95555556	aaaaaaaa
+8	26	Right_Projectile02	0	aaaaaaab	bfffffff
+9	28	Left_Projectile02	0	c0000000	d5555555
+10	33	Exhaust05	0	d5555556	eaaaaaaa
+11	31	Exhaust02	0	eaaaaaab	ffffffff

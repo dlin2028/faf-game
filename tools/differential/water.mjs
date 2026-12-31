@@ -80,8 +80,20 @@ export const airWaterFamilies={
   impactUra:variations('ura0401',2,16)
 }
 
+const hoverPairs = counts=>counts.flatMap(prelude=>[false,true].map(probe=>({
+  id:'hover-593-ual0205-'+prelude+'-'+(probe?'p':'a'),kind:'sink',subject:'hover',
+  water:true,unit:'ual0205',field:'flat',seed:593,probe,prelude
+})))
+
 export function water(options) {
   const {unit,seed,probe,field,prelude,subject,id}=options
+  if(subject==='hover'||id?.startsWith('hover-593-')){
+    assert.deepEqual(options,hoverPairs([0,1,2,3,4]).find(r=>r.id===id))
+    const plan={kind:'sink',water:true,subject,unit,seed,field,probe,prelude,parents:parents(unit),
+      cap:500,at:10,x:112,z:192,heading:0}
+    assert.deepEqual(plan.parents,[-1,0,0,1,1,1,2,2,2,5,8,0,9,9,10,10,10])
+    return {plan,script:waterScript(plan)}
+  }
   if((seed===444||seed===584)&&subject==='drop'&&id.startsWith('carrier-')){
     const plan=carrierPlan(options,parents)
     return {plan,script:waterScript(plan)}
@@ -139,6 +151,8 @@ function navalLosses(...counts) {
 }
 
 Object.assign(waterFamilies,cargoFamilies,{
+  hoverLoss:hoverPairs([0]),
+  hoverLossScouts:hoverPairs([1,2,3,4]),
   navalLosses:navalLosses(4,5),
   navalLossesMore:navalLosses(6,7)
 })

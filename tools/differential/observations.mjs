@@ -125,7 +125,7 @@ function reader(job, rows) {
     assert.deepEqual(args.slice(0,expected.length),expected.map(String))
     const count = fields[job.kind][stage]?.split(' ').length ?? 0
     const optional = job.kind==='sink' && (stage==='spawn' && job.subject==='drop' ? 2 :
-      stage==='kill' && ['ship','aircraft'].includes(job.subject) ? 3 : 0)
+      stage==='kill' && ['ship','aircraft','hover'].includes(job.subject) ? 3 : 0)
     assert.equal(args.length,count-optional,row.marker)
     return args.slice(expected.length)
   }
@@ -291,6 +291,8 @@ function validateWater(job,input) {
     if(aircraft){
       assert.deepEqual([layer,+y,+surface,+terrain],['Air',job.y,12,4])
       take(5,'completion',1,1)
+    } else if(job.subject==='hover'){
+      assert.deepEqual([layer,+y,+surface,+terrain],['Water',12,12,4])
     } else assert(['Water','Sub','Seabed'].includes(layer))
     numeric([x,y,z,surface,terrain])
     assert.deepEqual([+x,+z],[job.x,job.z])
@@ -305,6 +307,7 @@ function validateWater(job,input) {
     }
     const [actual,...xyz]=take(job.at,'kill',1)
     if(aircraft)assert.deepEqual([actual,...xyz.map(Number)],['Air',job.x,job.y,job.z])
+    else if(job.subject==='hover')assert.equal(actual,'Water')
     else assert(['Water','Sub','Seabed'].includes(actual))
     numeric(xyz)
   }

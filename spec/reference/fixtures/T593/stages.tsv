@@ -1,0 +1,16 @@
+id	tick	markerIndex	stage	serial	draw
+hover-593-ual0205-0-p	13	4	StartSinking	0	1
+hover-593-ual0205-0-p	13	6	SinkDestructionEffects	0	1
+hover-593-ual0205-0-p	255	50	CreateWreckage	5	16
+hover-593-ual0205-1-p	14	5	StartSinking	0	1
+hover-593-ual0205-1-p	14	7	SinkDestructionEffects	0	1
+hover-593-ual0205-1-p	226	55	CreateWreckage	5	16
+hover-593-ual0205-2-p	14	6	StartSinking	0	1
+hover-593-ual0205-2-p	14	8	SinkDestructionEffects	0	1
+hover-593-ual0205-2-p	184	49	CreateWreckage	5	16
+hover-593-ual0205-3-p	11	7	StartSinking	0	1
+hover-593-ual0205-3-p	11	9	SinkDestructionEffects	0	1
+hover-593-ual0205-3-p	245	52	CreateWreckage	5	16
+hover-593-ual0205-4-p	11	8	StartSinking	0	1
+hover-593-ual0205-4-p	11	10	SinkDestructionEffects	0	1
+hover-593-ual0205-4-p	252	56	CreateWreckage	5	16

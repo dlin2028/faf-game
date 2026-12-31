@@ -368,7 +368,7 @@ export function compareEvents(job, left, right) {
   const economy = job.kind==='economy' ? inspectEconomy(job,left,right) : null
   const industry = job.kind==='industry' ? inspectIndustry(job,left,right,difference) : null
   const barrier = job.kind==='barrier' ? inspectBarrier(job,left,right,difference) : null
-  if(job.kind==='sink'&&(job.subject==='aircraft'||job.carried))validateSink(job,right)
+  if(job.kind==='sink'&&(job.subject==='aircraft'||job.subject==='hover'||job.carried))validateSink(job,right)
   const dock = job.kind==='dock' ? inspectDock(job,left,right,difference) : null
   const pods = job.kind==='pods' ? inspectPods(job,left,right) : null
   const plant = job.kind==='plant' ? inspectPlant(job,left,right) : null
