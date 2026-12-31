@@ -1,0 +1,8 @@
+start	end	pods	uef	cybran	bots	next	slot	returning
+5	6	0	4	5	3	-1	0	false
+7	14	1	4	5	3	-1	0	false
+15	37	1	4	5	3	4	0	false
+38	54	1	4	5	3	4	0	true
+55	66	1	4	5	3	2	0	true
+67	72	1	4	5	3	1	0	true
+73	358	1	4	5	3	1	0	false

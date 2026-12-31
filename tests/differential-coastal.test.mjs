@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import { familyCases, generate } from '../tools/differential/cases.mjs'
 import { compareEvents } from '../tools/differential/compare.mjs'
+import { helperEvidence } from '../tools/differential/helper-roles.mjs'
+import { activation } from '../tools/differential/report.mjs'
 
 const cases=['coastal','coastalTurn','coastalDiscarded'].flatMap(familyCases)
 const sources=['uab2109','uab2205','ueb2109','ueb2205','urb2109','urb2205','xrb2308','xsb2109','xsb2205']
@@ -101,5 +103,56 @@ test('T480 targets only the same-army replacement and retains the six-exit order
     const invalid=structuredClone(rows)
     invalid[i].marker=invalid[i].marker.split('|').with(k,value).join('|')
     assert.throws(()=>compareEvents(job,invalid,invalid))
+  }
+})
+
+test('T608 requires immediate substitution and an order to the successor on both sides',()=>{
+  const entries=Array.from({length:196},(_,i)=>(5+i)+' e 00000003 0000000000000000')
+  for(const input of familyCases('coastalDeploy').filter(r=>!r.probe)){
+    const {job}=generate(input)
+    const [{x,heading}]=job.actors,angle=heading*Math.PI/360
+    const rows=[]
+    const emit=(t,...fields)=>rows.push({tick:String(t),marker:fields.join('|')})
+    emit(5,'spawn',1,job.power,1,24,16,124,1,0,0,0,1,2200)
+    emit(5,'spawn',2,job.entry,1,x,12,192,Math.fround(Math.cos(angle)),0,Math.fround(Math.sin(angle)),0,1,9000)
+    emit(5,'layer',2,'Water')
+    emit(6,'handoff',2,3,'xrb2309',1,x,12,192,'Sub',9000)
+    emit(job.start,'spawn',1048577,job.enemy,2,104,12,192,1,0,0,0,1,3700)
+    emit(job.start,'layer',1048577,'Water')
+    emit(job.ground.order,'layer',3,'Sub')
+    emit(job.ground.order,'attack',3,1048577)
+    for(const t of job.health)emit(t,'health',3,1048577,t<100?3700:2200,false,false)
+    emit(199,'end')
+    rows.sort((a,b)=>+a.tick-+b.tick)
+    function check(a,b=a,x=entries,y=x){
+      const events=compareEvents(job,a,b)
+      events.helper=helperEvidence(job,events,{markers:a,entries:x},{markers:b,entries:y})
+      const all=activation({job,events,live:true})
+      return {events,roles:all.filter(r=>r.id===job.entry)}
+    }
+    const {events,roles}=check(rows)
+    assert.deepEqual(roles.map(r=>[r.mechanic,r.stage,r.state]),[['replacement','handoff','matched']])
+    assert.equal(events.helper.reference.source.rows,0)
+    assert.equal(events.helper.candidate.native.first,5)
+    for(const broken of [entries.slice(1),['5 e 00000002 0000000000000000',...entries]]){
+      assert.deepEqual(check(rows,rows,entries,broken).roles,[])
+      assert.deepEqual(check(rows,rows,broken,entries).roles,[])
+    }
+    for(const [from,to] of [['|192|Sub|9000','|192|Water|9000'],['|12|192|Sub','|11|192|Sub'],
+      ['|1|9000','|1|8000'],['layer|3|Sub','layer|3|Water']]){
+      const changed=structuredClone(rows)
+      const target=changed.find(r=>r.marker.includes(from))
+      target.marker=target.marker.replace(from,to)
+      assert.deepEqual(check(changed).roles,[])
+    }
+    const stale=structuredClone(rows)
+    stale.find(r=>r.marker.startsWith('attack|')).marker='attack|2|1048577'
+    const bad=check(rows,stale)
+    assert.equal(bad.events.first.stage,'attack')
+    assert.equal(bad.events.helper.candidate,null)
+    assert.deepEqual(bad.roles,[])
+    assert.deepEqual(check(rows,rows.toSpliced(4,0,rows[3])).roles,[])
+    delete events.helper
+    assert(!activation({job,events,live:true}).some(r=>r.id===job.entry))
   }
 })

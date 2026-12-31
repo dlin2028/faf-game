@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { mobileBuilder, mobileRoster } from './mobile-builders.mjs'
+import { helperReader } from './mobile-helper-observations.mjs'
 import { sha256 } from '../files.mjs'
 
 export const mobileFields={
@@ -10,9 +11,12 @@ export const mobileFields={
   work:'entity lane rate building focus count productEntity product army x y z fraction beingBuilt health others',
   pose:'entity x y z w qx qy qz',
   clock:'entity paused heading pitch heading2 pitch2 seconds duration fraction rate',
-  point:'entity slot x y z forwardX forwardY forwardZ'
+  point:'entity slot x y z forwardX forwardY forwardZ',
+  helpers:'pods uef cybran bots next slot returning',
+  link:'owner role index status entity unit army layer parent attached ownerField spawned focus guard paused queue command',
+  named:'entity selector x y z forwardX forwardY forwardZ'
 }
-export const mobileProbes=['pose','clock','point']
+export const mobileProbes=['pose','clock','point','named']
 const entity=v=>/^(0|[1-9]\d*)$/.test(v)&&+v<=0xffffffff
 const numeric=values=>assert(values.every(v=>v.trim()&&Number.isFinite(+v)),values.join('|'))
 const flag=v=>{
@@ -117,6 +121,7 @@ function collect(job,rows) {
     return v.slice(prefix.length)
   }
   const owners=new Map(),lastWork=[],lastTime=[]
+  const helpers=job.helpers&&helperReader(job,owners)
   function spawn(input) {
     const [id,key,army,x,y,z,rate,layer]=take(5,'spawn')
     assert(entity(id)&&!owners.has(id))
@@ -133,6 +138,7 @@ function collect(job,rows) {
       opening:{...readings(),inactive:0},advance:0,reverse:0,hold:0,holdWithRate:0}}:{})
   }))
   for(let t=5;t<job.cap-1;t++) {
+    const start=i
     if(t===job.build)for(const [j,l] of job.lanes.entries()) {
       const s=lanes[j]
       const [rate,allowed,placement,issued]=take(t,'build',s.entity,l.lane,l.product,...l.site)
@@ -167,6 +173,11 @@ function collect(job,rows) {
         else numeric(values)
       }
     }
+    if(helpers){
+      const end=i
+      while(rows[i]?.tick===String(t))i++
+      helpers.frame(t,rows.slice(start,end),rows.slice(end,i))
+    }
   }
   assert.deepEqual([rows[i]?.tick,rows[i]?.marker,i+1],[String(job.cap-1),'end',rows.length])
   for(const s of lanes) {
@@ -176,23 +187,30 @@ function collect(job,rows) {
       !s.firstSight?'unobserved':s.sharedTicks?'shared':!s.growth?'stalled':
       !s.attributed?'unattributed':s.completed?'complete':'progress')
   }
-  return {owners,facts:{supports,lanes}}
+  return {owners,facts:{supports,lanes,...(helpers?{helpers:helpers.finish(lanes)}:{})}}
 }
 
 // Locate the previous same-stage reading without retaining the full log in report.json.
 export function mobileContext(job,rows,i) {
   const row=rows[i]
   if(!row)return {}
-  const [stage,entity,slot]=row.marker.split('|')
+  const [stage,entity,slot,index,status,linked,unit]=row.marker.split('|')
   if(stage==='bank'||stage==='end')return {entity:undefined}
+  if(stage==='helpers')return {entity:undefined,input:{group:job.group}}
+  if(stage==='link')return {entity:status==='live'?linked:undefined,id:unit,input:{owner:entity,role:slot,index}}
   const lane=job.lanes.find((l,j)=>rows[job.supports.length+j]?.marker.startsWith('spawn|'+entity+'|'))
   const request=stage==='point'?lane?.route.find(p=>p.slot===+slot):null
-  const prefix=stage+'|'+entity+'|'+(request?slot+'|':'')
+  const prefix=stage+'|'+entity+'|'+(stage==='point'?slot+'|':'')
   let previous=null
   for(let k=i-1;k>=0;k--) {
     if(rows[k].marker.startsWith(prefix)) {previous=rows[k];break}
   }
   const context={entity,previous}
+  if(job.helpers&&!lane&&(stage==='point'||stage==='named')){
+    const n=stage==='named'?1:+slot
+    return {...context,slot:n,path:n?[0,n]:[0],selector:stage==='named'?slot:undefined,
+      input:{group:job.group,order:job.build}}
+  }
   if(!lane)return context
   context.lane=lane.lane
   context.id=lane.id
@@ -210,7 +228,7 @@ export function mobileContext(job,rows,i) {
 
 export function inspectMobile(job,left,right) {
   const {id,kind,field,group,probe}=job
-  const {plan,script}=mobileBuilder({id,kind,field,group,probe})
+  const {plan,script}=mobileBuilder({id,kind,field,group,probe,...(job.helpers?{helpers:true}:{})})
   assert.deepEqual(job,{...plan,digest:sha256(script)})
   const {owners,facts:reference}=collect(job,left)
   const {facts:candidate}=collect(job,right)
@@ -218,7 +236,7 @@ export function inspectMobile(job,left,right) {
   const samples=job.cap-1-5
   const builders=Object.fromEntries(reference.lanes.map(l=>[l.id,{rows:samples+2,different:0,first:null}]))
   function describe(i) {
-    if(left[i].marker!==right[i].marker)return mobileContext(job,left,i)
+    if(left[i]?.marker!==right[i]?.marker)return mobileContext(job,left[i]?left:right,i)
     const [stage,entity]=left[i].marker.split('|',2)
     if(stage==='point'&&left[i].marker.endsWith('|-'))return {entity,missing:true}
     return {entity:stage==='bank'?undefined:entity}
@@ -234,6 +252,7 @@ export function inspectMobile(job,left,right) {
 }
 
 export function activateMobile(job,events,add) {
+  if(job.helpers)return
   const {reference:a,candidate:b,builders}=events.mobileBuilders
   for(const [i,l] of job.lanes.entries()) {
     const ref=a.lanes[i],other=b.lanes[i],counts=builders[l.id]
@@ -249,7 +268,7 @@ export function activateMobile(job,events,add) {
 }
 
 export function mobileSummary(trials,pairs) {
-  const jobs=new Map(trials.filter(t=>t.job.kind==='mobileBuilders').map(t=>[t.job.id,t]))
+  const jobs=new Map(trials.filter(t=>t.job.kind==='mobileBuilders'&&!t.job.helpers).map(t=>[t.job.id,t]))
   if(!jobs.size)return
   const {lanes,prior,excluded}=mobileRoster()
   const actors=lanes.map(({id,group,lane,product})=>({id,group,lane,product,status:'untested'}))

@@ -25,6 +25,7 @@ import { activateUnfold } from './unfold-observations.mjs'
 import { activateDeathTarget, loadedDeathTarget } from './death-target-observations.mjs'
 import { activateRearTurret, rearTurretSummary } from './rear-turret-observations.mjs'
 import { activateFerry } from './ferry-observations.mjs'
+import { activateHelper } from './helper-roles.mjs'
 import { activateDive, diveSummary } from './dive-observations.mjs'
 import { activateAim, aimSummary } from './aim-observations.mjs'
 import { activateCharge, chargeSummary } from './charge-observations.mjs'
@@ -290,6 +291,7 @@ export function activation(row,neutral=false) {
       }
     }
   }
+  if(!job.probe||neutral)activateHelper(row,add)
   return items
 }
 
@@ -331,7 +333,7 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live

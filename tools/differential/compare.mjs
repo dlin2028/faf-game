@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { inspectCargo } from './cargo-observations.mjs'
 import { inspectFire, groundEvidence } from './fire-observations.mjs'
+import { helperEvidence } from './helper-roles.mjs'
 import { inspectCrossings } from './crossing-observations.mjs'
 import { inspectSonar } from './sonar-observations.mjs'
 import { defenseStage, inspectDefense } from './defense-observations.mjs'
@@ -530,7 +531,11 @@ export function compareCase({ dir, ref, record }) {
   for (const k of ['access.tsv','results.tsv']) assert.equal(hashFile(join(ref,k)).sha256,source.outputs[k])
   const left = readStreams(ref), right = readStreams(dir)
   const comparison = compareStreams(left,right,job.cap)
-  const events = compareEvents(job,table(join(ref,'events.tsv')),table(join(dir,'events.tsv')))
+  left.markers=table(join(ref,'events.tsv'))
+  right.markers=table(join(dir,'events.tsv'))
+  const events = compareEvents(job,left.markers,right.markers)
+  const helper=helperEvidence(job,events,left,right)
+  if(helper)events.helper=helper
   assert.equal(events.reference, source.writer.events)
   const results = table(join(ref,'results.tsv'))
   const observedResults = outcomes.players.map(p => [p.army,p.result])

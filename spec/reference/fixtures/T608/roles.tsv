@@ -1,0 +1,25 @@
+case	actor	mechanic	stage	rows	scope
+route-446-uaa0107-a	uab5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-uaa0107-p	uab5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-uaa0104-a	uab5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-uaa0104-p	uab5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-uea0104-a	ueb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-uea0104-p	ueb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-uea0107-a	ueb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-uea0107-p	ueb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-uea0203-a	ueb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-uea0203-p	ueb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-ura0104-a	urb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-ura0104-p	urb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-ura0107-a	urb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-ura0107-p	urb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-xea0306-a	ueb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-xea0306-p	ueb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-xsa0104-a	xsb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-xsa0104-p	xsb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-xsa0107-a	xsb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+route-446-xsa0107-p	xsb5102	beacon	beacon	851	unique ferry request, pickup and removal after clear
+fire-coast-east-xrb2309-a	xrb2308	replacement	handoff	1	Water entry replaced by a unique submerged XRB2309
+fire-coast-east-xrb2309-p	xrb2308	replacement	handoff	1	Water entry replaced by a unique submerged XRB2309
+fire-coast-west-xrb2309-a	xrb2308	replacement	handoff	1	Water entry replaced by a unique submerged XRB2309
+fire-coast-west-xrb2309-p	xrb2308	replacement	handoff	1	Water entry replaced by a unique submerged XRB2309

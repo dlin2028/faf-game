@@ -1,0 +1,9 @@
+case	actor	mechanic	stage	rows	scope
+helpers-609-07-a	zxa0003	pod-anchor	link	352	pod anchor during flight and return
+helpers-609-07-a	ura0001o	build-bot	link	40	guard, focus, return and removal
+helpers-609-07-a	ura0002o	build-bot	link	52	guard, focus, return and removal
+helpers-609-07-a	ura0003o	build-bot	link	40	guard, focus, return and removal
+helpers-609-07-p	zxa0003	pod-anchor	link	352	pod anchor during flight and return
+helpers-609-07-p	ura0001o	build-bot	link	40	guard, focus, return and removal
+helpers-609-07-p	ura0002o	build-bot	link	52	guard, focus, return and removal
+helpers-609-07-p	ura0003o	build-bot	link	40	guard, focus, return and removal

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { sha256 } from '../files.mjs'
 import { table } from './tables.mjs'
+import { observeHelpers } from './mobile-helpers.mjs'
 
 const fixture = name => new URL('../../spec/'+name+'.tsv',import.meta.url)
 const pins = {
@@ -68,20 +69,22 @@ const pair=group=>[false,true].map(probe=>({
   kind:'mobileBuilders',field:'flat',group,probe
 }))
 const mobileBuilders=Array.from({length:11},(_,i)=>pair(i+1)).flat()
-export const mobileFamilies={mobileBuilders,mobilePilot:mobileBuilders.slice(0,2),mobileRest:mobileBuilders.slice(2)}
+const mobileHelpers=pair(7).map(r=>({...r,id:r.id.replace('mobile-605','helpers-609'),helpers:true}))
+export const mobileFamilies={mobileBuilders,mobilePilot:mobileBuilders.slice(0,2),mobileRest:mobileBuilders.slice(2),mobileHelpers}
 
 export function mobileBuilder(options) {
   const {group,probe}=options
   assert(Number.isInteger(group)&&group>=1&&group<=11)
   assert.equal(typeof probe,'boolean')
-  assert.deepEqual(options,pair(group)[+probe])
+  assert.deepEqual(options,(options.helpers?mobileHelpers:pair(group))[+probe])
   const lanes=mobileRoster().lanes.filter(r=>r.group===group)
   assert.deepEqual(lanes.map(r=>r.lane),group===1?[1,2,3]:[1,2,3,4])
   assert.equal(new Set(lanes.map(r=>r.product)).size,lanes.length)
   const supports=group<5?[{id:'urb1201',spawn:[56,16,104]}]:
     [96,116].map(z=>({id:'urb1301',spawn:[48,16,z]}))
   const plan={...options,seed:9821,cap:360,build:10,lanes,supports,pins:{...pins}}
-  return {plan,script:scenario(plan)}
+  const script=scenario(plan)
+  return {plan,script:options.helpers?observeHelpers(script,probe):script}
 }
 
 const watch=`
