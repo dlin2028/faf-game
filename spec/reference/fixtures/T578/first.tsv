@@ -1,0 +1,5 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T573	defense-570-tactical-p	prior	5	point	15	x	1048577	ueb2108	1	910	839
+T573	defense-570-strategic-p	prior	5	point	13	x	1	ueb4302	2	546	522
+T577	pods-575-xeb0104-p	prior	373	effect-point	5543	x	4	xea3204	1	2	0
+T577	pods-576-xeb0104-p	prior	373	effect-point	5543	x	4	xea3204	1	6	0

@@ -1331,6 +1331,8 @@ function linkedLayout({ path, detail, joints, scale }) {
     ? [-1,0,1,2,0,0,0,2]
     : id === 'xsa0107' && joints[15]?.[1] === 1
     ? [-1,...Array(14).fill(0),1]
+    : id === 'xea3204' && joints[5]?.[1] === 1
+    ? [-1,0,0,0,2,1,0,4]
     : linkedParents.get(id)
   if (!parents || !Array.isArray(joints[0][3])) return false
   const expectedRoot = gun ? 'UEL0103' : id === 'xsb3202' ? 'XSB3102' : id === 'dal0310' ? 'DAL311' : id === 'xsb4201' ? 'xsb4202'
@@ -1473,6 +1475,8 @@ function registrationMatrix(path, parent, rest, frame, local, rotation) {
 // T566. Four power plants also supply the bind used for their wreckage.
 // The ordinary unit continues to use local controls and animation.
 const wreckageNames=new Map([
+  ['ueb2108',['UEB2108','Lug1','Lug2','Muzzle','Lug4','Lug5','Lug6','Lug7']],
+  ['ueb4302',['UEB4302','Lug1','Lug2','Floatation','Turret_Muzzle01']],
   ['urb1201',['URB1201','Panels','FX']],
   ['xsb1101',['XSB1101','Orb']],
   ['xsb1201',['XSB1201','B01']],
@@ -1484,14 +1488,21 @@ function wreckageFrames({path,detail,joints,propBasis}) {
   check(names && path==='/units/'+id+'/'+id+'_lod0.scm' && detail===0 &&
     names.length===joints.length && Array.isArray(propBasis) && propBasis.length===joints.length,
     'Unexpected wreckage model')
+  if (id==='ueb4302') {
+    const bytes=Buffer.alloc(48*joints.length)
+    propBasis.forEach((row,i)=>writeFloats(bytes,48*i,vector(row,12)))
+    check(createHash('sha256').update(bytes).digest('hex')===
+      '52b87779c88315db065ea808d31915c1ea9e13fa3cc580fe1d709ebbc86f5af0','Invalid UEB4302 wreckage basis')
+  }
   return joints.map(([label,parent,rest,frame],i)=>{
     check(label===names[i] && parent===(i===0 ? -1 : 0), 'Invalid wreckage selector')
     const reference=inverseBindFrame(vector(rest),vector(frame,4))
     const values=vector(propBasis[i],12)
+    const tolerance=id==='ueb4302' && (i===1||i===2) ? 2e-6 : 1e-6
     const matrix=[]
     for (let j=0;j<12;j++) {
       const x=values[j]
-      check(x===Math.fround(x) && Math.abs(x-reference[matrix.length])<=(j<9 ? 1e-6 : 1e-5),
+      check(x===Math.fround(x) && Math.abs(x-reference[matrix.length])<=(j<9 ? tolerance : 1e-5),
         'Invalid wreckage basis')
       matrix.push(x)
       if (j%3===2) matrix.push(j===11 ? 1 : 0)

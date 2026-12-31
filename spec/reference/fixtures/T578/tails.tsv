@@ -1,0 +1,11 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T567	travel-3840-13-bff7bcd35cdb-p	regressed	c82d9314dc4b1caf679317d2fc6b2b95d963137db022d65c934e41b603e071bd	365	views	18	22	4	384	presence
+T567	travel-3840-13-bff7bcd35cdb-p	regressed	c82d9314dc4b1caf679317d2fc6b2b95d963137db022d65c934e41b603e071bd	365	entries	191	231	40	384	presence
+T567	sensors-urb3201-p	regressed	de38919d89c516e3fb87f2f57acabc8225f79fd67459d2822efbf47f63faa16a	1600	views	19	22	3	1620	presence
+T567	sensors-urb3201-p	regressed	de38919d89c516e3fb87f2f57acabc8225f79fd67459d2822efbf47f63faa16a	1600	entries	201	231	30	1620	presence
+T567	fire-1-p	regressed	c021cd057caa05b249a015b8b09b45b1ed5d0f9a7e4783fd9dd997d8acfca908	200	views	14	21	7	215	presence
+T567	fire-1-p	regressed	c021cd057caa05b249a015b8b09b45b1ed5d0f9a7e4783fd9dd997d8acfca908	200	entries	716	1045	329	215	presence
+T567	fire-coast-west-xsb2205-a	regressed	f7efb64680d1e014eb662c8646a929371ed13c78b10667e4cd9f934cba6ccc89	200	views	21	22	1	222	presence
+T567	fire-coast-west-xsb2205-a	regressed	f7efb64680d1e014eb662c8646a929371ed13c78b10667e4cd9f934cba6ccc89	200	entries	253	263	10	222	presence
+T567	fire-fleet-turn-uas0203-a	regressed	287ba2f43c5c163d400f585074ff356ad1e2b30908de65dcf921315dadd82dff	200	views	21	25	4	222	presence
+T567	fire-fleet-turn-uas0203-a	regressed	287ba2f43c5c163d400f585074ff356ad1e2b30908de65dcf921315dadd82dff	200	entries	276	324	48	222	presence

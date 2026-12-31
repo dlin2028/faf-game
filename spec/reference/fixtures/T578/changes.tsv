@@ -1,0 +1,13 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T567	travel-3840-13-bff7bcd35cdb-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T567	sensors-urb3201-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T567	fire-1-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T567	fire-3840-9-dea7505a7c6e-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T567	fire-3840-2-9b94c0c18c02-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T567	aim468-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T567	fire-coast-west-xsb2205-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T567	fire-fleet-turn-uas0203-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T573	defense-570-tactical-p	matched	recovered	different	0	0	910	839	-	-	-	5	point	x	0	0	0	0	-	-	-	-	-	-
+T573	defense-570-strategic-p	matched	recovered	different	0	0	546	522	-	-	-	5	point	x	0	0	0	0	-	-	-	-	-	-
+T577	pods-575-xeb0104-p	matched	recovered	different	0	0	2	0	-	-	-	373	effect-point	x	0	0	0	0	-	-	-	-	-	-
+T577	pods-576-xeb0104-p	matched	recovered	different	0	0	6	0	-	-	-	373	effect-point	x	0	0	0	0	-	-	-	-	-	-

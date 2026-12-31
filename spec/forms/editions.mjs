@@ -24,7 +24,7 @@ function index(text,ext='') {
     assert(id.endsWith(ext),'Wrong family '+id)
     let fields=id.endsWith('.scm') ? 'path scale detail joints parts' : 'path duration frames tracks'
     if (Object.hasOwn(record,'propBasis')) {
-      assert.match(id,/^\/units\/(urb1201|xsb1101|xsb1201|xsb1301)\/\1_lod0\.scm$/)
+      assert.match(id,/^\/units\/(ueb2108|ueb4302|urb1201|xsb1101|xsb1201|xsb1301)\/\1_lod0\.scm$/)
       assert(record.detail===0 && Array.isArray(record.propBasis) && record.propBasis.length===record.joints.length,id)
       fields+=' propBasis'
     }

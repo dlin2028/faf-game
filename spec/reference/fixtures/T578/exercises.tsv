@@ -1,0 +1,158 @@
+id	unit	mechanic	stage	scope	rows	state
+defense-570-tactical-p	ueb2108	attachment	point	Sampled route during opening, holding or closing	1048	matched
+defense-570-tactical-p	ueb2108	weapons	birth	Manufactured missile or automatic intercept	1	matched
+defense-570-tactical-p	ueb2108	targeting	launch	Ground order or incoming projectile	1	matched
+defense-570-tactical-p	ueb2108	attachment	point	Selected muzzle at actual launch	1	matched
+defense-570-tactical-p	ueb2108	special	stock	Ammunition production and expenditure	7	matched
+defense-570-tactical-p	ueb2108	damage	follow	Injury and lethal result one tick after each hit	2	matched
+defense-570-tactical-p	ueb2108	attachment	point	Numeric arguments to live emitter calls	3	matched
+defense-570-tactical-p	ueb2108	death-effects	request	Special -1 arguments, no slot position inferred	-	unobserved
+defense-570-tactical-p	ueb2108	destruction	gone	Disappearance following damage	1	matched
+defense-570-tactical-p	ueb2108	death-effects	copied	Wreck transfer result	1	matched
+defense-570-tactical-p	ueb2108	attachment	wreck-point	Transfer source at copy	16	matched
+defense-570-tactical-p	ueb2108	attachment	wreck-point	Prop before and after copy, including two later ticks	32	matched
+defense-570-tactical-p	ueb2108	attachment	wreck-point	Wreck slot selected for emission	1	matched
+defense-570-tactical-p	ueb4201	attachment	point	Sampled route during opening, holding or closing	1360	matched
+defense-570-tactical-p	ueb4201	weapons	birth	Manufactured missile or automatic intercept	2	matched
+defense-570-tactical-p	ueb4201	targeting	launch	Ground order or incoming projectile	2	matched
+defense-570-tactical-p	ueb4201	attachment	point	Selected muzzle at actual launch	2	matched
+defense-570-tactical-p	ueb4201	weapons	impact	Interception target and time	2	matched
+defense-570-tactical-p	ueb4302	attachment	point	Sampled route during opening, holding or closing	105	matched
+defense-570-tactical-p	ueb4302	damage	follow	Injury and lethal result one tick after each hit	2	matched
+defense-570-tactical-p	ueb4302	attachment	point	Numeric arguments to live emitter calls	2	matched
+defense-570-tactical-p	ueb4302	death-effects	request	Special -1 arguments, no slot position inferred	24	matched
+defense-570-tactical-p	ueb4302	destruction	gone	Disappearance following damage	1	matched
+defense-570-tactical-p	ueb4302	death-effects	copied	Wreck transfer result	1	matched
+defense-570-tactical-p	ueb4302	attachment	wreck-point	Transfer source at copy	10	matched
+defense-570-tactical-p	ueb4302	attachment	wreck-point	Prop before and after copy, including two later ticks	20	matched
+defense-570-tactical-p	ueb4302	attachment	wreck-point	Wreck slot selected for emission	1	matched
+defense-570-strategic-p	ueb4302	attachment	point	Sampled route during opening, holding or closing	1290	matched
+defense-570-strategic-p	ueb4302	weapons	birth	Manufactured missile or automatic intercept	1	matched
+defense-570-strategic-p	ueb4302	targeting	launch	Ground order or incoming projectile	1	matched
+defense-570-strategic-p	ueb4302	attachment	point	Selected muzzle at actual launch	1	matched
+defense-570-strategic-p	ueb4302	weapons	impact	Interception target and time	1	matched
+defense-570-strategic-p	ueb4302	special	stock	Ammunition production and expenditure	9	matched
+defense-570-strategic-p	ueb4302	damage	follow	Injury and lethal result one tick after each hit	2	matched
+defense-570-strategic-p	ueb4302	attachment	point	Numeric arguments to live emitter calls	4	matched
+defense-570-strategic-p	ueb4302	death-effects	request	Special -1 arguments, no slot position inferred	32	matched
+defense-570-strategic-p	ueb4302	destruction	gone	Disappearance following damage	1	matched
+defense-570-strategic-p	ueb4302	death-effects	copied	Wreck transfer result	1	matched
+defense-570-strategic-p	ueb4302	attachment	wreck-point	Transfer source at copy	10	matched
+defense-570-strategic-p	ueb4302	attachment	wreck-point	Prop before and after copy, including two later ticks	20	matched
+defense-570-strategic-p	ueb4302	attachment	wreck-point	Wreck slot selected for emission	1	matched
+defense-570-strategic-p	ueb2305	attachment	point	Sampled route during opening, holding or closing	804	matched
+defense-570-strategic-p	ueb2305	weapons	birth	Manufactured missile or automatic intercept	1	matched
+defense-570-strategic-p	ueb2305	targeting	launch	Ground order or incoming projectile	1	matched
+defense-570-strategic-p	ueb2305	attachment	point	Selected muzzle at actual launch	1	matched
+defense-570-strategic-p	ueb2305	special	stock	Ammunition production and expenditure	9	matched
+pods-572-xeb0104-a	xea3204	damage	after	Five hits per deployed pod	5	matched
+pods-572-xeb0104-a	ueb1201	outcome	site	full health at final census	6	matched
+pods-572-xeb0104-p	xea3204	damage	after	Five hits per deployed pod	5	matched
+pods-572-xeb0104-p	xea3204	damage	band	Health band transitions	4	matched
+pods-572-xeb0104-p	xea3204	damage	emitter	Actual attached emitter arguments	5	matched
+pods-572-xeb0104-p	xea3204	attachment	effect-point	selected slot 0	2	matched
+pods-572-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 0	3	matched
+pods-572-xeb0104-p	xea3204	attachment	effect-point	selected slot 1	-	unobserved
+pods-572-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 1	-	unobserved
+pods-572-xeb0104-p	xea3204	attachment	effect-point	selected slot 2	-	unobserved
+pods-572-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 2	3	matched
+pods-572-xeb0104-p	xea3204	attachment	effect-point	selected slot 3	-	unobserved
+pods-572-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 3	-	unobserved
+pods-572-xeb0104-p	xea3204	attachment	effect-point	selected slot 4	-	unobserved
+pods-572-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 4	3	matched
+pods-572-xeb0104-p	xea3204	attachment	effect-point	selected slot 5	-	unobserved
+pods-572-xeb0104-p	xea3204	attachment	effect-point	selected slot 6	-	unobserved
+pods-572-xeb0104-p	xea3204	attachment	effect-point	selected slot 7	3	matched
+pods-572-xeb0104-p	ueb1201	outcome	site	full health at final census	6	matched
+pods-572-xeb0104-p	xea3204	attachment	unit	attached to observed owner	2428	matched
+pods-572-xeb0104-p	xea3204	repair	unit	pod focus and repair during target health increase	2428	matched
+pods-572-xeb0104-p	xea3204	interruption	unit	pod stopped and resumed repair	-	unobserved
+pods-572-xeb0104-p	xea3204	work	unit	pod repair continued while helper was cleared	2428	matched
+pods-572-xeb0104-p	xea3204	attachment	unit	same pod returned after repair	-	unobserved
+pods-572-xeb0104-p	xea3204	replacement	unit	new lifetime attached after destruction	2428	matched
+pods-572-xeb0104-p	xeb0104	attachment	point	sampled slot 0	894	matched
+pods-572-xeb0104-p	xeb0104	attachment	point	sampled slot 1	894	matched
+pods-572-xeb0104-p	xeb0104	attachment	point	sampled slot 5	894	matched
+pods-572-xeb0104-p	xea3204	attachment	point	sampled slot 0	640	matched
+pods-572-xeb0104-p	xea3204	attachment	point	sampled slot 2	640	matched
+pods-572-xeb0104-p	xea3204	attachment	point	sampled slot 4	640	matched
+pods-572-xeb0104-p	xea3204	attachment	point	sampled slot 7	640	matched
+pods-572-xeb0104-p	uel0105	attachment	point	sampled slot 0	894	matched
+pods-572-xeb0104-p	uel0105	attachment	point	sampled slot 3	894	matched
+pods-572-xeb0104-p	uel0105	attachment	point	sampled slot 4	894	matched
+pods-572-xeb0104-p	uel0105	attachment	point	sampled slot 5	894	matched
+pods-572-xeb0104-p	uel0105	attachment	point	sampled slot 12	894	matched
+pods-575-xeb0104-a	xea3204	damage	after	Five hits per deployed pod	10	matched
+pods-575-xeb0104-a	ueb1201	outcome	site	full health at final census	6	matched
+pods-575-xeb0104-p	xea3204	damage	after	Five hits per deployed pod	10	matched
+pods-575-xeb0104-p	xea3204	damage	band	Health band transitions	8	matched
+pods-575-xeb0104-p	xea3204	damage	emitter	Actual attached emitter arguments	11	matched
+pods-575-xeb0104-p	xea3204	attachment	effect-point	selected slot 0	2	matched
+pods-575-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 0	9	matched
+pods-575-xeb0104-p	xea3204	attachment	effect-point	selected slot 1	-	unobserved
+pods-575-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 1	1	matched
+pods-575-xeb0104-p	xea3204	attachment	effect-point	selected slot 2	-	unobserved
+pods-575-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 2	8	matched
+pods-575-xeb0104-p	xea3204	attachment	effect-point	selected slot 3	-	unobserved
+pods-575-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 3	-	unobserved
+pods-575-xeb0104-p	xea3204	attachment	effect-point	selected slot 4	3	matched
+pods-575-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 4	5	matched
+pods-575-xeb0104-p	xea3204	attachment	effect-point	selected slot 5	1	matched
+pods-575-xeb0104-p	xea3204	attachment	effect-point	selected slot 6	-	unobserved
+pods-575-xeb0104-p	xea3204	attachment	effect-point	selected slot 7	5	matched
+pods-575-xeb0104-p	ueb1201	outcome	site	full health at final census	6	matched
+pods-575-xeb0104-p	xea3204	attachment	unit	attached to observed owner	2177	matched
+pods-575-xeb0104-p	xea3204	repair	unit	pod focus and repair during target health increase	2177	matched
+pods-575-xeb0104-p	xea3204	interruption	unit	pod stopped and resumed repair	-	unobserved
+pods-575-xeb0104-p	xea3204	work	unit	pod repair continued while helper was cleared	2177	matched
+pods-575-xeb0104-p	xea3204	attachment	unit	same pod returned after repair	-	unobserved
+pods-575-xeb0104-p	xea3204	replacement	unit	new lifetime attached after destruction	2177	matched
+pods-575-xeb0104-p	xeb0104	attachment	point	sampled slot 0	894	matched
+pods-575-xeb0104-p	xeb0104	attachment	point	sampled slot 1	894	matched
+pods-575-xeb0104-p	xeb0104	attachment	point	sampled slot 5	894	matched
+pods-575-xeb0104-p	xea3204	attachment	point	sampled slot 0	389	matched
+pods-575-xeb0104-p	xea3204	attachment	point	sampled slot 2	389	matched
+pods-575-xeb0104-p	xea3204	attachment	point	sampled slot 4	389	matched
+pods-575-xeb0104-p	xea3204	attachment	point	sampled slot 7	389	matched
+pods-575-xeb0104-p	uel0105	attachment	point	sampled slot 0	894	matched
+pods-575-xeb0104-p	uel0105	attachment	point	sampled slot 3	894	matched
+pods-575-xeb0104-p	uel0105	attachment	point	sampled slot 4	894	matched
+pods-575-xeb0104-p	uel0105	attachment	point	sampled slot 5	894	matched
+pods-575-xeb0104-p	uel0105	attachment	point	sampled slot 12	894	matched
+pods-576-xeb0104-a	xea3204	damage	after	Five hits per deployed pod	15	matched
+pods-576-xeb0104-a	ueb1201	outcome	site	full health at final census	6	matched
+pods-576-xeb0104-p	xea3204	damage	after	Five hits per deployed pod	15	matched
+pods-576-xeb0104-p	xea3204	damage	band	Health band transitions	12	matched
+pods-576-xeb0104-p	xea3204	damage	emitter	Actual attached emitter arguments	15	matched
+pods-576-xeb0104-p	xea3204	attachment	effect-point	selected slot 0	3	matched
+pods-576-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 0	12	matched
+pods-576-xeb0104-p	xea3204	attachment	effect-point	selected slot 1	2	matched
+pods-576-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 1	2	matched
+pods-576-xeb0104-p	xea3204	attachment	effect-point	selected slot 2	-	unobserved
+pods-576-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 2	8	matched
+pods-576-xeb0104-p	xea3204	attachment	effect-point	selected slot 3	-	unobserved
+pods-576-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 3	-	unobserved
+pods-576-xeb0104-p	xea3204	attachment	effect-point	selected slot 4	3	matched
+pods-576-xeb0104-p	xea3204	attachment	effect-point	ancestor slot 4	5	matched
+pods-576-xeb0104-p	xea3204	attachment	effect-point	selected slot 5	2	matched
+pods-576-xeb0104-p	xea3204	attachment	effect-point	selected slot 6	-	unobserved
+pods-576-xeb0104-p	xea3204	attachment	effect-point	selected slot 7	5	matched
+pods-576-xeb0104-p	ueb1201	outcome	site	full health at final census	6	matched
+pods-576-xeb0104-p	xea3204	attachment	unit	attached to observed owner	1926	matched
+pods-576-xeb0104-p	xea3204	repair	unit	pod focus and repair during target health increase	1926	matched
+pods-576-xeb0104-p	xea3204	interruption	unit	pod stopped and resumed repair	-	unobserved
+pods-576-xeb0104-p	xea3204	work	unit	pod repair continued while helper was cleared	1926	matched
+pods-576-xeb0104-p	xea3204	attachment	unit	same pod returned after repair	-	unobserved
+pods-576-xeb0104-p	xea3204	replacement	unit	new lifetime attached after destruction	-	unobserved
+pods-576-xeb0104-p	xeb0104	attachment	point	sampled slot 0	894	matched
+pods-576-xeb0104-p	xeb0104	attachment	point	sampled slot 1	894	matched
+pods-576-xeb0104-p	xeb0104	attachment	point	sampled slot 5	894	matched
+pods-576-xeb0104-p	xea3204	attachment	point	sampled slot 0	138	matched
+pods-576-xeb0104-p	xea3204	attachment	point	sampled slot 2	138	matched
+pods-576-xeb0104-p	xea3204	attachment	point	sampled slot 4	138	matched
+pods-576-xeb0104-p	xea3204	attachment	point	sampled slot 7	138	matched
+pods-576-xeb0104-p	uel0105	attachment	point	sampled slot 0	894	matched
+pods-576-xeb0104-p	uel0105	attachment	point	sampled slot 3	894	matched
+pods-576-xeb0104-p	uel0105	attachment	point	sampled slot 4	894	matched
+pods-576-xeb0104-p	uel0105	attachment	point	sampled slot 5	894	matched
+pods-576-xeb0104-p	uel0105	attachment	point	sampled slot 12	894	matched

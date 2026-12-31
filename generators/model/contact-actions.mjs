@@ -1,10 +1,11 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
+import { emitterModel, openingInputs } from './unit-emitters.mjs'
 import { powerModel, powerLossInputs } from './power-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
 import { aimModel, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
@@ -211,9 +212,12 @@ const resourceActions=measuredControls(resourceInputs)
 const sinkingActions=measuredControls(sinkingInputs)
 const shipLossActions=measuredControls(shipLossInputs)
 const powerLossActions=measuredControls(powerLossInputs)
+const openingActions=measuredControls(openingInputs)
 
 export function productionModel(record,edition) {
-  return hasPowerControls(edition) ? powerModel(record,edition,table,value) : record
+  if (!hasPowerControls(edition)) return record
+  const base=powerModel(record,edition,table,value)
+  return hasDamageEmitters(edition) ? emitterModel(base,edition,table,value) : base
 }
 
 export function transferModel(record,edition) {
@@ -516,6 +520,7 @@ export function movementAction(record,edition) {
   if (hasResourceControls(edition)) updated=apply(updated,resourceActions())
   if (hasSinkingControls(edition)) updated=apply(updated,sinkingActions())
   if (hasPowerControls(edition)) updated=apply(updated,powerLossActions())
+  if (hasDamageEmitters(edition)) updated=apply(updated,openingActions())
   if (hasWaterEffects(edition)) {
     const revised=apply(updated,shipLossActions())
     if (revised!==updated) {

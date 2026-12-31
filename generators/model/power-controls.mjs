@@ -28,14 +28,14 @@ function measurements(table) {
   return {controls,names,bases,roster}
 }
 
-function wreckage(id,bones,bases,value) {
+export function wreckage(id,bones,bases,value,names) {
   const rows=bases.get(id)
   if (rows?.length!==bones.length) throw Error('Missing wreckage frame on '+id)
   return rows.map((row,i)=>{
     const {slot,selector,inverseAxisX,inverseAxisY,inverseAxisZ,inverseOriginXYZWXYZ}=row
     const axes=[inverseAxisX,inverseAxisY,inverseAxisZ].map(axis=>axis.split(' '))
     const origin=inverseOriginXYZWXYZ.split(' ')
-    if (slot!==String(i) || selector!==bones[i].name || origin.length!==7 || axes.some(axis=>axis.length!==3))
+    if (slot!==String(i) || selector!==(names?.[i]??bones[i].name) || origin.length!==7 || axes.some(axis=>axis.length!==3))
       throw Error('Invalid wreckage binding on '+id+' at '+i)
     return [...axes.flat(),...origin.slice(0,3)].map(value)
   })

@@ -9,15 +9,15 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-115](reproduction/sim-115.md) corrects production and
-damage controls on 12 models and two actions. The [1,840 recordings](reference/fixtures/T567/README.md)
-agree on states, checks, views, entries and events through their
-limits. All eight recovered event sequences were probe observations.
+[Sim-116](reproduction/sim-116.md) corrects the UEB2108 and
+UEB4302 launchers and XEA3204 damage points. All [1,850 recordings](reference/fixtures/T578/README.md)
+match states, checks, views, entries and events through their
+limits. The four recovered sequences are probe observations.
 The [beat-276 sinking fix](reference/fixtures/T545/README.md)
-still holds. Eleven stored reports are absent. Twenty-seven
-recordings pass every strict check. The [XRB2309 shutdown difference](reference/fixtures/T567/tails.tsv)
-starts at 215 after the cap of 200. XRL0302 retains the
-shared activation fault in a separate diagnostic.
+still holds. Eleven stored reports are absent. Twenty-five
+recordings pass every strict check. Five [shutdown losses](reference/fixtures/T578/tails.tsv)
+reproduce without loading the changed assets. XRL0302 retains
+the shared activation fault in a separate diagnostic.
 [Earlier AI checks](reference/fixtures/T520/README.md) remain available.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted
