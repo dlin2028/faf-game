@@ -21,17 +21,15 @@ and 100 timed results per route. Fourteen has an extra decal
 addition and removal on Player. Preserve the difference, the
 extra advances in Thirteen and all shared script errors.
 
-[Sim-118](reproduction/sim-118.md) corrects the URL0402 activation
-and target path and the UAL0205 contact points. All [1,874 recordings
-in T598](reference/fixtures/T598/README.md) match states, checks,
-views, entries and events through their limits. Two runs recover
-the projectile discrepancy between checks 650 and 700 and five
-recover ordered observations. The [carrier fixes](reference/fixtures/T591/README.md)
-and [beat-276 sinking fix](reference/fixtures/T545/README.md) still
-hold. Eleven stored reports are absent. Twenty-three recordings
-pass every strict check. Four of the six [changed strict outcomes](reference/fixtures/T598/tail-repeat.tsv)
-repeat. All changes occur after the comparison limits. XRL0302 retains
-a shared activation fault in a separate diagnostic.
+[Sim-119](reproduction/sim-119.md) restores the takeoff controls
+on the falling URA0104 carrier. Both 11-scout runs recover from beat
+179 through their limits. All [1,904 recordings in T606](reference/fixtures/T606/README.md)
+match states, checks, views, entries and events through their limits.
+The [earlier activation and hover corrections](reference/fixtures/T598/README.md)
+hold. Eleven stored reports are absent. Twenty-three recordings pass
+every strict check. Three of the four [changed strict outcomes](reference/fixtures/T606/tail-repeat.tsv)
+repeat. All four changes occur after the comparison limits. XRL0302
+retains a shared activation fault in a separate diagnostic.
 [Earlier AI checks](reference/fixtures/T520/README.md) remain available.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted

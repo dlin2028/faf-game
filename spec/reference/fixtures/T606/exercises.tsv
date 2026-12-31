@@ -1,0 +1,406 @@
+id	unit	mechanic	stage	scope	rows	state
+lift-604-ura0104-9-a	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-604-ura0104-9-a	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-604-ura0104-9-a	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-604-ura0104-9-a	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-604-ura0104-9-a	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-604-ura0104-9-p	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-604-ura0104-9-p	ual0303	attachment	control	scheduled parent controls	2534	matched
+lift-604-ura0104-9-p	ual0303	pose	rider	observed body and controller clocks	362	matched
+lift-604-ura0104-9-p	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-604-ura0104-9-p	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-604-ura0104-9-p	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-604-ura0104-9-p	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-604-ura0104-9-p	ura0104	sinking	stage	StartSinking entry	1	matched
+lift-604-ura0104-9-p	ura0104	death-effects	stage	SinkDestructionEffects entry	1	matched
+lift-604-ura0104-9-p	ura0104	sinking	stage	CreateWreckage entry	1	matched
+lift-604-ura0104-9-p	ura0104	death-effects	offset	actor offset triples	4	matched
+lift-604-ura0104-9-p	ura0104	sinking	projectile	creation at slots 0	2	matched
+lift-604-ura0104-9-p	ura0104	attachment	read	numeric GetPosition slot 0	2	matched
+lift-604-ura0104-9-p	ura0104	attachment	read	numeric GetPosition slot 57	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	read	numeric GetPosition slot 4	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	read	numeric GetPosition slot 11	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	read	numeric GetPosition slot 53	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	point	diagnostic chain slot 0	6	matched
+lift-604-ura0104-9-p	ura0104	attachment	point	diagnostic chain slot 5	3	matched
+lift-604-ura0104-9-p	ura0104	attachment	point	diagnostic chain slot 17	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	point	diagnostic chain slot 25	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	point	diagnostic chain slot 57	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	point	diagnostic chain slot 4	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	point	diagnostic chain slot 11	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	point	diagnostic chain slot 13	1	matched
+lift-604-ura0104-9-p	ura0104	attachment	point	diagnostic chain slot 53	1	matched
+lift-604-ura0104-6-a	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-604-ura0104-6-a	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-604-ura0104-6-a	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-604-ura0104-6-a	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-604-ura0104-6-a	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-604-ura0104-6-p	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-604-ura0104-6-p	ual0303	attachment	control	scheduled parent controls	2408	matched
+lift-604-ura0104-6-p	ual0303	pose	rider	observed body and controller clocks	344	matched
+lift-604-ura0104-6-p	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-604-ura0104-6-p	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-604-ura0104-6-p	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-604-ura0104-6-p	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-604-ura0104-6-p	ura0104	sinking	stage	StartSinking entry	1	matched
+lift-604-ura0104-6-p	ura0104	death-effects	stage	SinkDestructionEffects entry	1	matched
+lift-604-ura0104-6-p	ura0104	death-effects	offset	actor offset triples	4	matched
+lift-604-ura0104-6-p	ura0104	sinking	projectile	creation at slots 0	2	matched
+lift-604-ura0104-6-p	ura0104	attachment	read	numeric GetPosition slot 0	2	matched
+lift-604-ura0104-6-p	ura0104	attachment	read	numeric GetPosition slot 23	1	matched
+lift-604-ura0104-6-p	ura0104	attachment	read	numeric GetPosition slot 40	1	matched
+lift-604-ura0104-6-p	ura0104	attachment	read	numeric GetPosition slot 48	1	matched
+lift-604-ura0104-6-p	ura0104	attachment	read	numeric GetPosition slot 8	1	matched
+lift-604-ura0104-6-p	ura0104	attachment	point	diagnostic chain slot 0	6	matched
+lift-604-ura0104-6-p	ura0104	attachment	point	diagnostic chain slot 6	1	matched
+lift-604-ura0104-6-p	ura0104	attachment	point	diagnostic chain slot 23	1	matched
+lift-604-ura0104-6-p	ura0104	attachment	point	diagnostic chain slot 2	1	matched
+lift-604-ura0104-6-p	ura0104	attachment	point	diagnostic chain slot 40	1	matched
+lift-604-ura0104-6-p	ura0104	attachment	point	diagnostic chain slot 3	2	matched
+lift-604-ura0104-6-p	ura0104	attachment	point	diagnostic chain slot 8	2	matched
+lift-604-ura0104-6-p	ura0104	attachment	point	diagnostic chain slot 48	1	matched
+lift-604-ura0104-11-a	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-604-ura0104-11-a	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-604-ura0104-11-a	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-604-ura0104-11-a	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-604-ura0104-11-a	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-604-ura0104-11-p	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-604-ura0104-11-p	ual0303	attachment	control	scheduled parent controls	2310	matched
+lift-604-ura0104-11-p	ual0303	pose	rider	observed body and controller clocks	330	matched
+lift-604-ura0104-11-p	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-604-ura0104-11-p	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-604-ura0104-11-p	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-604-ura0104-11-p	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-604-ura0104-11-p	ura0104	sinking	stage	StartSinking entry	1	matched
+lift-604-ura0104-11-p	ura0104	death-effects	stage	SinkDestructionEffects entry	1	matched
+lift-604-ura0104-11-p	ura0104	death-effects	offset	actor offset triples	4	matched
+lift-604-ura0104-11-p	ura0104	sinking	projectile	creation at slots 0	2	matched
+lift-604-ura0104-11-p	ura0104	attachment	read	numeric GetPosition slot 0	2	matched
+lift-604-ura0104-11-p	ura0104	attachment	read	numeric GetPosition slot 1	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	read	numeric GetPosition slot 9	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	read	numeric GetPosition slot 38	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	read	numeric GetPosition slot 17	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 0	6	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 1	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 4	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 9	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 6	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 23	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 31	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 38	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 5	1	matched
+lift-604-ura0104-11-p	ura0104	attachment	point	diagnostic chain slot 17	1	matched
+lift-604-ura0104-0-a	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-604-ura0104-0-a	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-604-ura0104-0-a	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-604-ura0104-0-a	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-604-ura0104-0-a	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-604-ura0104-0-p	ual0303	rider	carry	verified passenger before move and carrier loss	2	matched
+lift-604-ura0104-0-p	ual0303	attachment	control	scheduled parent controls	2275	matched
+lift-604-ura0104-0-p	ual0303	pose	rider	observed body and controller clocks	325	matched
+lift-604-ura0104-0-p	ura0104	transport	attach	loaded seat and timing	1	matched
+lift-604-ura0104-0-p	ura0104	crash	kill	cargo count and position over water	1	matched
+lift-604-ura0104-0-p	ual0303	rider	detach	seat and crash detachment	-	unobserved
+lift-604-ura0104-0-p	ual0303	destruction	gone	first rider removal observation	1	matched
+lift-604-ura0104-0-p	ura0104	sinking	stage	StartSinking entry	1	matched
+lift-604-ura0104-0-p	ura0104	death-effects	stage	SinkDestructionEffects entry	1	matched
+lift-604-ura0104-0-p	ura0104	death-effects	offset	actor offset triples	4	matched
+lift-604-ura0104-0-p	ura0104	sinking	projectile	creation at slots 0	2	matched
+lift-604-ura0104-0-p	ura0104	attachment	read	numeric GetPosition slot 0	2	matched
+lift-604-ura0104-0-p	ura0104	attachment	read	numeric GetPosition slot 58	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	read	numeric GetPosition slot 8	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	read	numeric GetPosition slot 11	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	read	numeric GetPosition slot 9	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 0	6	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 6	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 24	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 32	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 58	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 3	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 8	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 5	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 11	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 4	1	matched
+lift-604-ura0104-0-p	ura0104	attachment	point	diagnostic chain slot 9	1	matched
+mobile-605-01-a	ual0105	construction	work	focused construction of uab1101	356	matched
+mobile-605-01-a	uel0105	construction	work	focused construction of ueb1101	356	matched
+mobile-605-01-a	xsl0105	construction	work	focused construction of xsb1101	356	matched
+mobile-605-01-p	ual0105	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-01-p	uel0105	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-01-p	uel0105	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-01-p	uel0105	attachment	point	sampled mobile builder slot 4	354	matched
+mobile-605-01-p	uel0105	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-01-p	uel0105	attachment	point	sampled mobile builder slot 12	354	matched
+mobile-605-01-p	xsl0105	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-01-p	xsl0105	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-01-p	xsl0105	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-01-p	xsl0105	attachment	point	sampled mobile builder slot 4	354	matched
+mobile-605-02-a	ual0208	construction	work	focused construction of uab1101	356	matched
+mobile-605-02-a	uel0208	construction	work	focused construction of ueb1101	356	matched
+mobile-605-02-a	url0208	construction	work	focused construction of urb1101	356	matched
+mobile-605-02-a	xsl0208	construction	work	focused construction of xsb1101	356	matched
+mobile-605-02-p	ual0208	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-02-p	uel0208	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-02-p	uel0208	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-02-p	uel0208	attachment	point	sampled mobile builder slot 4	354	matched
+mobile-605-02-p	uel0208	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-02-p	uel0208	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-02-p	uel0208	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-02-p	uel0208	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-02-p	url0208	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-02-p	url0208	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-02-p	url0208	attachment	point	sampled mobile builder slot 4	354	matched
+mobile-605-02-p	xsl0208	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-02-p	xsl0208	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-02-p	xsl0208	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-02-p	xsl0208	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-02-p	xsl0208	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-02-p	xsl0208	attachment	point	sampled mobile builder slot 4	354	matched
+mobile-605-02-p	xsl0208	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-03-a	ual0309	construction	work	focused construction of uab1101	356	matched
+mobile-605-03-a	uel0309	construction	work	focused construction of ueb1101	356	matched
+mobile-605-03-a	url0309	construction	work	focused construction of urb1101	356	matched
+mobile-605-03-a	xsl0309	construction	work	focused construction of xsb1101	356	matched
+mobile-605-03-p	ual0309	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-03-p	uel0309	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-03-p	uel0309	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-03-p	uel0309	attachment	point	sampled mobile builder slot 4	354	matched
+mobile-605-03-p	uel0309	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-03-p	uel0309	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-03-p	uel0309	attachment	point	sampled mobile builder slot 15	354	matched
+mobile-605-03-p	uel0309	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-03-p	uel0309	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-03-p	url0309	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-03-p	url0309	attachment	point	sampled mobile builder slot 4	354	matched
+mobile-605-03-p	url0309	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-03-p	url0309	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-03-p	xsl0309	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-03-p	xsl0309	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-03-p	xsl0309	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-03-p	xsl0309	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-03-p	xsl0309	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-03-p	xsl0309	attachment	point	sampled mobile builder slot 4	354	matched
+mobile-605-03-p	xsl0309	attachment	point	sampled mobile builder slot 8	354	matched
+mobile-605-03-p	xsl0309	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-04-a	ual0001	construction	work	focused construction of uab1101	356	matched
+mobile-605-04-a	uel0001	construction	work	focused construction of ueb1101	356	matched
+mobile-605-04-a	url0001	construction	work	focused construction of urb1101	356	matched
+mobile-605-04-a	xsl0001	construction	work	focused construction of xsb1101	356	matched
+mobile-605-04-p	ual0001	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-04-p	ual0001	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-04-p	ual0001	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-04-p	ual0001	attachment	point	sampled mobile builder slot 10	354	matched
+mobile-605-04-p	ual0001	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-04-p	ual0001	attachment	point	sampled mobile builder slot 22	354	matched
+mobile-605-04-p	uel0001	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-04-p	uel0001	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-04-p	uel0001	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-04-p	uel0001	attachment	point	sampled mobile builder slot 10	354	matched
+mobile-605-04-p	uel0001	attachment	point	sampled mobile builder slot 15	354	matched
+mobile-605-04-p	uel0001	attachment	point	sampled mobile builder slot 25	354	matched
+mobile-605-04-p	url0001	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-04-p	url0001	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-04-p	url0001	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-04-p	url0001	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-04-p	url0001	attachment	point	sampled mobile builder slot 21	354	matched
+mobile-605-04-p	xsl0001	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-04-p	xsl0001	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-04-p	xsl0001	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-04-p	xsl0001	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-04-p	xsl0001	attachment	point	sampled mobile builder slot 11	354	matched
+mobile-605-04-p	xsl0001	attachment	point	sampled mobile builder slot 20	354	matched
+mobile-605-05-a	ual0301_engineer	construction	work	focused construction of uab1101	356	matched
+mobile-605-05-a	uel0301_bubbleshield	construction	work	focused construction of ueb1101	356	matched
+mobile-605-05-a	url0301_antiair	construction	work	focused construction of urb1101	356	matched
+mobile-605-05-a	xsl0301_advancedcombat	construction	work	focused construction of xsb1101	356	matched
+mobile-605-05-p	ual0301_engineer	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-05-p	ual0301_engineer	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-05-p	ual0301_engineer	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-05-p	ual0301_engineer	attachment	point	sampled mobile builder slot 11	354	matched
+mobile-605-05-p	ual0301_engineer	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-05-p	ual0301_engineer	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-05-p	uel0301_bubbleshield	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-05-p	uel0301_bubbleshield	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-05-p	uel0301_bubbleshield	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-05-p	uel0301_bubbleshield	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-05-p	uel0301_bubbleshield	attachment	point	sampled mobile builder slot 16	354	matched
+mobile-605-05-p	uel0301_bubbleshield	attachment	point	sampled mobile builder slot 23	354	matched
+mobile-605-05-p	url0301_antiair	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-05-p	url0301_antiair	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-05-p	url0301_antiair	attachment	point	sampled mobile builder slot 12	354	matched
+mobile-605-05-p	url0301_antiair	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-05-p	url0301_antiair	attachment	point	sampled mobile builder slot 26	354	matched
+mobile-605-05-p	url0301_antiair	attachment	point	sampled mobile builder slot 28	354	matched
+mobile-605-05-p	url0301_antiair	attachment	point	sampled mobile builder slot 40	354	matched
+mobile-605-05-p	xsl0301_advancedcombat	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-05-p	xsl0301_advancedcombat	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-05-p	xsl0301_advancedcombat	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-05-p	xsl0301_advancedcombat	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-05-p	xsl0301_advancedcombat	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-06-a	ual0301_nanocombat	construction	work	focused construction of uab1101	356	matched
+mobile-605-06-a	uel0301_combat	construction	work	focused construction of ueb1101	356	matched
+mobile-605-06-a	url0301_cloak	construction	work	focused construction of urb1101	356	matched
+mobile-605-06-a	xsl0301_combat	construction	work	focused construction of xsb1101	356	matched
+mobile-605-06-p	ual0301_nanocombat	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-06-p	ual0301_nanocombat	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-06-p	ual0301_nanocombat	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-06-p	ual0301_nanocombat	attachment	point	sampled mobile builder slot 11	354	matched
+mobile-605-06-p	ual0301_nanocombat	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-06-p	ual0301_nanocombat	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-06-p	uel0301_combat	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-06-p	uel0301_combat	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-06-p	uel0301_combat	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-06-p	uel0301_combat	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-06-p	uel0301_combat	attachment	point	sampled mobile builder slot 16	354	matched
+mobile-605-06-p	uel0301_combat	attachment	point	sampled mobile builder slot 23	354	matched
+mobile-605-06-p	url0301_cloak	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-06-p	url0301_cloak	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-06-p	url0301_cloak	attachment	point	sampled mobile builder slot 12	354	matched
+mobile-605-06-p	url0301_cloak	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-06-p	url0301_cloak	attachment	point	sampled mobile builder slot 26	354	matched
+mobile-605-06-p	url0301_cloak	attachment	point	sampled mobile builder slot 28	354	matched
+mobile-605-06-p	url0301_cloak	attachment	point	sampled mobile builder slot 40	354	matched
+mobile-605-06-p	xsl0301_combat	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-06-p	xsl0301_combat	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-06-p	xsl0301_combat	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-06-p	xsl0301_combat	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-06-p	xsl0301_combat	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-07-a	ual0301_rambo	construction	work	focused construction of uab1101	356	matched
+mobile-605-07-a	uel0301_engineer	construction	work	focused construction of ueb1101	-	unobserved
+mobile-605-07-a	url0301_combat	construction	work	focused construction of urb1101	356	matched
+mobile-605-07-a	xsl0301_engineer	construction	work	focused construction of xsb1101	356	matched
+mobile-605-07-p	ual0301_rambo	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-07-p	ual0301_rambo	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-07-p	ual0301_rambo	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-07-p	ual0301_rambo	attachment	point	sampled mobile builder slot 11	354	matched
+mobile-605-07-p	ual0301_rambo	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-07-p	ual0301_rambo	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-07-p	uel0301_engineer	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-07-p	uel0301_engineer	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-07-p	uel0301_engineer	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-07-p	uel0301_engineer	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-07-p	uel0301_engineer	attachment	point	sampled mobile builder slot 16	354	matched
+mobile-605-07-p	uel0301_engineer	attachment	point	sampled mobile builder slot 23	354	matched
+mobile-605-07-p	uel0301_engineer	attachment	point	sampled mobile builder slot 19	354	matched
+mobile-605-07-p	url0301_combat	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-07-p	url0301_combat	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-07-p	url0301_combat	attachment	point	sampled mobile builder slot 12	354	matched
+mobile-605-07-p	url0301_combat	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-07-p	url0301_combat	attachment	point	sampled mobile builder slot 26	354	matched
+mobile-605-07-p	url0301_combat	attachment	point	sampled mobile builder slot 28	354	matched
+mobile-605-07-p	url0301_combat	attachment	point	sampled mobile builder slot 40	354	matched
+mobile-605-07-p	xsl0301_engineer	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-07-p	xsl0301_engineer	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-07-p	xsl0301_engineer	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-07-p	xsl0301_engineer	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-07-p	xsl0301_engineer	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-08-a	ual0301_ras	construction	work	focused construction of uab1101	356	matched
+mobile-605-08-a	uel0301_inteljammer	construction	work	focused construction of ueb1101	356	matched
+mobile-605-08-a	url0301_engineer	construction	work	focused construction of urb1101	356	matched
+mobile-605-08-a	xsl0301_missile	construction	work	focused construction of xsb1101	356	matched
+mobile-605-08-p	ual0301_ras	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-08-p	ual0301_ras	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-08-p	ual0301_ras	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-08-p	ual0301_ras	attachment	point	sampled mobile builder slot 11	354	matched
+mobile-605-08-p	ual0301_ras	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-08-p	ual0301_ras	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-08-p	uel0301_inteljammer	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-08-p	uel0301_inteljammer	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-08-p	uel0301_inteljammer	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-08-p	uel0301_inteljammer	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-08-p	uel0301_inteljammer	attachment	point	sampled mobile builder slot 16	354	matched
+mobile-605-08-p	uel0301_inteljammer	attachment	point	sampled mobile builder slot 23	354	matched
+mobile-605-08-p	url0301_engineer	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-08-p	url0301_engineer	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-08-p	url0301_engineer	attachment	point	sampled mobile builder slot 12	354	matched
+mobile-605-08-p	url0301_engineer	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-08-p	url0301_engineer	attachment	point	sampled mobile builder slot 26	354	matched
+mobile-605-08-p	url0301_engineer	attachment	point	sampled mobile builder slot 28	354	matched
+mobile-605-08-p	url0301_engineer	attachment	point	sampled mobile builder slot 40	354	matched
+mobile-605-08-p	xsl0301_missile	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-08-p	xsl0301_missile	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-08-p	xsl0301_missile	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-08-p	xsl0301_missile	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-08-p	xsl0301_missile	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-09-a	ual0301_shieldcombat	construction	work	focused construction of uab1101	356	matched
+mobile-605-09-a	uel0301_rambo	construction	work	focused construction of ueb1101	356	matched
+mobile-605-09-a	url0301_rambo	construction	work	focused construction of urb1101	356	matched
+mobile-605-09-a	xsl0301_nanocombat	construction	work	focused construction of xsb1101	356	matched
+mobile-605-09-p	ual0301_shieldcombat	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-09-p	ual0301_shieldcombat	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-09-p	ual0301_shieldcombat	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-09-p	ual0301_shieldcombat	attachment	point	sampled mobile builder slot 11	354	matched
+mobile-605-09-p	ual0301_shieldcombat	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-09-p	ual0301_shieldcombat	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-09-p	uel0301_rambo	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-09-p	uel0301_rambo	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-09-p	uel0301_rambo	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-09-p	uel0301_rambo	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-09-p	uel0301_rambo	attachment	point	sampled mobile builder slot 16	354	matched
+mobile-605-09-p	uel0301_rambo	attachment	point	sampled mobile builder slot 23	354	matched
+mobile-605-09-p	url0301_rambo	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-09-p	url0301_rambo	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-09-p	url0301_rambo	attachment	point	sampled mobile builder slot 12	354	matched
+mobile-605-09-p	url0301_rambo	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-09-p	url0301_rambo	attachment	point	sampled mobile builder slot 26	354	matched
+mobile-605-09-p	url0301_rambo	attachment	point	sampled mobile builder slot 28	354	matched
+mobile-605-09-p	url0301_rambo	attachment	point	sampled mobile builder slot 40	354	matched
+mobile-605-09-p	xsl0301_nanocombat	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-09-p	xsl0301_nanocombat	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-09-p	xsl0301_nanocombat	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-09-p	xsl0301_nanocombat	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-09-p	xsl0301_nanocombat	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-10-a	ual0301_simplecombat	construction	work	focused construction of uab1101	356	matched
+mobile-605-10-a	uel0301_ras	construction	work	focused construction of ueb1101	356	matched
+mobile-605-10-a	url0301_ras	construction	work	focused construction of urb1101	356	matched
+mobile-605-10-a	xsl0301_rambo	construction	work	focused construction of xsb1101	356	matched
+mobile-605-10-p	ual0301_simplecombat	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-10-p	ual0301_simplecombat	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-10-p	ual0301_simplecombat	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-10-p	ual0301_simplecombat	attachment	point	sampled mobile builder slot 11	354	matched
+mobile-605-10-p	ual0301_simplecombat	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-10-p	ual0301_simplecombat	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-10-p	uel0301_ras	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-10-p	uel0301_ras	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-10-p	uel0301_ras	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-10-p	uel0301_ras	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-10-p	uel0301_ras	attachment	point	sampled mobile builder slot 16	354	matched
+mobile-605-10-p	uel0301_ras	attachment	point	sampled mobile builder slot 23	354	matched
+mobile-605-10-p	url0301_ras	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-10-p	url0301_ras	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-10-p	url0301_ras	attachment	point	sampled mobile builder slot 12	354	matched
+mobile-605-10-p	url0301_ras	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-10-p	url0301_ras	attachment	point	sampled mobile builder slot 26	354	matched
+mobile-605-10-p	url0301_ras	attachment	point	sampled mobile builder slot 28	354	matched
+mobile-605-10-p	url0301_ras	attachment	point	sampled mobile builder slot 40	354	matched
+mobile-605-10-p	xsl0301_rambo	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-10-p	xsl0301_rambo	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-10-p	xsl0301_rambo	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-10-p	xsl0301_rambo	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-10-p	xsl0301_rambo	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-11-a	uel0301	construction	work	focused construction of ueb1101	356	matched
+mobile-605-11-a	url0301_stealth	construction	work	focused construction of urb1101	356	matched
+mobile-605-11-a	xsl0301	construction	work	focused construction of xsb1101	356	matched
+mobile-605-11-a	xel0209	construction	work	focused construction of ueb3101	356	matched
+mobile-605-11-p	uel0301	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-11-p	uel0301	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-11-p	uel0301	attachment	point	sampled mobile builder slot 7	354	matched
+mobile-605-11-p	uel0301	attachment	point	sampled mobile builder slot 14	354	matched
+mobile-605-11-p	uel0301	attachment	point	sampled mobile builder slot 16	354	matched
+mobile-605-11-p	uel0301	attachment	point	sampled mobile builder slot 23	354	matched
+mobile-605-11-p	url0301_stealth	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-11-p	url0301_stealth	attachment	point	sampled mobile builder slot 3	354	matched
+mobile-605-11-p	url0301_stealth	attachment	point	sampled mobile builder slot 12	354	matched
+mobile-605-11-p	url0301_stealth	attachment	point	sampled mobile builder slot 18	354	matched
+mobile-605-11-p	url0301_stealth	attachment	point	sampled mobile builder slot 26	354	matched
+mobile-605-11-p	url0301_stealth	attachment	point	sampled mobile builder slot 28	354	matched
+mobile-605-11-p	url0301_stealth	attachment	point	sampled mobile builder slot 40	354	matched
+mobile-605-11-p	xsl0301	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-11-p	xsl0301	attachment	point	sampled mobile builder slot 1	354	matched
+mobile-605-11-p	xsl0301	attachment	point	sampled mobile builder slot 2	354	matched
+mobile-605-11-p	xsl0301	attachment	point	sampled mobile builder slot 5	354	matched
+mobile-605-11-p	xsl0301	attachment	point	sampled mobile builder slot 13	354	matched
+mobile-605-11-p	xel0209	attachment	point	sampled mobile builder slot 0	354	matched
+mobile-605-11-p	xel0209	attachment	point	sampled mobile builder slot 6	354	matched
+mobile-605-11-p	xel0209	attachment	point	sampled mobile builder slot 8	354	matched
+mobile-605-11-p	xel0209	attachment	point	sampled mobile builder slot 14	354	matched

@@ -1,0 +1,5 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T598	fire-coast-west-xsb2205-a	regressed	f7efb64680d1e014eb662c8646a929371ed13c78b10667e4cd9f934cba6ccc89	200	views	21	22	1	222	presence
+T598	fire-coast-west-xsb2205-a	regressed	f7efb64680d1e014eb662c8646a929371ed13c78b10667e4cd9f934cba6ccc89	200	entries	253	263	10	222	presence
+T598	cargo-422-ual0111-2-a	regressed	60ae0d45f56ae7a06cfbeb8758584d54c856d88761e5e683b0b548a06a69cf79	500	views	21	23	2	522	presence
+T598	cargo-422-ual0111-2-a	regressed	60ae0d45f56ae7a06cfbeb8758584d54c856d88761e5e683b0b548a06a69cf79	500	entries	96	104	8	522	presence

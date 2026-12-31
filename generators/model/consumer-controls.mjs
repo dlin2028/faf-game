@@ -26,6 +26,25 @@ export function deathAndTargetInputs(table) {
   return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
 }
 
+// T604. Retain the existing flight clock. The opening below slot 1
+// must keep contributing when the takeoff starts.
+export function carrierLiftInputs(table) {
+  const source='T604/ura0104-193-lift-'
+  const slots=[18,21,23,26,29,31,38]
+  const names=new Map([18,21,23,38].map(n=>['193/'+n,'Lug'+n]))
+  const plan=measuredEventPaths(table,[source],names,new Map([['193',slots]]),{ordered:true})
+  const rows=table(source+'remove',new URL('../../spec/reference/fixtures/',import.meta.url))
+  const old=rows[0],point=plan.local.get('ura0104')[1],actor=plan.roster.get('ura0104')
+  if(rows.length!==1 || old.operation!=='remove' || old.model!==actor.model ||
+      old.scaleBits!==actor.scaleBits || plan.sources.get(old.clip)!=='193' ||
+      old.selector!=='Lug1' || old.slot!=='1' || old.parent!==point.parent ||
+      old.restXYZ_WXYZ!==point.XYZ_WXYZ ||
+      !table('channels').some(r=>r.group==='193' && r.slot==='1' &&
+        r.reference==='none' && r.refSha256==='-'))
+    throw Error('Unexpected takeoff binding on URA0104')
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 // T594. Both aim points move during the opening, even with the chassis at rest.
 export function activationTargetInputs(table) {
   const expected=new Map([['265',[27,33]]])

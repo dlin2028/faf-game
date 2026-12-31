@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -8,7 +8,7 @@ import { eventInputs } from './event-controls.mjs'
 import { emitterModel, openingInputs } from './unit-emitters.mjs'
 import { powerModel, powerLossInputs } from './power-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
-import { aimModel, activationTargetInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
+import { aimModel, activationTargetInputs, carrierLiftInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
 import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs, walkerLossInputs, extraRiderInputs } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -215,6 +215,7 @@ const powerLossActions=measuredControls(powerLossInputs)
 const openingActions=measuredControls(openingInputs)
 const carrierTimers=measuredControls(carrierTimerInputs)
 const activationTargets=measuredControls(activationTargetInputs)
+const carrierLift=measuredControls(carrierLiftInputs)
 
 export function productionModel(record,edition) {
   if (!hasPowerControls(edition)) return record
@@ -534,7 +535,14 @@ export function movementAction(record,edition) {
   if (hasSharedTakeoffFix(edition) && record.path==='/units/uea0104/uea0104_atakeoff01.sca')
     updated=bindTakeoff(updated)
   if (!hasCarrierTimers(edition)) return updated
-  const extra=carrierTimers().actions.get(updated.path) ??
+  const lift=hasCarrierTakeoff(edition) && carrierLift().actions.get(updated.path)
+  if (lift) {
+    const names=['Lug1','URA0104','Char01','Lug20','Front_Right_Leg01_B02']
+    if (updated.motion.length!==names.length || updated.motion.some((t,i)=>t.name!==names[i]))
+      throw Error('Unexpected prior takeoff controls on '+updated.path)
+    updated={...updated,motion:updated.motion.slice(1)}
+  }
+  const extra=lift || carrierTimers().actions.get(updated.path) ||
     (hasActivationTargets(edition) && activationTargets().actions.get(updated.path))
   if (!extra) return updated
   const extended=reviseMotion(updated,extra)

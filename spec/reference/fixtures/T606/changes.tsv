@@ -1,0 +1,10 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T598	fire-one-uel0106-486ff87ecd11-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T598	fire-coast-west-xsb2205-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T598	personal-494-uel0001-retry-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T598	cargo-422-ual0111-2-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T604	lift-604-ura0104-9-p	matched	recovered	different	0	0	84	0	-	-	-	102	carrierpoint	x	0	0	0	0	-	-	-	-	-	-
+T604	lift-604-ura0104-6-p	matched	recovered	different	0	0	79	1	-	-	-	102	carrierpoint	x	0	0	0	0	-	-	-	-	-	-
+T604	lift-604-ura0104-11-a	recovered	matched	different	239	5	0	0	179	state	digest	-	-	-	0	0	0	0	-	-	-	-	-	-
+T604	lift-604-ura0104-11-p	recovered	recovered	different	239	5	1630	8	179	state	digest	102	carrierpoint	x	0	0	0	0	-	-	-	-	-	-
+T604	lift-604-ura0104-0-p	matched	recovered	different	0	0	80	0	-	-	-	102	carrierpoint	x	0	0	0	0	-	-	-	-	-	-

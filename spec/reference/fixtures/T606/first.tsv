@@ -1,0 +1,5 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T604	lift-604-ura0104-9-p	prior	102	carrierpoint	914	x	1	ura0104	1	84	0
+T604	lift-604-ura0104-6-p	prior	102	carrierpoint	911	x	1	ura0104	1	79	1
+T604	lift-604-ura0104-11-p	prior	102	carrierpoint	916	x	1	ura0104	1	1630	8
+T604	lift-604-ura0104-0-p	prior	102	carrierpoint	905	x	1	ura0104	1	80	0
