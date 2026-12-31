@@ -1,7 +1,7 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
-import { sinkingInputs } from './sinking-controls.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
@@ -202,6 +202,7 @@ const yardActions=measuredControls(yardInputs)
 const upgradeActions=measuredControls(upgradeInputs)
 const resourceActions=measuredControls(resourceInputs)
 const sinkingActions=measuredControls(sinkingInputs)
+const shipLossActions=measuredControls(shipLossInputs)
 
 export function transferModel(record,edition) {
   if (!hasTransferControls(edition)) return record
@@ -485,6 +486,14 @@ export function movementAction(record,edition) {
   if (hasUpgradeControls(edition)) updated=apply(updated,upgradeActions())
   if (hasResourceControls(edition)) updated=apply(updated,resourceActions())
   if (hasSinkingControls(edition)) updated=apply(updated,sinkingActions())
+  if (hasWaterEffects(edition)) {
+    const revised=apply(updated,shipLossActions())
+    if (revised!==updated) {
+      const extra=shipLossActions().actions.get(updated.path).motion.length
+      if (revised.motion.length!==updated.motion.length+extra) throw Error('Replaced ship control on '+updated.path)
+      updated=revised
+    }
+  }
   return hasSharedTakeoffFix(edition) && record.path==='/units/uea0104/uea0104_atakeoff01.sca'
     ? bindTakeoff(updated) : updated
 }

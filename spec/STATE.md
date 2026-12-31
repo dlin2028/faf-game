@@ -9,14 +9,13 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-107](reproduction/sim-107.md) recovers four live cargo failures
-at beats 273 and 274. All [1,672 recordings](reference/fixtures/T502/README.md)
-match live states, computed checks, ordered entries and observations.
-Nine stored reports are missing. Twenty-four recordings pass the
-full comparison through the reader tails. Separate aircraft water
-tests on this edition first diverge at beats 19, 31 and 39.
-The [two-way exchange](reference/fixtures/T497/README.md) used sim-106
-on an independent field.
+[Sim-108](reproduction/sim-108.md) recovers 18 aircraft failures at
+beats 19, 31 and 39 and nine ship observation failures. All
+[1,732 recordings](reference/fixtures/T511/README.md) match live
+states, computed checks, ordered entries and observations. Ten stored
+reports are missing. Twenty-three recordings pass the full comparison
+through shutdown. The [two-way exchange](reference/fixtures/T505/README.md)
+used sim-107 on an independent field.
 The default stays at sim-32. Independent
 [stock fields](reference/fixtures/T353/findings.md), service play
 and ordinary replay exchange remain open.

@@ -59,3 +59,30 @@ export function sinkingInputs(table) {
     throw Error('Duplicate or unused attachment controls')
   return {values,bindings,sources,anchors:[],reads:new Set(sources.keys()),additions:new Set()}
 }
+
+// T504. Add only the absent contributors on observed ship loss paths.
+export function shipLossInputs(table) {
+  const actors=new Map(table('roster').map(r=>[r.id,r]))
+  const actions=new Map(table('actions').map(r=>[r.group,r]))
+  const points=Map.groupBy(table('controls'),r=>r.key)
+  const chosen=table('T503/union-chosen',fixtures)
+  const inputs=table('T503/union-inputs',fixtures)
+  const values=table('T503/union-values',fixtures).map(({refSha256:sha256,...sample})=>({sha256,...sample}))
+  const sources=new Map(), bindings=[]
+  if (chosen.length!==32 || inputs.length!==32 || values.length!==32 || new Set(values.map(v=>v.sha256)).size!==32)
+    throw Error('Incomplete ship loss controls')
+  for (const t of chosen) {
+    const actor=actors.get(t.id), action=actions.get(t.group)
+    const r=inputs.find(row=>row.clip===action?.clip && row.slot===t.slot)
+    const pt=points.get(t.id)?.[t.slot]
+    if (!pt || !r || action.id!==t.id || r.model!==actor.model || r.scaleBits!==actor.scaleBits ||
+        r.parent!==pt.parent || r.restXYZ_WXYZ!==pt.XYZ_WXYZ || r.selector!==t.selector ||
+        r.refSha256!==t.refSha256 || !(+t.changedPathHits>0) ||
+        (pt.selector!=='-' && pt.selector!==r.selector))
+      throw Error('Unexpected ship loss binding '+t.group+'/'+t.slot)
+    bindings.push({clip:r.clip,slot:r.slot,name:r.selector,sha256:r.refSha256})
+    sources.set(r.clip,t.group)
+  }
+  if (sources.size!==6) throw Error('Unexpected ship loss action count')
+  return {values,bindings,sources,anchors:[],reads:new Set(sources.keys()),additions:new Set()}
+}

@@ -1,0 +1,7 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T502	cargo-437-ual0303-10-p	regressed	fcb93fc0ee6b4679c53ca576cdfa7e371877dc00adfef1e08c50e673ce8c6d95	500	views	21	22	1	522	presence
+T502	cargo-437-ual0303-10-p	regressed	fcb93fc0ee6b4679c53ca576cdfa7e371877dc00adfef1e08c50e673ce8c6d95	500	entries	53	55	2	522	presence
+T502	carrier-444-ura0104-1-a	regressed	2dfd0b451c8c28da358f06cea00abea9652ecd9074110490925fb0f20d6786c7	500	views	16	22	6	517	presence
+T502	carrier-444-ura0104-1-a	regressed	2dfd0b451c8c28da358f06cea00abea9652ecd9074110490925fb0f20d6786c7	500	entries	75	99	24	517	presence
+T502	fire-coast-east-uab2205-p	regressed	702c0e24d346c1bf3e2707953eb3a06aae23f1b8d0eaf0187cef2331e0a1d347	200	views	21	22	1	222	presence
+T502	fire-coast-east-uab2205-p	regressed	702c0e24d346c1bf3e2707953eb3a06aae23f1b8d0eaf0187cef2331e0a1d347	200	entries	279	291	12	222	presence

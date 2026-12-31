@@ -1347,6 +1347,16 @@ function linkedLayout({ path, detail, joints, scale }) {
     : linkedSelectors.get(id)
   const [socket,socketParent] = passengerSockets.get(id) ?? []
   const supports = new Map()
+  // T509 and T510 use the complete observed hierarchy or its predecessor.
+  const aircraft = id==='xea0002' ? [[2,1],[8,1],[9,1],[10,2],[12,9],[13,10],[14,12],[15,3],[16,4]]
+    : id==='daa0206' ? [[2,1],[3,1]]
+    : id==='xsa0402' ? [[11,1]] : []
+  if (aircraft.some(([slot])=>joints[slot][1]!==parents[slot])) {
+    for (const [slot,parent] of aircraft) {
+      check(joints[slot][1]===parent, 'Incomplete aircraft waterline hierarchy')
+      supports.set(slot,parent)
+    }
+  }
   if (id === 'ura0401' && joints.slice(13,19).some(r=>r[1]!==0)) {
     for (let slot=13;slot<=18;slot++) {
       check(joints[slot][0]==='Lug'+slot && joints[slot][1]===slot-12, 'Invalid impact hierarchy')

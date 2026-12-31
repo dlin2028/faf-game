@@ -2,7 +2,7 @@
 // binds under the measured gameplay transforms.
 import { frame } from './frames.mjs'
 import { civicMount } from './rig.mjs'
-import { hasLandRoots, hasUpgradeControls, hasResourceControls, hasSinkingControls } from '../../spec/inventory/edition.mjs'
+import { hasLandRoots, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
 // T454. The shared clip belongs to UAB2204. Its named emitter paths
@@ -369,8 +369,41 @@ function attachmentModel(record,table,edition) {
     structureBase:design.structureBase??design,artwork:design.artwork??design}}
 }
 
+// Waterline checks can select a parent as well as an exhaust or shell.
+const aircraftLosses=new Map([['daa0206',3],['xea0002',13],['xsa0402',2]])
+
+function aircraftWaterModel(record,table,edition) {
+  const {design,path}=record, id=design.id
+  const actor=table('roster').find(r=>r.id===id)
+  const rows=table('T507/corrections',fixtures).filter(t=>t.unit===id)
+  const points=table('controls').filter(r=>r.key===id)
+  const bones=design.bones.slice()
+  if (!design.linked || path!==design.path || actor?.model!==path || actor.provider!=='units.scd' ||
+      +actor.count!==bones.length || points.length!==bones.length || rows.length!==aircraftLosses.get(id))
+    throw Error('Unexpected aircraft controls on '+path)
+  let previous=0
+  for (const r of rows) {
+    const slot=+r.slot, parent=+r.parent, joint=bones[slot], point=points[slot]
+    if (slot<=previous || point?.slot!==r.slot || !Number.isInteger(parent) || parent<0 || parent>=slot ||
+        r.scaleBits!==actor.scaleBits || r.parent!==point.parent || r.requiredXYZ_WXYZ!==point.XYZ_WXYZ ||
+        joint.i!==slot || joint.name!==r.generatedSelector || joint.parent!==+r.priorParent || !joint.restRotation)
+      throw Error('Unexpected waterline joint '+id+'/'+r.slot)
+    const before=localPose({XYZ_WXYZ:r.priorXYZ_WXYZ})
+    const expected=[...before.local,...before.rotation]
+    if (![...joint.local,...joint.rotation].every((x,i)=>Object.is(Math.fround(x),expected[i])))
+      throw Error('Unexpected prior aircraft pose '+id+'/'+r.slot)
+    const {local,rotation}=localPose(point)
+    bones[slot]={...joint,parent,local,rotation,...frame(bones[parent],local,rotation)}
+    previous=slot
+  }
+  return {...record,design:{...design,bones,edition,
+    structureBase:design.structureBase??design,artwork:design.artwork??design}}
+}
+
 export function structureModel(record,table,edition) {
   const result=structureRest(record,table,edition)
+  if (record.lod===0 && hasWaterEffects(edition) && aircraftLosses.has(result.design?.id))
+    return aircraftWaterModel(result,table,edition)
   if (record.lod===0 && hasSinkingControls(edition) && leaves.has(result.design?.id))
     return attachmentModel(result,table,edition)
   return result
