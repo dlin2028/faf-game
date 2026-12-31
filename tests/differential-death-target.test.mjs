@@ -303,3 +303,169 @@ test('T468 intervention restores all 48 getters while leaving 42 sampled barrel 
     assert.notEqual(r.referenceWords,r.candidateWords)
   }
 })
+
+const natural=name=>table('T514/'+name)
+const second=familyCases('naturalTarget').map(generate)
+
+test('T514 reproduces the natural encounter and restricts the layer to the observed group',()=>{
+  const cases=natural('pins'),runs=natural('trials')
+  assert.deepEqual(second.map(r=>r.job.id),['aim514-a','aim514-p'])
+  const {path,bytes,sha256}=file('intervention').find(r=>r.group==='308')
+  const layer=sha(JSON.stringify([[path,+bytes,sha256]])+'\n')
+  assert.equal(path,deathAction(308).clip)
+  for(const {job,script} of second){
+    const pin=cases.find(r=>r.case===job.id)
+    assert.equal(pin.scriptSHA256,sha(script))
+    assert.deepEqual([job.group,job.cap,job.spawn,job.kill,job.partner],[308,200,16,null,'uel0401'])
+    const both=runs.filter(r=>r.case===job.id)
+    assert.deepEqual(both.map(r=>r.layer),['-',layer])
+    for(const r of both){
+      assert.deepEqual([r.manifestSHA256,r.scriptSHA256,r.replaySHA256],[pin.manifestSHA256,job.digest,pin.replaySHA256])
+      assert.deepEqual([+r.group308Reads,+r.live,+r.states,+r.checks,+r.stored,+r.entries,+r.markers],
+        [1,1,201,5,5,4535,job.probe?613:9])
+      const affected=job.probe&&r.layer==='-'
+      assert.deepEqual([+r.ordered,+r.unequal,+r.controlDiff,+r.getterDiff,+r.motionDiff],
+        affected?[0,140,75,65,0]:[1,0,0,0,0])
+      const tail=natural('shutdown').filter(t=>t.case===job.id&&t.arm===r.arm&&+t.unequal)
+      assert.deepEqual(tail.map(t=>t.stream),['views','entries'])
+      assert(tail.every(t=>+t.first>job.cap))
+    }
+  }
+  const controls=runs.filter(r=>r.arm==='control')
+  assert.equal(controls.length,6)
+  assert(controls.every(r=>r.layer===layer&&r.group308Reads==='0'&&r.live==='1'&&r.ordered==='1'))
+})
+
+test('T514 reproduces both pose banks and all signed local and world readings through the hold',()=>{
+  const snapshots=natural('native-pose'),masks=natural('snapshot-checks')
+  const index=r=>[r.provider,r.scriptTick,r.slot].join('/')
+  const captured=new Map(snapshots.map(r=>[index(r),r]))
+  assert.equal(captured.size,72)
+  assert.equal(masks.length,12)
+  const all=natural('stages')
+  assert.equal(all.length,228)
+  for(const [provider,series] of Map.groupBy(all,r=>r.provider)){
+    const action=actions.get(308)[provider==='reference'?'reference':'sim102']
+    for(const [k,r]of series.entries()){
+      const tick=124+Math.floor(k/3),slot=+r.slot,p=rig[slot]
+      assert.deepEqual([+r.scriptTick,slot],[tick,[0,1,4][k%3]])
+      const track=action.tracks.indexOf(p.name)
+      let local=scaled(unit,p.rest)
+      assert.equal(words(local),r.incomingXYZ_WXYZ)
+      if(r.phase!=='-'&&track>=0){
+        const phase=decode(r.phase)[0]
+        assert.equal(phase,f(decode(r.seconds)[0]*f((action.frames-1)/action.seconds)))
+        const key=interpolate(action,track,phase)
+        const delta=scaled(unit,join(key,inv(p.rest)))
+        assert.equal(words(key),r.interpolatedXYZ_WXYZ)
+        assert.equal(words(delta),r.scaledDeltaXYZ_WXYZ)
+        local=join(delta,local)
+      }else assert.deepEqual([r.interpolatedXYZ_WXYZ,r.scaledDeltaXYZ_WXYZ],['-','-'])
+      assert.equal(words(local),r.localXYZ_WXYZ)
+      if(slot)assert.equal(series[k-1].computedWorldXYZ_WXYZ,r.parentXYZ_WXYZ)
+      const world=join(local,decode(r.parentXYZ_WXYZ))
+      assert.equal(words(world),r.computedWorldXYZ_WXYZ)
+      assert.equal(words([...world.slice(0,3),...rotate([0,0,1],world.slice(3))]),r.observedXYZ_forward)
+      if(tick<137||tick>148)continue
+      const snapshot=captured.get(index(r))
+      assert.deepEqual([snapshot.storedLocalXYZ_WXYZ,snapshot.computedWorldXYZ_WXYZ,snapshot.observedXYZ_forward],
+        [r.localXYZ_WXYZ,r.computedWorldXYZ_WXYZ,r.observedXYZ_forward])
+      assert.equal(+snapshot.frame,tick-(tick%2===0?1:0))
+      assert.equal(snapshot.phase,r.phase)
+      captured.delete(index(r))
+    }
+  }
+  assert.equal(captured.size,0)
+  for(const rows of Map.groupBy(masks,r=>r.frame).values()){
+    assert.deepEqual(rows.map(r=>r.provider).sort(),['reference','sim108'])
+    for(const k of ['enabledBits','rate','phase','seconds','randomCursor','randomBlockSHA256'])
+      assert.equal(rows[0][k],rows[1][k])
+  }
+})
+
+function naturalRows(provider) {
+  const rows=[]
+  const add=(t,...v)=>rows.push({tick:String(t),marker:v.join('|')})
+  const stages=Map.groupBy(natural('stages').filter(r=>r.provider===provider),r=>+r.scriptTick)
+  const flights=Map.groupBy(natural('flight').filter(r=>r.provider===provider),r=>+r.scriptTick)
+  const shots=Map.groupBy(natural('launches'),r=>+r.tick)
+  const conditions=new Map(natural('counts').map(r=>[+r.scriptTick,r]))
+  const schedule=new Map([[17,7200],[50,5900],[100,2600],[150,0],[198,'-']])
+  add(5,'spawn',1,'urb1201',1,24,16,124,1,0,0,0,1,2200)
+  add(5,'spawn',2,'uel0401',1,92,16,88,1,0,0,0,2,12500)
+  for(let i=1;i<=9;i++)add(5,'binding',2,i,true)
+  const victim=1048577
+  add(16,'spawn',victim,'xel0305',2,100,16,94,1,0,0,0,1,7200)
+  for(let t=17;t<199;t++){
+    const state=conditions.get(t)
+    if(state){
+      const controls=stages.get(t)
+      const clock=state.animationSeconds==='-'?['-','-','-']:[state.animationSeconds,1,actions.get(308).reference.seconds]
+      add(t,'victim',state.health,state.dead)
+      add(t,'target',victim,...decode(controls[0].parentXYZ_WXYZ),...clock)
+      for(const p of controls)add(t,'control',victim,p.slot,...decode(p.observedXYZ_forward))
+      for(const r of flights.get(t)??[])
+        add(t,'flight',r.ordinal,parseInt(r.entity,16),...decode(r.motionXYZ_WXYZ_VXYZ),...decode(r.getterXYZ))
+    }else if(t>=162)add(t,'absent')
+    if(schedule.has(t))add(t,'health',2,victim,schedule.get(t),t>=150,t===198)
+    for(const s of shots.get(t)??[]){
+      add(t,'launch',s.serial,s.weapon,s.muzzle,s.target,...decode(s.exit))
+      add(t,'birth',s.serial,s.projectile,...decode(s.birth),...decode(s.velocity),...decode(s.goal))
+    }
+  }
+  add(199,'end')
+  return rows
+}
+
+test('T514 resolves eight retained projectiles to the correct slot without conflating steering',()=>{
+  const [{job:plain},{job}]=second
+  const original=naturalRows('reference'),baseline=naturalRows('sim108')
+  const common=commonEvents(job,original)
+  assert.deepEqual([original.length,baseline.length,common.length],[613,613,9])
+  assert.equal(commonDifference(plain,common,baseline),null)
+  assert.equal(compareEvents(plain,common,common).different,0)
+  const events=compareEvents(job,original,baseline)
+  const {allGetters,motion,getters,reference}=events.deathTarget
+  assert.deepEqual([events.different,events.byStage.control.different,events.byStage.flight.different],[140,75,65])
+  assert.deepEqual([allGetters.rows,allGetters.different,getters.rows,getters.different],[164,65,65,65])
+  assert.deepEqual([getters.first.tick,getters.first.serial,getters.first.slot,getters.first.field],[137,92,1,'targetX'])
+  assert.equal(getters.first.phase,3.000000238418579)
+  assert.deepEqual([motion.rows,motion.different,reference.shots.length],[164,0,102])
+  assert.equal(new Set(reference.targets.map(r=>r.projectile)).size,8)
+  assert.deepEqual([1,4].map(s=>reference.targets.filter(r=>r.slot===s).length),[39,26])
+  const points=new Map(natural('flight').map(r=>[[r.provider,+r.scriptTick,+r.ordinal].join('/'),r]))
+  const retained=natural('saved-refs')
+  assert.equal(retained.length,62)
+  for(const r of retained){
+    const p=points.get([r.provider,+r.scriptTick,+r.ordinal].join('/'))
+    assert.deepEqual([p.entity,p.slot,p.muzzle,p.getterXYZ],[r.projectile,r.slot,r.muzzle,r.getterXYZ])
+  }
+  const paths=natural('reads').filter(r=>r.case===job.id).map(r=>({path:r.path,reads:1}))
+  const trial={job,events,reads:{reference:paths,candidate:paths}}
+  assert.deepEqual(activation(trial,false),[])
+  const active=activation(trial,true)
+  assert(active.some(a=>a.mechanic==='targeting'&&a.state==='different'&&a.rows===65))
+  assert(active.some(a=>a.mechanic==='weapons'&&a.state==='matched'&&a.rows===164))
+  assert.equal(compareEvents(job,original,original).different,0)
+  const absent=structuredClone(original)
+  absent.splice(absent.findIndex(r=>r.marker.startsWith('control|')),1)
+  assert.equal(compareEvents(job,original,absent).deathTarget.candidate,null)
+})
+
+test('T514 separates a pre-death getter mutation from motion and rejects truncated marker streams',()=>{
+  const [{job:plain},{job}]=second
+  const rows=naturalRows('reference'),common=commonEvents(job,rows)
+  const mutated=structuredClone(rows)
+  const first=mutated.find(r=>r.marker.startsWith('flight|'))
+  const fields=first.marker.split('|')
+  fields[13]=String(Number(fields[13])+1)
+  first.marker=fields.join('|')
+  const {allGetters,getters,motion}=compareEvents(job,rows,mutated).deathTarget
+  assert.deepEqual([allGetters.different,allGetters.first.field,allGetters.first.tick],[1,'targetX',+first.tick])
+  assert.deepEqual([getters.different,motion.different],[0,0])
+  for(const [plan,list] of [[job,rows],[plain,common]]){
+    const short=list.slice(0,-1)
+    assert.throws(()=>compareEvents(plan,list,short),/missing end event/)
+    assert.throws(()=>compareEvents(plan,short,list),/missing end event/)
+  }
+})

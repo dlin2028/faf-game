@@ -56,6 +56,10 @@ fields.deathTarget={
   target:'entity x y z w qx qy qz seconds rate duration',control:cargoFields.control,
   birth:projectile,flight:projectile
 }
+fields.naturalTarget={
+  ...fields.deathTarget,spawn:fireFields.spawn,health:fireFields.health,
+  launch:'serial weapon muzzle victim x y z',victim:'health dead',absent:''
+}
 fields.rearTurret=rearTurretFields
 fields.barrier=barrierFields
 fields.pods=podFields
@@ -93,7 +97,7 @@ const probes = {
   arms:['pose','point','launch','birth','no-shot'],
   sink:['read','pose','point','offset','random','projectile','stage','impact',...cargoProbes]
 }
-probes.deathTarget=[...probes.sink,'binding','launch','birth','empty','target']
+probes.deathTarget=[...probes.sink,'binding','launch','birth','empty','target','victim','absent']
 
 export function commonEvents(job, rows) {
   return rows.filter(r=>!probes[job.kind].includes(r.marker.split('|',1)[0]))

@@ -359,6 +359,15 @@ the additional pitch controls. The target-only intervention leaves
 42 unequal observations across the six trials. The final control
 set closes those observations. No trial read group 308.
 
+Generate `--family naturalTarget` for the [T514 pair](../../spec/reference/fixtures/T514/README.md).
+It uses the T343 encounter without a scripted kill. Compare
+`events.deathTarget.allGetters` for every target position,
+`events.deathTarget.getters` for those read after death, and
+`events.deathTarget.motion` for projectile position, rotation
+and velocity. Sim-108 first returns a different X coordinate at
+script tick 137. The projectile motions agree through the final read.
+Keep the ordinary run as the check on observer effects.
+
 ### Cover untested land actors
 
 Use the [T469 procedure](../../spec/changes/2026-12-30-uncovered-land.md)

@@ -318,7 +318,7 @@ function validateWorks(job, rows) {
 function difference(job,stage,i,a,b) {
   const v = a?.marker.split('|'), w = b?.marker.split('|')
   const j = v && w ? v.findIndex((s,k)=>s!==w[k]) : -1
-  const kind=job.kind==='deathTarget'&&job.group===309?'sink':job.kind
+  const kind=job.kind==='deathTarget'?({308:'naturalTarget',309:'sink'}[job.group]??job.kind):job.kind
   const columns = fields[kind]?.[stage] ?? (job.kind==='works' ? worksStages[stage] : null) ?? schema[stage]
   const field = !a || !b ? 'presence' : a.tick!==b.tick ? 'tick' : j===0 ? 'stage' :
     j<0 ? 'presence' : columns?.split(' ')[j-1] ?? 'field-'+j

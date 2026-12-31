@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { fire } from './fire.mjs'
 import { waterScript } from './sink.mjs'
 import { table } from './tables.mjs'
 
@@ -12,6 +13,8 @@ const input=({key,partner},probe)=>({
   id:key+(probe?'-p':'-a'),kind:'deathTarget',unit,partner,field:'flat',probe
 })
 export const deathTargetCases=trials.flatMap(trial=>[input(trial,false),input(trial,true)])
+const natural={key:'aim514',partner:'uel0401',group:308,kill:null,cap:200}
+export const naturalTargetCases=[false,true].map(probe=>input(natural,probe))
 const read=name=>table(new URL('../../spec/v2/attachments/'+name+'.tsv',import.meta.url))
 const {model,scaleBits,count}=read('roster').find(r=>r.id===unit)
 const points=read('controls').filter(r=>r.key===unit)
@@ -40,20 +43,30 @@ export function dropPlan(job) {
 
 export function deathTarget(options) {
   const {kind,partner,field,probe}=options
-  const trial=trials.find(r=>r.partner===partner)
+  const trial=[...trials,natural].find(r=>r.partner===partner)
   assert(trial&&typeof probe==='boolean')
   assert.deepEqual(options,input(trial,probe))
   const {group,kill,cap}=trial
   assert.deepEqual([scaleBits,+count,parents.length],['3d810625',14,14])
   assert.deepEqual(points.filter(p=>p.roles.split(',').includes('target')).map(p=>+p.slot),[1,4])
   assert.deepEqual(deathPath(4),[0,1,4])
-  const plan={kind,unit,partner,field,probe,model,scaleBits,group,count:+count,cap,spawn:5,kill}
+  const plan={kind,unit,partner,field,probe,model,scaleBits,group,count:+count,cap,spawn:group===308?16:5,kill}
+  if(group===308){
+    const watch=probe?{
+      observer:observer(true,cap),
+      bind:'\n        for weapon=1,row.actor:GetWeaponCount() do monitor(row.actor,weapon) end',
+      sample:'            if t>=124 then observe(row.enemy) end\n'
+    }:undefined
+    const {script}=fire({id:'fire-3840-1-e23f61a1cd2b-a',field,start:plan.spawn,cap,
+      actors:[{id:partner,x:92,z:88,dx:8,dz:6}]},watch)
+    return {plan,script}
+  }
   const script=group===309?waterScript(dropPlan(plan)):attack(plan,trial)
   return {plan,script}
 }
 
 // A failed call and the following call share a provisional ordinal.
-function observer(guide) {
+function observer(guide,cap) {
   const weapon=guide?'weapon':'2'
   return `
 local shots={}
@@ -68,12 +81,12 @@ end
 local function monitor(u${guide?',weapon':''})
     local w=u:GetWeapon(${weapon})
     local make=w.CreateProjectileForWeapon
-    mark('binding',u:GetEntityId(),${weapon},make and true or false)
-    w.CreateProjectileForWeapon=function(self,muzzle,...)
+    mark('binding',u:GetEntityId(),${weapon},make and true or false)${cap?'\n    if not make then return end':''}
+    w.CreateProjectileForWeapon=function(self,muzzle,...)${cap?`\n        if GetGameTick()>=${cap-1} then return make(self,muzzle,unpack(arg)) end`:''}
         local n=table.getn(shots)+1
         local t=self:GetCurrentTarget()
         local x,y,z=u:GetPositionXYZ(muzzle)
-        mark('launch',n,muzzle,t and not t:BeenDestroyed() and t:GetEntityId() or '-',x,y,z)
+        mark('launch',n,${cap?'weapon,':''}muzzle,t and not t:BeenDestroyed() and t:GetEntityId() or '-',x,y,z)
         local function done(...)
             local p=arg[1]
             if p and not p:BeenDestroyed() then
@@ -89,7 +102,7 @@ local function observe(v)
     if not v:BeenDestroyed() then
         local x,y,z=v:GetPositionXYZ()
         local q=v:GetOrientation()
-        local anim=v.DeathAnimManip
+        local anim=v.DeathAnimManip${cap?`\n        mark('victim',v:GetHealth(),v.Dead and true or false)`:''}
         mark('target',v:GetEntityId(),x,y,z,q[4],q[1],q[2],q[3],
             anim and anim:GetAnimationTime() or '-',anim and anim:GetRate() or '-',anim and anim:GetAnimationDuration() or '-')
         for _,i in ipairs({0,1,4}) do
@@ -97,7 +110,7 @@ local function observe(v)
             local dx,dy,dz=v:GetBoneDirection(i)
             mark('control',v:GetEntityId(),i,a,b,c,dx,dy,dz)
         end
-    end
+    ${cap?"else mark('absent') ":''}end
     for n,p in ipairs(shots) do
         if not p:BeenDestroyed() then projectile(n,p,'flight') end
     end

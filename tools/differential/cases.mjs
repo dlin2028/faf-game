@@ -37,7 +37,7 @@ import { shield, shieldCases, powerCases } from './shield.mjs'
 import { structure, structureCases } from './structure.mjs'
 import { plume, plumeCases } from './plume.mjs'
 import { unfoldFire, unfoldCases } from './unfold.mjs'
-import { deathTarget, deathTargetCases } from './death-target.mjs'
+import { deathTarget, deathTargetCases, naturalTargetCases } from './death-target.mjs'
 import { rearTurret, rearTurretCases } from './rear-turret.mjs'
 
 export const first = ['flat', 'slope', 'still'].flatMap(name =>
@@ -65,6 +65,7 @@ generators.unfoldFire=unfoldFire
 families.unfoldFire=unfoldCases
 generators.deathTarget=deathTarget
 families.deathTarget=deathTargetCases
+families.naturalTarget=naturalTargetCases
 generators.rearTurret=rearTurret
 families.rearTurret=rearTurretCases
 generators.ferry=ferry
