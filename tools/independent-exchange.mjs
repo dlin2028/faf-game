@@ -1,17 +1,17 @@
 import assert from 'node:assert/strict'
 import { lstatSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { arsenicBuilds } from './evidence.mjs'
+import { arsenicProfile } from './evidence.mjs'
 import { checkedFile, fileMatches, freshDirectory, isWithin } from './files.mjs'
 import { recheck } from './package.mjs'
 import { arsenicTransfer } from './transfer.mjs'
 import { runArsenic } from './trial.mjs'
 
-const {production,independent}=arsenicBuilds
 const text=(dir,path)=>readFileSync(checkedFile(dir,path),'utf8')
 const save=(dir,name,item)=>writeFileSync(join(dir,name+'.json'),JSON.stringify(item,null,2)+'\n',{flag:'wx'})
 
-export function compareInstallations(p,i) {
+export function compareInstallations(p,i,edition='sim-103') {
+  const profile=arsenicProfile(edition)
   assert.deepEqual(p.scenarios,i.scenarios)
   assert.equal(p.scenarios.length,61)
   const left=new Map(p.files.map(r=>[r.path,r]))
@@ -27,7 +27,7 @@ export function compareInstallations(p,i) {
     } else assert.deepEqual(r,s)
   }
   const runtime=i.files.length-generated
-  assert.deepEqual([generated,bytes,runtime,left.size],[6370,2690731057,191,14])
+  assert.deepEqual([generated,bytes,runtime,left.size],[6370,profile.bytes,191,14])
   return {generated,bytes,runtime,additional:[...left.keys()]}
 }
 
@@ -60,14 +60,16 @@ function installation(root,digest) {
   return manifest
 }
 
-export async function exchange(p,i,output) {
+export async function exchange(p,i,output,edition='sim-103') {
+  const {pins}=arsenicProfile(edition)
+  const {production,independent}=pins
   assert(!isWithin(p,i) && !isWithin(i,p),'Overlapping installations')
   const dir=freshDirectory(output,[p,i])
   const roles=['P','I','P-on-I','I-on-P']
   let stage='inputs',next=0
   const writers=[]
   function verify(){
-    const contents=compareInstallations(installation(p,production),installation(i,independent))
+    const contents=compareInstallations(installation(p,production),installation(i,independent),edition)
     for(const {base,result} of writers)
       fileMatches(checkedFile(base,'server/game.scfareplay'),result.replay)
     return contents
@@ -93,7 +95,7 @@ export async function exchange(p,i,output) {
   }
   try{
     const inputs=verify()
-    save(dir,'inputs',{...arsenicBuilds,...inputs})
+    save(dir,'inputs',{...pins,...inputs})
     const first=await play(p,production)
     const second=await play(i,independent)
     stage='live'
@@ -109,8 +111,14 @@ export async function exchange(p,i,output) {
   }
 }
 
-if(import.meta.main){
-  const args=process.argv.slice(2)
-  assert.equal(args.length,3,'Expected production, independent and a new output directory')
-  console.log(await exchange(...args.map(path=>resolve(path))))
+export function exchangeArgs(args) {
+  const explicit=args[0]==='--edition'
+  const edition=explicit?args[1]:'sim-103'
+  arsenicProfile(edition)
+  const paths=explicit?args.slice(2):args
+  assert(paths.length===3 && paths.every(p=>p && !p.startsWith('--')),
+    'Expected [--edition sim-106] production independent new-output')
+  return [...paths.map(p=>resolve(p)),edition]
 }
+
+if(import.meta.main)console.log(await exchange(...exchangeArgs(process.argv.slice(2))))

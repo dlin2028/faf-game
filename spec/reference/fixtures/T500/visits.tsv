@@ -1,0 +1,7 @@
+id	prelude	seat	attached	detached	gone	present	loaded	released	lost	sinking	groups	ticks	controlRows	callbacks	timers	eventsSHA256
+cargo-422-url0303-0-a	0	Attachpoint_Lrg_01	41	250	445	-	1	1	1	0	257,258	0	0	-	-	8d8c12fbad29474ef77f200edb2c4f518f5e8e82e28d7177cf9c5d4b88f7acf9
+cargo-422-url0303-0-p	0	Attachpoint_Lrg_01	41	250	445	-	1	1	1	1	257,258	440	10560	265/StartSinking,265/SinkDestructionEffects,443/CreateWreckage	265/13,271/9,280/13,291/18	b6e7dbbddafa1b68580dbec5d215f245fc585f13ca00f0b85e791ca4b9a9d2d3
+cargo-422-url0303-1-a	1	Attachpoint_Lrg_01	41	250	-	499	1	1	0	0	257,258	0	0	-	-	b66397cbc0a363f238885e2ec4bc4bc5fdf51f6ca6aef67cf85929fc7b82c7ec
+cargo-422-url0303-1-p	1	Attachpoint_Lrg_01	41	250	-	499	1	1	1	1	257,258	494	11856	265/StartSinking,265/SinkDestructionEffects,497/CreateWreckage	265/12,270/13,280/6,293/4	12f4ef0fcf17b6950563a795c351eab802e258d9376ddd0375090e3200afd4f1
+cargo-422-url0303-3-a	3	Attachpoint_Lrg_01	41	250	-	499	1	1	0	0	256,258	0	0	-	-	14bff7b8e0fdc498b6f93593f6f5393dead6e2ffc132aa871cd1e7bcd3373a03
+cargo-422-url0303-3-p	3	Attachpoint_Lrg_01	41	250	-	499	1	1	1	1	256,258	494	11856	267/StartSinking,267/SinkDestructionEffects	267/13,271/5,283/20,298/7	8cac91a292a4781ec0670094536722e7e88104edfe2af04fc062e5e9636fe43f

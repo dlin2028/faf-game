@@ -1,0 +1,8 @@
+case	firstProgress	firstEquipped	lastEquipped	firstClock	lastClock	clockSamples	launches	births
+crysalis	18	418	571	454	541	88	0	0
+heat	18	418	571	454	541	88	0	0
+stabilize	18	817	971	854	941	88	0	0
+tactical	18	1417	1741	1624	1711	88	1	1
+cooling	18	817	971	854	941	88	0	0
+regen	18	1817	1971	1854	1941	88	0	0
+rate	18	817	971	854	941	88	0	0

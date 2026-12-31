@@ -1,0 +1,8 @@
+case	id	item	slot	work	focus	slots	move	turn	stop	remove	cap
+crysalis	ual0001	CrysalisBeam	LCH	400	16	0,1,5,6,10,11,14,15,16,18	450	490	530	570	610
+heat	ual0001	HeatSink	RCH	400	18	0,1,5,6,10,11,14,15,16,18	450	490	530	570	610
+stabilize	uel0001	DamageStabilization	LCH	800	17,27	0,1,5,7,10,12,15,17,22,27	850	890	930	970	1010
+tactical	uel0001	TacticalMissile	Back	1400	12,22	0,1,5,7,10,12,15,17,22,27	1620	1660	1700	1740	1780
+cooling	url0001	CoolingUpgrade	LCH	800	17	0,2,10,15,17	850	890	930	970	1010
+regen	xsl0001	DamageStabilization	Back	1800	6	0,1,3,6,8,12,16	1850	1890	1930	1970	2010
+rate	xsl0001	RateOfFire	RCH	800	16	0,1,3,6,8,12,16	850	890	930	970	1010

@@ -20,6 +20,7 @@ import { ride, rideCases } from './ride.mjs'
 import { works, worksCases } from './works.mjs'
 import { industry, industryFamilies } from './industry.mjs'
 import { economy, economyStores } from './economy.mjs'
+import { socketCase, sockets } from './sockets.mjs'
 import { personal, personalShields } from './personal.mjs'
 import { barrier, barrierFamilies } from './barrier.mjs'
 import { arms, armsCases } from './arms.mjs'
@@ -52,6 +53,8 @@ const families = { ...dockFamilies, ...airWaterFamilies, crashContact, crash:cra
 families.passive=passiveCases
 generators.economy=economy
 families.economyStores=economyStores
+generators.sockets=socketCase
+families.commanderSockets=sockets
 generators.personal=personal
 families.personalShields=personalShields
 generators.structure=structure

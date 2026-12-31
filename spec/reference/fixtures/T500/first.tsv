@@ -1,0 +1,16 @@
+layer	case	tick	stage	field	entity	slot
+sim106	cargo-422-url0303-0-p	5	control	x	2	21
+sim106	cargo-422-url0303-1-a	499	present	tick	2	-
+sim106	cargo-422-url0303-1-p	5	control	x	2	21
+sim106	cargo-422-url0303-3-p	5	control	x	2	21
+root	cargo-422-url0303-3-p	5	control	x	2	21
+death	cargo-422-url0303-0-p	5	control	x	2	21
+death	cargo-422-url0303-1-p	5	control	x	2	21
+fold	cargo-422-url0303-0-p	5	control	x	2	21
+fold	cargo-422-url0303-1-a	499	present	tick	2	-
+fold	cargo-422-url0303-1-p	5	control	x	2	21
+both	cargo-422-url0303-0-p	5	control	x	2	21
+both	cargo-422-url0303-1-p	5	control	x	2	21
+motion	cargo-422-url0303-0-p	5	control	x	2	21
+motion	cargo-422-url0303-1-p	5	control	x	2	21
+motion	cargo-422-url0303-3-p	5	control	x	2	21

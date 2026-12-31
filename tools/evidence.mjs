@@ -347,10 +347,27 @@ export const arsenicBuilds=Object.freeze({
   independent:'668dcfb31c5e87625ee74bbd40df0cc70e5e0f5391c398e3df7a574a8b43e487'
 })
 
+const playBuilds=Object.freeze({
+  production:'65865841e4812e48cb51d03f9dcd047b7457e20c5be030985ce16f946e9a619b',
+  independent:'d4d462bb1abbc5ad8393d2b0ec435a99a28e70e62775fd0705a85796f747d544'
+})
+
+const exchanges=Object.freeze({
+  'sim-103':Object.freeze({pins:arsenicBuilds,bytes:2690731057}),
+  'sim-106':Object.freeze({pins:playBuilds,bytes:2691127329})
+})
+
+export function arsenicProfile(edition) {
+  requireEvidence(typeof edition==='string' && Object.hasOwn(exchanges,edition),'Unknown Arsenic Ford edition')
+  return exchanges[edition]
+}
+
 export function arsenicPeer(source) {
-  const {production,independent}=arsenicBuilds
-  requireEvidence(source===production || source===independent,'Unknown sim-103 installation')
-  return source===production?independent:production
+  for(const {pins} of Object.values(exchanges)) {
+    if(source===pins.production)return pins.independent
+    if(source===pins.independent)return pins.production
+  }
+  requireEvidence(false,'Unknown sim-103 or sim-106 Arsenic Ford installation')
 }
 
 export function checkArsenicPlan(request) {

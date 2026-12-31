@@ -1,0 +1,12 @@
+case	tick	stage	selector	actor	x	y	z	qw	qx	qy	qz
+stabilize	16	effect	Left_Upgrade	1	100	16	96	1	0	0	0
+stabilize	16	effect	Left_Upgrade_Muzzle	1	100	16	96	1	0	0	0
+stabilize	16	effect	Left_Arm_Muzzle	1	100	16	96	1	0	0	0
+stabilize	16	effect	Left_Arm_Barrel	1	100	16	96	1	0	0	0
+stabilize	817	ShowBone	Left_Upgrade	1	100	16	96	1	0	0	0
+stabilize	972	HideBone	Left_Upgrade	1	106.62068176269531	16	102.41725921630859	0.67822128534317017	0	0.73485773801803589	0
+cooling	16	effect	Right_Upgrade	1	100	16	96	1	0	0	0
+cooling	16	effect	Right_Turret	1	100	16	96	1	0	0	0
+cooling	16	effect	Turret_Muzzle_02	1	100	16	96	1	0	0	0
+cooling	817	ShowBone	Right_Upgrade	1	100	16	96	1	0	0	0
+cooling	972	HideBone	Right_Upgrade	1	106.62068176269531	16	102.41725921630859	0.67822128534317017	0	0.73485773801803589	0

@@ -6,11 +6,14 @@ const transports=new Map(spec('reference/fixtures/T306/transport').map(r=>[r.id,
 // Only pre-existing single-rider observations inform the plan. DEL0204 was unobserved.
 const priorSeats = {
   uel0303:'Attachpoint_Lrg_01',ual0303:'Attachpoint_Lrg_01',
-  xsl0101:'Right_Attachpoint05',xsl0104:'Right_Attachpoint05'
+  xsl0101:'Right_Attachpoint05',xsl0104:'Right_Attachpoint05',url0303:'Attachpoint_Lrg_01'
 }
 const actions=spec('v2/attachments/actions')
-const requests={uel0303:[14],xsl0101:[8],xsl0104:[18],del0204:[12,17],ual0303:[11]}
-const second=Object.keys(requests).slice(1)
+const requests={
+  uel0303:[14],xsl0101:[8],xsl0104:[18],del0204:[12,17],ual0303:[11],
+  url0303:[16,17,18,19,20,21,22,23]
+}
+const second=['xsl0101','xsl0104','del0204','ual0303']
 
 function pair(unit,prelude,seed=422){
   return [false,true].map(probe=>({
@@ -34,6 +37,8 @@ export const cargoFamilies={
   staticPilot:[...staticPair(0),...staticPair(1)],
   staticScouts:Array.from({length:11},(_,i)=>staticPair(2+i)).flat(),
   cargoPilot:[...pair('uel0303',0),...pair('uel0303',1)],
+  cargoCybranThree:pair('url0303',3),
+  cargoCybran:[...pair('url0303',0),...pair('url0303',1)],
   cargoLand:second.flatMap(unit=>pair(unit,0)),
   cargoLandScout:second.filter(unit=>unit!=='del0204').flatMap(unit=>pair(unit,1)),
   ...Object.fromEntries(Array.from({length:7},(_,i)=>['cargoScout'+(i+2),pair('uel0303',i+2)]))

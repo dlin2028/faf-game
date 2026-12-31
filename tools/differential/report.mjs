@@ -8,6 +8,7 @@ import { commonDifference, compareCase, compareStreams } from './compare.mjs'
 import { lines, table } from './cases.mjs'
 import { activateCrossings, travelSummary } from './crossing-observations.mjs'
 import { activateSonar } from './sonar-observations.mjs'
+import { activateSockets } from './socket-observations.mjs'
 import { activatePersonal } from './personal-observations.mjs'
 import { activateEconomy } from './economy-observations.mjs'
 import { activateIndustry } from './industry-observations.mjs'
@@ -58,6 +59,8 @@ export function activation(row,neutral=false) {
     activateAim(job,events,add)
   } else if (job.kind==='dive') {
     activateDive(job,events,add)
+  } else if (job.kind==='sockets') {
+    if (job.probe && neutral) activateSockets(job,events,add)
   } else if (job.kind==='personal') {
     if (!job.probe || neutral) activatePersonal(job,events,add)
   } else if (job.kind==='economy') {
@@ -311,7 +314,7 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.strike||['personal','economy','plant','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.strike||['sockets','personal','economy','plant','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live

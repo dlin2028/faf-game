@@ -1,0 +1,4 @@
+id	referenceCount	sim106Count	equalPrefix	firstReference	firstSim106
+cargo-422-url0303-1-p	48	50	20	270/21/GetRandomFloat/3ecccccd 3f800000 3f4c63c4	270/21/GetRandomInt/42480000 43480000 42b40000
+cargo-422-url0303-3-p	52	51	48	298/49/GetRandomInt/42480000 43480000 43110000	298/49/GetRandomFloat/3ecccccd 3f800000 3f2e589e
+cargo-422-url0303-0-p	49	49	49	-	-
