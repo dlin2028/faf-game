@@ -36,7 +36,12 @@ supports a [second private generation](reference/fixtures/T538/README.md).
 [four Six cases](reference/fixtures/T539/README.md) agree across
 86,252 live states, including the [FullShare transfer](reference/fixtures/T541/README.md)
 at 15,488. Both recordings lack a report in two games. All 28
-completed playbacks agree through shutdown. Shared AI faults remain.
+completed playbacks agree through shutdown. The [sim-113 three-map Player](reference/fixtures/T547/README.md)
+adds [seven and eight seats](reference/fixtures/T548/README.md).
+All four reads per game match through shutdown, including the
+extra check at 16,900. The two boulders with different root rotations
+have identical observed reclaim histories. Both providers report
+the same 11 and 16 script faults.
 [Java replay intake](changes/2026-12-31-java-replay.md)
 accepts explicit null for legacy compression. Ordinary service
 play, automatic delivery and full standalone coverage remain open.

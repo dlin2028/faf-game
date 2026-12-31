@@ -17,6 +17,7 @@ const generatedPlayer = 'fab74f6f9e4456a63fe70a68a5036e7138501f7ee3f9a0dbe5e7d76
 const desktopPlayer = '05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84'
 const hostPlayer = '1a8bdb90eff79c46720794c6491de7bd649ed0bdf2dd76eec65ca8f5315f1e34'
 const base112 = '9119213b7e00b4e11be017fa13db9e051b96e73e14894b2455162d29798ea8b4'
+export const base113 = '29b79698d2d565193b94a16660ed9e12917510c3340651e8be74150e8cf7b1a6'
 export const neroxis112 = 'bc4e8fc9fb2480a20e3c0bb8f2b718324efa7574b2ae5983db5a0d95862168af'
 const measured = new URL('../spec/reference/fixtures/T525/markers.tsv', import.meta.url)
 const { version, files } = fieldRecipe(fieldName)
@@ -64,14 +65,14 @@ function fieldPlan(base, basePin) {
   const manifest = JSON.parse(original)
   assert.equal(manifest.scenarios.length, 61)
   const updates = new Map()
-  const launch = basePin === base112 ? [
+  const launch = basePin === player ? [['Play.ps1', playWithField]] : [
     ['Play.ps1', historical => {
       const native = readFileSync(new URL('../runtime/Play.ps1', import.meta.url))
       assert(playScript(native, false).equals(historical), 'Unexpected base launcher')
       return playWithField(playerLauncher('Play.ps1',native))
     }],
     ['Play.cmd', input => playerLauncher('Play.cmd',input)],
-  ] : [['Play.ps1', playWithField]]
+  ]
   for (const [path, transform] of [
     ...launch, ['Maps.ps1', pickerWithField],
     ['fields.json', addPickerField], ['content/field/session.lua', addSessionField]
@@ -142,7 +143,7 @@ export function hostPlan(bytes) {
   return addHost(JSON.parse(bytes), hostPlayer)
 }
 
-function addHost(manifest, pin) {
+function hostImage(manifest) {
   const [[key, image], ...more] = hostSurfaces(dds, Raster)
   assert.equal(more.length, 0)
   assert.equal(key, '/textures/ui/common/menus02/background-paint01_bmp.dds')
@@ -150,6 +151,11 @@ function addHost(manifest, pin) {
   assert(!manifest.files.some(row => row.path.toLowerCase().endsWith('/background-paint01_bmp.dds')))
   manifest.files.push({ path, bytes: image.length, sha256: sha256(image), source: 'local',
     reference: 'spec/paint/neroxis/host.mjs', revision: '2.0.0' })
+  return { path, image }
+}
+
+function addHost(manifest, pin) {
+  const { path, image } = hostImage(manifest)
   manifest.files.sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
   const output = Buffer.from(JSON.stringify(manifest, null, 2) + '\n')
   assert.equal(sha256(output), pin, 'Unexpected lobby image or catalog')
@@ -181,6 +187,14 @@ export function install112(output, base, fields) {
   updates.set(path,image)
   writePlayer(output,base,fields,{ manifest, updates, bytes, identity:neroxis112 })
   return verifyPlayer(output,neroxis112)
+}
+
+// T547 extends this in-memory plan before sorting and pinning the final catalog.
+export function plateau113Plan(base) {
+  const { manifest, updates } = addDesktop(fieldPlan(base, base113))
+  const { path, image } = hostImage(manifest)
+  updates.set(path,image)
+  return { manifest, updates }
 }
 
 function writePlayer(output,base,fields,plan) {

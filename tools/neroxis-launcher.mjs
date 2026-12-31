@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { fieldName, fieldRecipe } from './neroxis.mjs'
+import { threeFields } from './neroxis-field.mjs'
 
 const { files } = fieldRecipe(fieldName)
 const scenario = '/maps/' + fieldName + '/' + fieldName + '_scenario.lua'
@@ -45,7 +46,8 @@ const check = [
 // Keep the measured one-map launchers byte-for-byte reproducible.
 export function libraryLauncher(bytes, role, fields) {
   assert(['Play.ps1','Maps.ps1'].includes(role))
-  assert.equal(fields.length,2)
+  assert(fields.length === 2 || fields.length === 3)
+  assert.deepEqual(fields,threeFields.slice(0,fields.length),'Unexpected generated field order or bindings')
   const lines = [
     "$generatedNames=@(" + fields.map(f => "'" + f.id + "'").join(',') + ')',
     'function Confirm-GeneratedMap([string]$Folder) {',
@@ -55,7 +57,7 @@ export function libraryLauncher(bytes, role, fields) {
     ]),
     '}',
     'function Confirm-GeneratedScenarios($Package) {',
-    '    if ($Package.scenarios.Count -ne 63) { throw "Unexpected scenario count" }',
+    '    if ($Package.scenarios.Count -ne ' + (61 + fields.length) + ') { throw "Unexpected scenario count" }',
     ...fields.flatMap(({id,scenarioFile,title,slots}, i) => [
       '    $entry=$Package.scenarios[' + (61 + i) + ']',
       "    if ($entry.id -cne '" + id + "' -or $entry.slots -ne " + slots + " -or",

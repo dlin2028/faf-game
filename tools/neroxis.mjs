@@ -24,6 +24,9 @@ export const fieldName = register('T525', '5c7e11de9c2f80cd5436e832df281aca1fb14
 export const sixName = register('T538', 'ddb34657f51bd7d1cdf2fc9fa4ba4fb675a74fe16476c3ea30bcd5ba1e449b57',
   '1cff1f1a21576c9ca06bd812c8fea7cce8bb6bc8eb01a3783695e30b868f9281')
 
+export const eightName = register('T547', '2e519297e447382d6667375f2e24c8fd2beca244795d36eb593c37040f636c50',
+  '2c184cc9d2aa2ade4fd4a2c2f49b65d6745ec720880b84d9544dd6750025619d')
+
 export function fieldRecipe(name) {
   assert(recipes.has(name), 'Unsupported Neroxis map or generator version')
   return JSON.parse(recipes.get(name).text)

@@ -1,0 +1,17 @@
+source	count	vpath	T525_count	split_slots
+placed	104	/env/redrocks/props/trees/groups/redtree01_group2_prop.bp	668	15
+placed	102	/env/redrocks/props/trees/groups/redtree01_group1_prop.bp	632	31
+placed	388	/env/redrocks/props/boulder04_prop.bp	428	0
+placed	406	/env/redrocks/props/boulder02_prop.bp	432	0
+placed	350	/env/redrocks/props/boulder03_prop.bp	432	0
+placed	348	/env/redrocks/props/trees/groups/carotenoid01_group1_prop.bp	456	21
+placed	412	/env/redrocks/props/boulder05_prop.bp	396	0
+placed	352	/env/redrocks/props/boulder06_prop.bp	452	0
+placed	372	/env/redrocks/props/trees/groups/carotenoid01_group2_prop.bp	452	22
+placed	6	/env/redrocks/props/searock02_prop.bp	0	0
+placed	8	/env/redrocks/props/rock03_prop.bp	0	0
+placed	2	/env/redrocks/props/boulder01_prop.bp	0	0
+marker	9	/env/common/props/markers/m_blank_prop.bp	5	0
+marker	96	/env/common/props/markers/m_mass_prop.bp	64	0
+marker	8	/env/common/props/markers/m_hydrocarbon_prop.bp	4	0
+marker	16	/env/common/props/markers/m_expansion_prop.bp	16	0

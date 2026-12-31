@@ -1,0 +1,97 @@
+case	run	ordinal	beat	event	army	instigator	timestamp_seconds	recipient	reason
+eight	refSelf	1	13280	commander-lost	2	7	1328	-	-
+eight	refSelf	2	13305	defeat -10	2	-	-	-	-
+eight	refSelf	3	15165	commander-lost	8	1	1516.5	-	-
+eight	refSelf	4	15193	defeat -10	8	-	-	-	-
+eight	refSelf	5	15281	commander-lost	4	7	1528.0999755859375	-	-
+eight	refSelf	6	15309	defeat -10	4	-	-	-	-
+eight	refSelf	7	16792	commander-lost	6	7	1679.2000732421875	-	-
+eight	refSelf	8	16817	defeat -10	6	-	-	-	-
+eight	refSelf	9	16869	victory 10	1	-	-	-	-
+eight	refSelf	10	16869	victory 10	3	-	-	-	-
+eight	refSelf	11	16869	victory 10	5	-	-	-	-
+eight	refSelf	12	16869	victory 10	7	-	-	-	-
+eight	refSelf	13	16899	end	-	-	-	-	-
+eight	refOnPlayer	1	13280	commander-lost	2	7	1328	-	-
+eight	refOnPlayer	2	13305	defeat -10	2	-	-	-	-
+eight	refOnPlayer	3	15165	commander-lost	8	1	1516.5	-	-
+eight	refOnPlayer	4	15193	defeat -10	8	-	-	-	-
+eight	refOnPlayer	5	15281	commander-lost	4	7	1528.0999755859375	-	-
+eight	refOnPlayer	6	15309	defeat -10	4	-	-	-	-
+eight	refOnPlayer	7	16792	commander-lost	6	7	1679.2000732421875	-	-
+eight	refOnPlayer	8	16817	defeat -10	6	-	-	-	-
+eight	refOnPlayer	9	16869	victory 10	1	-	-	-	-
+eight	refOnPlayer	10	16869	victory 10	3	-	-	-	-
+eight	refOnPlayer	11	16869	victory 10	5	-	-	-	-
+eight	refOnPlayer	12	16869	victory 10	7	-	-	-	-
+eight	refOnPlayer	13	16899	end	-	-	-	-	-
+eight	playerOnRef	1	13280	commander-lost	2	7	1328	-	-
+eight	playerOnRef	2	13305	defeat -10	2	-	-	-	-
+eight	playerOnRef	3	15165	commander-lost	8	1	1516.5	-	-
+eight	playerOnRef	4	15193	defeat -10	8	-	-	-	-
+eight	playerOnRef	5	15281	commander-lost	4	7	1528.0999755859375	-	-
+eight	playerOnRef	6	15309	defeat -10	4	-	-	-	-
+eight	playerOnRef	7	16792	commander-lost	6	7	1679.2000732421875	-	-
+eight	playerOnRef	8	16817	defeat -10	6	-	-	-	-
+eight	playerOnRef	9	16869	victory 10	1	-	-	-	-
+eight	playerOnRef	10	16869	victory 10	3	-	-	-	-
+eight	playerOnRef	11	16869	victory 10	5	-	-	-	-
+eight	playerOnRef	12	16869	victory 10	7	-	-	-	-
+eight	playerOnRef	13	16899	end	-	-	-	-	-
+eight	playerSelf	1	13280	commander-lost	2	7	1328	-	-
+eight	playerSelf	2	13305	defeat -10	2	-	-	-	-
+eight	playerSelf	3	15165	commander-lost	8	1	1516.5	-	-
+eight	playerSelf	4	15193	defeat -10	8	-	-	-	-
+eight	playerSelf	5	15281	commander-lost	4	7	1528.0999755859375	-	-
+eight	playerSelf	6	15309	defeat -10	4	-	-	-	-
+eight	playerSelf	7	16792	commander-lost	6	7	1679.2000732421875	-	-
+eight	playerSelf	8	16817	defeat -10	6	-	-	-	-
+eight	playerSelf	9	16869	victory 10	1	-	-	-	-
+eight	playerSelf	10	16869	victory 10	3	-	-	-	-
+eight	playerSelf	11	16869	victory 10	5	-	-	-	-
+eight	playerSelf	12	16869	victory 10	7	-	-	-	-
+eight	playerSelf	13	16899	end	-	-	-	-	-
+seven	refSelf	1	10934	commander-lost	2	1	1093.4000244140625	-	-
+seven	refSelf	2	10961	defeat -10	2	-	-	-	-
+seven	refSelf	3	11727	commander-lost	4	1	1172.7000732421875	-	-
+seven	refSelf	4	11753	defeat -10	4	-	-	-	-
+seven	refSelf	5	12474	commander-lost	6	3	1247.4000244140625	-	-
+seven	refSelf	6	12501	defeat -10	6	-	-	-	-
+seven	refSelf	7	12553	victory 10	1	-	-	-	-
+seven	refSelf	8	12553	victory 10	3	-	-	-	-
+seven	refSelf	9	12553	victory 10	5	-	-	-	-
+seven	refSelf	10	12553	victory 10	7	-	-	-	-
+seven	refSelf	11	12583	end	-	-	-	-	-
+seven	refOnPlayer	1	10934	commander-lost	2	1	1093.4000244140625	-	-
+seven	refOnPlayer	2	10961	defeat -10	2	-	-	-	-
+seven	refOnPlayer	3	11727	commander-lost	4	1	1172.7000732421875	-	-
+seven	refOnPlayer	4	11753	defeat -10	4	-	-	-	-
+seven	refOnPlayer	5	12474	commander-lost	6	3	1247.4000244140625	-	-
+seven	refOnPlayer	6	12501	defeat -10	6	-	-	-	-
+seven	refOnPlayer	7	12553	victory 10	1	-	-	-	-
+seven	refOnPlayer	8	12553	victory 10	3	-	-	-	-
+seven	refOnPlayer	9	12553	victory 10	5	-	-	-	-
+seven	refOnPlayer	10	12553	victory 10	7	-	-	-	-
+seven	refOnPlayer	11	12583	end	-	-	-	-	-
+seven	playerOnRef	1	10934	commander-lost	2	1	1093.4000244140625	-	-
+seven	playerOnRef	2	10961	defeat -10	2	-	-	-	-
+seven	playerOnRef	3	11727	commander-lost	4	1	1172.7000732421875	-	-
+seven	playerOnRef	4	11753	defeat -10	4	-	-	-	-
+seven	playerOnRef	5	12474	commander-lost	6	3	1247.4000244140625	-	-
+seven	playerOnRef	6	12501	defeat -10	6	-	-	-	-
+seven	playerOnRef	7	12553	victory 10	1	-	-	-	-
+seven	playerOnRef	8	12553	victory 10	3	-	-	-	-
+seven	playerOnRef	9	12553	victory 10	5	-	-	-	-
+seven	playerOnRef	10	12553	victory 10	7	-	-	-	-
+seven	playerOnRef	11	12583	end	-	-	-	-	-
+seven	playerSelf	1	10934	commander-lost	2	1	1093.4000244140625	-	-
+seven	playerSelf	2	10961	defeat -10	2	-	-	-	-
+seven	playerSelf	3	11727	commander-lost	4	1	1172.7000732421875	-	-
+seven	playerSelf	4	11753	defeat -10	4	-	-	-	-
+seven	playerSelf	5	12474	commander-lost	6	3	1247.4000244140625	-	-
+seven	playerSelf	6	12501	defeat -10	6	-	-	-	-
+seven	playerSelf	7	12553	victory 10	1	-	-	-	-
+seven	playerSelf	8	12553	victory 10	3	-	-	-	-
+seven	playerSelf	9	12553	victory 10	5	-	-	-	-
+seven	playerSelf	10	12553	victory 10	7	-	-	-	-
+seven	playerSelf	11	12583	end	-	-	-	-	-

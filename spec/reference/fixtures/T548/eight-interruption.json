@@ -1,0 +1,47 @@
+{
+  "case": "eight",
+  "role": "refSelf",
+  "comparedWith": "playerSelf",
+  "status": "interrupted",
+  "reason": "Free disk below 4.25 GiB",
+  "started": "2026-12-31T12:34:02.909006+00:00",
+  "stopped": "2026-12-31T12:35:31.722538+00:00",
+  "freeBytes": 4411953152,
+  "source": {
+    "bytes": 131367,
+    "sha256": "11b980696bd43d6998f50e22349f769ab1bb8cdd7ac28f586ce9d102c473a658"
+  },
+  "inputSHA256AfterStop": "11b980696bd43d6998f50e22349f769ab1bb8cdd7ac28f586ce9d102c473a658",
+  "exeSHA256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+  "initSHA256": "358013bef711b31e74a989a3756e972291adfa8f8f802bada3757f81c5cd3de5",
+  "launchSHA256": "811dcddbc7913c384f649c4a1088f0637508dca606208030f3340ee0e306ccb8",
+  "filesSHA256": "50f9fa7ed5111bb4ccddebc9c7f2697c94493654178fc9bc439b7edf91f1d233",
+  "registryExact": true,
+  "states": {
+    "completeRows": 5635,
+    "lastCompleteBeat": 5634,
+    "firstUnequalRow": null,
+    "partialBytes": 20,
+    "partialPrefixAgrees": true,
+    "sha256": "d5b78ccad4ce72d2d1a1b610a807f72da9ce261377c6f9dab07b69b8eaa453f7"
+  },
+  "checks": {
+    "completeRows": 108,
+    "lastCompleteBeat": 5350,
+    "firstUnequalRow": null,
+    "partialBytes": 15,
+    "partialPrefixAgrees": true,
+    "sha256": "cdae8b1671858c5568a7bb89ba6df800cb5600466253d0959aa9980722549736"
+  },
+  "lanesIncludingHeader": {
+    "completeRows": 5687,
+    "lastCompleteBeat": 5685,
+    "firstUnequalRow": null,
+    "partialBytes": 33,
+    "partialPrefixAgrees": true,
+    "sha256": "3752ee70130912307d499bb5799c1ee5012356532f02a708208ce58d7fdcc8af"
+  },
+  "syncBytes": 2449037,
+  "syncPrefixAgrees": true,
+  "gameEndedObserved": false
+}

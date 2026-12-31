@@ -5,15 +5,24 @@ import { checkedFile, fileMatches, freshDirectory, hashFile, sha256 } from './fi
 import { runHeadlessReader, runHeadlessWriter, stage } from './headless-match.mjs'
 import { matchPlan } from './match.mjs'
 import { generatedPlan } from './neroxis-ai.mjs'
-import { generatedName, six } from './neroxis-field.mjs'
-import { libraryPin, verifyLibrary } from './neroxis-library.mjs'
+import { generatedName, six, eight } from './neroxis-field.mjs'
+import { libraryPin, verifyLibrary, eightPin, verifyEight } from './neroxis-library.mjs'
 import { neroxis112, verifyPlayer } from './neroxis-player.mjs'
 import { inputList, mountFile } from './runtime.mjs'
 import { notices } from './trial.mjs'
 
 const teamSeats = [[1,2,'rushcheat'],[3,3,'easy'],[2,2,'adaptivecheat'],[4,3,'medium']]
 const sixSeats = [...teamSeats,[4,2,'techcheat'],[1,3,'turtle']]
+const eightSeats = [...sixSeats,[3,2,'turtlecheat'],[2,3,'tech']]
 const games = {
+  seven: {
+    roster: eightSeats.slice(0,7), field:eight.id,
+    bytes: 3078, digest: '9d6d0b8aec78bdc771d7234168f78258e2dc63c27d25827bc28b929b66fe73ec'
+  },
+  eight: {
+    roster: eightSeats, field:eight.id,
+    bytes: 3361, digest: '7027b5dc6910e48ec9031bec8dbaf4358ea543022255eed16e4669a463ee897d'
+  },
   sixseed: {
     roster: sixSeats, seed:4166, field:six.id,
     bytes: 2788, digest: '5f10c77703fd40166ddc146de0e9c96ff178d739e21462ec6fc16da54f7c0087'
@@ -74,7 +83,8 @@ function snapshot(writer) {
 export async function runRoster(root,dir,variant,review=false) {
   const data = readFileSync(checkedFile(root,'manifest.json'))
   const manifestSha256 = sha256(data)
-  const verify = manifestSha256 === libraryPin ? () => verifyLibrary(root) : () => verifyPlayer(root,neroxis112)
+  const verify = manifestSha256 === eightPin ? () => verifyEight(root)
+    : manifestSha256 === libraryPin ? () => verifyLibrary(root) : () => verifyPlayer(root,neroxis112)
   verify()
   const manifest = JSON.parse(data)
   assert(readFileSync(checkedFile(root,'init.lua')).equals(mountFile()))

@@ -1,0 +1,481 @@
+case	run	ordinal	preceding_path_phase	last_writer_result	kind	module	line	callback	unit	instance	warning
+eight	refWriter	1	0	-	profile	-	-	-	-	-	AppData unavailable
+eight	refWriter	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+eight	refWriter	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+eight	refWriter	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	refWriter	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	refWriter	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+eight	refWriter	7	0	-	prop-count	-	-	-	-	-	2850
+eight	refWriter	8	7500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	refWriter	9	7500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	refWriter	10	7500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	refWriter	11	7500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	refWriter	12	8000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	refWriter	13	8000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	refWriter	14	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	refWriter	15	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	refWriter	16	10000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	refWriter	17	10000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	refWriter	18	10500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	refWriter	19	10500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	refWriter	20	10500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	7	Nil table index
+eight	refWriter	21	11000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	refWriter	22	11000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	refWriter	23	11500	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refWriter	24	12000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	refWriter	25	12000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	refWriter	26	12000	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refWriter	27	12500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	10	Nil table index
+eight	refWriter	28	12500	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refWriter	29	13000	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refWriter	30	13000	2-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refWriter	31	13000	2-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	refWriter	32	13500	2-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refWriter	33	14000	2-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refWriter	34	14000	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refWriter	35	14500	2-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refWriter	36	14500	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refWriter	37	15000	2-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refWriter	38	15000	8-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	refWriter	39	15000	8-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refWriter	40	15000	4-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	refWriter	41	15500	4-defeat	script	lua/ai/aibuildstructures.lua	82	BuildStructure	-	-	Expected number, received nil
+eight	refWriter	42	15500	4-defeat	AI	-	-	AIExecuteBuildStructure	-	-	UEF template T4LandExperimental3 has no unit
+eight	refWriter	43	16000	4-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refWriter	44	16000	4-defeat	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	11	Nil table index
+eight	refWriter	45	16000	4-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refWriter	46	16500	4-defeat	enhancement	-	-	Personal Cloaking Generator	-	-	Back requires StealthGenerator, observed FAF_SelfRepairSystem
+eight	refWriter	47	16500	4-defeat	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1302	12	Nil table index
+eight	refWriter	48	16500	4-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refWriter	49	16500	6-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refSelf	1	0	-	profile	-	-	-	-	-	AppData unavailable
+eight	refSelf	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+eight	refSelf	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+eight	refSelf	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	refSelf	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	refSelf	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+eight	refSelf	7	0	-	prop-count	-	-	-	-	-	2850
+eight	refSelf	8	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	refSelf	9	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	refSelf	10	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	refSelf	11	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	refSelf	12	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	refSelf	13	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	refSelf	14	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	refSelf	15	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	refSelf	16	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	refSelf	17	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	refSelf	18	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	refSelf	19	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	refSelf	20	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	7	Nil table index
+eight	refSelf	21	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	refSelf	22	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	refSelf	23	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refSelf	24	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	refSelf	25	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	refSelf	26	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refSelf	27	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	10	Nil table index
+eight	refSelf	28	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refSelf	29	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refSelf	30	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refSelf	31	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	refSelf	32	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refSelf	33	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refSelf	34	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refSelf	35	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refSelf	36	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refSelf	37	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refSelf	38	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	refSelf	39	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refSelf	40	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	refSelf	41	0	-	script	lua/ai/aibuildstructures.lua	82	BuildStructure	-	-	Expected number, received nil
+eight	refSelf	42	0	-	AI	-	-	AIExecuteBuildStructure	-	-	UEF template T4LandExperimental3 has no unit
+eight	refSelf	43	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refSelf	44	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	11	Nil table index
+eight	refSelf	45	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refSelf	46	0	-	enhancement	-	-	Personal Cloaking Generator	-	-	Back requires StealthGenerator, observed FAF_SelfRepairSystem
+eight	refSelf	47	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1302	12	Nil table index
+eight	refSelf	48	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refSelf	49	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refOnPlayer	1	0	-	profile	-	-	-	-	-	AppData unavailable
+eight	refOnPlayer	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+eight	refOnPlayer	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+eight	refOnPlayer	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	refOnPlayer	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	refOnPlayer	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+eight	refOnPlayer	7	0	-	prop-count	-	-	-	-	-	2850
+eight	refOnPlayer	8	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	refOnPlayer	9	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	refOnPlayer	10	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	refOnPlayer	11	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	refOnPlayer	12	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	refOnPlayer	13	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	refOnPlayer	14	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	refOnPlayer	15	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	refOnPlayer	16	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	refOnPlayer	17	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	refOnPlayer	18	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	refOnPlayer	19	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	refOnPlayer	20	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	7	Nil table index
+eight	refOnPlayer	21	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	refOnPlayer	22	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	refOnPlayer	23	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refOnPlayer	24	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	refOnPlayer	25	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	refOnPlayer	26	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refOnPlayer	27	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	10	Nil table index
+eight	refOnPlayer	28	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refOnPlayer	29	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refOnPlayer	30	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refOnPlayer	31	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	refOnPlayer	32	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refOnPlayer	33	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refOnPlayer	34	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refOnPlayer	35	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refOnPlayer	36	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refOnPlayer	37	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refOnPlayer	38	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	refOnPlayer	39	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refOnPlayer	40	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	refOnPlayer	41	0	-	script	lua/ai/aibuildstructures.lua	82	BuildStructure	-	-	Expected number, received nil
+eight	refOnPlayer	42	0	-	AI	-	-	AIExecuteBuildStructure	-	-	UEF template T4LandExperimental3 has no unit
+eight	refOnPlayer	43	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	refOnPlayer	44	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	11	Nil table index
+eight	refOnPlayer	45	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	refOnPlayer	46	0	-	enhancement	-	-	Personal Cloaking Generator	-	-	Back requires StealthGenerator, observed FAF_SelfRepairSystem
+eight	refOnPlayer	47	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1302	12	Nil table index
+eight	refOnPlayer	48	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	refOnPlayer	49	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerOnRef	1	0	-	profile	-	-	-	-	-	AppData unavailable
+eight	playerOnRef	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+eight	playerOnRef	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+eight	playerOnRef	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	playerOnRef	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	playerOnRef	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+eight	playerOnRef	7	0	-	prop-count	-	-	-	-	-	2850
+eight	playerOnRef	8	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	playerOnRef	9	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	playerOnRef	10	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	playerOnRef	11	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	playerOnRef	12	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	playerOnRef	13	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	playerOnRef	14	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	playerOnRef	15	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	playerOnRef	16	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	playerOnRef	17	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	playerOnRef	18	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	playerOnRef	19	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	playerOnRef	20	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	7	Nil table index
+eight	playerOnRef	21	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	playerOnRef	22	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	playerOnRef	23	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerOnRef	24	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	playerOnRef	25	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	playerOnRef	26	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerOnRef	27	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	10	Nil table index
+eight	playerOnRef	28	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerOnRef	29	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerOnRef	30	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerOnRef	31	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	playerOnRef	32	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerOnRef	33	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerOnRef	34	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerOnRef	35	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerOnRef	36	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerOnRef	37	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerOnRef	38	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	playerOnRef	39	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerOnRef	40	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	playerOnRef	41	0	-	script	lua/ai/aibuildstructures.lua	82	BuildStructure	-	-	Expected number, received nil
+eight	playerOnRef	42	0	-	AI	-	-	AIExecuteBuildStructure	-	-	UEF template T4LandExperimental3 has no unit
+eight	playerOnRef	43	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerOnRef	44	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	11	Nil table index
+eight	playerOnRef	45	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerOnRef	46	0	-	enhancement	-	-	Personal Cloaking Generator	-	-	Back requires StealthGenerator, observed FAF_SelfRepairSystem
+eight	playerOnRef	47	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1302	12	Nil table index
+eight	playerOnRef	48	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerOnRef	49	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerWriter	1	0	-	profile	-	-	-	-	-	AppData unavailable
+eight	playerWriter	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+eight	playerWriter	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+eight	playerWriter	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	playerWriter	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	playerWriter	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+eight	playerWriter	7	0	-	prop-count	-	-	-	-	-	2850
+eight	playerWriter	8	7500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	playerWriter	9	7500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	playerWriter	10	7500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	playerWriter	11	7500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	playerWriter	12	8000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	playerWriter	13	8000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	playerWriter	14	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	playerWriter	15	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	playerWriter	16	10000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	playerWriter	17	10000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	playerWriter	18	10500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	playerWriter	19	10500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	playerWriter	20	10500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	7	Nil table index
+eight	playerWriter	21	11000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	playerWriter	22	11000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	playerWriter	23	11500	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerWriter	24	12000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	playerWriter	25	12000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	playerWriter	26	12000	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerWriter	27	12500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	10	Nil table index
+eight	playerWriter	28	12500	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerWriter	29	13000	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerWriter	30	13000	2-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerWriter	31	13000	2-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	playerWriter	32	13500	2-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerWriter	33	14000	2-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerWriter	34	14000	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerWriter	35	14500	2-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerWriter	36	14500	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerWriter	37	15000	2-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerWriter	38	15000	8-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	playerWriter	39	15000	8-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerWriter	40	15000	4-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	playerWriter	41	15500	4-defeat	script	lua/ai/aibuildstructures.lua	82	BuildStructure	-	-	Expected number, received nil
+eight	playerWriter	42	15500	4-defeat	AI	-	-	AIExecuteBuildStructure	-	-	UEF template T4LandExperimental3 has no unit
+eight	playerWriter	43	16000	4-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerWriter	44	16000	4-defeat	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	11	Nil table index
+eight	playerWriter	45	16000	4-defeat	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerWriter	46	16500	4-defeat	enhancement	-	-	Personal Cloaking Generator	-	-	Back requires StealthGenerator, observed FAF_SelfRepairSystem
+eight	playerWriter	47	16500	4-defeat	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1302	12	Nil table index
+eight	playerWriter	48	16500	4-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerWriter	49	16500	6-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerSelf	1	0	-	profile	-	-	-	-	-	AppData unavailable
+eight	playerSelf	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+eight	playerSelf	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+eight	playerSelf	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	playerSelf	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+eight	playerSelf	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+eight	playerSelf	7	0	-	prop-count	-	-	-	-	-	2850
+eight	playerSelf	8	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	playerSelf	9	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	1	Nil table index
+eight	playerSelf	10	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	playerSelf	11	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0101	2	Nil table index
+eight	playerSelf	12	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	playerSelf	13	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0102	3	Nil table index
+eight	playerSelf	14	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	playerSelf	15	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	4	Nil table index
+eight	playerSelf	16	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	playerSelf	17	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	5	Nil table index
+eight	playerSelf	18	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	playerSelf	19	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	6	Nil table index
+eight	playerSelf	20	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	7	Nil table index
+eight	playerSelf	21	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	playerSelf	22	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	8	Nil table index
+eight	playerSelf	23	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerSelf	24	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	playerSelf	25	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	9	Nil table index
+eight	playerSelf	26	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerSelf	27	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1301	10	Nil table index
+eight	playerSelf	28	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerSelf	29	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerSelf	30	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerSelf	31	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	playerSelf	32	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerSelf	33	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerSelf	34	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerSelf	35	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerSelf	36	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerSelf	37	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerSelf	38	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	playerSelf	39	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerSelf	40	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+eight	playerSelf	41	0	-	script	lua/ai/aibuildstructures.lua	82	BuildStructure	-	-	Expected number, received nil
+eight	playerSelf	42	0	-	AI	-	-	AIExecuteBuildStructure	-	-	UEF template T4LandExperimental3 has no unit
+eight	playerSelf	43	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+eight	playerSelf	44	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	11	Nil table index
+eight	playerSelf	45	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+eight	playerSelf	46	0	-	enhancement	-	-	Personal Cloaking Generator	-	-	Back requires StealthGenerator, observed FAF_SelfRepairSystem
+eight	playerSelf	47	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1302	12	Nil table index
+eight	playerSelf	48	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+eight	playerSelf	49	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refWriter	1	0	-	profile	-	-	-	-	-	AppData unavailable
+seven	refWriter	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+seven	refWriter	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+seven	refWriter	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	refWriter	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	refWriter	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+seven	refWriter	7	0	-	prop-count	-	-	-	-	-	2850
+seven	refWriter	8	1500	-	script	lua/platoon.lua	2390	-	-	-	PlatoonDisband unavailable
+seven	refWriter	9	9000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	refWriter	10	9000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	refWriter	11	9000	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refWriter	12	9500	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refWriter	13	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	refWriter	14	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	refWriter	15	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	3	Nil table index
+seven	refWriter	16	9500	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	4	Nil table index
+seven	refWriter	17	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	5	Nil table index
+seven	refWriter	18	10000	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+seven	refWriter	19	10000	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refWriter	20	10500	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	refWriter	21	11000	2-defeat	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	6	Nil table index
+seven	refWriter	22	11000	2-defeat	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	7	Nil table index
+seven	refWriter	23	11000	2-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	refWriter	24	11000	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refWriter	25	11500	2-defeat	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1101	8	Nil table index
+seven	refWriter	26	11500	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refWriter	27	11500	2-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	refWriter	28	11500	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refWriter	29	11500	4-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	refWriter	30	12000	4-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	refWriter	31	12500	6-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refSelf	1	0	-	profile	-	-	-	-	-	AppData unavailable
+seven	refSelf	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+seven	refSelf	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+seven	refSelf	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	refSelf	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	refSelf	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+seven	refSelf	7	0	-	prop-count	-	-	-	-	-	2850
+seven	refSelf	8	0	-	script	lua/platoon.lua	2390	-	-	-	PlatoonDisband unavailable
+seven	refSelf	9	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	refSelf	10	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	refSelf	11	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refSelf	12	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refSelf	13	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	refSelf	14	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	refSelf	15	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	3	Nil table index
+seven	refSelf	16	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	4	Nil table index
+seven	refSelf	17	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	5	Nil table index
+seven	refSelf	18	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+seven	refSelf	19	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refSelf	20	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	refSelf	21	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	6	Nil table index
+seven	refSelf	22	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	7	Nil table index
+seven	refSelf	23	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	refSelf	24	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refSelf	25	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1101	8	Nil table index
+seven	refSelf	26	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refSelf	27	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	refSelf	28	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refSelf	29	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	refSelf	30	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	refSelf	31	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refOnPlayer	1	0	-	profile	-	-	-	-	-	AppData unavailable
+seven	refOnPlayer	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+seven	refOnPlayer	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+seven	refOnPlayer	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	refOnPlayer	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	refOnPlayer	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+seven	refOnPlayer	7	0	-	prop-count	-	-	-	-	-	2850
+seven	refOnPlayer	8	0	-	script	lua/platoon.lua	2390	-	-	-	PlatoonDisband unavailable
+seven	refOnPlayer	9	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	refOnPlayer	10	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	refOnPlayer	11	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refOnPlayer	12	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refOnPlayer	13	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	refOnPlayer	14	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	refOnPlayer	15	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	3	Nil table index
+seven	refOnPlayer	16	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	4	Nil table index
+seven	refOnPlayer	17	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	5	Nil table index
+seven	refOnPlayer	18	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+seven	refOnPlayer	19	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refOnPlayer	20	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	refOnPlayer	21	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	6	Nil table index
+seven	refOnPlayer	22	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	7	Nil table index
+seven	refOnPlayer	23	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	refOnPlayer	24	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refOnPlayer	25	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1101	8	Nil table index
+seven	refOnPlayer	26	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refOnPlayer	27	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	refOnPlayer	28	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	refOnPlayer	29	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	refOnPlayer	30	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	refOnPlayer	31	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerOnRef	1	0	-	profile	-	-	-	-	-	AppData unavailable
+seven	playerOnRef	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+seven	playerOnRef	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+seven	playerOnRef	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	playerOnRef	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	playerOnRef	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+seven	playerOnRef	7	0	-	prop-count	-	-	-	-	-	2850
+seven	playerOnRef	8	0	-	script	lua/platoon.lua	2390	-	-	-	PlatoonDisband unavailable
+seven	playerOnRef	9	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	playerOnRef	10	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	playerOnRef	11	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerOnRef	12	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerOnRef	13	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	playerOnRef	14	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	playerOnRef	15	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	3	Nil table index
+seven	playerOnRef	16	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	4	Nil table index
+seven	playerOnRef	17	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	5	Nil table index
+seven	playerOnRef	18	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+seven	playerOnRef	19	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerOnRef	20	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	playerOnRef	21	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	6	Nil table index
+seven	playerOnRef	22	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	7	Nil table index
+seven	playerOnRef	23	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	playerOnRef	24	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerOnRef	25	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1101	8	Nil table index
+seven	playerOnRef	26	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerOnRef	27	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	playerOnRef	28	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerOnRef	29	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	playerOnRef	30	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	playerOnRef	31	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerWriter	1	0	-	profile	-	-	-	-	-	AppData unavailable
+seven	playerWriter	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+seven	playerWriter	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+seven	playerWriter	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	playerWriter	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	playerWriter	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+seven	playerWriter	7	0	-	prop-count	-	-	-	-	-	2850
+seven	playerWriter	8	1500	-	script	lua/platoon.lua	2390	-	-	-	PlatoonDisband unavailable
+seven	playerWriter	9	9000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	playerWriter	10	9000	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	playerWriter	11	9000	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerWriter	12	9500	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerWriter	13	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	playerWriter	14	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	playerWriter	15	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	3	Nil table index
+seven	playerWriter	16	9500	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	4	Nil table index
+seven	playerWriter	17	9500	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	5	Nil table index
+seven	playerWriter	18	10000	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+seven	playerWriter	19	10000	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerWriter	20	10500	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	playerWriter	21	11000	2-defeat	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	6	Nil table index
+seven	playerWriter	22	11000	2-defeat	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	7	Nil table index
+seven	playerWriter	23	11000	2-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	playerWriter	24	11000	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerWriter	25	11500	2-defeat	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1101	8	Nil table index
+seven	playerWriter	26	11500	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerWriter	27	11500	2-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	playerWriter	28	11500	2-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerWriter	29	11500	4-defeat	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	playerWriter	30	12000	4-defeat	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	playerWriter	31	12500	6-defeat	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerSelf	1	0	-	profile	-	-	-	-	-	AppData unavailable
+seven	playerSelf	2	0	-	profile	-	-	-	-	-	Installed.Prefs inaccessible
+seven	playerSelf	3	0	-	profile	-	-	-	-	-	Using empty initial preferences
+seven	playerSelf	4	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	playerSelf	5	0	-	profile	Blueprints.lua	-	-	-	-	No preferences for pregame data
+seven	playerSelf	6	0	-	initialization	lua/userinit.lua	9	SessionInit	-	-	GetPreference unavailable
+seven	playerSelf	7	0	-	prop-count	-	-	-	-	-	2850
+seven	playerSelf	8	0	-	script	lua/platoon.lua	2390	-	-	-	PlatoonDisband unavailable
+seven	playerSelf	9	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	playerSelf	10	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb4202	1	Nil table index
+seven	playerSelf	11	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerSelf	12	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerSelf	13	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	playerSelf	14	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	2	Nil table index
+seven	playerSelf	15	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	3	Nil table index
+seven	playerSelf	16	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	4	Nil table index
+seven	playerSelf	17	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb1201	5	Nil table index
+seven	playerSelf	18	0	-	script	lua/effectutilitiesuef.lua	115	-	-	-	Discarded game object
+seven	playerSelf	19	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerSelf	20	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	playerSelf	21	0	-	callback	lua/sim/units/structureunit.lua	785	OnAdjacentTo	ueb0201	6	Nil table index
+seven	playerSelf	22	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb0101	7	Nil table index
+seven	playerSelf	23	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	playerSelf	24	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerSelf	25	0	-	callback	lua/sim/units/structureunit.lua	824	OnNotAdjacentTo	ueb1101	8	Nil table index
+seven	playerSelf	26	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerSelf	27	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	playerSelf	28	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object
+seven	playerSelf	29	0	-	script	lua/platoon.lua	1555	-	-	-	GetLocationCoords unavailable
+seven	playerSelf	30	0	-	rating	-	-	-	-	-	Commander kill removed rating time requirement
+seven	playerSelf	31	0	-	script	lua/effectutilitiesuef.lua	60	-	-	-	Discarded game object

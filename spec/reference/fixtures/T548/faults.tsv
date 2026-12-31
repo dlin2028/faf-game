@@ -1,0 +1,163 @@
+case	run	warning_ordinal	stage	preceding_path_phase	last_writer_result	next_writer_result	category	operation	observed_failure
+eight	refWriter	23	active	11500	-	2-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refWriter	26	active	12000	-	2-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refWriter	28	active	12500	-	2-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refWriter	30	active	13000	2-defeat	8-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refWriter	31	active	13000	2-defeat	8-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+eight	refWriter	32	active	13500	2-defeat	8-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refWriter	33	active	14000	2-defeat	8-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refWriter	34	active	14000	2-defeat	8-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refWriter	35	active	14500	2-defeat	8-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refWriter	36	active	14500	2-defeat	8-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refWriter	38	active	15000	8-defeat	4-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+eight	refWriter	40	active	15000	4-defeat	6-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+eight	refWriter	41	active	15500	4-defeat	6-defeat	build-order	Ordered base template	BuildStructure received nil where a number was required
+eight	refWriter	43	active	16000	4-defeat	6-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refWriter	45	active	16000	4-defeat	6-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refWriter	49	active	16500	6-defeat	1-victory	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refSelf	23	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refSelf	26	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refSelf	28	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refSelf	30	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refSelf	31	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	refSelf	32	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refSelf	33	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refSelf	34	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refSelf	35	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refSelf	36	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refSelf	38	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	refSelf	40	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	refSelf	41	playback	0	-	-	build-order	Ordered base template	BuildStructure received nil where a number was required
+eight	refSelf	43	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refSelf	45	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refSelf	49	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	23	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	26	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	28	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	30	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	31	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	refOnPlayer	32	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	33	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	34	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	35	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	36	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	38	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	refOnPlayer	40	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	refOnPlayer	41	playback	0	-	-	build-order	Ordered base template	BuildStructure received nil where a number was required
+eight	refOnPlayer	43	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	45	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	refOnPlayer	49	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	23	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	26	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	28	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	30	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	31	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	playerOnRef	32	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	33	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	34	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	35	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	36	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	38	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	playerOnRef	40	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	playerOnRef	41	playback	0	-	-	build-order	Ordered base template	BuildStructure received nil where a number was required
+eight	playerOnRef	43	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	45	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerOnRef	49	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerWriter	23	active	11500	-	2-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerWriter	26	active	12000	-	2-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerWriter	28	active	12500	-	2-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerWriter	30	active	13000	2-defeat	8-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerWriter	31	active	13000	2-defeat	8-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+eight	playerWriter	32	active	13500	2-defeat	8-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerWriter	33	active	14000	2-defeat	8-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerWriter	34	active	14000	2-defeat	8-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerWriter	35	active	14500	2-defeat	8-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerWriter	36	active	14500	2-defeat	8-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerWriter	38	active	15000	8-defeat	4-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+eight	playerWriter	40	active	15000	4-defeat	6-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+eight	playerWriter	41	active	15500	4-defeat	6-defeat	build-order	Ordered base template	BuildStructure received nil where a number was required
+eight	playerWriter	43	active	16000	4-defeat	6-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerWriter	45	active	16000	4-defeat	6-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerWriter	49	active	16500	6-defeat	1-victory	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerSelf	23	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerSelf	26	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerSelf	28	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerSelf	30	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerSelf	31	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	playerSelf	32	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerSelf	33	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerSelf	34	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerSelf	35	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerSelf	36	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerSelf	38	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	playerSelf	40	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+eight	playerSelf	41	playback	0	-	-	build-order	Ordered base template	BuildStructure received nil where a number was required
+eight	playerSelf	43	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+eight	playerSelf	45	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+eight	playerSelf	49	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refWriter	8	active	1500	-	2-defeat	engineer-escort	Engineer escort release during firebase or expansion work	Guard platoon disband method unavailable
+seven	refWriter	11	active	9000	-	2-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refWriter	12	active	9500	-	2-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refWriter	18	active	10000	-	2-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+seven	refWriter	19	active	10000	-	2-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refWriter	23	active	11000	2-defeat	4-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+seven	refWriter	24	active	11000	2-defeat	4-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refWriter	26	active	11500	2-defeat	4-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refWriter	28	active	11500	2-defeat	4-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refWriter	29	active	11500	4-defeat	6-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+seven	refWriter	31	active	12500	6-defeat	1-victory	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refSelf	8	playback	0	-	-	engineer-escort	Engineer escort release during firebase or expansion work	Guard platoon disband method unavailable
+seven	refSelf	11	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refSelf	12	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refSelf	18	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+seven	refSelf	19	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refSelf	23	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+seven	refSelf	24	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refSelf	26	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refSelf	28	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refSelf	29	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+seven	refSelf	31	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refOnPlayer	8	playback	0	-	-	engineer-escort	Engineer escort release during firebase or expansion work	Guard platoon disband method unavailable
+seven	refOnPlayer	11	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refOnPlayer	12	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refOnPlayer	18	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+seven	refOnPlayer	19	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refOnPlayer	23	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+seven	refOnPlayer	24	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refOnPlayer	26	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refOnPlayer	28	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	refOnPlayer	29	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+seven	refOnPlayer	31	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerOnRef	8	playback	0	-	-	engineer-escort	Engineer escort release during firebase or expansion work	Guard platoon disband method unavailable
+seven	playerOnRef	11	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerOnRef	12	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerOnRef	18	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+seven	playerOnRef	19	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerOnRef	23	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+seven	playerOnRef	24	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerOnRef	26	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerOnRef	28	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerOnRef	29	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+seven	playerOnRef	31	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerWriter	8	active	1500	-	2-defeat	engineer-escort	Engineer escort release during firebase or expansion work	Guard platoon disband method unavailable
+seven	playerWriter	11	active	9000	-	2-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerWriter	12	active	9500	-	2-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerWriter	18	active	10000	-	2-defeat	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+seven	playerWriter	19	active	10000	-	2-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerWriter	23	active	11000	2-defeat	4-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+seven	playerWriter	24	active	11000	2-defeat	4-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerWriter	26	active	11500	2-defeat	4-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerWriter	28	active	11500	2-defeat	4-defeat	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerWriter	29	active	11500	4-defeat	6-defeat	base-distress	Base distress response	Engineer manager location method unavailable
+seven	playerWriter	31	active	12500	6-defeat	1-victory	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerSelf	8	playback	0	-	-	engineer-escort	Engineer escort release during firebase or expansion work	Guard platoon disband method unavailable
+seven	playerSelf	11	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerSelf	12	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerSelf	18	playback	0	-	-	construction-slice	UEF construction beam sweep	Discarded endpoint projectile at velocity reset
+seven	playerSelf	19	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerSelf	23	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+seven	playerSelf	24	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerSelf	26	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerSelf	28	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset
+seven	playerSelf	29	playback	0	-	-	base-distress	Base distress response	Engineer manager location method unavailable
+seven	playerSelf	31	playback	0	-	-	construction-default	UEF default construction beam	Discarded endpoint projectile at velocity reset

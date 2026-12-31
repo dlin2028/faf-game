@@ -5,8 +5,8 @@ import duel from '../spec/reference/scenario-duel.json' with { type: 'json' }
 import { table } from '../tools/differential/tables.mjs'
 import { diagnosePlayback } from '../tools/evidence.mjs'
 import { sha256 } from '../tools/files.mjs'
-import { fields, plateau, six } from '../tools/neroxis-field.mjs'
-import { libraryPin } from '../tools/neroxis-library.mjs'
+import { eight, plateau, six, threeFields } from '../tools/neroxis-field.mjs'
+import { eightPin, libraryPin } from '../tools/neroxis-library.mjs'
 import { neroxis112 } from '../tools/neroxis-player.mjs'
 import { rosterPlan } from '../tools/neroxis-rosters.mjs'
 import { checkCommands } from './helpers/neroxis-commands.mjs'
@@ -16,7 +16,7 @@ const json = name => JSON.parse(readFileSync(file(name + '.json')))
 const tableOf = name => table(file(name + '.tsv'))
 const manifest = { scenarios: [
   { id:duel.id, title:duel.title, slots:duel.starts.length, scenarioFile:duel.expected.scenarioFile },
-  ...fields
+  ...threeFields
 ] }
 const registry = tableOf('T02/registry')
 const registryHash = sha256(registry.map(r => r.ordinal + ' ' + r.identifier + '\r\n').join(''))
@@ -37,17 +37,19 @@ const projected = {
   sixseed: [541,13339,[724,205,759,400,669,249],[13353,13340],213,5807,19,[1,3,5],[]],
   five:    [541,19891,[1604,843,779,645,998],[19892,19892],304,5525,75,[1,3,5],[]],
   open:    [541,18275,[1018,1066],[18289,18289],295,4800,3,[1],[]],
+  seven:   [548,12583,[535,218,712,261,319,319,654],[12584,12584],192,6195,11,[1,3,5,7],[]],
+  eight:   [548,16899,[1186,241,779,435,652,522,1216,411],[16900,16900],246,6426,16,[1,3,5,7],[]],
 }
 
 function checkSources(rows, field) {
   const archive = role => providers.filter(p => p.role === role).map(p => [p.input,'/',p.sha256])
   const map = field === plateau ? ['vault',sha256(readFileSync(file('T525/files.tsv')))]
-    : ['generated',json('T538/generation').digest]
+    : ['generated',json(field === six ? 'T538/generation' : 'T547/generation').digest]
   const expected = []
   for (const role of ['server','reader']) for (const side of writers) {
     const data = side === 'reference'
       ? [...archive(side),[map[0],'/maps/' + field.id + '/',map[1]]]
-      : [['content','/',field === plateau ? neroxis112 : libraryPin]]
+      : [['content','/',field === plateau ? neroxis112 : field === six ? libraryPin : eightPin]]
     const runtime = ['runtime','/scfa/','5995767eb26f091264e6eb353a5e9cea90ea0042f0d010bcd0a884d0039a3c54']
     for (const [i,row] of [...archive('faf'),...data,runtime].entries())
       expected.push([side + '-' + role,i+1,...row])
@@ -105,8 +107,11 @@ function checkRoster(w, request, built, winners) {
 
 test('Neroxis rosters require a registered game and its full field descriptor', () => {
   assert.throws(() => rosterPlan(manifest,'constructor'),/Unknown Neroxis roster/)
-  assert.throws(() => rosterPlan({ scenarios:manifest.scenarios.slice(0,-1) },'six'))
-  assert.throws(() => rosterPlan({ scenarios:[...manifest.scenarios.slice(0,-1),{ ...six,slots:4 }] },'six'))
+  for (const [field,id] of [[six,'six'],[eight,'eight']]) {
+    const other = manifest.scenarios.filter(s => s !== field)
+    assert.throws(() => rosterPlan({ scenarios:other },id))
+    assert.throws(() => rosterPlan({ scenarios:[...other,{ ...field,slots:4 }] },id))
+  }
   assert.equal(rosterPlan(manifest,'norush').request.options.NoRushOption,'1')
   assert.equal(rosterPlan(manifest,'default').request.options.NoRushOption,'Off')
 })
@@ -115,7 +120,7 @@ for (const [id,[tag,end,built,advances,moved,offset,faults,winners,missing]] of 
   const prefix = 'T' + tag + '/'
   const game = json(prefix + id)
   const { reference,player,comparison:c } = game
-  const field = tag === 537 ? plateau : six
+  const field = tag === 537 ? plateau : tag === 548 ? eight : six
   const rows = name => tableOf(prefix + name)
   const each = name => rows(name).filter(r => r.case === id)
   const reports = rows(id + '-reports')
@@ -228,7 +233,8 @@ test('T537 keeps the shared script fault separate from missing source reports', 
 function checkRocks(tag,id) {
   const field = tableOf(tag+'/placement')
   assert.deepEqual(field.map(r => [+r.placements,+r.exact_blockers,+r.prop_types,r.field_sha256]),
-    Array(2).fill([1920,6,11,json('T538/generation').digest]))
+    Array(2).fill(tag === 'T548' ? [2850,16,12,json('T547/generation').digest]
+      : [1920,6,11,json('T538/generation').digest]))
   assert.equal(field[0].prop_section_sha256,field[1].prop_section_sha256)
   assert.equal(field[0].save_sha256,field[1].save_sha256)
   const blockers = tableOf(tag+'/blockers')
@@ -236,17 +242,109 @@ function checkRocks(tag,id) {
   for (const run of readers) {
     const select = r => (r.case === undefined || r.case === id) && r.run === run
     const models = blockers.filter(select)
-    assert.deepEqual(models.map(r => [r.prop,+r.placements,+r.definition_maps,+r.lod0_reads]),[
+    assert.deepEqual(models.map(r => [r.prop,+r.placements,+r.definition_maps,+r.lod0_reads]),tag === 'T548' ? [
+      ['/env/redrocks/props/rock03_prop.bp',8,2,1],
+      ['/env/redrocks/props/searock02_prop.bp',6,2,1],
+      ['/env/redrocks/props/boulder01_prop.bp',2,2,1]
+    ] : [
       ['/env/redrocks/props/rock03_prop.bp',4,2,1],
       ['/env/redrocks/props/searock02_prop.bp',2,2,1]
     ])
     for (const r of models) {
+      const side = paths[run][1] === 'player' ? 'library' : 'reference'
+      const provider = tag === 'T548'
+        ? tableOf('T547/blocker-roots').find(b => b.prop === r.prop && b.profile === side).source : 'env.nx2'
       const actual = operations.filter(select).filter(x => x.operation === 'read' &&
-        x.provider === 'env.nx2' && x.vpath === r.prop.replace('_prop.bp','_lod0.scm'))
+        x.provider === provider && x.vpath === r.prop.replace('_prop.bp','_lod0.scm'))
       assert.equal(actual.length,1)
     }
   }
 }
+
+function rows548(name,id,run) {
+  return tableOf('T548/'+name).filter(row => row.case === id && row.run === run)
+    .map(({run, ...row}) => row)
+}
+
+for (const [id,frames,records,posts,resources,keys,updates,warningCount] of [
+  ['eight',6226,12269,845,6760,857,32,49],
+  ['seven',2996,5587,699,4893,709,29,31],
+]) {
+  test('T548 '+id+' checks reclaim positions and resources in both playback directions', () => {
+    checkRocks('T548',id)
+    const [,,built] = projected[id]
+    const inputs = tableOf('T547/blocking')
+    const heights = tableOf('T548/blocker-heights')
+    const select = key => rows548(key,id,'refSelf')
+    assert.equal(inputs.length,16)
+    assert.deepEqual(heights.map(r => [r.ordinal,r.x,r.saved_y,r.z]),inputs.map(r => [r.ordinal,r.x,r.y,r.z]))
+    const timeline = select('blocker-reclaim')
+    assert.equal(timeline.length,updates)
+    const initial = timeline.filter(r => +r.beat === 0)
+    assert.equal(new Set(initial.map(r => r.entity)).size,16)
+    for (const p of inputs) {
+      const h = heights.find(r => r.ordinal === p.ordinal)
+      const history = timeline.filter(r => r.ordinal === p.ordinal)
+      const first = history[0]
+      assert.deepEqual([first.prop,+first.beat,first.x,first.y,first.z],
+        [p.prop,0,p.x,h.reclaim_y_0,p.z])
+      for (const r of history) {
+        assert.equal(r.entity,first.entity)
+        if (r.publication === 'absent') assert.deepEqual([r.mass,r.x,r.y,r.z],['-','-','-','-'])
+        else {
+          assert.equal(r.publication,'mass')
+          assert(+r.mass > 0)
+          assert.deepEqual([r.x,r.y,r.z],[first.x,first.y,first.z])
+        }
+      }
+    }
+    const [summary] = select('resource-checks')
+    assert.deepEqual([+summary.reclaim_frames,+summary.reclaim_records,+summary.initial_records,
+      +summary.score_publications,+summary.resource_rows,+summary.event_keys],
+      [frames,records,1540,posts,resources,keys])
+    assert.equal(resources,posts*built.length)
+    for (const name of ['reclaim_sha256','economy_sha256','key_order_sha256']) {
+      assert.match(summary[name],/^[a-f0-9]{64}$/)
+    }
+    for (const key of ['events','event-order','scores','blocker-reclaim','resources','resource-checks','ai','initial']) {
+      const ref = select(key)
+      assert(ref.length > 0)
+      for (const run of readers.slice(1)) assert.deepEqual(rows548(key,id,run),ref,key+' '+run)
+    }
+    const events = select('events')
+    assert.deepEqual(events.filter(r => /^(victory|defeat) /.test(r.event))
+      .map(r => ({army:+r.army,beat:+r.beat,result:r.event})),json('T548/'+id).readers.refSelf.sync.events)
+    assert.deepEqual(select('ai').map(r => [+r.army,+r.faction,+r.team,r.requested,r.creation_key]),
+      rosterPlan(manifest,id).request.players.map(p => [p.army,p.faction,p.team,p.personality,p.personality]))
+  })
+
+  test('T548 '+id+' keeps the shared warnings in their measured phases', () => {
+    const common = run => rows548('warnings',id,run).map(r => [r.kind,r.module,r.line,r.callback,r.unit,r.warning])
+    const reference = common('refWriter')
+    assert.equal(reference.length,warningCount)
+    for (const run of runs) {
+      assert.deepEqual(common(run),reference)
+      const faults = rows548('faults',id,run)
+      assert.equal(faults.length,projected[id][6])
+      for (const f of faults) assert.equal(reference[+f.warning_ordinal-1][0],'script')
+      assert.deepEqual(faults.map(r => r.category),rows548('faults',id,'refWriter').map(r => r.category))
+    }
+  })
+}
+
+test('T548 retains only a matching prefix for the interrupted reference playback', () => {
+  const a = json('T548/eight-interruption')
+  assert.equal(a.status,'interrupted')
+  assert.equal(a.role,'refSelf')
+  assert.deepEqual(a.source,json('T548/eight').reference.replay)
+  assert.equal(a.inputSHA256AfterStop,a.source.sha256)
+  assert.deepEqual([a.syncBytes,a.syncPrefixAgrees],[2449037,true])
+  for (const [stream,count,end,partial] of [['states',5635,5634,20],['checks',108,5350,15]]) {
+    const row = a[stream]
+    assert.deepEqual([row.completeRows,row.lastCompleteBeat,row.partialBytes,row.firstUnequalRow,row.partialPrefixAgrees],
+      [count,end,partial,null,true])
+  }
+})
 
 test('T539 checks the six blocking placements and the late writer callbacks', () => {
   checkRocks('T539','six')
