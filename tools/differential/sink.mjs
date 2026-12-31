@@ -110,6 +110,17 @@ export function waterScript(plan) {
   return plan.subject==='drop'?cargo(plan):scenario(plan)
 }
 
+function impactProbe(seed) {
+  const listener=`    unit.OnImpact=function(self,...)
+        if active then mark('impact',id,arg[1],self.GroundImpacted and 1 or 0) end
+        return impact(self,unpack(arg))
+    end
+`
+  const lookup='    local impact=unit.OnImpact\n'
+  if(seed!==508)return lookup+listener
+  return lookup+"    if type(impact)=='function' then\n"+listener.replace(/^ +/gm,'    $&')+"    end\n"
+}
+
 function scenario(plan) {
   const {unit,cap,probe,x=112,z=192,at=10,heading=0}=plan
   const aircraft=plan.subject==='aircraft'
@@ -151,12 +162,7 @@ local function run()
     local a,b,c=unit:GetPositionXYZ()
     mark('spawn',id,'${unit}',unit:GetCurrentLayer(),a,b,c,y,GetTerrainHeight(x,z))${aircraft?"\n    mark('completion',id,unit:GetFractionComplete())":''}${prelude}
     local active=false
-${probe?observation(plan):''}${probe&&aircraft?`    local impact=unit.OnImpact
-    unit.OnImpact=function(self,...)
-        if active then mark('impact',id,arg[1],self.GroundImpacted and 1 or 0) end
-        return impact(self,unpack(arg))
-    end
-`:''}
+${probe?observation(plan):''}${probe&&aircraft?impactProbe(plan.seed):''}
     while GetGameTick()<${cap-1} do
         if GetGameTick()==${at} then
             local i,j,k=unit:GetPositionXYZ()

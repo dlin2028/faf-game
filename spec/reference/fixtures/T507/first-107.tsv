@@ -1,0 +1,12 @@
+id	firstMarker	firstReadTick	firstSlot	helperMarker	helperTick	draw	unequalPositionMarkers	equalMarkers	prefixSlots	priorHelper	helper
+air-water-507-xea0002-0-p	14	11	4	32	18	8	4	27	0,4,2	random|8|GetRandomFloat|0.40000000596046448|1|0.64130294322967529	random|8|GetRandomInt|50|200|166
+air-water-507-xea0002-1-p	16	11	6	34	16	9	4	29	0,6,2	random|9|GetRandomFloat|0.40000000596046448|1|0.40343877673149109	random|9|GetRandomInt|50|200|129
+air-water-507-daa0206-0-p	14	11	1	49	40	14	8	40	0,1,2,0,0,2	random|14|GetRandomInt|50|200|163	random|14|GetRandomFloat|0.40000000596046448|1|0.93797111511230469
+air-water-507-daa0206-1-p	16	11	3	43	24	12	6	36	0,3,0,0,3	random|12|GetRandomInt|50|200|104	random|12|GetRandomFloat|0.40000000596046448|1|0.81401103734970093
+air-water-507-xsa0402-0-p	14	11	1	29	17	7	5	23	0,1,11	random|7|GetRandomInt|50|200|129	random|7|GetRandomFloat|0.40000000596046448|1|0.65346813201904297
+air-water-508-xea0002-2-p	18	11	10	26	11	6	3	22	0,10	random|6|GetRandomFloat|0.40000000596046448|1|0.91360747814178467	random|6|GetRandomInt|50|200|171
+air-water-508-xea0002-3-p	20	11	3	51	27	16	4	46	0,3,0,1,2	random|16|GetRandomFloat|0.40000000596046448|1|0.69771432876586914	random|16|GetRandomInt|50|200|90
+air-water-508-xea0002-4-p	22	11	13	31	11	8	4	26	0,13	random|8|GetRandomFloat|0.40000000596046448|1|0.54164445400238037	random|8|GetRandomInt|50|200|195
+air-water-508-xea0002-5-p	24	11	3	-	-	-	6	66	0,3,0,6,7,8	-	-
+air-water-508-xea0002-6-p	26	11	12	34	11	10	3	30	0,12	random|10|GetRandomFloat|0.40000000596046448|1|0.70906853675842285	random|10|GetRandomInt|50|200|152
+air-water-508-xea0002-7-p	28	11	6	47	17	15	5	41	0,6,15	random|15|GetRandomFloat|0.40000000596046448|1|0.99973177909851074	random|15|GetRandomInt|50|200|116

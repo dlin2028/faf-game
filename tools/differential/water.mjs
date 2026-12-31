@@ -56,6 +56,12 @@ const air421Parents=new Map([
   ['xsa0304',[-1,0,0,0,0,0]],
   ['ura0401',[-1,...Array(12).fill(0),1,2,3,4,5,6,7,8,9,10,11,12,...Array(8).fill(0),19,20,20,21,22,23,24,24]]
 ])
+const air507Parents=new Map([
+  ['xea3204',[-1,0,0,0,2,1,3,4]],
+  ['xea0002',[-1,0,1,1,1,1,1,1,1,1,2,7,9,10,12,3,4,11]],
+  ['daa0206',[-1,0,1,1]],
+  ['xsa0402',[-1,0,0,0,0,0,0,0,0,0,0,1]]
+])
 function variations(unit,first,last,seed=421) {
   return Array.from({length:last-first+1},(_,i)=>i+first).flatMap(prelude=>[false,true].map(probe=>({
     id:'air-water-'+seed+'-'+unit+'-'+prelude+'-'+(probe?'p':'a'),kind:'sink',subject:'aircraft',
@@ -63,6 +69,10 @@ function variations(unit,first,last,seed=421) {
   })))
 }
 export const airWaterFamilies={
+  airShellSearch:variations('xea0002',6,scoutLimit,508),
+  airShells:variations('xea0002',2,5,508),
+  airGuard:variations('xea3204',0,1,508),
+  airLosses:[...air507Parents.keys()].flatMap(unit=>variations(unit,0,1,507)),
   trailPilot:variations('ura0302',0,1,437),trailTimers:variations('ura0302',2,16,437),
   airWaterPilot:airCases[0],airWaterScouts:airCases.slice(1).flat(),
   impactPilot:[...air421Parents.keys()].flatMap(unit=>variations(unit,0,1)),
@@ -83,13 +93,14 @@ export function water(options) {
   if(subject==='aircraft'){
     const legacy=seed===407 && unit==='xsa0303'
     const trail=seed===437 && unit==='ura0302'
-    assert(field==='beach' && (legacy || trail || seed===421 && air421Parents.has(unit)))
+    const expected=seed===421?air421Parents.get(unit):(seed===507||seed===508)?air507Parents.get(unit):null
+    assert(field==='beach' && (legacy || trail || expected))
     if(!legacy)assert.equal(id,'air-water-'+seed+'-'+unit+'-'+prelude+'-'+(probe?'p':'a'))
     assert(Number.isInteger(prelude)&&prelude>=0&&prelude<=(legacy?aircraftLimit:scoutLimit))
     assert.equal(typeof probe,'boolean')
     const plan={kind:'sink',water:true,subject,unit,seed,field,probe,prelude,parents:parents(unit),
       cap:450,at:5,x:128,y:12.5,z:192,heading:0}
-    assert.deepEqual(plan.parents,legacy ? [-1,0,0,0,0,0,0] : trail ? [-1,0,0,0,0] : air421Parents.get(unit))
+    assert.deepEqual(plan.parents,legacy ? [-1,0,0,0,0,0,0] : trail ? [-1,0,0,0,0] : expected)
     return {plan,script:waterScript(plan)}
   }
   assert(eligible.has(unit),'unsupported water actor')
@@ -120,7 +131,17 @@ const windows=table('reference/fixtures/T374/windows')
 export const waterFamilies=Object.fromEntries([370,371,373].map(n=>[
   'water'+n,windows.filter(r=>+r.window===n).flatMap(r=>pair(r.unit,3840,r.field)),
 ]))
-Object.assign(waterFamilies,cargoFamilies)
+function navalLosses(...counts) {
+  return counts.flatMap(prelude=>['ues0302','urs0303','urs0201','xss0302'].flatMap(unit=>
+    pair(unit,395).map(r=>({
+      ...r,prelude,id:'water503-395-'+prelude+'-'+unit+'-'+(r.probe?'p':'a')
+    }))))
+}
+
+Object.assign(waterFamilies,cargoFamilies,{
+  navalLosses:navalLosses(4,5),
+  navalLossesMore:navalLosses(6,7)
+})
 
 export function planWater(audit,pin,seed,{offset=0,batches=6}={}) {
   checkSeed(seed)
