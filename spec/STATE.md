@@ -9,17 +9,17 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-117](reproduction/sim-117.md) corrects carrier actions on
-UEA0104 and URA0104 and the left engine and exhaust on XEA3204.
-All [1,862 recordings in T591](reference/fixtures/T591/README.md)
-match states, checks, views, entries and events through their
-limits. The four recovered sequences are probe observations.
-The [beat-276 sinking fix](reference/fixtures/T545/README.md)
-still holds. Eleven stored reports are absent. Twenty-three
-recordings pass every strict check. Both [strict improvements](reference/fixtures/T591/tail-repeat.tsv)
-disappear on repeat. A later URL0402 trial finds a target
-position difference at 656 outside this set. XRL0302 retains
-the shared activation fault in a separate diagnostic.
+[Sim-118](reproduction/sim-118.md) corrects the URL0402 activation
+and target path and the UAL0205 contact points. All [1,874 recordings
+in T598](reference/fixtures/T598/README.md) match states, checks,
+views, entries and events through their limits. Two runs recover
+the projectile discrepancy between checks 650 and 700 and five
+recover ordered observations. The [carrier fixes](reference/fixtures/T591/README.md)
+and [beat-276 sinking fix](reference/fixtures/T545/README.md) still
+hold. Eleven stored reports are absent. Twenty-three recordings
+pass every strict check. Four of the six [changed strict outcomes](reference/fixtures/T598/tail-repeat.tsv)
+repeat. All changes occur after the comparison limits. XRL0302 retains
+a shared activation fault in a separate diagnostic.
 [Earlier AI checks](reference/fixtures/T520/README.md) remain available.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted

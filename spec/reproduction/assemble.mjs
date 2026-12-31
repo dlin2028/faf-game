@@ -275,6 +275,7 @@ const d11Sizes = new Map([
   ['sim-115', 2692277889],
   ['sim-116', 2692280161],
   ['sim-117', 2692289769],
+  ['sim-118', 2692297133],
 ])
 
 export function expectedProviderBytes(edition) {
@@ -495,7 +496,7 @@ async function plan(root, options) {
     '/units/url0101/url0101_aagro.sca',
     '/units/xrc1101/xrc1101_afloat.sca',
   ]
-  const count = land ? 71 : Number(edition.slice(4)) >= 95 ? 69 : Number(edition.slice(4)) >= 94 ? 68 : Number(edition.slice(4)) >= 93 ? 66 : Number(edition.slice(4)) >= 92 ? 60 : Number(edition.slice(4)) >= 87 ? 59 : Number(edition.slice(4)) >= 85 ? 51 : Number(edition.slice(4)) >= 84 ? 50 : Number(edition.slice(4)) >= 83 ? 47 : Number(edition.slice(4)) >= 81 ? 45 : Number(edition.slice(4)) >= 80 ? 43 : Number(edition.slice(4)) >= 77 ? 38 : artillery ? 31 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92','sim-93','sim-94','sim-95','sim-96','sim-97','sim-98','sim-99','sim-100','sim-101','sim-102','sim-103','sim-104','sim-105','sim-106','sim-107','sim-108','sim-109','sim-110','sim-111','sim-112','sim-113','sim-114','sim-115','sim-116','sim-117'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
+  const count = land ? 71 : Number(edition.slice(4)) >= 95 ? 69 : Number(edition.slice(4)) >= 94 ? 68 : Number(edition.slice(4)) >= 93 ? 66 : Number(edition.slice(4)) >= 92 ? 60 : Number(edition.slice(4)) >= 87 ? 59 : Number(edition.slice(4)) >= 85 ? 51 : Number(edition.slice(4)) >= 84 ? 50 : Number(edition.slice(4)) >= 83 ? 47 : Number(edition.slice(4)) >= 81 ? 45 : Number(edition.slice(4)) >= 80 ? 43 : Number(edition.slice(4)) >= 77 ? 38 : artillery ? 31 : ['sim-56','sim-57','sim-58','sim-59','sim-60','sim-61','sim-62','sim-63','sim-64','sim-65','sim-66','sim-67','sim-68','sim-69','sim-70','sim-71','sim-72','sim-73','sim-74','sim-75','sim-76','sim-77','sim-78','sim-79','sim-80','sim-81','sim-82','sim-83','sim-84','sim-85','sim-86','sim-87','sim-88','sim-89','sim-90','sim-91','sim-92','sim-93','sim-94','sim-95','sim-96','sim-97','sim-98','sim-99','sim-100','sim-101','sim-102','sim-103','sim-104','sim-105','sim-106','sim-107','sim-108','sim-109','sim-110','sim-111','sim-112','sim-113','sim-114','sim-115','sim-116','sim-117','sim-118'].includes(edition) ? 30 : edition === 'sim-55' ? 13 : edition === 'sim-54' ? 5 : ['sim-50','sim-51','sim-52','sim-53'].includes(edition) ? 4 : ['sim-45','sim-46','sim-47','sim-48','sim-49'].includes(edition) ? 3 : Number(edition === 'sim-43' || edition === 'sim-44')
   assert.equal(clips.length, 266 + count)
   const paths = new Set(clips.map(line => JSON.parse(line).path))
   for (const [index, path] of extra.entries()) assert.equal(paths.has(path), index < count, path)

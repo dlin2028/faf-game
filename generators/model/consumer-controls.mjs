@@ -26,6 +26,13 @@ export function deathAndTargetInputs(table) {
   return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
 }
 
+// T594. Both aim points move during the opening, even with the chassis at rest.
+export function activationTargetInputs(table) {
+  const expected=new Map([['265',[27,33]]])
+  const plan=measuredEventPaths(table,['T597/265-'],new Map(),expected,{ordered:true})
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 // T584. The URA0104 landing and held opening share a numeric joint.
 export function carrierTimerInputs(table) {
   const files=['T584/uea0104-120-timer-','T584/ura0104-191-timer-','T584/ura0104-192-timer-']

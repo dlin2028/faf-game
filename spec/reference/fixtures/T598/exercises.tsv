@@ -1,0 +1,128 @@
+id	unit	mechanic	stage	scope	rows	state
+hover-593-ual0205-0-a	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-0-a	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-0-p	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-0-p	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-0-p	ual0205	sinking	stage	StartSinking entry	1	matched
+hover-593-ual0205-0-p	ual0205	death-effects	stage	SinkDestructionEffects entry	1	matched
+hover-593-ual0205-0-p	ual0205	sinking	stage	CreateWreckage entry	1	matched
+hover-593-ual0205-0-p	ual0205	death-effects	offset	actor offset triples	4	matched
+hover-593-ual0205-0-p	ual0205	sinking	projectile	creation at slots 0	1	matched
+hover-593-ual0205-0-p	ual0205	attachment	read	numeric GetPosition slot 9	1	matched
+hover-593-ual0205-0-p	ual0205	attachment	read	numeric GetPosition slot 8	1	matched
+hover-593-ual0205-0-p	ual0205	attachment	read	numeric GetPosition slot 0	2	matched
+hover-593-ual0205-0-p	ual0205	attachment	read	numeric GetPosition slot 15	1	matched
+hover-593-ual0205-0-p	ual0205	attachment	point	diagnostic chain slot 0	5	matched
+hover-593-ual0205-0-p	ual0205	attachment	point	diagnostic chain slot 1	1	matched
+hover-593-ual0205-0-p	ual0205	attachment	point	diagnostic chain slot 5	1	matched
+hover-593-ual0205-0-p	ual0205	attachment	point	diagnostic chain slot 9	1	matched
+hover-593-ual0205-0-p	ual0205	attachment	point	diagnostic chain slot 2	2	matched
+hover-593-ual0205-0-p	ual0205	attachment	point	diagnostic chain slot 8	2	matched
+hover-593-ual0205-0-p	ual0205	attachment	point	diagnostic chain slot 10	1	matched
+hover-593-ual0205-0-p	ual0205	attachment	point	diagnostic chain slot 15	1	matched
+hover-593-ual0205-1-a	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-1-a	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-1-p	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-1-p	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-1-p	ual0205	sinking	stage	StartSinking entry	1	matched
+hover-593-ual0205-1-p	ual0205	death-effects	stage	SinkDestructionEffects entry	1	matched
+hover-593-ual0205-1-p	ual0205	sinking	stage	CreateWreckage entry	1	matched
+hover-593-ual0205-1-p	ual0205	death-effects	offset	actor offset triples	4	matched
+hover-593-ual0205-1-p	ual0205	sinking	projectile	creation at slots 0	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	read	numeric GetPosition slot 16	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	read	numeric GetPosition slot 7	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	read	numeric GetPosition slot 0	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	read	numeric GetPosition slot 9	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	read	numeric GetPosition slot 15	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 0	5	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 2	3	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 8	2	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 10	2	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 16	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 7	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 1	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 5	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 9	1	matched
+hover-593-ual0205-1-p	ual0205	attachment	point	diagnostic chain slot 15	1	matched
+hover-593-ual0205-2-a	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-2-a	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-2-p	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-2-p	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-2-p	ual0205	sinking	stage	StartSinking entry	1	matched
+hover-593-ual0205-2-p	ual0205	death-effects	stage	SinkDestructionEffects entry	1	matched
+hover-593-ual0205-2-p	ual0205	sinking	stage	CreateWreckage entry	1	matched
+hover-593-ual0205-2-p	ual0205	death-effects	offset	actor offset triples	4	matched
+hover-593-ual0205-2-p	ual0205	sinking	projectile	creation at slots 0	1	matched
+hover-593-ual0205-2-p	ual0205	attachment	read	numeric GetPosition slot 2	2	matched
+hover-593-ual0205-2-p	ual0205	attachment	read	numeric GetPosition slot 0	2	matched
+hover-593-ual0205-2-p	ual0205	attachment	read	numeric GetPosition slot 16	1	matched
+hover-593-ual0205-2-p	ual0205	attachment	point	diagnostic chain slot 0	5	matched
+hover-593-ual0205-2-p	ual0205	attachment	point	diagnostic chain slot 2	3	matched
+hover-593-ual0205-2-p	ual0205	attachment	point	diagnostic chain slot 8	1	matched
+hover-593-ual0205-2-p	ual0205	attachment	point	diagnostic chain slot 10	1	matched
+hover-593-ual0205-2-p	ual0205	attachment	point	diagnostic chain slot 16	1	matched
+hover-593-ual0205-3-a	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-3-a	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-3-p	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-3-p	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-3-p	ual0205	sinking	stage	StartSinking entry	1	matched
+hover-593-ual0205-3-p	ual0205	death-effects	stage	SinkDestructionEffects entry	1	matched
+hover-593-ual0205-3-p	ual0205	sinking	stage	CreateWreckage entry	1	matched
+hover-593-ual0205-3-p	ual0205	death-effects	offset	actor offset triples	4	matched
+hover-593-ual0205-3-p	ual0205	sinking	projectile	creation at slots 0	1	matched
+hover-593-ual0205-3-p	ual0205	attachment	read	numeric GetPosition slot 8	2	matched
+hover-593-ual0205-3-p	ual0205	attachment	read	numeric GetPosition slot 0	2	matched
+hover-593-ual0205-3-p	ual0205	attachment	read	numeric GetPosition slot 12	1	matched
+hover-593-ual0205-3-p	ual0205	attachment	point	diagnostic chain slot 0	5	matched
+hover-593-ual0205-3-p	ual0205	attachment	point	diagnostic chain slot 2	2	matched
+hover-593-ual0205-3-p	ual0205	attachment	point	diagnostic chain slot 8	2	matched
+hover-593-ual0205-3-p	ual0205	attachment	point	diagnostic chain slot 1	1	matched
+hover-593-ual0205-3-p	ual0205	attachment	point	diagnostic chain slot 5	1	matched
+hover-593-ual0205-3-p	ual0205	attachment	point	diagnostic chain slot 9	1	matched
+hover-593-ual0205-3-p	ual0205	attachment	point	diagnostic chain slot 12	1	matched
+hover-593-ual0205-4-a	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-4-a	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-4-p	ual0205	naval	kill	layer and position at kill	1	matched
+hover-593-ual0205-4-p	ual0205	destruction	gone	first removal observation	1	matched
+hover-593-ual0205-4-p	ual0205	sinking	stage	StartSinking entry	1	matched
+hover-593-ual0205-4-p	ual0205	death-effects	stage	SinkDestructionEffects entry	1	matched
+hover-593-ual0205-4-p	ual0205	sinking	stage	CreateWreckage entry	1	matched
+hover-593-ual0205-4-p	ual0205	death-effects	offset	actor offset triples	4	matched
+hover-593-ual0205-4-p	ual0205	sinking	projectile	creation at slots 0	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	read	numeric GetPosition slot 15	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	read	numeric GetPosition slot 0	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	read	numeric GetPosition slot 1	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	read	numeric GetPosition slot 13	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	read	numeric GetPosition slot 8	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	point	diagnostic chain slot 0	5	matched
+hover-593-ual0205-4-p	ual0205	attachment	point	diagnostic chain slot 2	2	matched
+hover-593-ual0205-4-p	ual0205	attachment	point	diagnostic chain slot 8	2	matched
+hover-593-ual0205-4-p	ual0205	attachment	point	diagnostic chain slot 10	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	point	diagnostic chain slot 15	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	point	diagnostic chain slot 1	2	matched
+hover-593-ual0205-4-p	ual0205	attachment	point	diagnostic chain slot 5	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	point	diagnostic chain slot 9	1	matched
+hover-593-ual0205-4-p	ual0205	attachment	point	diagnostic chain slot 13	1	matched
+plant-594-locks-a	url0301	construction	progress	assisted construction through observed progress	686	matched
+plant-594-locks-a	url0301	economy	supply	pre-grant mass and energy	69	matched
+plant-594-locks-a	uel0101	destruction	census	local reclaimable counts after commanded death	129	matched
+plant-594-locks-a	uel0201	stimulus	attack	ordinary entity orders after completion	18	matched
+plant-594-locks-p	url0301	construction	progress	assisted construction through observed progress	686	matched
+plant-594-locks-p	url0301	economy	supply	pre-grant mass and energy	69	matched
+plant-594-locks-p	uel0101	destruction	census	local reclaimable counts after commanded death	129	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 0	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 10	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 3	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 2	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 5	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 8	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 27	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 29	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 26	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 28	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 33	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 31	191	matched
+plant-594-locks-p	url0402	attachment	point	post-build slot 1	191	matched
+plant-594-locks-p	uel0201	stimulus	attack	ordinary entity orders after completion	18	matched
+plant-594-locks-p	uel0201	targeting	lock	observed weapon targets during activation	1330	matched
+plant-594-locks-p	uel0201	weapons	birth	returned projectile pose and target position	124	matched

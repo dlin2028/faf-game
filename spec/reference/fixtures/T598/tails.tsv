@@ -1,0 +1,7 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T591	crash405-uaa0310-3-p	regressed	7e968ef5113a09b04015847a6064efef6490a49563499708340a0e8f81677954	100	views	21	23	2	122	presence
+T591	crash405-uaa0310-3-p	regressed	7e968ef5113a09b04015847a6064efef6490a49563499708340a0e8f81677954	100	entries	96	104	8	122	presence
+T591	fire-one-uel0106-486ff87ecd11-a	regressed	3d9eba904ed54ac5b136ab601d9744dfe2aac4c5ecf35b356e403f5840c83f87	200	views	11	12	1	212	presence
+T591	fire-one-uel0106-486ff87ecd11-a	regressed	3d9eba904ed54ac5b136ab601d9744dfe2aac4c5ecf35b356e403f5840c83f87	200	entries	140	151	11	212	presence
+T591	water395-395-4-ues0202-p	regressed	27d69adcbfba96b63fd8a738801acdb9d984940a258149241c1fe6ed140a6151	450	views	17	22	5	468	presence
+T591	water395-395-4-ues0202-p	regressed	27d69adcbfba96b63fd8a738801acdb9d984940a258149241c1fe6ed140a6151	450	entries	45	55	10	468	presence

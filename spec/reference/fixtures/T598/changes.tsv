@@ -1,0 +1,13 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T591	crash405-uaa0310-3-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T591	fire-one-uel0106-486ff87ecd11-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T591	fire-air-390-5-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T591	water395-395-4-ues0202-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T591	fire-coast-west-xsb2205-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T591	cargo-422-ual0111-2-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T595	hover-593-ual0205-0-p	matched	recovered	different	0	0	2	1	-	-	-	29	read	x	0	0	0	0	-	-	-	-	-	-
+T595	hover-593-ual0205-1-p	matched	recovered	different	0	0	4	2	-	-	-	19	read	x	0	0	0	0	-	-	-	-	-	-
+T595	hover-593-ual0205-3-p	matched	recovered	different	0	0	2	1	-	-	-	42	read	x	0	0	0	0	-	-	-	-	-	-
+T595	hover-593-ual0205-4-p	matched	recovered	different	0	0	2	1	-	-	-	11	read	x	0	0	0	0	-	-	-	-	-	-
+T597	plant-594-locks-a	recovered	matched	different	4	0	0	0	656	state	digest	-	-	-	0	0	0	0	-	-	-	-	-	-
+T597	plant-594-locks-p	recovered	recovered	different	4	0	38	31	656	state	digest	642	point	forwardX	0	0	0	0	-	-	-	-	-	-

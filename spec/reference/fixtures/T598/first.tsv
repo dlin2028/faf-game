@@ -1,0 +1,6 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T595	hover-593-ual0205-0-p	prior	29	read	31	x	1	ual0205	15	2	1
+T595	hover-593-ual0205-1-p	prior	19	read	20	x	1	ual0205	7	4	2
+T595	hover-593-ual0205-3-p	prior	42	read	40	x	1	ual0205	12	2	1
+T595	hover-593-ual0205-4-p	prior	11	read	12	x	1	ual0205	15	2	1
+T597	plant-594-locks-p	prior	642	point	1483	forwardX	9	url0402	27	38	31
