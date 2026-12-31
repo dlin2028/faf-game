@@ -2,7 +2,7 @@
 // binds under the measured gameplay transforms.
 import { frame } from './frames.mjs'
 import { civicMount } from './rig.mjs'
-import { hasLandRoots, hasUpgradeControls } from '../../spec/inventory/edition.mjs'
+import { hasLandRoots, hasUpgradeControls, hasResourceControls } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
 // T454. The shared clip belongs to UAB2204. Its named emitter paths
@@ -264,7 +264,84 @@ function extractorModel(record,table,edition) {
 }
 
 let land
+// T491–492. The two registered actions use the existing numeric layout.
+const resources=new Map([
+  ['uab1102',28],['ueb1102',6],['urb1102',5],['xsb1102',10],
+  ['uab1105',3],['uab1106',2],['xsb1105',4],['xsb1106',5]
+])
+const fixtures=new URL('../../spec/reference/fixtures/',import.meta.url)
+export function resourceInputs(table) {
+  const values=table('T491/plants',fixtures)
+  const local=Map.groupBy(table('controls'),r=>r.key)
+  const roster=new Map(table('roster').map(r=>[r.id,r]))
+  const actions=new Map(table('actions').map(r=>[r.group,r]))
+  const sources=new Map()
+  const bindings=[]
+  for (const [id,group] of [['uab1102','48'],['xsb1102','367']]) {
+    const action=actions.get(group)
+    const rows=values.filter(r=>r.id===id)
+    if (action?.id!==id || rows.length!==resources.get(id)) throw Error('Missing hydro action '+id)
+    sources.set(action.clip,group)
+    for (const [slot,r] of rows.entries()) {
+      const point=local.get(id)[slot]
+      const name=point.selector==='-' ? (slot?'Lug'+slot:id.toUpperCase()) : point.selector
+      if (r.clip!==action.clip || r.group!==group || r.frames!==action.frames ||
+          r.secondsBits!==action.secondsBits || r.scaleBits!==roster.get(id).scaleBits ||
+          +r.slot!==slot || r.parent!==point.parent || r.binding!==name)
+        throw Error('Unexpected hydro track '+id+' at '+slot)
+      bindings.push({clip:r.clip,slot:r.slot,name,sha256:r.sha256})
+    }
+  }
+  if (values.length!==bindings.length) throw Error('Unused hydro samples')
+  return {bindings,values,sources,anchors:[],reads:new Set(sources.keys()),additions:new Set()}
+}
+
+function resourceModel(record,table,edition) {
+  const {design,path}=record
+  const {id}=design
+  const actor=table('roster').find(r=>r.id===id)
+  const points=table('controls').filter(r=>r.key===id)
+  const bones=design.bones.slice()
+  if (!design.linked || design.structureBase || path!==design.path || actor?.model!==path ||
+      actor.provider!=='units.scd' || +actor.count!==resources.get(id) ||
+      bones.length!==points.length || points.length!==+actor.count)
+    throw Error('Unexpected production model '+path)
+  for (const [i,point] of points.entries()) {
+    const joint=bones[i],parent=+point.parent
+    if (joint.i!==i || +point.slot!==i || parent>=i || parent<(i?0:-1) ||
+        joint.parent!==(i?0:-1) || !joint.restRotation || joint.pitch || joint.aft ||
+        (point.selector!=='-' && point.selector!==joint.name))
+      throw Error('Unexpected production slot '+id+' at '+i)
+    const {local,rotation}=localPose(point)
+    if (i===0) {
+      if (!local.every((v,k)=>Object.is(v,joint.local[k])) ||
+          !rotation.every((v,k)=>Object.is(v,joint.rotation[k]))) throw Error('Changed production root '+id)
+    } else bones[i]={...joint,parent,local,rotation,...frame(bones[parent],local,rotation)}
+  }
+  return {...record,design:{...design,bones,edition,structureBase:design,artwork:design.artwork??design}}
+}
+
+// T495. The shield itself attaches at -1. The work emitter uses the torso leaf.
+function backUpgrade(record,table,edition) {
+  const {design,path}=record
+  const actor=table('roster').find(r=>r.id===design.id)
+  const point=table('controls').find(r=>r.key===design.id && r.slot==='7')
+  const bones=design.bones.slice(),joint=bones[7]
+  if (!design.linked || design.structureBase || path!==design.path || actor?.model!==path ||
+      actor.scaleBits!=='3c9374bc' || bones.length!==24 || joint.name!=='Back_Upgrade' ||
+      joint.parent!==1 || bones[1].parent!==0 || bones.some(b=>b.parent===7) ||
+      point?.selector!==joint.name || point.parent!=='1' || !joint.restRotation)
+    throw Error('Unexpected Aeon commander back control')
+  const {local,rotation}=localPose(point)
+  bones[7]={...joint,local,rotation,...frame(bones[1],local,rotation)}
+  return {...record,design:{...design,bones,edition,structureBase:design,artwork:design.artwork??design}}
+}
+
 export function structureModel(record,table,edition) {
+  if (record.lod===0 && hasResourceControls(edition) && record.design?.id==='ual0001')
+    return backUpgrade(record,table,edition)
+  if (record.lod===0 && hasResourceControls(edition) && resources.has(record.design?.id))
+    return resourceModel(record,table,edition)
   if (hasLandRoots(edition)) {
     land??=landRoots(table)
     const point=land.get(record.path)

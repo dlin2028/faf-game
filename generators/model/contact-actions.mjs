@@ -1,11 +1,11 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
-import { aimModel, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
+import { aimModel, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
 import { transferInputs, transferRoot } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -199,6 +199,7 @@ const deathAndTargetControls=measuredControls(deathAndTargetInputs)
 const landActions=measuredControls(landActionInputs)
 const yardActions=measuredControls(yardInputs)
 const upgradeActions=measuredControls(upgradeInputs)
+const resourceActions=measuredControls(resourceInputs)
 
 export function transferModel(record,edition) {
   if (!hasTransferControls(edition)) return record
@@ -480,6 +481,7 @@ export function movementAction(record,edition) {
   }
   if (hasYardControls(edition)) updated=apply(updated,yardActions())
   if (hasUpgradeControls(edition)) updated=apply(updated,upgradeActions())
+  if (hasResourceControls(edition)) updated=apply(updated,resourceActions())
   return hasSharedTakeoffFix(edition) && record.path==='/units/uea0104/uea0104_atakeoff01.sca'
     ? bindTakeoff(updated) : updated
 }

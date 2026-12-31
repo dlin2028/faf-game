@@ -1,3 +1,5 @@
+import { hasResourceControls } from '../../spec/inventory/edition.mjs'
+
 const d = 2 ** -24
 const local = (scale,x,y,z) => [x,y,z].map(v=>Math.fround(v/scale))
 const pitch = (w,x) => [Math.fround(w),Math.fround(x),0,0]
@@ -95,7 +97,13 @@ function rails(bones) {
 }
 
 const layouts = new Map([
-  ['uea0001',bones=>{
+  ['uea0001',(bones,edition)=>{
+    if (hasResourceControls(edition)) {
+      const child=bones[1]
+      if (bones.length!==2 || child.parent!==0 || child.name!=='Lug1' || child.rotation)
+        throw Error('Unexpected external factory helper')
+      child.local=[0,0,0]
+    }
     bones[0].rotation = pitch(1-d,Math.SQRT2*d)
     for (const b of bones) bind(bones,b)
   }],
@@ -116,10 +124,10 @@ const layouts = new Map([
   }],
 ])
 
-export function launchControls(design) {
+export function launchControls(design,edition) {
   const layout = layouts.get(design.id)
   if (!layout) return design
   const bones = design.bones.map(b=>({...b}))
-  layout(bones)
+  layout(bones,edition)
   return {...design,bones}
 }

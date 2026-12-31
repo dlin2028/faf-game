@@ -7,15 +7,16 @@ reading order in GOAL.md and use the relevant domain references. The [README tab
 is the public release summary. Update that one table when a result
 changes what players can do.
 
-## 30 December · Installed compatibility
+## 31 December · Installed compatibility
 
-[Sim-105](reproduction/sim-105.md) restores all 21,304 unequal point
-readings in three upgrade cases. The [1,596 systematic recordings](reference/fixtures/T488/README.md)
-agree through their live intervals on states, computed checks,
-ordered entries and events. Seven scheduled source reports are
-missing. Twenty-four recordings match through both reader tails.
-The [two-way local exchange](reference/fixtures/T482/README.md) on
-sim-103 used one engine and an independent field.
+[Sim-106](reproduction/sim-106.md) restores 21,040 unequal markers
+on factory, economy and shield trials. All [1,652 recordings](reference/fixtures/T493/README.md)
+match live states, computed checks, ordered entries and observations.
+Seven stored reports are missing and 27 recordings pass the full
+comparison through the reader tails. Separate cargo losses first
+diverge at beats 273 and 274 on this edition. The earlier
+[two-way exchange](reference/fixtures/T482/README.md) used sim-103 on
+an independent field.
 The default stays at sim-32. Independent
 [stock fields](reference/fixtures/T353/findings.md), service play
 and ordinary replay exchange remain open.

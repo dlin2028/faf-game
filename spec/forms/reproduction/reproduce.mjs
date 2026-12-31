@@ -1263,6 +1263,11 @@ landEnds.get('xsc1901').splice(11,7,...[3,4,5,6,7,1,2].map(n=>'FX_0'+n))
 const landProps = new Set(['uef_condo01','uef_power01','uef_warehouse01'])
 
 // T486. Keep the existing flat layouts available to the earlier editions.
+const hydroLayout=new Map([
+  ['uab1102',[[-1,0,0,0,0,0,0,0,0,0,0,0,0,0,13,13,13,13,13,14,15,16,17,18,19,24,24,24],
+    Array.from({length:28},(_,i)=>i===0?'UAB1102':i===14?'Extension02':'Lug'+i)]]
+])
+
 const extractorLayouts=new Map([
   ['uab1302',[-1,0,0,0,0,0,0,1,1,1,1]],
   ['ueb1302',[-1,0,1,1,1,1,4,4,5,5,6,8]],
@@ -1278,7 +1283,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     : root === 'DAL311' ? 'dal0310' : root === 'xsb4202' ? 'xsb4201' : root.toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
-  const measuredLayout = [productionLayouts,navalLayouts,extractorLayouts].map(rows=>rows.get(id)).find(row=>
+  const measuredLayout = [productionLayouts,navalLayouts,extractorLayouts,hydroLayout].map(rows=>rows.get(id)).find(row=>
     row && row[0].length===joints.length &&
     row[0].every((parent,i)=>parent===joints[i][1] && row[1][i]===joints[i][0]))
   const prior = waterParents.get(id)

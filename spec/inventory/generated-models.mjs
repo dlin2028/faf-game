@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasUpgradeControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasUpgradeControls, hasResourceControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -137,6 +137,12 @@ const sinkingRoots = new Map([
 ])
 
 // T486. A pump sign change is valid only for the complete measured channel.
+const resourceRotations = new Map([
+  ['/units/uab1102/uab1102_aopen.sca', [
+    ['Lug7','234ffd5c41c344cf73f1fe1181d3ca2b029d041878bdcca49437c929aafe01e5'],
+    ['Lug26','d54a442b508fd768293bae272700cc8f9e56d6c2a62eceaa50950d56cc25ae5b'],
+  ]],
+])
 const upgradeRotations = new Map([
   ['/units/uab1302/uab1302_apump.sca', [
     ['Lug1','0030effaaac3dc8fbb0eea189f290a75b21fb7136631608ca8781ea42b524a5f'],
@@ -316,7 +322,8 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasUpgradeControls(edition) && upgradeRotations.get(entry.vpath)) ||
+  const changes = (hasResourceControls(edition) && resourceRotations.get(entry.vpath)) ||
+    (hasUpgradeControls(edition) && upgradeRotations.get(entry.vpath)) ||
     (hasFlightControls(edition) && flightRotations.get(entry.vpath)) ||
     (hasConsumerControls(edition) && consumerRotations.get(entry.vpath)) ||
     (hasTransferControls(edition) && transferRotations.get(entry.vpath)) ||

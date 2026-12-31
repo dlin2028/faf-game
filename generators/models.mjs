@@ -186,7 +186,7 @@ function* plannedDesigns(reference,edition) {
       if (!slots.length && !paired) continue
       const design = family(entry.vpath, entry.bone_count)
       const tracks = (recordings.get(entry.vpath) ?? []).flatMap(path => animate(design, path, true))
-      const base = launchControls(design)
+      const base = launchControls(design,edition)
       replacements.set(entry.vpath, paired ? beamControls(base, entry, tracks, edition) : creationBindings(base, slots, tracks))
     }
   }
@@ -195,7 +195,7 @@ function* plannedDesigns(reference,edition) {
     const lod = +path.at(-5)
     const count = +row.bone_count
     const base = family(first, count, lod === 0)
-    const design = replacements.get(path) ?? (lod === 0 ? launchControls(base) : base)
+    const design = replacements.get(path) ?? (lod === 0 ? launchControls(base,edition) : base)
     const framed = linked && lod === 0 ? attachments(design, edition) : design
     yield { path, design: createTree && lod === 0 ? createTree(framed) : framed, lod, count }
   }

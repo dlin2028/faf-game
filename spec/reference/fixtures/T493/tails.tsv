@@ -1,0 +1,9 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T488	water-3840-xas0306-p	regressed	7b532ea2b18c2b75acdc2472097c6a9b0407b5874b4800e7c6f52c19ae8b57b4	450	views	17	22	5	468	presence
+T488	water-3840-xas0306-p	regressed	7b532ea2b18c2b75acdc2472097c6a9b0407b5874b4800e7c6f52c19ae8b57b4	450	entries	45	55	10	468	presence
+T488	dock-410-uel0401-xsa0204-long-p	regressed	57794749b91f601f58e62339396fe441e11083b87b3f49999a80033bc9bf2bdb	900	views	21	22	1	922	presence
+T488	dock-410-uel0401-xsa0204-long-p	regressed	57794749b91f601f58e62339396fe441e11083b87b3f49999a80033bc9bf2bdb	900	entries	243	253	10	922	presence
+T488	dive-426-ues0401-p	regressed	1c279e140f4e4e557b317c366aaa2c51c7825550d8f9e832bd5daa91f8ed8a8a	300	views	17	24	7	318	presence
+T488	dive-426-ues0401-p	regressed	1c279e140f4e4e557b317c366aaa2c51c7825550d8f9e832bd5daa91f8ed8a8a	300	entries	230	314	84	318	presence
+T488	fire-coast-east-xsb2109-a	regressed	a4b2f3796bacc9a0b0d4741f79f9056f728a9d159e94eb0780c426cc7bef0742	200	views	24	25	1	225	presence
+T488	fire-coast-east-xsb2109-a	regressed	a4b2f3796bacc9a0b0d4741f79f9056f728a9d159e94eb0780c426cc7bef0742	200	entries	272	283	11	225	presence
