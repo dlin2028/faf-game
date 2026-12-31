@@ -46,6 +46,7 @@ import { plume, plumeCases } from './plume.mjs'
 import { unfoldFire, unfoldCases } from './unfold.mjs'
 import { deathTarget, deathTargetCases, naturalTargetCases } from './death-target.mjs'
 import { rearTurret, rearTurretCases } from './rear-turret.mjs'
+import { mobileDamage,mobileDamageCases } from './mobile-damage.mjs'
 import { riderDamage,riderCases } from './rider-damage.mjs'
 import { structureDamage,structureDamageCases } from './socket-damage.mjs'
 
@@ -65,6 +66,8 @@ generators.riderDamage=riderDamage
 families.riderDamage=riderCases
 generators.structureDamage=structureDamage
 families.structureDamage=structureDamageCases
+generators.mobileDamage=mobileDamage
+families.mobileDamage=mobileDamageCases
 generators.landEffects=landEffects
 generators.boardingContact=boardingContact
 families.boardingContact=boardingCases

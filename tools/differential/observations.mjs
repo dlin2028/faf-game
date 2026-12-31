@@ -32,6 +32,7 @@ import { structureFields, structureProbes } from './structure-observations.mjs'
 import { plumeFields, plumeProbes } from './plume-observations.mjs'
 import { unfoldFields, unfoldProbes } from './unfold-observations.mjs'
 import { rearTurretFields, rearTurretProbes } from './rear-turret-observations.mjs'
+import { mobileHitFields,mobileHitProbes } from './mobile-damage.mjs'
 import { riderFields,riderProbes } from './rider-damage.mjs'
 import { damageFields,damageProbes } from './socket-damage.mjs'
 
@@ -84,6 +85,7 @@ fields.plant=plantFields
 fields.mobileBuilders=mobileFields
 fields.riderDamage=riderFields
 fields.structureDamage=damageFields
+fields.mobileDamage=mobileHitFields
 fields.boardingContact=boardingFields
 fields.landEffects=landFields
 fields.ferry=ferryFields
@@ -103,6 +105,7 @@ const probes = {
   mobileBuilders:mobileProbes,
   riderDamage:riderProbes,
   structureDamage:damageProbes,
+  mobileDamage:mobileHitProbes,
   boardingContact:boardingProbes,
   landEffects:landProbes,
   structure:structureProbes,

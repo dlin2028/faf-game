@@ -6,6 +6,7 @@ import { commonDifference, compareEvents } from '../tools/differential/compare.m
 import { activation } from '../tools/differential/report.mjs'
 import { riderProbes } from '../tools/differential/rider-damage.mjs'
 import { damageProbes } from '../tools/differential/socket-damage.mjs'
+import { mobileHitProbes } from '../tools/differential/mobile-damage.mjs'
 import { decimal } from './screened-decimal.mjs'
 
 const read=(set,name)=>table(new URL('../spec/reference/fixtures/T'+set+'/'+name+'.tsv',import.meta.url))
@@ -25,10 +26,12 @@ function pair(set,family,probes){
 
 const rider=pair(617,'riderDamage',riderProbes)
 const site=pair(618,'structureDamage',damageProbes)
+const land=pair(620,'mobileDamage',mobileHitProbes)
 const alter=(rows,n,field,value)=>rows.with(n-1,{...rows[n-1],
   marker:rows[n-1].marker.split('|').with(field,value).join('|')})
 
-for(const [sample,expected]of [[rider,[321,7,9609,154,9607,4,7]],[site,[111,3,9869,432,2978,5,17]]]){
+for(const [sample,expected]of [[rider,[321,7,9609,154,9607,4,7]],[site,[111,3,9869,432,2978,5,17]],
+  [land,[122,3,30685,947,11790,4,16]]]){
   const {set,clean,job,ordinary,rows}=sample
   test('T'+set+' verifies both scripts, event logs, reference inputs and live outcomes',()=>{
     const refs=read(set,'reference')
@@ -41,7 +44,7 @@ for(const [sample,expected]of [[rider,[321,7,9609,154,9607,4,7]],[site,[111,3,98
       assert.deepEqual([base.seed,base.cap,+base.state,+base.checks,+base.stored,+base.views,+base.entries,+base.extraFaults],
         ['9821',String(job.cap),states,checks,checks,states,entries,0])
       const arms=runs.filter(r=>r.id===base.id)
-      assert.equal(arms.length,set===617?4:5)
+      assert.equal(arms.length,set===617?4:set===618?5:7)
       for(const r of arms){
         assert.deepEqual([r.scriptSHA256,r.replaySHA256,r.native,r.live,r.states,r.checks,r.views,r.entries,r.stored,r.markers],
           [base.scriptSHA256,base.replaySHA256,'0','1',base.state,base.checks,base.views,base.entries,base.stored,base.markers])
@@ -161,5 +164,90 @@ test('T618 rejects a shifted draw, a missing offset, an invented callback or an 
   const events=compareEvents(job,rows,alter(rows,268,5,'1'))
   assert.equal(events.structureDamage.poseFieldsOnly,false)
   assert.equal(events.first.stage,'draw')
+  assert(!activation({job,events},true).some(r=>r.stage==='point'))
+})
+
+test('T620 reproduces every affected row and separates selected points from parents',()=>{
+  const {job,rows}=land
+  const changes=read(620,'disagreements'),refs=read(620,'consumers')
+  const calls=compareEvents(job,rows,rows).mobileDamage.calls
+  const grouped=Map.groupBy(calls,c=>c.id)
+  assert.deepEqual(['ual0205','xel0209','xsl0401','url0401'].map(id=>{
+    const active=grouped.get(id)
+    return [active.length,new Set(active.map(r=>r.slot)).size]
+  }),[[122,17],[116,15],[244,31],[265,35]])
+  for(const [i,call]of calls.entries()){
+    const r=refs[i]
+    assert.deepEqual([call.ordinal,call.tick,call.serial,call.group,call.id,call.entity,call.draw,call.descriptor,
+      call.slot,call.candidate,call.route.join('/')],
+      [+r.ordinal,+r.tick,+r.serial,+r.effectGroup,r.id,r.entity,+r.draw,+r.descriptor,+r.slot,+r.slot,r.path])
+  }
+  const plans=[
+    ['stable',108,73],['rest',49,67],['motion',89,55],['small',82,73],
+    ['claws',83,73],['barrels',51,0],['full',0,0]
+  ]
+  const isolated={small:['ual0205','xel0209'],claws:['xsl0401'],barrels:['url0401']}
+  for(const [arm,selected,parents] of plans){
+    const run=read(620,'arms').find(r=>r.arm===arm&&r.id===job.id)
+    const candidate=rows.slice()
+    const match=isolated[arm]
+    const subset=changes.filter(r=>match?r.arm==='stable'&&!match.includes(r.id):r.arm===arm)
+    for(const r of subset){
+      const i=+r.row-1
+      const [stage,serial,slot]=rows[i].marker.split('|')
+      const call=calls[+serial-1]
+      assert.deepEqual([stage,serial,slot,call.ordinal,call.entity,call.id,call.tick],
+        ['point',r.serial,r.slot,+r.requestOrdinal,r.entity,r.id,+r.tick])
+      assert.equal(r.role,call.row===i+1?'selected':'parent')
+      candidate[i]={tick:r.tick,marker:[stage,serial,slot,...r.observedXYZ_forward.split(' ').map(decimal)].join('|')}
+    }
+    assert.equal(digest(candidate),run.eventsSHA256)
+    const events=compareEvents(job,rows,candidate),t=events.mobileDamage
+    assert(t.poseFieldsOnly)
+    assert.deepEqual([t.draws,t.inGroup,t.bands,t.groups,t.calls.length,t.points,t.offsets],
+      [1850,972,344,486,747,3002,0])
+    assert.equal(events.different,selected+parents)
+    assert.equal(events.different,+run.unequal)
+    const tally=Object.values(t.counts)
+    assert.deepEqual(['point','parent'].map(k=>tally.reduce((n,r)=>n+r[k].different,0)),[selected,parents])
+    if(arm==='stable'){
+      const e=events.first
+      assert.deepEqual([e.tick,e.row,e.entity,e.id,e.slot,e.field],[19,804,'62','xsl0401',23,'x'])
+      assert.deepEqual([e.input.ordinal,e.input.serial,e.input.draw,e.input.route],[790,9,156,[0,1,6,12,17,23]])
+      assert.deepEqual(activation({job,events},true).filter(x=>x.stage==='parent'&&x.different).map(x=>x.id),['url0401'])
+    }
+  }
+})
+
+test('T620 keeps unmeasured foot orientation open and records the controller stack',()=>{
+  const stages=read(620,'stages'),readings=read(620,'observations')
+  assert.equal(stages.length,3002)
+  const open=stages.filter(r=>r.verified==='0')
+  assert.equal(open.length,208)
+  assert.equal(new Set(open.map(r=>r.serial)).size,72)
+  assert(open.every(r=>r.id==='xsl0401'&&r.worldXYZ_WXYZ==='-'&&r.sim120XYZ_forward==='-'))
+  for(const r of stages){
+    const point=readings[+r.ordinal-1]
+    assert.equal(point.kind,'point')
+    assert.equal(point.args,r.serial+','+r.slot)
+    assert.equal(point.bits,r.observedXYZ_forward)
+  }
+  assert.equal(read(620,'aim').length,1723)
+  assert.equal(read(620,'controllers').length,604)
+  const facts=compareEvents(land.job,land.rows,land.rows).mobileDamage
+  assert(facts.calls.filter(c=>c.id==='ual0205').every(c=>c.aims[0][0]==='2'))
+})
+
+test('T620 rejects a missing rotator, shifted selector or false extra hit before comparison',()=>{
+  const {job,rows}=land
+  const i=rows.findIndex(r=>r.marker.startsWith('hit|'))
+  for(const broken of [
+    rows.toSpliced(792,1),
+    alter(rows,790,6,'22'),
+    rows.toSpliced(i,0,rows[i])
+  ])assert.throws(()=>compareEvents(job,broken,broken))
+  const events=compareEvents(job,rows,alter(rows,793,2,'100'))
+  assert.equal(events.first.stage,'claws')
+  assert.equal(events.mobileDamage.poseFieldsOnly,false)
   assert(!activation({job,events},true).some(r=>r.stage==='point'))
 })
