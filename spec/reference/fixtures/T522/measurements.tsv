@@ -1,0 +1,4 @@
+seat	vpath	provider	stat	map	read	open
+1	/env/common/splats/scorch_004_albedo.dds	env.scd	1	1	0	0
+2	/env/common/splats/scorch_004_albedo.dds	env.scd	1	1	0	0
+2	/textures/ui/common/menus02/background-paint03_bmp.dds	textures.scd	2	1	0	0

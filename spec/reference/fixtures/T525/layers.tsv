@@ -1,0 +1,20 @@
+record	slot	input	size	vpath
+0	lower	albedo	16.0	/env/red barrens/layers/rb_redmud_albedo.dds
+1	stratum0	albedo	0.0	/env/red barrens/layers/rb_sandwet.dds
+2	stratum1	albedo	0.0	/env/red barrens/layers/rb_sand_albedo.dds
+3	stratum2	albedo	32.0	/env/red barrens/layers/rb_cracked_albedo.dds
+4	stratum3	albedo	0.0	/env/red barrens/layers/rb_rock06_albedo.dds
+5	stratum4	albedo	12.0	/env/red barrens/layers/rb_sandwet_albedo.dds
+6	stratum5	albedo	12.0	/env/red barrens/layers/rb_sandwet_albedo.dds
+7	stratum6	albedo	12.0	/env/red barrens/layers/rb_rock06_albedo.dds
+8	stratum7	albedo	8.0	/env/red barrens/layers/rb_rock02_albedo.dds
+9	upper	albedo	128.0	/env/red barrens/layers/macrotexture001_albedo.dds
+10	lower	normal	8.0	/env/red barrens/layers/rb_redmud_normal.dds
+11	stratum0	normal	6.0	/env/red barrens/layers/rb_cracked_normal.dds
+12	stratum1	normal	8.0	/env/red barrens/layers/rb_sand_normal.dds
+13	stratum2	normal	16.0	/env/red barrens/layers/rb_redmud_normal.dds
+14	stratum3	normal	8.0	/env/red barrens/layers/rb_rock06_normal.dds
+15	stratum4	normal	12.0	/env/red barrens/layers/rb_sandwet_normal.dds
+16	stratum5	normal	12.0	/env/red barrens/layers/rb_sandwet_normal.dds
+17	stratum6	normal	4.0	/env/tundra/layers/tund_sandlight_normal.dds
+18	stratum7	normal	16.0	/env/red barrens/layers/rb_rock_normal.dds

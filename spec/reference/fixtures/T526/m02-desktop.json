@@ -1,0 +1,35 @@
+{
+  "id": "m02",
+  "x64": "guest",
+  "profile": "player",
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "reportSha": "fb860fb954dd4187a872a005ac46a0d3817d59f36e5727630411de4ca245dc16",
+  "receipts": [
+    {
+      "name": "host",
+      "app": "peer",
+      "profile": "851a3bed2153cbf1546996a0fa8a5c2c03d83ceff3e245d1390b7ebfa7f5f76a",
+      "log": "c6a587199e7048b03eb61734fb2084682b3d692b6a2a4dc9b20d07d1749ea0a6",
+      "pin": "fc37a63cc8be16554acb63c0f9f94fcaffdd60ba2b6020dc1cddf4648b5ed85c",
+      "launch": "75db326e76a2070991150b8403eb412d7774aff8cad39408dbe6dc7a5d6ad3b4",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": false,
+      "mounts": 23
+    },
+    {
+      "name": "guest",
+      "app": "player",
+      "profile": "b3daf80b7487e2cdf9545e4db6b57ddbf3eb7765ffc884cf6a5a1b912f9800ae",
+      "log": "ea8bfe9dd91bd8402f4e3029d3b35d97e4b0ff55576f53a54b13f04255d97422",
+      "pin": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+      "launch": "bcf0fc33f781f83deafa07be715db3306303e61298414d240d9dc5c138611344",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": false,
+      "mounts": 13
+    }
+  ],
+  "interrupted": true,
+  "exit": null
+}

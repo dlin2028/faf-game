@@ -1,0 +1,302 @@
+{
+  "id": "m02",
+  "x64": "guest",
+  "profile": "player",
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "scope": "Interrupted before shutdown receipts. Native file digests first captured after pause. No terminal beat or exit claim. Excluded from successful trials.",
+  "reorderedTables": 6,
+  "sessions": [
+    {
+      "role": "host",
+      "digest": "f1fbb9288a4391be56494ca14f6c8f99c174138ef2d4ffbeebebd834486c7e21",
+      "bytes": 13527,
+      "seed": 108635417,
+      "advances": 276,
+      "finalAdvance": true,
+      "commands": "4e4c12c28e187a77b00d8cbe33a3bd50b54be80002ec4b6ae979478f9c927c1d",
+      "schedule": [
+        {
+          "priorAdvances": 0,
+          "source": 0,
+          "beat": 0,
+          "digest": "ebbdf7577758ae7bc9a86cf15132d8fc"
+        },
+        {
+          "priorAdvances": 0,
+          "source": 1,
+          "beat": 0,
+          "digest": "ebbdf7577758ae7bc9a86cf15132d8fc"
+        },
+        {
+          "priorAdvances": 50,
+          "source": 1,
+          "beat": 50,
+          "digest": "2793286192ae6389a4572dc7065c9a81"
+        },
+        {
+          "priorAdvances": 54,
+          "source": 0,
+          "beat": 50,
+          "digest": "2793286192ae6389a4572dc7065c9a81"
+        },
+        {
+          "priorAdvances": 100,
+          "source": 1,
+          "beat": 100,
+          "digest": "e961de7cf6518b6cc4cd80c1c2a127be"
+        },
+        {
+          "priorAdvances": 104,
+          "source": 0,
+          "beat": 100,
+          "digest": "e961de7cf6518b6cc4cd80c1c2a127be"
+        },
+        {
+          "priorAdvances": 150,
+          "source": 1,
+          "beat": 150,
+          "digest": "a792bee05f94b39a170c214aeaf466ba"
+        },
+        {
+          "priorAdvances": 154,
+          "source": 0,
+          "beat": 150,
+          "digest": "a792bee05f94b39a170c214aeaf466ba"
+        },
+        {
+          "priorAdvances": 200,
+          "source": 1,
+          "beat": 200,
+          "digest": "097df1f6f6031242bac4f7ea1eb31a0f"
+        },
+        {
+          "priorAdvances": 204,
+          "source": 0,
+          "beat": 200,
+          "digest": "097df1f6f6031242bac4f7ea1eb31a0f"
+        },
+        {
+          "priorAdvances": 250,
+          "source": 1,
+          "beat": 250,
+          "digest": "bca9984fb444f67f9226b6e86e9fdc50"
+        },
+        {
+          "priorAdvances": 254,
+          "source": 0,
+          "beat": 250,
+          "digest": "bca9984fb444f67f9226b6e86e9fdc50"
+        }
+      ],
+      "orders": [
+        {
+          "priorAdvances": 111,
+          "source": 1
+        }
+      ],
+      "score": true,
+      "tracebacks": 0,
+      "warnings": 6,
+      "errors": 0,
+      "bind": "0.0.0.0",
+      "events": [
+        {
+          "command": "GameState",
+          "args": [
+            "Idle"
+          ],
+          "ms": 11694
+        },
+        {
+          "command": "GameState",
+          "args": [
+            "Lobby"
+          ],
+          "ms": 12622
+        },
+        {
+          "command": "EstablishedPeer",
+          "args": [
+            "202"
+          ],
+          "ms": 20576
+        },
+        {
+          "command": "GameState",
+          "args": [
+            "Launching"
+          ],
+          "ms": 28649
+        },
+        {
+          "command": "GameResult",
+          "args": [
+            2,
+            "defeat -10"
+          ],
+          "ms": 50844
+        },
+        {
+          "command": "GameResult",
+          "args": [
+            1,
+            "victory 10"
+          ],
+          "ms": 56162
+        },
+        {
+          "command": "GameEnded",
+          "args": [],
+          "ms": 59209
+        }
+      ],
+      "exit": null
+    },
+    {
+      "role": "guest",
+      "digest": "431f65d18db7dff3e75902a35865850b6a9bdbabdaf28a83678f51b071457065",
+      "bytes": 13527,
+      "seed": 108635417,
+      "advances": 276,
+      "finalAdvance": true,
+      "commands": "4e4c12c28e187a77b00d8cbe33a3bd50b54be80002ec4b6ae979478f9c927c1d",
+      "schedule": [
+        {
+          "priorAdvances": 0,
+          "source": 0,
+          "beat": 0,
+          "digest": "ebbdf7577758ae7bc9a86cf15132d8fc"
+        },
+        {
+          "priorAdvances": 0,
+          "source": 1,
+          "beat": 0,
+          "digest": "ebbdf7577758ae7bc9a86cf15132d8fc"
+        },
+        {
+          "priorAdvances": 50,
+          "source": 1,
+          "beat": 50,
+          "digest": "2793286192ae6389a4572dc7065c9a81"
+        },
+        {
+          "priorAdvances": 54,
+          "source": 0,
+          "beat": 50,
+          "digest": "2793286192ae6389a4572dc7065c9a81"
+        },
+        {
+          "priorAdvances": 100,
+          "source": 1,
+          "beat": 100,
+          "digest": "e961de7cf6518b6cc4cd80c1c2a127be"
+        },
+        {
+          "priorAdvances": 104,
+          "source": 0,
+          "beat": 100,
+          "digest": "e961de7cf6518b6cc4cd80c1c2a127be"
+        },
+        {
+          "priorAdvances": 150,
+          "source": 1,
+          "beat": 150,
+          "digest": "a792bee05f94b39a170c214aeaf466ba"
+        },
+        {
+          "priorAdvances": 154,
+          "source": 0,
+          "beat": 150,
+          "digest": "a792bee05f94b39a170c214aeaf466ba"
+        },
+        {
+          "priorAdvances": 200,
+          "source": 1,
+          "beat": 200,
+          "digest": "097df1f6f6031242bac4f7ea1eb31a0f"
+        },
+        {
+          "priorAdvances": 204,
+          "source": 0,
+          "beat": 200,
+          "digest": "097df1f6f6031242bac4f7ea1eb31a0f"
+        },
+        {
+          "priorAdvances": 250,
+          "source": 1,
+          "beat": 250,
+          "digest": "bca9984fb444f67f9226b6e86e9fdc50"
+        },
+        {
+          "priorAdvances": 254,
+          "source": 0,
+          "beat": 250,
+          "digest": "bca9984fb444f67f9226b6e86e9fdc50"
+        }
+      ],
+      "orders": [
+        {
+          "priorAdvances": 111,
+          "source": 1
+        }
+      ],
+      "score": true,
+      "tracebacks": 1,
+      "warnings": 7,
+      "errors": 0,
+      "bind": "127.0.0.1",
+      "events": [
+        {
+          "command": "GameState",
+          "args": [
+            "Idle"
+          ],
+          "ms": 18720
+        },
+        {
+          "command": "GameState",
+          "args": [
+            "Lobby"
+          ],
+          "ms": 19701
+        },
+        {
+          "command": "EstablishedPeer",
+          "args": [
+            "101"
+          ],
+          "ms": 20545
+        },
+        {
+          "command": "GameState",
+          "args": [
+            "Launching"
+          ],
+          "ms": 28739
+        },
+        {
+          "command": "GameResult",
+          "args": [
+            2,
+            "defeat -10"
+          ],
+          "ms": 51343
+        },
+        {
+          "command": "GameResult",
+          "args": [
+            1,
+            "victory 10"
+          ],
+          "ms": 56629
+        },
+        {
+          "command": "GameEnded",
+          "args": [],
+          "ms": 59661
+        }
+      ],
+      "exit": null
+    }
+  ]
+}

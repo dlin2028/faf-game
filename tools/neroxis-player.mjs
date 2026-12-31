@@ -1,0 +1,147 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { checkedFile, distinct, normalized, publish, sha256 } from './files.mjs'
+import { recheck } from './package.mjs'
+import { fieldName, fieldRecipe, verifyField } from './neroxis.mjs'
+import { pickerWithField, playWithField } from './neroxis-launcher.mjs'
+import { dds } from '../generators/texture/dds.mjs'
+import { Raster } from '../generators/texture/paint.mjs'
+import { neroxisSurfaces } from '../spec/paint/neroxis/index.mjs'
+import { playerSurfaces, guestScorch } from '../spec/paint/neroxis/player.mjs'
+
+const player = '5f7357e5407501a2ffa253bdb0f5be4adc63d9a4f5c036eec0d2c69fd1f26854'
+const generatedPlayer = 'fab74f6f9e4456a63fe70a68a5036e7138501f7ee3f9a0dbe5e7d76849c93bb4'
+const desktopPlayer = '05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84'
+const measured = new URL('../spec/reference/fixtures/T525/markers.tsv', import.meta.url)
+const { version, files } = fieldRecipe(fieldName)
+const prefix = '/maps/' + fieldName + '/'
+const scenario = { id: fieldName, title: 'Syrtis Plateau',
+  scenarioFile: prefix + fieldName + '_scenario.lua', slots: 4 }
+const source = 'tools/neroxis-player.mjs'
+
+export function mapEntry() {
+  const text = readFileSync(measured, 'utf8').replaceAll('\r\n', '\n')
+  assert.equal(sha256(text), '441839316956cd77bc3f7290e6cde4d4db40f20a29af7b2e7bb2dc60f2f5ef4c')
+  const markers = text.trimEnd().split('\n').slice(1).map(line => line.split('\t'))
+  const points = kind => markers.filter(row => row[1] === kind).map(row => [+row[4], +row[6]])
+  const starts = points('spawn').map(([x,z], i) => [i + 1, x, z])
+  const mass = points('mass')
+  const hydro = points('hydro')
+  assert.deepEqual([starts.length, mass.length, hydro.length], [4,64,4])
+  return { id: fieldName, title: scenario.title,
+    description: 'A 704-unit plateau for two teams on a 1,024-unit field. Four starts face the center.',
+    side: 1024, wet: true, slots: 4, series: 'Neroxis', starts, mass, hydro }
+}
+
+export function addSessionField(bytes) {
+  const text = bytes.toString('utf8')
+  const next = '\n}\nlocal personalities = '
+  const parts = text.split(next)
+  assert.equal(parts.length, 2)
+  assert.equal(parts[0].split('\n').length, 62)
+  const line = '    {"' + scenario.scenarioFile + '","' + prefix + fieldName +
+    '.scmap",{"ARMY_1","ARMY_2","ARMY_3","ARMY_4"}},'
+  return Buffer.from(parts[0] + '\n' + line + next + parts[1])
+}
+
+function addPickerField(bytes) {
+  const directory = JSON.parse(bytes)
+  assert.equal(directory.fields.length, 61)
+  directory.fields.push(mapEntry())
+  return Buffer.from(JSON.stringify(directory) + '\n')
+}
+
+export function playerPlan(base) {
+  const read = name => readFileSync(checkedFile(base, name))
+  const original = read('manifest.json')
+  assert.equal(sha256(original), player, 'Expected the published sim-108 Player profile')
+  const manifest = JSON.parse(original)
+  assert.equal(manifest.scenarios.length, 61)
+  const updates = new Map()
+  for (const [path, transform] of [
+    ['Play.ps1', playWithField], ['Maps.ps1', pickerWithField],
+    ['fields.json', addPickerField], ['content/field/session.lua', addSessionField]
+  ]) {
+    const row = manifest.files.find(r => r.path === path)
+    const input = read(path)
+    assert.equal(sha256(input), row.sha256)
+    const output = transform(input)
+    updates.set(path, output)
+    Object.assign(row, { bytes: output.length, sha256: sha256(output), reference: source })
+  }
+  manifest.scenarios.push(scenario)
+  for (const file of files) {
+    manifest.files.push({ path: 'content' + prefix + file.path, bytes: file.bytes, sha256: file.sha256,
+      source: 'neroxis', reference: 'spec/reference/fixtures/T525/map.json', revision: version })
+  }
+  distinct(manifest.files, 'path')
+  manifest.files.sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
+  const bytes = Buffer.from(JSON.stringify(manifest, null, 2) + '\n')
+  return { manifest, bytes, identity: sha256(bytes), updates }
+}
+
+export function desktopPlan(base) {
+  const { identity, manifest, updates } = playerPlan(base)
+  assert.equal(identity, generatedPlayer, 'Unexpected generated map profile')
+  for (const [name, expected, images] of [
+    ['index', 38, neroxisSurfaces(dds)], ['player', 2, playerSurfaces(dds, Raster)],
+    ['player', 1, guestScorch(dds, Raster)]
+  ]) {
+    let count = 0
+    for (const [key, buffer] of images) {
+      assert.match(key, /^\/(env|textures)\/.+\.dds$/)
+      assert.equal(normalized(key.slice(1)), key.slice(1))
+      const path = 'content' + key
+      assert(!manifest.files.some(row => row.path.toLowerCase() === path), 'Duplicate Player image ' + key)
+      updates.set(path, buffer)
+      manifest.files.push({ path, bytes: buffer.length, sha256: sha256(buffer), source: 'local',
+        reference: 'spec/paint/neroxis/' + name + '.mjs', revision: '2.0.0' })
+      count++
+    }
+    assert.equal(count, expected, name)
+  }
+  manifest.files.sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
+  const bytes = Buffer.from(JSON.stringify(manifest, null, 2) + '\n')
+  return { manifest, bytes, identity: sha256(bytes), updates }
+}
+
+export function verifyPlayer(output, expected = desktopPlayer) {
+  assert([generatedPlayer, desktopPlayer].includes(expected))
+  const manifest = recheck(resolve(output), expected)
+  const field = verifyField(join(output, 'content', 'maps', fieldName), fieldName)
+  assert.deepEqual(manifest.scenarios.at(-1), scenario)
+  return { manifest: expected, files: manifest.files.length,
+    bytes: manifest.files.reduce((sum, row) => sum + row.bytes, 0), field }
+}
+
+export function installPlayer(output, base, fields, controls = false) {
+  const folder = join(fields, fieldName)
+  verifyField(folder, fieldName)
+  recheck(resolve(base), player)
+  const plan = controls ? playerPlan(base) : desktopPlan(base)
+  assert.equal(plan.identity, controls ? generatedPlayer : desktopPlayer, 'Player profile differs from the recipe')
+  return publish(output, [base, fields], ({ draft, write, copy }) => {
+    for (const row of plan.manifest.files) {
+      const { path } = row
+      if (plan.updates.has(path)) write(path, plan.updates.get(path))
+      else if (row.source === 'neroxis') copy(checkedFile(folder, path.slice(('content' + prefix).length)), path, row)
+      else copy(checkedFile(base, path), path, row)
+    }
+    write('manifest.json', plan.bytes)
+    return verifyPlayer(draft, plan.identity)
+  })
+}
+
+if (import.meta.main) {
+  const args = process.argv.slice(2)
+  const controls = args[0] === '--t527'
+  if (controls) args.shift()
+  const [command, output, base, fields, ...rest] = args
+  assert(output && !rest.length && ((command === 'install' && base && fields) ||
+    (command === 'verify' && !base && !fields)),
+  'Use [--t527] install <new-directory> <player> <generated-fields> or [--t527] verify <installation>')
+  const result = command === 'install' ? installPlayer(output, base, fields, controls)
+    : verifyPlayer(output, controls ? generatedPlayer : desktopPlayer)
+  console.log(JSON.stringify(result))
+}

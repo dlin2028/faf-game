@@ -1,0 +1,3 @@
+vpath	role	width	height	mip_count	format
+/env/common/splats/scorch_004_albedo.dds	load	128	128	8	DXT5
+/textures/ui/common/menus02/background-paint03_bmp.dds	load	1024	768	11	DXT5

@@ -1,0 +1,73 @@
+{
+  "id": "b01",
+  "x64": "host",
+  "profile": "original",
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "reportSha": "fb860fb954dd4187a872a005ac46a0d3817d59f36e5727630411de4ca245dc16",
+  "receipts": [
+    {
+      "name": "host",
+      "app": "original",
+      "profile": "95915129636524d5ef7768986bba87924924667652efdc28978e5c82c8549a19",
+      "log": "dfc88eaebcb3818ba55431f76692a7bf06eeb59b7ce82b43992b4b9b8e5b4fe7",
+      "pin": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+      "launch": "b2e7aacc6b1d3105daa90a76f0f30b105be0c07570f976e88d8be0d9cdb02fd8",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": false,
+      "mounts": 24
+    },
+    {
+      "name": "guest",
+      "app": "peer",
+      "profile": "b9865a9fc364f75b3b209ffb6de0f33f861270a0ed2c9787db2b4f1e738abae3",
+      "log": "a09f1e5237378d47c40a7d6a69e69222639f54f387e21f3d9289f165bc7d15ad",
+      "pin": "fc37a63cc8be16554acb63c0f9f94fcaffdd60ba2b6020dc1cddf4648b5ed85c",
+      "launch": "9f605a707a43023436574679143f51783afafe9cc17529048eea50e2f69dec88",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": false,
+      "mounts": 23
+    },
+    {
+      "name": "cross-x64",
+      "app": "original",
+      "profile": "f5b8f27d024232eb4fa6449f26fe109234161654205a94f3e96f7c90ef0b97d0",
+      "log": "5ba736a0328181acd92f195109ed205312c8c3cc720956e3d08df40ab6b619ad",
+      "pin": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+      "launch": "0f313534ca832116764fcdc30a23c9881ea1ea647847d3bd570ddc7c83adf0f1",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": true,
+      "mounts": 24
+    },
+    {
+      "name": "cross-peer",
+      "app": "peer",
+      "profile": "95203c2d85ce8a9cd953dd1ff132df408786ed0b7bdf3c7ffcff5faa2262240e",
+      "log": "f3058e2a5efc3e3a5db45edaaa86ff679704e26f7e2dca9f779cef6d26c4623e",
+      "pin": "fc37a63cc8be16554acb63c0f9f94fcaffdd60ba2b6020dc1cddf4648b5ed85c",
+      "launch": "b34b7785d18057a7ebd9b23fc0f5c6ffc152a7c4f470c3dca95406e6cd1859a3",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": false,
+      "mounts": 23
+    },
+    {
+      "name": "preflight",
+      "app": "player",
+      "profile": "2f73bb32a26e72900f34f11e40b18cc00fce5c1badb47854c9d530dfc3d850f8",
+      "log": "a2113f097d5eeef22229c4bb6f6143b68b454f4e43d5302caeb78d40fc76508a",
+      "pin": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+      "launch": "52ab1cc11a1912e2ed693ff3bcb62062d73d2151dd7594fcac7ced677a3f5cf2",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": true,
+      "mounts": 13
+    }
+  ],
+  "recordings": {
+    "host": "b7a625fda35f818e0bedcea8949ba792457e0a14e6c3cc1c5b16365e022d9108",
+    "guest": "440b64b33d9cb3d57838e8fbacf7011320b957cbb71f8d23abcd1fe4b639a0c9"
+  }
+}

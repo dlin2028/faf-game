@@ -1,0 +1,215 @@
+{
+  "diagnosticSha256": "4c0590a7e34efcbaa350915e6a5b37fcb9b7fe51091d0bc3b7f9be538d4af6ce",
+  "commit": "3478e1617c8d20e97d5ec1789c58b70ebf759406",
+  "gameCommit": "d0f37b8a19aa1e6986edbe009a43652a25b37ab6",
+  "recording": "83703d49b7001afdab857ae7bf9abf6d568b2e6d21f5e68c778f2c5ffa47fb7b",
+  "positive": [
+    {
+      "seat": 1,
+      "id": "r02",
+      "mode": "replay",
+      "record": "83703d49b7001afdab857ae7bf9abf6d568b2e6d21f5e68c778f2c5ffa47fb7b",
+      "observer": "4c0590a7e34efcbaa350915e6a5b37fcb9b7fe51091d0bc3b7f9be538d4af6ce",
+      "flags": {
+        "noLauncher": false,
+        "mute": true
+      },
+      "initSha256": "aad680e8071642eab55981e0d3c0ebfa3390e425261f7e786a119241eac0666c",
+      "testInputSha256": "1a5332ef181341b9ca8f726504ba843c5ab2084735afa6297fd64a213d060d30",
+      "keyframeHelperObserved": true,
+      "gameVersion": 3840,
+      "fixes": "0x1F",
+      "scoreLine": 499,
+      "stopLine": 503,
+      "destructionLine": 483,
+      "events": [
+        {
+          "line": 485,
+          "seat": "host",
+          "event": "GameResult",
+          "value": "2,defeat -10,"
+        },
+        {
+          "line": 486,
+          "seat": "guest",
+          "event": "GameResult",
+          "value": "2,defeat -10,"
+        },
+        {
+          "line": 491,
+          "seat": "guest",
+          "event": "GameResult",
+          "value": "1,victory 10,"
+        },
+        {
+          "line": 492,
+          "seat": "host",
+          "event": "GameResult",
+          "value": "1,victory 10,"
+        },
+        {
+          "line": 494,
+          "seat": "host",
+          "event": "GameEnded",
+          "value": ""
+        },
+        {
+          "line": 497,
+          "seat": "guest",
+          "event": "GameEnded",
+          "value": ""
+        }
+      ],
+      "originalMapReads": 3,
+      "recordingOpens": 1,
+      "stable": true,
+      "selected": [
+        {
+          "row": 30909,
+          "op": "stat",
+          "vpath": "/env/common/splats/scorch_004_albedo.dds"
+        },
+        {
+          "row": 30910,
+          "op": "map",
+          "vpath": "/env/common/splats/scorch_004_albedo.dds"
+        }
+      ],
+      "warningsAtStop": 7,
+      "extraPostScoreWarnings": 0,
+      "exit": 0,
+      "forced": false
+    },
+    {
+      "seat": 2,
+      "id": "r03",
+      "mode": "replayDirected",
+      "record": "83703d49b7001afdab857ae7bf9abf6d568b2e6d21f5e68c778f2c5ffa47fb7b",
+      "observer": "4c0590a7e34efcbaa350915e6a5b37fcb9b7fe51091d0bc3b7f9be538d4af6ce",
+      "flags": {
+        "noLauncher": true,
+        "mute": true
+      },
+      "initSha256": "9faca55415809e6a89b514ec035279d71c9fc8ccf156621aa152ea5649e35e77",
+      "testInputSha256": "9066434af9f59d67bcdcca051acff0b4e1ee57d74ccbe8486b0bc8e14ea90cc6",
+      "keyframeHelperObserved": true,
+      "gameVersion": 3840,
+      "fixes": "0x1F",
+      "scoreLine": 499,
+      "stopLine": 503,
+      "destructionLine": 483,
+      "events": [
+        {
+          "line": 485,
+          "seat": "host",
+          "event": "GameResult",
+          "value": "2,defeat -10,"
+        },
+        {
+          "line": 486,
+          "seat": "guest",
+          "event": "GameResult",
+          "value": "2,defeat -10,"
+        },
+        {
+          "line": 491,
+          "seat": "guest",
+          "event": "GameResult",
+          "value": "1,victory 10,"
+        },
+        {
+          "line": 492,
+          "seat": "host",
+          "event": "GameResult",
+          "value": "1,victory 10,"
+        },
+        {
+          "line": 494,
+          "seat": "host",
+          "event": "GameEnded",
+          "value": ""
+        },
+        {
+          "line": 497,
+          "seat": "guest",
+          "event": "GameEnded",
+          "value": ""
+        }
+      ],
+      "originalMapReads": 3,
+      "recordingOpens": 1,
+      "stable": true,
+      "selected": [
+        {
+          "row": 30997,
+          "op": "stat",
+          "vpath": "/env/common/splats/scorch_004_albedo.dds"
+        },
+        {
+          "row": 30998,
+          "op": "map",
+          "vpath": "/env/common/splats/scorch_004_albedo.dds"
+        },
+        {
+          "row": 31684,
+          "op": "stat",
+          "vpath": "/textures/ui/common/menus02/background-paint03_bmp.dds"
+        },
+        {
+          "row": 31685,
+          "op": "stat",
+          "vpath": "/textures/ui/common/menus02/background-paint03_bmp.dds"
+        },
+        {
+          "row": 31686,
+          "op": "map",
+          "vpath": "/textures/ui/common/menus02/background-paint03_bmp.dds"
+        }
+      ],
+      "warningsAtStop": 7,
+      "extraPostScoreWarnings": 2,
+      "exit": 0,
+      "forced": false
+    }
+  ],
+  "adverse": [
+    {
+      "id": "r01",
+      "observer": "4c0590a7e34efcbaa350915e6a5b37fcb9b7fe51091d0bc3b7f9be538d4af6ce",
+      "record": "83703d49b7001afdab857ae7bf9abf6d568b2e6d21f5e68c778f2c5ffa47fb7b",
+      "stable": true,
+      "elapsedMs": 18827,
+      "exit": -1,
+      "forced": true,
+      "closeRequested": true,
+      "warnings": 7,
+      "score": false,
+      "updateResultObserved": false,
+      "traceSha256": "69b70dcb51a53bcd1aa3d10e24e1f9c5bf2fc881297fd34832287857a9e1c6c9",
+      "logSha256": "3d7a91d2ef8908b7aefbbe7bef9791d21618f03ea1297df5d040e94d15b5cd2e",
+      "reason": "guard stopped unclassified desktop while replay helper was starting"
+    },
+    {
+      "id": "u01",
+      "observer": "4c0590a7e34efcbaa350915e6a5b37fcb9b7fe51091d0bc3b7f9be538d4af6ce",
+      "record": null,
+      "stable": true,
+      "elapsedMs": 14734,
+      "exit": -1,
+      "forced": true,
+      "closeRequested": true,
+      "warnings": 4,
+      "score": false,
+      "updateResultObserved": true,
+      "traceSha256": "8a1eef7ae90bc0edfff2117e6f65c63ca16fb17fb240ce4d678e8384cb6c514a",
+      "logSha256": "22ab1dc16e288c284c54cc2ac0240df55421a2d64d5504a5f5e0a521d7d669dc",
+      "reason": "isolation failure, unexpected TCP endpoint during bare launcher mode"
+    }
+  ],
+  "tablesSha256": "0fbe11d4d8340c2908006c6ce9b5eb0448acafd1fd03dc4daa4671c58d918e56",
+  "providers": {
+    "env.scd": "30110a7314fadcfbd05b69c626d87dfd5cd23f309cfe19490421828809e95ac7",
+    "textures.scd": "5f48e3e283759cb71b65e6501063d0d4bd586fe67fc1cfa27672250d1a4f8ffd"
+  },
+  "mountReceiptSha256": "3c7722415beff6a7663c9709656b0d9d0c431fba479b6b85f5bb54a1e4c6f702"
+}

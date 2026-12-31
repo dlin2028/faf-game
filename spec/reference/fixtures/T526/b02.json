@@ -1,0 +1,494 @@
+{
+  "id": "b02",
+  "x64": "guest",
+  "profile": "original",
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "scope": "Private local control with T525 Neroxis. No service admission or live state-by-state equivalence measured. No explicit negotiated feature-mask log.",
+  "pairs": [
+    {
+      "role": "host",
+      "side": "32-bit",
+      "revision": true,
+      "score": true,
+      "exit": 0,
+      "forced": false,
+      "closeRequested": true,
+      "bind": "0.0.0.0",
+      "faults": {
+        "warnings": 7,
+        "traces": 0,
+        "errors": 0,
+        "desync": 0,
+        "imageLoads": 0,
+        "moves": 0,
+        "receiver106": 0
+      },
+      "events": [
+        {
+          "command": "GameState",
+          "args": [
+            "Idle"
+          ],
+          "ms": 12596
+        },
+        {
+          "command": "GameState",
+          "args": [
+            "Lobby"
+          ],
+          "ms": 13085
+        },
+        {
+          "command": "EstablishedPeer",
+          "args": [
+            "202"
+          ],
+          "ms": 19912
+        },
+        {
+          "command": "GameState",
+          "args": [
+            "Launching"
+          ],
+          "ms": 26721
+        },
+        {
+          "command": "GameResult",
+          "args": [
+            2,
+            "defeat -10"
+          ],
+          "ms": 48518
+        },
+        {
+          "command": "GameResult",
+          "args": [
+            1,
+            "victory 10"
+          ],
+          "ms": 53757
+        },
+        {
+          "command": "GameEnded",
+          "args": [],
+          "ms": 56720
+        },
+        {
+          "command": "closeRequested True",
+          "args": [],
+          "ms": 73670
+        },
+        {
+          "command": "exit 0",
+          "args": [],
+          "ms": 74175
+        }
+      ],
+      "recorder": {
+        "bytes": 13527,
+        "sha256": "518257f2d17019bedc71ceff346e554c42f9bd875e77d7a6588a72f0ef5faa28",
+        "headerSha256": "3e809668a836a85588c2c080af4a499f690db9f0af54874335e9c4d7394a3061",
+        "fileUnchanged": true
+      }
+    },
+    {
+      "role": "guest",
+      "side": "x64",
+      "revision": true,
+      "score": true,
+      "exit": 0,
+      "forced": false,
+      "closeRequested": null,
+      "bind": "127.0.0.1",
+      "faults": {
+        "warnings": 7,
+        "traces": 1,
+        "errors": 0,
+        "desync": 0,
+        "imageLoads": 0,
+        "moves": 0,
+        "receiver106": 0
+      },
+      "events": [
+        {
+          "command": "GameState",
+          "args": [
+            "Idle"
+          ],
+          "ms": 18351
+        },
+        {
+          "command": "GameState",
+          "args": [
+            "Lobby"
+          ],
+          "ms": 19045
+        },
+        {
+          "command": "EstablishedPeer",
+          "args": [
+            "101"
+          ],
+          "ms": 19868
+        },
+        {
+          "command": "GameState",
+          "args": [
+            "Launching"
+          ],
+          "ms": 26749
+        },
+        {
+          "command": "GameResult",
+          "args": [
+            2,
+            "defeat -10"
+          ],
+          "ms": 48985
+        },
+        {
+          "command": "GameResult",
+          "args": [
+            1,
+            "victory 10"
+          ],
+          "ms": 54214
+        },
+        {
+          "command": "GameEnded",
+          "args": [],
+          "ms": 57204
+        },
+        {
+          "command": "exit 0",
+          "args": [],
+          "ms": 70748
+        }
+      ],
+      "recorder": {
+        "bytes": 13527,
+        "sha256": "134fa84bdfbccd7c83768ab9321c3b744d8e9dc00d1f2e2976cb2fc89530da09",
+        "headerSha256": "a4d611afd7b8e0c841041785e299601e08be340438d9d51e01de5a00f6e914de",
+        "fileUnchanged": true
+      }
+    }
+  ],
+  "seed": 111035446,
+  "version": 3840,
+  "end": 267,
+  "advances": 276,
+  "commandsSha256": "0b38ebea1bc2f4598d967eaa2ed668ab84aeae3054fe2454cfa28e44dc0539ad",
+  "order": {
+    "source": 1,
+    "priorAdvances": 109
+  },
+  "reorderedTables": 6,
+  "reports": [
+    {
+      "beat": 0,
+      "digest": "ebbdf7577758ae7bc9a86cf15132d8fc",
+      "positions": [
+        0,
+        0
+      ]
+    },
+    {
+      "beat": 50,
+      "digest": "de21220d322edd761c12f398b9dd5248",
+      "positions": [
+        53,
+        50
+      ]
+    },
+    {
+      "beat": 100,
+      "digest": "4acdc5069b92dee7824a7a78c3789b7a",
+      "positions": [
+        104,
+        100
+      ]
+    },
+    {
+      "beat": 150,
+      "digest": "8dfef0d3ce68ae3c045e912f50847545",
+      "positions": [
+        154,
+        150
+      ]
+    },
+    {
+      "beat": 200,
+      "digest": "c79cb0815174bc4bc9c7b0cdea4b4623",
+      "positions": [
+        204,
+        200
+      ]
+    },
+    {
+      "beat": 250,
+      "digest": "09de41492b83ae7c1889707926446998",
+      "positions": [
+        254,
+        250
+      ]
+    }
+  ],
+  "readers": [
+    {
+      "profile": "original",
+      "writer": "host",
+      "liveThroughEnd": 268,
+      "checks": 6,
+      "tails": 2,
+      "verdict": true,
+      "faults": {
+        "warnings": 7,
+        "traces": 1,
+        "errors": 0,
+        "desync": 0,
+        "imageLoads": 0,
+        "moves": 0,
+        "receiver106": 0
+      },
+      "outcomes": {
+        "lastBeat": 267,
+        "readerBeats": 270,
+        "frames": 270,
+        "syncBytes": 158451,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 237
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 185
+          }
+        ]
+      },
+      "hashes": {
+        "state.txt": "1c31f47f4f0321cd01416feb8bfa5f2380f021e6e4d2a7ff54b1d37165d23dcb",
+        "ticks.txt": "80f147eb72e1b6bf12fc7ae82e93c5c349d5ebce4f6be9e9d9ab90f36d995fc7",
+        "lanes.csv": "6a3a96e677bff7873dd96c9070aff7840ef19aef961d81235d9b3f05b579a457",
+        "sync.bin": "8420c2a422ce83ffedc953aa11e4a9ee92724e911c934a24f245b13bf0f5acd7",
+        "registry.txt": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      },
+      "positiveReads": 9526
+    },
+    {
+      "profile": "original",
+      "writer": "guest",
+      "liveThroughEnd": 268,
+      "checks": 6,
+      "tails": 2,
+      "verdict": true,
+      "faults": {
+        "warnings": 7,
+        "traces": 1,
+        "errors": 0,
+        "desync": 0,
+        "imageLoads": 0,
+        "moves": 0,
+        "receiver106": 0
+      },
+      "outcomes": {
+        "lastBeat": 267,
+        "readerBeats": 270,
+        "frames": 270,
+        "syncBytes": 158451,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 237
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 185
+          }
+        ]
+      },
+      "hashes": {
+        "state.txt": "1c31f47f4f0321cd01416feb8bfa5f2380f021e6e4d2a7ff54b1d37165d23dcb",
+        "ticks.txt": "80f147eb72e1b6bf12fc7ae82e93c5c349d5ebce4f6be9e9d9ab90f36d995fc7",
+        "lanes.csv": "6a3a96e677bff7873dd96c9070aff7840ef19aef961d81235d9b3f05b579a457",
+        "sync.bin": "8420c2a422ce83ffedc953aa11e4a9ee92724e911c934a24f245b13bf0f5acd7",
+        "registry.txt": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      },
+      "positiveReads": 9526
+    },
+    {
+      "profile": "player",
+      "writer": "host",
+      "liveThroughEnd": 268,
+      "checks": 6,
+      "tails": 2,
+      "verdict": true,
+      "faults": {
+        "warnings": 7,
+        "traces": 1,
+        "errors": 0,
+        "desync": 0,
+        "imageLoads": 0,
+        "moves": 0,
+        "receiver106": 0
+      },
+      "outcomes": {
+        "lastBeat": 267,
+        "readerBeats": 270,
+        "frames": 270,
+        "syncBytes": 158451,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 237
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 185
+          }
+        ]
+      },
+      "hashes": {
+        "state.txt": "1c31f47f4f0321cd01416feb8bfa5f2380f021e6e4d2a7ff54b1d37165d23dcb",
+        "ticks.txt": "80f147eb72e1b6bf12fc7ae82e93c5c349d5ebce4f6be9e9d9ab90f36d995fc7",
+        "lanes.csv": "6a3a96e677bff7873dd96c9070aff7840ef19aef961d81235d9b3f05b579a457",
+        "sync.bin": "8420c2a422ce83ffedc953aa11e4a9ee92724e911c934a24f245b13bf0f5acd7",
+        "registry.txt": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      },
+      "positiveReads": 9521
+    },
+    {
+      "profile": "player",
+      "writer": "guest",
+      "liveThroughEnd": 268,
+      "checks": 6,
+      "tails": 2,
+      "verdict": true,
+      "faults": {
+        "warnings": 7,
+        "traces": 1,
+        "errors": 0,
+        "desync": 0,
+        "imageLoads": 0,
+        "moves": 0,
+        "receiver106": 0
+      },
+      "outcomes": {
+        "lastBeat": 267,
+        "readerBeats": 270,
+        "frames": 270,
+        "syncBytes": 158451,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 237
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 185
+          }
+        ]
+      },
+      "hashes": {
+        "state.txt": "1c31f47f4f0321cd01416feb8bfa5f2380f021e6e4d2a7ff54b1d37165d23dcb",
+        "ticks.txt": "80f147eb72e1b6bf12fc7ae82e93c5c349d5ebce4f6be9e9d9ab90f36d995fc7",
+        "lanes.csv": "6a3a96e677bff7873dd96c9070aff7840ef19aef961d81235d9b3f05b579a457",
+        "sync.bin": "8420c2a422ce83ffedc953aa11e4a9ee92724e911c934a24f245b13bf0f5acd7",
+        "registry.txt": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      },
+      "positiveReads": 9521
+    }
+  ],
+  "mismatches": [],
+  "desktop": [
+    {
+      "name": "cross-x64",
+      "source": "host",
+      "digest": "518257f2d17019bedc71ceff346e554c42f9bd875e77d7a6588a72f0ef5faa28",
+      "receipt": {
+        "code": 0,
+        "displayed": 0,
+        "udp": false,
+        "tcp": false,
+        "closed": null,
+        "forced": false
+      },
+      "faults": {
+        "warnings": 7,
+        "traces": 1,
+        "errors": 0,
+        "desync": 0,
+        "imageLoads": 0,
+        "moves": 0,
+        "receiver106": 0
+      },
+      "score": true,
+      "revision": true,
+      "fixes": true,
+      "marker": true,
+      "endEvents": 2
+    },
+    {
+      "name": "cross-peer",
+      "source": "guest",
+      "digest": "134fa84bdfbccd7c83768ab9321c3b744d8e9dc00d1f2e2976cb2fc89530da09",
+      "receipt": {
+        "forced": false,
+        "closed": true,
+        "tcp": false,
+        "displayed": 26,
+        "udp": false,
+        "code": 0
+      },
+      "faults": {
+        "warnings": 6,
+        "traces": 0,
+        "errors": 0,
+        "desync": 0,
+        "imageLoads": 0,
+        "moves": 0,
+        "receiver106": 0
+      },
+      "score": true,
+      "revision": true,
+      "fixes": null,
+      "marker": null,
+      "endEvents": 2
+    },
+    {
+      "name": "preflight",
+      "source": "host",
+      "digest": "518257f2d17019bedc71ceff346e554c42f9bd875e77d7a6588a72f0ef5faa28",
+      "receipt": {
+        "displayed": 0,
+        "closed": null,
+        "udp": false,
+        "forced": false,
+        "code": 0,
+        "tcp": false
+      },
+      "faults": {
+        "warnings": 7,
+        "traces": 1,
+        "errors": 0,
+        "desync": 0,
+        "imageLoads": 0,
+        "moves": 0,
+        "receiver106": 0
+      },
+      "score": true,
+      "revision": true,
+      "fixes": true,
+      "marker": true,
+      "endEvents": 2
+    }
+  ]
+}

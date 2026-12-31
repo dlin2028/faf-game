@@ -1,0 +1,18 @@
+save_order	kind	name	type	x	y	z	size	amount
+73	label	neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz	Blank Marker	0.000000	0.000000	0.000000	-	-
+74	expansion	Large Expansion Area 0	Large Expansion Area	227.500000	36.867188	372.500000	-	-
+75	expansion	Large Expansion Area 0 sym 0	Large Expansion Area	797.500000	36.867188	652.500000	-	-
+76	expansion	Large Expansion Area 0 sym 1	Large Expansion Area	372.500000	36.867188	797.500000	-	-
+77	expansion	Large Expansion Area 0 sym 2	Large Expansion Area	652.500000	36.867188	227.500000	-	-
+78	expansion	Large Expansion Area 1	Large Expansion Area	425.500000	36.890625	485.500000	-	-
+79	expansion	Large Expansion Area 1 sym 0	Large Expansion Area	599.500000	36.890625	539.500000	-	-
+80	expansion	Large Expansion Area 1 sym 1	Large Expansion Area	485.500000	36.890625	599.500000	-	-
+81	expansion	Large Expansion Area 1 sym 2	Large Expansion Area	539.500000	36.890625	425.500000	-	-
+82	expansion	Large Expansion Area 0	Expansion Area	227.500000	36.867188	372.500000	-	-
+83	expansion	Large Expansion Area 0 sym 0	Expansion Area	797.500000	36.867188	652.500000	-	-
+84	expansion	Large Expansion Area 0 sym 1	Expansion Area	372.500000	36.867188	797.500000	-	-
+85	expansion	Large Expansion Area 0 sym 2	Expansion Area	652.500000	36.867188	227.500000	-	-
+86	expansion	Large Expansion Area 1	Expansion Area	425.500000	36.890625	485.500000	-	-
+87	expansion	Large Expansion Area 1 sym 0	Expansion Area	599.500000	36.890625	539.500000	-	-
+88	expansion	Large Expansion Area 1 sym 1	Expansion Area	485.500000	36.890625	599.500000	-	-
+89	expansion	Large Expansion Area 1 sym 2	Expansion Area	539.500000	36.890625	425.500000	-	-

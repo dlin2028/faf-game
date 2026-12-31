@@ -1,0 +1,10 @@
+vpath	original_level0	sim110_level0	original_all	sim110_all
+/env/common/decals/erosion007_normals.dds	graded-partial	graded-zero-full	graded-partial	graded-zero-full
+/env/common/decals/rock010_normals.dds	graded-partial	graded-zero-full	graded-partial	graded-zero-full
+/env/common/props/hydrocarbondeposit01_normalsts.dds	graded-zero-full	graded-partial	graded-zero-full	graded-partial
+/env/common/props/hydrocarbondeposit01_specteam.dds	opaque	zero	opaque	zero
+/env/common/props/massdeposit01_specteam.dds	opaque	zero	opaque	zero
+/env/red barrens/layers/macrotexture001_albedo.dds	graded-zero	opaque	graded-zero	opaque
+/textures/engine/waves.dds	zero	graded-partial	zero	graded-partial
+/textures/particles/cloud_alpha_01.dds	graded-zero	graded-zero-full	graded-zero	graded-zero-full
+/textures/particles/cloud_smoke_alpha_12.dds	graded-zero	graded-zero-full	graded-zero	graded-zero-full

@@ -1,0 +1,5 @@
+trial	role	seed	authority	priorAdvances	finalAdvances	lastBeat	defeat	victory	readers	states	tails	checks	desktop	warnings	fallbacks	fallback_paths	lookup_failures	load_failures	first_failure
+b01	host	30412317	0	103	268	259	army1@177	army2@229	4	1040	8	6	3	62	57	38	0	0	/textures/environment/defaultbackground.dds
+b02	guest	111035446	1	109	276	267	army2@185	army1@237	4	1072	8	6	3	62	57	38	0	0	/textures/environment/defaultbackground.dds
+m01	host	26712848	0	101	267	259	army1@177	army2@229	4	1040	8	6	2	55	117	38	1	1	/textures/ui/uef/menus02/background-paint03_bmp.dds
+m03	guest	233598079	1	109	276	267	army2@185	army1@237	4	1072	8	6	2	57	123	38	0	2	/textures/environment/defaultbackground.dds

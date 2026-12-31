@@ -21,9 +21,12 @@ The [Player installer](../Install-Play.ps1) selects sim-108.
 and joined a custom game. The [Independent and Player readers](reference/fixtures/T513/README.md)
 agree on the current Relay Plain skirmish through beat 2487.
 The sim-32 recording still diverges at 62 on sim-108.
-The default stays at sim-32. [Neroxis maps](GOAL.md#neroxis-maps)
-are now the target for standalone play, service matches and replay
-exchange. All three still need verification on generated maps.
+The default stays at sim-32. [Neroxis Player](reference/fixtures/T529/README.md)
+adds Syrtis Plateau to the sim-108 Player. The [two private games](reference/fixtures/T526/README.md)
+used a separate mount for the same generated map. The existing peer
+vault supplied all seven matching files. Both roles and four desktop
+playbacks reached matching results. Ordinary service play, automatic
+delivery and full standalone coverage remain open.
 Keep [stock map observations](reference/fixtures/T353/findings.md)
 for regression work only.
 

@@ -1,0 +1,39 @@
+vpath	count	stages	log_rows
+/textures/environment/defaultbackground.dds	1	start	317
+/env/geothermal/decals/crater04_normals.dds	1	start	318
+/env/common/decals/erosion000_normals.dds	1	start	319
+/env/common/decals/erosion_normals.dds	1	start	320
+/env/common/decals/erosion008_normals.dds	1	start	321
+/env/geothermal/decals/crater_02_normals.dds	1	start	322
+/env/geothermal/decals/gt_noise02_normals.dds	1	start	323
+/env/common/decals/erosion005_normals.dds	1	start	324
+/env/common/decals/rock009_normals.dds	1	start	325
+/env/common/decals/rock011_normals.dds	1	start	326
+/env/geothermal/decals/gt_noise01_normals.dds	1	start	327
+/env/common/decals/rock013_normals.dds	1	start	328
+/env/common/decals/erosion002_normals.dds	1	start	329
+/env/geothermal/decals/crater_01_normals.dds	1	start	330
+/env/common/decals/rock012_normals.dds	1	start	331
+/env/geothermal/decals/crater07_normals.dds	1	start	332
+/env/geothermal/decals/crater09_normals.dds	1	start	333
+/env/geothermal/decals/crater06_normals.dds	1	start	334
+/env/redrocks/props/trees/redtree01_s1_albedo.dds	13	sim-init,after-destruction	406,407,409,410,506,507,508,509,510,511,512,513,514
+/env/redrocks/props/trees/groups/redtree01_group1_lod2_albedo.dds	1	sim-init	408
+/env/redrocks/props/trees/groups/redtree01_group2_lod2_albedo.dds	1	sim-init	411
+/env/redrocks/props/trees/carotenoid01_s1_albedo.dds	4	sim-init	412,413,415,416
+/env/redrocks/props/trees/groups/carotenoid01_group1_lod2_albedo.dds	1	sim-init	414
+/env/redrocks/props/trees/groups/carotenoid01_group2_lod2_albedo.dds	1	sim-init	417
+/env/red barrens/layers/rb_redmud_albedo.dds	1	sim-init	476
+/env/red barrens/layers/rb_sandwet.dds	1	sim-init	477
+/env/red barrens/layers/rb_cracked_albedo.dds	1	sim-init	478
+/env/red barrens/layers/rb_sandwet_albedo.dds	2	sim-init	479,480
+/env/red barrens/layers/rb_rock02_albedo.dds	1	sim-init	481
+/env/red barrens/layers/rb_redmud_normal.dds	2	sim-init	482,485
+/env/red barrens/layers/rb_cracked_normal.dds	1	sim-init	483
+/env/red barrens/layers/rb_sand_normal.dds	1	sim-init	484
+/env/red barrens/layers/rb_rock06_normal.dds	1	sim-init	486
+/env/red barrens/layers/rb_sandwet_normal.dds	2	sim-init	487,488
+/env/tundra/layers/tund_sandlight_normal.dds	1	sim-init	489
+/textures/engine/waterramp_redrock01.dds	1	sim-init	490
+/textures/engine/waves000.dds	1	sim-init	493
+/textures/engine/waves001.dds	2	sim-init	494,495

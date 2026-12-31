@@ -1,0 +1,65 @@
+run	source	row	op	vpath	T525_sim110	stage	request_spelling
+guest	log	345	fallback	/textures/environment/defaultbackground.dds	missing	lobby	/textures/environment/defaultbackground.dds
+guest	log	346	fallback	/env/geothermal/decals/crater04_normals.dds	missing	lobby	/env/Geothermal/decals/Crater04_normals.dds
+guest	log	347	fallback	/env/common/decals/erosion000_normals.dds	missing	lobby	/env/Common/decals/erosion000_normals.dds
+guest	log	348	fallback	/env/common/decals/erosion_normals.dds	missing	lobby	/env/Common/decals/erosion_normals.dds
+guest	log	349	fallback	/env/common/decals/erosion008_normals.dds	missing	lobby	/env/Common/decals/erosion008_normals.dds
+guest	log	350	fallback	/env/geothermal/decals/crater_02_normals.dds	missing	lobby	/env/Geothermal/decals/Crater_02_normals.dds
+guest	log	351	fallback	/env/geothermal/decals/gt_noise02_normals.dds	missing	lobby	/env/Geothermal/decals/GT_noise02_normals.dds
+guest	log	352	fallback	/env/common/decals/erosion005_normals.dds	missing	lobby	/env/Common/decals/erosion005_normals.dds
+guest	log	353	fallback	/env/common/decals/rock009_normals.dds	missing	lobby	/env/Common/decals/Rock009_normals.dds
+guest	log	354	fallback	/env/common/decals/rock011_normals.dds	missing	lobby	/env/Common/decals/Rock011_normals.dds
+guest	log	355	fallback	/env/geothermal/decals/gt_noise01_normals.dds	missing	lobby	/env/Geothermal/decals/GT_noise01_normals.dds
+guest	log	356	fallback	/env/common/decals/rock013_normals.dds	missing	lobby	/env/Common/decals/Rock013_normals.dds
+guest	log	357	fallback	/env/common/decals/erosion002_normals.dds	missing	lobby	/env/Common/decals/erosion002_normals.dds
+guest	log	358	fallback	/env/geothermal/decals/crater_01_normals.dds	missing	lobby	/env/Geothermal/decals/Crater_01_normals.dds
+guest	log	359	fallback	/env/common/decals/rock012_normals.dds	missing	lobby	/env/Common/decals/Rock012_normals.dds
+guest	log	360	fallback	/env/geothermal/decals/crater07_normals.dds	missing	lobby	/env/Geothermal/decals/Crater07_normals.dds
+guest	log	361	fallback	/env/geothermal/decals/crater09_normals.dds	missing	lobby	/env/Geothermal/decals/Crater09_normals.dds
+guest	log	362	fallback	/env/geothermal/decals/crater06_normals.dds	missing	lobby	/env/Geothermal/decals/Crater06_normals.dds
+guest	log	437	decode	/textures/environment/horizonlookup.dds	-	sim-init	/textures/environment/horizonlookup.dds
+guest	log	447	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	sim-init	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	448	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	sim-init	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	449	fallback	/env/redrocks/props/trees/groups/redtree01_group1_lod2_albedo.dds	missing	sim-init	/env/redrocks/props/trees/groups/RedTree01_Group1_LOD2_albedo.dds
+guest	log	450	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	sim-init	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	451	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	sim-init	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	452	fallback	/env/redrocks/props/trees/groups/redtree01_group2_lod2_albedo.dds	missing	sim-init	/env/redrocks/props/trees/groups/RedTree01_Group2_LOD2_albedo.dds
+guest	log	453	fallback	/env/redrocks/props/trees/carotenoid01_s1_albedo.dds	missing	sim-init	/env/redrocks/props/trees/Carotenoid01_s1_albedo.dds
+guest	log	454	fallback	/env/redrocks/props/trees/carotenoid01_s1_albedo.dds	missing	sim-init	/env/redrocks/props/trees/Carotenoid01_s1_albedo.dds
+guest	log	455	fallback	/env/redrocks/props/trees/groups/carotenoid01_group1_lod2_albedo.dds	missing	sim-init	/env/redrocks/props/trees/groups/Carotenoid01_Group1_LOD2_albedo.dds
+guest	log	456	fallback	/env/redrocks/props/trees/carotenoid01_s1_albedo.dds	missing	sim-init	/env/redrocks/props/trees/Carotenoid01_s1_albedo.dds
+guest	log	457	fallback	/env/redrocks/props/trees/carotenoid01_s1_albedo.dds	missing	sim-init	/env/redrocks/props/trees/Carotenoid01_s1_albedo.dds
+guest	log	458	fallback	/env/redrocks/props/trees/groups/carotenoid01_group2_lod2_albedo.dds	missing	sim-init	/env/redrocks/props/trees/groups/Carotenoid01_Group2_LOD2_albedo.dds
+guest	log	519	fallback	/env/red barrens/layers/rb_redmud_albedo.dds	missing	sim-init	/env/Red Barrens/Layers/RB_RedMud_albedo.dds
+guest	log	520	fallback	/env/red barrens/layers/rb_sandwet.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Sandwet.dds
+guest	log	521	fallback	/env/red barrens/layers/rb_cracked_albedo.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Cracked_albedo.DDS
+guest	log	522	fallback	/env/red barrens/layers/rb_sandwet_albedo.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Sandwet_albedo.dds
+guest	log	523	fallback	/env/red barrens/layers/rb_sandwet_albedo.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Sandwet_albedo.dds
+guest	log	524	fallback	/env/red barrens/layers/rb_rock02_albedo.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Rock02_albedo.DDS
+guest	log	525	fallback	/env/red barrens/layers/rb_redmud_normal.dds	missing	sim-init	/env/Red Barrens/Layers/RB_RedMud_normal.dds
+guest	log	526	fallback	/env/red barrens/layers/rb_cracked_normal.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Cracked_normal.DDS
+guest	log	527	fallback	/env/red barrens/layers/rb_sand_normal.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Sand_normal.dds
+guest	log	528	fallback	/env/red barrens/layers/rb_redmud_normal.dds	missing	sim-init	/env/Red Barrens/Layers/RB_RedMud_normal.dds
+guest	log	529	fallback	/env/red barrens/layers/rb_rock06_normal.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Rock06_normal.dds
+guest	log	530	fallback	/env/red barrens/layers/rb_sandwet_normal.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Sandwet_normal.dds
+guest	log	531	fallback	/env/red barrens/layers/rb_sandwet_normal.dds	missing	sim-init	/env/Red Barrens/Layers/RB_Sandwet_normal.dds
+guest	log	532	fallback	/env/tundra/layers/tund_sandlight_normal.dds	missing	sim-init	/env/Tundra/Layers/Tund_sandLight_normal.dds
+guest	log	533	fallback	/textures/engine/waterramp_redrock01.dds	missing	sim-init	/textures/engine/waterramp_redrock01.dds
+guest	log	536	fallback	/textures/engine/waves000.dds	missing	sim-init	/textures/engine/waves000.dds
+guest	log	537	fallback	/textures/engine/waves001.dds	missing	sim-init	/textures/engine/waves001.dds
+guest	log	538	fallback	/textures/engine/waves001.dds	missing	sim-init	/textures/engine/waves001.dds
+guest	log	572	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	after-destruction	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	573	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	after-destruction	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	574	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	after-destruction	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	575	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	after-destruction	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	576	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	after-destruction	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	577	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	after-destruction	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	578	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	after-destruction	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	579	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	after-destruction	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	580	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	after-destruction	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	601	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	score	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	602	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	score	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	603	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	score	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	604	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	score	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	605	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	score	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
+guest	log	606	fallback	/env/redrocks/props/trees/redtree01_s1_albedo.dds	missing	score	/env/redrocks/props/trees/RedTree01_s1_albedo.dds
