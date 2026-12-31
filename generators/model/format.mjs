@@ -54,6 +54,7 @@ function rearPivot(path, bones, count) {
 export function writeSCM(design, { vertices, indices, skin }, count) {
   const { bones, path, linked } = design
   if (linked) checkFrames(design, count, true)
+  else if (design.propBasis!==undefined || design.powerBase) throw Error('Unverified wreckage frame')
   const silo = linked && ['uab2305','ueb2305','urb2305','xsb2305'].includes(design.id)
   const firing = linked && ['uab2108','ueb2108','urb2108','xsb2108','ueb2301','ueb2304','ual0101','ual0103'].includes(design.id)
   const reserved = linked && (silo || firing || Object.hasOwn(batteries,design.id)) &&
@@ -84,7 +85,10 @@ export function writeSCM(design, { vertices, indices, skin }, count) {
     const socketFrame = design.rootPlants && i > 0
     if (socketFrame && (!/^\/env\/(?:desert|evergreen|lava|redrocks|swamp|tropical|tundra)\/props\/trees\/groups\/\w+_lod0\.scm$/.test(path) || bones[i].restRotation?.length !== 12))
       throw Error('Invalid tree socket')
-    const inverse = socketFrame ? inverseSocket(bones[i]) : inverseBind(bones[i])
+    const basis=design.propBasis?.[i]
+    const inverse = basis
+      ? [0,3,6,9].flatMap(k=>[...basis.slice(k,k+3),Number(k===9)])
+      : socketFrame ? inverseSocket(bones[i]) : inverseBind(bones[i])
     floats(out, start, [...inverse, ...local, ...rotation])
     out.writeUInt32LE(offset, start + 92)
     out.writeInt32LE(parent, start + 96)

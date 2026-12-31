@@ -1275,6 +1275,11 @@ const extractorLayouts=new Map([
   ['xsb1302',[-1,0,0,0]]
 ].map(([id,path])=>[id,[path,path.map((_,i)=>i?'Lug'+i:id.toUpperCase())]]))
 
+const powerLayouts=new Map([
+  ['uab1303',[[-1,0,1,1,1],['UAB1303','B04','B01','B02','B03']]],
+  ['ueb1101',[[-1,0,0,2,2,2,2,1],['UEB1101','B01','B02','B03','B06','B04','B05','Exhaust01']]],
+])
+
 const staticRiderLayouts=new Map([
   ['url0111',[[-1,0,1,0,0,0,2],['URL0111','Launcher','Missile','Exhaust_Left','Exhaust_Right','AttachPoint','Lug6']]]
 ])
@@ -1287,7 +1292,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     : root === 'DAL311' ? 'dal0310' : root === 'xsb4202' ? 'xsb4201' : root.toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
-  const measuredLayout = [productionLayouts,navalLayouts,extractorLayouts,hydroLayout,staticRiderLayouts].map(rows=>rows.get(id)).find(row=>
+  const measuredLayout = [productionLayouts,navalLayouts,extractorLayouts,hydroLayout,staticRiderLayouts,powerLayouts].map(rows=>rows.get(id)).find(row=>
     row && row[0].length===joints.length &&
     row[0].every((parent,i)=>parent===joints[i][1] && row[1][i]===joints[i][0]))
   const prior = waterParents.get(id)
@@ -1465,7 +1470,38 @@ function registrationMatrix(path, parent, rest, frame, local, rotation) {
   return rows
 }
 
+// T566. Four power plants also supply the bind used for their wreckage.
+// The ordinary unit continues to use local controls and animation.
+const wreckageNames=new Map([
+  ['urb1201',['URB1201','Panels','FX']],
+  ['xsb1101',['XSB1101','Orb']],
+  ['xsb1201',['XSB1201','B01']],
+  ['xsb1301',['XSB1301','Orb','TargetBone01','TargetBone02','TargetBone03']]
+])
+
+function wreckageFrames({path,detail,joints,propBasis}) {
+  const id=path.split('/')[2], names=wreckageNames.get(id)
+  check(names && path==='/units/'+id+'/'+id+'_lod0.scm' && detail===0 &&
+    names.length===joints.length && Array.isArray(propBasis) && propBasis.length===joints.length,
+    'Unexpected wreckage model')
+  return joints.map(([label,parent,rest,frame],i)=>{
+    check(label===names[i] && parent===(i===0 ? -1 : 0), 'Invalid wreckage selector')
+    const reference=inverseBindFrame(vector(rest),vector(frame,4))
+    const values=vector(propBasis[i],12)
+    const matrix=[]
+    for (let j=0;j<12;j++) {
+      const x=values[j]
+      check(x===Math.fround(x) && Math.abs(x-reference[matrix.length])<=(j<9 ? 1e-6 : 1e-5),
+        'Invalid wreckage basis')
+      matrix.push(x)
+      if (j%3===2) matrix.push(j===11 ? 1 : 0)
+    }
+    return matrix
+  })
+}
+
 export function encodeMesh(mesh) {
+  const wreckage=mesh.propBasis===undefined ? undefined : wreckageFrames(mesh)
   const { joints } = mesh
   const { offsets, end } = labelTable(joints, 64, 6)
   const linked = linkedLayout(mesh)
@@ -1514,7 +1550,7 @@ export function encodeMesh(mesh) {
 
   joints.forEach(([label, parent, rest, frame, local, rotation], j) => {
     check(Number.isInteger(parent) && (j === 0 ? parent === -1 : parent >= 0 && parent < j), 'Invalid parent')
-    const inverse = Array.isArray(frame) && frame.length === 12
+    const inverse = wreckage ? wreckage[j] : Array.isArray(frame) && frame.length === 12
       ? registrationMatrix(mesh.path,parent,rest,frame,local,rotation)
       : inverseBindFrame(vector(rest), frame === 'aft' ? [0,0,-1,0] : frame)
     const at = end + j * 108

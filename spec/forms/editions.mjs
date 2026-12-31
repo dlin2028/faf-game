@@ -22,7 +22,12 @@ function index(text,ext='') {
     assert(!/\/(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\/|\.)/.test(id),'Reserved component '+id)
     assert(prior<id,'Unordered or duplicate design '+id)
     assert(id.endsWith(ext),'Wrong family '+id)
-    const fields=id.endsWith('.scm') ? 'path scale detail joints parts' : 'path duration frames tracks'
+    let fields=id.endsWith('.scm') ? 'path scale detail joints parts' : 'path duration frames tracks'
+    if (Object.hasOwn(record,'propBasis')) {
+      assert.match(id,/^\/units\/(urb1201|xsb1101|xsb1201|xsb1301)\/\1_lod0\.scm$/)
+      assert(record.detail===0 && Array.isArray(record.propBasis) && record.propBasis.length===record.joints.length,id)
+      fields+=' propBasis'
+    }
     assert.equal(Object.keys(record).join(' '),fields,id)
     records.set(id,line+'\n')
     prior=id

@@ -1,0 +1,15 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T545	travel-3840-13-bff7bcd35cdb-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T545	sensors-urb3201-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T545	fire-1-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T545	fire-coast-west-xsb2205-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T545	fire-coast-west-xrb2309-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T545	fire-fleet-turn-uas0203-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T560	strategic-559-experimental-p	matched	recovered	different	0	0	4195	4195	-	-	-	5	point	x	0	0	0	0	-	-	-	-	-	-
+T560	strategic-561-restart-p	matched	recovered	different	0	0	4197	4197	-	-	-	5	point	x	0	0	0	0	-	-	-	-	-	-
+T563	power-562-uab-p	matched	recovered	different	0	0	1229	1229	-	-	-	5	point	x	0	0	0	0	-	-	-	-	-	-
+T563	power-562-ueb-p	matched	recovered	different	0	0	1470	1470	-	-	-	5	point	y	0	0	0	0	-	-	-	-	-	-
+T563	power-562-xsb-p	matched	recovered	different	0	0	2200	2200	-	-	-	5	point	y	0	0	0	0	-	-	-	-	-	-
+T563	power-562-xab-p	matched	recovered	different	0	0	248	248	-	-	-	5	point	y	0	0	0	0	-	-	-	-	-	-
+T563	power-562-urb-p	matched	recovered	different	0	0	733	733	-	-	-	5	point	y	0	0	0	0	-	-	-	-	-	-
+T566	wreck-564-p	matched	recovered	different	0	0	793	731	-	-	-	5	point	x	0	0	0	0	-	-	-	-	-	-

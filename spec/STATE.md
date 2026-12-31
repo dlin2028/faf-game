@@ -9,20 +9,22 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-114](reproduction/sim-114.md) restores the measured transforms
-on six models. Two [sinking riders](reference/fixtures/T544/README.md)
-first affected state at 276 on sim-113. All [1,816 recordings](reference/fixtures/T545/README.md)
-now agree on states, checks, entries and ordered events through
-their limits. Eleven stored reports are absent. Twenty-three
-recordings pass every strict check. The [shutdown repeat](reference/fixtures/T545/tail-repeat.tsv)
-changed two strict results on the same build. XRL0302 still
-reproduces a shared activation fault in a separate diagnostic.
+[Sim-115](reproduction/sim-115.md) corrects production and
+damage controls on 12 models and two actions. The [1,840 recordings](reference/fixtures/T567/README.md)
+agree on states, checks, views, entries and events through their
+limits. All eight recovered event sequences were probe observations.
+The [beat-276 sinking fix](reference/fixtures/T545/README.md)
+still holds. Eleven stored reports are absent. Twenty-seven
+recordings pass every strict check. The [XRB2309 shutdown difference](reference/fixtures/T567/tails.tsv)
+starts at 215 after the cap of 200. XRL0302 retains the
+shared activation fault in a separate diagnostic.
 [Earlier AI checks](reference/fixtures/T520/README.md) remain available.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted
 and joined a custom game. The [Independent and Player readers](reference/fixtures/T513/README.md)
 agree on the current Relay Plain skirmish through beat 2487.
 The sim-32 recording still diverges at 62 on sim-108.
+
 The default stays at sim-32. [Neroxis Player](reference/fixtures/T529/README.md)
 adds Syrtis Plateau to the sim-108 Player. It [hosted and joined](reference/fixtures/T530/README.md)
 a local peer and [hosted again](reference/fixtures/T533/README.md).

@@ -1,5 +1,5 @@
 import { isDeepStrictEqual } from 'node:util'
-import { transferModel, boardingLayout, contactLayout, contactPoints, movementPoints, hasBoardingModel, hasContactModel } from './contact-actions.mjs'
+import { productionModel, transferModel, boardingLayout, contactLayout, contactPoints, movementPoints, hasBoardingModel, hasContactModel } from './contact-actions.mjs'
 import { impactLayout } from './impact-frames.mjs'
 import waterline from '../../spec/inventory/amphibious.json' with { type:'json' }
 import vehicles from '../../spec/inventory/vehicle-controls.json' with { type:'json' }
@@ -426,6 +426,16 @@ export function attachMovement(record,edition) {
 
 export function checkFrames(design,count,output=false) {
   const { id, path, bones, edition, artwork } = design
+  if (design.powerBase) {
+    const prior=design.powerBase
+    const rebuilt=productionModel({design:prior,path,lod:0},edition).design
+    if (prior.path!==path || (prior.edition!==undefined && prior.edition!==edition) ||
+        count!==bones.length || !rebuilt.powerBase || !isDeepStrictEqual(rebuilt,design))
+      throw Error('Invalid production controls on '+id)
+    if (prior.linked) checkFrames(prior,count,output)
+    return
+  }
+  if (design.propBasis!==undefined) throw Error('Unexpected wreckage basis on '+id)
   if (design.structureBase) {
     const prior=design.structureBase
     const rebuilt=transferModel({design:prior,path,lod:0},edition).design

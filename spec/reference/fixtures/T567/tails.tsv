@@ -1,0 +1,3 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T545	fire-coast-west-xrb2309-a	regressed	577a3e97934a95429c3e0b9b08eaa8012f28aa4f64978d35ea7ef8a920da415f	200	views	14	19	5	215	presence
+T545	fire-coast-west-xrb2309-a	regressed	577a3e97934a95429c3e0b9b08eaa8012f28aa4f64978d35ea7ef8a920da415f	200	entries	288	473	185	215	presence

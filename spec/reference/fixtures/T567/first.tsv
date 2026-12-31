@@ -1,0 +1,9 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T560	strategic-559-experimental-p	prior	5	point	3	x	1	xsb2401	4	4195	4195
+T560	strategic-561-restart-p	prior	5	point	3	x	1	xsb2401	4	4197	4197
+T563	power-562-uab-p	prior	5	point	11	x	2	uab1201	1	1229	1229
+T563	power-562-ueb-p	prior	5	point	2	y	1	ueb1101	3	1470	1470
+T563	power-562-xsb-p	prior	5	point	18	y	3	xsb1301	1	2200	2200
+T563	power-562-xab-p	prior	5	point	2	y	1	xab1401	1	248	248
+T563	power-562-urb-p	prior	5	point	101	y	4	urb1303	1	733	733
+T566	wreck-564-p	prior	5	point	8	x	1	urb1201	1	793	731

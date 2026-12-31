@@ -44,7 +44,7 @@ function meshRecord(path,design,detail,count) {
     [name,parent,rest,restRotation??pitch??0,local,rotation??[1,0,0,0]])
   const parts = []
   surface(design,detail,count,part=>parts.push(part))
-  return {path,scale:design.dims,detail,joints,parts}
+  return {path,scale:design.dims,detail,joints,parts,...(design.propBasis ? {propBasis:design.propBasis} : {})}
 }
 
 export function recordsOfArt() {

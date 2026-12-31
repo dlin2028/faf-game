@@ -1,0 +1,229 @@
+id	unit	mechanic	stage	scope	rows	state
+strategic-559-experimental-p	xsb2401	attachment	point	Launch chain 0	1045	matched
+strategic-559-experimental-p	xsb2401	attachment	point	Launch chain 1	1049	matched
+strategic-559-experimental-p	xsb2401	attachment	point	Launch chain 2	1049	matched
+strategic-559-experimental-p	xsb2401	attachment	point	Launch chain 3	1049	matched
+strategic-559-experimental-p	xsb2401	attachment	point	Launch chain 4	1048	matched
+strategic-559-experimental-p	xsb2401	attachment	point	Launch chain 5	1068	matched
+strategic-559-experimental-p	xsb2401	special	stock	Production, pause request and ammunition expenditure	7	matched
+strategic-559-experimental-p	xsb2401	weapons	birth	Live missile after manufacture	1	matched
+strategic-559-experimental-p	xsb2401	targeting	launch	Ground target	1	matched
+strategic-559-experimental-p	ueb1301	damage	hp	Strategic impact and health loss	5	matched
+strategic-559-experimental-p	ueb1301	destruction	gone	Target removed after impact	1	matched
+strategic-559-interception-p	ueb4302	attachment	point	Launch chain 0	393	matched
+strategic-559-interception-p	ueb4302	attachment	point	Launch chain 4	393	matched
+strategic-559-interception-p	ueb4302	special	stock	Production, pause request and ammunition expenditure	18	matched
+strategic-559-interception-p	ueb4302	weapons	birth	Live missile after manufacture	2	matched
+strategic-559-interception-p	ueb4302	targeting	launch	Incoming missile	2	matched
+strategic-559-interception-p	ueb2305	attachment	point	Launch chain 0	393	matched
+strategic-559-interception-p	ueb2305	attachment	point	Launch chain 5	393	matched
+strategic-559-interception-p	ueb2305	special	stock	Production, pause request and ammunition expenditure	18	matched
+strategic-559-interception-p	ueb2305	weapons	birth	Live missile after manufacture	2	matched
+strategic-559-interception-p	ueb2305	targeting	launch	Ground target	2	matched
+strategic-561-aeon-p	uab4302	attachment	point	Launch chain 0	3445	matched
+strategic-561-aeon-p	uab4302	attachment	point	Launch chain 1	3445	matched
+strategic-561-aeon-p	uab4302	special	stock	Production, pause request and ammunition expenditure	18	matched
+strategic-561-aeon-p	uab4302	weapons	birth	Live missile after manufacture	2	matched
+strategic-561-aeon-p	uab4302	targeting	launch	Incoming missile	2	matched
+strategic-561-aeon-p	uab2305	attachment	point	Launch chain 0	3445	matched
+strategic-561-aeon-p	uab2305	attachment	point	Launch chain 4	3446	matched
+strategic-561-aeon-p	uab2305	attachment	point	Launch chain 12	3445	matched
+strategic-561-aeon-p	uab2305	special	stock	Production, pause request and ammunition expenditure	18	matched
+strategic-561-aeon-p	uab2305	weapons	birth	Live missile after manufacture	2	matched
+strategic-561-aeon-p	uab2305	targeting	launch	Ground target	2	matched
+strategic-561-cybran-p	urb4302	attachment	point	Launch chain 0	3445	matched
+strategic-561-cybran-p	urb4302	attachment	point	Launch chain 5	3445	matched
+strategic-561-cybran-p	urb4302	special	stock	Production, pause request and ammunition expenditure	18	matched
+strategic-561-cybran-p	urb4302	weapons	birth	Live missile after manufacture	2	matched
+strategic-561-cybran-p	urb4302	targeting	launch	Incoming missile	2	matched
+strategic-561-cybran-p	urb2305	attachment	point	Launch chain 0	3445	matched
+strategic-561-cybran-p	urb2305	attachment	point	Launch chain 7	3445	matched
+strategic-561-cybran-p	urb2305	special	stock	Production, pause request and ammunition expenditure	18	matched
+strategic-561-cybran-p	urb2305	weapons	birth	Live missile after manufacture	2	matched
+strategic-561-cybran-p	urb2305	targeting	launch	Ground target	2	matched
+strategic-561-seraphim-p	xsb4302	attachment	point	Launch chain 0	3445	matched
+strategic-561-seraphim-p	xsb4302	attachment	point	Launch chain 7	3445	matched
+strategic-561-seraphim-p	xsb4302	attachment	point	Launch chain 8	3445	matched
+strategic-561-seraphim-p	xsb4302	special	stock	Production, pause request and ammunition expenditure	18	matched
+strategic-561-seraphim-p	xsb4302	weapons	birth	Live missile after manufacture	2	matched
+strategic-561-seraphim-p	xsb4302	targeting	launch	Incoming missile	2	matched
+strategic-561-seraphim-p	xsb2305	attachment	point	Launch chain 0	3445	matched
+strategic-561-seraphim-p	xsb2305	attachment	point	Launch chain 10	3445	matched
+strategic-561-seraphim-p	xsb2305	special	stock	Production, pause request and ammunition expenditure	18	matched
+strategic-561-seraphim-p	xsb2305	weapons	birth	Live missile after manufacture	2	matched
+strategic-561-seraphim-p	xsb2305	targeting	launch	Ground target	2	matched
+strategic-561-restart-p	xsb2401	attachment	point	Launch chain 0	1045	matched
+strategic-561-restart-p	xsb2401	attachment	point	Launch chain 1	1049	matched
+strategic-561-restart-p	xsb2401	attachment	point	Launch chain 2	1049	matched
+strategic-561-restart-p	xsb2401	attachment	point	Launch chain 3	1049	matched
+strategic-561-restart-p	xsb2401	attachment	point	Launch chain 4	1050	matched
+strategic-561-restart-p	xsb2401	attachment	point	Launch chain 5	1068	matched
+strategic-561-restart-p	xsb2401	special	stock	Production, pause request and ammunition expenditure	9	matched
+strategic-561-restart-p	xsb2401	weapons	birth	Live missile after manufacture	1	matched
+strategic-561-restart-p	xsb2401	targeting	launch	Ground target	1	matched
+strategic-561-restart-p	ueb1301	damage	hp	Strategic impact and health loss	5	matched
+strategic-561-restart-p	ueb1301	destruction	gone	Target removed after impact	1	matched
+power-562-uab-p	uab1101	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-uab-p	uab1101	economy	balance	Bank and flow of the producing army	500	matched
+power-562-uab-p	uab1101	attachment	point	2 production requests at uab1101/0	246	matched
+power-562-uab-p	uab1201	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-uab-p	uab1201	economy	balance	Bank and flow of the producing army	500	matched
+power-562-uab-p	uab1201	attachment	point	2 production requests at uab1201/0	246	matched
+power-562-uab-p	uab1201	attachment	point	3 production requests at uab1201/1	247	matched
+power-562-uab-p	uab1301	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-uab-p	uab1301	economy	balance	Bank and flow of the producing army	500	matched
+power-562-uab-p	uab1301	attachment	point	2 production requests at uab1301/0	246	matched
+power-562-uab-p	uab1301	attachment	point	3 production requests at uab1301/1	247	matched
+power-562-uab-p	uab1303	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-uab-p	uab1303	economy	balance	Bank and flow of the producing army	500	matched
+power-562-uab-p	uab1303	special	callback	Manual and automatic production changes	17	matched
+power-562-uab-p	uab1303	attachment	point	1 production requests at uab1303/2	245	matched
+power-562-uab-p	uab1303	attachment	point	1 production requests at uab1303/3	245	matched
+power-562-uab-p	uab1303	attachment	point	1 production requests at uab1303/4	245	matched
+power-562-uab-p	uab1303	attachment	point	3 production requests at uab1303/1	247	matched
+power-562-ueb-p	ueb1101	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-ueb-p	ueb1101	economy	balance	Bank and flow of the producing army	500	matched
+power-562-ueb-p	ueb1101	attachment	point	1 production requests at ueb1101/3	245	matched
+power-562-ueb-p	ueb1101	attachment	point	1 production requests at ueb1101/5	245	matched
+power-562-ueb-p	ueb1101	attachment	point	1 production requests at ueb1101/6	245	matched
+power-562-ueb-p	ueb1101	attachment	point	1 production requests at ueb1101/4	245	matched
+power-562-ueb-p	ueb1101	attachment	point	1 production requests at ueb1101/1	245	matched
+power-562-ueb-p	ueb1101	attachment	point	1 production requests at ueb1101/2	245	matched
+power-562-ueb-p	ueb1101	attachment	point	1 production requests at ueb1101/7	245	matched
+power-562-ueb-p	ueb1201	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-ueb-p	ueb1201	economy	balance	Bank and flow of the producing army	500	matched
+power-562-ueb-p	ueb1301	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-ueb-p	ueb1301	economy	balance	Bank and flow of the producing army	500	matched
+power-562-ueb-p	ueb1303	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-ueb-p	ueb1303	economy	balance	Bank and flow of the producing army	500	matched
+power-562-ueb-p	ueb1303	special	callback	Manual and automatic production changes	17	matched
+power-562-ueb-p	ueb1303	attachment	point	1 production requests at ueb1303/1	245	matched
+power-562-xsb-p	xsb1101	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-xsb-p	xsb1101	economy	balance	Bank and flow of the producing army	500	matched
+power-562-xsb-p	xsb1101	attachment	point	2 production requests at xsb1101/0	246	matched
+power-562-xsb-p	xsb1201	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-xsb-p	xsb1201	economy	balance	Bank and flow of the producing army	500	matched
+power-562-xsb-p	xsb1201	attachment	point	2 production requests at xsb1201/0	246	matched
+power-562-xsb-p	xsb1301	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-xsb-p	xsb1301	economy	balance	Bank and flow of the producing army	500	matched
+power-562-xsb-p	xsb1301	attachment	point	3 production requests at xsb1301/0	247	matched
+power-562-xsb-p	xsb1301	attachment	point	1 production requests at xsb1301/1	245	matched
+power-562-xsb-p	xsb1303	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-xsb-p	xsb1303	economy	balance	Bank and flow of the producing army	500	matched
+power-562-xsb-p	xsb1303	special	callback	Manual and automatic production changes	17	matched
+power-562-xsb-p	xsb1303	attachment	point	1 production requests at xsb1303/1	245	matched
+power-562-xsb-p	xsb1303	attachment	point	1 production requests at xsb1303/2	245	matched
+power-562-xsb-p	xsb1303	attachment	point	1 production requests at xsb1303/3	245	matched
+power-562-xab-p	xab1401	economy	status	Per-tick output, consumption and resource fraction	244	matched
+power-562-xab-p	xab1401	economy	balance	Bank and flow of the producing army	496	matched
+power-562-xab-p	xab1401	attachment	point	4 production requests at xab1401/1	248	matched
+power-562-urb-p	urb1101	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-urb-p	urb1101	economy	balance	Bank and flow of the producing army	500	matched
+power-562-urb-p	urb1201	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-urb-p	urb1201	economy	balance	Bank and flow of the producing army	500	matched
+power-562-urb-p	urb1201	attachment	point	6 production requests at urb1201/0	250	matched
+power-562-urb-p	urb1301	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-urb-p	urb1301	economy	balance	Bank and flow of the producing army	500	matched
+power-562-urb-p	urb1301	attachment	point	6 production requests at urb1301/0	250	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/6	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/5	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/3	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/4	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/1	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/2	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/7	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/8	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/9	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/10	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/11	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/12	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/13	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/14	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/15	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/16	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/17	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/18	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/19	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/20	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/21	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/22	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/23	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/24	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/25	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/26	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/27	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/28	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/29	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/30	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/31	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/32	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/33	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/34	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/35	1	matched
+power-562-urb-p	urb1301	attachment	point	1 production requests at urb1301/36	1	matched
+power-562-urb-p	urb1303	economy	status	Per-tick output, consumption and resource fraction	976	matched
+power-562-urb-p	urb1303	economy	balance	Bank and flow of the producing army	500	matched
+power-562-urb-p	urb1303	special	callback	Manual and automatic production changes	17	matched
+power-562-urb-p	urb1303	attachment	point	1 production requests at urb1303/1	245	matched
+wreck-564-a	urb1201	damage	injure	nonlethal hit and measured HP loss	3	matched
+wreck-564-a	urb1201	destruction	lethal	lethal hit and death	3	matched
+wreck-564-a	urb1201	destruction	gone	first object absence	1	matched
+wreck-564-a	urb1201	site	site	remaining actors and reclaimables	1	matched
+wreck-564-a	xsb1101	damage	injure	nonlethal hit and measured HP loss	3	matched
+wreck-564-a	xsb1101	destruction	lethal	lethal hit and death	3	matched
+wreck-564-a	xsb1101	destruction	gone	first object absence	1	matched
+wreck-564-a	xsb1101	site	site	remaining actors and reclaimables	1	matched
+wreck-564-a	xsb1201	damage	injure	nonlethal hit and measured HP loss	3	matched
+wreck-564-a	xsb1201	destruction	lethal	lethal hit and death	3	matched
+wreck-564-a	xsb1201	destruction	gone	first object absence	1	matched
+wreck-564-a	xsb1201	site	site	remaining actors and reclaimables	1	matched
+wreck-564-a	xsb1301	damage	injure	nonlethal hit and measured HP loss	3	matched
+wreck-564-a	xsb1301	destruction	lethal	lethal hit and death	3	matched
+wreck-564-a	xsb1301	destruction	gone	first object absence	1	matched
+wreck-564-a	xsb1301	site	site	remaining actors and reclaimables	1	matched
+wreck-564-p	urb1201	damage	injure	nonlethal hit and measured HP loss	3	matched
+wreck-564-p	urb1201	destruction	lethal	lethal hit and death	3	matched
+wreck-564-p	urb1201	destruction	gone	first object absence	1	matched
+wreck-564-p	urb1201	site	site	remaining actors and reclaimables	1	matched
+wreck-564-p	urb1201	death-effects	stage	observed callbacks including wreck creation	5	matched
+wreck-564-p	urb1201	attachment	read	observed position call	-	unobserved
+wreck-564-p	urb1201	death-effects	copied	Wreck transfer acceptance	1	matched
+wreck-564-p	urb1201	attachment	wreck-point	Transfer, immediate and deferred poses	24	matched
+wreck-564-p	urb1201	death-effects	debris	Wreck emitter selections	2	matched
+wreck-564-p	urb1201	attachment	point	sampled slot 0	60	matched
+wreck-564-p	urb1201	attachment	point	sampled slot 1	60	matched
+wreck-564-p	urb1201	attachment	point	sampled slot 2	60	matched
+wreck-564-p	xsb1101	damage	injure	nonlethal hit and measured HP loss	3	matched
+wreck-564-p	xsb1101	destruction	lethal	lethal hit and death	3	matched
+wreck-564-p	xsb1101	destruction	gone	first object absence	1	matched
+wreck-564-p	xsb1101	site	site	remaining actors and reclaimables	1	matched
+wreck-564-p	xsb1101	death-effects	stage	observed callbacks including wreck creation	5	matched
+wreck-564-p	xsb1101	attachment	read	observed position call	-	unobserved
+wreck-564-p	xsb1101	death-effects	copied	Wreck transfer acceptance	1	matched
+wreck-564-p	xsb1101	attachment	wreck-point	Transfer, immediate and deferred poses	14	matched
+wreck-564-p	xsb1101	death-effects	debris	Wreck emitter selections	1	matched
+wreck-564-p	xsb1101	attachment	point	sampled slot 0	56	matched
+wreck-564-p	xsb1101	attachment	point	sampled slot 1	56	matched
+wreck-564-p	xsb1201	damage	injure	nonlethal hit and measured HP loss	3	matched
+wreck-564-p	xsb1201	destruction	lethal	lethal hit and death	3	matched
+wreck-564-p	xsb1201	destruction	gone	first object absence	1	matched
+wreck-564-p	xsb1201	site	site	remaining actors and reclaimables	1	matched
+wreck-564-p	xsb1201	death-effects	stage	observed callbacks including wreck creation	5	matched
+wreck-564-p	xsb1201	attachment	read	observed position call	-	unobserved
+wreck-564-p	xsb1201	death-effects	copied	Wreck transfer acceptance	1	matched
+wreck-564-p	xsb1201	attachment	wreck-point	Transfer, immediate and deferred poses	12	matched
+wreck-564-p	xsb1201	attachment	point	sampled slot 0	95	matched
+wreck-564-p	xsb1201	attachment	point	sampled slot 1	95	matched
+wreck-564-p	xsb1301	damage	injure	nonlethal hit and measured HP loss	3	matched
+wreck-564-p	xsb1301	destruction	lethal	lethal hit and death	3	matched
+wreck-564-p	xsb1301	destruction	gone	first object absence	1	matched
+wreck-564-p	xsb1301	site	site	remaining actors and reclaimables	1	matched
+wreck-564-p	xsb1301	death-effects	stage	observed callbacks including wreck creation	5	matched
+wreck-564-p	xsb1301	attachment	read	observed position call	-	unobserved
+wreck-564-p	xsb1301	death-effects	copied	Wreck transfer acceptance	1	matched
+wreck-564-p	xsb1301	attachment	wreck-point	Transfer, immediate and deferred poses	30	matched
+wreck-564-p	xsb1301	attachment	point	sampled slot 0	115	matched
+wreck-564-p	xsb1301	attachment	point	sampled slot 1	115	matched
+wreck-564-p	xsb1301	attachment	point	sampled slot 2	115	matched
+wreck-564-p	xsb1301	attachment	point	sampled slot 3	115	matched
+wreck-564-p	xsb1301	attachment	point	sampled slot 4	115	matched
