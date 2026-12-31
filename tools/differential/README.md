@@ -368,6 +368,18 @@ and velocity. Sim-108 first returns a different X coordinate at
 script tick 137. The projectile motions agree through the final read.
 Keep the ordinary run as the check on observer effects.
 
+### A rider lost over water
+
+Generate `--family cargoSeraphim` for the [T516 two and three scout
+pairs](../../spec/reference/fixtures/T516/README.md). Keep match seed 9821
+and the same tick 250 carrier loss. Verify actual loads because two
+death choices share a duration. Use the XSL0104 pairs from `cargoLand`
+and `cargoLandScout` as controls. Compare the helper's pose at tick
+267 separately from the timer reads. The first unequal completed
+state on sim-109 occurs at 274. Families `cargoSeraphim4` through
+`cargoSeraphim8` are available for further trials and have no T516
+result.
+
 ### Cover untested land actors
 
 Use the [T469 procedure](../../spec/changes/2026-12-30-uncovered-land.md)

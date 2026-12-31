@@ -9,12 +9,13 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-108](reproduction/sim-108.md) recovers 18 aircraft failures at
-beats 19, 31 and 39 and nine ship observation failures. All
-[1,732 recordings](reference/fixtures/T511/README.md) match live
-states, computed checks, ordered entries and observations. Ten stored
-reports are missing. Twenty-three recordings pass the full comparison
-through shutdown. The [Player installer](../Install-Play.ps1) selects sim-108.
+[Sim-109](reproduction/sim-109.md) restores the measured XEL0305
+target positions after death. All [1,734 recordings](reference/fixtures/T515/README.md)
+match live states, computed checks, ordered entries and observations.
+Ten stored reports are missing. Twenty-two recordings agree through
+shutdown. The [new XSL0104 test](reference/fixtures/T516/README.md)
+differs at beat 274 with two prior scouts on both sim-108 and sim-109.
+The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted
 and joined a custom game. The [Independent and Player readers](reference/fixtures/T513/README.md)
 agree on the current Relay Plain skirmish through beat 2487.

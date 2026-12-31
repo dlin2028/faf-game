@@ -1,0 +1,5 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T511	ferry-445-ura0107-p	regressed	52693ef46629dd4c50b2fa0bd317b7c4667eb2e24376e182f75e68571222db8d	600	views	22	21	1	622	presence
+T511	ferry-445-ura0107-p	regressed	52693ef46629dd4c50b2fa0bd317b7c4667eb2e24376e182f75e68571222db8d	600	entries	143	137	6	622	presence
+T511	plant-448-north-a	regressed	9d84bef6d478d9194dae4c35a4a48e9d55e3ec4f3301cc0870232a273316653c	1000	views	13	17	4	1014	presence
+T511	plant-448-north-a	regressed	9d84bef6d478d9194dae4c35a4a48e9d55e3ec4f3301cc0870232a273316653c	1000	entries	998	1270	272	1014	presence

@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -197,7 +197,9 @@ const receivingControls=measuredControls(receivingInputs)
 const flightControls=measuredControls(table=>receivingInputs(table,true))
 const chargeControls=measuredControls(chargeInputs)
 const deathAndTargetControls=measuredControls(deathAndTargetInputs)
-const landActions=measuredControls(landActionInputs)
+const initialLand=measuredControls(landActionInputs)
+const allLand=measuredControls(table=>landActionInputs(table,true))
+const landActions=edition=>hasNaturalTargets(edition)?allLand():initialLand()
 const yardActions=measuredControls(yardInputs)
 const upgradeActions=measuredControls(upgradeInputs)
 const resourceActions=measuredControls(resourceInputs)
@@ -214,8 +216,8 @@ export function transferModel(record,edition) {
 let active, fold
 export function contactMotion(path,frames,duration,edition) {
   if (!hasContactActions(edition)) return
-  if (hasLandRoots(edition) && landActions().additions.has(path)) {
-    const entry=landActions().actions.get(path)
+  if (hasLandRoots(edition) && landActions(edition).additions.has(path)) {
+    const entry=landActions(edition).actions.get(path)
     if (entry.frames!==frames || entry.seconds!==duration) throw Error('Unexpected land clock on '+path)
     return entry.motion
   }
@@ -480,7 +482,7 @@ export function movementAction(record,edition) {
       if (aimed.motion.length!==1 || aimed.motion[0].name!=='XSB2108') throw Error('Unexpected XSB2108 root')
       updated={...aimed,motion:[{...aimed.motion[0],name:'xsb2108'}]}
     }
-    updated=apply(updated,landActions())
+    updated=apply(updated,landActions(edition))
   }
   if (hasYardControls(edition)) updated=apply(updated,yardActions())
   if (hasUpgradeControls(edition)) updated=apply(updated,upgradeActions())

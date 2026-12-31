@@ -37,6 +37,8 @@ export const cargoFamilies={
   staticPilot:[...staticPair(0),...staticPair(1)],
   staticScouts:Array.from({length:11},(_,i)=>staticPair(2+i)).flat(),
   cargoPilot:[...pair('uel0303',0),...pair('uel0303',1)],
+  cargoSeraphim:[2,3].flatMap(n=>pair('xsl0104',n)),
+  ...Object.fromEntries([4,5,6,7,8].map(n=>['cargoSeraphim'+n,pair('xsl0104',n)])),
   cargoCybranThree:pair('url0303',3),
   cargoCybran:[...pair('url0303',0),...pair('url0303',1)],
   cargoLand:second.flatMap(unit=>pair(unit,0)),

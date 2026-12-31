@@ -1,0 +1,9 @@
+id	side	tick	serial	draw	slot	path	measuredXYZ	surface	depth	offsetXYZ	scaleDraw	scale	derivedSide	lifeDraw	lifetime	waitDraw	wait
+cargo-422-xsl0104-2-p	reference	267	1	16	15	0/1/3/8/15	42e1e259 41401b6a 43506cdd	41400000	bbdb5000	3c487fc4 3baaa5c3 bc3e157c	17	3efc3910	above	-	-	18	3ef37790
+cargo-422-xsl0104-2-p	reference	271	2	21	6	0/1/6	42e1b992 41461e2c 43500f9e	41400000	bec3c580	3d28f8ae 3e2993cd 3ca2d872	22	3e953a5e	above	-	-	23	3f1c9b48
+cargo-422-xsl0104-2-p	reference	280	4	30	8	0/1/3/8	42e1e67e 4141749d 435049ef	41400000	bdba4e80	3d966b43 3d8d6b54 bd879b68	31	3e9e9084	above	-	-	32	3f59eeda
+cargo-422-xsl0104-2-p	reference	294	5	43	6	0/1/6	42e1ca93 413f7a98 43500fae	41400000	3d056800	bdf13e35 3da942ee 3d922bb3	44	3e992ace	shallow	45	153	46	3f1bceba
+cargo-422-xsl0104-3-p	reference	267	1	15	4	0/1/4	42e13bb6 414304f8 43502dad	41400000	be413e00	bce3210d 3d143f9d 3cf3a7f4	16	3ec736c2	above	-	-	17	3f2cca66
+cargo-422-xsl0104-3-p	reference	273	2	24	2	0/1/2	42e16571 41421863 43501cb9	41400000	be0618c0	3cfa00ed 3e2c4c10 3dc727f7	25	3ed0989e	above	-	-	26	3f0bbecc
+cargo-422-xsl0104-3-p	reference	281	4	32	0	0	42e15089 413fd120 43501eed	41400000	3c3b8000	bdd283a0 3db8f362 3dc0fe83	33	3ee5dcee	shallow	34	81	35	3ee3ece6
+cargo-422-xsl0104-3-p	reference	291	5	42	2	0/1/2	42e1667d 4140c38e 435019f0	41400000	bd438e00	3d81982c 3dce486a bcf0250e	43	3e995a2d	above	-	-	44	3f66ce54

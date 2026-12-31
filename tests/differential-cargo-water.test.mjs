@@ -36,6 +36,23 @@ test('T422 keeps the same load and loss inputs across arms while varying only th
   }
 })
 
+test('T516 varies the prelude alone and keeps same-duration rider actions distinct',()=>{
+  const cases=['cargoSeraphim',...[4,5,6,7,8].map(n=>'cargoSeraphim'+n)].flatMap(f=>familyCases(f))
+  assert.equal(cases.length,14)
+  const prior=familyCases('cargoLandScout').filter(o=>o.unit==='xsl0104').map(generate)
+  for(const [i,c] of cases.entries()){
+    const n=2+Math.floor(i/2),arm=i%2
+    const {job,script}=generate(c)
+    assert.deepEqual([job.carrier,job.unit,job.prelude,job.probe,job.at,job.cap],
+      ['ura0104','xsl0104',n,Boolean(arm),250,500])
+    assert.deepEqual(job.route,[0,1,6,11,18])
+    assert.deepEqual(job.clips.map(r=>[r.group,r.frames,r.secondsBits]),[
+      [411,53,'3fddddde'],[412,66,'400aaaab'],[413,66,'400aaaab'],[414,11,'3eaaaaab']])
+    assert.equal(new Set(job.clips.map(r=>r.clip)).size,4)
+    assert.equal(script.replace('for n=1,'+n+' do','for n=1,1 do'),prior[arm].script)
+  }
+})
+
 // Parser fixtures only. These ticks and measurements make no claim about native results.
 function rows(job,{seat=job.priorSeat,member=true,censored=false,stage=false,held=true}={}){
   const entries=[]

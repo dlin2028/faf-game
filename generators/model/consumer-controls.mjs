@@ -84,7 +84,7 @@ export function upgradeInputs(table) {
 
 // T465, T467, T469–476. The positive loads select complete measured
 // channels, including active controls whose samples equal their rest.
-export function landActionInputs(table) {
+export function landActionInputs(table,secondDeath=false) {
   const files=['T465/pair/all-','T462/target/305-','T468/pair/','T476/',
     'T469/reference/dynamic-','T469/reference/open-','T469/reference/urb3103-','T475/']
   const expected=new Map([
@@ -100,6 +100,10 @@ export function landActionInputs(table) {
     ['401/0','XSC1501'],['384/0','XSB2401'],['286/0','XAB1401'],
     ['375/0','xsb2108'],['400/0','XSC1301']
   ])
+  if (secondDeath) {
+    expected.set('308',[0,1,4])
+    names.set('308/0','XEL0305')
+  }
   const actions=table('actions').filter(r=>expected.has(r.group))
   const chosen=new Map(actions.map(r=>[r.clip,new Set(expected.get(r.group))]))
   const samples=new Set()
