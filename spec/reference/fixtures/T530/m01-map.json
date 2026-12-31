@@ -1,0 +1,271 @@
+{
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "version": "1.23.0",
+  "mapSeed": "452609573432825669",
+  "reportSha": "fb860fb954dd4187a872a005ac46a0d3817d59f36e5727630411de4ca245dc16",
+  "playerId": "05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84",
+  "scenario": "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_scenario.lua",
+  "terrain": "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap",
+  "save": "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua",
+  "script": "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua",
+  "canvas": [
+    1024,
+    1024
+  ],
+  "mapVersion": 1,
+  "settings": {
+    "TeamLock": "locked",
+    "CheatsEnabled": "false",
+    "Score": "no",
+    "RevealCivilians": "Yes",
+    "ClanTags": {
+      "South": "",
+      "North": ""
+    },
+    "Victory": "demoralization",
+    "CivilianAlliance": "enemy",
+    "Timeouts": "3",
+    "Unranked": "No",
+    "TeamSpawn": "fixed",
+    "GameSpeed": "normal",
+    "FogOfWar": "explored",
+    "Ranked": true,
+    "DisconnectShare": "SameAsShare",
+    "Divisions": {
+      "South": "",
+      "North": ""
+    },
+    "Ratings": {
+      "South": 0,
+      "North": 0
+    },
+    "ShareUnitCap": "allies",
+    "DisconnectShareCommanders": "Explode",
+    "TeamShareOverflow": "enabled",
+    "DisconnectionDelay02": "90",
+    "ScenarioFile": "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_scenario.lua",
+    "UnitCap": "1500",
+    "Share": "FullShare",
+    "PrebuiltUnits": "Off"
+  },
+  "id": "m01",
+  "x64": "host",
+  "profile": "player",
+  "seed": 20277070,
+  "armies": [
+    {
+      "army": "ARMY_1",
+      "sources": [
+        0
+      ],
+      "spot": 1,
+      "faction": 1,
+      "team": 2,
+      "human": true,
+      "civilian": false
+    },
+    {
+      "army": "ARMY_2",
+      "sources": [
+        1
+      ],
+      "spot": 2,
+      "faction": 3,
+      "team": 3,
+      "human": true,
+      "civilian": false
+    },
+    {
+      "army": "ARMY_17",
+      "sources": [],
+      "spot": 1,
+      "faction": 5,
+      "team": 1,
+      "human": false,
+      "civilian": true
+    },
+    {
+      "army": "NEUTRAL_CIVILIAN",
+      "sources": [],
+      "spot": 1,
+      "faction": 5,
+      "team": 1,
+      "human": false,
+      "civilian": true
+    }
+  ],
+  "native": {
+    "host": "8a52659d74ca6f6538d9d05e34e15542a8f47b8e5051eb174b894e00b59d8738",
+    "guest": "d1a1b3f8fa4c6eff569caf27904d454ffb8e43cd805600cf22c8f4431e18109c"
+  },
+  "readers": [
+    {
+      "name": "read-original-host",
+      "reader": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+      "profile": "64af4b1c33fce409497583871f068d9a37fcd4fe75ad4457ff6d7ffd87236830",
+      "access": "681ffe04b319587e41e29e49231e556ebc739f32f2f43be6de0d18bd0f73b7e1",
+      "provider": "vault",
+      "fieldOperations": [
+        [
+          7,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap"
+        ],
+        [
+          8,
+          "open",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap"
+        ],
+        [
+          22875,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua"
+        ],
+        [
+          22876,
+          "map",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua"
+        ],
+        [
+          22877,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua"
+        ],
+        [
+          22878,
+          "map",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua"
+        ]
+      ],
+      "end": 271,
+      "stateRows": 274,
+      "checks": 6
+    },
+    {
+      "name": "read-original-guest",
+      "reader": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+      "profile": "64af4b1c33fce409497583871f068d9a37fcd4fe75ad4457ff6d7ffd87236830",
+      "access": "e493fa3d65765b43c08445fcb0053c7b120a1b1a6a9c17d983b059235fe73249",
+      "provider": "vault",
+      "fieldOperations": [
+        [
+          7,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap"
+        ],
+        [
+          8,
+          "open",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap"
+        ],
+        [
+          22875,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua"
+        ],
+        [
+          22876,
+          "map",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua"
+        ],
+        [
+          22877,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua"
+        ],
+        [
+          22878,
+          "map",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua"
+        ]
+      ],
+      "end": 271,
+      "stateRows": 274,
+      "checks": 6
+    },
+    {
+      "name": "read-player-host",
+      "reader": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+      "profile": "c5d00dbf9f4d7b57bc994567424a85153cd0a2c7b26f13f41cea030e8e20ce12",
+      "access": "cd889879c436ca486ed4187e6adeeac5132b5461292c610bbd6843ffaf77147b",
+      "provider": "generated",
+      "fieldOperations": [
+        [
+          6,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap"
+        ],
+        [
+          7,
+          "open",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap"
+        ],
+        [
+          22860,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua"
+        ],
+        [
+          22861,
+          "map",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua"
+        ],
+        [
+          22862,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua"
+        ],
+        [
+          22863,
+          "map",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua"
+        ]
+      ],
+      "end": 271,
+      "stateRows": 274,
+      "checks": 6
+    },
+    {
+      "name": "read-player-guest",
+      "reader": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+      "profile": "c5d00dbf9f4d7b57bc994567424a85153cd0a2c7b26f13f41cea030e8e20ce12",
+      "access": "1f6717a744570cba0551dccc8ca28485fbc1b578e1c99487a366c19250ac66a3",
+      "provider": "generated",
+      "fieldOperations": [
+        [
+          7,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap"
+        ],
+        [
+          8,
+          "open",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap"
+        ],
+        [
+          22859,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua"
+        ],
+        [
+          22860,
+          "map",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua"
+        ],
+        [
+          22861,
+          "stat",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua"
+        ],
+        [
+          22862,
+          "map",
+          "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua"
+        ]
+      ],
+      "end": 271,
+      "stateRows": 274,
+      "checks": 6
+    }
+  ]
+}

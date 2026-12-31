@@ -3,6 +3,7 @@ import { join, resolve } from "node:path"
 import { meshTables, clipTables, profile } from "../spec/inventory/edition.mjs"
 import { records } from "../spec/reference/audit.mjs"
 import { checkedFile, distinct, fileMatches, requireFact } from "./files.mjs"
+import { generatedName, generatedScenario } from './neroxis-field.mjs'
 
 export const project = resolve(import.meta.dirname,"..")
 export const reference = join(project,"spec/reference")
@@ -58,6 +59,11 @@ export function validateScenarios(scenarios) {
   requireFact(first.id === duel.id && first.title === duel.title && first.scenarioFile === duel.expected.scenarioFile &&
     first.slots === duel.starts.length, "First scenario must match the duel")
   return scenarios.map(({id,title,scenarioFile,slots}) => {
+    if (id === generatedName) {
+      requireFact(scenarioFile === generatedScenario && slots === 4 && title === 'Syrtis Plateau',
+        'Invalid Neroxis scenario')
+      return {id,title,scenarioFile,slots}
+    }
     requireFact(/^[a-z][a-z0-9_]*$/.test(id) && !/^scmp_\d+$/.test(id), "Invalid local map ID " + id)
     requireFact(/^[A-Za-z0-9()' -]{1,64}$/.test(title) && Number.isInteger(slots) && slots >= 2 && slots <= 8,
       "Check map title or player count for " + id)

@@ -103,10 +103,10 @@ export function unwrap(bytes) {
   const body = bytes.subarray(bodyOffset)
   if (!body.length || body.length > maxBytes) outer('LENGTH', bodyOffset, 'empty or oversized body')
   const metadata = readMetadata(bytes.subarray(0, lf))
-  const declared = metadata.compression
+  const declared = metadata.compression === null ? 'zlib' : metadata.compression
   if (![undefined, 'zstd', 'zlib'].includes(declared)) outer('ENCODING', 0, 'unsupported compression')
   const zstd = body.length >= 4 && body.readUInt32LE() === 0xfd2fb528
-  if (declared && zstd !== (declared === 'zstd')) outer('ENCODING', bodyOffset, 'compression conflicts with header')
+  if (declared !== undefined && zstd !== (declared === 'zstd')) outer('ENCODING', bodyOffset, 'compression conflicts with header')
   const { compressed, expected } = zstd ? { compressed: body } : legacyBody(body, bodyOffset)
   let result
   try {

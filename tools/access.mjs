@@ -3,6 +3,7 @@ import { distinct, requireFact, sha256 } from './files.mjs'
 import { arsenicProfile } from './evidence.mjs'
 import { loadReconstruction } from './reconstruction.mjs'
 import { inputList, prop, readTable } from './runtime.mjs'
+import { isGenerated } from './neroxis-field.mjs'
 
 const pins = inputList().filter(row => row.source === 'faf')
 const requiredPackages = ['effects', 'env', 'loc', 'lua', 'meshes', 'projectiles', 'units']
@@ -48,7 +49,7 @@ function installedFiles(manifest, map) {
       'Package pin differs for ' + pin.path)
   }
   requireFact(files.has('init.lua'), 'Missing installed init.lua')
-  requireFact(/^\/maps\/[\w.-]+\/[\w-]+\.scmap$/i.test(map), 'Invalid scenario map')
+  requireFact(/^\/maps\/[\w.-]+\/[\w-]+\.scmap$/i.test(map) || isGenerated(map), 'Invalid scenario map')
   const scenario = map.slice(0, -6).toLowerCase() + '_scenario.lua'
   requireFact(files.has('content' + scenario) && manifest.scenarios.some(s => s.scenarioFile.toLowerCase() === scenario),
     'Missing installed scenario ' + scenario)

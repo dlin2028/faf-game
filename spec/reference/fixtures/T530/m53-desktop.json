@@ -1,0 +1,25 @@
+{
+  "id": "m53",
+  "x64": "guest",
+  "profile": "player",
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "reportSha": "fb860fb954dd4187a872a005ac46a0d3817d59f36e5727630411de4ca245dc16",
+  "receipts": [
+    {
+      "name": "cross-x64",
+      "app": "player",
+      "profile": "ffb64d676740c24c6acf8cee59b49aa9972ea1e0adbdbdb3c0ca2c7ea61e3733",
+      "log": "1ddd6b277d222281c699ccf91d6122982485a81bc55ed30c1bb12a3aea77a0c4",
+      "pin": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+      "launch": "104eada50bd45e31972b4326dbd1bf43db1ddd877ed68fd516375e5c37272aee",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": true,
+      "mounts": 12
+    }
+  ],
+  "recordings": {
+    "host": "8d34ee4875ecdd600cd579daa5c8e3e673a99e0c456cb118cc146538a43120d5",
+    "guest": "d0074eb1dc9a778b2055d7105efab45279550f5bfe8aedbf6b5bb1b25884ab9a"
+  }
+}

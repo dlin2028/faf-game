@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import pins from '../spec/reproduction/pins.json' with { type:'json' }
 import { atlas } from '../generators/map/atlas.mjs'
+import { isGenerated } from './neroxis-field.mjs'
 import { readReplay, scrKeys } from './replay.mjs'
 import catalog from '../spec/reference/fixtures/T01/settings.json' with { type: 'json' }
 
@@ -22,7 +23,7 @@ function checkRequest(request) {
   }
   requireEvidence(Number.isInteger(seed) && seed === (seed | 0), 'Invalid MatchSeed')
   requireEvidence(Number.isInteger(limit) && limit > 0 && limit <= 2147483647, 'Invalid beat limit')
-  requireEvidence(typeof map === 'string' && /^\/maps\/[\w-]+(?:\.v\d{4})?\/[\w-]+\.scmap$/.test(map) &&
+  requireEvidence(typeof map === 'string' && (/^\/maps\/[\w-]+(?:\.v\d{4})?\/[\w-]+\.scmap$/.test(map) || isGenerated(map)) &&
     scenarioFile === map.slice(0, -6) + '_scenario.lua', 'Invalid map or scenario path')
   requireEvidence(requireCommands === undefined || typeof requireCommands === 'boolean', 'Invalid command requirement')
   requireEvidence(Object.keys(options).length === 33, 'Expected 33 game options')
@@ -89,6 +90,14 @@ function checkResult(request, result) {
 }
 
 function declaredArmies(request, scenario) {
+  if (isGenerated(request.map)) {
+    const config = scenario.Configurations?.standard
+    const order = ['ARMY_1','ARMY_2','ARMY_3','ARMY_4']
+    const armies = Object.fromEntries(order.map((name,i) => [i+1,name]))
+    requireEvidence(config?.customprops?.ExtraArmies === 'ARMY_17 NEUTRAL_CIVILIAN' &&
+      isDeepStrictEqual(config.teams, {1:{name:'FFA',armies}}, true), 'Generated start or civilian order differs')
+    return order
+  }
   const field=atlas.find(p=>request.map==='/maps/'+p.id+'.v0001/'+p.id+'.scmap')
   if (!field) return
   const teams=scenario.Configurations?.standard?.teams
@@ -97,6 +106,24 @@ function declaredArmies(request, scenario) {
     isDeepStrictEqual(scrKeys(names).sort((a,b)=>a-b),field.order.map((_,i)=>i+1)) &&
     field.order.every((name,i)=>names[i+1]===name),'Declared starting armies differ from Atlas')
   return field.order
+}
+
+function checkExtraArmies(request, armies) {
+  const start = request.players.length
+  if (!isGenerated(request.map)) {
+    requireEvidence(armies.length === start, 'Recorded army count differs')
+    return
+  }
+  requireEvidence(request.options.CivilianAlliance === 'enemy', 'Unverified generated civilian policy')
+  const names = ['ARMY_17', 'NEUTRAL_CIVILIAN']
+  requireEvidence(armies.length === start + names.length, 'Generated army count differs')
+  for (const [i, ArmyName] of names.entries()) {
+    const {id, setup, sources} = armies[start+i]
+    const expected = {ArmyName, PlayerColor:1, Civilian:true, StartSpot:1, AIPersonality:'', ArmyColor:1,
+      Faction:5, Team:1, Human:false, PlayerName:'civilian', Ready:false}
+    requireEvidence(id === start+i && isDeepStrictEqual(sources,[]) && isDeepStrictEqual(setup,expected,true),
+      'Generated civilian setup differs for ' + ArmyName)
+  }
 }
 
 function checkRecording(request, recording) {
@@ -113,7 +140,7 @@ function checkRecording(request, recording) {
   requireEvidence(isDeepStrictEqual(header.scenario.Options, options, true), 'Recorded scenario or options differ')
   requireEvidence(isDeepStrictEqual(header.sources, [{ id: 0, name: 'server', timeoutBudget: -1 }]) &&
     isDeepStrictEqual(stream.selected, [0]), 'Unexpected command source')
-  requireEvidence(header.armies.length === request.players.length, 'Recorded army count differs')
+  checkExtraArmies(request, header.armies)
   const labels=declaredArmies(request, header.scenario)
   for (const [i, player] of request.players.entries()) {
     const { id, setup, sources } = header.armies[i]
@@ -241,7 +268,7 @@ function cappedRows(live,reader,recording) {
     result.players?.length===request.players.length, 'Invalid capped interval')
   const {advances}=checkRecording(request,recording)
   requireEvidence(advances>=result.lastBeat && advances<=result.lastBeat+99,'Invalid capped advances')
-  return checkPlayback(reader.stdout,advances,request.players.length,true).replayStates
+  return checkPlayback(reader.stdout,advances,recording.header.armies.length,true).replayStates
 }
 
 export function diagnosePlayback(live,reader,recording) {
@@ -298,7 +325,7 @@ function evaluate(request, live, recording, playback, interval = strictAdvances,
   const stream = checkRecording(request, recording)
   const ending = interval(stream.advances, result.beats, recording)
   if (playback) checkRun(readerRequest, playback, 'Replay')
-  const replay = playback && checkPlayback(playback.stdout, result.lastBeat,request.players.length)
+  const replay = playback && checkPlayback(playback.stdout, result.lastBeat,recording.header.armies.length)
   const coverage = compareSamples(live, playback, recording.reports, result.beats)
   return { ...result, ...stream, ...ending, ...coverage, ...replay }
 }

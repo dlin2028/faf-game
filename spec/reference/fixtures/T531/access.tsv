@@ -1,0 +1,9 @@
+case	run	list	listed	stat	open	map	read	unique_payloads	meshes	unit_meshes	unexpected_sources	missing_field_inputs
+default	refSelf	20	4791	11587	2	9719	246	5226	64	39	0	0
+default	refOnPlayer	20	4786	11582	2	9714	246	5221	64	39	0	0
+default	playerOnRef	20	4791	11586	2	9719	246	5226	64	39	0	0
+default	playerSelf	20	4786	11582	2	9714	246	5221	64	39	0	0
+norush	refSelf	20	4791	11597	2	9723	323	5233	66	38	0	0
+norush	refOnPlayer	20	4786	11592	2	9718	323	5228	66	38	0	0
+norush	playerOnRef	20	4791	11597	2	9723	323	5233	66	38	0	0
+norush	playerSelf	20	4786	11592	2	9718	323	5228	66	38	0	0

@@ -1,0 +1,5 @@
+trial	role	seed	authority	priorAdvances	finalAdvances	lastBeat	defeat	victory	readers	states	tails	checks	desktop	warnings	fallbacks	fallback_paths	lookup_failures	load_failures	first_failure
+m51	host	26712848	0	101	267	259	army1@177	army2@229	4	1040	8	6	1	35	0	0	0	0	-
+m53	guest	233598079	1	109	276	267	army2@185	army1@237	4	1072	8	6	1	35	0	0	0	0	-
+m01	host	20277070	0	113	280	271	army1@189	army2@241	4	1088	8	6	2	56	0	0	0	0	-
+m02	guest	72638608	1	112	271	267	army2@185	army1@237	4	1072	8	6	2	56	0	0	0	0	-

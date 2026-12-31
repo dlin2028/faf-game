@@ -1,5 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { generatedName, generatedTerrain, generatedScenario } from '../tools/neroxis-field.mjs'
+import { validateScenarios } from '../tools/runtime.mjs'
 import { matchPlan } from '../tools/match.mjs'
 import { scenarios } from '../generators/maps.mjs'
 import { diagnosePlayback, relayPair, validateRelay, validateLive, validateTrial, validateTransfer, verifyResultBoundary } from '../tools/evidence.mjs'
@@ -31,7 +33,7 @@ function blob(table) {
   return [...int(bytes.length), ...bytes]
 }
 
-function recorded(request, extra, prior, {declared,assigned,raw}={}) {
+function recorded(request, extra, prior, {declared,assigned,raw,standard,civilians=[]}={}) {
   const { map, players, seed } = request
   const Options = {
     ...request.options, ScenarioFile: request.scenarioFile,
@@ -41,14 +43,14 @@ function recorded(request, extra, prior, {declared,assigned,raw}={}) {
     Human: false, Civilian: false, PlayerName: p.name, StartSpot: p.army, ArmyName: assigned?.[p.army-1] ?? 'ARMY_' + p.army,
     Team: p.team, Faction: p.faction, AIPersonality: p.personality,
   }), 255])
-  const scenario = declared
-    ? encodedTable({map,Options,Configurations:{standard:{teams:new Map([[1,{armies:declared}]])}}})
+  const scenario = standard || declared
+    ? encodedTable({map,Options,Configurations:{standard:standard ?? {teams:new Map([[1,{armies:declared}]])}}})
     : blob({map,Options})
   const advance = [0, 7, 0, 1, 0, 0, 0]
   const bytes = Buffer.from([
     ...Buffer.from('Supreme Commander v1.50.3840\0\r\n\0Replay v1.9\r\n' + map + '\0\r\n\x1a\0'),
     ...blob({}), ...scenario, 1, ...Buffer.from('server\0'), ...int(-1), 0,
-    players.length, ...armies, ...int(seed),
+    players.length + civilians.length, ...armies, ...civilians.flatMap(army => [...blob(army), 255]), ...int(seed),
     1, 4, 0, 0,
     3, 23, 0, ...Buffer.alloc(16, 0xaa), ...int(0),
     ...Array(prior ?? 0).fill(advance).flat(),
@@ -105,6 +107,65 @@ function trial(extra = 3, prior = 51) {
 function validate({ request, live, playback, recording }) {
   return validateTrial(request, live, playback, recording)
 }
+
+function generatedTrial() {
+  const sample = trial()
+  const { request, live, playback } = sample
+  request.map = generatedTerrain
+  request.scenarioFile = generatedScenario
+  const armies = new Map([1,2,3,4].map(n => [n, 'ARMY_' + n]))
+  const standard = {
+    teams: new Map([[1, { name:'FFA', armies }]]),
+    customprops: { ExtraArmies:'ARMY_17 NEUTRAL_CIVILIAN' },
+  }
+  const civilians = ['ARMY_17','NEUTRAL_CIVILIAN'].map(ArmyName => ({
+    ArmyName, Civilian:true, StartSpot:1, ArmyColor:1, PlayerColor:1, AIPersonality:'',
+    Team:1, Faction:5, PlayerName:'civilian', Human:false, Ready:false,
+  }))
+  sample.recording = recorded(request, 3, 51, { standard, civilians })
+  request.replaySha256 = sample.recording.stream.sha256
+  live.request = structuredClone(request)
+  live.result.map = generatedTerrain
+  playback.request = structuredClone(request)
+  playback.stdout = playback.stdout.replace('2 armies', '4 armies')
+  return sample
+}
+
+test('T531 checks civilian seats in the reader and only active AI armies in the result', () => {
+  const result = validate(generatedTrial())
+  assert.equal(result.winner, 3)
+  assert.deepEqual(result.built, [2,6])
+  for (const change of [
+    q => q.recording.header.armies.pop(),
+    q => q.recording.header.armies[2].sources.push(0),
+    q => q.recording.header.armies[2].id++,
+    q => q.recording.header.armies[2].setup.OwnerID = '22',
+    q => q.recording.header.armies[3].setup.Civilian = false,
+    q => q.recording.header.armies[3].setup.ArmyName = 'ARMY_17',
+    q => q.recording.header.scenario.Configurations.standard.customprops.ExtraArmies = 'NEUTRAL_CIVILIAN ARMY_17',
+    q => q.recording.header.scenario.Configurations.standard.teams[1].armies[4] = 'ARMY_5',
+    q => q.playback.stdout = q.playback.stdout.replace('4 armies', '2 armies'),
+    q => q.live.result.players.push({ army:3, name:'civilian', human:false, team:1, result:'draw 0' }),
+  ]) {
+    const sample = generatedTrial()
+    change(sample)
+    assert.throws(() => validate(sample))
+  }
+})
+
+test('T531 accepts the registered dotted map name only at the matching version, path and capacity', () => {
+  const fields = [scenarios[0], { id:generatedName, title:'Syrtis Plateau', slots:4, scenarioFile:generatedScenario }]
+  assert.deepEqual(validateScenarios(fields), fields)
+  for (const invalid of [
+    {id:generatedName.toUpperCase()}, {id:generatedName.replace('1.23.0','1.22.0')},
+    {id:'syrtis_plateau'}, {slots:2}, {slots:5}, {title:'Plateau'},
+    {scenarioFile:generatedScenario.replace(generatedName,generatedName+'.v0001')},
+    {scenarioFile:generatedScenario.replaceAll('1.23.0','1.23.1')},
+  ]) assert.throws(() => validateScenarios([fields[0], {...fields[1], ...invalid}]))
+  const extra = trial()
+  extra.recording.header.armies.push(generatedTrial().recording.header.armies[2])
+  assert.throws(() => validate(extra), /army count/)
+})
 
 test('reciprocal playback keeps the two independently authenticated launch identities distinct',()=>{
   for (const [producer,reader] of [[pins.production,pins.reproduction],[pins.reproduction,pins.production]]) {

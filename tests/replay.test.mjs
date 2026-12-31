@@ -63,9 +63,10 @@ test('only the exact FAF 3840 revision enters any replay reader', () => {
     size.writeUInt32BE(input.length)
     const old = bytes(Buffer.from('{"version":3840}\n'), Buffer.from(bytes(size, deflateSync(input)).toString('base64')))
     const modern = bytes(Buffer.from('{"compression":"zstd","version":3840}\n'), zstdCompressSync(input))
+    const qt = bytes(Buffer.from('{"compression":null}\n'), old.subarray(old.indexOf(10) + 1))
     for (const producer of ['local', 'peer', 'lan', 'skirmish']) {
       for (const diagnostic of [false, true]) {
-        for (const recording of [input, old, modern]) {
+        for (const recording of [input, old, qt, modern]) {
           rejects(recording, 'VERSION', offset, { producer, diagnostic, expected: { version: 3840 } })
         }
       }
@@ -128,6 +129,34 @@ test('every proper raw prefix fails canonical validation, including boundaries',
   for (let end = 0; end < raw.length; end++) assert.throws(() => readReplay(raw.subarray(0, end)), ReplayError)
   rejects(bytes(raw, rec.advance), 'TRAILING', raw.length, closed)
   rejects(file('select'), 'INCOMPLETE', 176, closed)
+})
+
+test('T532 explicit null means legacy Qt compression and remains in the metadata', () => {
+  const line = Buffer.from('{"compression":null}\n')
+  const body = legacy.subarray(legacy.indexOf(10) + 1)
+  const recording = bytes(line, body)
+  const before = Buffer.from(recording)
+  const replay = readReplay(recording)
+  assert.deepEqual(recording, before)
+  assert.equal(replay.container.encoding, 'zlib')
+  assert.deepEqual(replay.container.metadata, { compression: null })
+  assert.equal(replay.container.bodyOffset, line.length)
+  const expected = readReplay(raw)
+  assert.equal(expected.stream.size, 243)
+  assert.deepEqual(replay.stream, expected.stream)
+  assert.deepEqual(replay.records, expected.records)
+
+  rejects(bytes(line, zstd.subarray(zstd.indexOf(10) + 1)), 'ENCODING', line.length)
+  for (const compression of ['null', '', 0, false, [], {}]) {
+    const header = Buffer.from(JSON.stringify({ compression }) + '\n')
+    rejects(bytes(header, body), 'ENCODING', 0)
+  }
+  rejects(bytes(Buffer.from('{"compression":null,"co\\u006dpression":"zlib"}\n'), body), 'DUPLICATE')
+  const compressed = Buffer.from(body.toString(), 'base64')
+  const wrap = data => bytes(line, Buffer.from(data.toString('base64')))
+  rejects(wrap(compressed.subarray(0, -1)), 'DECOMPRESS')
+  compressed.writeUInt32BE(raw.length + 1)
+  rejects(wrap(compressed), 'LENGTH')
 })
 
 test('outer framing rejects conflicts, garbage, invalid lengths and compressed truncation', () => {

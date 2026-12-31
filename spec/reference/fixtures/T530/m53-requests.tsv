@@ -1,0 +1,2 @@
+run	source	row	op	vpath	T525_sim110	stage	request_spelling
+cross-x64	log	375	decode	/textures/environment/horizonlookup.dds	-	sim-init	/textures/environment/horizonlookup.dds

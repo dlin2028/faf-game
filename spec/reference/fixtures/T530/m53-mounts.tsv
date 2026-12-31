@@ -1,0 +1,13 @@
+run	profile	order	provider	vpath
+cross-x64	player	1	effects.nx2	/
+cross-x64	player	2	env.nx2	/
+cross-x64	player	3	etc.nx2	/
+cross-x64	player	4	loc.nx2	/
+cross-x64	player	5	lua.nx2	/
+cross-x64	player	6	meshes.nx2	/
+cross-x64	player	7	projectiles.nx2	/
+cross-x64	player	8	textures.nx2	/
+cross-x64	player	9	units.nx2	/
+cross-x64	player	10	content	/
+cross-x64	player	11	preferences	/preferences
+cross-x64	player	12	runtime	/scfa
