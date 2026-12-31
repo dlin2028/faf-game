@@ -1,0 +1,9 @@
+unit	owner	tick	event	source	type	amount	initialHP	HP	dead	destroyed	nextHP	nextDead	nextDestroyed
+urb1201	1	20	injure	1048576	Normal	1320	2200	880	false	false	880.5999755859375	false	false
+urb1201	1	55	lethal	1048576	Normal	901.9991455078125	900.9991455078125	0	true	false	0	true	false
+xsb1101	2	23	injure	1048576	Normal	330	550	220	false	false	220	false	false
+xsb1101	2	58	lethal	1048576	Normal	221	220	0	true	false	0	true	false
+xsb1201	3	26	injure	1048576	Normal	1440	2400	960	false	false	960	false	false
+xsb1201	3	61	lethal	1048576	Normal	961	960	0	true	false	0	true	false
+xsb1301	4	29	injure	1048576	Normal	4200	7000	2800	false	false	2800	false	false
+xsb1301	4	64	lethal	1048576	Normal	2801	2800	0	true	false	0	true	false

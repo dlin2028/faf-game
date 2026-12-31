@@ -26,7 +26,7 @@ export const passiveCases=[false,true].map(probe=>({
   cap:240,bounded:true,passive:true
 }))
 
-export function injury({actors,probe=false,field='flat',start=20,span=35,stride=3,cap=240,bounded=false,passive=false}={}) {
+export function injury({actors,probe=false,field='flat',start=20,span=35,stride=3,cap=240,bounded=false,passive=false}={},extra) {
   assert.equal(typeof passive,'boolean')
   assert.equal(typeof bounded,'boolean')
   assert.equal(field,'flat')
@@ -46,7 +46,7 @@ export function injury({actors,probe=false,field='flat',start=20,span=35,stride=
   })
   assert(start+span+(ordered.at(-1).cell??ordered.length-1)*stride+1<cap-1)
   const plan={kind:'injury',actors:ordered,probe,field,start,span,stride,cap,...(bounded?{bounded}:{}),...(passive?{passive}:{})}
-  return {plan,script:scenario(plan)}
+  return {plan,script:scenario(plan,extra)}
 }
 
 const diagnostics=`
@@ -105,7 +105,7 @@ local function sample(row)
     end
 end`
 
-function scenario({actors,probe,start,span,stride,cap,bounded,passive}) {
+function scenario({actors,probe,start,span,stride,cap,bounded,passive},extra) {
   const observe=bounded ? diagnostics.replace("mark('stage',id,name)",
     "if GetGameTick()<="+cap+" then mark('stage',id,name) end") : diagnostics
   const cells=actors.map(({id,route,cell},index)=>{
@@ -125,7 +125,7 @@ local function mark(kind,...)
         table.insert(fields,tostring(v))
     end
     LOG(table.concat(fields,'|'))
-end${probe?observe:''}
+end${probe?observe:''}${extra?.source??''}
 local function result(row,phase,kind)
     local u=row.unit
     if u:BeenDestroyed() then
@@ -164,10 +164,10 @@ ${cells.join('\n')}
         row.unit=u
         row.id=u:GetEntityId()
         row.max=u:GetMaxHealth()
-        mark('spawn',row.id,row.key,1,row.x,16,row.z,row.max)${probe?'\n        observe(row)':''}
+        mark('spawn',row.id,row.key,1,row.x,16,row.z,row.max)${probe?'\n        observe(row)':''}${extra?'\n        '+extra.spawn:''}
     end
     while GetGameTick()<${cap-1} do
-        local t=GetGameTick()
+        local t=GetGameTick()${extra?'\n        '+extra.update:''}
         for _,row in ipairs(rows) do${passive?'':`
             local a=row.hit
             local b=a+${span}

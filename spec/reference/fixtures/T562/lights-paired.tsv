@@ -1,0 +1,2 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+power-562-urb	250	250	5	250	3156	1490	1,1,1,1	1,1,1,1	-	spawn=4,balance=500,status=976,adjust=7,toggle=2,end=1	0ad79997808ca20e9ae9ed4ce51379256bb55236e69dff2d2f72fa4c5922227d	0c6f78b2a45287b01a24d57dfda32763eabb41da154a32aedc143d1dfee002ca

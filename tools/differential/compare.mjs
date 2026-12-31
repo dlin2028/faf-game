@@ -3,6 +3,9 @@ import { inspectCargo } from './cargo-observations.mjs'
 import { inspectFire, groundEvidence } from './fire-observations.mjs'
 import { inspectCrossings } from './crossing-observations.mjs'
 import { inspectSonar } from './sonar-observations.mjs'
+import { inspectWreck } from './wreck-observations.mjs'
+import { inspectGeneration } from './power-observations.mjs'
+import { inspectStrategic } from './strategic-observations.mjs'
 import { inspectSockets } from './socket-observations.mjs'
 import { inspectPersonal } from './personal-observations.mjs'
 import { inspectEconomy } from './economy-observations.mjs'
@@ -354,6 +357,9 @@ export function compareEvents(job, left, right) {
   const crossings = job.kind==='crossings' ? inspectCrossings(job,left,right,difference) : null
   const enhanced = job.kind==='enhancement' ? inspectEnhancement(job,left,right,difference) : null
   const sonar = job.kind==='sonar' ? inspectSonar(job,left) : null
+  const wreck = job.kind==='wreck' ? inspectWreck(job,left,right) : null
+  const generation = job.kind==='generation' ? inspectGeneration(job,left,right) : null
+  const strategic = job.kind==='strategic' ? inspectStrategic(job,left,right) : null
   const sockets = job.kind==='sockets' ? inspectSockets(job,left,right) : null
   const personal = job.kind==='personal' ? inspectPersonal(job,left,right) : null
   const economy = job.kind==='economy' ? inspectEconomy(job,left,right) : null
@@ -374,7 +380,7 @@ export function compareEvents(job, left, right) {
   const charge = job.kind==='charge' ? inspectCharge(job,left,right) : null
   const engineer = job.kind==='service'&&job.engineer ? inspectEngineers(job,left,right) : null
   const crash = job.kind==='crash' ? inspectCrash(job,left,right,difference) : null
-  const owners = death?.owners ?? unfold?.owners ?? rearTurret?.owners ?? plume?.owners ?? structure?.owners ?? charge?.owners ?? plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? sockets?.owners ?? personal?.owners ?? economy?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const owners = death?.owners ?? unfold?.owners ?? rearTurret?.owners ?? plume?.owners ?? structure?.owners ?? charge?.owners ?? plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? wreck?.owners ?? generation?.owners ?? strategic?.owners ?? sockets?.owners ?? personal?.owners ?? economy?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   if (crash) Object.assign(summary,{crash:crash.summary,points:crash.points,alignedStages:crash.stages})
   if (dock) Object.assign(summary,{dock:dock.summary,points:dock.points,alignedStages:dock.stages})
@@ -389,12 +395,15 @@ export function compareEvents(job, left, right) {
   if (dive) summary.dive=dive.summary
   if(aim)summary.aim=aim.summary
   if(charge)summary.charge=charge.summary
-  const describe = sockets?.describe ?? personal?.describe ?? economy?.describe ?? death?.describe ?? unfold?.describe ?? rearTurret?.describe ?? plume?.describe ?? structure?.describe ?? charge?.describe ?? plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
+  const describe = wreck?.describe ?? generation?.describe ?? strategic?.describe ?? sockets?.describe ?? personal?.describe ?? economy?.describe ?? death?.describe ?? unfold?.describe ?? rearTurret?.describe ?? plume?.describe ?? structure?.describe ?? charge?.describe ?? plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (firing&&job.ground&&job.probe)summary.ground=groundEvidence(job,firing,right)
   if (job.water) summary.water=waterFacts(job,left)
   if (job.carried) Object.assign(summary,{carried:inspectCargo(job,left,right),controls:{}})
   if (sonar) summary.sonar=sonar.summary
+  if (wreck) summary.wreck=wreck.summary
+  if (generation) summary.generation=generation.summary
+  if (strategic) summary.strategic=strategic.summary
   if (sockets) summary.sockets=sockets.summary
   if (personal) summary.personal=personal.summary
   if (economy) summary.economy=economy.summary
@@ -404,7 +413,7 @@ export function compareEvents(job, left, right) {
   if (crossings) Object.assign(summary,{crossings:crossings.crossings,points:crossings.points,alignedStages:crossings.alignedStages})
   if (job.kind==='service') summary.sites = {}
   if (engineer) summary.engineer=engineer.summary
-  if (job.kind==='injury') {
+  if (job.kind==='injury' || wreck) {
     summary.injury=injuryFacts(job,left)
     summary.effects={}
   }
@@ -427,9 +436,9 @@ export function compareEvents(job, left, right) {
       (summary.points[id + '/' + slot] ??= { rows: 0, different: 0, first: null }) : null
     if (point) point.rows++
     let observation
-    if (job.kind==='injury' && a && id) {
+    if ((job.kind==='injury' || wreck) && a && id) {
       const name=['hit','result','follow','skip'].includes(stage) ? slot :
-        ['gone','site','stage','read'].includes(stage) ? stage : null
+        ['gone','site','stage','read'].includes(stage) || wreck && ['copy','copied','debris','wreck-point'].includes(stage) ? stage : null
       if (name) {
         observation = summary.effects[entity+'/'+name] ??= {rows:0,different:0,first:null}
         observation.rows++

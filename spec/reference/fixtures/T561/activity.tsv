@@ -1,0 +1,208 @@
+case	tick	stage	actor	fields
+aeon	5	bind	uab4302	1|MissileRack|12
+aeon	5	bind	uab2305	1|QuantumMissiles|13
+aeon	5	stock	uab4302	0|0|false|false|0|1080
+aeon	5	stock	uab2305	0|0|false|false|0|1500
+aeon	12	order	uab4302	tactical
+aeon	12	order	uab2305	nuke
+aeon	13	callback	uab4302	OnSiloBuildStart|-|0
+aeon	13	callback	uab2305	OnSiloBuildStart|-|0
+aeon	14	stock	uab4302	0|0|true|false|0|1080
+aeon	14	stock	uab2305	0|0|true|false|0|1500
+aeon	40	stock	uab4302	0|0|true|false|0.010833333246409893|1080
+aeon	40	stock	uab2305	0|0|true|false|0.0086666662245988846|1500
+aeon	40	order	uab4302	pause
+aeon	40	order	uab2305	pause
+aeon	41	stock	uab4302	0|0|true|true|0.010833333246409893|1080
+aeon	41	stock	uab2305	0|0|true|true|0.0086666662245988846|1500
+aeon	65	stock	uab4302	0|0|true|true|0.010833333246409893|1080
+aeon	65	stock	uab2305	0|0|true|true|0.0086666662245988846|1500
+aeon	65	order	uab4302	resume
+aeon	65	order	uab2305	resume
+aeon	66	stock	uab4302	0|0|true|false|0.011250000447034836|1080
+aeon	66	stock	uab2305	0|0|true|false|0.008999999612569809|1500
+aeon	2439	callback	uab4302	OnSiloBuildEnd|-|0
+aeon	2439	callback	uab4302	OnNukeArmed|-|0
+aeon	2440	stock	uab4302	0|1|false|false|0|1080
+aeon	3039	callback	uab2305	OnSiloBuildEnd|-|0
+aeon	3039	callback	uab2305	OnNukeArmed|-|0
+aeon	3040	stock	uab2305	1|0|false|false|0|1500
+aeon	3100	stock	uab4302	0|1|false|false|0|1080
+aeon	3100	stock	uab2305	1|0|false|false|0|1500
+aeon	3100	order	uab4302	release
+aeon	3100	order	uab2305	release
+aeon	3100	ground	uab2305	196|16|94
+aeon	3101	consume	uab2305	CreateAttachedEmitter|B04
+aeon	3201	launch	uab2305	string|Turret_Muzzle01|-1|43440000 41800000 42bc0000
+aeon	3201	birth	uab2305	269484032|42100000 416a52b9 42c3ffe3 3f3504ef bf3504ee b3800000 00000000 00000000 00000000 00000000 43440000 41800000 42bc0000
+aeon	3202	stock	uab2305	0|0|false|false|0|1500
+aeon	3202	follow	uab2305	269484032|42100000 416a902a 42c3ffe3 3f3504ef bf3504ee b3800000 00000000 00000000 3c75c400 00000000 43440000 41800000 42bc0000
+aeon	3310	launch	uab4302	string|Turret|269484032|42d4125a 4301bd4e 42bf7f87
+aeon	3310	birth	uab4302	268435456|43440000 4188400c 42c40000 3f3504f1 bf3504f1 00000000 00000000 00000000 00000000 00000000 42d4125a 4301bd4e 42bf7f87
+aeon	3311	stock	uab4302	0|0|false|false|0|1080
+aeon	3311	follow	uab4302	268435456|4342a22f 41cdf42a 42c3d684 3f311d4c bf347786 bde224e4 3de224da bfaee880 410b683c bda5f000 42d97761 4301bd4e 42bf5d01
+aeon	3325	impact	uab4302	268435456|Projectile|269484032
+aeon	3325	contact	uab4302	268435456|430ec8aa 43036102 42bd853b 3f2e76e5 bf33cfb4 be15335a 3e144f5e c012c2e0 40f4b411 be8a6368 43127f23 4301bd4e 42bd79ad
+aeon	3326	lost	uab4302	-
+aeon	3326	lost	uab2305	-
+cybran	5	bind	urb4302	1|MissileRack|6
+cybran	5	bind	urb2305	1|NukeMissiles|8
+cybran	5	stock	urb4302	0|0|false|false|0|1080
+cybran	5	stock	urb2305	0|0|false|false|0|1500
+cybran	12	order	urb4302	tactical
+cybran	12	order	urb2305	nuke
+cybran	13	callback	urb4302	OnSiloBuildStart|-|0
+cybran	13	callback	urb2305	OnSiloBuildStart|-|0
+cybran	14	stock	urb4302	0|0|true|false|0|1080
+cybran	14	stock	urb2305	0|0|true|false|0|1500
+cybran	40	stock	urb4302	0|0|true|false|0.010833333246409893|1080
+cybran	40	stock	urb2305	0|0|true|false|0.0086666662245988846|1500
+cybran	40	order	urb4302	pause
+cybran	40	order	urb2305	pause
+cybran	41	stock	urb4302	0|0|true|true|0.010833333246409893|1080
+cybran	41	stock	urb2305	0|0|true|true|0.0086666662245988846|1500
+cybran	65	stock	urb4302	0|0|true|true|0.010833333246409893|1080
+cybran	65	stock	urb2305	0|0|true|true|0.0086666662245988846|1500
+cybran	65	order	urb4302	resume
+cybran	65	order	urb2305	resume
+cybran	66	stock	urb4302	0|0|true|false|0.011250000447034836|1080
+cybran	66	stock	urb2305	0|0|true|false|0.008999999612569809|1500
+cybran	2439	callback	urb4302	OnSiloBuildEnd|-|0
+cybran	2439	callback	urb4302	OnNukeArmed|-|0
+cybran	2440	stock	urb4302	0|1|false|false|0|1080
+cybran	3039	callback	urb2305	OnSiloBuildEnd|-|0
+cybran	3039	callback	urb2305	OnNukeArmed|-|0
+cybran	3040	stock	urb2305	1|0|false|false|0|1500
+cybran	3100	stock	urb4302	0|1|false|false|0|1080
+cybran	3100	stock	urb2305	1|0|false|false|0|1500
+cybran	3100	order	urb4302	release
+cybran	3100	order	urb2305	release
+cybran	3100	ground	urb2305	196|16|94
+cybran	3168	launch	urb2305	string|Projectile|-1|43440000 41800000 42bc0000
+cybran	3168	birth	urb2305	269484032|42100000 41800000 42c40000 3f3504f1 bf3504f1 00000000 00000000 00000000 00000000 00000000 43440000 41800000 42bc0000
+cybran	3169	stock	urb2305	0|0|false|false|0|1500
+cybran	3169	follow	urb2305	269484032|42100000 41801eb8 42c40000 3f3504f1 bf3504f1 00000000 00000000 00000000 3c75c000 00000000 43440000 41800000 42bc0000
+cybran	3278	launch	urb4302	string|Missile_Attachpoint|269484032|42d9775f 43031824 42bf5d10
+cybran	3278	birth	urb4302	268435456|43440000 418402bc 42c40000 3f3504f1 bf3504f1 00000000 00000000 00000000 00000000 00000000 42d9775f 43031824 42bf5d10
+cybran	3279	stock	urb4302	0|0|false|false|0|1080
+cybran	3279	follow	urb4302	268435456|4342a24a 41c9b6da 42c3d31b 3f30fa0d bf349ac5 bde2137d 3de21373 bfaedb00 410b683c bdb39400 42dedc67 43031824 42bf3a8a
+cybran	3293	impact	urb4302	268435456|Projectile|269484032
+cybran	3293	contact	urb4302	268435456|4311b932 4304dc49 42bd5db1 3f2f39c2 bf34ba84 be044c41 3e0329ff c00a0b74 41001e8e be903c99 431531ac 43031824 42bd572c
+cybran	3294	lost	urb4302	-
+cybran	3294	lost	urb2305	-
+seraphim	5	bind	xsb4302	1|MissileRack|9
+seraphim	5	bind	xsb2305	1|InainoMissiles|11
+seraphim	5	stock	xsb4302	0|0|false|false|0|1080
+seraphim	5	stock	xsb2305	0|0|false|false|0|1500
+seraphim	12	order	xsb4302	tactical
+seraphim	12	order	xsb2305	nuke
+seraphim	13	callback	xsb4302	OnSiloBuildStart|-|0
+seraphim	13	callback	xsb2305	OnSiloBuildStart|-|0
+seraphim	14	stock	xsb4302	0|0|true|false|0|1080
+seraphim	14	stock	xsb2305	0|0|true|false|0|1500
+seraphim	40	stock	xsb4302	0|0|true|false|0.010833333246409893|1080
+seraphim	40	stock	xsb2305	0|0|true|false|0.0086666662245988846|1500
+seraphim	40	order	xsb4302	pause
+seraphim	40	order	xsb2305	pause
+seraphim	41	stock	xsb4302	0|0|true|true|0.010833333246409893|1080
+seraphim	41	stock	xsb2305	0|0|true|true|0.0086666662245988846|1500
+seraphim	65	stock	xsb4302	0|0|true|true|0.010833333246409893|1080
+seraphim	65	stock	xsb2305	0|0|true|true|0.0086666662245988846|1500
+seraphim	65	order	xsb4302	resume
+seraphim	65	order	xsb2305	resume
+seraphim	66	stock	xsb4302	0|0|true|false|0.011250000447034836|1080
+seraphim	66	stock	xsb2305	0|0|true|false|0.008999999612569809|1500
+seraphim	2439	callback	xsb4302	OnSiloBuildEnd|-|0
+seraphim	2439	callback	xsb4302	OnNukeArmed|-|0
+seraphim	2440	stock	xsb4302	0|1|false|false|0|1080
+seraphim	3039	callback	xsb2305	OnSiloBuildEnd|-|0
+seraphim	3039	callback	xsb2305	OnNukeArmed|-|0
+seraphim	3040	stock	xsb2305	1|0|false|false|0|1500
+seraphim	3100	stock	xsb4302	0|1|false|false|0|1080
+seraphim	3100	stock	xsb2305	1|0|false|false|0|1500
+seraphim	3100	order	xsb4302	release
+seraphim	3100	order	xsb2305	release
+seraphim	3100	ground	xsb2305	196|16|94
+seraphim	3185	launch	xsb2305	string|Projectile01|-1|43440000 41800000 42bc0000
+seraphim	3185	birth	xsb2305	269484032|420fda20 418109c6 42c3f9b2 3f273d74 bf273d72 be8a8bd3 be8a8bd0 00000000 00000000 00000000 43440000 41800000 42bc0000
+seraphim	3186	stock	xsb2305	0|0|false|false|0|1500
+seraphim	3186	follow	xsb2305	269484032|420fda20 4181287e 42c3f9b2 3f273d74 bf273d72 be8a8bd3 be8a8bd0 00000000 3c75c000 00000000 43440000 41800000 42bc0000
+seraphim	3298	launch	xsb4302	string|Missile_Attachpoint|269484032|42e995a0 4302dfd4 42bf4208
+seraphim	3298	birth	xsb4302	268435456|4343deae 4188b4ce 42c45853 3f273d74 bf273d72 be8a8bd3 be8a8bd0 00000000 00000000 00000000 42e995a0 4302dfd4 42bf4208
+seraphim	3299	stock	xsb4302	0|0|false|false|0|1080
+seraphim	3299	follow	xsb4302	268435456|4342815b 41ce68ec 42c420a7 3f2de7bb bf1c74f4 bebeb896 be25eb73 bfaea980 410b683c bddeb000 42eefaad 4302dfd4 42bf1f9f
+seraphim	3312	impact	xsb4302	268435456|Projectile|269484032
+seraphim	3312	contact	xsb4302	268435456|43198d1f 4302381a 42bd7b2c 3f2e6805 bf1a7d57 bec6f1a7 be1355d2 c048a44a 4103bfc4 be88e5c8 431a8e61 4302dfd4 42bd6047
+seraphim	3313	lost	xsb4302	-
+seraphim	3313	lost	xsb2305	-
+restart	5	consume	xsb2401	CreateSlider|Nuke
+restart	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	5	bind	xsb2401	1|ExperimentalNuke|6
+restart	5	stock	xsb2401	0|0|false|false|0|2160
+restart	5	hp	ueb1301	9000
+restart	12	order	xsb2401	nuke
+restart	13	callback	xsb2401	OnSiloBuildStart|-|0
+restart	14	stock	xsb2401	0|0|true|false|0|2160
+restart	19	callback	xsb2401	ShowBone|Nuke|0.0083333337679505348
+restart	40	stock	xsb2401	0|0|true|false|0.043333332985639572|2160
+restart	40	order	xsb2401	stop
+restart	40	callback	xsb2401	HideBone|Nuke|0
+restart	41	stock	xsb2401	0|0|false|false|0|2160
+restart	65	stock	xsb2401	0|0|false|false|0|2160
+restart	65	order	xsb2401	restart
+restart	66	callback	xsb2401	OnSiloBuildStart|-|0
+restart	67	stock	xsb2401	0|0|true|false|0|2160
+restart	71	consume	xsb2401	CreateAttachedEmitter|N01
+restart	71	consume	xsb2401	CreateAttachedEmitter|N01
+restart	72	callback	xsb2401	ShowBone|Nuke|0.0083333337679505348
+restart	137	consume	xsb2401	CreateAttachedEmitter|N02
+restart	137	consume	xsb2401	CreateAttachedEmitter|N02
+restart	203	consume	xsb2401	CreateAttachedEmitter|N03
+restart	203	consume	xsb2401	CreateAttachedEmitter|N03
+restart	667	callback	xsb2401	OnSiloBuildEnd|-|0
+restart	667	callback	xsb2401	OnNukeArmed|-|0
+restart	668	stock	xsb2401	1|0|false|false|0|2160
+restart	668	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	690	stock	xsb2401	1|0|false|false|0|2160
+restart	690	order	xsb2401	release
+restart	690	ground	xsb2401	112|16|176
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	launch	xsb2401	string|Attachpoint|-1|42e00000 41800000 43300000
+restart	741	birth	xsb2401	268435456|42e00000 41a2b6ce 42400000 3f3504f2 bf3504f2 273504f1 a73504ef 00000000 00000000 00000000 42e00000 41800000 43300000
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	742	stock	xsb2401	0|0|false|false|0|2160
+restart	742	follow	xsb2401	268435456|42e00000 41a2d586 42400000 3f3504f2 bf3504f2 273504f1 a73504ef 00000000 3c75c000 00000000 42e00000 41400000 43300000
+restart	742	callback	xsb2401	HideBone|Nuke|0
+restart	807	consume	xsb2401	CreateAttachedEmitter|N01
+restart	807	consume	xsb2401	CreateAttachedEmitter|N01
+restart	873	consume	xsb2401	CreateAttachedEmitter|N02
+restart	873	consume	xsb2401	CreateAttachedEmitter|N02
+restart	916	impact	xsb2401	268435456|Water|-1
+restart	916	contact	xsb2401	268435456|42e00000 41400000 43300000 3f35c751 3f3441c6 27f24755 a7f452e8 00000000 c02163f0 3cade950 42e00000 41400000 43300000
+restart	917	lost	xsb2401	-
+restart	918	hp	ueb1301	8999
+restart	919	hp	ueb1301	8998
+restart	934	hp	ueb1301	1498
+restart	939	consume	xsb2401	CreateAttachedEmitter|N03
+restart	939	consume	xsb2401	CreateAttachedEmitter|N03
+restart	939	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+restart	983	hp	ueb1301	0
+restart	1006	gone	ueb1301	-

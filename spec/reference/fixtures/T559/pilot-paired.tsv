@@ -1,0 +1,3 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+silo559-experimental	1050	1050	21	1050	10319	22	1,1,1,1	1,1,1,1	-	bank=1,spawn=2,stock=7,hp=5,order=4,ground=1,gone=1,end=1	0a236e0baee6c39e8acdc9ad5f48e440d5e7f8b6b3d0dc672ff5e9d74552c27c	9db099426eb4de310dab8ebc03c8a58abf8bdaaeafaca6d927813971ee1dfc2d
+silo559-interception	3450	3450	69	3450	18033	92	1,1,1,1	1,1,1,1	-	bank=2,spawn=2,stock=18,order=8,supply=60,ground=1,end=1	f16a08a3ea9e9d1ebe7693c50ce239da7e82dbbea3cffd9052401cfc2e197f1f	1989c869a5c673c5db618e52dbed82db032b00d9399e3aca32521d584c4f7fc2

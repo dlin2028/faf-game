@@ -1,0 +1,5 @@
+id	states	diffStates	checks	diffChecks	views	diffViews	entries	diffEntries	normalizedMatches	normalizedDifferences
+strategic-559-experimental-a	1051	0	22	0	1051	0	10349	0	22	0
+strategic-559-experimental-p	1051	0	22	0	1051	0	10349	0	8467	0
+strategic-559-interception-a	3451	0	70	0	3451	0	18038	0	92	0
+strategic-559-interception-p	3451	0	70	0	3451	0	18038	0	9351	2

@@ -8,6 +8,8 @@ import { commonDifference, compareCase, compareStreams } from './compare.mjs'
 import { lines, table } from './cases.mjs'
 import { activateCrossings, travelSummary } from './crossing-observations.mjs'
 import { activateSonar } from './sonar-observations.mjs'
+import { activateGeneration } from './power-observations.mjs'
+import { activateStrategic } from './strategic-observations.mjs'
 import { activateSockets } from './socket-observations.mjs'
 import { activatePersonal } from './personal-observations.mjs'
 import { activateEconomy } from './economy-observations.mjs'
@@ -59,6 +61,10 @@ export function activation(row,neutral=false) {
     activateAim(job,events,add)
   } else if (job.kind==='dive') {
     activateDive(job,events,add)
+  } else if (job.kind==='generation') {
+    if (job.probe && neutral) activateGeneration(job,events,add)
+  } else if (job.kind==='strategic') {
+    if (job.probe && neutral) activateStrategic(job,events,add)
   } else if (job.kind==='sockets') {
     if (job.probe && neutral) activateSockets(job,events,add)
   } else if (job.kind==='personal') {
@@ -156,7 +162,7 @@ export function activation(row,neutral=false) {
         }
       }
     }
-  } else if (job.kind==='injury') {
+  } else if (job.kind==='injury'||job.kind==='wreck') {
     for (const a of events.injury) {
       const counts=key=>events.effects[a.entity+'/'+key]
       const record=(observed,mechanic,stage,scope)=>{
@@ -170,6 +176,11 @@ export function activation(row,neutral=false) {
       if (!job.probe) continue
       record(a.wreckCallback,'death-effects','stage','observed callbacks including wreck creation')
       record(a.reads,'attachment','read','observed position call')
+      if (job.kind==='wreck' && neutral) {
+        record(true,'death-effects','copied','Wreck transfer acceptance')
+        record(true,'attachment','wreck-point','Transfer, immediate and deferred poses')
+        if (counts('debris')) record(true,'death-effects','debris','Wreck emitter selections')
+      }
       for (const slot of job.actors[a.index].route)
         add(a.id,'attachment','point','sampled slot '+slot,events.points[a.id+'/'+slot])
     }
@@ -314,13 +325,14 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.strike||['sockets','personal','economy','plant','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.strike||['wreck','generation','strategic','sockets','personal','economy','plant','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
         !clean.events.different && Object.entries(probe.events.byStage)
           .every(([stage,v])=>!v.different || ['pose','point','watch'].includes(stage) ||
+            probe.job.kind==='wreck'&&['wreck-point','wreck-body'].includes(stage) ||
             probe.job.kind==='deathTarget'&&stage==='control' ||
             ['charge','structure','economy'].includes(probe.job.kind)&&stage==='named')
     }

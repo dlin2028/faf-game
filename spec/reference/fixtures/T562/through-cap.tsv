@@ -1,0 +1,6 @@
+id	cap	states	checks	views	entries	trailingOrdinaryStates	trailingProbeStates	startupOnly	differences
+power-562-uab	250	251	6	251	3169	12	15	1	-
+power-562-ueb	250	251	6	251	3169	12	12	1	-
+power-562-urb	250	251	6	251	3169	16	12	1	-
+power-562-xsb	250	251	6	251	3169	16	12	1	-
+power-562-xab	250	251	6	251	1690	13	16	1	-

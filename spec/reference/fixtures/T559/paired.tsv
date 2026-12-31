@@ -1,0 +1,3 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+strategic-559-experimental	1050	1050	21	1050	10319	22	1,1,1,1	1,1,1,1	-	bank=1,spawn=2,stock=7,hp=5,order=4,ground=1,gone=1,end=1	e69a3327a97dad4b26a5e7fbed5913c6a46ed4ad0786061912327a327f74e7a3	d82826429e2304d206ff280726de14ae75397cbb16e143f475727cddeab7d6c9
+strategic-559-interception	3450	3450	69	3450	18033	92	1,1,1,1	1,1,1,1	-	bank=2,spawn=2,stock=18,order=8,supply=60,ground=1,end=1	2411f6bd3b931ec48d93b2b85e0ff6f43b00da5007a21ff95c21e48c071fb3d2	c961d58016d2b4e4761e1811afd8689e93a4c4a78536832116f12750b06814f9

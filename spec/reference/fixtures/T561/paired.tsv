@@ -1,0 +1,5 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+strategic-561-aeon	3450	3450	69	3450	18032	92	1,1,1,1	1,1,1,1	-	bank=2,spawn=2,stock=18,order=8,supply=60,ground=1,end=1	99e65411270350069cd2cc4cf16346dc59808aee1316bbaabdcccac2954b2b55	e8cf0cf1f351e7ebf70031673ae9033ce34327d29276d53d0109bc55701010d0
+strategic-561-cybran	3450	3450	69	3450	18033	92	1,1,1,1	1,1,1,1	-	bank=2,spawn=2,stock=18,order=8,supply=60,ground=1,end=1	bbafba043a1ac693e62f9285d030d36cf99e9a438d5edaf3e5da3de9f79b1fe9	271e08c14f629de2e66aeec16e9fb81019f510bd3636a3c46d077e04f68d89c0
+strategic-561-seraphim	3450	3450	69	3450	18125	92	1,1,1,1	1,1,1,1	-	bank=2,spawn=2,stock=18,order=8,supply=60,ground=1,end=1	b8e643ab3544f5b3b6981a741a4d2d1aff90401cfec391545e50e3b5541950df	847ee550146b1c5982c06c2ca63db8506a348e9980d90ef5f98876c46597b255
+strategic-561-restart	1050	1050	21	1050	10319	24	1,1,1,1	1,1,1,1	-	bank=1,spawn=2,stock=9,hp=5,order=4,ground=1,gone=1,end=1	952fbb12386dd22066f249dc97b020bb1d5faea12e354f39cb18d4092513c6d3	aaea385c8aba4d998ff8e690f05bd58ffb0be114d13ba26049ad4d5f45315b73

@@ -1,0 +1,53 @@
+id	tick	marker	unit	fields
+strategic-559-experimental-p	5	consume	xsb2401	CreateSlider|Nuke
+strategic-559-experimental-p	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	5	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	71	consume	xsb2401	CreateAttachedEmitter|N01
+strategic-559-experimental-p	71	consume	xsb2401	CreateAttachedEmitter|N01
+strategic-559-experimental-p	137	consume	xsb2401	CreateAttachedEmitter|N02
+strategic-559-experimental-p	137	consume	xsb2401	CreateAttachedEmitter|N02
+strategic-559-experimental-p	203	consume	xsb2401	CreateAttachedEmitter|N03
+strategic-559-experimental-p	203	consume	xsb2401	CreateAttachedEmitter|N03
+strategic-559-experimental-p	615	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	launch	xsb2401	string|Attachpoint|-1|112|16|176
+strategic-559-experimental-p	741	birth	xsb2401	268435456|42e00000 41a2b6ce 42400000 3f3504f2 bf3504f2 273504f1 a73504ef 00000000 00000000 00000000 42e00000 41800000 43300000
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	741	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-experimental-p	742	follow	xsb2401	268435456|42e00000 41a2d586 42400000 3f3504f2 bf3504f2 273504f1 a73504ef 00000000 3c75c000 00000000 42e00000 41400000 43300000
+strategic-559-experimental-p	807	consume	xsb2401	CreateAttachedEmitter|N01
+strategic-559-experimental-p	807	consume	xsb2401	CreateAttachedEmitter|N01
+strategic-559-experimental-p	873	consume	xsb2401	CreateAttachedEmitter|N02
+strategic-559-experimental-p	873	consume	xsb2401	CreateAttachedEmitter|N02
+strategic-559-experimental-p	916	impact	xsb2401	268435456|Water|-1
+strategic-559-experimental-p	916	contact	xsb2401	268435456|42e00000 41400000 43300000 3f35c751 3f3441c6 27f24755 a7f452e8 00000000 c02163f0 3cade950 42e00000 41400000 43300000
+strategic-559-experimental-p	917	lost	xsb2401	-
+strategic-559-experimental-p	939	consume	xsb2401	CreateAttachedEmitter|N03
+strategic-559-experimental-p	939	consume	xsb2401	CreateAttachedEmitter|N03
+strategic-559-experimental-p	939	consume	xsb2401	CreateAttachedEmitter|Attachpoint
+strategic-559-interception-p	3128	launch	ueb2305	string|Muzzle|-1|196|16|94
+strategic-559-interception-p	3128	birth	ueb2305	269484032|420ffd2e 41793512 42c40000 3f3504f1 bf3504ef b304c062 3304c060 00000000 00000000 00000000 43440000 41800000 42bc0000
+strategic-559-interception-p	3129	follow	ueb2305	269484032|420ffd2e 41797283 42c40000 3f3504f1 bf3504ef b304c062 3304c060 00000000 3c75c400 00000000 43440000 41800000 42bc0000
+strategic-559-interception-p	3238	launch	ueb4302	string|Turret_Muzzle01|269484032|108.73037719726562|130.66975402832031|95.681785583496094
+strategic-559-interception-p	3238	birth	ueb4302	268435456|43440000 41816911 42c40000 3f3504f0 bf3504f2 3304c066 b304c05e 00000000 00000000 00000000 42d975f4 4302ab75 42bf5d13
+strategic-559-interception-p	3239	follow	ueb4302	268435456|4342a24a 41c71d2e 42c3d324 3f30fa66 bf349a6c bde213a6 3de2139d bfaedb00 410b683a bdb37000 42dedafc 4302ab75 42bf3a8d
+strategic-559-interception-p	3253	impact	ueb4302	268435456|Projectile|269484032
+strategic-559-interception-p	3253	contact	ueb4302	268435456|4311afef 43046bc8 42bd5e74 3f2f2c3f bf34a913 be0593c3 3e047d7e c009b91d 40ff2b90 be8fb90b 431530f7 4302ab75 42bd5739
+strategic-559-interception-p	3254	lost	ueb4302	-
+strategic-559-interception-p	3254	lost	ueb2305	-

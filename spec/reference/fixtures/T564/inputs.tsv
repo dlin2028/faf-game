@@ -1,0 +1,3 @@
+model	clip	slot	parent	scaleBits	restXYZ_WXYZ	selector	impact	refSha256
+/units/xsb1201/xsb1201_lod0.scm	/units/xsb1201/xsb1201_adeath.sca	1	0	3d4ccccd	3f02e4ed 41e366de 3c4a2000 3f800000 00000000 00000000 b33bbd2f	B01	death	be77afccdd845bad1eaf8f2b6a0756cf2d134e29d947ab656cc9de335046c856
+/units/xsb1301/xsb1301_lod0.scm	/units/xsb1301/xsb1301_adeath.sca	1	0	3dcccccd	36000000 417f92aa 372d95b4 345110b4 bf800000 9ab62772 25d5c9c2	Orb	death	e6724a9fe3ff9db3ab18dfbc39203ffaeffb03fb33c221bd5067fba9888a98ed

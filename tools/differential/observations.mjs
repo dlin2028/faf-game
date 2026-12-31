@@ -11,6 +11,9 @@ import { crashFields, crashProbes } from './crash-observations.mjs'
 import { fireFields, fireProbes, inspectFire } from './fire-observations.mjs'
 import { crossingFields, crossingProbes } from './crossing-observations.mjs'
 import { sonarFields, sonarProbes } from './sonar-observations.mjs'
+import { wreckFields, wreckProbes } from './wreck-observations.mjs'
+import { generationFields, generationProbes } from './power-observations.mjs'
+import { strategicFields, strategicProbes } from './strategic-observations.mjs'
 import { socketFields, socketProbes } from './socket-observations.mjs'
 import { personalFields, personalProbes } from './personal-observations.mjs'
 import { economyFields, economyProbes } from './economy-observations.mjs'
@@ -63,6 +66,9 @@ fields.naturalTarget={
 fields.rearTurret=rearTurretFields
 fields.barrier=barrierFields
 fields.pods=podFields
+fields.wreck=wreckFields
+fields.generation=generationFields
+fields.strategic=strategicFields
 fields.sockets=socketFields
 fields.personal=personalFields
 fields.economy=economyFields
@@ -74,6 +80,9 @@ fields.charge=chargeFields
 const probes = {
   charge:chargeProbes,
   aim:aimProbes,
+  wreck:wreckProbes,
+  generation:generationProbes,
+  strategic:strategicProbes,
   sockets:socketProbes,
   personal:personalProbes,
   economy:economyProbes,

@@ -1,0 +1,8 @@
+case	actor	points	reproduced	clocks	firstNonzero	clamp	reverse	closed	consumes	reverseOrderMisses
+aeon	uab4302	6890	6890	6890	6	36	-	-	0	0
+aeon	uab2305	10336	10336	6890	3102	3201	3230	3329	1	0
+cybran	urb4302	6890	6890	6890	6	22	-	-	0	0
+cybran	urb2305	6890	6890	6890	3102	3168	3260	3326	0	0
+seraphim	xsb4302	10335	10335	6890	6	16	-	-	0	0
+seraphim	xsb2305	6890	6890	6890	3102	3185	3236	3319	0	0
+restart	xsb2401	6310	6310	0	-	-	-	-	36	0
