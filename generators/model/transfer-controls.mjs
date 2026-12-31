@@ -41,6 +41,22 @@ export function alternateRiderInputs(table) {
   return {bindings,values,sources,anchors:[],reads:new Set(sources.keys()),additions:new Set()}
 }
 
+// T523. The three XSL0304 deaths are separate selections on the same model.
+export function walkerLossInputs(table) {
+  const expected=new Map([
+    ['427',[0,1,2,3,4,8,9,13]],
+    ['428',[1,4,5,6,9,11,13]],
+    ['429',[0,1,2,3,4,7,9,13]]
+  ])
+  const names=['XSL0304','Torso','Back_Left_Leg_B01','Front_Left_Leg_B01',null,
+    'Front_Right_Leg_B01','Back_Right_Leg_B01']
+  const numeric=new Map()
+  for(const [group,slots] of expected)
+    for(const slot of slots)if(names[slot])numeric.set(group+'/'+slot,names[slot])
+  const {bindings,values,sources}=measuredEventPaths(table,['T523/'],numeric,expected,{ordered:true})
+  return {bindings,values,sources,anchors:[],reads:new Set(sources.keys()),additions:new Set()}
+}
+
 export function transferInputs(table) {
   const expected = new Map([
     ['87',[0,1,2,3,6,7,8,11,12]],['88',[2,3,7,8,11,12]],

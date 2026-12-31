@@ -1,0 +1,9 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T521	fire-fleet-east-uas0202-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T523	cargo-422-xsl0304-0-a	recovered	recovered	different	229	5	1	0	272	state	digest	463	gone	tick	0	0	0	0	-	-	-	-	-	-
+T523	cargo-422-xsl0304-0-p	recovered	recovered	different	229	5	1701	11	272	state	digest	265	control	x	0	0	0	0	-	-	-	-	-	-
+T523	cargo-422-xsl0304-1-a	recovered	matched	different	229	5	0	0	272	state	digest	-	-	-	0	0	0	0	-	-	-	-	-	-
+T523	cargo-422-xsl0304-1-p	recovered	recovered	different	229	5	1494	13	272	state	digest	265	control	x	0	0	0	0	-	-	-	-	-	-
+T523	cargo-422-xsl0304-2-p	matched	recovered	different	0	0	1193	9	-	-	-	265	control	x	0	0	0	0	-	-	-	-	-	-
+T523	cargo-422-xsl0304-3-a	recovered	recovered	different	169	3	1	0	274	state	digest	443	gone	tick	0	0	0	0	-	-	-	-	-	-
+T523	cargo-422-xsl0304-3-p	recovered	recovered	different	169	3	1268	14	274	state	digest	265	control	x	0	0	0	0	-	-	-	-	-	-

@@ -1,13 +1,13 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
 import { aimModel, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
-import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs } from './transfer-controls.mjs'
+import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs, walkerLossInputs } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
 function table(name,root = new URL('../../spec/v2/attachments/',import.meta.url)) {
@@ -194,6 +194,7 @@ const waterImpactControls=measuredControls(waterImpactInputs)
 const transferControls=measuredControls(transferInputs)
 const cargoLossControls=measuredControls(cargoLossInputs)
 const alternateRiderControls=measuredControls(alternateRiderInputs)
+const walkerLossControls=measuredControls(walkerLossInputs)
 const diveControls=measuredControls(diveInputs)
 const receivingControls=measuredControls(receivingInputs)
 const flightControls=measuredControls(table=>receivingInputs(table,true))
@@ -488,6 +489,7 @@ export function movementAction(record,edition) {
   }
   if (hasCargoLossControls(edition)) updated=apply(updated,cargoLossControls())
   if (hasAlternateRiderControls(edition)) updated=apply(updated,alternateRiderControls())
+  if (hasWalkerLossControls(edition)) updated=apply(updated,walkerLossControls())
   if (hasYardControls(edition)) updated=apply(updated,yardActions())
   if (hasUpgradeControls(edition)) updated=apply(updated,upgradeActions())
   if (hasResourceControls(edition)) updated=apply(updated,resourceActions())

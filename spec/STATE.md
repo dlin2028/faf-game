@@ -9,13 +9,12 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-111](reproduction/sim-111.md) restores URL0106 and XAL0305
-motion after carrier loss. All [1,760 recordings](reference/fixtures/T521/README.md)
-match live states, checks, entries and observed behavior through their caps.
-Ten stored reports are missing. Twenty-three runs also meet the strict
-conditions. [XSL0304](reference/fixtures/T523/README.md) loses state agreement
-at beat 272. The [next correction](changes/2026-12-31-walker-controls.md)
-covers three death actions and their shared torso.
+[Sim-112](reproduction/sim-112.md) reproduces XSL0304 sinking
+and helper timing after carrier loss. All [1,768 recordings](reference/fixtures/T524/README.md)
+match live states, checks, entries and observed events through their caps.
+Ten stored reports are absent. Twenty-two runs meet the strict conditions.
+The [earlier beat 272 divergence](reference/fixtures/T523/README.md)
+now passes. One naval case lost a strict match during shutdown.
 [Earlier AI checks](reference/fixtures/T520/README.md) remain available.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted
