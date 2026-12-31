@@ -3,9 +3,9 @@ import { lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { checkedFile, distinct, isWithin, publish, sha256 } from './files.mjs'
 import { fieldRecipe, verifyField } from './neroxis.mjs'
-import { eight, fields, fourteen, plateau, sevenFields, six, sixteen, syrtis114Pins, syrtis116Pins, syrtis118Pins, ten, threeFields, twelve } from './neroxis-field.mjs'
+import { eight, fields, fourteen, plateau, sevenFields, six, sixteen, syrtis114Pins, syrtis116Pins, syrtis118Pins, syrtis120Pins, ten, threeFields, twelve } from './neroxis-field.mjs'
 import { customCapacity, libraryLauncher, pickerCapacity } from './neroxis-launcher.mjs'
-import { base113, base114, base116, base118, neroxis112, plateauPlan, verifyPlayer } from './neroxis-player.mjs'
+import { base113, base114, base116, base118, base120, neroxis112, plateauPlan, verifyPlayer } from './neroxis-player.mjs'
 import { recheck } from './package.mjs'
 
 export const libraryPin = '8e3baac83b0e64aedc9f756eeb3385799e8c90aae09f25f0180db017abb7fd30'
@@ -13,7 +13,8 @@ export const eightPin = 'be7a8711165843c8a822e04e493df16b6a8d3a3bc9ac46445242e39
 export const neroxis114 = syrtis114Pins.player
 export const neroxis116 = syrtis116Pins.player
 export const neroxis118 = syrtis118Pins.player
-const needsSeparateFiles = pin => [neroxis114,neroxis116,neroxis118].includes(pin)
+export const neroxis120 = syrtis120Pins.player
+const needsSeparateFiles = pin => [neroxis114,neroxis116,neroxis118,neroxis120].includes(pin)
 const source = 'tools/neroxis-library.mjs'
 const additions = new Map([
   [six, { fixture:'T538', mass:72, hydro:6, markers:'28c65c3dd7380f72aed4d905c3f63594926a4023d4746baf95b17cc24d3f071e',
@@ -85,8 +86,11 @@ export const eightPlan = base => threeFieldPlan(base,base113)
 export const plan114 = base => threeFieldPlan(base,base114)
 export const plan116 = base => threeFieldPlan(base,base116)
 
-export function plan118(base) {
-  const { manifest, updates } = plateauPlan(base,base118)
+export const plan118 = base => sevenFieldPlan(base,base118)
+export const plan120 = base => sevenFieldPlan(base,base120)
+
+function sevenFieldPlan(base,pin) {
+  const { manifest, updates } = plateauPlan(base,pin)
   for (const [path,transform] of [['Maps.xaml',pickerCapacity],['SkirmishPlan.ps1',customCapacity]]) {
     const row = manifest.files.find(r => r.path === path)
     const input = readFileSync(checkedFile(base,path))
@@ -146,6 +150,7 @@ export const verifyEight = root => verify(root,eightPin,threeFields)
 export const verify114 = root => verify(root,neroxis114,threeFields)
 export const verify116 = root => verify(root,neroxis116,threeFields)
 export const verify118 = root => verify(root,neroxis118,sevenFields)
+export const verify120 = root => verify(root,neroxis120,sevenFields)
 
 export function installLibrary(output,base,generated) {
   verifyPlayer(base,neroxis112)
@@ -170,6 +175,10 @@ export function install118(output,base,...roots) {
   return installLibraryFields(output,base,roots,sevenFields,base118,plan118,neroxis118,verify118)
 }
 
+export function install120(output,base,...roots) {
+  return installLibraryFields(output,base,roots,sevenFields,base120,plan120,neroxis120,verify120)
+}
+
 function installLibraryFields(output,base,roots,maps,input,plan,pin,check) {
   assert.equal(roots.length,maps.length,maps === threeFields ? 'Expected three generated roots' : 'Expected seven generated roots')
   const paths = [output,base,...roots]
@@ -186,7 +195,7 @@ function install(output,base,roots,maps,planFor,pin,check) {
     assert(!isWithin(output,root),'Generation inside output')
     const {id} = maps[i]
     if (needsSeparateFiles(pin)) assert(readdirSync(root).includes(id),'Unexpected generated field name '+id)
-    if (pin === neroxis118) assert.deepEqual(readdirSync(root),[id],'Expected one generated field in each root')
+    if (maps === sevenFields) assert.deepEqual(readdirSync(root),[id],'Expected one generated field in each root')
     const folder = join(root,id)
     verifyField(folder,id)
     for (const {path} of fieldRecipe(id).files) sources.set('content/maps/'+id+'/'+path,checkedFile(folder,path))
@@ -213,9 +222,10 @@ if (import.meta.main) {
     ['install-114',[4,install114]], ['verify-114',[0,verify114]],
     ['install-116',[4,install116]], ['verify-116',[0,verify116]],
     ['install-118',[8,install118]], ['verify-118',[0,verify118]],
+    ['install-120',[8,install120]], ['verify-120',[0,verify120]],
   ])
   const [count,run] = modes.get(mode) ?? []
   assert(output && args.length === count && args.every(Boolean),
-    'Use install <output> <T536> <T538-root>, install-eight <output> <sim-113> or install-114/116 <output> <matching sim-114/116> with <T525-root> <T538-root> <T547-root>, install-118 <output> <sim-118> with seven generated roots in start count order, or verify[-eight|-114|-116|-118] <library>')
+    'Use install <output> <T536> <T538-root>, install-eight <output> <sim-113> or install-114/116 <output> <matching sim-114/116> with <T525-root> <T538-root> <T547-root>, install-118/120 <output> <matching sim-118/120> with seven generated roots in start count order, or verify[-eight|-114|-116|-118|-120] <library>')
   console.log(JSON.stringify(run(output,...args)))
 }

@@ -9,17 +9,16 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-The [seven-field sim-118 Player](reference/fixtures/T600/README.md)
+The [seven-field sim-120 Player](reference/fixtures/T615/README.md)
 and relocated Independent installation match all 6,652 shared
-files. [Four new generated fields](reference/fixtures/T599/README.md)
-extend the local picker to sixteen starts. Both Windows shells
-passed setup checks for the last human slot. Use the exact map
-name, seed and seven input files per case. The [eight T602
-games](reference/fixtures/T602/README.md) agree across both
-writers and all four reads on 136,452 live states, 2,732 checks
-and 100 timed results per route. Fourteen has an extra decal
-addition and removal on Player. Preserve the difference, the
-extra advances in Thirteen and all shared script errors.
+files. The picker supports up to sixteen starts. Both installations
+play all six native files from the three private Syrtis Plateau
+games after [the guest commander fix](changes/2026-12-31-seven-fields-120.md).
+The [new Fourteen writer](reference/fixtures/T615/fourteen/writers.json)
+and ordinary readers recover the two decal counters from
+[T602](reference/fixtures/T602/README.md). Keep the 218 shifted
+report positions, the extra advances in Thirteen and shared script
+faults separate from state agreement.
 
 [Sim-120](reproduction/sim-120.md) restores the missing carrier
 takeoff, walker damage and commander boarding contributions.
@@ -31,7 +30,8 @@ consumed states, checks, views and entries. Only 24 recordings
 pass every strict check. Unequal output beyond playback accounts
 for 1,884 failures. Ten recordings lack eleven scheduled reports.
 Retain the shared XRL0302 activation fault separately.
-[Earlier AI checks](reference/fixtures/T520/README.md) remain available.
+The [Atlas AI controls](reference/fixtures/T601/README.md)
+preserve all historical verdicts and source exceptions through sim-120.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted
 and joined a custom game. The [Independent and Player readers](reference/fixtures/T513/README.md)

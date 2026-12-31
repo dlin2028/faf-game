@@ -1,0 +1,216 @@
+{
+  "status": 0,
+  "started": "2026-12-31T19:57:26.109Z",
+  "finished": "2026-12-31T20:10:25.986Z",
+  "elapsedMs": 779898,
+  "exeSHA256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+  "launchSHA256": "08e82627782c3d6af640237cc84469be229c240da0d7ba863a33223a216eb42c",
+  "filesSHA256": "ae51c76a192f4fe0752187e923e226645b4e43b8c3cde2306d4bb154610a3855",
+  "initSHA256": "35c018098a6bb822019c9f07455baeb8250bc7bad341e4caf9673ee7c8d5d1d2",
+  "logSHA256": "a7e124f76613273bcc61d65bc3a0252d6fc01dc40edf19bcf5be2cc8b6201300",
+  "stateSHA256": "e1834f5b19d4136bcfbceb8ca09a929b3dc09be69c6cc38ef345c4c92833e57c",
+  "checkSHA256": "f7fb28ef1ddd1446b9118cd8130a592258634f1df5d6726778faeb6a59c9312d",
+  "faults": {
+    "otherWarning": 39,
+    "preferences": 1,
+    "locationLookup": 7,
+    "discardedObject": 9
+  },
+  "scriptFaults": 16,
+  "recording": "6e0e77cbafd8f5b063361c6b22ecf1cdb496fec6e6e3565c544cad17861893a4",
+  "registrations": 5334,
+  "registrySHA256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0",
+  "syncSHA256": "4b45bffa962b3685e6f7e6b07163c901dc78c87013dc6b970320fd78e45aa0f6",
+  "lanesSHA256": "705c630437a64bdcc80b3ad5b5277415a8380e9584691dbb7cc97be1c4211f0c",
+  "accessSHA256": "d56b51b5468bdbb6507f3c3919918d6e071113221cb75b8be022707f29a0f72c",
+  "verification": {
+    "states": {
+      "live": 17544,
+      "tail": 2,
+      "differences": 0,
+      "first": null
+    },
+    "checks": {
+      "live": 351,
+      "tail": 0,
+      "differences": 0,
+      "first": null
+    },
+    "reports": {
+      "total": 351,
+      "covered": 351,
+      "missing": [],
+      "extra": [],
+      "duplicate": [],
+      "outOfOrder": [],
+      "different": [],
+      "wrongSource": [],
+      "badTiming": []
+    }
+  },
+  "sync": {
+    "lastBeat": 17543,
+    "readerBeats": 17546,
+    "frames": 17546,
+    "syncBytes": 15621365,
+    "players": [
+      {
+        "army": 1,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 2,
+        "result": "defeat -10",
+        "beat": 11853
+      },
+      {
+        "army": 3,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 4,
+        "result": "defeat -10",
+        "beat": 9961
+      },
+      {
+        "army": 5,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 6,
+        "result": "defeat -10",
+        "beat": 17185
+      },
+      {
+        "army": 7,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 8,
+        "result": "defeat -10",
+        "beat": 17461
+      },
+      {
+        "army": 9,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 10,
+        "result": "defeat -10",
+        "beat": 15969
+      },
+      {
+        "army": 11,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 12,
+        "result": "defeat -10",
+        "beat": 16005
+      },
+      {
+        "army": 13,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 14,
+        "result": "defeat -10",
+        "beat": 9957
+      }
+    ],
+    "events": [
+      {
+        "army": 14,
+        "result": "defeat -10",
+        "beat": 9957
+      },
+      {
+        "army": 4,
+        "result": "defeat -10",
+        "beat": 9961
+      },
+      {
+        "army": 2,
+        "result": "defeat -10",
+        "beat": 11853
+      },
+      {
+        "army": 10,
+        "result": "defeat -10",
+        "beat": 15969
+      },
+      {
+        "army": 12,
+        "result": "defeat -10",
+        "beat": 16005
+      },
+      {
+        "army": 6,
+        "result": "defeat -10",
+        "beat": 17185
+      },
+      {
+        "army": 8,
+        "result": "defeat -10",
+        "beat": 17461
+      },
+      {
+        "army": 1,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 3,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 5,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 7,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 9,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 11,
+        "result": "victory 10",
+        "beat": 17513
+      },
+      {
+        "army": 13,
+        "result": "victory 10",
+        "beat": 17513
+      }
+    ],
+    "missing": [],
+    "desyncs": [],
+    "totalDesyncs": 0
+  },
+  "shutdown": [
+    {
+      "beat": 17544,
+      "state": "226de3a244cbcf52",
+      "check": null
+    },
+    {
+      "beat": 17545,
+      "state": "3d5ca56eba747f39",
+      "check": null
+    }
+  ]
+}

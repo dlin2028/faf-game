@@ -1,0 +1,104 @@
+{
+  "started": "2026-12-31T22:10:04.098Z",
+  "finished": "2026-12-31T22:20:45.450Z",
+  "elapsedMs": 641370,
+  "freeBefore": 6410043392,
+  "minimumFree": 1213120512,
+  "timeoutSeconds": 3600,
+  "status": 0,
+  "closedReason": null,
+  "exeSHA256": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+  "initSHA256": "35c018098a6bb822019c9f07455baeb8250bc7bad341e4caf9673ee7c8d5d1d2",
+  "replayBefore": {
+    "sha256": "77c9faba55791b7c8e3b39c82848f6886909705854ce93304a2dd4705b9152a7",
+    "bytes": 138091
+  },
+  "replayAfter": {
+    "sha256": "77c9faba55791b7c8e3b39c82848f6886909705854ce93304a2dd4705b9152a7",
+    "bytes": 138091
+  },
+  "referenceAndMapReverified": true,
+  "field": "neroxis_map_generator_1.23.0_avkd35zjyaaa4_byeaeaajcucqagkz",
+  "mapLedger": "8f05266a884e9e20defb1ddc1db18d5e307859606c81477a94a7f7775e4b10b2",
+  "match": "f75a78b6c14e810afd8a61fcd1f8ae28a44397a42e8ad93e708507bfb5426047",
+  "archives": "d7f3b91e9a14c91eafa53924828c4943edf72e7c64e2066819c767b0bc1c1c7d",
+  "replay": {
+    "bytes": 138091,
+    "sha256": "77c9faba55791b7c8e3b39c82848f6886909705854ce93304a2dd4705b9152a7"
+  },
+  "writer": "fee6fdf217d86a07553c9a2e8ab59a7b6beb8c3dedade421a8b875ca2584cc11",
+  "writerLaunch": "d891321be8709e7b6e1c0e0b06c244b6a5b034193cfb6fc437a88de8e1fe3390",
+  "mounts": {
+    "reference": "35c018098a6bb822019c9f07455baeb8250bc7bad341e4caf9673ee7c8d5d1d2",
+    "player": "3ef0680ee6428fcf6b6d710af368e10ee95ffadd8974d45aa3d9261f81129cba"
+  },
+  "providerLedgerSHA256": "d7f3b91e9a14c91eafa53924828c4943edf72e7c64e2066819c767b0bc1c1c7d",
+  "runtimeSupportSHA256": "316f493f92a8cb535d927a4b7f0cb779bf060d1ca1f7bd8b47898b2db580bcc3",
+  "planSHA256": "6c6940e1f35e255953c0cc19561e71bb0ff9b0aa279b5d626d73bd4131b81d77",
+  "planVerifiedWithT602": true,
+  "matchSeed": 4165,
+  "cap": 28000,
+  "kit": "58dab0291f705e9c8b81f2a82c99b29b8e427d8fb84558c6375f26f7415c1803",
+  "recording": {
+    "producer": "local",
+    "file": {
+      "bytes": 138091,
+      "sha256": "77c9faba55791b7c8e3b39c82848f6886909705854ce93304a2dd4705b9152a7"
+    },
+    "version": 3840,
+    "terrain": "/maps/neroxis_map_generator_1.23.0_avkd35zjyaaa4_byeaeaajcucqagkz/neroxis_map_generator_1.23.0_avkd35zjyaaa4_byeaeaajcucqagkz.scmap",
+    "seed": 4165,
+    "sources": 1,
+    "armies": 16,
+    "playerArmies": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "header": {
+      "bytes": 7206,
+      "sha256": "c0b8a56bbdd9727d4ceeb7ecf48b15274f9dd40f6471442fb53b163a68a6fea6"
+    },
+    "commands": {
+      "bytes": 130885,
+      "sha256": "97fca902f4c81167a3685e94653bb171f0860756c446b8db6721dc7d0bf9171b"
+    },
+    "records": 17896,
+    "advances": 17544,
+    "orders": 0,
+    "closure": "Advance"
+  },
+  "commandAuthority": {
+    "id": 0,
+    "orders": 0,
+    "reported": 351,
+    "commandsExcludingReports": "88a31ad7fd015e5d2efa6fbaaa1040922b3f396622633c1b75e1842adf912cc5",
+    "throughEndCommandSHA256": "5068c8b839af2d555cece779493df5d755f66325162f277e324fbd045c1c0f12",
+    "advanceCount": 17544,
+    "commandBytesWithoutReports": 122812,
+    "advancesBeyondEnd": 1,
+    "records": {
+      "SetCommandSource": 1,
+      "VerifyChecksum": 351,
+      "Advance": 17544
+    }
+  },
+  "origin": "sealed T615 Player",
+  "analysis": "T602 ordinary crossed read without hooks",
+  "reader": "T289 reference",
+  "nativeCounters": [
+    576,
+    561
+  ]
+}
