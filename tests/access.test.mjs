@@ -6,6 +6,7 @@ import { auditAccess, auditRegistry } from '../tools/access.mjs'
 import { inputList, readTable } from '../tools/runtime.mjs'
 import { loadReconstruction } from '../tools/reconstruction.mjs'
 import { catalog } from '../spec/reproduction/desktop.mjs'
+import { libraryCatalog } from '../spec/reproduction/syrtis.mjs'
 
 const root = 'C:\\Private Demo'
 const replay = 'D:\\Runs\\One\\game.scfareplay'
@@ -68,6 +69,25 @@ test('only the exact independent edition can count its own positive mesh reads',
   const falseLabel = structuredClone(manifest)
   falseLabel.files.find(r=>r.path===model).source='reproduction'
   assert.throws(()=>auditAccess(trace,{...options,manifest:falseLabel}), /Missing generated SCM/)
+})
+
+test('T555 accepts actual model reads from the pinned independent library on each generated field', () => {
+  const kit = libraryCatalog()
+  const mesh = kit.files.find(r => r.source === 'reproduction' && r.path.endsWith('.scm')).path
+  for (const {scenarioFile} of kit.scenarios.slice(61)) {
+    const stem = scenarioFile.slice(0,-'_scenario.lua'.length)
+    const check = (manifest,op='read') => {
+      const records = data.slice(0,-1).map(r => r.replace(installed('content'+base),installed('content'+stem)))
+      records.push(op+' '+installed(mesh))
+      return auditAccess(records.join('\n'),{...options,manifest,map:stem+'.scmap'})
+    }
+    assert.equal(check(kit).models,1)
+    assert.throws(() => check(kit,'stat'),/Missing generated SCM/)
+    assert.throws(() => check({...kit,revision:'reproduction-sim-108-syrtis'}),/Invalid independent Syrtis/)
+    const changed = structuredClone(kit)
+    changed.files.find(r => r.path === mesh).bytes++
+    assert.throws(() => check(changed),/Invalid independent Syrtis/)
+  }
 })
 
 test('T482 requires the pinned independent manifest and a positive sim-103 model read',()=>{

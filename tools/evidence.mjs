@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import pins from '../spec/reproduction/pins.json' with { type:'json' }
 import { atlas } from '../generators/map/atlas.mjs'
-import { generatedField, generatedTerrain, isGenerated, syrtisPins } from './neroxis-field.mjs'
+import { generatedField, generatedTerrain, isGenerated, syrtisPins, syrtis114Pins } from './neroxis-field.mjs'
 import { readReplay, scrKeys } from './replay.mjs'
 import catalog from '../spec/reference/fixtures/T01/settings.json' with { type: 'json' }
 
@@ -425,8 +425,10 @@ export function validateArsenic(request,live,playback,recording) {
 
 export function validateSyrtisTransfer(request, live, playback, recording) {
   const sourceManifest = request.manifestSha256
-  const { player, independent } = syrtisPins
-  requireEvidence(request.map === generatedTerrain && (sourceManifest === player || sourceManifest === independent),
+  const current = sourceManifest === syrtis114Pins.player || sourceManifest === syrtis114Pins.independent
+  const { player, independent } = current ? syrtis114Pins : syrtisPins
+  requireEvidence(current ? isGenerated(request.map) :
+    request.map === generatedTerrain && (sourceManifest === player || sourceManifest === independent),
     'Unexpected Syrtis writer')
   const targetManifest = sourceManifest === player ? independent : player
   requireEvidence(typeof playback?.stdout === 'string' && playback.request?.manifestSha256 === targetManifest,

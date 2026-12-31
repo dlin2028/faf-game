@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { generatedName, generatedTerrain, generatedScenario, syrtisPins } from '../tools/neroxis-field.mjs'
+import { generatedName, generatedTerrain, generatedScenario, syrtisPins, syrtis114Pins, threeFields } from '../tools/neroxis-field.mjs'
 import { validateScenarios } from '../tools/runtime.mjs'
 import { matchPlan } from '../tools/match.mjs'
 import { scenarios } from '../generators/maps.mjs'
@@ -108,12 +108,12 @@ function validate({ request, live, playback, recording }) {
   return validateTrial(request, live, playback, recording)
 }
 
-function generatedTrial() {
+function generatedTrial(field = threeFields[0]) {
   const sample = trial()
   const { request, live, playback } = sample
-  request.map = generatedTerrain
-  request.scenarioFile = generatedScenario
-  const armies = new Map([1,2,3,4].map(n => [n, 'ARMY_' + n]))
+  request.scenarioFile = field.scenarioFile
+  request.map = field.scenarioFile.replace(/_scenario\.lua$/,'.scmap')
+  const armies = new Map(Array.from({length:field.slots},(_,i) => [i+1, 'ARMY_' + (i+1)]))
   const standard = {
     teams: new Map([[1, { name:'FFA', armies }]]),
     customprops: { ExtraArmies:'ARMY_17 NEUTRAL_CIVILIAN' },
@@ -125,7 +125,7 @@ function generatedTrial() {
   sample.recording = recorded(request, 3, 51, { standard, civilians })
   request.replaySha256 = sample.recording.stream.sha256
   live.request = structuredClone(request)
-  live.result.map = generatedTerrain
+  live.result.map = request.map
   playback.request = structuredClone(request)
   playback.stdout = playback.stdout.replace('2 armies', '4 armies')
   return sample
@@ -153,6 +153,37 @@ test('T534 transfers only the two distinct Syrtis profiles, changing no match or
       const changed = structuredClone(trial)
       mutate(changed)
       assert.throws(() => check(changed))
+    }
+  }
+})
+
+test('T555 recognizes both exchange directions on exactly the three registered fields', () => {
+  const check = ({request,live,playback,recording}) => validateSyrtisTransfer(request,live,playback,recording)
+  const { player, independent } = syrtis114Pins
+  for (const field of threeFields) for (const [from,to] of [[player,independent],[independent,player]]) {
+    const sample = generatedTrial(field)
+    sample.request.manifestSha256 = sample.live.request.manifestSha256 = from
+    sample.playback.request.manifestSha256 = to
+    const result = check(sample)
+    assert.deepEqual([result.sourceManifest,result.targetManifest],[from,to])
+    for (const change of [
+      v => v.playback.request.manifestSha256 = syrtisPins.player,
+      v => v.playback.request.manifestSha256 = from,
+      v => v.request.map = v.request.map.toUpperCase(),
+      v => v.request.map = '/maps/unregistered/unregistered.scmap',
+      v => v.recording.reports.pop(),
+      v => v.recording.reports.at(-1).source++,
+      v => v.live.states = v.live.states.replace('0 f','0 a'),
+      v => v.playback.request.replaySha256 = '9'.repeat(64),
+    ]) {
+      const altered = structuredClone(sample)
+      change(altered)
+      assert.throws(() => check(altered))
+    }
+    if (field !== threeFields[0]) {
+      sample.request.manifestSha256 = sample.live.request.manifestSha256 = syrtisPins.player
+      sample.playback.request.manifestSha256 = syrtisPins.independent
+      assert.throws(() => check(sample), /Unexpected Syrtis writer/)
     }
   }
 })

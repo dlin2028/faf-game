@@ -45,7 +45,9 @@ have identical observed reclaim histories. Both providers report
 the same 11 and 16 script faults.
 The [sim-114 Player](reference/fixtures/T552/README.md) changes
 six models. Its relocated specification build matches all 6,624
-shared files on the three fields.
+shared files on the three fields. [Three new AI games](reference/fixtures/T555/README.md)
+match all 36,496 live states, 731 stored checks and 12 playbacks.
+All 644 submission differences preserve report content.
 [Java replay intake](changes/2026-12-31-java-replay.md)
 accepts explicit null for legacy compression. Ordinary service
 play, automatic delivery and full standalone coverage remain open.

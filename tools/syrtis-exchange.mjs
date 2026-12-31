@@ -5,8 +5,8 @@ import { validateLive } from './evidence.mjs'
 import { checkedFile, fileMatches, freshDirectory, hashFile, sha256 } from './files.mjs'
 import { runHeadlessReader, runHeadlessWriter, stage } from './headless-match.mjs'
 import { compareInventory, compareLiveRows } from './independent-exchange.mjs'
-import { generatedPlan } from './neroxis-ai.mjs'
-import { generatedName, syrtisPins } from './neroxis-field.mjs'
+import { rosterPlan } from './neroxis-rosters.mjs'
+import { generatedName, syrtisPins, syrtis114Pins, threeFields } from './neroxis-field.mjs'
 import { recheck } from './package.mjs'
 import { inputList, mountFile } from './runtime.mjs'
 
@@ -17,8 +17,8 @@ const extraFiles = [
   'fields.json','skirmish.json',
 ]
 
-function installation(root, name) {
-  const manifestSha256 = syrtisPins[name]
+function installation(root, name, pins) {
+  const manifestSha256 = pins[name]
   const manifest = recheck(root, manifestSha256)
   for (const { path } of [...manifest.files, {path:'manifest.json'}]) {
     assert.equal(lstatSync(join(root,path)).nlink, 1, 'Shared installation file ' + path)
@@ -29,11 +29,13 @@ function installation(root, name) {
 }
 
 export function compareSyrtis(player, independent) {
-  assert.equal(independent.revision, 'reproduction-sim-108-syrtis')
-  assert.equal(independent.scenarios.length, 62)
-  assert.equal(independent.scenarios.at(-1).id, generatedName)
+  const current = independent.revision === 'reproduction-sim-114-syrtis'
+  if (!current) assert.equal(independent.revision, 'reproduction-sim-108-syrtis')
+  const expected = current ? threeFields.map(field => field.id) : [generatedName]
+  assert.deepEqual(independent.scenarios.slice(61).map(field => field.id),expected)
   const inputs = compareInventory(player, independent)
-  assert.deepEqual(inputs, { generated:6418, bytes:2729275552, runtime:191, additional:extraFiles })
+  const totals = current ? { generated:6433, bytes:2739612706 } : { generated:6418, bytes:2729275552 }
+  assert.deepEqual(inputs, { ...totals, runtime:191, additional:extraFiles })
   return inputs
 }
 
@@ -91,15 +93,29 @@ export function screenSyrtis(receipt) {
   for (const name of roles) {
     const {server,serverMounts,capture,identity,verified} = writers[name]
     const {manifestSha256,matchSha256} = identity
-    screened.writers[name] = {status:server.status,mounts:serverMounts.count,manifestSha256,matchSha256,capture,verified}
+    const current=writers.player.identity.manifestSha256===syrtis114Pins.player
+    const summary = screened.writers[name] = {status:server.status,mounts:serverMounts.count,manifestSha256,matchSha256,capture,verified}
+    if (current) {
+      assert.equal(manifestSha256,syrtis114Pins[name])
+      assert.equal(identity.replaySha256,capture.sha256)
+      const live=writers[name].live
+      assert.equal(live.reports.length,verified.samples)
+      summary.live=live
+    }
     for (const target of roles) {
       const id = name+'-to-'+target
       const {reader,mounts,access,registry,logs,verified,outcomes,trace,diagnostic,passed} = readers[id]
       assert.equal(passed,true)
-      const {sourceManifest=syrtisPins[name],targetManifest=syrtisPins[target],replayStates,replaySamples} = verified
-      screened.readers[id] = {
+      const {sourceManifest=manifestSha256,targetManifest=manifestSha256,replayStates,replaySamples} = verified
+      assert.equal(sourceManifest,manifestSha256)
+      assert.equal(targetManifest,writers[target].identity.manifestSha256)
+      const result = screened.readers[id] = {
         status:reader.status, mounts:mounts.length, sourceManifest, targetManifest, replayStates, replaySamples,
         access, registry, logs, outcomes, trace, diagnostic,
+      }
+      if (current) {
+        assert.equal(readers[id].replaySHA256,capture.sha256)
+        result.replaySHA256=readers[id].replaySHA256
       }
     }
   }
@@ -111,12 +127,18 @@ function paths(root, role, review) {
   return review ? dir : freshDirectory(dir)
 }
 
-function verifyInputs(writer, reference) {
+export function verifySyrtisWriter(writer, reference) {
   const {live, identity, stream} = writer
+  assert.equal(identity.matchSha256,reference.matchSHA256,'Match request differs')
   const verified = validateLive(identity,live,stream)
   assert.equal(verified.lastBeat,reference.end)
-  assert.equal(sha256(live.states),reference.stateSHA256,'States differ from T531')
-  assert.equal(sha256(live.digests),reference.checkSHA256,'Checks differ from T531')
+  assert.equal(verified.states,reference.serverStates)
+  assert.equal(verified.samples,reference.serverChecks)
+  assert.equal(verified.samples,reference.stored)
+  assert.equal(sha256(live.states),reference.stateSHA256,'States differ from reference')
+  assert.equal(sha256(live.digests),reference.checkSHA256,'Checks differ from reference')
+  const armies = live.result.players.map((player,i) => ({...player,built:verified.built[i]}))
+  assert.deepEqual(armies,reference.players,'Army results differ from reference')
   return verified
 }
 
@@ -128,13 +150,23 @@ function trace(readerDir) {
   return result
 }
 
+export function syrtisCase(pin, variant) {
+  const current = pin === syrtis114Pins.player
+  if (!current) assert.equal(pin,syrtisPins.player,'Unexpected Player manifest')
+  const cases = current ? {default:'T531',sixseed:'T541',eight:'T548'} : {default:'T531',norush:'T531'}
+  assert(Object.hasOwn(cases,variant),'Unknown Syrtis case')
+  return {pins:current ? syrtis114Pins : syrtisPins, fixture:cases[variant]}
+}
+
 export async function exchange(player, independent, output, variant, review=false) {
-  assert(['default','norush'].includes(variant),'Unknown Syrtis case')
-  const prior = new URL('../spec/reference/fixtures/T531/'+variant+'.json',import.meta.url)
+  const pin = hashFile(checkedFile(player,'manifest.json')).sha256
+  const {pins,fixture} = syrtisCase(pin,variant)
+  const prior = new URL('../spec/reference/fixtures/'+fixture+'/'+variant+'.json',import.meta.url)
   const {reference,readers:{refSelf}} = JSON.parse(readFileSync(prior))
-  const kits = [installation(player,'player'),installation(independent,'independent')]
+  const kits = [installation(player,'player',pins),installation(independent,'independent',pins)]
   const inputs = compareSyrtis(kits[0].manifest,kits[1].manifest)
-  const plans = kits.map(kit => generatedPlan(kit.manifest,variant))
+  const plans = kits.map(kit => rosterPlan(kit.manifest,variant))
+  assert.equal(plans[0].request.matchSha256,reference.matchSHA256,'Unexpected case request')
   assert.deepEqual(plans[0],plans[1],'Launch requests differ')
   if (!review) freshDirectory(output,[player,independent])
   const receipts = {variant,inputs,writers:{},readers:{}}
@@ -147,11 +179,19 @@ export async function exchange(player, independent, output, variant, review=fals
     const writer = runHeadlessWriter(kit,dir,plans[i],row)
     writers.push(writer)
     row.identity = writer.identity
-    row.verified = verifyInputs(writer,reference)
+    row.verified = verifySyrtisWriter(writer,reference)
+    if (pins===syrtis114Pins) {
+      row.live={
+        stateSHA256:sha256(writer.live.states),
+        checkSHA256:sha256(writer.live.digests),
+        reports:writer.stream.reports.map(({beat,priorAdvances,source,digest})=>({beat,priorAdvances,source,digest})),
+      }
+    }
     console.log('Writer',kit.name,variant,row.verified.lastBeat,row.capture.sha256)
   }
   receipts.comparison = compareSyrtisWriters(...writers)
   receipts.native = compareNativeFiles(writers,receipts.comparison)
+  assert.equal(receipts.native.headerSHA256,reference.rawHeaderSHA256,'Header differs from reference')
   const {states,checks} = receipts.comparison
   assert.equal(states.differences+checks.differences,0,JSON.stringify({states,checks}))
   for (const [i,writer] of writers.entries()) {
@@ -160,13 +200,19 @@ export async function exchange(player, independent, output, variant, review=fals
       const dir = paths(output,name,review)
       const row = receipts.readers[name] = {}
       await runHeadlessReader(reader,dir,writer,row)
+      if (pins===syrtis114Pins) {
+        fileMatches(writer.replay,writer.pin)
+        row.replaySHA256=writer.pin.sha256
+      }
       row.trace = trace(dir)
       console.log('Reader',name,row.verified.replayStates,row.verified.replaySamples)
     }
   }
   const [first,...rest] = Object.values(receipts.readers)
-  for (const [file,key] of [['state.txt','state'],['checks.txt','check'],['sync.bin','sync'],['lanes.csv','lanes']]) {
-    assert.equal(first.trace[file].sha256,refSelf[key+'SHA256'],file+' differs from T531')
+  assert.deepEqual(first.outcomes.players,refSelf.sync.players,'Ordered outcomes differ from reference')
+  for (const [file,key] of [['state.txt','state'],['checks.txt','check'],['sync.bin','sync'],['lanes.csv','lanes'],
+    ['blueprint.txt','registry']]) {
+    assert.equal(first.trace[file].sha256,refSelf[key+'SHA256'],file+' differs from '+fixture)
   }
   for (const reader of rest) {
     assert.deepEqual(reader.outcomes,first.outcomes,'Ordered outcomes differ')
@@ -181,7 +227,7 @@ export async function exchange(player, independent, output, variant, review=fals
 if (import.meta.main) {
   const [player,independent,output,variant,mode,...extra] = process.argv.slice(2)
   assert(player && independent && output && variant && !extra.length && (!mode || mode==='--review'),
-    'Use <Player> <Independent> <new directory> <default|norush> [--review]')
+    'Use <Player> <Independent> <new directory> <default|norush|sixseed|eight> [--review]')
   const result = await exchange(resolve(player),resolve(independent),resolve(output),variant,mode==='--review')
   const {comparison,inputs} = result
   if (!mode) writeFileSync(join(output,'screened.json'),JSON.stringify(screenSyrtis(result),null,2)+'\n',{flag:'wx'})

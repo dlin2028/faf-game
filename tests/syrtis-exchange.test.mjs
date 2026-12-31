@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
-import { catalog } from '../spec/reproduction/syrtis.mjs'
-import { generatedName, syrtisPins } from '../tools/neroxis-field.mjs'
-import { compareSyrtis, compareSyrtisWriters } from '../tools/syrtis-exchange.mjs'
+import { catalog, libraryCatalog } from '../spec/reproduction/syrtis.mjs'
+import { generatedName, syrtisPins, syrtis114Pins, threeFields } from '../tools/neroxis-field.mjs'
+import { compareSyrtis, compareSyrtisWriters, syrtisCase } from '../tools/syrtis-exchange.mjs'
 
 const read = path => JSON.parse(readFileSync(new URL('../spec/reference/fixtures/' + path + '.json',import.meta.url)))
 const profiles = ['player','independent']
@@ -25,6 +25,28 @@ test('T534 compares all shared content, runtime inputs and the precise set of Pl
     const changed = structuredClone(player)
     change(changed)
     assert.throws(() => compareSyrtis(changed,kit))
+  }
+})
+
+test('T555 restricts launch requests and rejects a mixed inventory or extra launch file', () => {
+  const kit = libraryCatalog()
+  const {additional} = read('T534/default').inputs
+  const player = {scenarios:kit.scenarios,files:[...kit.files,...additional.map(path => ({path}))]}
+  const expected = {generated:6433,bytes:2739612706,runtime:191,additional}
+  assert.deepEqual(compareSyrtis(player,kit),expected)
+  for (const [variant,fixture] of [['default','T531'],['sixseed','T541'],['eight','T548']]) {
+    assert.deepEqual(syrtisCase(syrtis114Pins.player,variant),{pins:syrtis114Pins,fixture})
+  }
+  assert.throws(() => syrtisCase(syrtisPins.player,'eight'))
+  assert.throws(() => syrtisCase(syrtis114Pins.player,'norush'))
+  assert.throws(() => syrtisCase(syrtis114Pins.independent,'default'))
+  assert.throws(() => syrtisCase(syrtis114Pins.player,'toString'))
+  assert.throws(() => compareSyrtis(player,{...kit,revision:'reproduction-sim-108-syrtis'}))
+  assert.throws(() => compareSyrtis({...player,files:player.files.concat({path:'extra'})},kit))
+  for (const {id} of threeFields) {
+    const altered = structuredClone(player)
+    altered.files.find(r => r.path.endsWith('/'+id+'.scmap')).sha256 = '0'.repeat(64)
+    assert.throws(() => compareSyrtis(altered,kit))
   }
 })
 

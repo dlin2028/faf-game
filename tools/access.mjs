@@ -3,7 +3,7 @@ import { distinct, requireFact, sha256 } from './files.mjs'
 import { arsenicProfile } from './evidence.mjs'
 import { loadReconstruction } from './reconstruction.mjs'
 import { inputList, prop, readTable } from './runtime.mjs'
-import { isGenerated, syrtisPins } from './neroxis-field.mjs'
+import { isGenerated, syrtisPins, syrtis114Pins } from './neroxis-field.mjs'
 
 const pins = inputList().filter(row => row.source === 'faf')
 const requiredPackages = ['effects', 'env', 'loc', 'lua', 'meshes', 'projectiles', 'units']
@@ -112,8 +112,9 @@ export function auditAccess(text, { root, replay, toolDir, local, manifest, map 
   if (manifest.revision === 'reproduction-sim-24') {
     requireFact(isDeepStrictEqual(manifest,loadReconstruction().manifest), 'Invalid reproduction manifest')
     source='reproduction'
-  } else if (manifest.revision === 'reproduction-sim-108-syrtis') {
-    requireFact(sha256(JSON.stringify(manifest,null,2)+'\n') === syrtisPins.independent,
+  } else if (['reproduction-sim-108-syrtis','reproduction-sim-114-syrtis'].includes(manifest.revision)) {
+    const provider = manifest.revision === 'reproduction-sim-114-syrtis' ? syrtis114Pins : syrtisPins
+    requireFact(sha256(JSON.stringify(manifest,null,2)+'\n') === provider.independent,
       'Invalid independent Syrtis manifest')
     source = 'reproduction'
   } else if (['reproduction-sim-103','reproduction-sim-106','reproduction-sim-107','reproduction-sim-108'].includes(manifest.revision)) {

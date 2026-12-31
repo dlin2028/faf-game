@@ -1,0 +1,148 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+import duel from '../spec/reference/scenario-duel.json' with { type:'json' }
+import { table } from '../tools/differential/tables.mjs'
+import { diagnosePlayback } from '../tools/evidence.mjs'
+import { sha256 } from '../tools/files.mjs'
+import { syrtis114Pins as pins, threeFields } from '../tools/neroxis-field.mjs'
+import { rosterPlan } from '../tools/neroxis-rosters.mjs'
+import { screenSyrtis, syrtisCase } from '../tools/syrtis-exchange.mjs'
+
+const file = path => new URL('../spec/reference/fixtures/'+path,import.meta.url)
+const read = path => JSON.parse(readFileSync(file(path+'.json')))
+const prior = read('T534/default')
+const profiles = ['player','independent']
+// Native recording identities in writer order, before the extended screening pass.
+const captures = {
+  default:['0d902ca5dab917e5627451396b946b7f316a9678b0b618b3e8f9496b09477e0b',
+    '0d9d86aec4192a76d5f4b79fb49eef98c93df76c73ce62960ea738e47bd55b58'],
+  sixseed:['29057356a08d3e5b91c91f78d33b7c5fe96e8c6863670abc1a3009f6f120288e',
+    '9b633eb296b8307d6083fcc7da1ebcd1bc3322b0f94b62caabd09f2a81d427c0'],
+  eight:['41ca7519f511ed3f33748240534f1e15a81c1dfce3dddec80026f8799eb5d175',
+    '4bd57f18e86587d114ad97132e0fd251b5301bc938c60852caa581145eb96d71']
+}
+const scenarios = [
+  {id:duel.id,title:duel.title,slots:duel.starts.length,scenarioFile:duel.expected.scenarioFile}, ...threeFields
+]
+const traces = {'state.txt':'state','checks.txt':'check','sync.bin':'sync','lanes.csv':'lanes','blueprint.txt':'registry'}
+
+function lanes(path,reference,reader) {
+  const rows = table(file(path+'-live.tsv'))
+  const states = rows.map(r => r.beat+' '+r.reference_state+'\r\n').join('')
+  const digests = rows.filter(r => r.reference_check !== '-').map(r => r.beat+' '+r.reference_check+'\r\n').join('')
+  assert.deepEqual([sha256(states),sha256(digests)],[reference.stateSHA256,reference.checkSHA256])
+  const tail = reader.shutdown
+  assert.deepEqual(tail.map(r => r.beat),[rows.length,rows.length+1])
+  const playback = {
+    states:states + tail.map(r => r.beat+' '+r.state+'\r\n').join(''),
+    digests:digests + tail.filter(r => r.check).map(r => r.beat+' '+r.check+'\r\n').join('')
+  }
+  assert.deepEqual([sha256(playback.states),sha256(playback.digests)],[reader.stateSHA256,reader.checkSHA256])
+  return [{states,digests,result:{beats:rows.length,ended:true}},playback]
+}
+
+function timing({writers,comparison,native},reference,moved,firstBeat) {
+  const [left,right] = profiles.map(side => writers[side].live.reports)
+  const changed = []
+  for (const [i,row] of left.entries()) {
+    const player = row.priorAdvances, independent = right[i].priorAdvances
+    if (player !== independent) changed.push({beat:row.beat,player,independent})
+  }
+  assert.deepEqual(comparison.reportPlacement,changed)
+  const first = changed[0]
+  assert.deepEqual([changed.length,first.beat],[moved,firstBeat])
+  // Source selection occupies four bytes, each advance seven and each prior check 23.
+  const firstByte = reference.rawHeaderBytes + 4 + 7*Math.min(first.player,first.independent) + 23*(first.beat/50)
+  assert.deepEqual(native,{header:reference.rawHeaderBytes,headerSHA256:reference.rawHeaderSHA256,firstByte})
+}
+
+for (const [variant,fixture,index,end,advances,moved,firstBeat,models,content] of [
+  ['default','T531',0,6255,[6268,6268],95,250,54,76],
+  ['sixseed','T541',1,13339,[13340,13340],240,200,165,245],
+  ['eight','T548',2,16899,[16900,16900],309,150,228,336]
+]) {
+  test('T555 '+variant+' verifies both writers and all four reads against '+fixture, () => {
+    const path = fixture+'/'+variant
+    const {reference,field,readers:{refSelf}} = read(path)
+    const receipt = read('T555/'+variant)
+    const {writers,readers,inputs,comparison,native} = receipt
+    const {request} = rosterPlan({scenarios},variant)
+    const beats = end+1, samples = Math.ceil(beats/50), extra = variant === 'eight' ? 1 : 0
+    assert.equal(receipt.variant,variant)
+    assert.deepEqual(syrtisCase(pins.player,variant),{pins,fixture})
+    assert.deepEqual(inputs,{generated:6433,bytes:2739612706,runtime:191,additional:prior.inputs.additional})
+    assert.deepEqual([field,request.map,request.scenarioFile],[threeFields[index].id,'/maps/'+field+'/'+field+'.scmap',threeFields[index].scenarioFile])
+    assert.deepEqual([request.matchSha256,request.seed],[reference.matchSHA256,reference.seed])
+    const seats = list => list.map(({army,name,team}) => [army,name,team])
+    assert.deepEqual(seats(request.players),seats(reference.players))
+    assert.deepEqual([reference.end,reference.serverStates,reference.serverChecks,reference.stored],[end,beats,samples,samples])
+    const equal = n => ({production:n,independent:n,differences:0,firstTick:null})
+    assert.deepEqual([comparison.states,comparison.checks,comparison.advances],[equal(beats),equal(samples),advances])
+    const [live,playback] = lanes(path,reference,refSelf)
+    assert.deepEqual(refSelf.shutdown.filter(r => r.check).map(r => r.beat),extra ? [16900] : [])
+    assert.deepEqual(Object.keys(writers),profiles)
+    assert.equal(Object.keys(readers).length,4)
+    for (const [i,source] of profiles.entries()) {
+      const w = writers[source], count = advances[i]
+      const {reports,stateSHA256,checkSHA256} = w.live
+      assert.deepEqual([w.status,w.mounts,w.manifestSha256,w.matchSha256],[0,11,pins[source],request.matchSha256])
+      assert.deepEqual([stateSHA256,checkSHA256],[reference.stateSHA256,reference.checkSHA256])
+      assert.deepEqual(w.capture,{bytes:native.header+4+7*count+23*samples,sha256:captures[variant][i]})
+      const diagnostic = diagnosePlayback(live,playback,{reports})
+      assert.deepEqual(diagnostic,refSelf.verification)
+      assert.deepEqual([reports.length,diagnostic.reports.covered],[samples,samples])
+      assert(reports.every((r,j) => r.beat === 50*j && r.priorAdvances < count &&
+        (!j || r.priorAdvances >= reports[j-1].priorAdvances)))
+      assert.deepEqual(w.verified,{beats,lastBeat:end,winner:2,built:reference.players.map(p => p.built),
+        advances:count,commands:0,extraAdvances:count-beats,samples,states:beats,
+        sameBeatReports:reports.filter(r => r.beat === r.priorAdvances).length})
+      for (const target of profiles) {
+        const r = readers[source+'-to-'+target]
+        assert.deepEqual([r.status,r.mounts,r.sourceManifest,r.targetManifest,r.replaySHA256],
+          [0,11,pins[source],pins[target],w.capture.sha256])
+        assert.deepEqual([r.replayStates,r.replaySamples,r.registry.registrations],[beats+2,samples+extra,5334])
+        assert.deepEqual([r.access.models,r.access.content],[models,content])
+        assert.deepEqual(r.access.packages,prior.readers['player-to-player'].access.packages)
+        assert.equal(r.access.generation,prior.readers['player-to-player'].access.generation)
+        assert.deepEqual(r.logs,{server:reference.faults,reader:refSelf.faults})
+        assert.deepEqual(r.diagnostic,diagnostic)
+        assert.deepEqual(r.outcomes,{lastBeat:end,readerBeats:beats+2,frames:beats+2,
+          syncBytes:refSelf.sync.syncBytes,players:refSelf.sync.players})
+        assert.deepEqual(r.trace,readers['player-to-player'].trace)
+        assert.equal(r.trace['sync.bin'].bytes,r.outcomes.syncBytes + 8*r.outcomes.frames)
+        for (const [name,key] of Object.entries(traces)) assert.equal(r.trace[name].sha256,refSelf[key+'SHA256'])
+        assert.deepEqual([r.trace['state.txt'].bytes,r.trace['checks.txt'].bytes],[playback.states.length,playback.digests.length])
+      }
+    }
+    timing(receipt,reference,moved,firstBeat)
+  })
+}
+
+test('T555 screening rejects an incomplete writer, failed read or swapped recording', () => {
+  const expected = read('T555/default')
+  const raw = structuredClone(expected)
+  for (const w of Object.values(raw.writers)) {
+    w.server = {status:w.status}
+    w.serverMounts = {count:w.mounts}
+    w.identity = {manifestSha256:w.manifestSha256,matchSha256:w.matchSha256,replaySha256:w.capture.sha256}
+  }
+  for (const r of Object.values(raw.readers)) {
+    const {sourceManifest,targetManifest,replayStates,replaySamples} = r
+    r.reader = {status:r.status}
+    r.mounts = Array(r.mounts)
+    r.passed = true
+    r.verified = {sourceManifest,targetManifest,replayStates,replaySamples}
+  }
+  assert.deepEqual(screenSyrtis(raw),expected)
+  for (const change of [
+    r => r.writers.independent.live.reports.pop(),
+    r => r.writers.player.identity.replaySha256 = r.writers.independent.capture.sha256,
+    r => r.readers['independent-to-player'].passed = false,
+    r => r.readers['player-to-independent'].replaySHA256 = r.writers.independent.capture.sha256,
+  ]) {
+    const altered = structuredClone(raw)
+    change(altered)
+    assert.throws(() => screenSyrtis(altered))
+  }
+})
