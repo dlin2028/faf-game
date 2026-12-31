@@ -1,0 +1,1015 @@
+{
+  "variant": "default",
+  "inputs": {
+    "generated": 6418,
+    "bytes": 2729275552,
+    "runtime": 191,
+    "additional": [
+      "Maps.cmd",
+      "Maps.ps1",
+      "Maps.xaml",
+      "NOTICE.md",
+      "Play.cmd",
+      "Play.ps1",
+      "Recordings.ps1",
+      "Recordings.xaml",
+      "Skirmish.ps1",
+      "Skirmish.xaml",
+      "SkirmishPlan.ps1",
+      "content/field/session.lua",
+      "fields.json",
+      "skirmish.json"
+    ]
+  },
+  "comparison": {
+    "states": {
+      "production": 6256,
+      "independent": 6256,
+      "differences": 0,
+      "firstTick": null
+    },
+    "checks": {
+      "production": 126,
+      "independent": 126,
+      "differences": 0,
+      "firstTick": null
+    },
+    "advances": [
+      6267,
+      6268
+    ],
+    "reportPlacement": [
+      {
+        "beat": 50,
+        "player": 64,
+        "independent": 99
+      },
+      {
+        "beat": 150,
+        "player": 151,
+        "independent": 154
+      },
+      {
+        "beat": 200,
+        "player": 200,
+        "independent": 204
+      },
+      {
+        "beat": 250,
+        "player": 251,
+        "independent": 254
+      },
+      {
+        "beat": 300,
+        "player": 300,
+        "independent": 304
+      },
+      {
+        "beat": 350,
+        "player": 350,
+        "independent": 354
+      },
+      {
+        "beat": 400,
+        "player": 400,
+        "independent": 404
+      },
+      {
+        "beat": 450,
+        "player": 450,
+        "independent": 464
+      },
+      {
+        "beat": 500,
+        "player": 500,
+        "independent": 514
+      },
+      {
+        "beat": 600,
+        "player": 600,
+        "independent": 606
+      },
+      {
+        "beat": 650,
+        "player": 650,
+        "independent": 655
+      },
+      {
+        "beat": 700,
+        "player": 706,
+        "independent": 705
+      },
+      {
+        "beat": 750,
+        "player": 751,
+        "independent": 750
+      },
+      {
+        "beat": 800,
+        "player": 800,
+        "independent": 802
+      },
+      {
+        "beat": 850,
+        "player": 864,
+        "independent": 852
+      },
+      {
+        "beat": 900,
+        "player": 911,
+        "independent": 902
+      },
+      {
+        "beat": 950,
+        "player": 955,
+        "independent": 951
+      },
+      {
+        "beat": 1000,
+        "player": 1005,
+        "independent": 1002
+      },
+      {
+        "beat": 1050,
+        "player": 1055,
+        "independent": 1052
+      },
+      {
+        "beat": 1100,
+        "player": 1105,
+        "independent": 1102
+      },
+      {
+        "beat": 1150,
+        "player": 1155,
+        "independent": 1152
+      },
+      {
+        "beat": 1200,
+        "player": 1205,
+        "independent": 1202
+      },
+      {
+        "beat": 1250,
+        "player": 1255,
+        "independent": 1251
+      },
+      {
+        "beat": 1300,
+        "player": 1305,
+        "independent": 1302
+      },
+      {
+        "beat": 1350,
+        "player": 1355,
+        "independent": 1351
+      },
+      {
+        "beat": 1400,
+        "player": 1405,
+        "independent": 1400
+      },
+      {
+        "beat": 1450,
+        "player": 1455,
+        "independent": 1450
+      },
+      {
+        "beat": 1500,
+        "player": 1505,
+        "independent": 1500
+      },
+      {
+        "beat": 1550,
+        "player": 1555,
+        "independent": 1564
+      },
+      {
+        "beat": 1600,
+        "player": 1604,
+        "independent": 1614
+      },
+      {
+        "beat": 1650,
+        "player": 1654,
+        "independent": 1664
+      },
+      {
+        "beat": 1750,
+        "player": 1820,
+        "independent": 1753
+      },
+      {
+        "beat": 1800,
+        "player": 1820,
+        "independent": 1803
+      },
+      {
+        "beat": 2200,
+        "player": 2201,
+        "independent": 2202
+      },
+      {
+        "beat": 2250,
+        "player": 2253,
+        "independent": 2251
+      },
+      {
+        "beat": 2300,
+        "player": 2303,
+        "independent": 2302
+      },
+      {
+        "beat": 2350,
+        "player": 2353,
+        "independent": 2352
+      },
+      {
+        "beat": 2400,
+        "player": 2403,
+        "independent": 2401
+      },
+      {
+        "beat": 2450,
+        "player": 2453,
+        "independent": 2451
+      },
+      {
+        "beat": 2500,
+        "player": 2502,
+        "independent": 2500
+      },
+      {
+        "beat": 2550,
+        "player": 2552,
+        "independent": 2550
+      },
+      {
+        "beat": 2600,
+        "player": 2602,
+        "independent": 2600
+      },
+      {
+        "beat": 2650,
+        "player": 2652,
+        "independent": 2650
+      },
+      {
+        "beat": 2700,
+        "player": 2702,
+        "independent": 2700
+      },
+      {
+        "beat": 2750,
+        "player": 2752,
+        "independent": 2750
+      },
+      {
+        "beat": 2800,
+        "player": 2801,
+        "independent": 2800
+      },
+      {
+        "beat": 2850,
+        "player": 2851,
+        "independent": 2850
+      },
+      {
+        "beat": 2900,
+        "player": 2901,
+        "independent": 2900
+      },
+      {
+        "beat": 2950,
+        "player": 2951,
+        "independent": 2950
+      },
+      {
+        "beat": 3050,
+        "player": 3064,
+        "independent": 3052
+      },
+      {
+        "beat": 3100,
+        "player": 3114,
+        "independent": 3102
+      },
+      {
+        "beat": 3150,
+        "player": 3164,
+        "independent": 3152
+      },
+      {
+        "beat": 3250,
+        "player": 3252,
+        "independent": 3253
+      },
+      {
+        "beat": 3300,
+        "player": 3302,
+        "independent": 3303
+      },
+      {
+        "beat": 3350,
+        "player": 3352,
+        "independent": 3353
+      },
+      {
+        "beat": 3400,
+        "player": 3404,
+        "independent": 3402
+      },
+      {
+        "beat": 3450,
+        "player": 3455,
+        "independent": 3454
+      },
+      {
+        "beat": 3500,
+        "player": 3505,
+        "independent": 3504
+      },
+      {
+        "beat": 3550,
+        "player": 3551,
+        "independent": 3554
+      },
+      {
+        "beat": 3600,
+        "player": 3602,
+        "independent": 3604
+      },
+      {
+        "beat": 3650,
+        "player": 3652,
+        "independent": 3654
+      },
+      {
+        "beat": 3700,
+        "player": 3703,
+        "independent": 3705
+      },
+      {
+        "beat": 3750,
+        "player": 3754,
+        "independent": 3755
+      },
+      {
+        "beat": 3800,
+        "player": 3806,
+        "independent": 3805
+      },
+      {
+        "beat": 3850,
+        "player": 3857,
+        "independent": 3854
+      },
+      {
+        "beat": 4050,
+        "player": 4052,
+        "independent": 4061
+      },
+      {
+        "beat": 4100,
+        "player": 4104,
+        "independent": 4100
+      },
+      {
+        "beat": 4150,
+        "player": 4154,
+        "independent": 4150
+      },
+      {
+        "beat": 4250,
+        "player": 4255,
+        "independent": 4250
+      },
+      {
+        "beat": 4300,
+        "player": 4300,
+        "independent": 4302
+      },
+      {
+        "beat": 4350,
+        "player": 4351,
+        "independent": 4353
+      },
+      {
+        "beat": 4400,
+        "player": 4401,
+        "independent": 4403
+      },
+      {
+        "beat": 4450,
+        "player": 4452,
+        "independent": 4453
+      },
+      {
+        "beat": 4500,
+        "player": 4504,
+        "independent": 4505
+      },
+      {
+        "beat": 4600,
+        "player": 4605,
+        "independent": 4600
+      },
+      {
+        "beat": 4700,
+        "player": 4703,
+        "independent": 4704
+      },
+      {
+        "beat": 4750,
+        "player": 4752,
+        "independent": 4754
+      },
+      {
+        "beat": 4850,
+        "player": 4855,
+        "independent": 4854
+      },
+      {
+        "beat": 4900,
+        "player": 4906,
+        "independent": 4905
+      },
+      {
+        "beat": 4950,
+        "player": 4951,
+        "independent": 4955
+      },
+      {
+        "beat": 5000,
+        "player": 5001,
+        "independent": 5000
+      },
+      {
+        "beat": 5150,
+        "player": 5153,
+        "independent": 5155
+      },
+      {
+        "beat": 5200,
+        "player": 5204,
+        "independent": 5201
+      },
+      {
+        "beat": 5500,
+        "player": 5503,
+        "independent": 5505
+      },
+      {
+        "beat": 5550,
+        "player": 5555,
+        "independent": 5554
+      },
+      {
+        "beat": 5600,
+        "player": 5606,
+        "independent": 5604
+      },
+      {
+        "beat": 5650,
+        "player": 5650,
+        "independent": 5656
+      },
+      {
+        "beat": 5750,
+        "player": 5752,
+        "independent": 5753
+      },
+      {
+        "beat": 5800,
+        "player": 5802,
+        "independent": 5803
+      },
+      {
+        "beat": 5950,
+        "player": 5964,
+        "independent": 5965
+      },
+      {
+        "beat": 6000,
+        "player": 6004,
+        "independent": 6002
+      },
+      {
+        "beat": 6050,
+        "player": 6054,
+        "independent": 6053
+      },
+      {
+        "beat": 6100,
+        "player": 6104,
+        "independent": 6103
+      },
+      {
+        "beat": 6150,
+        "player": 6154,
+        "independent": 6153
+      },
+      {
+        "beat": 6200,
+        "player": 6204,
+        "independent": 6205
+      },
+      {
+        "beat": 6250,
+        "player": 6255,
+        "independent": 6250
+      }
+    ]
+  },
+  "native": {
+    "header": 3524,
+    "headerSHA256": "b10d7591539adc5b41cfe7ce347133362e078d0a64df3e6b11c0981d18a25e09",
+    "firstByte": 3999
+  },
+  "writers": {
+    "player": {
+      "status": 0,
+      "mounts": 11,
+      "manifestSha256": "05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84",
+      "matchSha256": "965f9af0359579267b3310ccc3b3dcde05c64b53d04c6ec9295a913a8dd931b6",
+      "capture": {
+        "bytes": 50295,
+        "sha256": "2452197c3dcec5c3c37581fc3e84f6258df4b8cb89f4287a17e00c770eed3550"
+      },
+      "verified": {
+        "beats": 6256,
+        "lastBeat": 6255,
+        "winner": 2,
+        "built": [
+          409,
+          109
+        ],
+        "advances": 6267,
+        "commands": 0,
+        "extraAdvances": 11,
+        "samples": 126,
+        "states": 6256,
+        "sameBeatReports": 14
+      }
+    },
+    "independent": {
+      "status": 0,
+      "mounts": 11,
+      "manifestSha256": "69181eab65511c35a35ab091d0a0d7448773ad0083cbc18317b8b8603ab52db4",
+      "matchSha256": "965f9af0359579267b3310ccc3b3dcde05c64b53d04c6ec9295a913a8dd931b6",
+      "capture": {
+        "bytes": 50302,
+        "sha256": "c3efa96fa5311dc354198459cdc089c6eb07d84772215b085a7a7d74d93c58cb"
+      },
+      "verified": {
+        "beats": 6256,
+        "lastBeat": 6255,
+        "winner": 2,
+        "built": [
+          409,
+          109
+        ],
+        "advances": 6268,
+        "commands": 0,
+        "extraAdvances": 12,
+        "samples": 126,
+        "states": 6256,
+        "sameBeatReports": 23
+      }
+    }
+  },
+  "readers": {
+    "player-to-player": {
+      "status": 0,
+      "mounts": 11,
+      "sourceManifest": "05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84",
+      "targetManifest": "05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84",
+      "replayStates": 6258,
+      "replaySamples": 126,
+      "access": {
+        "operations": {
+          "read": 245,
+          "map": 9714,
+          "open": 2,
+          "stat": 11581,
+          "list": 20,
+          "listed": 4786
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 76,
+        "models": 54
+      },
+      "registry": {
+        "registrations": 5334
+      },
+      "logs": {
+        "server": {
+          "otherWarning": 7,
+          "preferences": 1
+        },
+        "reader": {
+          "otherWarning": 7,
+          "preferences": 1
+        }
+      },
+      "outcomes": {
+        "lastBeat": 6255,
+        "readerBeats": 6258,
+        "frames": 6258,
+        "syncBytes": 1122049,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 6225
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 6173
+          }
+        ]
+      },
+      "trace": {
+        "state.txt": {
+          "bytes": 142824,
+          "sha256": "f1e5a1c272bededb9bc61486d0200dcb64976c71255716e998ba8b7978928052"
+        },
+        "checks.txt": {
+          "bytes": 4891,
+          "sha256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6"
+        },
+        "sync.bin": {
+          "bytes": 1172113,
+          "sha256": "c346db0d4b5123591d5d8637fffff1f184a7d62df88e5cc64ff58e0f805d35a2"
+        },
+        "lanes.csv": {
+          "bytes": 467621,
+          "sha256": "2d092aec15cf9d41e9cc5434d043af5f3d1550b17521bae62a0b19560430de59"
+        },
+        "blueprint.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        }
+      },
+      "diagnostic": {
+        "states": {
+          "live": 6256,
+          "tail": 2,
+          "differences": 0,
+          "first": null
+        },
+        "checks": {
+          "live": 126,
+          "tail": 0,
+          "differences": 0,
+          "first": null
+        },
+        "reports": {
+          "total": 126,
+          "covered": 126,
+          "missing": [],
+          "extra": [],
+          "duplicate": [],
+          "outOfOrder": [],
+          "different": [],
+          "wrongSource": [],
+          "badTiming": []
+        }
+      }
+    },
+    "player-to-independent": {
+      "status": 0,
+      "mounts": 11,
+      "sourceManifest": "05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84",
+      "targetManifest": "69181eab65511c35a35ab091d0a0d7448773ad0083cbc18317b8b8603ab52db4",
+      "replayStates": 6258,
+      "replaySamples": 126,
+      "access": {
+        "operations": {
+          "read": 245,
+          "map": 9714,
+          "open": 2,
+          "stat": 11582,
+          "list": 20,
+          "listed": 4786
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 76,
+        "models": 54
+      },
+      "registry": {
+        "registrations": 5334
+      },
+      "logs": {
+        "server": {
+          "otherWarning": 7,
+          "preferences": 1
+        },
+        "reader": {
+          "otherWarning": 7,
+          "preferences": 1
+        }
+      },
+      "outcomes": {
+        "lastBeat": 6255,
+        "readerBeats": 6258,
+        "frames": 6258,
+        "syncBytes": 1122049,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 6225
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 6173
+          }
+        ]
+      },
+      "trace": {
+        "state.txt": {
+          "bytes": 142824,
+          "sha256": "f1e5a1c272bededb9bc61486d0200dcb64976c71255716e998ba8b7978928052"
+        },
+        "checks.txt": {
+          "bytes": 4891,
+          "sha256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6"
+        },
+        "sync.bin": {
+          "bytes": 1172113,
+          "sha256": "c346db0d4b5123591d5d8637fffff1f184a7d62df88e5cc64ff58e0f805d35a2"
+        },
+        "lanes.csv": {
+          "bytes": 467621,
+          "sha256": "2d092aec15cf9d41e9cc5434d043af5f3d1550b17521bae62a0b19560430de59"
+        },
+        "blueprint.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        }
+      },
+      "diagnostic": {
+        "states": {
+          "live": 6256,
+          "tail": 2,
+          "differences": 0,
+          "first": null
+        },
+        "checks": {
+          "live": 126,
+          "tail": 0,
+          "differences": 0,
+          "first": null
+        },
+        "reports": {
+          "total": 126,
+          "covered": 126,
+          "missing": [],
+          "extra": [],
+          "duplicate": [],
+          "outOfOrder": [],
+          "different": [],
+          "wrongSource": [],
+          "badTiming": []
+        }
+      }
+    },
+    "independent-to-player": {
+      "status": 0,
+      "mounts": 11,
+      "sourceManifest": "69181eab65511c35a35ab091d0a0d7448773ad0083cbc18317b8b8603ab52db4",
+      "targetManifest": "05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84",
+      "replayStates": 6258,
+      "replaySamples": 126,
+      "access": {
+        "operations": {
+          "read": 246,
+          "map": 9714,
+          "open": 2,
+          "stat": 11582,
+          "list": 20,
+          "listed": 4786
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 76,
+        "models": 54
+      },
+      "registry": {
+        "registrations": 5334
+      },
+      "logs": {
+        "server": {
+          "otherWarning": 7,
+          "preferences": 1
+        },
+        "reader": {
+          "otherWarning": 7,
+          "preferences": 1
+        }
+      },
+      "outcomes": {
+        "lastBeat": 6255,
+        "readerBeats": 6258,
+        "frames": 6258,
+        "syncBytes": 1122049,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 6225
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 6173
+          }
+        ]
+      },
+      "trace": {
+        "state.txt": {
+          "bytes": 142824,
+          "sha256": "f1e5a1c272bededb9bc61486d0200dcb64976c71255716e998ba8b7978928052"
+        },
+        "checks.txt": {
+          "bytes": 4891,
+          "sha256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6"
+        },
+        "sync.bin": {
+          "bytes": 1172113,
+          "sha256": "c346db0d4b5123591d5d8637fffff1f184a7d62df88e5cc64ff58e0f805d35a2"
+        },
+        "lanes.csv": {
+          "bytes": 467621,
+          "sha256": "2d092aec15cf9d41e9cc5434d043af5f3d1550b17521bae62a0b19560430de59"
+        },
+        "blueprint.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        }
+      },
+      "diagnostic": {
+        "states": {
+          "live": 6256,
+          "tail": 2,
+          "differences": 0,
+          "first": null
+        },
+        "checks": {
+          "live": 126,
+          "tail": 0,
+          "differences": 0,
+          "first": null
+        },
+        "reports": {
+          "total": 126,
+          "covered": 126,
+          "missing": [],
+          "extra": [],
+          "duplicate": [],
+          "outOfOrder": [],
+          "different": [],
+          "wrongSource": [],
+          "badTiming": []
+        }
+      }
+    },
+    "independent-to-independent": {
+      "status": 0,
+      "mounts": 11,
+      "sourceManifest": "69181eab65511c35a35ab091d0a0d7448773ad0083cbc18317b8b8603ab52db4",
+      "targetManifest": "69181eab65511c35a35ab091d0a0d7448773ad0083cbc18317b8b8603ab52db4",
+      "replayStates": 6258,
+      "replaySamples": 126,
+      "access": {
+        "operations": {
+          "read": 246,
+          "map": 9714,
+          "open": 2,
+          "stat": 11582,
+          "list": 20,
+          "listed": 4786
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 76,
+        "models": 54
+      },
+      "registry": {
+        "registrations": 5334
+      },
+      "logs": {
+        "server": {
+          "otherWarning": 7,
+          "preferences": 1
+        },
+        "reader": {
+          "otherWarning": 7,
+          "preferences": 1
+        }
+      },
+      "outcomes": {
+        "lastBeat": 6255,
+        "readerBeats": 6258,
+        "frames": 6258,
+        "syncBytes": 1122049,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 6225
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 6173
+          }
+        ]
+      },
+      "trace": {
+        "state.txt": {
+          "bytes": 142824,
+          "sha256": "f1e5a1c272bededb9bc61486d0200dcb64976c71255716e998ba8b7978928052"
+        },
+        "checks.txt": {
+          "bytes": 4891,
+          "sha256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6"
+        },
+        "sync.bin": {
+          "bytes": 1172113,
+          "sha256": "c346db0d4b5123591d5d8637fffff1f184a7d62df88e5cc64ff58e0f805d35a2"
+        },
+        "lanes.csv": {
+          "bytes": 467621,
+          "sha256": "2d092aec15cf9d41e9cc5434d043af5f3d1550b17521bae62a0b19560430de59"
+        },
+        "blueprint.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        }
+      },
+      "diagnostic": {
+        "states": {
+          "live": 6256,
+          "tail": 2,
+          "differences": 0,
+          "first": null
+        },
+        "checks": {
+          "live": 126,
+          "tail": 0,
+          "differences": 0,
+          "first": null
+        },
+        "reports": {
+          "total": 126,
+          "covered": 126,
+          "missing": [],
+          "extra": [],
+          "duplicate": [],
+          "outOfOrder": [],
+          "different": [],
+          "wrongSource": [],
+          "badTiming": []
+        }
+      }
+    }
+  }
+}

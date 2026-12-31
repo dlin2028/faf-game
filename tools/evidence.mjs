@@ -1,7 +1,7 @@
 import { isDeepStrictEqual } from 'node:util'
 import pins from '../spec/reproduction/pins.json' with { type:'json' }
 import { atlas } from '../generators/map/atlas.mjs'
-import { isGenerated } from './neroxis-field.mjs'
+import { isGenerated, syrtisPins } from './neroxis-field.mjs'
 import { readReplay, scrKeys } from './replay.mjs'
 import catalog from '../spec/reference/fixtures/T01/settings.json' with { type: 'json' }
 
@@ -420,6 +420,19 @@ export function validateArsenic(request,live,playback,recording) {
     playback.request?.manifestSha256===targetManifest,'Unexpected Arsenic Ford peer')
   const expected={...request,manifestSha256:targetManifest}
   return {...evaluate(request,live,recording,playback,strictAdvances,expected),sourceManifest,targetManifest}
+}
+
+export function validateSyrtisTransfer(request, live, playback, recording) {
+  const sourceManifest = request.manifestSha256
+  const { player, independent } = syrtisPins
+  requireEvidence(isGenerated(request.map) && (sourceManifest === player || sourceManifest === independent),
+    'Unexpected Syrtis writer')
+  const targetManifest = sourceManifest === player ? independent : player
+  requireEvidence(typeof playback?.stdout === 'string' && playback.request?.manifestSha256 === targetManifest,
+    'Unexpected Syrtis reader')
+  const expected = { ...request, manifestSha256:targetManifest }
+  const verdict = evaluate(request, live, recording, playback, strictAdvances, expected)
+  return { ...verdict, sourceManifest, targetManifest }
 }
 
 export function validateTrial(request, live, playback, recording) {

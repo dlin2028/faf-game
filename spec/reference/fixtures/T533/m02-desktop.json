@@ -1,0 +1,61 @@
+{
+  "id": "m02",
+  "x64": "host",
+  "profile": "player",
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "reportSha": "fb860fb954dd4187a872a005ac46a0d3817d59f36e5727630411de4ca245dc16",
+  "receipts": [
+    {
+      "name": "host",
+      "app": "player",
+      "profile": "daa959f1e8c8f886ff840a8992cddfe717a33fd1186402bfb7937a6ac3e34ca3",
+      "log": "3c4ffb1df8bf765b2a7fabef2de67d2b2bc327f6aeb9574bb8817e3f314ca6ce",
+      "pin": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+      "launch": "4e9e0a054b07be89dd61bda637eea88412301552487ce64802d628c0e4006855",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": false,
+      "mounts": 12
+    },
+    {
+      "name": "guest",
+      "app": "peer",
+      "profile": "39cc3e73975a04302f5e48bc63d4693d2cada646d809c73c97baac1a8de468a2",
+      "log": "09c7350d83b8f72973947d36b07a8be8d09c5c270d00b7f803dcdc8a9f399878",
+      "pin": "fc37a63cc8be16554acb63c0f9f94fcaffdd60ba2b6020dc1cddf4648b5ed85c",
+      "launch": "31886669289b96e2194df3da53d4fc09a9bc836fbdc0b24ca7a0ed8ff094e8dc",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": false,
+      "mounts": 23
+    },
+    {
+      "name": "cross-x64",
+      "app": "player",
+      "profile": "aad97421cd2ee99c5a8aec856b1574a50ad889671b6890f4b85d023be794c2f4",
+      "log": "8339d9be203dfcb8e60675394ad4ed2af8076f18a97a1a3ab9b724cb96c1b895",
+      "pin": "b074f963a9d15526df9679a5c7c9a1cc852396aa3f5eaed4b6979df8ce28ea3e",
+      "launch": "3dd20e9422d0e7b87670d7fc036af7b92feb715cfaa8e6ec323eb430b8c6c8c5",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": true,
+      "mounts": 12
+    },
+    {
+      "name": "cross-peer",
+      "app": "peer",
+      "profile": "1d366bf458a0858236ac6d38bc20958a1ae8136b4bc833c554116dd830960093",
+      "log": "8d3ab46afac4bf9699da81862b04c90cf8d855cb7f5efb70081d80d22f5a195e",
+      "pin": "fc37a63cc8be16554acb63c0f9f94fcaffdd60ba2b6020dc1cddf4648b5ed85c",
+      "launch": "bc8aa1833902b5f68c638e30e8c0973659f4b8ce8df0dd7646c9572e4299973c",
+      "nolauncher": true,
+      "muted": true,
+      "verifiedHelperObserved": false,
+      "mounts": 23
+    }
+  ],
+  "recordings": {
+    "host": "a2e833f0f69c72debb7745d501978b3d080df5c802a801c6bfd0a5a8ee58666a",
+    "guest": "3dc0096f90821234cf86cf153b2e6d83be9e1aa2f3592077c1833606f9e485b5"
+  }
+}

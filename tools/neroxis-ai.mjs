@@ -4,11 +4,11 @@ import { join, resolve } from 'node:path'
 import { checkedFile, freshDirectory } from './files.mjs'
 import { runHeadlessMatch, stage } from './headless-match.mjs'
 import { matchPlan } from './match.mjs'
-import { generatedName } from './neroxis-field.mjs'
+import { generatedName, syrtisPins } from './neroxis-field.mjs'
 import { recheck } from './package.mjs'
 import { inputList, mountFile } from './runtime.mjs'
 
-const playerPin = '05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84'
+const playerPin = syrtisPins.player
 
 export function generatedPlan(manifest, variant) {
   assert(['default','norush'].includes(variant), 'Unknown T531 case')

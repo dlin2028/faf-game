@@ -1,10 +1,10 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { generatedName, generatedTerrain, generatedScenario } from '../tools/neroxis-field.mjs'
+import { generatedName, generatedTerrain, generatedScenario, syrtisPins } from '../tools/neroxis-field.mjs'
 import { validateScenarios } from '../tools/runtime.mjs'
 import { matchPlan } from '../tools/match.mjs'
 import { scenarios } from '../generators/maps.mjs'
-import { diagnosePlayback, relayPair, validateRelay, validateLive, validateTrial, validateTransfer, verifyResultBoundary } from '../tools/evidence.mjs'
+import { diagnosePlayback, relayPair, validateRelay, validateLive, validateTrial, validateTransfer, validateSyrtisTransfer, verifyResultBoundary } from '../tools/evidence.mjs'
 import pins from '../spec/reproduction/pins.json' with { type:'json' }
 import { sha256 } from '../tools/files.mjs'
 import { readReplay } from '../tools/replay.mjs'
@@ -130,6 +130,32 @@ function generatedTrial() {
   playback.stdout = playback.stdout.replace('2 armies', '4 armies')
   return sample
 }
+
+test('T534 transfers only the two distinct Syrtis profiles, changing no match or replay identity', () => {
+  const check = ({ request, live, playback, recording }) => validateSyrtisTransfer(request, live, playback, recording)
+  const { player, independent } = syrtisPins
+  for (const [source, target] of [[player, independent], [independent, player]]) {
+    const trial = generatedTrial()
+    trial.request.manifestSha256 = trial.live.request.manifestSha256 = source
+    trial.playback.request.manifestSha256 = target
+    const { sourceManifest, targetManifest } = check(trial)
+    assert.deepEqual([sourceManifest, targetManifest], [source, target])
+    for (const mutate of [
+      r => r.request.map = '/maps/field.v0007/field.scmap',
+      r => r.request.manifestSha256 = 'f'.repeat(64),
+      r => r.playback.request.manifestSha256 = source,
+      r => r.playback.request.seed++,
+      r => r.playback.request.matchSha256 = '0'.repeat(64),
+      r => r.playback.request.replaySha256 = 'e'.repeat(64),
+      r => r.playback.states = r.playback.states.replace('0 f', '0 a'),
+      r => r.live.request.manifestSha256 = target,
+    ]) {
+      const changed = structuredClone(trial)
+      mutate(changed)
+      assert.throws(() => check(changed))
+    }
+  }
+})
 
 test('T531 checks civilian seats in the reader and only active AI armies in the result', () => {
   const result = validate(generatedTrial())

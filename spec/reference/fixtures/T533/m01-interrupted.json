@@ -1,0 +1,67 @@
+{
+  "test": "T533",
+  "trial": "m01",
+  "scope": "Controlled loopback match. Private controller and isolated mounts. No service connection.",
+  "manifest": "05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84",
+  "map": "Syrtis Plateau",
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "seed": "452609573432825669",
+  "hostingMs": 59562,
+  "seats": [
+    {
+      "role": "host",
+      "side": "Neroxis Player x64",
+      "player": "North",
+      "faction": "UEF",
+      "army": 1,
+      "team": 2,
+      "establishedMs": 84101,
+      "readyMs": 85695,
+      "launchingMs": 92909,
+      "results": [],
+      "gameEndedMs": null,
+      "exitMs": 144285,
+      "exitCode": 0,
+      "forced": false,
+      "desyncEvents": 0,
+      "nativeAdvances": 350,
+      "action": {
+        "command": "ToggleSelfDestruct",
+        "source": 0,
+        "afterAdvances": 65,
+        "entities": []
+      }
+    },
+    {
+      "role": "guest",
+      "side": "FAF 3840 x86",
+      "player": "South",
+      "faction": "Cybran",
+      "army": 2,
+      "team": 3,
+      "establishedMs": 84101,
+      "readyMs": 86532,
+      "launchingMs": 92932,
+      "results": [],
+      "gameEndedMs": null,
+      "exitMs": 147863,
+      "exitCode": 0,
+      "forced": false,
+      "desyncEvents": 0,
+      "nativeAdvances": 392,
+      "action": {
+        "command": "ToggleSelfDestruct",
+        "source": 0,
+        "afterAdvances": 65,
+        "entities": []
+      }
+    }
+  ],
+  "completed": false,
+  "native": {
+    "host": "37c6b61b4d41da766b26629813b7213bfad2fd05c109077effa7c4408bf6750a",
+    "guest": "82e32dd7c96d5479d72eb1f9f601192324bd43fe4dd9b0819f9f4dc4b9d7cd4d"
+  },
+  "wallClock": "Elapsed milliseconds since controller start. Simulation advances are 0.1 seconds each.",
+  "note": "Startup bottleneck at beat 45. Both files show an empty selection on Ctrl+K. No outcomes or GameEnded. This attempt is excluded from success counts."
+}

@@ -23,12 +23,15 @@ and joined a custom game. The [Independent and Player readers](reference/fixture
 agree on the current Relay Plain skirmish through beat 2487.
 The sim-32 recording still diverges at 62 on sim-108.
 The default stays at sim-32. [Neroxis Player](reference/fixtures/T529/README.md)
-adds Syrtis Plateau to the sim-108 Player. The [installed Player](reference/fixtures/T530/README.md)
-hosted and joined the local 32-bit peer and all four opposite-writer
-desktop playbacks finished. Both seats used explicit mounts. Two
-[AI games](reference/fixtures/T531/README.md) matched every live state
-and scheduled check. Check delivery timing differed. [Java replay intake](changes/2026-12-31-java-replay.md)
-now accepts explicit null for legacy compression. Ordinary service
+adds Syrtis Plateau to the sim-108 Player. It [hosted and joined](reference/fixtures/T530/README.md)
+a local peer and [hosted again](reference/fixtures/T533/README.md).
+All six opposite-writer desktop playbacks finished. Both seats used
+explicit mounts. Two [AI cases](reference/fixtures/T531/README.md)
+matched every live state and check, including on the [relocated
+installation](reference/fixtures/T534/README.md). Report timing varied.
+[Neroxis Host](reference/fixtures/T535/README.md) supplies menu
+choice 01. [Java replay intake](changes/2026-12-31-java-replay.md)
+accepts explicit null for legacy compression. Ordinary service
 play, automatic delivery and full standalone coverage remain open.
 Keep [stock map observations](reference/fixtures/T353/findings.md)
 for regression work only.

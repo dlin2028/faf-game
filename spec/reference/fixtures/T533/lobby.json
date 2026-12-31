@@ -1,0 +1,89 @@
+{
+  "test": "T533",
+  "trial": "m02",
+  "scope": "Controlled loopback match. Private controller and isolated mounts. No service connection.",
+  "manifest": "05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84",
+  "map": "Syrtis Plateau",
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "seed": "452609573432825669",
+  "hostingMs": 5322,
+  "seats": [
+    {
+      "role": "host",
+      "side": "Neroxis Player x64",
+      "player": "North",
+      "faction": "UEF",
+      "army": 1,
+      "team": 2,
+      "establishedMs": 26139,
+      "readyMs": 26321,
+      "launchingMs": 35276,
+      "results": [
+        [
+          1,
+          "defeat -10"
+        ],
+        [
+          2,
+          "victory 10"
+        ]
+      ],
+      "gameEndedMs": 89119,
+      "exitMs": 90728,
+      "exitCode": 0,
+      "forced": false,
+      "desyncEvents": 0,
+      "nativeAdvances": 276,
+      "action": {
+        "command": "ToggleSelfDestruct",
+        "source": 0,
+        "afterAdvances": 109,
+        "entities": [
+          0
+        ]
+      }
+    },
+    {
+      "role": "guest",
+      "side": "FAF 3840 x86",
+      "player": "South",
+      "faction": "Cybran",
+      "army": 2,
+      "team": 3,
+      "establishedMs": 26140,
+      "readyMs": 28511,
+      "launchingMs": 35300,
+      "results": [
+        [
+          1,
+          "defeat -10"
+        ],
+        [
+          2,
+          "victory 10"
+        ]
+      ],
+      "gameEndedMs": 88620,
+      "exitMs": 93394,
+      "exitCode": 0,
+      "forced": false,
+      "desyncEvents": 0,
+      "nativeAdvances": 276,
+      "action": {
+        "command": "ToggleSelfDestruct",
+        "source": 0,
+        "afterAdvances": 109,
+        "entities": [
+          0
+        ]
+      }
+    }
+  ],
+  "completed": true,
+  "native": {
+    "host": "a2e833f0f69c72debb7745d501978b3d080df5c802a801c6bfd0a5a8ee58666a",
+    "guest": "3dc0096f90821234cf86cf153b2e6d83be9e1aa2f3592077c1833606f9e485b5"
+  },
+  "wallClock": "Elapsed milliseconds since controller start. Simulation advances are 0.1 seconds each.",
+  "note": "The host selected its commander and issued Ctrl+K. Both clients reported the same two outcomes and GameEnded."
+}

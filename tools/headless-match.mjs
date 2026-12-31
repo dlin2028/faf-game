@@ -4,7 +4,7 @@ import { constants,copyFileSync,existsSync,readFileSync,writeFileSync } from 'no
 import { join } from 'node:path'
 import pins from '../spec/reproduction/pins.json' with { type: 'json' }
 import { auditAccess,auditRegistry } from './access.mjs'
-import { diagnosePlayback,validateTrial } from './evidence.mjs'
+import { diagnosePlayback,validateSyrtisTransfer,validateTrial } from './evidence.mjs'
 import { checkedFile,fileMatches,freshDirectory,hashFile } from './files.mjs'
 import { readReplay } from './replay.mjs'
 import { verifyReplayOutcomes } from './replay/outcomes.mjs'
@@ -83,7 +83,7 @@ export function launch(kit,base,role,input,timeoutSeconds) {
 }
 
 
-export async function runHeadlessMatch(kit,dir,{request,match},row) {
+export function runHeadlessWriter(kit,dir,{request,match},row) {
   const {manifestSha256}=kit
   const path=join(dir,'match.lua')
   if (kit.review) {
@@ -106,20 +106,31 @@ export async function runHeadlessMatch(kit,dir,{request,match},row) {
   const identity={...request,manifestSha256,replaySha256:pin.sha256}
   live.request=identity
   live.result=txt(live.cwd,'result')
+  row.serverMounts=auditMounts(live.game,{...kit,local:live.local})
+  assert(row.serverMounts.complete,'Incomplete server mounts')
+  return {live,stream,identity,replay,pin}
+}
+
+export async function runHeadlessReader(kit,dir,writer,row) {
+  const {live,stream,identity,replay,pin}=writer
   const reader=launch(kit,dir,'reader',{pin,replay},900)
-  reader.request=identity
+  reader.request={...identity,manifestSha256:kit.manifestSha256}
   row.reader=reader.process
   assert.equal(reader.status,0,'Replay reader failed')
   row.diagnostic=diagnosePlayback(live,reader,stream)
-  row.serverMounts=auditMounts(live.game,{...kit,local:live.local})
-  assert(row.serverMounts.complete,'Incomplete server mounts')
   row.mounts=checkMounts(reader.game,kit.root,reader.local)
-  row.access=checkGeneration(auditAccess(read(reader.cwd,'disk.txt'),{...kit,replay,map:request.map,local:reader.local}))
+  row.access=checkGeneration(auditAccess(read(reader.cwd,'disk.txt'),{...kit,replay,map:identity.map,local:reader.local}))
   row.registry=auditRegistry(reader.blueprint)
   row.logs={server:notices(live.game),reader:notices(reader.game)}
   row.outcomes=await verifyReplayOutcomes(checkedFile(reader.cwd,'sync.bin'),checkedFile(reader.cwd,'lanes.csv'),live.result)
   fileMatches(replay,pin)
-  row.verified=validateTrial(identity,live,reader,stream)
+  const verify=kit.manifestSha256===identity.manifestSha256 ? validateTrial : validateSyrtisTransfer
+  row.verified=verify(identity,live,reader,stream)
   row.passed=true
-  return identity
+}
+
+export async function runHeadlessMatch(kit,dir,plan,row) {
+  const writer=runHeadlessWriter(kit,dir,plan,row)
+  await runHeadlessReader(kit,dir,writer,row)
+  return writer.identity
 }

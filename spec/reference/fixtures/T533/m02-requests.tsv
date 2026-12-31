@@ -1,0 +1,5 @@
+run	source	row	op	vpath	T525_sim110	stage	request_spelling
+host	log	310	lookup-failed	/textures/ui/uef/menus02/background-paint01_bmp.dds	-	auto-lobby	/textures/ui/uef/menus02/background-paint01_bmp.dds
+host	log	311	load-failed	/menus02/background-paint01_bmp.dds	-	auto-lobby	/menus02/background-paint01_bmp.dds
+host	log	440	decode	/textures/environment/horizonlookup.dds	-	sim-init	/textures/environment/horizonlookup.dds
+cross-x64	log	376	decode	/textures/environment/horizonlookup.dds	-	sim-init	/textures/environment/horizonlookup.dds

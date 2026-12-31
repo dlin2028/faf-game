@@ -1,0 +1,15 @@
+{
+  "inputs": "e271d13addb436aeb9939921973dd6f3ad04526c19baf60f2b260ee1529c2c7c",
+  "verified": 49,
+  "excluded": 1,
+  "content": 6418,
+  "reportSha": "fb860fb954dd4187a872a005ac46a0d3817d59f36e5727630411de4ca245dc16",
+  "completed": [
+    "m02"
+  ],
+  "recordingIdentityChecks": 4,
+  "interrupted": [
+    "m01"
+  ],
+  "protected": 6658
+}

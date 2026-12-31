@@ -12,8 +12,14 @@ const save=(dir,name,item)=>writeFileSync(join(dir,name+'.json'),JSON.stringify(
 
 export function compareInstallations(p,i,edition='sim-103') {
   const profile=arsenicProfile(edition)
-  assert.deepEqual(p.scenarios,i.scenarios)
   assert.equal(p.scenarios.length,61)
+  const result=compareInventory(p,i)
+  assert.deepEqual([result.generated,result.bytes,result.runtime,result.additional.length],[6370,profile.bytes,191,14])
+  return result
+}
+
+export function compareInventory(p,i) {
+  assert.deepEqual(p.scenarios,i.scenarios)
   const left=new Map(p.files.map(r=>[r.path,r]))
   assert.equal(left.size,p.files.length)
   let generated=0,bytes=0
@@ -27,7 +33,6 @@ export function compareInstallations(p,i,edition='sim-103') {
     } else assert.deepEqual(r,s)
   }
   const runtime=i.files.length-generated
-  assert.deepEqual([generated,bytes,runtime,left.size],[6370,profile.bytes,191,14])
   return {generated,bytes,runtime,additional:[...left.keys()]}
 }
 

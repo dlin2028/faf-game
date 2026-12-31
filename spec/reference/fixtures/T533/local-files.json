@@ -1,0 +1,15 @@
+{
+  "files": [
+    {
+      "name": "Host.scfareplay",
+      "bytes": 13527,
+      "sha256": "a2e833f0f69c72debb7745d501978b3d080df5c802a801c6bfd0a5a8ee58666a"
+    },
+    {
+      "name": "Guest.scfareplay",
+      "bytes": 13527,
+      "sha256": "3dc0096f90821234cf86cf153b2e6d83be9e1aa2f3592077c1833606f9e485b5"
+    }
+  ],
+  "ignored": true
+}

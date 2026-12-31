@@ -8,11 +8,13 @@ import { pickerWithField, playWithField } from './neroxis-launcher.mjs'
 import { dds } from '../generators/texture/dds.mjs'
 import { Raster } from '../generators/texture/paint.mjs'
 import { neroxisSurfaces } from '../spec/paint/neroxis/index.mjs'
+import { hostSurfaces } from '../spec/paint/neroxis/host.mjs'
 import { playerSurfaces, guestScorch } from '../spec/paint/neroxis/player.mjs'
 
 const player = '5f7357e5407501a2ffa253bdb0f5be4adc63d9a4f5c036eec0d2c69fd1f26854'
 const generatedPlayer = 'fab74f6f9e4456a63fe70a68a5036e7138501f7ee3f9a0dbe5e7d76849c93bb4'
 const desktopPlayer = '05d70e4bd8430ba90148f47c5ec7042648ea5278b085c2fe5e13640e7af8ec84'
+const hostPlayer = '1a8bdb90eff79c46720794c6491de7bd649ed0bdf2dd76eec65ca8f5315f1e34'
 const measured = new URL('../spec/reference/fixtures/T525/markers.tsv', import.meta.url)
 const { version, files } = fieldRecipe(fieldName)
 const prefix = '/maps/' + fieldName + '/'
@@ -107,12 +109,39 @@ export function desktopPlan(base) {
 }
 
 export function verifyPlayer(output, expected = desktopPlayer) {
-  assert([generatedPlayer, desktopPlayer].includes(expected))
+  assert([generatedPlayer, desktopPlayer, hostPlayer].includes(expected))
   const manifest = recheck(resolve(output), expected)
   const field = verifyField(join(output, 'content', 'maps', fieldName), fieldName)
   assert.deepEqual(manifest.scenarios.at(-1), scenario)
   return { manifest: expected, files: manifest.files.length,
     bytes: manifest.files.reduce((sum, row) => sum + row.bytes, 0), field }
+}
+
+export function hostPlan(bytes) {
+  assert.equal(sha256(bytes), desktopPlayer, 'Expected the checked T529 Player profile')
+  const manifest = JSON.parse(bytes)
+  const [[key, image], ...more] = hostSurfaces(dds, Raster)
+  assert.equal(more.length, 0)
+  assert.equal(key, '/textures/ui/common/menus02/background-paint01_bmp.dds')
+  const path = 'content' + key
+  assert(!manifest.files.some(row => row.path.toLowerCase().endsWith('/background-paint01_bmp.dds')))
+  manifest.files.push({ path, bytes: image.length, sha256: sha256(image), source: 'local',
+    reference: 'spec/paint/neroxis/host.mjs', revision: '2.0.0' })
+  manifest.files.sort((a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)
+  const output = Buffer.from(JSON.stringify(manifest, null, 2) + '\n')
+  assert.equal(sha256(output), hostPlayer, 'Unexpected lobby image or catalog')
+  return { bytes:output, path, image }
+}
+
+export function installHost(output, base) {
+  const prior = recheck(resolve(base), desktopPlayer)
+  const plan = hostPlan(readFileSync(checkedFile(base, 'manifest.json')))
+  return publish(output, [base], ({ draft, write, copy }) => {
+    for (const row of prior.files) copy(checkedFile(base, row.path), row.path, row)
+    write(plan.path, plan.image)
+    write('manifest.json', plan.bytes)
+    return verifyPlayer(draft, hostPlayer)
+  })
 }
 
 export function installPlayer(output, base, fields, controls = false) {
@@ -137,11 +166,16 @@ if (import.meta.main) {
   const args = process.argv.slice(2)
   const controls = args[0] === '--t527'
   if (controls) args.shift()
-  const [command, output, base, fields, ...rest] = args
-  assert(output && !rest.length && ((command === 'install' && base && fields) ||
-    (command === 'verify' && !base && !fields)),
-  'Use [--t527] install <new-directory> <player> <generated-fields> or [--t527] verify <installation>')
-  const result = command === 'install' ? installPlayer(output, base, fields, controls)
-    : verifyPlayer(output, controls ? generatedPlayer : desktopPlayer)
-  console.log(JSON.stringify(result))
+  const [command, output, base, fields] = args
+  const actions = {
+    install: () => installPlayer(output, base, fields, controls),
+    verify: () => verifyPlayer(output, controls ? generatedPlayer : desktopPlayer),
+    'install-host': () => installHost(output, base),
+    'verify-host': () => verifyPlayer(output, hostPlayer),
+  }
+  const lengths = { install:4, verify:2, 'install-host':3, 'verify-host':2 }
+  assert(Object.hasOwn(actions,command) && args.length === lengths[command] && args.every(Boolean) &&
+    (!controls || !command.endsWith('-host')),
+    'Use [--t527] install <new-directory> <player> <fields>, install-host <new-directory> <T529> or verify[-host] <installation>')
+  console.log(JSON.stringify(actions[command]()))
 }

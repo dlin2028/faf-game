@@ -1,0 +1,259 @@
+{
+  "scope": "One directed UEF check after replay score, not automatic selection or service admission. No pixel, GPU or live peer measurement.",
+  "trial": "r03",
+  "manifest": "1a8bdb90eff79c46720794c6491de7bd649ed0bdf2dd76eec65ca8f5315f1e34",
+  "recording": "3dc0096f90821234cf86cf153b2e6d83be9e1aa2f3592077c1833606f9e485b5",
+  "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+  "observer": "4c0590a7e34efcbaa350915e6a5b37fcb9b7fe51091d0bc3b7f9be538d4af6ce",
+  "texture": "b1628922dec74bdabf8dcaa4a4f9be25c7bcea8504d516225d9fe4dbf31fd776",
+  "init": "ffa916faa31147373589933f10ba173c6b099b17a36fc3c6a5f6f4617c16d988",
+  "testInput": "ba00a5efa6b2c7a2c4aa8ea4ddcb5dc8041948a16c7a2428264cdaa9a8dd9b10",
+  "seed": 23010780,
+  "scheduled": 6,
+  "commands": "a97c0305fa1c6e8e99da43c8b073c57a0afd31c29e320a36694adf1076394da6",
+  "files": 6624,
+  "bytes": 3530048041,
+  "manifestStable": true,
+  "gameCommit": "d0f37b8a19aa1e6986edbe009a43652a25b37ab6",
+  "engineCommit": "3478e1617c8d20e97d5ec1789c58b70ebf759406",
+  "gameVersion": 3840,
+  "fixes": "0x1F",
+  "flags": [
+    "/nolauncher",
+    "/nosteam",
+    "/nosound",
+    "/nobugreport",
+    "/notelemetry",
+    "/replay"
+  ],
+  "fileStable": true,
+  "recordingOpens": 1,
+  "priorDiagnosticTerminalBeat": 267,
+  "events": [
+    {
+      "line": 456,
+      "seat": "host",
+      "event": "GameResult",
+      "value": "1,defeat -10,"
+    },
+    {
+      "line": 457,
+      "seat": "guest",
+      "event": "GameResult",
+      "value": "1,defeat -10,"
+    },
+    {
+      "line": 462,
+      "seat": "host",
+      "event": "GameResult",
+      "value": "2,victory 10,"
+    },
+    {
+      "line": 463,
+      "seat": "guest",
+      "event": "GameResult",
+      "value": "2,victory 10,"
+    },
+    {
+      "line": 465,
+      "seat": "guest",
+      "event": "GameEnded",
+      "value": ""
+    },
+    {
+      "line": 467,
+      "seat": "host",
+      "event": "GameEnded",
+      "value": ""
+    }
+  ],
+  "score": 470,
+  "stop": 474,
+  "begin": 476,
+  "end": 535,
+  "lookup": [
+    [
+      "SKIN=uef",
+      478
+    ],
+    [
+      "SHORT=false",
+      480
+    ],
+    [
+      "SPECIFIC=false",
+      482
+    ],
+    [
+      "RESULT=/textures/ui/common/menus02/background-paint01_bmp.dds",
+      484
+    ]
+  ],
+  "selected": [
+    {
+      "row": 32833,
+      "mount": 10,
+      "op": "stat",
+      "vpath": "/textures/ui/common/menus02/background-paint01_bmp.dds"
+    },
+    {
+      "row": 32834,
+      "mount": 10,
+      "op": "stat",
+      "vpath": "/textures/ui/common/menus02/background-paint01_bmp.dds"
+    },
+    {
+      "row": 32835,
+      "mount": 10,
+      "op": "map",
+      "vpath": "/textures/ui/common/menus02/background-paint01_bmp.dds"
+    }
+  ],
+  "unexpected": [],
+  "mapOps": [
+    [
+      523,
+      "open",
+      "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap"
+    ],
+    [
+      8533,
+      "map",
+      "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/env/decals/map_normal.dds"
+    ],
+    [
+      8547,
+      "map",
+      "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/env/decals/map_shadows.dds"
+    ],
+    [
+      24136,
+      "map",
+      "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua"
+    ],
+    [
+      24138,
+      "map",
+      "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua"
+    ]
+  ],
+  "mounts": [
+    [
+      1,
+      "effects.nx2",
+      "/"
+    ],
+    [
+      2,
+      "env.nx2",
+      "/"
+    ],
+    [
+      3,
+      "etc.nx2",
+      "/"
+    ],
+    [
+      4,
+      "loc.nx2",
+      "/"
+    ],
+    [
+      5,
+      "lua.nx2",
+      "/"
+    ],
+    [
+      6,
+      "meshes.nx2",
+      "/"
+    ],
+    [
+      7,
+      "projectiles.nx2",
+      "/"
+    ],
+    [
+      8,
+      "textures.nx2",
+      "/"
+    ],
+    [
+      9,
+      "units.nx2",
+      "/"
+    ],
+    [
+      10,
+      "content",
+      "/"
+    ],
+    [
+      11,
+      "preferences",
+      "/preferences"
+    ],
+    [
+      12,
+      "scfa",
+      "/scfa"
+    ]
+  ],
+  "traceRows": 32837,
+  "positiveReads": 12460,
+  "outsideReads": 0,
+  "warningRows": [
+    {
+      "line": 37,
+      "stage": "replay",
+      "kind": "empty-preferences"
+    },
+    {
+      "line": 38,
+      "stage": "replay",
+      "kind": "empty-preferences"
+    },
+    {
+      "line": 41,
+      "stage": "replay",
+      "kind": "muted-voice"
+    },
+    {
+      "line": 221,
+      "stage": "replay",
+      "kind": "preference-type"
+    },
+    {
+      "line": 322,
+      "stage": "replay",
+      "kind": "blueprint-preferences"
+    },
+    {
+      "line": 325,
+      "stage": "replay",
+      "kind": "blueprint-preferences"
+    },
+    {
+      "line": 360,
+      "stage": "replay",
+      "kind": "prop-count"
+    },
+    {
+      "line": 487,
+      "stage": "probe",
+      "kind": "circular-layout"
+    },
+    {
+      "line": 510,
+      "stage": "probe",
+      "kind": "circular-layout"
+    }
+  ],
+  "faults": [],
+  "exit": 0,
+  "restored": 0,
+  "forced": false,
+  "keyframeHelperObserved": true,
+  "accessSha256": "60ea17599b34f0ad8c6d8d209e0e5a482447619cfd4aaea9ba9a4fc767149b79",
+  "logSha256": "57898df98f610cce94cf15b3303d600cf2120e79f31096235ec668ff32ff33a0"
+}
