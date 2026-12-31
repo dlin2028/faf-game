@@ -1,0 +1,58 @@
+{
+  "version": "1.23.0",
+  "parameters": {
+    "seed": "384000000000000012",
+    "spawnCount": 12,
+    "mapSize": 512,
+    "numTeams": 2,
+    "mode": {
+      "terrainSymmetry": "POINT2",
+      "mapStyle": {
+        "terrainStyle": "FRACTAL_PLATEAU",
+        "biomeName": "SYRTIS",
+        "propStyle": "BASIC",
+        "resourceStyle": "ONE_HYDRO_FOUR_MEX",
+        "reclaimDensity": 0.19685039,
+        "resourceDensity": 0.7007874
+      }
+    }
+  },
+  "mapName": "neroxis_map_generator_1.23.0_avkd35zjyaaay_bqeaeaajcucqagkz",
+  "files": [
+    {
+      "path": "env/decals/map_normal.dds",
+      "bytes": 262272,
+      "sha256": "ee9757b4096a16b15116923731ecb461d1176563ac4f4d63aece8f3c2d182fda"
+    },
+    {
+      "path": "env/decals/map_shadows.dds",
+      "bytes": 262272,
+      "sha256": "c59332c701a69d8c0ae717311c40a48d2584e443a4192a3e5f5d243df31828ed"
+    },
+    {
+      "path": "neroxis_map_generator_1.23.0_avkd35zjyaaay_bqeaeaajcucqagkz.scmap",
+      "bytes": 3866731,
+      "sha256": "a182eb3f5c527966b3acbdad22478fe6a3d46f788e2b7e9ffd1a43932b51a6c4"
+    },
+    {
+      "path": "neroxis_map_generator_1.23.0_avkd35zjyaaay_bqeaeaajcucqagkz_preview.png",
+      "bytes": 123259,
+      "sha256": "2de05ab4ec5aba8013d06ab04d7ac58b043a5e0ecce49301f81c06e972cbedbd"
+    },
+    {
+      "path": "neroxis_map_generator_1.23.0_avkd35zjyaaay_bqeaeaajcucqagkz_save.lua",
+      "bytes": 71092,
+      "sha256": "872b87444792b03eede38c20b426679ffeb86e829fd1552ddfa18f39fd1aec09"
+    },
+    {
+      "path": "neroxis_map_generator_1.23.0_avkd35zjyaaay_bqeaeaajcucqagkz_scenario.lua",
+      "bytes": 2291,
+      "sha256": "576e72f00f7dcdc7e23d2ffbdc7e18018570d0634e1ec929bcc8dfd4cc99ec2f"
+    },
+    {
+      "path": "neroxis_map_generator_1.23.0_avkd35zjyaaay_bqeaeaajcucqagkz_script.lua",
+      "bytes": 263,
+      "sha256": "8496b599179f7e16be0a40b9b7e708fe6b6cab5f752157d1eafbcfa4374126ec"
+    }
+  ]
+}

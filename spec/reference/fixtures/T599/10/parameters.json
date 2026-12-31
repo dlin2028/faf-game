@@ -1,0 +1,21 @@
+{
+  "version": "1.23.0",
+  "parameters": {
+    "seed": "384000000000000010",
+    "spawnCount": 10,
+    "mapSize": 512,
+    "numTeams": 2,
+    "mode": {
+      "terrainSymmetry": "POINT2",
+      "mapStyle": {
+        "terrainStyle": "FRACTAL_PLATEAU",
+        "biomeName": "SYRTIS",
+        "propStyle": "BASIC",
+        "resourceStyle": "ONE_HYDRO_FOUR_MEX",
+        "reclaimDensity": 0.19685039,
+        "resourceDensity": 0.7007874
+      }
+    }
+  },
+  "mapName": "neroxis_map_generator_1.23.0_avkd35zjyaaau_bieaeaajcucqagkz"
+}

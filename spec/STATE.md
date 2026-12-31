@@ -9,6 +9,14 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
+The [seven-field sim-118 Player](reference/fixtures/T600/README.md)
+and relocated Independent installation match all 6,652 shared
+files. [Four new generated fields](reference/fixtures/T599/README.md)
+extend the local picker to sixteen starts. Both Windows shells
+passed setup checks for the last human slot. Use the exact map
+name, seed and seven input files per case. Record matches
+separately from picker results.
+
 [Sim-118](reproduction/sim-118.md) corrects the URL0402 activation
 and target path and the UAL0205 contact points. All [1,874 recordings
 in T598](reference/fixtures/T598/README.md) match states, checks,

@@ -1,0 +1,44 @@
+vpath	role	mentions	T525
+/env/common/decals/erosion000_normals.dds	decal	5	yes
+/env/common/decals/erosion005_normals.dds	decal	12	yes
+/env/common/decals/erosion007_normals.dds	decal	2	yes
+/env/common/decals/erosion008_normals.dds	decal	7	yes
+/env/common/decals/erosion_normals.dds	decal	5	yes
+/env/common/decals/rock009_normals.dds	decal	5	yes
+/env/common/decals/rock010_normals.dds	decal	2	yes
+/env/common/decals/rock011_normals.dds	decal	6	yes
+/env/common/decals/rock012_normals.dds	decal	6	yes
+/env/common/decals/rock013_normals.dds	decal	7	yes
+/env/geothermal/decals/crater04_normals.dds	decal	4	yes
+/env/geothermal/decals/crater06_normals.dds	decal	4	yes
+/env/geothermal/decals/crater07_normals.dds	decal	2	yes
+/env/geothermal/decals/crater09_normals.dds	decal	5	yes
+/env/geothermal/decals/crater_01_normals.dds	decal	7	yes
+/env/geothermal/decals/crater_02_normals.dds	decal	5	yes
+/env/geothermal/decals/gt_noise01_normals.dds	decal	4	yes
+/env/geothermal/decals/gt_noise02_normals.dds	decal	2	yes
+/env/red barrens/layers/macrotexture001_albedo.dds	layer	1	yes
+/env/red barrens/layers/rb_cracked_albedo.dds	layer	1	yes
+/env/red barrens/layers/rb_cracked_normal.dds	layer	1	yes
+/env/red barrens/layers/rb_redmud_albedo.dds	layer	1	yes
+/env/red barrens/layers/rb_redmud_normal.dds	layer	2	yes
+/env/red barrens/layers/rb_rock02_albedo.dds	layer	1	yes
+/env/red barrens/layers/rb_rock06_albedo.dds	layer	2	yes
+/env/red barrens/layers/rb_rock06_normal.dds	layer	1	yes
+/env/red barrens/layers/rb_rock_normal.dds	layer	1	yes
+/env/red barrens/layers/rb_sand_albedo.dds	layer	1	yes
+/env/red barrens/layers/rb_sand_normal.dds	layer	1	yes
+/env/red barrens/layers/rb_sandwet.dds	layer	1	yes
+/env/red barrens/layers/rb_sandwet_albedo.dds	layer	2	yes
+/env/red barrens/layers/rb_sandwet_normal.dds	layer	2	yes
+/env/tundra/layers/tund_sandlight_normal.dds	layer	1	yes
+/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/env/decals/map_normal.dds	decal	1	yes
+/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/env/decals/map_shadows.dds	decal	1	yes
+/textures/engine/waterramp_redrock01.dds	water	1	yes
+/textures/engine/waves.dds	wave	1	yes
+/textures/engine/waves000.dds	wave	1	yes
+/textures/engine/waves001.dds	wave	2	yes
+/textures/environment/defaultbackground.dds	background	1	yes
+/textures/environment/defaultskycube.dds	sky	1	yes
+/textures/environment/skycube_redrocks06.dds	skyPair	2	yes
+/textures/environment/skycube_redrocks08a.dds	water	1	yes

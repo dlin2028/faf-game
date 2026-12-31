@@ -3,21 +3,31 @@ import { lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { checkedFile, distinct, isWithin, publish, sha256 } from './files.mjs'
 import { fieldRecipe, verifyField } from './neroxis.mjs'
-import { eight, fields, plateau, six, syrtis114Pins, syrtis116Pins, threeFields } from './neroxis-field.mjs'
-import { libraryLauncher } from './neroxis-launcher.mjs'
-import { base113, base114, base116, neroxis112, plateauPlan, verifyPlayer } from './neroxis-player.mjs'
+import { eight, fields, fourteen, plateau, sevenFields, six, sixteen, syrtis114Pins, syrtis116Pins, syrtis118Pins, ten, threeFields, twelve } from './neroxis-field.mjs'
+import { customCapacity, libraryLauncher, pickerCapacity } from './neroxis-launcher.mjs'
+import { base113, base114, base116, base118, neroxis112, plateauPlan, verifyPlayer } from './neroxis-player.mjs'
 import { recheck } from './package.mjs'
 
 export const libraryPin = '8e3baac83b0e64aedc9f756eeb3385799e8c90aae09f25f0180db017abb7fd30'
 export const eightPin = 'be7a8711165843c8a822e04e493df16b6a8d3a3bc9ac46445242e39703b8cca1'
 export const neroxis114 = syrtis114Pins.player
 export const neroxis116 = syrtis116Pins.player
+export const neroxis118 = syrtis118Pins.player
+const needsSeparateFiles = pin => [neroxis114,neroxis116,neroxis118].includes(pin)
 const source = 'tools/neroxis-library.mjs'
 const additions = new Map([
-  [six, { fixture:'T538', markers:'28c65c3dd7380f72aed4d905c3f63594926a4023d4746baf95b17cc24d3f071e',
+  [six, { fixture:'T538', mass:72, hydro:6, markers:'28c65c3dd7380f72aed4d905c3f63594926a4023d4746baf95b17cc24d3f071e',
     description:'Six starts in three opposing pairs on a 512-unit field.' }],
-  [eight, { fixture:'T547', markers:'ed3b0cb1a34f07e7e7db54bf5e0505e58ca01b101d7039f981a5f8f58f9b5ad3',
+  [eight, { fixture:'T547', mass:96, hydro:8, markers:'ed3b0cb1a34f07e7e7db54bf5e0505e58ca01b101d7039f981a5f8f58f9b5ad3',
     description:'Eight starts in four opposing pairs on a 512-unit field.' }],
+  [ten, { fixture:'T599/10', mass:120, hydro:10, markers:'3421b5614666986085b82beb7a51efc1cd1dd03302d5b697ff5cc59609ca9cf6',
+    description:'Ten starts in five opposing pairs on a 512-unit field.' }],
+  [twelve, { fixture:'T599/12', mass:120, hydro:10, markers:'99007edb0036b0d2b5d708b8846ccc3104eee83f3713b6e82b5242395891dceb',
+    description:'Twelve starts in six opposing pairs on a 512-unit field.' }],
+  [fourteen, { fixture:'T599/14', mass:140, hydro:10, markers:'29427818951cf8babb5d829c7d228283ab390f2427e24d7cc6557fa75b42eccd',
+    description:'Fourteen starts in seven opposing pairs on a 512-unit field.' }],
+  [sixteen, { fixture:'T599/16', mass:160, hydro:12, markers:'cf12f262d08ed7495a3119707f1e98fdfa5791bf7a94e9edfd26a520d6501022',
+    description:'Sixteen starts in eight opposing pairs on a 512-unit field.' }],
 ])
 
 function entry(field) {
@@ -30,7 +40,7 @@ function entry(field) {
   const starts = points('spawn').map(([x,z],i) => [i+1,x,z])
   const mass = points('mass'), hydro = points('hydro')
   const { id, title, slots } = field
-  assert.deepEqual([starts.length,mass.length,hydro.length],[slots,12*slots,slots])
+  assert.deepEqual([starts.length,mass.length,hydro.length],[slots,spec.mass,spec.hydro])
   return { id, title, description:spec.description, side:512, wet:true, slots, series:'Neroxis', starts, mass, hydro }
 }
 
@@ -40,7 +50,7 @@ export const eightEntry = () => entry(eight)
 function session(input,field) {
   const parts = input.toString('utf8').split('\n}\nlocal personalities = ')
   assert.equal(parts.length,2)
-  assert.equal(parts[0].split('\n').length,62 + threeFields.indexOf(field))
+  assert.equal(parts[0].split('\n').length,62 + sevenFields.indexOf(field))
   const armies = Array.from({length:field.slots},(_,i) => 'ARMY_'+(i+1))
   const terrain = field.scenarioFile.replace(/_scenario\.lua$/,'.scmap')
   const line = '    {"'+field.scenarioFile+'","'+terrain+'",{'+armies.map(s => JSON.stringify(s)).join(',')+'}},'
@@ -74,6 +84,19 @@ function threeFieldPlan(base,pin) {
 export const eightPlan = base => threeFieldPlan(base,base113)
 export const plan114 = base => threeFieldPlan(base,base114)
 export const plan116 = base => threeFieldPlan(base,base116)
+
+export function plan118(base) {
+  const { manifest, updates } = plateauPlan(base,base118)
+  for (const [path,transform] of [['Maps.xaml',pickerCapacity],['SkirmishPlan.ps1',customCapacity]]) {
+    const row = manifest.files.find(r => r.path === path)
+    const input = readFileSync(checkedFile(base,path))
+    assert.equal(sha256(input),row.sha256)
+    const value = transform(input)
+    updates.set(path,value)
+    Object.assign(row,{bytes:value.length,sha256:sha256(value),reference:source})
+  }
+  return extend(manifest,updates,sevenFields,path => updates.get(path))
+}
 
 function extend(manifest,updates,maps,read) {
   assert.deepEqual(manifest.scenarios.at(-1),plateau)
@@ -111,7 +134,7 @@ function independentFiles(root,manifest) {
 
 function verify(root,pin,expected) {
   const manifest = recheck(resolve(root),pin)
-  if (pin === neroxis114 || pin === neroxis116) independentFiles(root,manifest)
+  if (needsSeparateFiles(pin)) independentFiles(root,manifest)
   assert.equal(manifest.scenarios.length,61 + expected.length)
   assert.deepEqual(manifest.scenarios.slice(61),expected)
   const maps = expected.map(({id}) => verifyField(join(root,'content','maps',id),id))
@@ -122,6 +145,7 @@ export const verifyLibrary = root => verify(root,libraryPin,fields)
 export const verifyEight = root => verify(root,eightPin,threeFields)
 export const verify114 = root => verify(root,neroxis114,threeFields)
 export const verify116 = root => verify(root,neroxis116,threeFields)
+export const verify118 = root => verify(root,neroxis118,sevenFields)
 
 export function installLibrary(output,base,generated) {
   verifyPlayer(base,neroxis112)
@@ -135,21 +159,25 @@ export function installEight(output,base,...roots) {
 }
 
 export function install114(output,base,...roots) {
-  return installThree(output,base,roots,base114,plan114,neroxis114,verify114)
+  return installLibraryFields(output,base,roots,threeFields,base114,plan114,neroxis114,verify114)
 }
 
 export function install116(output,base,...roots) {
-  return installThree(output,base,roots,base116,plan116,neroxis116,verify116)
+  return installLibraryFields(output,base,roots,threeFields,base116,plan116,neroxis116,verify116)
 }
 
-function installThree(output,base,roots,input,plan,pin,check) {
-  assert.equal(roots.length,threeFields.length,'Expected three generated roots')
+export function install118(output,base,...roots) {
+  return installLibraryFields(output,base,roots,sevenFields,base118,plan118,neroxis118,verify118)
+}
+
+function installLibraryFields(output,base,roots,maps,input,plan,pin,check) {
+  assert.equal(roots.length,maps.length,maps === threeFields ? 'Expected three generated roots' : 'Expected seven generated roots')
   const paths = [output,base,...roots]
   for (const [i,path] of paths.entries()) {
     assert(!paths.some((other,j) => i !== j && isWithin(path,other)),'Overlapping installation paths')
   }
   independentFiles(base,recheck(resolve(base),input))
-  return install(output,base,roots,threeFields,plan,pin,check)
+  return install(output,base,roots,maps,plan,pin,check)
 }
 
 function install(output,base,roots,maps,planFor,pin,check) {
@@ -157,7 +185,8 @@ function install(output,base,roots,maps,planFor,pin,check) {
   for (const [i,root] of roots.entries()) {
     assert(!isWithin(output,root),'Generation inside output')
     const {id} = maps[i]
-    if (pin === neroxis114 || pin === neroxis116) assert(readdirSync(root).includes(id),'Unexpected generated field name '+id)
+    if (needsSeparateFiles(pin)) assert(readdirSync(root).includes(id),'Unexpected generated field name '+id)
+    if (pin === neroxis118) assert.deepEqual(readdirSync(root),[id],'Expected one generated field in each root')
     const folder = join(root,id)
     verifyField(folder,id)
     for (const {path} of fieldRecipe(id).files) sources.set('content/maps/'+id+'/'+path,checkedFile(folder,path))
@@ -183,9 +212,10 @@ if (import.meta.main) {
     ['install-eight',[4,installEight]], ['verify-eight',[0,verifyEight]],
     ['install-114',[4,install114]], ['verify-114',[0,verify114]],
     ['install-116',[4,install116]], ['verify-116',[0,verify116]],
+    ['install-118',[8,install118]], ['verify-118',[0,verify118]],
   ])
   const [count,run] = modes.get(mode) ?? []
   assert(output && args.length === count && args.every(Boolean),
-    'Use install <output> <T536> <T538-root>, install-eight <output> <sim-113> or install-114/116 <output> <matching sim-114/116> with <T525-root> <T538-root> <T547-root>, or verify[-eight|-114|-116] <library>')
+    'Use install <output> <T536> <T538-root>, install-eight <output> <sim-113> or install-114/116 <output> <matching sim-114/116> with <T525-root> <T538-root> <T547-root>, install-118 <output> <sim-118> with seven generated roots in start count order, or verify[-eight|-114|-116|-118] <library>')
   console.log(JSON.stringify(run(output,...args)))
 }

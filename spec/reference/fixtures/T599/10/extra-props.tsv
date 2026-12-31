@@ -1,0 +1,3 @@
+prop	prop_ordinal	mesh_ordinal	count	UniformScale	MaxHealth	ReclaimMassMax	ReclaimEnergyMax	ReclaimTime	BlockPath	SizeX	SizeY	SizeZ	LODCutoff	lod0	bytes	sha256
+/env/redrocks/props/searock02_prop.bp	4803	901	4	0.05	300	150	0	5	true	5	3	9	1890	/env/redrocks/props/searock02_lod0.scm	7210	02a6577a7b21d826476c4fb7db672160128494c9d63fb42403a1686ba8441d85
+/env/redrocks/props/boulder01_prop.bp	4783	861	6	0.05	150	75	0	5	true	2.5	0.5	3.8	820	/env/redrocks/props/boulder01_lod0.scm	5055	857923d4556d6c896a738ad9203d0461d231fbe18fdc1e9157139c26c02f1d3d

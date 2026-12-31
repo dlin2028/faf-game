@@ -19,6 +19,7 @@ const hostPlayer = '1a8bdb90eff79c46720794c6491de7bd649ed0bdf2dd76eec65ca8f5315f
 const base112 = '9119213b7e00b4e11be017fa13db9e051b96e73e14894b2455162d29798ea8b4'
 export const base113 = '29b79698d2d565193b94a16660ed9e12917510c3340651e8be74150e8cf7b1a6'
 export const base114 = '63c8109f91e9b61eec0f06379ff4eaa72f8c203d948d3d27a6ff9974e260e054'
+export const base118 = '3db9e18c1b8f92696b9694c5be192e975873e28c4c59c620ee7e82af59bc84e5'
 export const base116 = '7e03e191340df7cc191c9c76701fced4b405fb60fc0af17da1161300c49969ee'
 export const neroxis112 = 'bc4e8fc9fb2480a20e3c0bb8f2b718324efa7574b2ae5983db5a0d95862168af'
 const measured = new URL('../spec/reference/fixtures/T525/markers.tsv', import.meta.url)
@@ -191,9 +192,9 @@ export function install112(output, base, fields) {
   return verifyPlayer(output,neroxis112)
 }
 
-// The three-field installer extends this plan before pinning the final catalog.
+// The multi-field installer extends this plan before pinning the final catalog.
 export function plateauPlan(base, pin) {
-  assert([base113, base114, base116].includes(pin), 'Unsupported three-field base')
+  assert([base113, base114, base116, base118].includes(pin), 'Unsupported three-field base')
   const { manifest, updates } = addDesktop(fieldPlan(base, pin))
   const { path, image } = hostImage(manifest)
   updates.set(path,image)

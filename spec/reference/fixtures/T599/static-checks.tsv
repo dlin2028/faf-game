@@ -1,0 +1,9 @@
+case	starts	occupied	positive	overCapacity	substituted	relabelled	partial
+ten	10	10	match	rejected	rejected	rejected	rejected
+nine	10	9	match	rejected	rejected	rejected	rejected
+sixteen	16	16	match	rejected	rejected	rejected	rejected
+fifteen	16	15	match	rejected	rejected	rejected	rejected
+twelve	12	12	match	rejected	rejected	rejected	rejected
+eleven	12	11	match	rejected	rejected	rejected	rejected
+fourteen	14	14	match	rejected	rejected	rejected	rejected
+thirteen	14	13	match	rejected	rejected	rejected	rejected

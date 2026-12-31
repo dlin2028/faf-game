@@ -41,6 +41,22 @@ const library116 = {
   manifestHash: '7c264e4e2c4be32578e4005b926e5b4b582734b993f29a1329ad658b60d4cfb7',
 }
 
+const library118 = {
+  ...library,
+  edition: 'sim-118',
+  fields: [...library.fields,
+    { file: 'reference/fixtures/T599/10/map.json', title: 'Syrtis Ten',
+      pin: 'be4d3a52ad74b8eefabd9a29af400e80a3c0f6b47c903fab9136303a72add424' },
+    { file: 'reference/fixtures/T599/12/map.json', title: 'Syrtis Twelve',
+      pin: '52c5b9d1cf796a77c9af8ac4ce19c481e7a6dc4c9b4b8083bde218310d87657d' },
+    { file: 'reference/fixtures/T599/14/map.json', title: 'Syrtis Fourteen',
+      pin: 'fe7e46b00210f2ddeee03832ff59d5db09545cbb018ad2ffd3d588cff21990ae' },
+    { file: 'reference/fixtures/T599/16/map.json', title: 'Syrtis Sixteen',
+      pin: '5d1e725da4c5a675e8b9d499d27fec83b6ff1429ad4183bbc9497349b0d4cf13' },
+  ],
+  manifestHash: 'ec32011295a557afad488ed56ad129f01c36b99212d58fe2d18c95b9b9f99c6a',
+}
+
 function field({file, pin}) {
   return JSON.parse(pinned(file, pin))
 }
@@ -82,7 +98,7 @@ function paint(profile) {
     ...playerSurfaces(encodeDDS, Raster),
     ...guestScorch(encodeDDS, Raster),
   ]
-  if (profile === library || profile === library116) rows.push(...hostSurfaces(encodeDDS, Raster))
+  if (profile === library || profile === library116 || profile === library118) rows.push(...hostSurfaces(encodeDDS, Raster))
   const images = new Map(rows.map(([path, bytes]) => ['content' + path, bytes]))
   assert.equal(rows.length, profile.images)
   assert.equal(images.size, profile.images)
@@ -126,6 +142,10 @@ export function catalog116() {
   return extend(library116, desktop(library116.edition), paint(library116))
 }
 
+export function catalog118() {
+  return extend(library118, desktop(library118.edition), paint(library118))
+}
+
 function checkProfile(profile, directory) {
   const root = physical(directory)
   const bytes = readFileSync(physical(join(root, 'manifest.json'), 'file'))
@@ -136,6 +156,7 @@ function checkProfile(profile, directory) {
 export const check = directory => checkProfile(original, directory)
 export const checkThree = directory => checkProfile(library, directory)
 export const check116 = directory => checkProfile(library116, directory)
+export const check118 = directory => checkProfile(library118, directory)
 
 export function install(independent, fields, output) {
   return build(original, independent, [fields], output)
@@ -147,6 +168,10 @@ export function installThree(independent, first, second, third, output) {
 
 export function install116(independent, first, second, third, output) {
   return build(library116, independent, [first, second, third], output)
+}
+
+export function install118(independent, first, second, third, fourth, fifth, sixth, seventh, output) {
+  return build(library118, independent, [first, second, third, fourth, fifth, sixth, seventh], output)
 }
 
 function build(profile, independent, roots, output) {
@@ -199,10 +224,11 @@ if (import.meta.main) {
       ['install', install], ['install-three', installThree],
       ['check', check], ['check-three', checkThree],
       ['install-116', install116], ['check-116', check116],
+      ['install-118', install118], ['check-118', check118],
     ])
     const run = commands.get(mode)
     assert(run && run.length === args.length,
-      'Expected install INDEPENDENT PLATEAU OUTPUT, install-three or install-116 INDEPENDENT PLATEAU SIX EIGHT OUTPUT or check[-three|-116] FOLDER')
+      'Expected install INDEPENDENT PLATEAU OUTPUT, install-three or install-116 INDEPENDENT PLATEAU SIX EIGHT OUTPUT, install-118 INDEPENDENT PLATEAU SIX EIGHT TEN TWELVE FOURTEEN SIXTEEN OUTPUT or check[-three|-116|-118] FOLDER')
     process.stdout.write(serialize(run(...args)))
   } catch (error) {
     console.error(error.message)

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { fieldName, fieldRecipe } from './neroxis.mjs'
-import { threeFields } from './neroxis-field.mjs'
+import { sevenFields, threeFields } from './neroxis-field.mjs'
 
 const { files } = fieldRecipe(fieldName)
 const scenario = '/maps/' + fieldName + '/' + fieldName + '_scenario.lua'
@@ -43,11 +43,47 @@ const check = [
   '}'
 ].join('\n')
 
+// The first seven filter choices are the older capacities from two to eight.
+// Higher capacities correspond only to the four additional generated fields.
+const extended = sevenFields.slice(threeFields.length)
+
+export function pickerCapacity(bytes) {
+  const anchor = '<ComboBoxItem>8 seats</ComboBoxItem>'
+  const extra = extended.map(f => '<ComboBoxItem>' + f.slots + ' seats</ComboBoxItem>').join('')
+  return Buffer.from(once(bytes.toString('utf8'),anchor,anchor+'\n                                '+extra))
+}
+
+export function customCapacity(bytes) {
+  const guard = [
+    'function Test-FieldCapacity($Field) {',
+    ...sevenFields.flatMap(f => [
+      "    if ($Field.id -ceq '" + f.id + "') {",
+      "        return ($Field.slots -eq " + f.slots + " -and $Field.scenarioFile -ceq '" + f.scenarioFile + "')",
+      '    }',
+    ]),
+    '    return ($Field.slots -le 8)',
+    '}',
+  ].join('\n')
+  let text = once(bytes.toString('utf8'),'$Field.slots -gt 8','!(Test-FieldCapacity $Field)')
+  const anchor = 'function New-SkirmishData('
+  text = once(text,anchor,guard+'\n\n'+anchor)
+  return Buffer.from(text)
+}
+
+function extendedPicker(text) {
+  // Confirm-GeneratedScenarios has already checked these exact IDs, paths and slot counts.
+  const capacities = [0,2,3,4,5,6,7,8,...extended.map(f => f.slots)]
+  text = once(text,'$field.slots -gt 8','($field.slots -gt 8 -and $field.id -cnotin $generatedNames)')
+  text = once(text,'$limit=$View.Seats.SelectedIndex',
+    '$limit=@(' + capacities.join(',') + ')[[Math]::Max(0,$View.Seats.SelectedIndex)]')
+  return once(text,'$_.slots -eq $limit+1','$_.slots -eq $limit')
+}
+
 // Keep the measured one-map launchers byte-for-byte reproducible.
 export function libraryLauncher(bytes, role, fields) {
   assert(['Play.ps1','Maps.ps1'].includes(role))
-  assert(fields.length === 2 || fields.length === 3)
-  assert.deepEqual(fields,threeFields.slice(0,fields.length),'Unexpected generated field order or bindings')
+  assert([2,3,7].includes(fields.length))
+  assert.deepEqual(fields,sevenFields.slice(0,fields.length),'Unexpected generated field order or bindings')
   const lines = [
     "$generatedNames=@(" + fields.map(f => "'" + f.id + "'").join(',') + ')',
     'function Confirm-GeneratedMap([string]$Folder) {',
@@ -76,6 +112,7 @@ export function libraryLauncher(bytes, role, fields) {
       "if ($Map -ceq $generatedId) {\n        if ($scenario -cne $generatedScenario) { throw 'Invalid Neroxis path.' }\n    } elseif ($scenario -cnotmatch",
       'if ($Map -cnotin $generatedNames -and $scenario -cnotmatch')
   } else {
+    if (fields.length === sevenFields.length) text = extendedPicker(text)
     const anchor = '    $index=Read-GameCatalog'
     text = once(text,anchor,'    Confirm-GeneratedScenarios $manifest\n'+anchor)
     text = once(text,'($field.id -ceq $generatedId -and $item.scenarioFile -cne $generatedScenario) -or\n            ','')

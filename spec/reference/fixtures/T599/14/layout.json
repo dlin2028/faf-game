@@ -1,0 +1,24 @@
+{
+  "field": "neroxis_map_generator_1.23.0_avkd35zjyaaa4_byeaeaajcucqagkz",
+  "starts": 14,
+  "mass": 140,
+  "hydro": 10,
+  "mirroredPairs": 7,
+  "oddBank": "north",
+  "noRushRadius": 50,
+  "playable": [
+    0,
+    0,
+    512,
+    512
+  ],
+  "extras": [
+    "ARMY_17",
+    "NEUTRAL_CIVILIAN"
+  ],
+  "emptySaveArmyGroups": 14,
+  "expansionPairs": 4,
+  "placements": 2206,
+  "blocking": 6,
+  "T525TextureCount": 44
+}

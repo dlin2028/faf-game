@@ -3,7 +3,7 @@ import { join, resolve } from "node:path"
 import { meshTables, clipTables, profile } from "../spec/inventory/edition.mjs"
 import { records } from "../spec/reference/audit.mjs"
 import { checkedFile, distinct, fileMatches, requireFact } from "./files.mjs"
-import { threeFields as generatedFields } from './neroxis-field.mjs'
+import { sevenFields as generatedFields } from './neroxis-field.mjs'
 
 export const project = resolve(import.meta.dirname,"..")
 export const reference = join(project,"spec/reference")

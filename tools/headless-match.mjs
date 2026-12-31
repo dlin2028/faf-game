@@ -9,6 +9,7 @@ import { checkedFile,fileMatches,freshDirectory,hashFile } from './files.mjs'
 import { readReplay } from './replay.mjs'
 import { verifyReplayOutcomes } from './replay/outcomes.mjs'
 import { checkGeneration,checkMounts,command,folders } from './replay/reader.mjs'
+import { generatedField } from './neroxis-field.mjs'
 import { project } from './runtime.mjs'
 import { auditMounts } from './stock-entry/loading.mjs'
 import { notices } from './trial.mjs'
@@ -83,6 +84,13 @@ export function launch(kit,base,role,input,timeoutSeconds) {
 }
 
 
+// Wall time only. Every writer still receives the original simulation limit.
+export function matchTimeoutSeconds({map,scenarioFile,players}) {
+  const field=generatedField(map)
+  if (!field || field.slots<=8 || field.scenarioFile!==scenarioFile) return 900
+  return Array.isArray(players) && players.length>8 && players.length<=field.slots ? 3600 : 900
+}
+
 export function runHeadlessWriter(kit,dir,{request,match},row) {
   const {manifestSha256}=kit
   const path=join(dir,'match.lua')
@@ -94,7 +102,7 @@ export function runHeadlessWriter(kit,dir,{request,match},row) {
     json(dir,'input',{request,manifestSha256})
   }
   const matchInput={match:path,limit:request.limit,pin:{bytes:match.length,sha256:request.matchSha256}}
-  const live=launch(kit,dir,'server',matchInput,900)
+  const live=launch(kit,dir,'server',matchInput,matchTimeoutSeconds(request))
   row.server=live.process
   assert.equal(live.status,0,'Control server failed')
   const replay=checkedFile(live.cwd,'game.scfareplay')
@@ -113,7 +121,7 @@ export function runHeadlessWriter(kit,dir,{request,match},row) {
 
 export async function runHeadlessReader(kit,dir,writer,row) {
   const {live,stream,identity,replay,pin}=writer
-  const reader=launch(kit,dir,'reader',{pin,replay},900)
+  const reader=launch(kit,dir,'reader',{pin,replay},matchTimeoutSeconds(identity))
   reader.request={...identity,manifestSha256:kit.manifestSha256}
   row.reader=reader.process
   assert.equal(reader.status,0,'Replay reader failed')

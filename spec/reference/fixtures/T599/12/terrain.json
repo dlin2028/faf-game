@@ -1,0 +1,85 @@
+{
+  "previewBytes": 262272,
+  "format": 56,
+  "x": 512,
+  "z": 512,
+  "scale": 0.0078125,
+  "min": 22,
+  "max": 61.265625,
+  "shader": "TTerrainXP",
+  "water": {
+    "enabled": 1,
+    "elevation": 25,
+    "deep": 20,
+    "abyss": 3
+  },
+  "decals": 112,
+  "count": 1574,
+  "treeGroups": 838,
+  "terrainCodes": [
+    [
+      5,
+      124758,
+      124758,
+      "Dirt05",
+      "RedRock",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    [
+      6,
+      91783,
+      91783,
+      "Dirt06",
+      "RedRock",
+      "-",
+      "-",
+      "-",
+      "-"
+    ],
+    [
+      154,
+      44341,
+      44341,
+      "Rocky04",
+      "RedRock",
+      "-",
+      "-",
+      "0",
+      "0"
+    ],
+    [
+      221,
+      1262,
+      1262,
+      "Water02",
+      "Evergreen",
+      "-",
+      "-",
+      "0",
+      "0"
+    ]
+  ],
+  "distinctProps": 11,
+  "newProps": [
+    [
+      "placed",
+      4,
+      "/env/redrocks/props/searock02_prop.bp",
+      0,
+      0
+    ],
+    [
+      "placed",
+      2,
+      "/env/redrocks/props/boulder01_prop.bp",
+      0,
+      0
+    ]
+  ],
+  "uniqueTextures": 44,
+  "priorOnly": [],
+  "newRefs": []
+}

@@ -5,8 +5,8 @@ import { checkedFile, fileMatches, freshDirectory, hashFile, sha256 } from './fi
 import { runHeadlessReader, runHeadlessWriter, stage } from './headless-match.mjs'
 import { matchPlan } from './match.mjs'
 import { generatedPlan } from './neroxis-ai.mjs'
-import { generatedName, six, eight } from './neroxis-field.mjs'
-import { libraryPin, verifyLibrary, eightPin, verifyEight, neroxis114, verify114, neroxis116, verify116 } from './neroxis-library.mjs'
+import { generatedName, six, eight, ten, twelve, fourteen, sixteen } from './neroxis-field.mjs'
+import { libraryPin, verifyLibrary, eightPin, verifyEight, neroxis114, verify114, neroxis116, verify116, neroxis118, verify118 } from './neroxis-library.mjs'
 import { neroxis112, verifyPlayer } from './neroxis-player.mjs'
 import { inputList, mountFile } from './runtime.mjs'
 import { notices } from './trial.mjs'
@@ -14,7 +14,40 @@ import { notices } from './trial.mjs'
 const teamSeats = [[1,2,'rushcheat'],[3,3,'easy'],[2,2,'adaptivecheat'],[4,3,'medium']]
 const sixSeats = [...teamSeats,[4,2,'techcheat'],[1,3,'turtle']]
 const eightSeats = [...sixSeats,[3,2,'turtlecheat'],[2,3,'tech']]
+const fullSeats = [...eightSeats,...eightSeats]
 const games = {
+  ten: {
+    roster: fullSeats.slice(0,10), field:ten.id,
+    bytes: 3937, digest: '6d931de8eaadc7c36f56f2be5fa1c7c2875b78d37a44c1453747bbe50556bb4f'
+  },
+  nine: {
+    roster: fullSeats.slice(0,9), field:ten.id,
+    bytes: 3649, digest: 'f8890a85c0b63bc066e8a8414dc675f79b25e336eb2929072729641ab253d355'
+  },
+  sixteen: {
+    roster: fullSeats, field:sixteen.id,
+    bytes: 5690, digest: '0b5ef54ab908a0e6cb28a7f7e9a4f61779fa7a80b56d42e5ce93c73efa49d7ce'
+  },
+  fifteen: {
+    roster: fullSeats.slice(0,15), field:sixteen.id,
+    bytes: 5402, digest: '6a7690c08beb8ce6b98a06f2e1758a34aed58107e27a0542a65947504d583b4f'
+  },
+  twelve: {
+    roster: fullSeats.slice(0,12), field:twelve.id,
+    bytes: 4524, digest: 'f66b6ef3f730a66c492e18abb3249ef8d8594157221d102eedc4a8ec2d8c92bf'
+  },
+  eleven: {
+    roster: fullSeats.slice(0,11), field:twelve.id,
+    bytes: 4234, digest: 'e01ee7d9a61935ba3fef9309a47c860dbc6d12e4ad8afd74a27857fe824b19b0'
+  },
+  fourteen: {
+    roster: fullSeats.slice(0,14), field:fourteen.id,
+    bytes: 5107, digest: 'f75a78b6c14e810afd8a61fcd1f8ae28a44397a42e8ad93e708507bfb5426047'
+  },
+  thirteen: {
+    roster: fullSeats.slice(0,13), field:fourteen.id,
+    bytes: 4817, digest: '80bcd059b7556f80791f33e176f8f12d04157806270939d507ac7c1b72f41fec'
+  },
   seven: {
     roster: eightSeats.slice(0,7), field:eight.id,
     bytes: 3078, digest: '9d6d0b8aec78bdc771d7234168f78258e2dc63c27d25827bc28b929b66fe73ec'
@@ -83,7 +116,8 @@ function snapshot(writer) {
 export async function runRoster(root,dir,variant,review=false) {
   const data = readFileSync(checkedFile(root,'manifest.json'))
   const manifestSha256 = sha256(data)
-  const verify = manifestSha256 === neroxis116 ? () => verify116(root)
+  const verify = manifestSha256 === neroxis118 ? () => verify118(root)
+    : manifestSha256 === neroxis116 ? () => verify116(root)
     : manifestSha256 === neroxis114 ? () => verify114(root)
     : manifestSha256 === eightPin ? () => verifyEight(root)
     : manifestSha256 === libraryPin ? () => verifyLibrary(root) : () => verifyPlayer(root,neroxis112)
