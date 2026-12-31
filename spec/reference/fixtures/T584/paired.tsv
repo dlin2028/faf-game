@@ -1,0 +1,4 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+carrier-584-ura0104-url0106-0	500	501	11	501	4524	11	1,1,1,1	1,1,1,1	-	spawn=2,load=1,attach=1,carry=2,move=1,kill=1,detach=1,present=1,end=1	def6f68fa4d988a2a03d285b4076eb83951cf15dbcc1458f48c234766345ea59	612e1971b882138eeb262207768094bcafa174b486eaf214a2f8423ff55ca18e
+carrier-584-ura0104-url0303-1	500	501	11	501	4892	12	1,1,1,1	1,1,1,1	-	spawn=2,prelude=1,load=1,attach=1,carry=2,move=1,kill=1,detach=1,present=1,end=1	dc52eb554c25508eba37d578c5aa98d1092411dc251ed0b952a4caed518f02e7	c010664ad9aa74e52574a279502747fde416aeb65ae3f30a8c089cbd084278a7
+carrier-584-uea0104-xsl0101-0	500	501	11	501	4836	11	1,1,1,1	1,1,1,1	-	spawn=2,load=1,attach=1,carry=2,move=1,kill=1,detach=1,gone=1,end=1	590e8d35e1a2a31b18b4bdeedabed01ca7bd25aa9839a715f6aedcf337bd737c	4c64875393f87e57793108ce9d8cd28c4312dc0ccd708663790f4f21951de921

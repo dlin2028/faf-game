@@ -82,7 +82,7 @@ export const airWaterFamilies={
 
 export function water(options) {
   const {unit,seed,probe,field,prelude,subject,id}=options
-  if(seed===444&&subject==='drop'&&id.startsWith('carrier-')){
+  if((seed===444||seed===584)&&subject==='drop'&&id.startsWith('carrier-')){
     const plan=carrierPlan(options,parents)
     return {plan,script:waterScript(plan)}
   }

@@ -1,0 +1,4 @@
+id	seed	groupSizes	groupSelections	emitterCalls	poseSamples	direct3	direct6	killed	gone	replacement	replacementID	repairStart	repairLast	targetFull	firstAttached	firstSeatMatch
+pods-589-xeb0104-9822-p	9822	1,1,1	3,4,2	3	7	1	0	114	117	366	4	367	409	410	474	475
+pods-589-xeb0104-9823-p	9823	1,1,1	7,1,0	3	7	0	0	114	117	366	4	367	409	410	463	464
+pods-589-xeb0104-9824-p	9824	1,3,1	0,6,3	5	12	1	3	114	117	366	4	367	409	410	455	456

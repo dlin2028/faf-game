@@ -1,0 +1,4 @@
+id	cap	states	checks	views	entries	events	faults	startupWarnings	differences	markers	ordinarySHA256	probeSHA256
+pods-589-xeb0104-9822	900	900	18	900	11479	30	1,1,1,1	1,1,1,1	-	spawn=3,site=6,damage=1,repair=2,clear=1,hit=5,prior=5,after=5,gone=1,end=1	b31259bfef6277530f401511f73c9ba19c0e922e87b098e1b1e2f2237ad5217d	8372a2b1e269d216e7d2785eb4df96d089b12ff871e07e9dda18172a8075bc04
+pods-589-xeb0104-9823	900	900	18	900	11462	30	1,1,1,1	1,1,1,1	-	spawn=3,site=6,damage=1,repair=2,clear=1,hit=5,prior=5,after=5,gone=1,end=1	da900c23ee229127cb93d5ac14046d43eb1c305035b6cfc0eb6c0009743ec448	6bccc6552fa7d991f434f3af9f961690e80cd469f64157b509134dcf8f2d3227
+pods-589-xeb0104-9824	900	900	18	900	11227	30	1,1,1,1	1,1,1,1	-	spawn=3,site=6,damage=1,repair=2,clear=1,hit=5,prior=5,after=5,gone=1,end=1	34a628f47255853d0bc2e80153d8bafff3eb0d6395021ca223872dd59d5893ec	c2445a419dbc1292aa1040aa738b52462a3542fb8f594df290191e2a9f506bf3

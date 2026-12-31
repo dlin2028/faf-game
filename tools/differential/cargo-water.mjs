@@ -34,8 +34,15 @@ function carriers(carrier,losses){
     ...p,carrier,id:'carrier-444-'+carrier+'-'+n+'-'+(p.probe?'p':'a')
   })))
 }
+function carrierSelections(){
+  const plans=[['ura0104','url0106',0],['ura0104','url0303',1],['uea0104','xsl0101',0]]
+  return plans.flatMap(([carrier,unit,n])=>pair(unit,n,584).map(p=>({
+    ...p,carrier,id:'carrier-584-'+carrier+'-'+unit+'-'+n+'-'+(p.probe?'p':'a')
+  })))
+}
 const losses=folds.map((_,i)=>i)
 export const cargoFamilies={
+  carrierSelection:carrierSelections(),
   carrierPilot:[...carriers('ura0104',[9,6]),...carriers('uea0104',[0,1])],
   carrierReverse:carriers('uea0104',losses.slice(2)),
   carrierLand:carriers('ura0104',losses.filter(n=>n!==6&&n!==9)),
@@ -110,12 +117,15 @@ export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
 export function carrierPlan(options,parents) {
   const {carrier,prelude,probe}=options
   assert(['ura0104','uea0104'].includes(carrier))
-  assert.deepEqual(options,carriers(carrier,[prelude])[+probe])
-  const base=cargoPlan(pair('ual0303',prelude,437)[+probe],parents('ual0303'))
+  const selection=options.seed===584
+  const expected=selection?carrierSelections().find(r=>r.id===options.id):carriers(carrier,[prelude])[+probe]
+  assert.deepEqual(options,expected)
+  const {unit}=expected
+  const base=cargoPlan(pair(unit,prelude,selection?422:437)[+probe],parents(unit))
   const carrierParents=parents(carrier)
   assert.equal(carrierParents.length,carrier==='ura0104'?59:76)
   assert(+transports.get(carrier).large>0)
-  return {...base,carrier,carrierParents,seed:444,priorSeat:carrier==='ura0104'?base.priorSeat:null}
+  return {...base,carrier,carrierParents,seed:options.seed,priorSeat:carrier==='ura0104'?base.priorSeat:null}
 }
 
 export function cargoHooks({probe,prelude,route,carrierParents,carrier}){

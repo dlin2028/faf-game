@@ -9,7 +9,7 @@ import { checkedFile, fileMatches, freshDirectory, hashFile, sha256 } from '../f
 import { recheck } from '../package.mjs'
 import { readReplay } from '../replay.mjs'
 import { readReplayResults } from '../replay/outcomes.mjs'
-import { actorLab, fieldPins } from './actor-lab.mjs'
+import { actorLab, fieldPins, matchSeed } from './actor-lab.mjs'
 import { generate, lines, table } from './cases.mjs'
 import { report } from './report.mjs'
 import { checkFaultPair, checkFaultSource, checkFaultLog } from './fault-replay.mjs'
@@ -35,7 +35,7 @@ function verify(root, name, sha) {
   return p
 }
 
-function reference(work, job, quarantine) {
+function reference(work, job, quarantine, files) {
   const { id, digest, cap } = job
   const ref = join(work, 'screened', id)
   const manifest = checkedFile(ref, 'manifest.json')
@@ -46,12 +46,12 @@ function reference(work, job, quarantine) {
   assert.equal(m.variant, job.field)
   assert.equal(m.cap, cap)
   assert.equal(m.digest, digest)
-  assert.equal(m.seed, 9821)
+  assert.equal(m.seed, matchSeed(id))
   assert.equal(m.commit, engine)
   assert.deepEqual(m.tools, pins.tools)
   assert.equal(sha256(JSON.stringify(m.mounts)), mountsDigest)
   assert.deepEqual(m.files, {
-    'match.lua': trial.match,
+    'match.lua': files['match.lua'],
     [stem + '.scmap']: fieldPins[job.field],
     [stem + '_scenario.lua']: trial.scenario,
     [stem + '_save.lua']: trial.save,
@@ -306,13 +306,13 @@ async function run({ work, kit, pin, bin, out, cases, layer }, quarantine) {
   const pilot = prepareLayer(root,layer,install,jobs)
   const results = []
   for (const { job, script } of jobs) {
-    const origin = reference(work, job, quarantine)
+    const { data, files } = actorLab(resolve(fixtures, '../../..'), job.field, job.id)
+    const origin = reference(work, job, quarantine, files)
     const { m, replay, ref, identity } = origin
     assert.equal(packages.length, 9)
     assert.deepEqual(packages.map(f => [basename(f.path),f.sha256]), m.mounts.slice(1,10).map(f => [f.name,f.sha256]))
     const dir = freshDirectory(join(root, job.id))
     mkdirSync(join(dir,'mount/maps/actor_lab.v0001'), {recursive: true})
-    const { data } = actorLab(resolve(fixtures, '../../..'), job.field)
     for (const name of Object.keys(m.files)) {
       if (name !== 'match.lua') put(join(dir,name), name === scriptName ? script : data[name])
     }

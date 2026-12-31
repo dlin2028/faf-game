@@ -1,0 +1,16 @@
+id	tick	victim	source	type	amount	priorHP	afterHP	previousBand	nextBand	bandMarker	parent	attached	layer	priorDead	afterDead	afterDestroyed	selectors
+pods-589-xeb0104-9822-p	110	4	1048576	Normal	6	50	44	1	0.75	1997	4	false	Air	false	false	false	-
+pods-589-xeb0104-9822-p	111	4	1048576	Normal	12	44	32	0.75	0.5	2021	4	false	Air	false	false	false	3
+pods-589-xeb0104-9822-p	112	4	1048576	Normal	13	32	19	0.5	0.25	2049	4	false	Air	false	false	false	4
+pods-589-xeb0104-9822-p	113	4	1048576	Normal	12	19	7	0.25	0	2078	4	false	Air	false	false	false	2
+pods-589-xeb0104-9822-p	114	4	1048576	Normal	8	7	0	0	0	-	4	false	Air	false	true	false	-
+pods-589-xeb0104-9823-p	110	4	1048576	Normal	6	50	44	1	0.75	1997	4	false	Air	false	false	false	-
+pods-589-xeb0104-9823-p	111	4	1048576	Normal	12	44	32	0.75	0.5	2021	4	false	Air	false	false	false	7
+pods-589-xeb0104-9823-p	112	4	1048576	Normal	13	32	19	0.5	0.25	2051	4	false	Air	false	false	false	1
+pods-589-xeb0104-9823-p	113	4	1048576	Normal	12	19	7	0.25	0	2079	4	false	Air	false	false	false	0
+pods-589-xeb0104-9823-p	114	4	1048576	Normal	8	7	0	0	0	-	4	false	Air	false	true	false	-
+pods-589-xeb0104-9824-p	110	4	1048576	Normal	6	50	44	1	0.75	1997	4	false	Air	false	false	false	-
+pods-589-xeb0104-9824-p	111	4	1048576	Normal	12	44	32	0.75	0.5	2021	4	false	Air	false	false	false	0
+pods-589-xeb0104-9824-p	112	4	1048576	Normal	13	32	19	0.5	0.25	2048	4	false	Air	false	false	false	6,6,6
+pods-589-xeb0104-9824-p	113	4	1048576	Normal	12	19	7	0.25	0	2087	4	false	Air	false	false	false	3
+pods-589-xeb0104-9824-p	114	4	1048576	Normal	8	7	0	0	0	-	4	false	Air	false	true	false	-

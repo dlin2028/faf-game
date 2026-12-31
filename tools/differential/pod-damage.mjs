@@ -9,9 +9,15 @@ export const podDamageFields={
 export const podDamageProbes=['callback','band','emitter','effect-body','effect-point']
 
 const routes=[[0],[0,1],[0,2],[0,3],[0,2,4],[0,1,5],[0,3,6],[0,2,4,7]]
-// T572, T575 and T576 at seed 9821. Other legal group sizes can mask
-// a missing or repeated call in these fixed reference observations.
-const referenceGroups=[[1,3,1],[1,3,2],[1,1,2]]
+// T572, T575 and T576 use three lifetimes at 9821. T589 varies only
+// the match seed on the first lifetime. Keep the observed multiplicity
+// at each transition even when another count would also be legal.
+const referenceGroups=new Map([
+  [9821,[[1,3,1],[1,3,2],[1,1,2]]],
+  [9822,[[1,1,1]]],
+  [9823,[[1,1,1]]],
+  [9824,[[1,3,1]]]
+])
 const extra=stage=>Object.hasOwn(podDamageFields,stage)
 const numeric=values=>values.every(v=>v.trim()&&Number.isFinite(+v))
 
@@ -117,7 +123,9 @@ export function inspectPodDamage(job,left,right,inspect) {
     if(job.probe) {
       assert.deepEqual(a.facts.bands.filter(([t])=>t>=start&&t<start+5),
         [[start,.75,1],[start+1,.5,.75],[start+2,.25,.5],[start+3,0,.25]])
-      for (const [i,count] of referenceGroups[index].entries()) {
+      const groups=referenceGroups.get(job.matchSeed??9821)?.[index]
+      assert(groups,'Missing reference count for pod damage')
+      for (const [i,count] of groups.entries()) {
         const group=calls.filter(r=>r.tick===start+i+1)
         assert.equal(group.length,count,'Emitter count at '+(start+i+1))
         assert(group.every(r=>r.slot!==null&&r.slot===group[0].slot))

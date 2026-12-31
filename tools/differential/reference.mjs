@@ -5,7 +5,7 @@ import * as fs from 'node:fs'
 import os from 'node:os'
 import { isAbsolute, join, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { actorLab, scenarioSeed, stem, writeLab } from './actor-lab.mjs'
+import { actorLab, matchSeed, stem, writeLab } from './actor-lab.mjs'
 
 const mountPin = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03ed49141'
 const revision = '3478e1617c8d20e97d5ec1789c58b70ebf759406'
@@ -96,7 +96,7 @@ function setup(job,source) {
   const record = join(work,replay)
   fs.mkdirSync(dir)
   fs.mkdirSync(join(dir,'bin'))
-  const files = writeLab(repo,dir,variant)
+  const files = writeLab(repo,dir,variant,id)
   files[stem+'_script.lua'] = digest
   copy(script,join(dir,stem+'_script.lua'),digest)
   for (const t of source.tools) copy(join(bin,t.name),join(dir,'bin',t.name),t.sha256)
@@ -105,9 +105,9 @@ function setup(job,source) {
     for (const [name,pin] of Object.entries(files)) check(join(dir,name),pin)
     for (const t of source.tools) check(join(dir,'bin',t.name),t.sha256)
   }
-  const lab = actorLab(repo,variant)
+  const lab = actorLab(repo,variant,id)
   const summary = {
-    seed:scenarioSeed, trial:lab.trial, files, tools:source.tools, mounts:source.mounts,
+    seed:matchSeed(id), trial:lab.trial, files, tools:source.tools, mounts:source.mounts,
     id, variant, cap, digest, commit:revision, runnerSHA256:sha(import.meta.filename), replay,
   }
   guard()

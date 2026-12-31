@@ -9,11 +9,12 @@ const floats=words=>words.split(' ').map(word=>Buffer.from(word,'hex').readFloat
 
 // The damage callbacks, emitter samples and pod lifetimes are screened.
 // Synthetic T419 frame values and routine poses preserve their marker order.
-function sample(set,family){
-  const [control,job]=familyCases(family).map(o=>generate(o).job)
-  const phases=read(set,'continuity')
-  const trace=Map.groupBy(read(set,'callbacks'),r=>+r.tick)
-  const points=Map.groupBy(read(set,'poses'),p=>p.callMarker)
+function sample(set,family,pair=0){
+  const [control,job]=familyCases(family).slice(2*pair,2*pair+2).map(o=>generate(o).job)
+  const rowsFor=name=>read(set,name).filter(r=>set!=='T589'||r.id===job.id)
+  const phases=rowsFor('continuity')
+  const trace=Map.groupBy(rowsFor('callbacks'),r=>+r.tick)
+  const points=Map.groupBy(rowsFor('poses'),p=>p.callMarker)
   const rows=[],ordinary=[]
   let t=5
   const emit=(...v)=>rows.push({tick:String(t),marker:v.join('|')})
@@ -50,6 +51,27 @@ function sample(set,family){
   shared('end')
   return {set,control,job,ordinary,rows}
 }
+
+test('T589 checks emitter multiplicities with the actual match seed',()=>{
+  for(const [pair,r] of read('T589','groups').entries()){
+    const {job,rows,ordinary}=sample('T589','podSeeds',pair)
+    assert.deepEqual([job.id,job.matchSeed],[r.id,+r.seed])
+    assert.equal(commonDifference(job,ordinary,rows),null)
+    const {reference,points}=compareEvents(job,rows,rows).pods
+    const calls=read('T589','calls').filter(c=>c.id===job.id)
+    assert.deepEqual(reference.calls.map(c=>[c.tick,c.slot,c.route]),
+      calls.map(c=>[+c.tick,+c.selected,c.path.split(',').map(Number)]))
+    assert.equal(points['3/selected']?.rows??0,+r.direct3)
+    assert.equal(points['3/ancestor']?.rows??0,+r.direct6)
+    assert.equal(points['6/selected']?.rows??0,+r.direct6)
+    const wrong={...job,matchSeed:pair===2?9822:9824}
+    assert.throws(()=>compareEvents(wrong,rows,rows),/Emitter count at 112/)
+    const call=calls.find(c=>c.tick==='112')
+    const i=+call.marker-1,size=2+Number(call.points)
+    const missing=rows.toSpliced(i,size)
+    assert.throws(()=>compareEvents(job,missing,missing))
+  }
+})
 
 const airborne=sample('T576','podAirborne')
 

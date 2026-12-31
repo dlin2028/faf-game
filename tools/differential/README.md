@@ -488,3 +488,26 @@ node --test tests/differential-defense.test.mjs tests/differential-pod-damage.te
 Use sim-115 for the first installed comparison. Before crediting
 a selected damage point, check the call, its ancestors and the
 resolved unit or wreck. Preserve adjacent polls separately.
+
+## Carrier timers and seeded pod damage
+
+Start with sim-116. Follow the reference and candidate steps above
+for each family in its own directory. Keep the generated match
+file with the job. The [pod controls](../../spec/reference/fixtures/T589/README.md)
+change the seed in that file while reusing the earlier script bytes.
+For the [carrier controls](../../spec/reference/fixtures/T584/README.md),
+compare both the selected water point and its direction.
+
+```powershell
+$tool = 'tools/differential/main.mjs'
+foreach ($family in 'carrierSelection','podSeeds') {
+    node $tool plan --family $family --out "C:/lab/$family-cases"
+}
+node --test tests/differential-carrier-selection.test.mjs tests/differential-carrier-points.test.mjs
+node --test tests/differential-pod-damage.test.mjs tests/differential-pod-seeds.test.mjs
+```
+
+The [carrier](../../spec/reference/fixtures/T585/README.md)
+and [pod](../../spec/reference/fixtures/T590/README.md)
+diagnostics isolate the changes to the generated inputs.
+Count probe, live and shutdown comparisons independently.

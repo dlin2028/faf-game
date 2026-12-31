@@ -1,0 +1,4 @@
+id	predictedSlot	predictedTick	predictedDraw	slotAtPrediction	serial	path	confirmed	allTimerTickDrawSlot
+carrier-584-ura0104-url0106-0-p	36	274	26	36	3	0/6/21/29/36	1	265/15/12,274/26/36,284/37/47,298/48/55
+carrier-584-ura0104-url0303-1-p	40	265	12	40	2	0/2/40	1	265/12/40,273/23/57,282/31/10,295/44/24
+carrier-584-uea0104-xsl0101-0-p	38	265	14	38	2	0/4/26/38	1	265/14/38,273/20/38,280/28/50,290/38/32

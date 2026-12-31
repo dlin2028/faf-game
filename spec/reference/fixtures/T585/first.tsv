@@ -1,0 +1,5 @@
+profile	id	stage	row	tick	entity	unit	slot	field	draw	serial
+base	carrier-584-ura0104-url0106-0-p	point	1408	274	1	ura0104	36	forwardX	26	3
+base	carrier-584-uea0104-xsl0101-0-p	read	1598	265	1	uea0104	38	x	14	2
+base	carrier-584-uea0104-xsl0101-0-p	point	1603	265	1	uea0104	26	x	14	2
+parent	carrier-584-uea0104-xsl0101-0-p	point	1604	265	1	uea0104	38	forwardX	14	2

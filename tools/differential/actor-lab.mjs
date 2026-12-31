@@ -6,6 +6,19 @@ import { join, resolve } from 'node:path'
 // T06 field and Lua encodings, narrowed to T113 trial 40.
 export const stem = 'mount/maps/actor_lab.v0001/actor_lab'
 export const scenarioSeed = 9821
+const podMatches = new Map([
+  [9822,'e2da38de1c2ce66b266b10cfa5124bfb7276f17b32c332a43af5b90e9ca8a179'],
+  [9823,'0b536a6c882567590d9a3c8c12c81f0d4c57500f4350972a95062c00a37d4a34'],
+  [9824,'10eb1a0f158ce183a66e4a8aa4ac979dc7c25ffe2f3846dfa29b0acb8a284c2f'],
+])
+
+export function matchSeed(id='') {
+  if (!id.startsWith('pods-589-')) return scenarioSeed
+  const match=/^pods-589-xeb0104-(982[2-4])-[ap]$/.exec(id)
+  assert(match,'Unregistered station pod match')
+  return Number(match[1])
+}
+
 export const fieldPins = {
   flat: 'c24808dd66bcfa4acd2e995470c341a4b8bb09722afc1bd3c97f2d40f2be2441',
   slope: '1cdab3cce4509fb75dd2888428b48f306d3c3a9c05973904c4535e9e46459ef0',
@@ -63,7 +76,7 @@ export function terrain(variant) {
   return data
 }
 
-function render(repo) {
+function render(repo, seed) {
   const reference = join(repo, 'spec/reference/fixtures')
   const settings = JSON.parse(readFileSync(join(reference, 'T01/settings.json'), 'utf8'))
   assert.equal(settings.revision, 3840)
@@ -97,7 +110,7 @@ function render(repo) {
     reclaim:[0,0], norushradius:36, Configurations:{standard:{teams:[{name:'FFA',armies}],customprops:{}}},
   }
   return {
-    'match.lua': 'MatchSeed='+scenarioSeed+'\nMatchConfig='+encode(match)+'\n',
+    'match.lua': 'MatchSeed='+seed+'\nMatchConfig='+encode(match)+'\n',
     [stem+'_scenario.lua']: 'version=3\nScenarioInfo='+encode(scenario)+'\n',
     [stem+'_save.lua']: 'Scenario={MasterChain={_MASTERCHAIN_={Markers={'+markers.join(',')+
       '}}},Armies={'+records.join(',')+'},Areas={},Chains={},Props={},Orders={},Platoons={},'+
@@ -105,24 +118,26 @@ function render(repo) {
   }
 }
 
-export function actorLab(repo, variant) {
+export function actorLab(repo, variant, id) {
+  const seed = matchSeed(id)
+  if (seed !== scenarioSeed) assert.equal(variant, 'flat')
   const trials = readFileSync(join(repo,'spec/reference/fixtures/T113/inputs.tsv'),'utf8')
     .trimEnd().split(/\r?\n/).map(line => line.split('\t'))
   const row = trials.find(r => r[0] === '40-urs0201-air-auto-34')
   assert(row)
   const trial = Object.fromEntries(trials[0].map((k,i) => [k,row[i]]))
   assert.equal(fieldPins.flat, trial.field)
-  const data = {...render(repo), [stem+'.scmap']:terrain(variant)}
+  const data = {...render(repo,seed), [stem+'.scmap']:terrain(variant)}
   const files = {
-    'match.lua':trial.match, [stem+'.scmap']:fieldPins[variant],
+    'match.lua':podMatches.get(seed) ?? trial.match, [stem+'.scmap']:fieldPins[variant],
     [stem+'_scenario.lua']:trial.scenario, [stem+'_save.lua']:trial.save,
   }
   for (const [name, digest] of Object.entries(files)) assert.equal(hash('sha256',data[name]), digest, name)
   return {trial:trial.trial, data, files}
 }
 
-export function writeLab(repo, dir, variant) {
-  const lab = actorLab(repo, variant)
+export function writeLab(repo, dir, variant, id) {
+  const lab = actorLab(repo, variant, id)
   mkdirSync(join(dir, 'mount/maps/actor_lab.v0001'), {recursive:true})
   for (const [name,bytes] of Object.entries(lab.data)) writeFileSync(join(dir,name),bytes,{flag:'wx'})
   return lab.files

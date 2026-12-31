@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { matchSeed } from './actor-lab.mjs'
 import { table } from './tables.mjs'
 
 const spec=path=>table(new URL('../../spec/'+path+'.tsv',import.meta.url))
@@ -39,7 +40,11 @@ function route(id,sockets=[]){
 const pair=owner=>[false,true].map(probe=>({
   id:'pods-419-'+owner.replaceAll('_','-')+'-'+(probe?'p':'a'),kind:'pods',field:'flat',owner,probe
 }))
+const seeded=seeds=>seeds.flatMap(seed=>pair('xeb0104').map(job=>({
+  ...job,id:'pods-589-xeb0104-'+seed+'-'+(job.probe?'p':'a'),loss:true,bands:true,matchSeed:seed
+})))
 export const podFamilies={
+  podSeeds:seeded([9822,9823,9824]),
   podPilot:['uel0301_engineer','xeb0104'].flatMap(pair),
   podOwners:['uel0001','xeb0204'].flatMap(pair),
   podAirborne:pair('xeb0104').map(j=>({...j,id:j.id.replace('419-','576-'),loss:true,bands:true,repeat:true,airborne:true})),
@@ -48,7 +53,12 @@ export const podFamilies={
   podReplacement:pair('xeb0104').map(j=>({...j,id:j.id.replace('0104-','0104-replace-'),loss:true}))
 }
 
-export function pods({field,owner,probe,loss=false,bands=false,repeat=false,airborne=false}){
+export function pods(options){
+  const {id,field,owner,probe,loss=false,bands=false,repeat=false,airborne=false}=options
+  if (id?.startsWith('pods-589-') || options.matchSeed!==undefined){
+    assert.equal(options.matchSeed,matchSeed(id))
+    assert.deepEqual(options,seeded([options.matchSeed])[+probe])
+  }
   assert.equal(field,'flat')
   assert.equal(typeof probe,'boolean')
   assert.equal(typeof loss,'boolean')
@@ -79,6 +89,7 @@ export function pods({field,owner,probe,loss=false,bands=false,repeat=false,airb
       if(airborne)plan.third=632
     } else Object.assign(plan,{hit:110,damage:100,cap:900})
   }
+  if (options.matchSeed!==undefined)plan.matchSeed=options.matchSeed
   return {plan,script:scenario(plan)}
 }
 

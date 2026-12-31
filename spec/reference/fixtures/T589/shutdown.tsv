@@ -1,0 +1,7 @@
+id	tailStates	tailChecks	tailViews	tailEntries	armyTeamResult	stoppedBy	readerVerdict
+pods-589-xeb0104-9822-a	12	0	15	191	1/2/-,2/3/-	--stop-beat	reference-clean
+pods-589-xeb0104-9822-p	14	0	16	205	1/2/-,2/3/-	--stop-beat	reference-clean
+pods-589-xeb0104-9823-a	13	0	15	192	1/2/-,2/3/-	--stop-beat	reference-clean
+pods-589-xeb0104-9823-p	12	0	14	179	1/2/-,2/3/-	--stop-beat	reference-clean
+pods-589-xeb0104-9824-a	13	0	17	199	1/2/-,2/3/-	--stop-beat	reference-clean
+pods-589-xeb0104-9824-p	14	0	17	200	1/2/-,2/3/-	--stop-beat	reference-clean
