@@ -5,7 +5,7 @@ function requireTable(value, offset) {
   if (!value || typeof value !== 'object') fail('TABLE', offset, 'expected SCR table')
 }
 
-const faf3840Fixes = [
+export const faf3840Fixes = [
   'AimLeadOncePerTick', 'TargetPointCollisionCentre', 'ProjectileImpactBelowZero',
   'RefuelUndockAboveMaxHealth', 'ShieldRepair',
 ].join(',')

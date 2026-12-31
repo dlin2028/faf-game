@@ -2,6 +2,8 @@ import { win32 } from 'node:path'
 import { requireFact, sha256 } from '../files.mjs'
 import { readReplay } from '../replay.mjs'
 import { isNativeRoster } from './header.mjs'
+import { generatedField } from '../neroxis-field.mjs'
+import { syrtisInputs, syrtisRoster } from './syrtis.mjs'
 
 const approved = [
   ['fba9e657ec7fce9dea6090e2c0d5abfc583d66950f7cc65c2dc1132f5e619c8e', 'sim-32', 'Historical'],
@@ -264,8 +266,8 @@ const approved = [
   ['ed66a2bc03e1a7e8365b137f6954c5e20d372ab70d6336677667dfd5c83ef362', 'sim-118', 'Native negotiation'],
   ['5f7357e5407501a2ffa253bdb0f5be4adc63d9a4f5c036eec0d2c69fd1f26854', 'sim-108', 'Player']
 ]
-const producers = new Set(['local','skirmish','lan','native-peer'])
-export const usage = 'Usage  node tools/compare-replay.mjs local|skirmish|lan|native-peer GAME.scfareplay FIRST SECOND NEW_FOLDER'
+const producers = new Set(['local','skirmish','lan','native-peer','syrtis-peer'])
+export const usage = 'Usage  node tools/compare-replay.mjs local|skirmish|lan|native-peer|syrtis-peer GAME.scfareplay FIRST SECOND NEW_FOLDER'
 
 export function edition(manifest) {
   const entry = approved.find(([hash])=>hash===manifest)
@@ -307,6 +309,16 @@ export function resolvePaths(args, tools, cwd, drives) {
 export function fieldIdentity(manifest, header) {
   const {terrain,scenario,armies} = header
   const field = manifest.scenarios.find(s=>s.scenarioFile === scenario.Options.ScenarioFile)
+  const generated = generatedField(terrain)
+  if (generated) {
+    requireFact(field && field.id === generated.id && field.slots === generated.slots &&
+      field.title === generated.title && field.scenarioFile === generated.scenarioFile &&
+      manifest.scenarios.filter(s => s.id === field.id || s.scenarioFile === field.scenarioFile).length === 1,
+    'Wrong generated scenario or capacity')
+    const players = syrtisRoster(header, armies[0]?.setup.Human ? 'syrtis-peer' : 'local')
+    const starts = players.map(number => armies[number - 1].setup.StartSpot)
+    return { id: field.id, slots: field.slots, starts, files: syrtisInputs(manifest, generated) }
+  }
   requireFact(field && field.title === scenario.name,'Scenario is not installed')
   const stem = field.scenarioFile.slice(0,-'_scenario.lua'.length)
   const paths = [stem+'.scmap',field.scenarioFile,stem+'_save.lua',stem+'_script.lua']
@@ -332,13 +344,21 @@ export function recordingIdentity(decoded, data) {
   requireFact(producers.has(producer) && container.encoding==='raw' && !issues.length &&
     stream.size===file.bytes && stream.sha256===file.sha256,'Changed or unsupported recording')
   const validSources = producer==='native-peer' ? isNativeRoster(armies.length,sources.length) : [1,2].includes(sources.length)
-  requireFact(version===3840 && !Object.keys(mods ?? {}).length && armies.length>=2 && armies.length<=8 &&
-    armies.every((a,i)=>a.id===i) && validSources, 'Expected a FAF 3840 recording with two to eight armies')
+  const players = syrtisRoster(header, producer)
+  requireFact(version===3840 && !Object.keys(mods ?? {}).length && armies.length>=2 &&
+    (players || armies.length<=8) && armies.every((a,i)=>a.id===i) && validSources,
+  'Expected a supported FAF 3840 recording and roster')
+  if (players && producer === 'local') {
+    requireFact(records[0]?.name === 'SetCommandSource' && records[0].source === 0 &&
+      records.slice(1).every(r => r.name === 'Advance' || r.name === 'VerifyChecksum') &&
+      closure.finalAdvance, 'Unexpected generated AI command')
+  }
   requireFact(records.length===stream.commands && records.at(-1)?.offset + records.at(-1)?.size === data.length &&
     (closure.finalAdvance || closure.endGame), 'Incomplete commands')
   requireFact(stream.delta>0 && stream.advances[1]===stream.delta && Object.keys(stream.advances).length===1,
     'Expected unit advances')
   return {producer,file,version,terrain,seed,sources:sources.length,armies:armies.length,
+    ...(players ? { playerArmies: players } : {}),
     header:identity(data.subarray(0,stream.header)),commands:identity(data.subarray(stream.header)),
     records:records.length,advances:stream.delta,orders:orders.length,closure:closure.endGame?'EndGame':'Advance'}
 }

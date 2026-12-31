@@ -34,7 +34,8 @@ export function command({root,replay,role,output}, windows) {
   return {cwd,exe,env,args}
 }
 
-export function checkMounts(game, root, local) {
+export function checkMounts(game, root, local, producer) {
+  const origin = producer === 'syrtis-peer' ? 'game version' : "the launch's record"
   const lines = game.split(/\r?\n/)
   const packages = inputList().filter(file=>file.source==='faf').map(file=>file.path)
   const expected = [...packages,'content'].map(path=>
@@ -44,7 +45,7 @@ export function checkMounts(game, root, local) {
   requireFact(equal(lines.filter(line=>line.includes('AddSearchPath:')),expected),'Unexpected replay mounts')
   for (const [prefix,exact] of [
     ['info: Engine build:', 'info: Engine build: 3478e16 x64 Release (master, 2026.12.004-522-g3478e16)'],
-    ['info: FAF game version ', "info: FAF game version 3840 (replay), sim fixes 0x1F (the launch's record)"],
+    ['info: FAF game version ', 'info: FAF game version 3840 (replay), sim fixes 0x1F (' + origin + ')'],
     ['debug: Lua sim environment initialized', 'debug: Lua sim environment initialized with game version 3840, '+
       'game type FAF and at commit hash d0f37b8a19aa1e6986edbe009a43652a25b37ab6']
   ]) requireFact(equal(lines.filter(line=>line.startsWith(prefix)),[exact]),'Incorrect '+prefix)
@@ -108,7 +109,7 @@ export async function collect(side, manifest, input) {
   })))
   const game = attempt(side,()=>text('game.log')) ?? ''
   const stdout = attempt(side,()=>text('stdout.txt')) ?? ''
-  side.mounts = attempt(side,()=>checkMounts(game,root,env.LOCALAPPDATA))
+  side.mounts = attempt(side,()=>checkMounts(game,root,env.LOCALAPPDATA,recording.producer))
   side.warnings = attempt(side,()=>notices(game))
   attempt(side,()=>checkDiagnostics(stdout,text('stderr.txt')))
   side.native = attempt(side,()=>nativeSummary(stdout,side.process.exit,recording.armies,recording.advances))
@@ -122,7 +123,7 @@ export async function collect(side, manifest, input) {
   if (end===null) side.issues.push('No verified end')
   side.reports = coverage(reports,recording.sources,end ?? beats-3,side.checks?.values ?? [],end===null)
   try {
-    const armies = input.header.armies.map(a=>a.id+1)
+    const armies = recording.playerArmies ?? input.header.armies.map(a=>a.id+1)
     side.results = await readReplayResults(path('sync.bin'),path('lanes.csv'),{armies,readerBeats:beats,end})
     requireFact(side.results.totalDesyncs===desyncs,'Desync lanes disagree with native summary')
     if (side.results.missing.length) side.issues.push('Missing final result for armies '+side.results.missing.join(', '))

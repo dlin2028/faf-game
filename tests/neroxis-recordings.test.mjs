@@ -1,0 +1,134 @@
+import assert from 'node:assert/strict'
+import { test } from 'node:test'
+import { zstdCompressSync } from 'node:zlib'
+import { sevenFields, plateau, sixteen } from '../tools/neroxis-field.mjs'
+import { fieldRecipe } from '../tools/neroxis.mjs'
+import { fieldIdentity, readRecording } from '../tools/replay/selection.mjs'
+import { blob, callback, concat, frame, int, z } from './helpers/encode.mjs'
+
+const fixes = 'AimLeadOncePerTick,TargetPointCollisionCentre,ProjectileImpactBelowZero,RefuelUndockAboveMaxHealth,ShieldRepair'
+const select = id => frame(1, Buffer.of(id))
+const advance = frame(0, int(1))
+const destruct = callback('ToggleSelfDestruct', { owner: 1, noDelay: false }, [0])
+const note = callback('ModeratorEvent', { From: 2, Message: 'test' })
+
+function input(field = plateau, peer = false, count = peer ? 2 : field.slots) {
+  const stem = field.scenarioFile.slice(0, -'_scenario.lua'.length)
+  const Options = { ScenarioFile: field.scenarioFile, Timeouts: '3' }
+  if (!peer) Options.ScfaSimFixes = fixes
+  const scenario = { name: field.id, map: stem + '.scmap', save: stem + '_save.lua', script: stem + '_script.lua', Options }
+  const sources = peer ? [['Left', 3], ['Right', 3]] : [['server', -1]]
+  const seats = Array.from({length: count}, (_, i) => ({
+    controllers: peer ? [i] : [],
+    setup: {
+      ArmyName: 'ARMY_' + (i + 1), Civilian: false, Human: peer, StartSpot: i + 1,
+      Faction: i % 4 + 1, Team: i % 2 + 2, PlayerColor: i + 1, ArmyColor: i + 1,
+      ...(peer ? { PlayerName: sources[i][0], OwnerID: String(101 + i) } :
+        { PlayerName: 'Test' + (i + 1), Ready: true, AIPersonality: 'easy' }),
+    },
+  }))
+  for (const ArmyName of ['ARMY_17', 'NEUTRAL_CIVILIAN']) seats.push({
+    controllers: [],
+    setup: { ArmyName, PlayerName: 'civilian', Human: false, Civilian: true, PlayerColor: 1,
+      ArmyColor: 1, StartSpot: 1, Team: 1, Ready: false, Faction: 5, AIPersonality: '' },
+  })
+  return { scenario, sources, seats, actions: peer ? [select(0), destruct, select(1), note] : [select(0)] }
+}
+
+function raw({ scenario, sources, seats, actions }) {
+  return concat(
+    z('Supreme Commander v1.50.3840'), z('\r\n'), z('Replay v1.9\r\n' + scenario.map), z('\r\n\x1a'),
+    blob({}), blob(scenario), Buffer.of(sources.length),
+    ...sources.flatMap(([name, timeout]) => [z(name), int(timeout)]),
+    Buffer.of(0, seats.length),
+    ...seats.flatMap(s => [blob(s.setup), Buffer.of(...s.controllers, 255)]),
+    int(4165), ...actions, advance,
+  )
+}
+
+function catalog(field) {
+  const files = fieldRecipe(field.id).files.map(row => ({
+    ...row, path: 'content/maps/' + field.id + '/' + row.path,
+  }))
+  return { scenarios: [{ ...field }], files }
+}
+
+test('T603 admits all registered capacities with two additional native rows and seven inputs', () => {
+  for (const field of sevenFields) {
+    for (const count of [2, field.slots - 1, field.slots]) {
+      const data = raw(input(field, false, count))
+      const { recording, header } = readRecording(data, 'local')
+      assert.equal(recording.armies, count + 2)
+      const expected = Array.from({length: count}, (_, i) => i + 1)
+      assert.deepEqual(recording.playerArmies, expected)
+      const manifest = catalog(field)
+      const result = fieldIdentity(manifest, header)
+      assert.deepEqual(result.starts, expected)
+      assert.deepEqual(result.files, manifest.files)
+      assert.equal(result.files.length, 7)
+    }
+  }
+})
+
+test('T603 checks identities and bytes for every field input including the preview and paint files', () => {
+  const { header } = readRecording(raw(input(sixteen)), 'local')
+  for (const change of [
+    m => m.scenarios[0].slots--, m => m.scenarios[0].id = plateau.id,
+    m => m.scenarios[0].scenarioFile = plateau.scenarioFile, m => m.scenarios[0].title = sixteen.id,
+    m => m.scenarios.push(m.scenarios[0]), m => m.files.pop(), m => m.files.push(m.files[0]),
+    m => m.files[2] = m.files[1], m => m.files[4].path = m.files[4].path.toUpperCase(),
+    ...Array.from({length: 7}, (_, i) => m => m.files[i].sha256 = '0'.repeat(64)),
+    ...Array.from({length: 7}, (_, i) => m => m.files[i].bytes++),
+  ]) {
+    const m = catalog(sixteen)
+    change(m)
+    assert.throws(() => fieldIdentity(m, header))
+  }
+})
+
+test('T603 rejects malformed AI sources, player starts, fields and nonplayers', () => {
+  for (const change of [
+    t => t.scenario.name = sixteen.title, t => t.scenario.map = t.scenario.map.toUpperCase(),
+    t => t.scenario.save = t.scenario.script, t => t.scenario.Options.ScenarioFile = plateau.scenarioFile,
+    t => delete t.scenario.Options.ScfaSimFixes, t => t.sources[0][0] = 'other',
+    t => t.sources[0][1] = 0, t => t.actions.push(select(0)),
+    t => t.seats[15].setup.StartSpot = 17, t => t.seats[1].setup.StartSpot = 1,
+    t => t.seats[3].controllers.push(0), t => t.seats[2].setup.AIPersonality = 'unknown',
+    t => t.seats[4].setup.Civilian = true, t => t.seats[7].setup.PlayerColor = 0,
+    t => t.seats[8].setup.Team = 10, t => t.seats.at(-2).controllers.push(0),
+    t => t.seats.pop(), t => t.seats.push(t.seats.at(-1)), t => t.seats.at(-1).setup.ArmyName = 'ARMY_17',
+    t => t.seats.at(-1).setup.Civilian = false, t => t.seats.at(-2).setup.Ready = true,
+    t => t.seats.at(-2).setup.OwnerID = '500',
+  ]) {
+    const t = input(sixteen)
+    change(t)
+    assert.throws(() => readRecording(raw(t), 'local'))
+  }
+})
+
+test('T603 keeps the controlled two-human profile separate and checks ownership of the selected commander', () => {
+  const pair = () => input(plateau, true)
+  const bytes = raw(pair())
+  const result = readRecording(bytes, 'syrtis-peer')
+  assert.deepEqual(result.recording.playerArmies, [1, 2])
+  assert.equal(result.recording.armies, 4)
+  assert.deepEqual(fieldIdentity(catalog(plateau), result.header).starts, [1, 2])
+  assert.throws(() => readRecording(zstdCompressSync(bytes), 'syrtis-peer'))
+  for (const mode of ['native-peer', 'local', 'lan', 'skirmish']) assert.throws(() => readRecording(bytes, mode))
+  for (const change of [
+    t => t.scenario.Options.ScfaSimFixes = fixes, t => t.sources[0][1] = 1,
+    t => t.seats[1].controllers = [0], t => t.seats[1].setup.OwnerID = '101',
+    t => t.seats[1].setup.PlayerName = 'Other', t => t.seats[0].setup.Human = false,
+    t => t.seats[2].controllers.push(1), t => t.actions[0] = select(1),
+    t => t.actions[1] = callback('ToggleSelfDestruct', {owner: 1, noDelay: false}),
+    t => t.actions[1] = callback('ToggleSelfDestruct', {owner: 2, noDelay: false}, [0]),
+    t => t.actions[1] = callback('ToggleSelfDestruct', {owner: 1, noDelay: false}, [1]),
+    t => t.actions[1] = callback('ToggleSelfDestruct', {owner: 1, noDelay: true}, [0]),
+    t => t.actions[3] = callback('ModeratorEvent', {From: 1, Message: 'wrong source'}),
+    t => t.actions[3] = callback('Unknown', {From: 2, Message: 'unknown'}),
+  ]) {
+    const t = pair()
+    change(t)
+    assert.throws(() => readRecording(raw(t), 'syrtis-peer'))
+  }
+})

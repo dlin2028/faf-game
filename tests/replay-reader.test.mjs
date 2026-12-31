@@ -42,6 +42,13 @@ test('rejects reordered or foreign mounts, incorrect engine, game and fixes', ()
   ]
   const verify=lines=>checkMounts(lines.join('\r\n'),root,local)
   assert.equal(verify(log).length,11)
+  const controlled = lines => checkMounts(lines.join('\r\n'), root, local, 'syrtis-peer')
+  const recorded = log.map(line => line.replace("the launch's record", 'game version'))
+  assert.equal(controlled(recorded).length, 11)
+  assert.throws(() => verify(recorded))
+  assert.throws(() => controlled(log))
+  assert.throws(() => controlled(recorded.concat(recorded.at(-2))))
+  assert.throws(() => controlled(recorded.map(line => line.replace('0x1F', '0x1E'))))
   for (const wrong of [log.toSpliced(2,1),log.concat(log[1]),log.with(3,log[4]).with(4,log[3]),log.concat(log.at(-1))]) {
     assert.throws(()=>verify(wrong))
   }

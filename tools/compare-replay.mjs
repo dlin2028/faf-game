@@ -14,6 +14,7 @@ import { compareReadings } from './replay/comparison.mjs'
 import { collect, command, folders } from './replay/reader.mjs'
 import { edition, fieldIdentity, readRecording, resolvePaths, usage } from './replay/selection.mjs'
 import { project } from './runtime.mjs'
+import { syrtisProvider } from './neroxis-field.mjs'
 
 const save = (path,data)=>writeFileSync(path,JSON.stringify(data,null,2)+'\n',{flag:'wx'})
 const bin = 'headless_x64.exe'
@@ -79,6 +80,11 @@ function checkInstall(root, hash) {
 }
 
 export function readerEdition(hash) {
+  const field = syrtisProvider(hash)
+  if (field) {
+    const build = field.revision.slice('reproduction-'.length, -'-syrtis'.length)
+    return { build, launcher: hash === field.pins.player ? 'Neroxis Player' : 'Neroxis Independent' }
+  }
   for (const build of ['sim-107','sim-108']) {
     if (hash === arsenicProfile(build).pins.independent) return {build,launcher:'Independent'}
   }

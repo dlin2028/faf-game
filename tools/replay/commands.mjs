@@ -119,14 +119,16 @@ function readRecord(r, source, priorAdvances) {
 }
 
 function observedCallback({ source, callback, args, entities }, producer) {
-  if (producer !== 'lan' && producer !== 'native-peer' && producer !== 'skirmish') return false
+  if (!['lan', 'native-peer', 'skirmish', 'syrtis-peer'].includes(producer)) return false
   if (producer === 'skirmish' && source !== 0) return false
   if (!args || typeof args !== 'object' || Object.keys(args).length !== 2) return false
   const guest = source === 1 || (producer === 'native-peer' && source === 2)
   switch (callback) {
     case 'ToggleSelfDestruct':
       if (args.noDelay !== false || entities.length !== 1) return false
-      if (producer === 'skirmish') return args.owner === 1 && entities[0] === 0
+      if (producer === 'skirmish' || producer === 'syrtis-peer') {
+        return source === 0 && args.owner === 1 && entities[0] === 0
+      }
       return guest && args.owner === source + 1 && entities[0] === source * 1048576
     case 'ModeratorEvent':
       return (source === 0 || guest) && args.From === source + 1 &&

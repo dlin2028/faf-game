@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import { Reader, ReplayError, fail, maxFile, sha256, unwrap } from './replay/binary.mjs'
 import { readHeader } from './replay/header.mjs'
 import { readCommands } from './replay/commands.mjs'
+import { syrtisRoster } from './replay/syrtis.mjs'
 
 export { ReplayError, scrKeys } from './replay/binary.mjs'
 
@@ -23,7 +24,7 @@ function compare(expected, header, stream, container) {
   }
 }
 
-const producerFlags = ['--peer', '--native-peer', '--lan', '--skirmish']
+const producerFlags = ['--peer', '--native-peer', '--lan', '--skirmish', '--syrtis-peer']
 const producers = new Set(['local', ...producerFlags.map(flag => flag.slice(2))])
 
 export function readReplay(buffer, {
@@ -43,11 +44,26 @@ export function readReplay(buffer, {
   }
 
   const r = new Reader(raw)
-  const header = readHeader(r, producer, unsupported)
+  const controlled = producer === 'syrtis-peer'
+  const header = readHeader(r, controlled ? 'peer' : producer, unsupported)
+  if (controlled) {
+    if (container.encoding !== 'raw') unsupported(0, 'expected raw controlled peer recording')
+    try {
+      syrtisRoster(header, producer)
+    } catch (error) {
+      unsupported(header.offsets.scenario, error.message)
+    }
+  }
   if (producer === 'native-peer' && container.encoding !== 'raw') unsupported(0, 'expected raw native peer recording')
   if (producer === 'lan' && container.encoding !== 'raw') unsupported(0, 'expected raw LAN recording')
   if (producer === 'skirmish' && container.encoding !== 'raw') unsupported(0, 'expected raw skirmish recording')
   const { summary, ...commands } = readCommands(r, header, { profile, producer, blueprints }, unsupported)
+  if (controlled) {
+    const allowed = new Set(['SetCommandSource', 'VerifyChecksum', 'Resume', 'ProcessInfoPair', 'Advance', 'LuaSimCallback'])
+    const other = commands.records.find(r => !allowed.has(r.name))
+    if (other) unsupported(other.offset, 'unexpected controlled peer command')
+    if (!commands.closure.finalAdvance) unsupported(commands.closure.lastOffset, 'expected final controlled Advance')
+  }
   if (producer === 'native-peer' && !commands.closure.finalAdvance) {
     unsupported(commands.closure.lastOffset, 'expected final Advance for native peer')
   }

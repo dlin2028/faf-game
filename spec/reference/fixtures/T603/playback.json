@@ -1,0 +1,679 @@
+[
+  {
+    "tag": "host",
+    "receipt": "24c3428301283f330bddf0599f2cf3bde13d9db6d3299a8e20d7b479dd2b2487",
+    "recording": {
+      "producer": "syrtis-peer",
+      "file": {
+        "bytes": 13527,
+        "sha256": "a2e833f0f69c72debb7745d501978b3d080df5c802a801c6bfd0a5a8ee58666a"
+      },
+      "version": 3840,
+      "terrain": "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap",
+      "seed": 23010780,
+      "sources": 2,
+      "armies": 4,
+      "playerArmies": [
+        1,
+        2
+      ],
+      "header": {
+        "bytes": 3195,
+        "sha256": "4e7a85f3d069c3b56891812e832c97ea48d0831b6b4859008a4064e4c19227dd"
+      },
+      "commands": {
+        "bytes": 10332,
+        "sha256": "a97c0305fa1c6e8e99da43c8b073c57a0afd31c29e320a36694adf1076394da6"
+      },
+      "records": 856,
+      "advances": 276,
+      "orders": 0,
+      "closure": "Advance"
+    },
+    "readers": [
+      {
+        "build": "sim-118",
+        "launcher": "Neroxis Player",
+        "manifest": "c7b765341afce885d6e55a3e6003cb7813ebe8d31894d883402c14254c1ee2b1",
+        "registrations": 5334
+      },
+      {
+        "build": "sim-118",
+        "launcher": "Neroxis Independent",
+        "manifest": "ec32011295a557afad488ed56ad129f01c36b99212d58fe2d18c95b9b9f99c6a",
+        "registrations": 5334
+      }
+    ],
+    "fixes": "0x1F",
+    "reason": "game version",
+    "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+    "files": [
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/env/decals/map_normal.dds",
+        "bytes": 495744,
+        "sha256": "2f5f8d1d4dfa0f1c9c03cfb963b96f07474575eb8e4cbceae0ae5b9005b8a9f6"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/env/decals/map_shadows.dds",
+        "bytes": 495744,
+        "sha256": "486753298e7cf172f73c1baf2d838009b5093130b48f4f27665dc000aeb2fba1"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap",
+        "bytes": 14410721,
+        "sha256": "c8bd77137fe135ed10c8d63239ec774f904a8be37e2ae71109302685fbf6eae4"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_preview.png",
+        "bytes": 65531,
+        "sha256": "19d330fc4302fe959cbdfb30afc5ca738f5e83e3aafdf6f17ddb818d319bbcb1"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua",
+        "bytes": 40331,
+        "sha256": "d4eaefa43435cde6754d5d9fc6c84aef196d835f5fb5b5c8b2dfdc20c8e14eda"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_scenario.lua",
+        "bytes": 1733,
+        "sha256": "a5b2fdcc836073de56ad299c0dca5ebdf871ebc2cb9a7b1ae397177f315614ad"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua",
+        "bytes": 263,
+        "sha256": "8496b599179f7e16be0a40b9b7e708fe6b6cab5f752157d1eafbcfa4374126ec"
+      }
+    ],
+    "outputs": {
+      "state.txt": {
+        "bytes": 5830,
+        "sha256": "526496fcbf480d669ecb3f848ef2af333c3863bfe9f19e7066e50a05f2aaaa3c"
+      },
+      "checks.txt": {
+        "bytes": 225,
+        "sha256": "bc5af89a0e23067672985afc9f63f496fcc58e9832dcfeaac360c5184ac2fe4d"
+      },
+      "sync.bin": {
+        "bytes": 160584,
+        "sha256": "d8c5942eb992927d5bc23ac8843f04ff3e4493543f0209079aa5e98eed5569e0"
+      },
+      "lanes.csv": {
+        "bytes": 18490,
+        "sha256": "7ed04d8515c95ecedae39b693f97bf0d736e0d95853dca88764898a1d87bd7ac"
+      },
+      "blueprint.txt": {
+        "bytes": 233415,
+        "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      }
+    },
+    "native": {
+      "end": 267,
+      "beats": 270,
+      "digests": 6,
+      "desyncs": 0,
+      "mismatches": 0
+    },
+    "reports": {
+      "bounded": false,
+      "through": 267,
+      "same": 6,
+      "later": 6,
+      "invalid": 0,
+      "unordered": 0,
+      "extra": 0,
+      "different": 0,
+      "unknown": 0,
+      "covered": 12,
+      "missing": [],
+      "firstFailure": null,
+      "firstUnverified": null,
+      "failed": false,
+      "complete": true
+    },
+    "reportRows": "262ed2d0db0b0dcd7312eb3e1baad75cb7ce58c40443ae7dd5e19d544af4da73",
+    "results": {
+      "lastBeat": 267,
+      "readerBeats": 270,
+      "frames": 270,
+      "syncBytes": 158424,
+      "players": [
+        {
+          "army": 1,
+          "result": "defeat -10",
+          "beat": 185
+        },
+        {
+          "army": 2,
+          "result": "victory 10",
+          "beat": 237
+        }
+      ],
+      "events": [
+        {
+          "army": 1,
+          "result": "defeat -10",
+          "beat": 185
+        },
+        {
+          "army": 2,
+          "result": "victory 10",
+          "beat": 237
+        }
+      ],
+      "missing": [],
+      "desyncs": [],
+      "totalDesyncs": 0
+    },
+    "warnings": {
+      "otherWarning": 6,
+      "preferences": 1
+    },
+    "states": 268,
+    "checks": 6,
+    "tail": 2
+  },
+  {
+    "tag": "guest",
+    "receipt": "78a40607292f14196454e6fda53f8f7409985187127619da4e4ab97a8704e9e4",
+    "recording": {
+      "producer": "syrtis-peer",
+      "file": {
+        "bytes": 13527,
+        "sha256": "3dc0096f90821234cf86cf153b2e6d83be9e1aa2f3592077c1833606f9e485b5"
+      },
+      "version": 3840,
+      "terrain": "/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap",
+      "seed": 23010780,
+      "sources": 2,
+      "armies": 4,
+      "playerArmies": [
+        1,
+        2
+      ],
+      "header": {
+        "bytes": 3195,
+        "sha256": "4a69a5230d59478c2673d1d8cdf2e4c12a9143e4fe3608a68e9fd29cc2341399"
+      },
+      "commands": {
+        "bytes": 10332,
+        "sha256": "a97c0305fa1c6e8e99da43c8b073c57a0afd31c29e320a36694adf1076394da6"
+      },
+      "records": 856,
+      "advances": 276,
+      "orders": 0,
+      "closure": "Advance"
+    },
+    "readers": [
+      {
+        "build": "sim-118",
+        "launcher": "Neroxis Player",
+        "manifest": "c7b765341afce885d6e55a3e6003cb7813ebe8d31894d883402c14254c1ee2b1",
+        "registrations": 5334
+      },
+      {
+        "build": "sim-118",
+        "launcher": "Neroxis Independent",
+        "manifest": "ec32011295a557afad488ed56ad129f01c36b99212d58fe2d18c95b9b9f99c6a",
+        "registrations": 5334
+      }
+    ],
+    "fixes": "0x1F",
+    "reason": "game version",
+    "field": "neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz",
+    "files": [
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/env/decals/map_normal.dds",
+        "bytes": 495744,
+        "sha256": "2f5f8d1d4dfa0f1c9c03cfb963b96f07474575eb8e4cbceae0ae5b9005b8a9f6"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/env/decals/map_shadows.dds",
+        "bytes": 495744,
+        "sha256": "486753298e7cf172f73c1baf2d838009b5093130b48f4f27665dc000aeb2fba1"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz.scmap",
+        "bytes": 14410721,
+        "sha256": "c8bd77137fe135ed10c8d63239ec774f904a8be37e2ae71109302685fbf6eae4"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_preview.png",
+        "bytes": 65531,
+        "sha256": "19d330fc4302fe959cbdfb30afc5ca738f5e83e3aafdf6f17ddb818d319bbcb1"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_save.lua",
+        "bytes": 40331,
+        "sha256": "d4eaefa43435cde6754d5d9fc6c84aef196d835f5fb5b5c8b2dfdc20c8e14eda"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_scenario.lua",
+        "bytes": 1733,
+        "sha256": "a5b2fdcc836073de56ad299c0dca5ebdf871ebc2cb9a7b1ae397177f315614ad"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz_script.lua",
+        "bytes": 263,
+        "sha256": "8496b599179f7e16be0a40b9b7e708fe6b6cab5f752157d1eafbcfa4374126ec"
+      }
+    ],
+    "outputs": {
+      "state.txt": {
+        "bytes": 5830,
+        "sha256": "526496fcbf480d669ecb3f848ef2af333c3863bfe9f19e7066e50a05f2aaaa3c"
+      },
+      "checks.txt": {
+        "bytes": 225,
+        "sha256": "bc5af89a0e23067672985afc9f63f496fcc58e9832dcfeaac360c5184ac2fe4d"
+      },
+      "sync.bin": {
+        "bytes": 160584,
+        "sha256": "d8c5942eb992927d5bc23ac8843f04ff3e4493543f0209079aa5e98eed5569e0"
+      },
+      "lanes.csv": {
+        "bytes": 18490,
+        "sha256": "7ed04d8515c95ecedae39b693f97bf0d736e0d95853dca88764898a1d87bd7ac"
+      },
+      "blueprint.txt": {
+        "bytes": 233415,
+        "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      }
+    },
+    "native": {
+      "end": 267,
+      "beats": 270,
+      "digests": 6,
+      "desyncs": 0,
+      "mismatches": 0
+    },
+    "reports": {
+      "bounded": false,
+      "through": 267,
+      "same": 6,
+      "later": 6,
+      "invalid": 0,
+      "unordered": 0,
+      "extra": 0,
+      "different": 0,
+      "unknown": 0,
+      "covered": 12,
+      "missing": [],
+      "firstFailure": null,
+      "firstUnverified": null,
+      "failed": false,
+      "complete": true
+    },
+    "reportRows": "262ed2d0db0b0dcd7312eb3e1baad75cb7ce58c40443ae7dd5e19d544af4da73",
+    "results": {
+      "lastBeat": 267,
+      "readerBeats": 270,
+      "frames": 270,
+      "syncBytes": 158424,
+      "players": [
+        {
+          "army": 1,
+          "result": "defeat -10",
+          "beat": 185
+        },
+        {
+          "army": 2,
+          "result": "victory 10",
+          "beat": 237
+        }
+      ],
+      "events": [
+        {
+          "army": 1,
+          "result": "defeat -10",
+          "beat": 185
+        },
+        {
+          "army": 2,
+          "result": "victory 10",
+          "beat": 237
+        }
+      ],
+      "missing": [],
+      "desyncs": [],
+      "totalDesyncs": 0
+    },
+    "warnings": {
+      "otherWarning": 6,
+      "preferences": 1
+    },
+    "states": 268,
+    "checks": 6,
+    "tail": 2
+  },
+  {
+    "tag": "sixteen",
+    "receipt": "fc99f045381b56f1a5cfc2ad9eff4c016392dbf1297d5acdebf9c70ce81be6a6",
+    "recording": {
+      "producer": "local",
+      "file": {
+        "bytes": 140056,
+        "sha256": "dfb4eeec9588c031bb6ad38a7f7991ac5ba37e425dac6e668024145b0c14ced8"
+      },
+      "version": 3840,
+      "terrain": "/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz.scmap",
+      "seed": 4165,
+      "sources": 1,
+      "armies": 18,
+      "playerArmies": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16
+      ],
+      "header": {
+        "bytes": 7847,
+        "sha256": "a53c6d2b80fe85eeb8062a6620593e3623c67ea17e4e4f502aadcb3cc410f388"
+      },
+      "commands": {
+        "bytes": 132209,
+        "sha256": "9c5efb9521d92111350692908392d51b0e95162a2c61392f0bb57366b401abe3"
+      },
+      "records": 18076,
+      "advances": 17720,
+      "orders": 0,
+      "closure": "Advance"
+    },
+    "readers": [
+      {
+        "build": "sim-118",
+        "launcher": "Neroxis Player",
+        "manifest": "c7b765341afce885d6e55a3e6003cb7813ebe8d31894d883402c14254c1ee2b1",
+        "registrations": 5334
+      },
+      {
+        "build": "sim-118",
+        "launcher": "Neroxis Independent",
+        "manifest": "ec32011295a557afad488ed56ad129f01c36b99212d58fe2d18c95b9b9f99c6a",
+        "registrations": 5334
+      }
+    ],
+    "fixes": "0x1F",
+    "reason": "the launch's record",
+    "field": "neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz",
+    "files": [
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/env/decals/map_normal.dds",
+        "bytes": 262272,
+        "sha256": "a5de35aab315c7de33671dde0b8dc9a7a2f272ad03d34f33599e3fb5bc1411df"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/env/decals/map_shadows.dds",
+        "bytes": 262272,
+        "sha256": "dd2b9c04fb623f2151fbbf43a0521c10130f6b10ea9540ff48ae894087434204"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz.scmap",
+        "bytes": 3870581,
+        "sha256": "888936afe13036735bc9eeabdb332e2084dcbb4dd7614aa3b5ae5174e32b44ec"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz_preview.png",
+        "bytes": 129420,
+        "sha256": "168b4c3391d77b2fe7dbd057f2d057d54395d2ec0100571fee0be058d0739f5b"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz_save.lua",
+        "bytes": 99507,
+        "sha256": "25cdba78fdffda9d8f931ceb3e513bb0157049da7b7cb5f091c325135db5c274"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz_scenario.lua",
+        "bytes": 2579,
+        "sha256": "4aa0eeaed74c2bf17accb45a9ee30964bba12ff134d47f44c1202ce6216e988d"
+      },
+      {
+        "path": "content/maps/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz/neroxis_map_generator_1.23.0_avkd35zjyaaba_caeaeaajcucqagkz_script.lua",
+        "bytes": 263,
+        "sha256": "8496b599179f7e16be0a40b9b7e708fe6b6cab5f752157d1eafbcfa4374126ec"
+      }
+    ],
+    "outputs": {
+      "state.txt": {
+        "bytes": 414218,
+        "sha256": "261a8fd68d96348be7f0824f03764340980bd287c7ada7009d0235eb7dfc5a1c"
+      },
+      "checks.txt": {
+        "bytes": 13977,
+        "sha256": "9281fe0b8bcc9fa222f71af7dcf3a7d5b6986669655808bd5fc36ff96077cc96"
+      },
+      "sync.bin": {
+        "bytes": 16172555,
+        "sha256": "5add56a65275ccfadb04b6d543b8ff3e4767d2bc0a65008c59fe687028c1580e"
+      },
+      "lanes.csv": {
+        "bytes": 1536678,
+        "sha256": "9a57e2d5a6e4fefd92c50aab3456aa9cc0193640390e05b5eb65505453c12f2d"
+      },
+      "blueprint.txt": {
+        "bytes": 233415,
+        "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+      }
+    },
+    "native": {
+      "end": 17719,
+      "beats": 17722,
+      "digests": 355,
+      "desyncs": 0,
+      "mismatches": 0
+    },
+    "reports": {
+      "bounded": false,
+      "through": 17719,
+      "same": 4,
+      "later": 351,
+      "invalid": 0,
+      "unordered": 0,
+      "extra": 0,
+      "different": 0,
+      "unknown": 0,
+      "covered": 355,
+      "missing": [],
+      "firstFailure": null,
+      "firstUnverified": null,
+      "failed": false,
+      "complete": true
+    },
+    "reportRows": "5098b78ae291398dac14456cc92c08c18250a5e222f366c5eef337554f1319db",
+    "results": {
+      "lastBeat": 17719,
+      "readerBeats": 17722,
+      "frames": 17722,
+      "syncBytes": 16030779,
+      "players": [
+        {
+          "army": 1,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 2,
+          "result": "defeat -10",
+          "beat": 11453
+        },
+        {
+          "army": 3,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 4,
+          "result": "defeat -10",
+          "beat": 17637
+        },
+        {
+          "army": 5,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 6,
+          "result": "defeat -10",
+          "beat": 17369
+        },
+        {
+          "army": 7,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 8,
+          "result": "defeat -10",
+          "beat": 16865
+        },
+        {
+          "army": 9,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 10,
+          "result": "defeat -10",
+          "beat": 14153
+        },
+        {
+          "army": 11,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 12,
+          "result": "defeat -10",
+          "beat": 16933
+        },
+        {
+          "army": 13,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 14,
+          "result": "defeat -10",
+          "beat": 16265
+        },
+        {
+          "army": 15,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 16,
+          "result": "defeat -10",
+          "beat": 14861
+        }
+      ],
+      "events": [
+        {
+          "army": 2,
+          "result": "defeat -10",
+          "beat": 11453
+        },
+        {
+          "army": 10,
+          "result": "defeat -10",
+          "beat": 14153
+        },
+        {
+          "army": 16,
+          "result": "defeat -10",
+          "beat": 14861
+        },
+        {
+          "army": 14,
+          "result": "defeat -10",
+          "beat": 16265
+        },
+        {
+          "army": 8,
+          "result": "defeat -10",
+          "beat": 16865
+        },
+        {
+          "army": 12,
+          "result": "defeat -10",
+          "beat": 16933
+        },
+        {
+          "army": 6,
+          "result": "defeat -10",
+          "beat": 17369
+        },
+        {
+          "army": 4,
+          "result": "defeat -10",
+          "beat": 17637
+        },
+        {
+          "army": 1,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 3,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 5,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 7,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 9,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 11,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 13,
+          "result": "victory 10",
+          "beat": 17689
+        },
+        {
+          "army": 15,
+          "result": "victory 10",
+          "beat": 17689
+        }
+      ],
+      "missing": [],
+      "desyncs": [],
+      "totalDesyncs": 0
+    },
+    "warnings": {
+      "otherWarning": 39,
+      "preferences": 1,
+      "discardedObject": 144,
+      "locationLookup": 8,
+      "otherFault": 4,
+      "aiFault": 1
+    },
+    "states": 17720,
+    "checks": 355,
+    "tail": 2
+  }
+]
