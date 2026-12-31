@@ -1,0 +1,5 @@
+attempt	capabilities	sidMatch	additionalRestrictions	exit	outsideAttempts	outsideAllowed	markerPassed	gameStarted	profileRemoved	grantsRemoved
+standard	0	1	0	0000000e	18	3	0	0	1	1
+lpac-managed	0	1	0	80131702	0	-	0	0	1	1
+lpac-native	0	1	0	0000000e	18	3	0	0	1	1
+lpac-two-restrictions	0	1	2	c0000142	0	-	0	0	1	1

@@ -3,14 +3,15 @@ import { lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { checkedFile, distinct, isWithin, publish, sha256 } from './files.mjs'
 import { fieldRecipe, verifyField } from './neroxis.mjs'
-import { eight, fields, plateau, six, syrtis114Pins, threeFields } from './neroxis-field.mjs'
+import { eight, fields, plateau, six, syrtis114Pins, syrtis116Pins, threeFields } from './neroxis-field.mjs'
 import { libraryLauncher } from './neroxis-launcher.mjs'
-import { base113, base114, neroxis112, plateauPlan, verifyPlayer } from './neroxis-player.mjs'
+import { base113, base114, base116, neroxis112, plateauPlan, verifyPlayer } from './neroxis-player.mjs'
 import { recheck } from './package.mjs'
 
 export const libraryPin = '8e3baac83b0e64aedc9f756eeb3385799e8c90aae09f25f0180db017abb7fd30'
 export const eightPin = 'be7a8711165843c8a822e04e493df16b6a8d3a3bc9ac46445242e39703b8cca1'
 export const neroxis114 = syrtis114Pins.player
+export const neroxis116 = syrtis116Pins.player
 const source = 'tools/neroxis-library.mjs'
 const additions = new Map([
   [six, { fixture:'T538', markers:'28c65c3dd7380f72aed4d905c3f63594926a4023d4746baf95b17cc24d3f071e',
@@ -72,6 +73,7 @@ function threeFieldPlan(base,pin) {
 
 export const eightPlan = base => threeFieldPlan(base,base113)
 export const plan114 = base => threeFieldPlan(base,base114)
+export const plan116 = base => threeFieldPlan(base,base116)
 
 function extend(manifest,updates,maps,read) {
   assert.deepEqual(manifest.scenarios.at(-1),plateau)
@@ -109,7 +111,7 @@ function independentFiles(root,manifest) {
 
 function verify(root,pin,expected) {
   const manifest = recheck(resolve(root),pin)
-  if (pin === neroxis114) independentFiles(root,manifest)
+  if (pin === neroxis114 || pin === neroxis116) independentFiles(root,manifest)
   assert.equal(manifest.scenarios.length,61 + expected.length)
   assert.deepEqual(manifest.scenarios.slice(61),expected)
   const maps = expected.map(({id}) => verifyField(join(root,'content','maps',id),id))
@@ -119,6 +121,7 @@ function verify(root,pin,expected) {
 export const verifyLibrary = root => verify(root,libraryPin,fields)
 export const verifyEight = root => verify(root,eightPin,threeFields)
 export const verify114 = root => verify(root,neroxis114,threeFields)
+export const verify116 = root => verify(root,neroxis116,threeFields)
 
 export function installLibrary(output,base,generated) {
   verifyPlayer(base,neroxis112)
@@ -132,13 +135,21 @@ export function installEight(output,base,...roots) {
 }
 
 export function install114(output,base,...roots) {
+  return installThree(output,base,roots,base114,plan114,neroxis114,verify114)
+}
+
+export function install116(output,base,...roots) {
+  return installThree(output,base,roots,base116,plan116,neroxis116,verify116)
+}
+
+function installThree(output,base,roots,input,plan,pin,check) {
   assert.equal(roots.length,threeFields.length,'Expected three generated roots')
   const paths = [output,base,...roots]
   for (const [i,path] of paths.entries()) {
     assert(!paths.some((other,j) => i !== j && isWithin(path,other)),'Overlapping installation paths')
   }
-  independentFiles(base,recheck(resolve(base),base114))
-  return install(output,base,roots,threeFields,plan114,neroxis114,verify114)
+  independentFiles(base,recheck(resolve(base),input))
+  return install(output,base,roots,threeFields,plan,pin,check)
 }
 
 function install(output,base,roots,maps,planFor,pin,check) {
@@ -146,7 +157,7 @@ function install(output,base,roots,maps,planFor,pin,check) {
   for (const [i,root] of roots.entries()) {
     assert(!isWithin(output,root),'Generation inside output')
     const {id} = maps[i]
-    if (pin === neroxis114) assert(readdirSync(root).includes(id),'Unexpected generated field name '+id)
+    if (pin === neroxis114 || pin === neroxis116) assert(readdirSync(root).includes(id),'Unexpected generated field name '+id)
     const folder = join(root,id)
     verifyField(folder,id)
     for (const {path} of fieldRecipe(id).files) sources.set('content/maps/'+id+'/'+path,checkedFile(folder,path))
@@ -171,9 +182,10 @@ if (import.meta.main) {
     ['install',[2,installLibrary]], ['verify',[0,verifyLibrary]],
     ['install-eight',[4,installEight]], ['verify-eight',[0,verifyEight]],
     ['install-114',[4,install114]], ['verify-114',[0,verify114]],
+    ['install-116',[4,install116]], ['verify-116',[0,verify116]],
   ])
   const [count,run] = modes.get(mode) ?? []
   assert(output && args.length === count && args.every(Boolean),
-    'Use install <output> <T536> <T538-root>, install-eight <output> <sim-113> or install-114 <output> <sim-114> with <T525-root> <T538-root> <T547-root>, or verify[-eight|-114] <library>')
+    'Use install <output> <T536> <T538-root>, install-eight <output> <sim-113> or install-114/116 <output> <matching sim-114/116> with <T525-root> <T538-root> <T547-root>, or verify[-eight|-114|-116] <library>')
   console.log(JSON.stringify(run(output,...args)))
 }

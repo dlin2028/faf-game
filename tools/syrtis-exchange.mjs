@@ -6,7 +6,7 @@ import { checkedFile, fileMatches, freshDirectory, hashFile, sha256 } from './fi
 import { runHeadlessReader, runHeadlessWriter, stage } from './headless-match.mjs'
 import { compareInventory, compareLiveRows } from './independent-exchange.mjs'
 import { rosterPlan } from './neroxis-rosters.mjs'
-import { generatedName, syrtisPins, syrtis114Pins, threeFields } from './neroxis-field.mjs'
+import { syrtisPins, syrtisProvider, syrtisRevision } from './neroxis-field.mjs'
 import { recheck } from './package.mjs'
 import { inputList, mountFile } from './runtime.mjs'
 
@@ -29,13 +29,13 @@ function installation(root, name, pins) {
 }
 
 export function compareSyrtis(player, independent) {
-  const current = independent.revision === 'reproduction-sim-114-syrtis'
-  if (!current) assert.equal(independent.revision, 'reproduction-sim-108-syrtis')
-  const expected = current ? threeFields.map(field => field.id) : [generatedName]
+  const profile = syrtisRevision(independent.revision)
+  assert(profile,'Unexpected Independent revision')
+  const {fields,generated,bytes} = profile
+  const expected = fields.map(field => field.id)
   assert.deepEqual(independent.scenarios.slice(61).map(field => field.id),expected)
   const inputs = compareInventory(player, independent)
-  const totals = current ? { generated:6433, bytes:2739612706 } : { generated:6418, bytes:2729275552 }
-  assert.deepEqual(inputs, { ...totals, runtime:191, additional:extraFiles })
+  assert.deepEqual(inputs, { generated, bytes, runtime:191, additional:extraFiles })
   return inputs
 }
 
@@ -89,14 +89,15 @@ function compareNativeFiles(writers,comparison) {
 // Omit private mount paths and process context. Retain evidence per launch.
 export function screenSyrtis(receipt) {
   const {variant,inputs,writers,readers,comparison,native} = receipt
+  const {pins} = syrtisCase(writers.player.identity.manifestSha256,variant)
+  const current = pins !== syrtisPins
   const screened = {variant,inputs,comparison,native,writers:{},readers:{}}
   for (const name of roles) {
     const {server,serverMounts,capture,identity,verified} = writers[name]
     const {manifestSha256,matchSha256} = identity
-    const current=writers.player.identity.manifestSha256===syrtis114Pins.player
+    assert.equal(manifestSha256,pins[name])
     const summary = screened.writers[name] = {status:server.status,mounts:serverMounts.count,manifestSha256,matchSha256,capture,verified}
     if (current) {
-      assert.equal(manifestSha256,syrtis114Pins[name])
       assert.equal(identity.replaySha256,capture.sha256)
       const live=writers[name].live
       assert.equal(live.reports.length,verified.samples)
@@ -106,7 +107,9 @@ export function screenSyrtis(receipt) {
       const id = name+'-to-'+target
       const {reader,mounts,access,registry,logs,verified,outcomes,trace,diagnostic,passed} = readers[id]
       assert.equal(passed,true)
-      const {sourceManifest=manifestSha256,targetManifest=manifestSha256,replayStates,replaySamples} = verified
+      // A local validateTrial receipt omits transfer identities.
+      const local = target === name ? manifestSha256 : undefined
+      const {sourceManifest=local,targetManifest=local,replayStates,replaySamples} = verified
       assert.equal(sourceManifest,manifestSha256)
       assert.equal(targetManifest,writers[target].identity.manifestSha256)
       const result = screened.readers[id] = {
@@ -151,11 +154,12 @@ function trace(readerDir) {
 }
 
 export function syrtisCase(pin, variant) {
-  const current = pin === syrtis114Pins.player
-  if (!current) assert.equal(pin,syrtisPins.player,'Unexpected Player manifest')
+  const profile = syrtisProvider(pin)
+  assert(profile && pin === profile.pins.player,'Unexpected Player manifest')
+  const current = profile.pins !== syrtisPins
   const cases = current ? {default:'T531',sixseed:'T541',eight:'T548'} : {default:'T531',norush:'T531'}
   assert(Object.hasOwn(cases,variant),'Unknown Syrtis case')
-  return {pins:current ? syrtis114Pins : syrtisPins, fixture:cases[variant]}
+  return {pins:profile.pins, fixture:cases[variant]}
 }
 
 export async function exchange(player, independent, output, variant, review=false) {
@@ -180,7 +184,7 @@ export async function exchange(player, independent, output, variant, review=fals
     writers.push(writer)
     row.identity = writer.identity
     row.verified = verifySyrtisWriter(writer,reference)
-    if (pins===syrtis114Pins) {
+    if (pins!==syrtisPins) {
       row.live={
         stateSHA256:sha256(writer.live.states),
         checkSHA256:sha256(writer.live.digests),
@@ -200,7 +204,7 @@ export async function exchange(player, independent, output, variant, review=fals
       const dir = paths(output,name,review)
       const row = receipts.readers[name] = {}
       await runHeadlessReader(reader,dir,writer,row)
-      if (pins===syrtis114Pins) {
+      if (pins!==syrtisPins) {
         fileMatches(writer.replay,writer.pin)
         row.replaySHA256=writer.pin.sha256
       }

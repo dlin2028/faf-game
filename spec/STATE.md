@@ -45,6 +45,12 @@ All four reads per game match through shutdown, including the
 extra check at 16,900. The two boulders with different root rotations
 have identical observed reclaim histories. Both providers report
 the same 11 and 16 script faults.
+The [sim-116 Player and relocated build](reference/fixtures/T580/README.md)
+agree on 6,624 files. Both reproduced [three Neroxis AI games](reference/fixtures/T581/README.md)
+and all twelve playbacks. The 556 differences in report placement
+preserve the beat, authority and digest. The [isolation marker](reference/fixtures/T586/README.md)
+could open three retail locations. No match ran under that policy.
+
 The [sim-114 Player](reference/fixtures/T552/README.md) changes
 six models. Its relocated specification build matches all 6,624
 shared files on the three fields. [Three new AI games](reference/fixtures/T555/README.md)

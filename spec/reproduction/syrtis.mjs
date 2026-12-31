@@ -35,6 +35,12 @@ const library = {
   manifestHash: 'afd5536e0fb91d785558325f51f9e94c66833fcca16c576f6ca20c1a1b953766',
 }
 
+const library116 = {
+  ...library,
+  edition: 'sim-116',
+  manifestHash: '7c264e4e2c4be32578e4005b926e5b4b582734b993f29a1329ad658b60d4cfb7',
+}
+
 function field({file, pin}) {
   return JSON.parse(pinned(file, pin))
 }
@@ -76,7 +82,7 @@ function paint(profile) {
     ...playerSurfaces(encodeDDS, Raster),
     ...guestScorch(encodeDDS, Raster),
   ]
-  if (profile === library) rows.push(...hostSurfaces(encodeDDS, Raster))
+  if (profile === library || profile === library116) rows.push(...hostSurfaces(encodeDDS, Raster))
   const images = new Map(rows.map(([path, bytes]) => ['content' + path, bytes]))
   assert.equal(rows.length, profile.images)
   assert.equal(images.size, profile.images)
@@ -116,6 +122,10 @@ export function libraryCatalog() {
   return extend(library, desktop(library.edition), paint(library))
 }
 
+export function catalog116() {
+  return extend(library116, desktop(library116.edition), paint(library116))
+}
+
 function checkProfile(profile, directory) {
   const root = physical(directory)
   const bytes = readFileSync(physical(join(root, 'manifest.json'), 'file'))
@@ -125,6 +135,7 @@ function checkProfile(profile, directory) {
 
 export const check = directory => checkProfile(original, directory)
 export const checkThree = directory => checkProfile(library, directory)
+export const check116 = directory => checkProfile(library116, directory)
 
 export function install(independent, fields, output) {
   return build(original, independent, [fields], output)
@@ -132,6 +143,10 @@ export function install(independent, fields, output) {
 
 export function installThree(independent, first, second, third, output) {
   return build(library, independent, [first, second, third], output)
+}
+
+export function install116(independent, first, second, third, output) {
+  return build(library116, independent, [first, second, third], output)
 }
 
 function build(profile, independent, roots, output) {
@@ -183,10 +198,11 @@ if (import.meta.main) {
     const commands = new Map([
       ['install', install], ['install-three', installThree],
       ['check', check], ['check-three', checkThree],
+      ['install-116', install116], ['check-116', check116],
     ])
     const run = commands.get(mode)
     assert(run && run.length === args.length,
-      'Expected install INDEPENDENT PLATEAU OUTPUT, install-three INDEPENDENT PLATEAU SIX EIGHT OUTPUT or check[-three] FOLDER')
+      'Expected install INDEPENDENT PLATEAU OUTPUT, install-three or install-116 INDEPENDENT PLATEAU SIX EIGHT OUTPUT or check[-three|-116] FOLDER')
     process.stdout.write(serialize(run(...args)))
   } catch (error) {
     console.error(error.message)

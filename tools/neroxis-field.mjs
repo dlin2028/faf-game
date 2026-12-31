@@ -10,6 +10,11 @@ export const syrtis114Pins = Object.freeze({
   independent: 'afd5536e0fb91d785558325f51f9e94c66833fcca16c576f6ca20c1a1b953766',
 })
 
+export const syrtis116Pins = Object.freeze({
+  player: 'df373dd1e400817eae54a69eaa89d15f1edd096fb384b66e5bd9baf517716314',
+  independent: '7c264e4e2c4be32578e4005b926e5b4b582734b993f29a1329ad658b60d4cfb7',
+})
+
 export const generatedName = fieldName
 export const generatedTerrain = '/maps/' + generatedName + '/' + generatedName + '.scmap'
 export const generatedScenario = generatedTerrain.slice(0,-6) + '_scenario.lua'
@@ -23,6 +28,17 @@ export const six = descriptor(sixName,'Syrtis Six',6)
 export const eight = descriptor(eightName,'Syrtis Eight',8)
 export const fields = Object.freeze([plateau,six])
 export const threeFields = Object.freeze([...fields,eight])
+
+const providers = [
+  { revision:'reproduction-sim-108-syrtis', pins:syrtisPins, fields:Object.freeze([plateau]), generated:6418, bytes:2729275552 },
+  { revision:'reproduction-sim-114-syrtis', pins:syrtis114Pins, fields:threeFields, generated:6433, bytes:2739612706 },
+  { revision:'reproduction-sim-116-syrtis', pins:syrtis116Pins, fields:threeFields, generated:6433, bytes:2739622058 },
+].map(Object.freeze)
+
+export const syrtisRevision = revision => providers.find(row => row.revision === revision)
+export const syrtisProvider = digest =>
+  providers.find(({pins}) => digest === pins.player || digest === pins.independent)
+
 const byMap = new Map(threeFields.map(field => [field.scenarioFile.replace(/_scenario\.lua$/,'.scmap'),field]))
 export const generatedField = map => byMap.get(map)
 export const isGenerated = map => byMap.has(map)
