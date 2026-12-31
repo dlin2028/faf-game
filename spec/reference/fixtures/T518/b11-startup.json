@@ -1,0 +1,73 @@
+{
+  "id": "b11",
+  "x64": "host",
+  "profile": "original",
+  "rows": [
+    {
+      "role": "host",
+      "x64": true,
+      "recording": false,
+      "status": {
+        "closed": true,
+        "udp": false,
+        "forced": true,
+        "tcp": true,
+        "code": -1,
+        "displayed": 0
+      },
+      "observedEvents": [
+        {
+          "command": "started",
+          "ms": 1827
+        },
+        {
+          "command": "adapterConnected",
+          "ms": 5315
+        },
+        {
+          "command": "GameState",
+          "ms": 5317
+        },
+        {
+          "command": "tcp",
+          "ms": 6146
+        },
+        {
+          "command": "stopping",
+          "ms": 7833
+        },
+        {
+          "command": "timedOutClosing",
+          "ms": 16840
+        },
+        {
+          "command": "helperExit",
+          "ms": 17197
+        }
+      ],
+      "startup": {
+        "first": [
+          372,
+          7885,
+          8974337,
+          531.25
+        ],
+        "last": [
+          3880,
+          35741,
+          9834008,
+          14234.375
+        ],
+        "columns": [
+          "ms",
+          "logBytes",
+          "readBytes",
+          "cpuMs"
+        ]
+      },
+      "lastMilestone": "D3D12: runtime info:",
+      "errors": 0,
+      "warnings": 4
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "b03",
+  "x64": "host",
+  "profile": "original",
+  "rows": [
+    {
+      "role": "host",
+      "x64": true,
+      "recording": false,
+      "status": {
+        "tcp": false,
+        "udp": false,
+        "forced": true,
+        "displayed": 0,
+        "code": -1,
+        "closed": true
+      },
+      "observedEvents": [
+        {
+          "command": "started",
+          "ms": 1742
+        },
+        {
+          "command": "stopping",
+          "ms": 181712
+        },
+        {
+          "command": "timedOutClosing",
+          "ms": 190723
+        },
+        {
+          "command": "helperExit",
+          "ms": 191113
+        }
+      ],
+      "startup": {
+        "first": [
+          381,
+          7944,
+          9028685,
+          468.75
+        ],
+        "last": [
+          177917,
+          8079,
+          9052564,
+          75656.25
+        ],
+        "columns": [
+          "ms",
+          "logBytes",
+          "readBytes",
+          "cpuMs"
+        ]
+      },
+      "lastMilestone": "high-performance adapter",
+      "errors": 0,
+      "warnings": 4
+    }
+  ]
+}

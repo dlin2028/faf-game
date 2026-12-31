@@ -1,0 +1,12 @@
+{
+  "trials": [
+    "b04",
+    "b05",
+    "m01",
+    "m02"
+  ],
+  "inputHashes": 39,
+  "playerContentHashes": 6370,
+  "recordings": 8,
+  "stableFileIdentities": true
+}

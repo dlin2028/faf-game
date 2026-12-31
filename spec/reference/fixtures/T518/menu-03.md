@@ -1,0 +1,15 @@
+# T518 automatic lobby background
+
+The first differing resource operation found in the two private mixed trials is on the Player guest in m02. During automatic lobby setup the desktop failed the UI lookup for `/textures/ui/uef/menus02/background-paint03_bmp.dds` and then the short load `/menus02/background-paint03_bmp.dds`. These are two messages for one missing texture. They appeared before the Lua session and simulation initialization reports. No simulation tick applies. The preceding m01 host, opposite desktop playbacks and both recording comparisons have no corresponding failure. Neither game showed a simulation discrepancy.
+
+## Provider resolution
+
+The UEF skin uses a shared default after its own path fails. Inspecting nine pinned packages and eleven reference archives by name found neither literal request in those sources. The successful reference candidate is `/textures/ui/common/menus02/background-paint03_bmp.dds` in textures.scd, SHA-256 5f48e3e283759cb71b65e6501063d0d4bd586fe67fc1cfa27672250d1a4f8ffd for the archive. That common path is absent from both Player content and the retained packages. Preserve the missing UEF-specific and short paths. No traced positive original desktop read for this selection was obtained.
+
+The reference common 03 member is a two-dimensional 1024 × 768 DXT5 color DDS with interpolated alpha, a 786,432-byte top level and eleven mip levels through 1 × 1. The complete file length is 1,048,752 bytes. These are source dimensions. No requested GPU size or actual opacity profile was observed. Apply the existing independent common 02 texture recipe to the common 03 path. Support a separate original visual design. Preserve UI alpha, dimensions and complete levels. The implementer can distinguish shared path fallback from a dangling short-name request by checking the lookup with the UEF skin active and verifying a valid load of the selected resource.
+
+## Selection and negative coverage
+
+FAF 3840 Lua package 94cb77c250085670054d7e01610083648567692d99628a76a1a0fb74615dc4a5 supplies the automatic lobby, the UI file resolver and the skin table. The lobby selects an integer from 1 through 5 inclusive and uses it as a one-based index in the ordered 01–05 list. The pinned engine's Lua math range tests include the lower endpoint. A UI draw of 1 therefore selects 01 in this path. The shared 01 resource is also absent from Player and present in the reference as a 1024 × 768 DXT5 single-level DDS, 786,560 bytes like the generated 04 and 05 header class.
+
+No 01 request was observed in 21 T518 desktop logs, including the failed startups, or the eleven T512 and T513 desktop controls. Some successful lookups may be silent. No repeatable ordinary switch for selecting a specific UI draw was established. This choice precedes simulation startup. A replay seed or a repeat of the same room has not been shown to force the selection. Treat 01 as eligible and unobserved, 03 as an observed failed lookup and load. A direct resolver test can check the path independently without claiming it occurred live. No extra live sessions were used to elicit this result.

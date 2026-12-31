@@ -1,0 +1,46 @@
+{
+  "protocol": "T518",
+  "scope": "Private check only. No game, network, listener or controller started.",
+  "action": "A new pair of original-data controls is required. Live execution and assessment remain untested.",
+  "protocolSha256": "a171ccc975a493a688efde7b2fe5d75c6e119d3713d03acf9410b6b0fe5eaf6c",
+  "inputTableSha256": "3c7722415beff6a7663c9709656b0d9d0c431fba479b6b85f5bb54a1e4c6f702",
+  "matchedInputHashes": 39,
+  "playerContentHashes": 6370,
+  "watchedFileIdentities": 6607,
+  "profiles": {
+    "original": 23,
+    "peer": 23,
+    "player": 12,
+    "read-original": 22,
+    "read-player": 11
+  },
+  "stagedFiles": 0,
+  "projectedPrivateRuntimeBytes": 130367599,
+  "activeDesktopClientsAtCheck": 0,
+  "oldControls": [
+    {
+      "name": "l2701-host",
+      "bytes": 12473,
+      "sha256": "609a2fdb757d2a5f01a5a83e998b1ddc897c9c4c021d20d89337a2fe123db52c",
+      "available": false
+    },
+    {
+      "name": "l2701-guest",
+      "bytes": 12473,
+      "sha256": "17c45ac79419ee799e233b4d945950bc38b340f1d62d60609a6f99869fb6fc3f",
+      "available": false
+    },
+    {
+      "name": "l2702-host",
+      "bytes": 12402,
+      "sha256": "67ff734192446157b04d24e7a3b5fb884a16c71d140889c272477b16849dff29",
+      "available": false
+    },
+    {
+      "name": "l2702-guest",
+      "bytes": 12402,
+      "sha256": "7bed43bf14befbaeab5af8e306784cc5c09cbd80354dab6736e649512af4c7ea",
+      "available": false
+    }
+  ]
+}
