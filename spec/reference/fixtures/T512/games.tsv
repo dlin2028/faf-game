@@ -1,0 +1,3 @@
+game	host	guest	mode	seed	move	toggle	end	advances	records	commandBytes	commandSHA256	headerDifferences	reorderedTables	lastStats1	lastStats2	statsSHA256	checks
+a101	North	South	room	13928160	110	155	311	316	979	11057	ddee0adb8ffa7ef4274ba57cf1d2f1ca53b729a4508c350df4c0a729521bc81a	1250	5	311	311	c8f2195c77e255636868789a5638c45e9c67b81937577e0c2cca83d8194d7d62	7
+a102	South	North	roomreverse	16755277	111	155	315	319	988	11102	ce9a6305d19b80b1eafe38c05b7933495fa87d62ba857e5a2d4d8bbb6e1b69be	1250	5	311	311	e7a78f6ee5587d5a7a3f40ca90829ad7c00a1d4d6fbb5012a193cb964c830c22	7

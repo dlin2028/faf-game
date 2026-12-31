@@ -358,7 +358,11 @@ const exchanges=Object.freeze({
   'sim-107':Object.freeze({pins:Object.freeze({
     production:'07599d82a5fa55c8ade645b2243be32c5e14758b6d8e0014b772606b567469fa',
     independent:'2018112035d69d56f5f5df6f1f66972e2ebc643e2e49369cf6d38fcd0cfff9b7'
-  }),bytes:2691157649})
+  }),bytes:2691157649}),
+  'sim-108':Object.freeze({pins:Object.freeze({
+    production:'5f7357e5407501a2ffa253bdb0f5be4adc63d9a4f5c036eec0d2c69fd1f26854',
+    independent:'64d8ea2ab0db4dd231ad1680a49433f3f3532e33d637da60444d5fed57b85156'
+  }),bytes:2692023545})
 })
 
 export function arsenicProfile(edition) {
@@ -371,7 +375,7 @@ export function arsenicPeer(source) {
     if(source===pins.production)return pins.independent
     if(source===pins.independent)return pins.production
   }
-  requireEvidence(false,'Unknown sim-103, sim-106 or sim-107 Arsenic Ford installation')
+  requireEvidence(false,'Unknown sim-103, sim-106, sim-107 or sim-108 Arsenic Ford installation')
 }
 
 export function checkArsenicPlan(request) {

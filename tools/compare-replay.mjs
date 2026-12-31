@@ -79,8 +79,9 @@ function checkInstall(root, hash) {
 }
 
 export function readerEdition(hash) {
-  const build = 'sim-107'
-  if (hash === arsenicProfile(build).pins.independent) return {build,launcher:'Independent'}
+  for (const build of ['sim-107','sim-108']) {
+    if (hash === arsenicProfile(build).pins.independent) return {build,launcher:'Independent'}
+  }
   return edition(hash)
 }
 

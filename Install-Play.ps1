@@ -7,10 +7,10 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 
-# Advance both values together after verifying the local launcher build.
+# Advance both values together after verifying the player build.
 $playProfile = @{
-    Edition = 'sim-107'
-    Manifest = '07599d82a5fa55c8ade645b2243be32c5e14758b6d8e0014b772606b567469fa'
+    Edition = 'sim-108'
+    Manifest = '5f7357e5407501a2ffa253bdb0f5be4adc63d9a4f5c036eec0d2c69fd1f26854'
 }
 
 function Get-LocalPlayPath([string]$Path) {
@@ -56,7 +56,7 @@ foreach ($name in 'EngineBin','FafData') {
 # Verify a fresh sibling before publishing. Directory.Move refuses an occupied target.
 $draft = Join-Path (Split-Path -Parent $destination) ('.play-' + [guid]::NewGuid().ToString('N'))
 $builder = Join-Path $PSScriptRoot 'build.ps1'
-$selection = @{ Output = $draft; Edition = $playProfile.Edition; LocalLauncher = $true }
+$selection = @{ Output = $draft; Edition = $playProfile.Edition; PlayerLauncher = $true }
 & $builder @selection @inputs
 & $builder @selection -Verify
 $hasher = [Security.Cryptography.SHA256]::Create()
@@ -67,7 +67,7 @@ try {
     $hasher.Dispose()
 }
 if ($actual -ne $playProfile.Manifest) {
-    throw "Unexpected local manifest for $($playProfile.Edition) in $draft. Got $actual"
+    throw "Unexpected player manifest for $($playProfile.Edition) in $draft. Got $actual"
 }
 [IO.Directory]::Move($draft, $destination)
 Write-Host "Installed $($playProfile.Edition). Open $(Join-Path $destination 'Maps.cmd') to play."

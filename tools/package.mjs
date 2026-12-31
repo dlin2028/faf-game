@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs"
 import { join, resolve } from "node:path"
 import { selection } from "../spec/inventory/edition.mjs"
-import { localLauncher as localScript } from "./local-launcher.mjs"
+import { localLauncher as localScript, playerLauncher as playerScript } from "./local-launcher.mjs"
 import {
   checkedFile, distinct, fileMatches, normalized, publish, requireFact, sha256, treeFiles
 } from "./files.mjs"
@@ -20,10 +20,12 @@ const order = (a,b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0
 const describe = (path,buffer) => ({path,bytes:buffer.length,sha256:sha256(buffer)})
 const serialized = manifest => Buffer.from(JSON.stringify(manifest,null,2)+"\n")
 
-function checkLauncher(edition, nativeLauncher, localLauncher) {
+function checkLauncher(edition, nativeLauncher, localLauncher, playerLauncher) {
+  requireFact(typeof playerLauncher === "boolean" && (!playerLauncher || edition === "sim-108"),
+    "Use --player-launcher only with --edition sim-108")
   requireFact(typeof nativeLauncher === "boolean" && (!nativeLauncher || ["sim-34", "sim-36", "sim-37", "sim-38", "sim-39", "sim-40", "sim-41", "sim-42", "sim-43", "sim-44", "sim-45", "sim-46", "sim-47", "sim-48", "sim-49", "sim-50", "sim-51", "sim-52", "sim-53", "sim-54", "sim-55", "sim-56", "sim-57", "sim-58", "sim-59", "sim-60", "sim-61", "sim-62", "sim-63", "sim-64", "sim-65", "sim-66", "sim-67", "sim-68", "sim-69", "sim-70", "sim-71", "sim-72", "sim-73", "sim-74", "sim-75", "sim-76", "sim-77", "sim-78", "sim-79", "sim-80", "sim-81", "sim-82", "sim-83", "sim-84", "sim-85", "sim-86", "sim-87", "sim-88", "sim-89", "sim-90", "sim-91", "sim-92", "sim-93", "sim-94", "sim-95", "sim-96", "sim-97", "sim-98", "sim-99", "sim-100", "sim-101", "sim-102", "sim-103", "sim-104", "sim-105", "sim-106", "sim-107", "sim-108"].includes(edition)),
     "Use --native-launcher only with --edition sim-34, sim-36, sim-37, sim-38, sim-39, sim-40, sim-41, sim-42, sim-43, sim-44, sim-45, sim-46, sim-47, sim-48, sim-49, sim-50, sim-51, sim-52, sim-53, sim-54, sim-55, sim-56, sim-57, sim-58, sim-59, sim-60, sim-61, sim-62, sim-63, sim-64, sim-65, sim-66, sim-67, sim-68, sim-69, sim-70, sim-71, sim-72, sim-73, sim-74, sim-75, sim-76, sim-77, sim-78, sim-79, sim-80, sim-81, sim-82, sim-83, sim-84, sim-85, sim-86, sim-87, sim-88, sim-89, sim-90, sim-91, sim-92, sim-93, sim-94, sim-95, sim-96, sim-97, sim-98, sim-99, sim-100, sim-101, sim-102, sim-103, sim-104, sim-105, sim-106, sim-107 or sim-108")
-  requireFact(typeof localLauncher === "boolean" && !(localLauncher && nativeLauncher),
+  requireFact(typeof localLauncher === "boolean" && [localLauncher, nativeLauncher, playerLauncher].filter(Boolean).length <= 1,
     "Select one launcher profile")
 }
 
@@ -31,11 +33,12 @@ export function packageSelection(input) {
   const { edition, args } = selection(input)
   const nativeLauncher = args[0] === "--native-launcher"
   const localLauncher = args[0] === "--local-launcher"
-  if (nativeLauncher || localLauncher) args.shift()
-  requireFact(!args.includes("--native-launcher") && !args.includes("--local-launcher"),
+  const playerLauncher = args[0] === "--player-launcher"
+  if (nativeLauncher || localLauncher || playerLauncher) args.shift()
+  requireFact(!args.some(arg => ["--native-launcher", "--local-launcher", "--player-launcher"].includes(arg)),
     "Misplaced or repeated launcher selection")
-  checkLauncher(edition, nativeLauncher, localLauncher)
-  return { edition, nativeLauncher, localLauncher, args }
+  checkLauncher(edition, nativeLauncher, localLauncher, playerLauncher)
+  return { edition, nativeLauncher, localLauncher, ...(playerLauncher && { playerLauncher }), args }
 }
 
 export function playScript(source, nativeLauncher) {
@@ -56,8 +59,8 @@ export function playScript(source, nativeLauncher) {
   return historical
 }
 
-export async function generators(edition = "sim-32", nativeLauncher = false, localLauncher = false) {
-  checkLauncher(edition, nativeLauncher, localLauncher)
+export async function generators(edition = "sim-32", nativeLauncher = false, localLauncher = false, playerLauncher = false) {
+  checkLauncher(edition, nativeLauncher, localLauncher, playerLauncher)
   const ids = selectedTextures(edition)
   let supplement
   if (ids.includes("D11")) {
@@ -68,7 +71,7 @@ export async function generators(edition = "sim-32", nativeLauncher = false, loc
   const { models } = await import("../generators/models.mjs")
   const { maps, scenarios, fieldDirectory } = await import("../generators/maps.mjs")
   const { skirmish } = await import("../generators/skirmish.mjs")
-  return { edition, nativeLauncher, localLauncher, textures:dir=>textures(dir,ids,supplement), models:dir=>models(dir,edition),
+  return { edition, nativeLauncher, localLauncher, playerLauncher, textures:dir=>textures(dir,ids,supplement), models:dir=>models(dir,edition),
     maps, fieldDirectory, skirmish, scenarios:validateScenarios(scenarios) }
 }
 
@@ -99,8 +102,11 @@ function provider(recipe, write) {
   requireFact(pending.size === 0,"Missing provider file " + pending.keys().next().value)
   for (const [path,file] of files) {
     const bytes = readFileSync(checkedFile(project,file))
-    let payload = path === "Play.ps1" ? playScript(bytes,recipe.nativeLauncher) : bytes
-    if (recipe.localLauncher && (path === "Play.ps1" || path === "Play.cmd")) payload = localScript(path,payload)
+    let payload = path === "Play.ps1" ? playScript(bytes,recipe.nativeLauncher || recipe.playerLauncher) : bytes
+    if (path === "Play.ps1" || path === "Play.cmd") {
+      if (recipe.playerLauncher) payload = playerScript(path,payload)
+      else if (recipe.localLauncher) payload = localScript(path,payload)
+    }
     rows.push({...write(path,payload),source:"local",reference:file,revision})
   }
   rows.push({...write("init.lua",mountFile()),source:"local",reference:"tools/runtime.mjs",revision})
@@ -153,12 +159,12 @@ export function assemble({output,engine,faf},recipe) {
 }
 
 if (import.meta.main) {
-  const { edition, nativeLauncher, localLauncher, args } = packageSelection(process.argv.slice(2))
+  const { edition, nativeLauncher, localLauncher, playerLauncher, args } = packageSelection(process.argv.slice(2))
   const [action,output,engine,faf,...extra] = args
   const install = action === "build" && engine && faf
   const recheck = action === "verify" && !engine && !faf
   requireFact((install || recheck) && output && !extra.length,"Use build <output> <engine-bin> <faf-data> or verify <installation>")
-  const recipe = await generators(edition,nativeLauncher,localLauncher)
+  const recipe = await generators(edition,nativeLauncher,localLauncher,playerLauncher)
   const result = install ? assemble({output,engine,faf},recipe) : verify(output,recipe)
   console.log(install ? "Private installation created" : "Verified against the source specification")
   console.log(resolve(output))

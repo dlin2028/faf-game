@@ -60,3 +60,39 @@ test('T506 distinguishes the historical Relay Plain result from agreement betwee
     }
   }
 })
+
+test('T513 preserves all twelve L39 playback results and the older incompatible skirmish',()=>{
+  const pair=arsenicProfile('sim-108').pins
+  assert.throws(()=>edition(pair.independent),/manifest/i)
+  assert.deepEqual(table('T513/orders'),table('T505/orders'))
+  const earlier=table('T505/relay').slice(-2)
+  const current=table('T513/relay')
+  assert.deepEqual(current.map(r=>r.manifest),[pair.production,pair.independent])
+  assert.deepEqual(current.map(r=>r.reader),['Player','Independent'])
+  for(const [i,r] of current.entries()){
+    assert.deepEqual(readerEdition(r.manifest),{build:'sim-108',launcher:r.reader})
+    assert.deepEqual(r,{...earlier[i],edition:'108',manifest:r.manifest,reader:r.reader})
+  }
+})
+
+test('T513 reads the current desktop skirmish with the same results and 50 scheduled checks',()=>{
+  const pair=arsenicProfile('sim-108').pins
+  const rows=table('T513/skirmish')
+  assert.equal(rows.length,1)
+  const [r]=rows
+  assert.deepEqual([r.writer,r.reader],[pair.production,pair.independent])
+  assert.equal(r.replay,'0f810de408aa9cd619fa2e90bf4ff99df8f0d3243f14756f02565c99bceda34b')
+  assert.deepEqual([+r.seed,+r.orders,+r.sources,+r.advances,+r.records],[10393,0,1,2491,2550])
+  assert.deepEqual([+r.end,+r.live,+r.states,+r.checks,+r.stored],[2487,2488,2490,50,50])
+  assert.deepEqual([+r.defeated,+r.defeat,+r.winner,+r.victory],[1,2405,2,2457])
+  const earlier=table('T505/relay')[0]
+  for(const k of ['end','defeat','victory'])assert.equal(r[k]-earlier[k],104)
+  for(const k of ['header','commands','stateSHA256','checksSHA256','syncSHA256','lanesSHA256']){
+    assert.match(r[k],/^[a-f0-9]{64}$/)
+  }
+  assert.deepEqual([+r.previousState,+r.previousCheck],[62,100])
+  const historical=table('T513/relay')[0]
+  assert.notEqual(r.checksSHA256,historical.checksSHA256)
+  assert.equal(+r.rerunState,2388)
+  assert.equal(+r.rerunCheck,50*historical.checks)
+})

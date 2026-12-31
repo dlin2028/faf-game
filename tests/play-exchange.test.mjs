@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import test from 'node:test'
 import { arsenicBuilds, arsenicPeer, arsenicProfile, validateArsenic } from '../tools/evidence.mjs'
 import { compareInstallations, exchangeArgs } from '../tools/independent-exchange.mjs'
+import { readerEdition } from '../tools/compare-replay.mjs'
 import { edition } from '../tools/replay/selection.mjs'
 
 const request = {
@@ -60,7 +61,7 @@ test('T497 fixed file counts do not admit a T482-sized build or mismatched runti
   }
 })
 
-for(const [set,build] of [['T497','sim-106'],['T505','sim-107']]){
+for(const [set,build] of [['T497','sim-106'],['T505','sim-107'],['T513','sim-108']]){
   test(set+' verifies both writers and all four playback identities through shutdown',()=>{
     const {pins}=arsenicProfile(build)
     const pair={P:pins.production,I:pins.independent}
@@ -91,25 +92,33 @@ for(const [set,build] of [['T497','sim-106'],['T505','sim-107']]){
   })
 }
 
-test('T505 keeps the independent reader on its designated sim-107 play installation',()=>{
-  const next='sim-107'
-  const {pins:pair,bytes:size}=arsenicProfile(next)
-  assert.equal(size,2691157649)
-  assert.deepEqual(pair,{
-    production:'07599d82a5fa55c8ade645b2243be32c5e14758b6d8e0014b772606b567469fa',
-    independent:'2018112035d69d56f5f5df6f1f66972e2ebc643e2e49369cf6d38fcd0cfff9b7'
-  })
-  assert.deepEqual(edition(pair.production),{build:next,launcher:'Local'})
-  assert.equal(arsenicPeer(pair.production),pair.independent)
-  assert.equal(arsenicPeer(pair.independent),pair.production)
-  assert.throws(()=>arsenicPeer('899897790bdadee520213f0035a265c0bdea81a26b65267b1349bc453196d7f9'),/Unknown/)
-  const args=['A16 P','A16 I','report']
-  assert.deepEqual(exchangeArgs(['--edition',next,...args]),[...args.map(p=>resolve(p)),next])
-  for(const other of [arsenicBuilds,pins]){
-    for(const source of Object.values(pair))for(const target of Object.values(other)){
-      const writer={...request,manifestSha256:source}
-      const reader={...request,manifestSha256:target}
-      assert.throws(()=>validateArsenic(writer,{}, {request:reader,stdout:''},{}),/Arsenic Ford peer/)
+for(const [set,next,launcher,expectedBytes,production,independent] of [
+  ['T505','sim-107','Local',2691157649,
+    '07599d82a5fa55c8ade645b2243be32c5e14758b6d8e0014b772606b567469fa',
+    '2018112035d69d56f5f5df6f1f66972e2ebc643e2e49369cf6d38fcd0cfff9b7'],
+  ['T513','sim-108','Player',2692023545,
+    '5f7357e5407501a2ffa253bdb0f5be4adc63d9a4f5c036eec0d2c69fd1f26854',
+    '64d8ea2ab0db4dd231ad1680a49433f3f3532e33d637da60444d5fed57b85156']
+]){
+  test(set+' keeps the independent reader on its designated '+next+' play installation',()=>{
+    const {pins:pair,bytes:size}=arsenicProfile(next)
+    assert.equal(size,expectedBytes)
+    assert.deepEqual(pair,{production,independent})
+    assert.deepEqual(edition(pair.production),{build:next,launcher})
+    assert.deepEqual(readerEdition(pair.independent),{build:next,launcher:'Independent'})
+    assert.equal(arsenicPeer(pair.production),pair.independent)
+    assert.equal(arsenicPeer(pair.independent),pair.production)
+    assert.throws(()=>arsenicPeer('899897790bdadee520213f0035a265c0bdea81a26b65267b1349bc453196d7f9'),/Unknown/)
+    const args=['A16 P','A16 I','report']
+    assert.deepEqual(exchangeArgs(['--edition',next,...args]),[...args.map(p=>resolve(p)),next])
+    for(const build of ['sim-103','sim-106','sim-107','sim-108']){
+      if(build===next)continue
+      const other=arsenicProfile(build).pins
+      for(const source of Object.values(pair))for(const target of Object.values(other)){
+        const writer={...request,manifestSha256:source}
+        const reader={...request,manifestSha256:target}
+        assert.throws(()=>validateArsenic(writer,{}, {request:reader,stdout:''},{}),/Arsenic Ford peer/)
+      }
     }
-  }
-})
+  })
+}

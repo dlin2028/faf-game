@@ -13,8 +13,8 @@ import { edition } from '../tools/replay/selection.mjs'
 const installer = readFileSync(new URL('../Install-Play.ps1', import.meta.url), 'utf8')
 const [, build, manifest] = installer.match(/Edition = '(sim-\d+)'\s+Manifest = '([a-f0-9]{64})'/)
 
-test('the play profile pins a recognized local replay identity', () => {
-  assert.deepEqual(edition(manifest), { build, launcher: 'Local' })
+test('the play profile pins a recognized player replay identity', () => {
+  assert.deepEqual(edition(manifest), { build, launcher: 'Player' })
 })
 
 test('the player guide opens the newly verified profile from the same quoted directory', () => {
@@ -36,9 +36,9 @@ test('the player guide opens the newly verified profile from the same quoted dir
 // Only the disposable copy accepts this fixture. Exercise the real installer
 // entry point and filesystem checks without building the multi-GB package.
 const builder = `
-param([string]$Output, [string]$Edition, [switch]$LocalLauncher,
+param([string]$Output, [string]$Edition, [switch]$PlayerLauncher,
       [string]$EngineBin, [string]$FafData, [switch]$Verify)
-$row = @{ output=$Output; edition=$Edition; local=[bool]$LocalLauncher; verify=[bool]$Verify
+$row = @{ output=$Output; edition=$Edition; player=[bool]$PlayerLauncher; verify=[bool]$Verify
           engine=$EngineBin; faf=$FafData } | ConvertTo-Json -Compress
 Add-Content -LiteralPath $env:TEST_CALLS -Value $row -Encoding UTF8
 if (!$Verify) {
@@ -103,8 +103,8 @@ for (const shell of ['powershell.exe', 'pwsh.exe']) {
     const output = rows[0].output
     assert.equal(dirname(output), root)
     assert.deepEqual(rows, [
-      {output, edition: build, local: true, verify: false, engine: join(root, 'Engine Bin'), faf: join(root, 'FAF Data')},
-      {output, edition: build, local: true, verify: true, engine: '', faf: ''},
+      {output, edition: build, player: true, verify: false, engine: join(root, 'Engine Bin'), faf: join(root, 'FAF Data')},
+      {output, edition: build, player: true, verify: true, engine: '', faf: ''},
     ])
     assert.ok(!existsSync(output))
     renameSync(join(root, 'New Play'), join(root, 'Moved Play'))

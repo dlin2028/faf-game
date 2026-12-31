@@ -14,8 +14,11 @@ beats 19, 31 and 39 and nine ship observation failures. All
 [1,732 recordings](reference/fixtures/T511/README.md) match live
 states, computed checks, ordered entries and observations. Ten stored
 reports are missing. Twenty-three recordings pass the full comparison
-through shutdown. The [two-way exchange](reference/fixtures/T505/README.md)
-used sim-107 on an independent field.
+through shutdown. The [Player installer](../Install-Play.ps1) selects sim-108.
+[Two relocated desktops](reference/fixtures/T512/README.md) each hosted
+and joined a custom game. The [Independent and Player readers](reference/fixtures/T513/README.md)
+agree on the current Relay Plain skirmish through beat 2487.
+The sim-32 recording still diverges at 62 on sim-108.
 The default stays at sim-32. Independent
 [stock fields](reference/fixtures/T353/findings.md), service play
 and ordinary replay exchange remain open.

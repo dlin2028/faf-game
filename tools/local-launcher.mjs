@@ -48,3 +48,17 @@ export function localLauncher(path, bytes) {
   requireFact(sha256(result) === profile.output, 'Unexpected local launcher output ' + path)
   return result
 }
+
+// The adapter negotiates directly with its peers. Keep LAN plans unchanged.
+export function playerLauncher(path, bytes) {
+  if (path === 'Play.cmd') return localLauncher(path, bytes)
+  requireFact(path === 'Play.ps1' && sha256(bytes) === '9c73bc09a85438df3939619b20a2741e54f09aa1979bbc6268edd45f253d51da',
+    'Unexpected player launcher input ' + path)
+  const lines = bytes.toString('utf8').split('\n').filter(line => !line.includes('NativeNegotiation'))
+  const local = powershell(lines.join('\n'))
+  const plan = "    $launch += @('/gpgnet',('127.0.0.1:' + $AdapterPort))"
+  const result = Buffer.from(local.replace(plan + ' + $features', plan))
+  requireFact(sha256(result) === 'd6782d91b7309dab97623fec4ea9281807c4d2410dd8a09901d01a3ecab35e78',
+    'Unexpected player launcher output')
+  return result
+}

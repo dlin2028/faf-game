@@ -111,7 +111,7 @@ export function auditAccess(text, { root, replay, toolDir, local, manifest, map 
   if (manifest.revision === 'reproduction-sim-24') {
     requireFact(isDeepStrictEqual(manifest,loadReconstruction().manifest), 'Invalid reproduction manifest')
     source='reproduction'
-  } else if (['reproduction-sim-103','reproduction-sim-106','reproduction-sim-107'].includes(manifest.revision)) {
+  } else if (['reproduction-sim-103','reproduction-sim-106','reproduction-sim-107','reproduction-sim-108'].includes(manifest.revision)) {
     const {pins}=arsenicProfile(manifest.revision.slice('reproduction-'.length))
     requireFact(sha256(JSON.stringify(manifest,null,2)+'\n')===pins.independent,'Invalid reproduction manifest')
     source='reproduction'
