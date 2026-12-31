@@ -1,0 +1,10 @@
+id	scope	groups	seat	attached	detached	gone	callbacks	timers	fitFrom	periodicExact	periodicTotal	consumerExact	consumerTotal	states	checks	views	entries	startupOnly	eventsSHA256
+cargo-422-xsl0305-0-p	planned	433	Attachpoint_Lrg_01	41	250	453	265/StartSinking,265/SinkDestructionEffects,451/CreateWreckage	265/0,272/1,281/2,291/3	265	752	752	9	9	501	11	501	4676	1	0bbacbd81b2adad8fe8a7efb1f3e3b17e11e9727ef4641ad8eb7244e33a5be87
+cargo-422-xrl0305-0-p	planned	339	Attachpoint_Lrg_01	41	250	292	290/CreateWreckage	-	265	513	513	0	0	501	11	501	4353	1	8f1a4c696e4c6fd218bf08ed149e783fccc6193dd5dcfea44b5116a38c857112
+cargo-422-xrl0305-1-p	planned	337	Attachpoint_Lrg_01	41	250	290	288/CreateWreckage	-	265	475	475	0	0	501	11	501	4335	1	bc015cf1160baaeb917a66494463965b8ea191c2d891caa2a4083317cfd07c95
+cargo-422-xrl0305-2-p	planned	338	Attachpoint_Lrg_01	41	250	286	284/CreateWreckage	-	265	399	399	0	0	501	11	501	4290	1	6ce63da0494f6dd15d51afa7544351d91fb46bc02a2bd92290d7ada3dda09bd5
+cargo-422-xrl0302-0-p	planned	335	Right_Attachpoint05	41	250	458	268/StartSinking,268/SinkDestructionEffects,456/CreateWreckage	268/9,275/5,286/0,297/1	256	2222	2222	11	11	501	11	501	4833	0	f3647c294e3dc249aaa2556e9d6920ee5ce4004e6c6dbde791a3a1d5f8e9715c
+cargo-422-xsl0101-2-p	planned	407,409	Right_Attachpoint05	43	250	458	268/StartSinking,268/SinkDestructionEffects,456/CreateWreckage	268/4,275/7,287/10,301/0	265	772	772	12	12	501	11	501	4894	1	92bea5e8c70633c0de80d0f12222b248035010e52158968a5cb6f3a65ec9306c
+cargo-422-xsl0101-3-p	planned	406,409	Right_Attachpoint05	43	250	441	268/StartSinking,268/SinkDestructionEffects,439/CreateWreckage	268/2,273/3,280/3,292/5	265	704	704	14	14	501	11	501	4710	1	e6a77a81459c87e40700776649c5a413a5368ef0ec454561e39b202c8a6ccf4e
+cargo-422-xrl0305-3-p	extra	338	Attachpoint_Lrg_01	41	250	289	287/CreateWreckage	-	265	456	456	0	0	501	11	501	4526	1	26696612c88133036f466629b9bd90579fcd31e0c1fca3c5237004f0135514c1
+cargo-422-xrl0305-4-p	extra	337	Attachpoint_Lrg_01	41	250	285	283/CreateWreckage	-	265	380	380	0	0	501	11	501	4785	1	1e55ea4f2c6fa30822dc1af074bca958ca12fa5d457aad35a629c8622241cb1a

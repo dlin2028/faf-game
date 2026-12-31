@@ -9,12 +9,13 @@ changes what players can do.
 
 ## 31 December · Installed compatibility
 
-[Sim-112](reproduction/sim-112.md) reproduces XSL0304 sinking
-and helper timing after carrier loss. All [1,768 recordings](reference/fixtures/T524/README.md)
+[Sim-113](reproduction/sim-113.md) corrects the transforms of four
+riders. All [1,784 recordings](reference/fixtures/T542/README.md)
 match live states, checks, entries and observed events through their caps.
-Ten stored reports are absent. Twenty-two runs meet the strict conditions.
-The [earlier beat 272 divergence](reference/fixtures/T523/README.md)
-now passes. One naval case lost a strict match during shutdown.
+Ten stored reports are absent. Twenty-six runs meet the strict conditions.
+[Seven probes](reference/fixtures/T540/README.md) recovered 2,652
+observations. Keep XRL0302 outside the clean totals because both
+providers reproduce the same activation error.
 [Earlier AI checks](reference/fixtures/T520/README.md) remain available.
 The [Player installer](../Install-Play.ps1) selects sim-108.
 [Two relocated desktops](reference/fixtures/T512/README.md) each hosted

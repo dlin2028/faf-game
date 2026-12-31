@@ -57,6 +57,36 @@ export function walkerLossInputs(table) {
   return {bindings,values,sources,anchors:[],reads:new Set(sources.keys()),additions:new Set()}
 }
 
+// T540. Preserve matched controls on each alternative death and the folded root.
+export function extraRiderInputs(table) {
+  const fold=[2,3,4,5,6,7,8,9]
+  const legs=[3,4,5,6,7,8,9,10,11,12,13,14]
+  const expected=new Map([
+    ['335',fold.slice()],['336',[1,...fold]],
+    ['337',[0,1,2,...legs,16,17]],['338',[0,1,2,...legs,16,17]],
+    ['339',[...legs,17]],['407',[4,8]],['433',[1,2,3]]
+  ])
+  const numeric=new Map([['433/2','AttachPoint']])
+  numeric.set('336/1','torso')
+  for (const group of ['335','336']) for (const slot of fold) numeric.set(group+'/'+slot,'Lug'+slot)
+  for (const group of ['337','338','339']) {
+    if (group!=='339') {
+      numeric.set(group+'/0','XRL0305')
+      numeric.set(group+'/1','Torso')
+      numeric.set(group+'/16','Lug16')
+    }
+    for (const [i,limb] of ['Right_Leg02','Right_Leg01','Left_Leg02','Left_Leg01'].entries()) {
+      numeric.set(group+'/'+(3+i),limb+'_B01')
+      numeric.set(group+'/'+(7+i),limb+'_B02')
+    }
+  }
+  const {bindings,values,sources}=measuredEventPaths(table,['T540/'],numeric,expected,{ordered:true})
+  const anchors=fold.slice(1).map(slot=>({
+    id:'xrl0302',key:'xrl0302',slot:String(slot),parent:String(slot<6 ? 1 : slot-4),name:'Lug'+slot
+  }))
+  return {bindings,values,sources,anchors,reads:new Set(sources.keys()),additions:new Set()}
+}
+
 export function transferInputs(table) {
   const expected = new Map([
     ['87',[0,1,2,3,6,7,8,11,12]],['88',[2,3,7,8,11,12]],

@@ -1,0 +1,12 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T524	water395-395-1-uas0302-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T524	fire-fleet-east-xas0204-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T524	fire-fleet-east-xas0204-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T524	fire-fleet-east-xes0102-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T540	cargo-422-xrl0305-0-p	matched	recovered	different	0	0	335	0	-	-	-	265	control	x	0	0	0	0	-	-	-	-	-	-
+T540	cargo-422-xrl0305-1-p	matched	recovered	different	0	0	475	0	-	-	-	265	control	x	0	0	0	0	-	-	-	-	-	-
+T540	cargo-422-xrl0305-2-p	matched	recovered	different	0	0	399	0	-	-	-	265	control	x	0	0	0	0	-	-	-	-	-	-
+T540	cargo-422-xsl0101-2-p	matched	recovered	different	0	0	387	1	-	-	-	265	control	forwardX	0	0	0	0	-	-	-	-	-	-
+T540	cargo-422-xsl0305-0-p	matched	recovered	different	0	0	220	1	-	-	-	266	control	forwardX	0	0	0	0	-	-	-	-	-	-
+T540	cargo-422-xrl0305-3-p	matched	recovered	different	0	0	456	0	-	-	-	265	control	x	0	0	0	0	-	-	-	-	-	-
+T540	cargo-422-xrl0305-4-p	matched	recovered	different	0	0	380	0	-	-	-	265	control	x	0	0	0	0	-	-	-	-	-	-

@@ -1,0 +1,11 @@
+id	group	frames	secondsBits	clip	equalSlots	bothAbsent	differentSlots	activation
+xrl0302	335	61	40000000	/units/xrl0302/xrl0302_afold01.sca	0,1,10	-	2,3,4,5,6,7,8,9	T540
+xrl0302	336	111	406aaaab	/units/xrl0302/xrl0302_awalk.sca	0	10	1,2,3,4,5,6,7,8,9	T540
+xrl0305	337	71	40155555	/units/xrl0305/xrl0305_adeath01.sca	-	15,18	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17	T540
+xrl0305	338	71	40155555	/units/xrl0305/xrl0305_adeath02.sca	-	15,18	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,16,17	T540
+xrl0305	339	71	40155555	/units/xrl0305/xrl0305_adeath03.sca	0,1,2,16	15,18	3,4,5,6,7,8,9,10,11,12,13,14,17	T540
+xsl0101	406	36	3f955555	/units/xsl0101/xsl0101_adeath01.sca	0,1,2,3,4,5,6,8,9,10	7	-	T540
+xsl0101	407	36	3f955555	/units/xsl0101/xsl0101_adeath02.sca	0,1,2,3,5,6,9,10	7	4,8	T540
+xsl0101	408	36	3f955555	/units/xsl0101/xsl0101_adeath03.sca	0,1,2,3,4,5,6,8,9,10	7	-	T422
+xsl0101	409	76	40200000	/units/xsl0101/xsl0101_afold.sca	0,2,3,4,5,6,8,9,10	1,7	-	T540
+xsl0305	433	41	3faaaaab	/units/xsl0305/xsl0305_adeath.sca	0	-	1,2,3	T540

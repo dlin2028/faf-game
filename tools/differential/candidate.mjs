@@ -12,6 +12,7 @@ import { readReplayResults } from '../replay/outcomes.mjs'
 import { actorLab, fieldPins } from './actor-lab.mjs'
 import { generate, lines, table } from './cases.mjs'
 import { report } from './report.mjs'
+import { checkFaultPair, checkFaultSource, checkFaultLog } from './fault-replay.mjs'
 
 const fixtures = resolve(import.meta.dirname, '../../spec/reference/fixtures')
 const trial = table(join(fixtures, 'T113/inputs.tsv')).find(r => r.trial === '40-urs0201-air-auto-34')
@@ -34,7 +35,7 @@ function verify(root, name, sha) {
   return p
 }
 
-function reference(work, job) {
+function reference(work, job, quarantine) {
   const { id, digest, cap } = job
   const ref = join(work, 'screened', id)
   const manifest = checkedFile(ref, 'manifest.json')
@@ -61,6 +62,10 @@ function reference(work, job) {
   assert.equal(m.writer.stoppedBy, '--stop-beat')
   assert.equal(m.reader.verdict, 'reference-clean')
   for (const run of [m.writer, m.reader]) {
+    if (quarantine) {
+      checkFaultSource(id, identity, run)
+      continue
+    }
     assert([0,1].includes(run.faults), 'unexpected reference traceback')
     // Earlier reviewed records report this startup traceback only as a count.
     if (Object.hasOwn(run,'startupWarnings')) assert.equal(run.faults,run.startupWarnings)
@@ -114,7 +119,7 @@ function auditReads(log, replay, roots) {
   })
 }
 
-async function play(dir, exe, replay, mounts) {
+async function play(dir, exe, replay, mounts, faultCase) {
   const p = name => join(dir, name)
   const env = { SystemRoot: process.env.SystemRoot, windir: process.env.windir, SCFA_NET_LOCAL_ADDRESS: '127.0.0.1' }
   for (const key of ['HOME','USERPROFILE','LOCALAPPDATA','TEMP','TMP','APPDATA','SCFA_ONLINE_VAULT']) {
@@ -144,14 +149,15 @@ async function play(dir, exe, replay, mounts) {
   assert.deepEqual(lines(p('order.txt')), registry)
   const log = lines(p('engine.log'))
   const faults = log.filter(l => /Fault in file |Fault running lua script|Failed to run .* script/i.test(l))
-  assert(faults.length<=1 && faults.every(l => l.includes('SessionInit.lua') && l.includes('GetPreference')), 'unexpected script fault')
+  const fault = faultCase && checkFaultLog(faultCase, log, faults)
+  if (!faultCase) assert(faults.length<=1 && faults.every(l => l.includes('SessionInit.lua') && l.includes('GetPreference')), 'unexpected script fault')
   const markers = log.filter(l => l.startsWith('info: DIFF|')).map(l => l.slice(11))
   put(p('events.tsv'), 'tick\tmarker\n' + markers.map(m => m.replace('|','\t')).join('\n') + '\n')
   const state = lines(p('state.txt'))
   const outcomes = await readReplayResults(p('sync.bin'), p('lanes.csv'), {
     armies: [1,2], readerBeats: state.length, end: null
   })
-  return { native: +verdict[1], warnings: faults.length, outcomes }
+  return { native: +verdict[1], warnings: faults.length, outcomes, ...(fault ? { fault } : {}) }
 }
 
 // Isolate a measured pilot or mutation in a fresh read path. The installed
@@ -277,8 +283,12 @@ export function verifyBatchTools(receipt) {
   assert.deepEqual(receipt.tools,pins.tools,'unexpected batch tools')
 }
 
-export async function runBatch({ work, kit, pin, bin, out, cases, layer }) {
+export const runBatch = options => run(options, false)
+export const diagnoseRiderFault = options => run(options, true)
+
+async function run({ work, kit, pin, bin, out, cases, layer }, quarantine) {
   const jobs = cases.map(generate)
+  if (quarantine) checkFaultPair(jobs)
   assert(jobs.length > 0 && new Set(jobs.map(({ job }) => job.id)).size === jobs.length)
   assert.match(pin, /^[a-f0-9]{64}$/)
   const install = recheck(kit, pin)
@@ -296,7 +306,7 @@ export async function runBatch({ work, kit, pin, bin, out, cases, layer }) {
   const pilot = prepareLayer(root,layer,install,jobs)
   const results = []
   for (const { job, script } of jobs) {
-    const origin = reference(work, job)
+    const origin = reference(work, job, quarantine)
     const { m, replay, ref, identity } = origin
     assert.equal(packages.length, 9)
     assert.deepEqual(packages.map(f => [basename(f.path),f.sha256]), m.mounts.slice(1,10).map(f => [f.name,f.sha256]))
@@ -318,7 +328,7 @@ export async function runBatch({ work, kit, pin, bin, out, cases, layer }) {
     }
     const mounts = [join(dir,'mount'), ...(pilot ? [pilot.directory] : []), ...packages.map(f => join(kit,f.path)), join(kit,'content')]
     check()
-    const run = await play(dir, join(tools,'headless_x64.exe'), replay, mounts)
+    const run = await play(dir, join(tools,'headless_x64.exe'), replay, mounts, quarantine ? job.id : undefined)
     check()
     const reads = auditReads(join(dir,'access.txt'), replay, [...mounts, tools, dir])
     const record = {
@@ -328,12 +338,13 @@ export async function runBatch({ work, kit, pin, bin, out, cases, layer }) {
       observed: Object.fromEntries(outputs.filter(n => !['access.tsv','results.tsv'].includes(n))
         .map(name => [name, hashFile(join(dir,name)).sha256]))
     }
-    save(join(dir,'record.json'),record)
+    save(join(dir,quarantine ? 'fault-record.json' : 'record.json'),record)
     console.log(job.id, record.native, 'native mismatches,', reads.length, 'model and action paths')
     results.push({ dir, ref, record })
   }
   recheck(kit, pin)
   const data = report(results)
+  if (quarantine) return { quarantined:true, ...data }
   save(join(root, 'verified.json'), { pin, overlay: pilot?.digest ?? null, engine, tools: pins.tools, cases: results.map(({ record }) => record.job.id) })
   return data
 }

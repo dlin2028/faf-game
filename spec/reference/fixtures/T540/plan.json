@@ -1,0 +1,358 @@
+[
+  {
+    "id": "xrl0302",
+    "carrier": "ura0104",
+    "class": 1,
+    "firstScout": 0,
+    "scale": "3d5d2f1b",
+    "parents": [
+      -1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      4,
+      5,
+      0
+    ],
+    "endpoints": [
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "paths": [
+      [
+        0,
+        1,
+        2,
+        6
+      ],
+      [
+        0,
+        1,
+        3,
+        7
+      ],
+      [
+        0,
+        1,
+        4,
+        8
+      ],
+      [
+        0,
+        1,
+        5,
+        9
+      ],
+      [
+        0,
+        10
+      ]
+    ],
+    "route": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "static": [
+      "3l>7",
+      "4l>8",
+      "5l>9",
+      "6l"
+    ],
+    "prior": [],
+    "actions": [
+      {
+        "group": "335",
+        "role": "Display.TransportAnimation.Animation",
+        "causes": [
+          "2d",
+          "3d",
+          "4d",
+          "5d"
+        ],
+        "prior": []
+      }
+    ]
+  },
+  {
+    "id": "xrl0305",
+    "carrier": "ura0104",
+    "class": 3,
+    "firstScout": 0,
+    "scale": "3d6147ae",
+    "parents": [
+      -1,
+      0,
+      1,
+      1,
+      1,
+      1,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      0,
+      2,
+      2,
+      2
+    ],
+    "endpoints": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "paths": [
+      [
+        0,
+        1,
+        3,
+        7,
+        11
+      ],
+      [
+        0,
+        1,
+        4,
+        8,
+        12
+      ],
+      [
+        0,
+        1,
+        5,
+        9,
+        13
+      ],
+      [
+        0,
+        1,
+        6,
+        10,
+        14
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        0,
+        1,
+        2,
+        16
+      ],
+      [
+        0,
+        1,
+        2,
+        17
+      ],
+      [
+        0,
+        1,
+        2,
+        18
+      ]
+    ],
+    "route": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "static": [],
+    "prior": [],
+    "actions": [
+      {
+        "group": "337",
+        "role": "Display.AnimationDeath.Animation",
+        "causes": [
+          "0d"
+        ],
+        "prior": []
+      },
+      {
+        "group": "338",
+        "role": "Display.AnimationDeath.Animation",
+        "causes": [
+          "0d"
+        ],
+        "prior": []
+      },
+      {
+        "group": "339",
+        "role": "Display.AnimationDeath.Animation",
+        "causes": [
+          "3o",
+          "4o",
+          "5o",
+          "6o",
+          "17o"
+        ],
+        "prior": []
+      }
+    ]
+  },
+  {
+    "id": "xsl0101",
+    "carrier": "ura0104",
+    "class": 1,
+    "firstScout": 2,
+    "scale": "3d83126f",
+    "parents": [
+      -1,
+      0,
+      1,
+      1,
+      1,
+      2,
+      3,
+      0,
+      4,
+      5,
+      6
+    ],
+    "endpoints": [
+      8
+    ],
+    "paths": [
+      [
+        0,
+        1,
+        4,
+        8
+      ]
+    ],
+    "route": [
+      0,
+      1,
+      4,
+      8
+    ],
+    "static": [],
+    "prior": [
+      "cargo-422-xsl0101-0-p",
+      "cargo-422-xsl0101-1-p"
+    ],
+    "actions": [
+      {
+        "group": "406",
+        "role": "Display.AnimationDeath.Animation",
+        "causes": [],
+        "prior": []
+      },
+      {
+        "group": "407",
+        "role": "Display.AnimationDeath.Animation",
+        "causes": [
+          "4o"
+        ],
+        "prior": []
+      },
+      {
+        "group": "408",
+        "role": "Display.AnimationDeath.Animation",
+        "causes": [],
+        "prior": [
+          "cargo-422-xsl0101-0-p",
+          "cargo-422-xsl0101-1-p"
+        ]
+      },
+      {
+        "group": "409",
+        "role": "Display.TransportAnimation.Animation",
+        "causes": [],
+        "prior": [
+          "cargo-422-xsl0101-0-p",
+          "cargo-422-xsl0101-1-p"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xsl0305",
+    "carrier": "ura0104",
+    "class": 3,
+    "firstScout": 0,
+    "scale": "3dc28f5c",
+    "parents": [
+      -1,
+      0,
+      0,
+      1
+    ],
+    "endpoints": [
+      2,
+      3
+    ],
+    "paths": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        1,
+        3
+      ]
+    ],
+    "route": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "static": [],
+    "prior": [],
+    "actions": [
+      {
+        "group": "433",
+        "role": "Display.AnimationDeath.Animation",
+        "causes": [
+          "1o",
+          "2o"
+        ],
+        "prior": []
+      }
+    ]
+  }
+]

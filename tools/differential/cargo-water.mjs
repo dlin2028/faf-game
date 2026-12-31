@@ -11,7 +11,8 @@ const priorSeats = {
 const actions=spec('v2/attachments/actions')
 const requests={
   uel0303:[14],xsl0101:[8],xsl0104:[18],del0204:[12,17],ual0303:[11],
-  url0303:[16,17,18,19,20,21,22,23],url0106:[4],xal0305:[14],xsl0304:[12,13]
+  url0303:[16,17,18,19,20,21,22,23],url0106:[4],xal0305:[14],xsl0304:[12,13],
+  xsl0305:[2,3],xrl0305:[11,12,13,14,15,16,17,18],xrl0302:[6,7,8,9,10]
 }
 const second=['xsl0101','xsl0104','del0204','ual0303']
 
@@ -44,6 +45,10 @@ export const cargoFamilies={
   ...alternateRiders('cargoLight','url0106'),
   ...alternateRiders('cargoHeavy','xal0305'),
   ...alternateRiders('cargoWalker','xsl0304'),
+  ...alternateRiders('cargoXSL0305','xsl0305'),
+  ...alternateRiders('cargoXRL0305','xrl0305'),
+  ...alternateRiders('cargoXRL0302','xrl0302'),
+  ...Object.fromEntries(Array.from({length:7},(_,i)=>['cargoXSL0101'+(i+2),pair('xsl0101',i+2)])),
   cargoCybranThree:pair('url0303',3),
   cargoCybran:[...pair('url0303',0),...pair('url0303',1)],
   cargoLand:second.flatMap(unit=>pair(unit,0)),
@@ -81,6 +86,9 @@ export function cargoPlan({unit,seed,probe,field,prelude,subject,id},parents){
     assert.deepEqual(parents,[-1,0,1,1,1,2,3,4,0,0,0,1])
     assert.equal(clips.length,0)
     assert.equal(size,2)
+  }else if(unit==='xrl0302'){
+    assert.deepEqual(clips.map(c=>[c.role,c.group]),[['fold',335]])
+    assert.equal(size,1)
   }else assert(clips.some(c=>c.role==='death'))
   return {kind:'sink',water:true,carried:true,subject,unit,seed,field,probe,prelude,parents,
     ...(staticRider?{staticModel:'/units/url0306/url0306_lod0.scm'}:{}),

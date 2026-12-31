@@ -6,7 +6,7 @@ import { parseArgs } from 'node:util'
 import { freshDirectory } from '../files.mjs'
 import { standard, generate, writeCases, familyCases } from './cases.mjs'
 import { guide, loadCases, reduceWalk } from './plan.mjs'
-import { runBatch } from './candidate.mjs'
+import { runBatch, diagnoseRiderFault } from './candidate.mjs'
 import { repeat } from './repeat.mjs'
 import { readBatch, report } from './report.mjs'
 import { auditInstallation } from './coverage.mjs'
@@ -126,6 +126,12 @@ if (rosterPlan) {
   writeCoverage(out,data.trials)
   save(join(out,'delta.json'),delta)
   console.log(JSON.stringify(delta.totals))
+} else if (mode==='rider-fault') {
+  const out = root('out')
+  const data = await diagnoseRiderFault({ ...settings(), out, bin:root('bin'), work:root('work'),
+    cases:loadCases(root('cases')),layer:layer() })
+  save(join(out,'quarantine.json'),data)
+  console.log('Quarantined T540 pair',JSON.stringify(data.summary))
 } else if (mode==='run') {
   const out = root('out')
   const data = await runBatch({ ...settings(), out, bin:root('bin'), work:root('work'),

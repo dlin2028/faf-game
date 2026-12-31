@@ -1,0 +1,5 @@
+id	role	faultMarkers	startupWarnings	additionalFaults	category	normalizedTraceSHA256	precedingOrdinal	precedingMarker	followingOrdinal	followingMarker	totalMarkers	eventsSHA256
+cargo-422-xrl0302-0-a	writer	3	1	1	discarded-object-enable	c2fe20c5e53fe8b35bf94ac3440c9edb9401f61441e37570a2c2736087271b59	9	250/detach	10	458/gone	11	05b60f1490cbb74bb51ed0ae657665b5fde755be5072bc3bac082a6e06024509
+cargo-422-xrl0302-0-a	reader	3	1	1	discarded-object-enable	c2fe20c5e53fe8b35bf94ac3440c9edb9401f61441e37570a2c2736087271b59	9	250/detach	10	458/gone	11	05b60f1490cbb74bb51ed0ae657665b5fde755be5072bc3bac082a6e06024509
+cargo-422-xrl0302-0-p	writer	3	1	1	discarded-object-enable	c2fe20c5e53fe8b35bf94ac3440c9edb9401f61441e37570a2c2736087271b59	3023	255/control	3024	256/rider	5525	f3647c294e3dc249aaa2556e9d6920ee5ce4004e6c6dbde791a3a1d5f8e9715c
+cargo-422-xrl0302-0-p	reader	3	1	1	discarded-object-enable	c2fe20c5e53fe8b35bf94ac3440c9edb9401f61441e37570a2c2736087271b59	3023	255/control	3024	256/rider	5525	f3647c294e3dc249aaa2556e9d6920ee5ce4004e6c6dbde791a3a1d5f8e9715c

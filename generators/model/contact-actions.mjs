@@ -1,13 +1,13 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
 import { eventInputs } from './event-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
 import { aimModel, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
-import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs, walkerLossInputs } from './transfer-controls.mjs'
+import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs, walkerLossInputs, extraRiderInputs } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
 function table(name,root = new URL('../../spec/v2/attachments/',import.meta.url)) {
@@ -195,6 +195,7 @@ const transferControls=measuredControls(transferInputs)
 const cargoLossControls=measuredControls(cargoLossInputs)
 const alternateRiderControls=measuredControls(alternateRiderInputs)
 const walkerLossControls=measuredControls(walkerLossInputs)
+const extraRiderControls=measuredControls(extraRiderInputs)
 const diveControls=measuredControls(diveInputs)
 const receivingControls=measuredControls(receivingInputs)
 const flightControls=measuredControls(table=>receivingInputs(table,true))
@@ -450,9 +451,10 @@ export function movementPoints(design,edition) {
     const impact = hasWaterImpactControls(edition) ? waterImpactControls().anchors.get(design.id) ?? [] : []
     const transfer = hasTransferControls(edition) ? transferControls().anchors.get(design.id) ?? [] : []
     const receiving = hasConsumerControls(edition) ? receivingControls().anchors.get(design.id) ?? [] : []
-    if (crossing.length || events.length || impact.length || transfer.length || receiving.length) {
+    const rider = hasExtraRiderControls(edition) ? extraRiderControls().anchors.get(design.id) ?? [] : []
+    if (crossing.length || events.length || impact.length || transfer.length || receiving.length || rider.length) {
       const prior = movement.anchors.get(design.id) ?? []
-      const anchors=[...prior,...crossing,...events,...impact,...transfer,...receiving].sort((a,b)=>a[0]-b[0])
+      const anchors=[...prior,...crossing,...events,...impact,...transfer,...receiving,...rider].sort((a,b)=>a[0]-b[0])
       return {names:names ?? [],anchors}
     }
   }
@@ -490,6 +492,7 @@ export function movementAction(record,edition) {
   if (hasCargoLossControls(edition)) updated=apply(updated,cargoLossControls())
   if (hasAlternateRiderControls(edition)) updated=apply(updated,alternateRiderControls())
   if (hasWalkerLossControls(edition)) updated=apply(updated,walkerLossControls())
+  if (hasExtraRiderControls(edition)) updated=apply(updated,extraRiderControls())
   if (hasYardControls(edition)) updated=apply(updated,yardActions())
   if (hasUpgradeControls(edition)) updated=apply(updated,upgradeActions())
   if (hasResourceControls(edition)) updated=apply(updated,resourceActions())
