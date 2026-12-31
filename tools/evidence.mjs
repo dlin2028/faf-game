@@ -354,7 +354,11 @@ const playBuilds=Object.freeze({
 
 const exchanges=Object.freeze({
   'sim-103':Object.freeze({pins:arsenicBuilds,bytes:2690731057}),
-  'sim-106':Object.freeze({pins:playBuilds,bytes:2691127329})
+  'sim-106':Object.freeze({pins:playBuilds,bytes:2691127329}),
+  'sim-107':Object.freeze({pins:Object.freeze({
+    production:'07599d82a5fa55c8ade645b2243be32c5e14758b6d8e0014b772606b567469fa',
+    independent:'2018112035d69d56f5f5df6f1f66972e2ebc643e2e49369cf6d38fcd0cfff9b7'
+  }),bytes:2691157649})
 })
 
 export function arsenicProfile(edition) {
@@ -367,7 +371,7 @@ export function arsenicPeer(source) {
     if(source===pins.production)return pins.independent
     if(source===pins.independent)return pins.production
   }
-  requireEvidence(false,'Unknown sim-103 or sim-106 Arsenic Ford installation')
+  requireEvidence(false,'Unknown sim-103, sim-106 or sim-107 Arsenic Ford installation')
 }
 
 export function checkArsenicPlan(request) {

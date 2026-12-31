@@ -17,6 +17,22 @@ test('the play profile pins a recognized local replay identity', () => {
   assert.deepEqual(edition(manifest), { build, launcher: 'Local' })
 })
 
+test('the player guide opens the newly verified profile from the same quoted directory', () => {
+  const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
+  const section = readme.split('## Build from source\n')[1]
+  const example = section.split('```powershell\n')[1].split('\n```')[0]
+  const match = example.match(/^  \.\\Install-Play\.ps1 -Output '(\.\\out\\[^'\n]+)'$/m)
+  assert(match, 'The play instructions must select the verified profile')
+  assert(match[1].includes(' '))
+  assert.deepEqual(example.split('\n'), [
+    '& {',
+    "  $ErrorActionPreference = 'Stop'",
+    match[0],
+    "  & '" + match[1] + "\\Maps.cmd'",
+    '}',
+  ])
+})
+
 // Only the disposable copy accepts this fixture. Exercise the real installer
 // entry point and filesystem checks without building the multi-GB package.
 const builder = `

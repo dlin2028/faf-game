@@ -60,30 +60,56 @@ test('T497 fixed file counts do not admit a T482-sized build or mismatched runti
   }
 })
 
-test('T497 verifies both writers and all four playback identities through shutdown',()=>{
-  const pair={P:pins.production,I:pins.independent}
-  const runs=table('T497/games'), readers=table('T497/playback')
-  assert.deepEqual(runs.map(r=>r.writer),['P','I'])
-  assert.deepEqual(readers.map(r=>r.writer+r.reader),['PP','PI','II','IP'])
-  assert.equal(new Set(runs.map(r=>r.replaySHA256)).size,2)
-  for(const key of ['stateSHA256','checksSHA256']){
-    assert.equal(new Set(runs.map(r=>r[key])).size,1)
-  }
-  for(const key of ['stateSHA256','checksSHA256','syncSHA256','lanesSHA256']){
-    assert(readers.every(r=>/^[a-f0-9]{64}$/.test(r[key])))
-    assert.equal(new Set(readers.map(r=>r[key])).size,1)
-  }
-  for(const r of readers){
-    const w=runs.find(x=>x.writer===r.writer)
-    assert.equal(r.sourceManifest,pair[r.writer])
-    assert.equal(r.targetManifest,pair[r.reader])
-    assert.equal(w.manifestSHA256,r.sourceManifest)
-    assert.equal(w.matchSHA256,request.matchSha256)
-    assert.equal(w.replaySHA256,r.replaySHA256)
-    for(const k of ['states','checks','stored','models','advances'])assert.equal(r[k],w[k])
-    assert.deepEqual([w.status,w.peer],['passed','passed'])
-    assert.deepEqual([+r.states,+r.checks,+r.stored,+r.commands,+r.lastBeat],[3664,74,74,0,3663])
-    assert.deepEqual([+r.readerStates,+r.readerChecks,+r.victory,+r.defeat],[3666,74,3633,3581])
-    assert.deepEqual([+r.registrations,+r.models,+r.generatedPaths],[5334,35,59])
+for(const [set,build] of [['T497','sim-106'],['T505','sim-107']]){
+  test(set+' verifies both writers and all four playback identities through shutdown',()=>{
+    const {pins}=arsenicProfile(build)
+    const pair={P:pins.production,I:pins.independent}
+    const runs=table(set+'/games'), readers=table(set+'/playback')
+    assert.deepEqual(runs.map(r=>r.writer),['P','I'])
+    assert.deepEqual(readers.map(r=>r.writer+r.reader),['PP','PI','II','IP'])
+    assert.equal(new Set(runs.map(r=>r.replaySHA256)).size,2)
+    for(const key of ['stateSHA256','checksSHA256']){
+      assert.equal(new Set(runs.map(r=>r[key])).size,1)
+    }
+    for(const key of ['stateSHA256','checksSHA256','syncSHA256','lanesSHA256']){
+      assert(readers.every(r=>/^[a-f0-9]{64}$/.test(r[key])))
+      assert.equal(new Set(readers.map(r=>r[key])).size,1)
+    }
+    for(const r of readers){
+      const w=runs.find(x=>x.writer===r.writer)
+      assert.equal(r.sourceManifest,pair[r.writer])
+      assert.equal(r.targetManifest,pair[r.reader])
+      assert.equal(w.manifestSHA256,r.sourceManifest)
+      assert.equal(w.matchSHA256,request.matchSha256)
+      assert.equal(w.replaySHA256,r.replaySHA256)
+      for(const k of ['states','checks','stored','models','advances'])assert.equal(r[k],w[k])
+      assert.deepEqual([w.status,w.peer],['passed','passed'])
+      assert.deepEqual([+r.states,+r.checks,+r.stored,+r.commands,+r.lastBeat],[3664,74,74,0,3663])
+      assert.deepEqual([+r.readerStates,+r.readerChecks,+r.victory,+r.defeat],[3666,74,3633,3581])
+      assert.deepEqual([+r.registrations,+r.models,+r.generatedPaths],[5334,35,59])
+    }
+  })
+}
+
+test('T505 keeps the independent reader on its designated sim-107 play installation',()=>{
+  const next='sim-107'
+  const {pins:pair,bytes:size}=arsenicProfile(next)
+  assert.equal(size,2691157649)
+  assert.deepEqual(pair,{
+    production:'07599d82a5fa55c8ade645b2243be32c5e14758b6d8e0014b772606b567469fa',
+    independent:'2018112035d69d56f5f5df6f1f66972e2ebc643e2e49369cf6d38fcd0cfff9b7'
+  })
+  assert.deepEqual(edition(pair.production),{build:next,launcher:'Local'})
+  assert.equal(arsenicPeer(pair.production),pair.independent)
+  assert.equal(arsenicPeer(pair.independent),pair.production)
+  assert.throws(()=>arsenicPeer('899897790bdadee520213f0035a265c0bdea81a26b65267b1349bc453196d7f9'),/Unknown/)
+  const args=['A16 P','A16 I','report']
+  assert.deepEqual(exchangeArgs(['--edition',next,...args]),[...args.map(p=>resolve(p)),next])
+  for(const other of [arsenicBuilds,pins]){
+    for(const source of Object.values(pair))for(const target of Object.values(other)){
+      const writer={...request,manifestSha256:source}
+      const reader={...request,manifestSha256:target}
+      assert.throws(()=>validateArsenic(writer,{}, {request:reader,stdout:''},{}),/Arsenic Ford peer/)
+    }
   }
 })

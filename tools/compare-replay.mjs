@@ -7,6 +7,7 @@ import { basename, dirname, join, parse, relative, sep } from 'node:path'
 import { performance } from 'node:perf_hooks'
 import pins from '../spec/reproduction/pins.json' with {type:'json'}
 import { checkedFile, fileMatches, freshDirectory, hashFile, requireFact } from './files.mjs'
+import { arsenicProfile } from './evidence.mjs'
 import { recheck } from './package.mjs'
 import { readLocalFile } from './replay.mjs'
 import { compareReadings } from './replay/comparison.mjs'
@@ -77,13 +78,19 @@ function checkInstall(root, hash) {
   return manifest
 }
 
+export function readerEdition(hash) {
+  const build = 'sim-107'
+  if (hash === arsenicProfile(build).pins.independent) return {build,launcher:'Independent'}
+  return edition(hash)
+}
+
 function installed(paths, role, input) {
   const root = paths[role]
   location(root,'directory')
   const file = checkedFile(root,'manifest.json')
   location(file,'file')
   const hash = hashFile(file).sha256
-  const installation = {...edition(hash),manifest:hash}
+  const installation = {...readerEdition(hash),manifest:hash}
   const manifest = checkInstall(root,hash)
   const field = fieldIdentity(manifest,input.header)
   return {role,root,installation,field,issues:[]}

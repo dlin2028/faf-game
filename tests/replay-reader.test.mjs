@@ -50,6 +50,21 @@ test('rejects reordered or foreign mounts, incorrect engine, game and fixes', ()
   }
 })
 
+test('a named skirmish mismatch must identify the original report at the same beat',()=>{
+  const stored='1'.repeat(32), computed='2'.repeat(32), name='Seat (1) [A]+'
+  const input={recording:{producer:'skirmish'},header:{sources:[{name}]},reports:[{beat:50,digest:stored,source:0}]}
+  function parse(line, data=input){
+    return checkMessages('warning: '+line,'[headless] DESYNC-LINE '+line,1,data)
+  }
+  const message='Beat 50 checksum does not match: '+computed+' (sim) != '+stored+' ('+name+').'
+  assert.deepEqual(parse(message),[{beat:50,computed,stored}])
+  for(const bad of [message.replace('50','100'),message.replace(name,'Seat (1) A'),
+    message.replace(stored,'a'.repeat(32)),message.replace(name,'one\ttwo')])assert.throws(()=>parse(bad))
+  assert.throws(()=>parse(message,{...input,header:{sources:[]}}))
+  assert.throws(()=>parse(message,{...input,recording:{producer:'local'}}))
+  assert.throws(()=>parse(message,{...input,reports:[]}))
+})
+
 test('binds the desync diagnostic to the ordered native warning lines', () => {
   const msg='Beat 50 checksum does not match: '+'c'.repeat(32)+' (sim) != '+'a'.repeat(32)+' (server).'
   const log='warning: '+msg

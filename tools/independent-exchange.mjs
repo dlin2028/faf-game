@@ -117,7 +117,7 @@ export function exchangeArgs(args) {
   arsenicProfile(edition)
   const paths=explicit?args.slice(2):args
   assert(paths.length===3 && paths.every(p=>p && !p.startsWith('--')),
-    'Expected [--edition sim-106] production independent new-output')
+    'Expected [--edition sim-103|sim-106|sim-107] production independent new-output')
   return [...paths.map(p=>resolve(p)),edition]
 }
 

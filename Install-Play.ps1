@@ -9,8 +9,8 @@ $ErrorActionPreference = 'Stop'
 
 # Advance both values together after verifying the local launcher build.
 $playProfile = @{
-    Edition = 'sim-100'
-    Manifest = '305ab14b540f425bd291553395c1ae81d6ae7c6444d5e39865b034693fb8f6e2'
+    Edition = 'sim-107'
+    Manifest = '07599d82a5fa55c8ade645b2243be32c5e14758b6d8e0014b772606b567469fa'
 }
 
 function Get-LocalPlayPath([string]$Path) {

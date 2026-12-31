@@ -51,13 +51,20 @@ export function checkMounts(game, root, local) {
   return expected
 }
 
-export function checkMessages(game, stdout, count) {
+export function checkMessages(game, stdout, count, input) {
   const mismatches = game.split(/\r?\n/).filter(line=>/checksum does not match/i.test(line))
   const reported = stdout.split(/\r?\n/).filter(line=>line.includes('DESYNC-LINE'))
   const messages = mismatches.map(line=>{
-    const fields = /^warning: Beat (\d+) checksum does not match: ([a-f0-9]{32}) \(sim\) != ([a-f0-9]{32}) \(server\)\.$/.exec(line)
+    const fields = /^warning: Beat (\d+) checksum does not match: ([a-f0-9]{32}) \(sim\) != ([a-f0-9]{32}) \(([^\x00-\x1f\x7f]+)\)\.$/.exec(line)
     requireFact(fields && fields[2]!==fields[3], 'Malformed mismatch warning')
-    return {beat:Number(fields[1]),computed:fields[2],stored:fields[3]}
+    const beat = Number(fields[1])
+    const [, ,computed,stored,source] = fields
+    if (source!=='server') {
+      const match = input?.recording.producer==='skirmish' && input.reports.some(r=>
+        r.beat===beat && r.digest===stored && input.header.sources[r.source]?.name===source)
+      requireFact(match,'Unexpected checksum authority')
+    }
+    return {beat,computed,stored}
   })
   const expected = mismatches.map(line=>line.replace('warning: ','[headless] DESYNC-LINE '))
   requireFact(messages.length===count && equal(reported,expected),'Inconsistent mismatch messages')
@@ -107,7 +114,7 @@ export async function collect(side, manifest, input) {
   side.native = attempt(side,()=>nativeSummary(stdout,side.process.exit,recording.armies,recording.advances))
   if (!side.native) return
   const {end,beats,desyncs,mismatches} = side.native
-  side.messages = attempt(side,()=>checkMessages(game,stdout,mismatches))
+  side.messages = attempt(side,()=>checkMessages(game,stdout,mismatches,input))
   for (const [lane,file,interval] of [['states','state.txt',1],['checks','checks.txt',50]]) {
     side[lane] = attempt(side,()=>samples(text(file),interval,beats))
     if (!side[lane]?.complete) side.issues.push('Incomplete or malformed '+lane)
