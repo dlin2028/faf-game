@@ -7,6 +7,7 @@ import { flareFields,flareProbes } from './tactical.mjs'
 import { presetFields,presetProbes } from './preset.mjs'
 import { visionFields,visionProbes } from './vision.mjs'
 import { shoreDeathFields,shoreDeathProbes } from './shore-death.mjs'
+import { shoreTurnFields,shoreTurnProbes } from './shore-turn.mjs'
 import { rearFields,rearProbes } from './rear.mjs'
 import { stormFields,stormProbes } from './storm.mjs'
 import { effectsFields,effectsProbes } from './creation-effects.mjs'
@@ -112,6 +113,7 @@ fields.creationEffects=effectsFields
 fields.launcherBands=launcherFields
 fields.dart=dartFields
 fields.rear=rearFields
+fields.shoreTurn=shoreTurnFields
 fields.releaseBuild=releaseFields
 fields.incoming=incomingFields
 fields.split=splitFields
@@ -149,6 +151,7 @@ const probes = {
   launcherBands:launcherProbes,
   dart:dartProbes,
   rear:rearProbes,
+  shoreTurn:shoreTurnProbes,
   releaseBuild:releaseProbes,
   incoming:incomingProbes,
   split:splitProbes,

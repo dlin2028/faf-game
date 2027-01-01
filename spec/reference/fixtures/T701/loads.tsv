@@ -1,0 +1,7 @@
+pair	provider	path	reads
+turn-701	units.scd	/units/urs0201/urs0201_lod0.scm	1
+turn-701	units.scd	/units/urs0201/urs0201_atransform02.sca	3
+turn-701	units.scd	/units/urs0201/urs0201_awalk.sca	2
+turn-701	units.nx2	/units/ueb2109/ueb2109_lod0.scm	1
+turn-701	projectiles.scd	/projectiles/tananglertorpedo01/tananglertorpedo01_lod0.scm	1
+turn-701	meshes.scd	/meshes/projectiles/debris_misc_04_lod0.scm	1

@@ -7,6 +7,7 @@ import { inspectFlare } from './flare-observations.mjs'
 import { inspectPreset } from './preset-observations.mjs'
 import { inspectVision } from './vision.mjs'
 import { inspectShoreDeath } from './shore-death.mjs'
+import { inspectTurn, compareTurnDecals } from './shore-turn-observations.mjs'
 import { inspectRear } from './rear.mjs'
 import { inspectStorm } from './storm.mjs'
 import { inspectCreationEffects } from './creation-effects.mjs'
@@ -423,7 +424,8 @@ export function compareEvents(job, left, right) {
   const support = job.kind==='preset' ? inspectPreset(job,left) : null
   const sight = job.kind==='vision' ? inspectVision(job,left) : null
   const sinking = job.kind==='shoreDeath' ? inspectShoreDeath(job,left) : null
-  const opposed = job.kind==='rear' ? inspectRear(job,left) : null
+  const opposed = job.kind==='rear' ? inspectRear(job,left) :
+    job.kind==='shoreTurn' ? inspectTurn(job,left) : null
   const storm = job.kind==='storm' ? inspectStorm(job,left) : null
   const creationEffects = job.kind==='creationEffects' ? inspectCreationEffects(job,left) : null
   const orbital = job.kind==='orbital' ? inspectOrbital(job,left) : null
@@ -637,12 +639,14 @@ export function compareCase({ dir, ref, record }) {
   const matchedResults = jsonEqual(observedResults,expectedResults)
   const missingReports = left.checks.filter(s => parseInt(s) <= job.cap && !reports.some(r => r.beat === parseInt(s)))
   const comparisonList = Object.values(comparison)
-  const live = comparisonList.every(r => !r.live.different) && native === 0 && matchedResults
+  const decals = job.kind==='shoreTurn' ? compareTurnDecals(readFileSync(join(dir,'lanes.csv'),'utf8'),
+    table(new URL('../../spec/reference/fixtures/T701/decals.tsv',import.meta.url))) : null
+  const live = !decals?.different && comparisonList.every(r => !r.live.different) && native === 0 && matchedResults
   const tails = comparisonList.every(r => !r.tail.different)
-  const first = comparisonList.map(r => r.live.first).filter(Boolean).sort((a,b) => a.tick-b.tick)[0] ?? null
+  const first = comparisonList.map(r => r.live.first).concat(decals?.first).filter(Boolean).sort((a,b) => a.tick-b.tick)[0] ?? null
   const referenceReads = table(join(ref,'access.tsv')).filter(r => /\.(?:scm|sca)$/.test(r.path))
   return {
-    job, candidate, replay, manifest, overlay: record.overlay ?? null, live, tails, native, events, streams: comparison,
+    job, candidate, replay, manifest, overlay: record.overlay ?? null, live, tails, native, events, streams: comparison, ...(decals ? {decals} : {}),
     strict: live && tails && !events.different && !missingReports.length,
     first, scheduled: { received: reports.length, missing: missingReports.map(s => parseInt(s)) },
     outcomes: { expectedResults, observedResults, matchedResults, unresolved: outcomes.missing },

@@ -7,6 +7,7 @@ import { flare, tacticalCases } from './tactical.mjs'
 import { preset, presetCases, presetPilot, presetRest } from './preset.mjs'
 import { vision, visionCases } from './vision.mjs'
 import { shoreDeath, shoreDeathCases, shoreSeedCases, shoreEarlySeedCases, shoreLateCases } from './shore-death.mjs'
+import { shoreTurn, shoreTurnCases } from './shore-turn.mjs'
 import { crossing, rearCases, shoreCases } from './rear.mjs'
 import { storm,stormCases } from './storm.mjs'
 import { creationEffects,effectsCases } from './creation-effects.mjs'
@@ -104,6 +105,8 @@ families.launcherBands=launcherBandCases
 families.dart=dartCases
 families.rear=rearCases
 families.shore=shoreCases
+generators.shoreTurn=shoreTurn
+families.shoreTurn=shoreTurnCases
 generators.releaseBuild=releaseBuild
 families.releaseBuild=releaseCases
 families.releaseTravel=travelCases

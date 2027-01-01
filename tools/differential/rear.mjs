@@ -179,15 +179,24 @@ const slots=[0,7,19,23,25,44,12,22,24,43]
 export function inspectRear(job,left){
   const {id,kind,probe,field}=job
   assert.equal(crossing({id,kind,probe,field}).plan.cap,job.cap)
+  return inspectCrossing(job,left,{
+    fields:rearFields,probes:rearProbes,slots,placed:placementTick(id),
+    layers:['Land','Water'],bindings:[['urs0201',4,'AntiTorpedoF'],['ueb2109',1,'Turret01']],
+    launchers:{4:['Muzzle_Front','Muzzle_Back']},
+  })
+}
+
+export function inspectCrossing(job,left,{fields,probes,slots,placed,layers,bindings,launchers,allowEmpty=false}) {
+  const {probe} = job
   const owners=new Map(),trace=new Map()
   const shots=[],bodies=[],binds=[],spawns=[]
   let ship,enemy,body
   const crossings=[]
   for(const [i,{tick,marker}] of left.entries()){
     const [tag,...v]=marker.split('|'),t=+tick
-    assert(Object.hasOwn(rearFields,tag),tag)
-    assert.equal(v.length,rearFields[tag].split(' ').filter(Boolean).length,tag)
-    if(!probe)assert(!rearProbes.includes(tag))
+    assert(Object.hasOwn(fields,tag),tag)
+    assert.equal(v.length,fields[tag].split(' ').filter(Boolean).length,tag)
+    if(!probe)assert(!probes.includes(tag))
     const [key,a]=v
     if(tag==='spawn'){
       owners.set(key,a)
@@ -214,17 +223,22 @@ export function inspectRear(job,left){
       assert.equal(+key,shots.length+1)
       assert.equal(v[3],'string')
       if(a===ship){
-        assert.equal(v[2],'4')
-        assert(['Muzzle_Front','Muzzle_Back'].includes(v[4]))
+        assert(Object.hasOwn(launchers,v[2]) && launchers[v[2]].includes(v[4]),marker)
       }else assert.deepEqual([a,v[2],v[4],v[5]],[enemy,'1','Turret_Muzzle',ship])
       shots.push({serial:+key,tick:t,entity:a,weapon:+v[2],selector:v[4],target:v[5]})
     }else if(['aim','muzzle','birth','contact','impact','flight','goal','lost','no-shot'].includes(tag)){
       const shot=shots[+key-1]
       assert(shot)
-      if(['aim','muzzle','birth'].includes(tag)){
+      if(['aim','muzzle','birth','no-shot'].includes(tag)){
         assert.equal(t,shot.tick)
-        const order=['aim','muzzle','birth']
-        assert.equal(tag,order[shot.reads??0])
+        if(allowEmpty && tag==='muzzle' && !shot.reads) shot.reads=1
+        if(allowEmpty && tag==='no-shot'){
+          assert.equal(shot.reads,2)
+          shot.empty=true
+        }else{
+          const order=['aim','muzzle','birth']
+          assert.equal(tag,order[shot.reads??0])
+        }
         shot.reads=(shot.reads??0)+1
       }else{
         assert(shot.projectile)
@@ -234,13 +248,13 @@ export function inspectRear(job,left){
       if(tag==='birth')shot.projectile=a
     }
   }
-  assert.deepEqual(spawns,[[5,'urs0201'],[placementTick(id),'ueb2109']])
+  assert.deepEqual(spawns,[[5,'urs0201'],[placed,'ueb2109']])
   assert(owners.has(ship)&&owners.has(enemy))
-  assert.deepEqual(crossings,['Land','Water'])
+  assert.deepEqual(crossings,layers)
   assert.deepEqual([+left.at(-1).tick,left.at(-1).marker],[job.cap-1,'end'])
   if(probe){
-    assert.deepEqual(binds,[['urs0201',4,'AntiTorpedoF'],['ueb2109',1,'Turret01']])
-    assert(shots.every(t=>t.reads===3&&t.projectile))
+    assert.deepEqual(binds,bindings)
+    assert(shots.every(t=>t.reads===3&&(t.projectile||t.empty)))
     assert(shots.length&&bodies.length)
     for(const b of bodies)assert.deepEqual(b.slots,slots)
   }
@@ -251,6 +265,10 @@ export function activateRear(job,events,add){
   add('urs0201','movement','move','enter water under live torpedo fire')
   add('urs0201','terrain','actor','land to water transition')
   if(!job.probe)return
+  activateCrossing(events,add,slots)
+}
+
+export function activateCrossing(events,add,slots) {
   for(const k of slots)add('urs0201','attachment','point','crossing slot '+k,events.points['urs0201/'+k]??null)
   for(const [id,scope]of [['urs0201','defensive projectile'],['ueb2109','incoming torpedo']]){
     for(const stage of ['muzzle','birth','flight','contact'])

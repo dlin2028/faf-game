@@ -7,6 +7,7 @@ import { activateFlare, flareContrasts } from './flare-observations.mjs'
 import { activatePreset } from './preset-observations.mjs'
 import { activateVision } from './vision.mjs'
 import { activateShoreDeath, killTick } from './shore-death.mjs'
+import { activateTurn } from './shore-turn-observations.mjs'
 import { activateRear, placementTick } from './rear.mjs'
 import { activateStorm } from './storm.mjs'
 import { activateCreationEffects } from './creation-effects.mjs'
@@ -131,6 +132,8 @@ export function activation(row,neutral=false) {
     if(job.probe&&neutral) activateVision(events,add)
   } else if (job.kind==='shoreDeath') {
     if(!job.probe||neutral) activateShoreDeath(job,events,add)
+  } else if (job.kind==='shoreTurn') {
+    if(!job.probe||neutral) activateTurn(job,events,add)
   } else if (job.kind==='rear') {
     if(!job.probe||neutral) activateRear(job,events,add)
   } else if (job.kind==='storm') {
@@ -370,6 +373,7 @@ export function family(job) {
   const { id, probe, digest, ...inputs } = job
   if (job.kind==='storm') inputs.seed=matchSeed(id)
   if (job.kind==='rear') inputs.placed=placementTick(id)
+  if (job.kind==='shoreTurn') Object.assign(inputs,{placed:148,returnTick:187})
   if (job.kind==='shoreDeath') {
     inputs.seed=matchSeed(id)
     inputs.killed=killTick(id)
@@ -401,7 +405,10 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire','waterEntry','undersea','afloat','orbital','creationEffects','storm','rear','shoreDeath','dart','launcherBands','vision','preset','flare','split','incoming','releaseBuild'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if (clean.job.kind==='shoreTurn') {
+        pair.sameLiveBehavior &&= clean.decals.digest===probe.decals.digest
+      }
+      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire','waterEntry','undersea','afloat','orbital','creationEffects','storm','rear','shoreTurn','shoreDeath','dart','launcherBands','vision','preset','flare','split','incoming','releaseBuild'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
@@ -415,7 +422,7 @@ export function report(batch) {
         (probe.job.kind!=='launcherBands'||probe.events.launcherBands.poseFieldsOnly) &&
         (probe.job.kind!=='dart'||probe.events.dart.poseFieldsOnly) &&
         (probe.job.kind!=='shoreDeath'||probe.events.shoreDeath.poseFieldsOnly) &&
-        (probe.job.kind!=='rear'||probe.events.rear.poseFieldsOnly) &&
+        (!['rear','shoreTurn'].includes(probe.job.kind)||probe.events.rear.poseFieldsOnly) &&
         (probe.job.kind!=='structureHits'||probe.events.structureHits.poseFieldsOnly) &&
         (probe.job.kind!=='mobileDamage'||probe.events.mobileDamage.poseFieldsOnly) &&
         (probe.job.kind!=='structureDamage'||probe.events.structureDamage.poseFieldsOnly) &&
