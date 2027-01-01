@@ -23,7 +23,7 @@ const mountsDigest = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03e
 function inputs(job){
   const repo=resolve(fixtures,'../../..')
   if(job.field==='syrtis'){
-    assert.equal(job.kind,'storm')
+    assert.equal(job.kind,job.id.startsWith('rear-642-')?'rear':'storm')
     return {...syrtisLab(repo,process.env.FAF_GAME_SYRTIS_FIELD,job.id),stem:syrtisStem,digest:syrtisMounts}
   }
   return {...actorLab(repo,job.field,job.id),stem:'mount/maps/actor_lab.v0001/actor_lab',digest:mountsDigest}

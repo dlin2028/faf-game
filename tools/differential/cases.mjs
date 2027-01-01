@@ -1,3 +1,4 @@
+import { crossing, rearCases, shoreCases } from './rear.mjs'
 import { storm,stormCases } from './storm.mjs'
 import { creationEffects,effectsCases } from './creation-effects.mjs'
 import { orbital,orbitalCases } from './orbital.mjs'
@@ -87,6 +88,9 @@ generators.orbital=orbital
 families.orbital=orbitalCases
 generators.creationEffects=creationEffects
 families.creationEffects=effectsCases
+generators.rear=crossing
+families.rear=rearCases
+families.shore=shoreCases
 generators.storm=storm
 families.storm=stormCases
 generators.landEffects=landEffects

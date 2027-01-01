@@ -1,3 +1,4 @@
+import { rearFields,rearProbes } from './rear.mjs'
 import { stormFields,stormProbes } from './storm.mjs'
 import { effectsFields,effectsProbes } from './creation-effects.mjs'
 import { orbitalFields,orbitalProbes } from './orbital.mjs'
@@ -99,6 +100,7 @@ fields.undersea=underseaFields
 fields.afloat=afloatFields
 fields.orbital=orbitalFields
 fields.creationEffects=effectsFields
+fields.rear=rearFields
 fields.storm=stormFields
 fields.boardingContact=boardingFields
 fields.landEffects=landFields
@@ -126,6 +128,7 @@ const probes = {
   afloat:afloatProbes,
   orbital:orbitalProbes,
   creationEffects:effectsProbes,
+  rear:rearProbes,
   storm:stormProbes,
   boardingContact:boardingProbes,
   landEffects:landProbes,

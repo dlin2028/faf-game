@@ -149,6 +149,27 @@ directory as an opaque input to the comparison runner. Keep separate
 live, ordered and shutdown verdicts. The two destruction paths share
 script hashes and differ in match seed and recording identity.
 
+## Moving rear target and launch points
+
+Generate [two tower timings](../../spec/reference/fixtures/T640/README.md)
+with `rear` and the [generated shoreline](../../spec/reference/fixtures/T642/README.md)
+with `shore`. Use separate output directories. Both providers must use
+the same verified field for the second family. Keep the entry delay,
+command order, match seed and map inputs fixed within each pair.
+
+```powershell
+$tool = 'tools/differential/main.mjs'
+$env:FAF_GAME_SYRTIS_FIELD=(Resolve-Path 'out/Neroxis 124/content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz').Path
+node $tool plan --family rear --out C:/lab/rear-cases
+node $tool plan --family shore --out C:/lab/shore-cases
+node --test tests/differential-rear.test.mjs tests/differential-shore.test.mjs
+```
+
+Follow the reference and candidate steps below. Check the ordinary and
+observed streams independently for each placement. Compare both the
+first unequal launch or target read and every live tick. A short change
+in contact timing can fall entirely between scheduled checks.
+
 ## Reference reviewer
 
 Only the specification reviewer runs this step. Follow

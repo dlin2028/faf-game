@@ -169,7 +169,7 @@ export const syrtisPins={
 
 export function syrtisLab(repo,folder,id){
   assert(folder,'Specify the generated Syrtis Plateau map directory')
-  assert(/^storm-(?:637|638-9828)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
+  assert(/^(?:storm-(?:637|638-9828)|rear-642)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
   const seed=matchSeed(id)
   const files={...syrtisPins}
   if(seed===9828)files['match.lua']='26509751c8aecb3f64cc6632a7750ef6ad501df41c8fd9d5c39078e2c15b19f1'

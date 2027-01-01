@@ -108,7 +108,7 @@ function setup(job,source) {
   let files, trial
   const field = variant === 'syrtis' ? syrtisStem : stem
   if (variant === 'syrtis') {
-    assert(/^storm-(?:637|638-9828)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
+    assert(/^(?:storm-(?:637|638-9828)|rear-642)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
     const lab = syrtisField(repo,id)
     fs.mkdirSync(join(dir,'mount/maps/lab_syrtis.v0001'),{recursive:true})
     for (const [name,bytes] of Object.entries(lab.data)) put(join(dir,name),bytes)

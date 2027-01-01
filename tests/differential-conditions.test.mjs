@@ -25,3 +25,10 @@ test('T649 preserves the two storm seeds even with identical case scripts',()=>{
   assert.equal(p.digest,q.digest)
   assert.notEqual(family(a),family(b))
 })
+
+test('T649 separates tower placement ticks and the generated crossing',()=>{
+  const [early,,late,,shore]=conditions('rear','shore')
+  assert.equal(early.field,late.field)
+  assert.notEqual(early.field,shore.field)
+  assert.equal(new Set([early,late,shore].map(family)).size,3)
+})
