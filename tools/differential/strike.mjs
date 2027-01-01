@@ -20,12 +20,40 @@ const naval=Map.groupBy(input('weapons').filter(r=>{
   return c.variant==='base'&&c.motion==='RULEUMT_Air'&&r.category==='Anti Navy'&&r.hasProjectile==='1'
 }),r=>r.id)
 
+function airborne(category){
+  return Map.groupBy(input('weapons').filter(r=>{
+    const c=caps.get(r.id)
+    return c.variant==='base'&&c.motion==='RULEUMT_Air'&&r.category===category&&r.hasProjectile==='1'
+  }),r=>r.id)
+}
+function uncovered(set,mounts){
+  return table(new URL('../../spec/reference/fixtures/'+set+'/operations.tsv',import.meta.url))
+    .filter(r=>mounts.has(r.id)&&['movement','targeting','weapons'].every(k=>r.untested.split(',').includes(k)))
+    .map(r=>r.id).sort()
+}
+const direct=airborne('Direct Fire'),intercept=airborne('Anti Air')
+const pending=uncovered('T674',direct)
+const fighters=uncovered('T684',intercept).filter(id=>!pending.includes(id))
+
+function interceptPair(id){
+  return pair(id).map(r=>({...r,id:r.id.replace('strike-','strike-intercept-'),seed:707,air:true,
+    actors:[{...r.actors[0],dx:12,dz:-16}]}))
+}
+
+function directPair(id){
+  return pair(id).map(r=>({...r,id:r.id.replace('strike-','strike-direct-'),seed:704,
+    actors:[{...r.actors[0],dx:16}]}))
+}
 function seaPair(id){
   const distance=id==='uaa0310'?40:24
   return pair(id).map(r=>({...r,id:r.id.replace('strike-','strike-sea-'),seed:451,field:'beach',
     actors:[{id,x:104-distance,z:192,dx:distance,dz:0,heading:90}]}))
 }
 export const strikeFamilies={
+  strikeInterceptPilot:interceptPair('uaa0104'),
+  strikeIntercept:fighters.filter(id=>id!=='uaa0104').flatMap(interceptPair),
+  strikeDirectPilot:directPair('ura0401'),
+  strikeDirect:pending.filter(id=>id!=='ura0401').flatMap(directPair),
   strikeSea:[...naval.keys()].sort().flatMap(seaPair),
   strikePilot:pilot.flatMap(pair),
   strikeRest:bombs.map(r=>r.id).filter(id=>!pilot.includes(id)).sort().flatMap(pair)
@@ -42,8 +70,14 @@ export function strikePlan(options){
     const {actors:[actor],probe,kind,field,seed,start,cap,health}=options
     const {id,x,z,dx,dz,heading}=actor
     assert.equal(options.actors.length,1)
-    assert.deepEqual({id:options.id,actors:[{id,x,z,dx,dz,heading}],probe,kind,field,seed,start,cap,health},expected)
+    assert.deepEqual({id:options.id,actors:[{id,x,z,dx,dz,heading}],probe,kind,field,seed,start,cap,health,
+      ...(options.air?{air:options.air}:{})},expected)
   }else assert.deepEqual(options,expected)
+  if(expected.seed===704||expected.seed===707){
+    const source=expected.air?intercept:direct
+    const weapons=source.get(expected.actors[0].id).map(r=>({index:+r.index0+1,label:r.label}))
+    return {seed:expected.seed,ground:targetRoute(expected.air?'uea0107':'uab0101',10),strike:{...weapons[0],weapons}}
+  }
   if(expected.seed===451){
     const id=expected.actors[0].id
     const weapons=naval.get(id).map(r=>({index:+r.index0+1,label:r.label}))

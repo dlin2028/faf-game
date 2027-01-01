@@ -44,8 +44,9 @@ export function targetRoute(enemy,order){
   const rows=controls.get(enemy)
   assert.equal(rows.length,+count)
   const slots=rows.filter(r=>r.roles.split(',').includes('target')).map(r=>+r.slot)
-  assert.deepEqual(slots,enemy==='uab0103'?[6,13,33,54]:targets[enemy])
-  const path=new Set()
+  const expected={...targets,uab0103:[6,13,33,54],uea0107:[]}
+  assert.deepEqual(slots,expected[enemy])
+  const path=new Set(enemy==='uea0107'?[0]:[])
   for(const slot of slots) {
     for(let n=slot;n>=0;n=+rows[n].parent) {
       assert.equal(+rows[n].slot,n)

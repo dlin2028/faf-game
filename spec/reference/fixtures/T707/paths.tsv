@@ -1,0 +1,16 @@
+id	index	rack	ordinal	selector	path	calls	births
+uaa0104	1	1	1	Muzzle_R	0/1/6/20	39	39
+uaa0104	2	1	1	Muzzle_L	0/1/7/21	36	36
+uaa0104	3	1	1	Muzzle_F	0/1/3/18	6	6
+uaa0104	4	1	1	Muzzle_B	0/1/5/19	9	9
+uaa0102	1	1	1	Turret_Muzzle_Right	0/2	33	33
+uaa0102	2	1	1	Turret_Muzzle_Left	0/1	33	33
+uaa0303	1	1	1	Muzzle	0/3	1	1
+uea0102	1	1	1	Muzzle	0/5	10	10
+uea0303	1	1	1	Aim	0/6	2	2
+ura0102	1	1	1	Left_Muzzle01	0/1	33	33
+ura0102	2	1	1	Right_Muzzle01	0/3	33	33
+ura0303	1	1	1	Aim	0/6	2	2
+xaa0202	1	1	1	Muzzle	0/16	12	11
+xsa0102	1	1	1	Muzzle	0/2	30	30
+xsa0303	1	1	1	Muzzle	0/1	1	1

@@ -73,7 +73,7 @@ export function fire(options={},observation) {
     assert.equal(start,23)
     assert.equal(cap,200)
   }
-  assert.equal(air,!!upgrade || !!repeat || /^fire-air-\d+-\d+-[ap]$/.test(id??''),'invalid air firing request')
+  assert.equal(air,extra?.seed===707 || !!upgrade || !!repeat || /^fire-air-\d+-\d+-[ap]$/.test(id??''),'invalid air firing request')
   if(upgrade) {
     assert.equal(actors.length,1)
     assert.equal(actors[0].id,'url0301')
@@ -169,14 +169,14 @@ local function bind(row,index)
         local n=calls
         local target=self:GetCurrentTarget()
         local kind=type(selector)
-        mark('launch',n,id,index,kind,tostring(selector),table.getn(arg),target and target:GetEntityId() or -1)${entry?`\n        mark('weapon-layer',n,id,u:GetCurrentLayer())`:''}${strike?`\n        mark(\'source\',n,row.outer or 0)`:''}${air?`
+        mark('launch',n,id,index,kind,tostring(selector),table.getn(arg),target and target:GetEntityId() or -1)${entry?`\n        mark('weapon-layer',n,id,u:GetCurrentLayer())`:''}${strike?`\n        mark(\'source\',n,row.outer or 0)`:''}${ground?targetObservation(ground):''}${air?`
         if target and not target:BeenDestroyed() then
             local a,b,c=target:GetPositionXYZ()
             local q=target:GetOrientation()
             mark('air-aim',n,target:GetEntityId(),target:GetCurrentLayer(),a,b,c,q[4],q[1],q[2],q[3])
         else
             mark('air-aim',n,-1,'-','-','-','-','-','-','-','-')
-        end`:''}${ground?targetObservation(ground):''}
+        end`:''}
         if (kind=='string' and u:IsValidBone(selector)) or
            (kind=='number' and selector>=0 and selector<row.count and selector==math.floor(selector)) then
             local a,b,c=u:GetPositionXYZ(selector)
@@ -232,7 +232,7 @@ local function place(key,army,x,z,qy,w,fire)
     local y=sub and 8 or (army==2 and 12 or 16)
     local u=CreateUnit(key,army,x,y,z,0,qy,0,w,sub and 'Sub' or (army==2 and 'Water' or 'Land'))`:coastal?`local water=key~='${power}'
     local y=water and 12 or 16
-    local u=CreateUnit(key,army,x,y,z,0,qy,0,w,water and 'Water' or 'Land')`:strike?`local flying=army==1 and key~='${power}'
+    local u=CreateUnit(key,army,x,y,z,0,qy,0,w,water and 'Water' or 'Land')`:strike?`local flying=${air?'': 'army==1 and '}key~='${power}'
     local y=flying and 25 or ${strike.water?'(army==2 and 12 or 16)':'16'}
     local u=CreateUnit(key,army,x,y,z,0,qy,0,w,flying and 'Air' or ${strike.water?"(army==2 and 'Water' or 'Land')":"'Land'"})`:air?`local y=army==2 and 25 or 16
     local layer=army==2 and 'Air' or 'Land'
