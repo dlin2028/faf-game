@@ -1,3 +1,5 @@
+import { launcherBands, launcherBandCases } from './launcher-bands.mjs'
+import { dart, dartCases } from './dart.mjs'
 import { crossing, rearCases, shoreCases } from './rear.mjs'
 import { storm,stormCases } from './storm.mjs'
 import { creationEffects,effectsCases } from './creation-effects.mjs'
@@ -88,7 +90,11 @@ generators.orbital=orbital
 families.orbital=orbitalCases
 generators.creationEffects=creationEffects
 families.creationEffects=effectsCases
+generators.launcherBands=launcherBands
+generators.dart=dart
 generators.rear=crossing
+families.launcherBands=launcherBandCases
+families.dart=dartCases
 families.rear=rearCases
 families.shore=shoreCases
 generators.storm=storm

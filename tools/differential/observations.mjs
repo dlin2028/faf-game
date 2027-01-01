@@ -1,3 +1,5 @@
+import { launcherFields, launcherProbes } from './launcher-bands.mjs'
+import { dartFields, dartProbes } from './dart.mjs'
 import { rearFields,rearProbes } from './rear.mjs'
 import { stormFields,stormProbes } from './storm.mjs'
 import { effectsFields,effectsProbes } from './creation-effects.mjs'
@@ -100,6 +102,8 @@ fields.undersea=underseaFields
 fields.afloat=afloatFields
 fields.orbital=orbitalFields
 fields.creationEffects=effectsFields
+fields.launcherBands=launcherFields
+fields.dart=dartFields
 fields.rear=rearFields
 fields.storm=stormFields
 fields.boardingContact=boardingFields
@@ -128,6 +132,8 @@ const probes = {
   afloat:afloatProbes,
   orbital:orbitalProbes,
   creationEffects:effectsProbes,
+  launcherBands:launcherProbes,
+  dart:dartProbes,
   rear:rearProbes,
   storm:stormProbes,
   boardingContact:boardingProbes,

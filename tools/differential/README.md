@@ -170,6 +170,27 @@ observed streams independently for each placement. Compare both the
 first unequal launch or target read and every live tick. A short change
 in contact timing can fall entirely between scheduled checks.
 
+## Mobile launcher during damage
+
+Use the [three timing pairs](../../spec/reference/fixtures/T644/README.md)
+to check the load and open actions of XEL0306. Use the
+[twenty-lane cases](../../spec/reference/fixtures/T646/README.md)
+to sample more of the actual damage selections. Both families run on
+the flat diagnostic field. Use separate output directories.
+
+```powershell
+$tool = 'tools/differential/main.mjs'
+node $tool plan --family dart --out C:/lab/launcher-cases
+node $tool plan --family launcherBands --out C:/lab/launcher-bands
+node --test tests/differential-launcher.test.mjs
+```
+
+Apply the reference and candidate steps below with the same seed in
+both arms. Preserve repeated reads and compare each projectile at birth.
+Report a changed damage selection, an unequal attachment and a failed
+live comparison independently. Only a measured launch can establish a
+birth difference.
+
 ## Reference reviewer
 
 Only the specification reviewer runs this step. Follow
