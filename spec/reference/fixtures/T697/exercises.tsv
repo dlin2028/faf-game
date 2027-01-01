@@ -1,0 +1,76 @@
+id	unit	mechanic	stage	scope	rows	state
+releasebuild-691-early-a	ura0104	transport	attach	observed seating	1	matched
+releasebuild-691-early-a	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-691-early-a	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-691-early-p	ura0104	transport	attach	observed seating	1	matched
+releasebuild-691-early-p	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-691-early-p	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-691-early-p	ual0301	attachment	point	sampled builder slot 0	241	matched
+releasebuild-691-early-p	ual0301	attachment	point	sampled builder slot 3	241	matched
+releasebuild-691-early-p	ual0301	attachment	point	sampled builder slot 6	241	matched
+releasebuild-691-early-p	ual0301	attachment	point	sampled builder slot 11	241	matched
+releasebuild-691-early-p	ual0301	attachment	point	sampled builder slot 13	241	matched
+releasebuild-691-early-p	ual0301	attachment	point	sampled builder slot 18	241	matched
+releasebuild-691-early-p	ual0301	attachment	clock	transport clock and build arm heading and pitch	241	matched
+releasebuild-691-early-p	ual0301	construction	source	declared construction effect origin	1	matched
+releasebuild-691-early-p	ual0301	attachment	request	observed emitter and beam requests	6	matched
+releasebuild-691-late-a	ura0104	transport	attach	observed seating	1	matched
+releasebuild-691-late-a	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-691-late-a	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-691-late-p	ura0104	transport	attach	observed seating	1	matched
+releasebuild-691-late-p	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-691-late-p	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-691-late-p	ual0301	attachment	point	sampled builder slot 0	241	matched
+releasebuild-691-late-p	ual0301	attachment	point	sampled builder slot 3	241	matched
+releasebuild-691-late-p	ual0301	attachment	point	sampled builder slot 6	241	matched
+releasebuild-691-late-p	ual0301	attachment	point	sampled builder slot 11	241	matched
+releasebuild-691-late-p	ual0301	attachment	point	sampled builder slot 13	241	matched
+releasebuild-691-late-p	ual0301	attachment	point	sampled builder slot 18	241	matched
+releasebuild-691-late-p	ual0301	attachment	clock	transport clock and build arm heading and pitch	241	matched
+releasebuild-691-late-p	ual0301	construction	source	declared construction effect origin	1	matched
+releasebuild-691-late-p	ual0301	attachment	request	observed emitter and beam requests	6	matched
+releasebuild-694-d3-a	ura0104	transport	attach	observed seating	1	matched
+releasebuild-694-d3-a	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-694-d3-a	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-694-d3-p	ura0104	transport	attach	observed seating	1	matched
+releasebuild-694-d3-p	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-694-d3-p	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-694-d3-p	ual0301	attachment	point	sampled builder slot 0	241	matched
+releasebuild-694-d3-p	ual0301	attachment	point	sampled builder slot 3	241	matched
+releasebuild-694-d3-p	ual0301	attachment	point	sampled builder slot 6	241	matched
+releasebuild-694-d3-p	ual0301	attachment	point	sampled builder slot 11	241	matched
+releasebuild-694-d3-p	ual0301	attachment	point	sampled builder slot 13	241	matched
+releasebuild-694-d3-p	ual0301	attachment	point	sampled builder slot 18	241	matched
+releasebuild-694-d3-p	ual0301	attachment	clock	transport clock and build arm heading and pitch	241	matched
+releasebuild-694-d3-p	ual0301	construction	source	declared construction effect origin	1	matched
+releasebuild-694-d3-p	ual0301	attachment	request	observed emitter and beam requests	6	matched
+releasebuild-694-d5-a	ura0104	transport	attach	observed seating	1	matched
+releasebuild-694-d5-a	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-694-d5-a	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-694-d5-p	ura0104	transport	attach	observed seating	1	matched
+releasebuild-694-d5-p	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-694-d5-p	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-694-d5-p	ual0301	attachment	point	sampled builder slot 0	241	matched
+releasebuild-694-d5-p	ual0301	attachment	point	sampled builder slot 3	241	matched
+releasebuild-694-d5-p	ual0301	attachment	point	sampled builder slot 6	241	matched
+releasebuild-694-d5-p	ual0301	attachment	point	sampled builder slot 11	241	matched
+releasebuild-694-d5-p	ual0301	attachment	point	sampled builder slot 13	241	matched
+releasebuild-694-d5-p	ual0301	attachment	point	sampled builder slot 18	241	matched
+releasebuild-694-d5-p	ual0301	attachment	clock	transport clock and build arm heading and pitch	241	matched
+releasebuild-694-d5-p	ual0301	construction	source	declared construction effect origin	1	matched
+releasebuild-694-d5-p	ual0301	attachment	request	observed emitter and beam requests	6	matched
+releasebuild-694-d7-a	ura0104	transport	attach	observed seating	1	matched
+releasebuild-694-d7-a	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-694-d7-a	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-694-d7-p	ura0104	transport	attach	observed seating	1	matched
+releasebuild-694-d7-p	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-694-d7-p	ual0301	construction	work	focused construction of uab1101	160	matched
+releasebuild-694-d7-p	ual0301	attachment	point	sampled builder slot 0	241	matched
+releasebuild-694-d7-p	ual0301	attachment	point	sampled builder slot 3	241	matched
+releasebuild-694-d7-p	ual0301	attachment	point	sampled builder slot 6	241	matched
+releasebuild-694-d7-p	ual0301	attachment	point	sampled builder slot 11	241	matched
+releasebuild-694-d7-p	ual0301	attachment	point	sampled builder slot 13	241	matched
+releasebuild-694-d7-p	ual0301	attachment	point	sampled builder slot 18	241	matched
+releasebuild-694-d7-p	ual0301	attachment	clock	transport clock and build arm heading and pitch	241	matched
+releasebuild-694-d7-p	ual0301	construction	source	declared construction effect origin	1	matched
+releasebuild-694-d7-p	ual0301	attachment	request	observed emitter and beam requests	6	matched

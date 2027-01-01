@@ -15,7 +15,9 @@ const sourcesByPassenger=[
   ['T671','ual0001',aeon,[5],['74',81,'402aaaab'],['75',17,'3f088889']],
   ['T671','url0001',cybran,[5,6],['239',81,'402aaaab'],['240',17,'3f088889']],
   ['T680','uel0301',[1,2,4,5,9,11,12],[9],['160',51,'3fd55555']],
-  ['T687','url0301',[1,2,4,5,14,15,20,22],[],['254',18,'3fd9999a','_afold01.sca']]
+  ['T687','url0301',[1,2,4,5,14,15,20,22],[],['254',18,'3fd9999a','_afold01.sca']],
+  ['T692','ual0301',[1,2,4,5,6,9,10,11,13],[6,11,13],['83',81,'402aaaab']],
+  ['T692','ual0301',[6,11,13],[6,11,13],['84',17,'3f088889','_aunfold.sca']]
 ]
 const omittedPassengerTracks=new Map([
   ['404/24',['Right_Foot',13]],
@@ -33,6 +35,10 @@ export function remainingPassengerInputs(table) {
 
 export function supportFoldInputs(table) {
   return passengerMotions(table,'T680','T687')
+}
+
+export function releaseBuildInputs(table) {
+  return passengerMotions(table,'T692')
 }
 
 function passengerMotions(table,...sources) {
@@ -56,7 +62,8 @@ function passengerMotions(table,...sources) {
       for (const [i,r] of list.entries()) {
         const slot=slots[i], key=group+'/'+slot
         const alias=id==='xsl0001'?aliases.get(slot):
-          id==='uel0301' && [1,2,4,5].includes(slot)?'Lug'+slot:null
+          id==='ual0301' && slot===6?'Arm_Right_B01':
+          ['uel0301','ual0301'].includes(id) && [1,2,4,5].includes(slot)?'Lug'+slot:null
         const omit=omittedPassengerTracks.get(key)
         const op=added.includes(slot)?'append':omit?'omit':'replace'
         if (r.id!==id || r.clip!==clip || r.model!==base+'_lod0.scm' || r.slot!==String(slot) ||

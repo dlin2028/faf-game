@@ -25,10 +25,10 @@ installations. All 60 reads reproduce the live states, checks and 540
 timed army outcomes. Keep the [larger rosters](reference/fixtures/T615/readers.json)
 separate from the two earlier recordings with missing reports.
 
-[Sim-130](reproduction/sim-130.md) restores UEF and Cybran support commander
-movement during pickup. All [2,094 recordings](reference/fixtures/T684/README.md)
-match through playback. The [shutdown check](reference/fixtures/T684/shutdown.md)
-finds 30 strict matches and 2,051 differences confined to later output.
+[Sim-131](reproduction/sim-131.md) restores Aeon support commander controls
+during release and construction. All [2,104 recordings](reference/fixtures/T697/README.md)
+match through playback. The [shutdown check](reference/fixtures/T697/shutdown.md)
+finds 28 strict matches and 2,063 differences confined to later output.
 Thirteen recordings lack fifteen reports. Keep the shared XRL0302
 activation fault separate.
 The [Atlas AI controls](reference/fixtures/T601/README.md)

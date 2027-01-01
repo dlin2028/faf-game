@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasRearTorpedoControl, hasLauncherControls, hasPassengerTargets, hasReleaseTargets, hasSupportFold, hasDeploymentControls, hasStormControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasRearTorpedoControl, hasLauncherControls, hasPassengerTargets, hasReleaseTargets, hasSupportFold, hasReleaseBuild, hasDeploymentControls, hasStormControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -8,7 +8,7 @@ import { eventInputs } from './event-controls.mjs'
 import { emitterModel, openingInputs } from './unit-emitters.mjs'
 import { powerModel, powerLossInputs } from './power-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
-import { aimModel, activationTargetInputs, carrierLiftInputs, boardingEffectInputs, damagePointInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, deploymentInputs, stormInputs, launcherInputs, passengerInputs, remainingPassengerInputs, supportFoldInputs, secondSinkInputs, structureModel } from './consumer-controls.mjs'
+import { aimModel, activationTargetInputs, carrierLiftInputs, boardingEffectInputs, damagePointInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, deploymentInputs, stormInputs, launcherInputs, passengerInputs, remainingPassengerInputs, supportFoldInputs, releaseBuildInputs, secondSinkInputs, structureModel } from './consumer-controls.mjs'
 import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs, walkerLossInputs, extraRiderInputs } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -206,6 +206,7 @@ const launcherControls=measuredControls(launcherInputs)
 const passengerControls=measuredControls(passengerInputs)
 const remainingPassengerControls=measuredControls(remainingPassengerInputs)
 const supportFold=measuredControls(supportFoldInputs)
+const releaseBuild=measuredControls(releaseBuildInputs)
 const secondSinkControls=measuredControls(secondSinkInputs)
 const deploymentControls=measuredControls(deploymentInputs)
 const torpedoControls=measuredControls(table=>receivingInputs(table,true,true))
@@ -622,7 +623,9 @@ export function movementAction(record,edition) {
   const corrected=applyPassenger(applySecondSink(current),passengerControls)
   if (!hasReleaseTargets(edition)) return corrected
   const released=applyPassenger(corrected,remainingPassengerControls)
-  return hasSupportFold(edition)?applyPassenger(released,supportFold):released
+  if (!hasSupportFold(edition)) return released
+  const boarded=applyPassenger(released,supportFold)
+  return hasReleaseBuild(edition)?applyPassenger(boarded,releaseBuild):boarded
 }
 
 function earlierMotion(record,edition) {

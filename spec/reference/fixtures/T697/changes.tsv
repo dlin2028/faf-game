@@ -1,0 +1,16 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T684	water395-395-3-xas0306-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T684	fire-air-390-5-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T684	air-water-421-ura0401-14-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T684	carrier-444-ura0104-6-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T684	fire-coast-west-uab2205-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T684	power-562-uab-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T684	structure-618-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T684	structure-618-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T684	land-620-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T684	bands-646-reload-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T691	releasebuild-691-early-p	matched	recovered	different	0	0	1126	992	-	-	-	40	point	fx	0	0	0	0	-	-	-	-	-	-
+T691	releasebuild-691-late-p	matched	recovered	different	0	0	1114	992	-	-	-	40	point	fx	0	0	0	0	-	-	-	-	-	-
+T694	releasebuild-694-d3-p	matched	recovered	different	0	0	1124	992	-	-	-	40	point	fx	0	0	0	0	-	-	-	-	-	-
+T694	releasebuild-694-d5-p	matched	recovered	different	0	0	1122	992	-	-	-	40	point	fx	0	0	0	0	-	-	-	-	-	-
+T694	releasebuild-694-d7-p	matched	recovered	different	0	0	1120	992	-	-	-	40	point	fx	0	0	0	0	-	-	-	-	-	-

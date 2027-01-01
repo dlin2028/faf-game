@@ -1,0 +1,6 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T691	releasebuild-691-early-p	prior	40	point	8	fx	2	ual0301	6	1126	992
+T691	releasebuild-691-late-p	prior	40	point	8	fx	2	ual0301	6	1114	992
+T694	releasebuild-694-d3-p	prior	40	point	8	fx	2	ual0301	6	1124	992
+T694	releasebuild-694-d5-p	prior	40	point	8	fx	2	ual0301	6	1122	992
+T694	releasebuild-694-d7-p	prior	40	point	8	fx	2	ual0301	6	1120	992
