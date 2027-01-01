@@ -1,0 +1,25 @@
+id	unit	mechanic	stage	scope	rows	state
+incoming-679-uel0301-laser-p	ura0104	transport	attach	observed seating	9	matched
+incoming-679-uel0301-laser-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-679-uel0301-laser-p	uel0301	rider	point	carried and released target path	3990	matched
+incoming-679-uel0301-laser-p	url0001	targeting	target	main gun acquisition during landing test	2971	matched
+incoming-679-uel0301-laser-p	url0001	weapons	birth	RightRipper launch and birth	12	matched
+incoming-679-uel0301-laser-p	url0001	enhancement	active	installed microwave generator	38	matched
+incoming-679-uel0301-laser-p	url0001	weapons	hit	microwave activation and impact	803	matched
+incoming-679-uel0301-laser-p	uel0301	damage	damage	incoming damage during release exercise	117	matched
+incoming-685-url0301-laser-p	ura0104	transport	attach	observed seating	9	matched
+incoming-685-url0301-laser-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-685-url0301-laser-p	url0301	rider	point	carried and released target path	2810	matched
+incoming-685-url0301-laser-p	url0001	targeting	target	main gun acquisition during landing test	2931	matched
+incoming-685-url0301-laser-p	url0001	weapons	birth	RightRipper launch and birth	8	matched
+incoming-685-url0301-laser-p	url0001	enhancement	active	installed microwave generator	38	matched
+incoming-685-url0301-laser-p	url0001	weapons	hit	microwave activation and impact	774	matched
+incoming-685-url0301-laser-p	url0301	damage	damage	incoming damage during release exercise	85	matched
+incoming-685-url0301-held-p	ura0104	transport	attach	observed seating	9	matched
+incoming-685-url0301-held-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-685-url0301-held-p	url0301	rider	point	carried and released target path	2134	matched
+incoming-685-url0301-held-p	url0001	targeting	target	main gun acquisition during landing test	2411	matched
+incoming-685-url0301-held-p	url0001	weapons	birth	RightRipper launch and birth	2	matched
+incoming-685-url0301-held-p	url0001	enhancement	active	installed microwave generator	38	matched
+incoming-685-url0301-held-p	url0001	weapons	hit	microwave activation and impact	614	matched
+incoming-685-url0301-held-p	url0301	damage	damage	incoming damage during release exercise	21	matched

@@ -1,0 +1,15 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T674	carrier-444-ura0104-6-p	regressed	d1ad5f65f91ea9fd03e73998f24e49ce91c3fa4962f05b554a657fd7636ed521	500	views	22	20	2	521	presence
+T674	carrier-444-ura0104-6-p	regressed	d1ad5f65f91ea9fd03e73998f24e49ce91c3fa4962f05b554a657fd7636ed521	500	entries	55	51	4	521	presence
+T674	route-446-uaa0107-a	regressed	419aa0743ac55488e543f6b652e85f396dd851f7fcdd4fb6786bcfb0b9a3dc6c	1000	views	21	24	3	1022	presence
+T674	route-446-uaa0107-a	regressed	419aa0743ac55488e543f6b652e85f396dd851f7fcdd4fb6786bcfb0b9a3dc6c	1000	entries	181	205	24	1022	presence
+T674	fire-fleet-east-xes0102-a	regressed	e42cdb76c3592862564d498506570caf70ca2ad08110960a174ea5926cb560d9	200	views	18	23	5	219	presence
+T674	fire-fleet-east-xes0102-a	regressed	e42cdb76c3592862564d498506570caf70ca2ad08110960a174ea5926cb560d9	200	entries	244	304	60	219	presence
+T674	industry-mobile-urs0303-move-p	regressed	e2cb8492da0ca03d82222f380eccf7ffe9885defd1c54942833436b977dadc08	400	views	23	26	3	424	presence
+T674	industry-mobile-urs0303-move-p	regressed	e2cb8492da0ca03d82222f380eccf7ffe9885defd1c54942833436b977dadc08	400	entries	321	357	36	424	presence
+T674	plant-594-locks-p	regressed	3319e339f318dd025b8b070319405792c0dee1ab8b85b433b9f866c98800f3f7	700	views	12	13	1	713	presence
+T674	plant-594-locks-p	regressed	3319e339f318dd025b8b070319405792c0dee1ab8b85b433b9f866c98800f3f7	700	entries	1076	1165	89	713	presence
+T674	bands-646-reload-a	regressed	e992e0d0df4f64da073c9143a4e0652d537112cc1b94af6dc5f54e59ed8b77fe	100	views	14	16	2	115	presence
+T674	bands-646-reload-a	regressed	e992e0d0df4f64da073c9143a4e0652d537112cc1b94af6dc5f54e59ed8b77fe	100	entries	1748	1996	248	115	presence
+T674	incoming-665-uel0001-late-p	regressed	1b6534c0749771acfee218242bdae7c3a6dfd5c68a6d29db4f464712c9645d7d	380	views	14	15	1	395	presence
+T674	incoming-665-uel0001-late-p	regressed	1b6534c0749771acfee218242bdae7c3a6dfd5c68a6d29db4f464712c9645d7d	380	entries	982	1049	67	395	presence

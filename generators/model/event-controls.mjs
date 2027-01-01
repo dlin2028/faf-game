@@ -5,9 +5,16 @@ const fixtures = new URL('../../spec/reference/fixtures/',import.meta.url)
 export function measuredEventPaths(table,files,numeric,expected,{ordered=false,extraInputs=[],extraValues=[]}={}) {
   const roster = new Map(table('roster').map(r=>[r.id,r]))
   const local = Map.groupBy(table('controls'),r=>r.key)
-  const actions = new Map(table('actions').map(r=>[r.group,r]))
+  // Presets inherit the base action. They have no separate local controls.
+  const actions = new Map(table('actions').filter(r=>roster.get(r.id)?.rule!=='preset')
+    .map(r=>[r.group,r]))
   const channels = new Map(table('channels').map(r=>[r.group+'/'+r.slot,r.refSha256]))
-  const byClip = new Map([...expected.keys()].map(group=>[actions.get(group).clip,group]))
+  const byClip = new Map()
+  for (const group of expected.keys()) {
+    const action=actions.get(group)
+    if (!action) throw Error('Missing base action for group '+group)
+    byClip.set(action.clip,group)
+  }
   const inputs = files.flatMap(source=>table(source+'inputs',fixtures)).concat(extraInputs).map(r=>{
     const group=byClip.get(r.clip)
     if (!group || (r.group && r.group!==group) || (r.id && r.id!==actions.get(group).id))

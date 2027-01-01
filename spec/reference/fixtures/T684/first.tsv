@@ -1,0 +1,4 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T679	incoming-679-uel0301-laser-p	prior	40	point	160	x	2	uel0301	1	2268	2268
+T685	incoming-685-url0301-laser-p	prior	51	point	2826	x	2	url0301	1	608	608
+T685	incoming-685-url0301-held-p	prior	52	point	1274	x	2	url0301	1	720	720

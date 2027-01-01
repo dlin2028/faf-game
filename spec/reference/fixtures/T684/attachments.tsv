@@ -1,0 +1,7 @@
+id	earlier	statesBefore	entriesBefore	now	markers	sha256	statesAfter	checksAfter	viewsAfter	entriesAfter
+incoming-679-uel0301-laser-a	0	0	0	0	107	a8d55518a7d306e64eaac0768f188dbbce13d797d58e861c798032e71a9159e9	0	0	8	120
+incoming-679-uel0301-laser-p	2268	0	0	0	7940	d2cabd29c3b1c4d64e6c77b80df7b99847b9a4bebcd79679769dbe22586744f2	0	0	1	15
+incoming-685-url0301-laser-a	0	0	0	0	93	da5db6a31277d562618025b617068662c86b58d269fdd86d8fd2d90d031fbd39	0	0	9	18
+incoming-685-url0301-laser-p	608	0	0	0	6655	cb5b3de8f8168292312e7c7cd9333c6766cdf7daff567c413d40fa8a07963181	0	0	8	16
+incoming-685-url0301-held-a	0	0	0	0	61	3efa9fbedc445e9f4f58ad9c942a8419f572f5ceb3a6f6402357b6a3d199cdf3	0	0	8	16
+incoming-685-url0301-held-p	720	0	0	0	5229	19d493bd65180a4e72e78364ad0c75c68b8b8207894500ec3cacf74edadec32c	0	0	8	16

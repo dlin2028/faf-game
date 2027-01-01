@@ -13,7 +13,9 @@ const sourcesByPassenger=[
   ['T666','uel0001',uef,[4],['149',77,'40222222'],['150',17,'3f088889']],
   ['T666','xsl0001',sera,[7],['403',81,'402aaaab'],['404',81,'402aaaab']],
   ['T671','ual0001',aeon,[5],['74',81,'402aaaab'],['75',17,'3f088889']],
-  ['T671','url0001',cybran,[5,6],['239',81,'402aaaab'],['240',17,'3f088889']]
+  ['T671','url0001',cybran,[5,6],['239',81,'402aaaab'],['240',17,'3f088889']],
+  ['T680','uel0301',[1,2,4,5,9,11,12],[9],['160',51,'3fd55555']],
+  ['T687','url0301',[1,2,4,5,14,15,20,22],[],['254',18,'3fd9999a','_afold01.sca']]
 ]
 const omittedPassengerTracks=new Map([
   ['404/24',['Right_Foot',13]],
@@ -29,17 +31,23 @@ export function remainingPassengerInputs(table) {
   return passengerMotions(table,'T671')
 }
 
-function passengerMotions(table,source) {
-  const inputs=table(source+'/inputs',fixtures),values=table(source+'/values',fixtures)
+export function supportFoldInputs(table) {
+  return passengerMotions(table,'T680','T687')
+}
+
+function passengerMotions(table,...sources) {
+  const inputs=sources.flatMap(source=>table(source+'/inputs',fixtures))
+  const values=sources.flatMap(source=>table(source+'/values',fixtures))
   const expected=new Map(), numeric=new Map(), previous=new Map()
   const aliases=new Map([[10,'Left_Leg_B03'],[13,'Right_Leg_B03'],[14,'Left_Ankle'],[17,'Right_Ankle']])
   const extraInputs=[]
-  for (const [set,id,slots,added,fold,release] of sourcesByPassenger) {
-    if (set!==source) continue
+  let expectedRows=0
+  for (const [set,id,slots,added,...actions] of sourcesByPassenger) {
+    if (!sources.includes(set)) continue
     const base='/units/'+id+'/'+id
-    for (const action of [fold,release]) {
-      const [group,frames,bits]=action
-      const clip=base+(action===fold?'_afold.sca':'_aunfold.sca')
+    for (const [index,[group,frames,bits,suffix]] of actions.entries()) {
+      expectedRows+=slots.length
+      const clip=base+(suffix??(index===0?'_afold.sca':'_aunfold.sca'))
       const list=inputs.filter(t=>t.group===group)
       if (list.length!==slots.length) throw Error('Incomplete passenger chain on '+clip)
       const retained=[]
@@ -47,7 +55,8 @@ function passengerMotions(table,source) {
       previous.set(clip,list)
       for (const [i,r] of list.entries()) {
         const slot=slots[i], key=group+'/'+slot
-        const alias=id==='xsl0001'?aliases.get(slot):null
+        const alias=id==='xsl0001'?aliases.get(slot):
+          id==='uel0301' && [1,2,4,5].includes(slot)?'Lug'+slot:null
         const omit=omittedPassengerTracks.get(key)
         const op=added.includes(slot)?'append':omit?'omit':'replace'
         if (r.id!==id || r.clip!==clip || r.model!==base+'_lod0.scm' || r.slot!==String(slot) ||
@@ -69,7 +78,7 @@ function passengerMotions(table,source) {
       }
     }
   }
-  if (previous.size!==4 || inputs.length!==(source==='T666'?40:22) ||
+  if (!expectedRows || previous.size!==expected.size || inputs.length!==expectedRows ||
       values.length!==extraInputs.length)
     throw Error('Unexpected passenger input count')
   const plan=measuredEventPaths(table,[],numeric,expected,{ordered:true,extraInputs,extraValues:values})
