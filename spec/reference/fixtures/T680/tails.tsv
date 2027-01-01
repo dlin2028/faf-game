@@ -1,0 +1,11 @@
+id	arm	stream	first	field	rows	reference	candidate
+incoming-679-uel0301-laser-a	installed	views	396	presence	7	15	22
+incoming-679-uel0301-laser-a	installed	entries	396	presence	105	251	356
+incoming-679-uel0301-laser-p	installed	views	402	presence	4	25	21
+incoming-679-uel0301-laser-p	installed	entries	402	presence	60	405	345
+incoming-679-uel0301-laser-a	head	views	396	presence	7	15	22
+incoming-679-uel0301-laser-a	head	entries	396	presence	105	251	356
+incoming-679-uel0301-laser-p	head	views	406	presence	1	25	26
+incoming-679-uel0301-laser-p	head	entries	406	presence	15	405	420
+incoming-679-uel0301-laser-a	full	views	396	presence	9	15	24
+incoming-679-uel0301-laser-a	full	entries	396	presence	135	251	386

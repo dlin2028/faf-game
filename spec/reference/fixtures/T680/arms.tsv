@@ -1,0 +1,7 @@
+id	arm	provider	reads	states	checks	entries	markers	different	positions	directions	live	ordered	strict	eventsSHA256
+incoming-679-uel0301-laser-a	installed	content	1	381	8	13820	107	0	0	0	1	1	0	a8d55518a7d306e64eaac0768f188dbbce13d797d58e861c798032e71a9159e9
+incoming-679-uel0301-laser-p	installed	content	1	381	8	13820	7940	2268	1947	2268	1	0	0	5a8e865e21cb5a86fe01b9a183e92d885f6eba75a862eb8817968c757f960eff
+incoming-679-uel0301-laser-a	head	diagnostic	1	381	8	13820	107	0	0	0	1	1	0	a8d55518a7d306e64eaac0768f188dbbce13d797d58e861c798032e71a9159e9
+incoming-679-uel0301-laser-p	head	diagnostic	1	381	8	13820	7940	1944	1944	1944	1	0	0	b1b7163642b044d523021b1dd4aa5b7732438070ff7a16502570f0a1792f6493
+incoming-679-uel0301-laser-a	full	diagnostic	1	381	8	13820	107	0	0	0	1	1	0	a8d55518a7d306e64eaac0768f188dbbce13d797d58e861c798032e71a9159e9
+incoming-679-uel0301-laser-p	full	diagnostic	1	381	8	13820	7940	0	0	0	1	1	1	d2cabd29c3b1c4d64e6c77b80df7b99847b9a4bebcd79679769dbe22586744f2

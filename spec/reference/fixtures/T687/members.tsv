@@ -1,0 +1,9 @@
+id	base	model	scaleBits	foldGroup	role
+url0301	url0301	/units/url0301/url0301_lod0.scm	3e051eb8	254	base
+url0301_antiair	url0301	/units/url0301/url0301_lod0.scm	3e051eb8	254	untested-preset
+url0301_cloak	url0301	/units/url0301/url0301_lod0.scm	3e051eb8	254	untested-preset
+url0301_combat	url0301	/units/url0301/url0301_lod0.scm	3e051eb8	254	untested-preset
+url0301_engineer	url0301	/units/url0301/url0301_lod0.scm	3e051eb8	254	untested-preset
+url0301_rambo	url0301	/units/url0301/url0301_lod0.scm	3e051eb8	254	untested-preset
+url0301_ras	url0301	/units/url0301/url0301_lod0.scm	3e051eb8	254	untested-preset
+url0301_stealth	url0301	/units/url0301/url0301_lod0.scm	3e051eb8	254	untested-preset

@@ -34,11 +34,35 @@ const assignment=[['ual0001','laser'],['url0001','laser'],['url0001',258],['url0
     ...(kind==='laser'?{funded:true,sustained:true}:{attack:kind})
   })))
 incomingFamilies.incomingAssignment=assignment
+const supportAssignment=[false,true].map(probe=>({
+  id:'incoming-679-uel0301-laser-'+(probe?'p':'a'),kind:'incoming',field:'syrtis',
+  rider:'uel0301',probe,release:225,support:true,assign:true,funded:true,sustained:true
+}))
+incomingFamilies.incomingSupportAssignment=supportAssignment
+const pickup=supportAssignment.map(t=>({...t,id:t.id.replace('679-uel0301','685-url0301'),
+  rider:'url0301',release:18,pickup:true}))
+incomingFamilies.incomingPickup=pickup
+const held=pickup.map(t=>({...t,id:t.id.replace('-laser-','-held-'),release:68}))
+incomingFamilies.incomingHeld=held
+const scenarios=new Map()
+for(const family of Object.values(incomingFamilies)){
+  for(const trial of family){
+    const prior=scenarios.get(trial.id)
+    if(prior)assert.deepEqual(prior,trial)
+    else scenarios.set(trial.id,trial)
+  }
+}
+
+export function incomingCase(id){
+  const options=scenarios.get(id)
+  assert(options,'Unknown incoming case '+id)
+  return options
+}
 
 const controls=table(new URL('../../spec/v2/attachments/controls.tsv',import.meta.url))
-const declared={xsl0001:[-1,8,7,3,2,4],uel0001:[4,6,5,1,3,2],
+const declared={url0301:[3,13],uel0301:[0,9],xsl0001:[-1,8,7,3,2,4],uel0001:[4,6,5,1,3,2],
   ual0001:[4,6,5,1,3,2],url0001:[5,2,10,6,9,13,16]}
-const feet={xsl0001:[22,24],uel0001:[23,24],ual0001:[20,21],url0001:[20,23]}
+const feet={url0301:[20,22],uel0301:[11,12],xsl0001:[22,24],uel0001:[23,24],ual0001:[20,21],url0001:[20,23]}
 export function incomingPaths(rider,includeFeet=false){
   assert(Object.hasOwn(declared,rider))
   const rows=controls.filter(r=>r.key===rider)
@@ -225,7 +249,7 @@ ${assignment}    local fire=first.CreateProjectileForWeapon
 }
 
 export function incoming(options){
-  assert.deepEqual(options,(options.assign?assignment:options.other?incomingFamilies.incomingOther:options.support?support:options.sustained?sustained:options.funded?funded:incomingFamilies.incoming).find(t=>t.id===options.id))
+  assert.deepEqual(options,incomingCase(options.id))
   const {probe,rider,release}=options
   const sustain=options.sustained?`
         if t>=13 and t<=40 then
@@ -271,7 +295,7 @@ local function run()
     mark('bank',2,30000,3000000)
     local plane=place('ura0104',1,274,45.890625,170,'Air')
     local rider=place('${rider}',1,274,36.90625,174,'Land')
-    local enemy=place('url0001',2,322,36.9765625,170,'Land')
+    local enemy=place('url0001',2,${options.pickup?'290,36.9375,174':'322,36.9765625,170'},'Land')
     local carrier,carried,attacker=plane:GetEntityId(),rider:GetEntityId(),enemy:GetEntityId()
     local upgrade='MicrowaveLaserGenerator'
     local function active()
@@ -303,8 +327,9 @@ local function run()
         if now~=ready or t==200 or t==${release} then
             mark('active',attacker,now,enemy:GetWorkProgress())
             ready=now
-        end${probe?"\n        if "+(options.support?"(t>=40 and t<=115) or ":"")+"t==200 or t>=220 then observe('tick') end":''}
-        if t==10 then${grant}
+        end${probe?"\n        if "+(options.pickup?"(t>=6 and t<=115) or ":options.support?"(t>=40 and t<=115) or ":"")+"t==200 or t>=220 then observe('tick') end":''}
+        if t==10 then${grant}${options.pickup?`
+        elseif t==25 then`:''}
             mark('load',carried,carrier)
             IssueTransportLoad({rider},plane)
         elseif t==12 then${balance('task')}
@@ -312,8 +337,13 @@ local function run()
             mark('upgrade',attacker,enemy:GetBuildRate(),upgrade)
             IssueScript({enemy},{TaskName='EnhanceTask',Enhancement=upgrade})
         elseif t==200 then${balance('drop')}
-            mark('unload',carrier,table.getn(plane:GetCargo()),322,36.9140625,186)
-            IssueTransportUnload({plane},{322,36.9140625,186})
+${options.pickup?`            if plane:BeenDestroyed() then
+                mark('unload',carrier,-1,322,36.9140625,186)
+            else
+                mark('unload',carrier,table.getn(plane:GetCargo()),322,36.9140625,186)
+                IssueTransportUnload({plane},{322,36.9140625,186})
+            end`:`            mark('unload',carrier,table.getn(plane:GetCargo()),322,36.9140625,186)
+            IssueTransportUnload({plane},{322,36.9140625,186})`}
         elseif t==${release} then
             enemy:SetFireState('2')
             mark('release',attacker,2)${options.attack?`

@@ -253,6 +253,12 @@ Use `incomingAssignment` for [target acquisition and launch](../../spec/referenc
 Verify the tick and selection again at launch. The narrow correction
 and the complete pose correction are separate [T671 tests](../../spec/reference/fixtures/T671/README.md).
 
+Use `incomingSupportAssignment` for the [UEF support commander](../../spec/reference/fixtures/T679/README.md).
+Check the release reset before interpreting the [head and leg probes](../../spec/reference/fixtures/T680/README.md).
+Use `incomingPickup` for early fire and `incomingHeld` to shift only fire permission.
+[T685](../../spec/reference/fixtures/T685/README.md) follows the rider before, during and after pickup.
+[T687](../../spec/reference/fixtures/T687/README.md) isolates the lower joints and the unused local head track.
+
 ## Reference reviewer
 
 Only the specification reviewer runs this step. Follow

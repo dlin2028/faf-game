@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { incomingFamilies, incomingFields, incomingPaths } from './incoming.mjs'
+import { incomingCase, incomingFields, incomingPaths } from './incoming.mjs'
 
 const sizes=Object.fromEntries(Object.entries(incomingFields).map(([k,v])=>[k,v?v.split(' ').length:0]))
 const counter=()=>({rows:0,different:0,first:null})
@@ -12,8 +12,8 @@ export function matchesIncoming(paths,points,absent,goal){
 
 export function inspectIncoming(job,rows){
   const {rider,release,probe,funded,sustained}=job
-  const options=(job.assign?incomingFamilies.incomingAssignment:job.other?incomingFamilies.incomingOther:job.support?incomingFamilies.incomingSupports:sustained?incomingFamilies.sustained:funded?incomingFamilies.funded:incomingFamilies.incoming).find(t=>t.id===job.id)
-  assert(options&&job.cap===380)
+  const options=incomingCase(job.id)
+  assert.equal(job.cap,380)
   for(const [k,v]of Object.entries(options))assert.equal(job[k],v)
   const paths=incomingPaths(rider,job.support)
   const owners=new Map(),context=[],frames=new Map()
@@ -21,7 +21,10 @@ export function inspectIncoming(job,rows){
   const summary={rider,release,groups,attached:null,seat:null,detached:null,available:null,stock:[],supply:[],
     frames:0,points:0,targets:0,unique:0,ambiguous:0,unresolved:0,other:0,first:[],launches:[],births:0,
     requests:[],hits:[],damage:[],health:[],firstChange:{},byStage:{},poseFieldsOnly:true}
-  let tick=0,at=0,frame,order=0,planes=0,riders=0
+  const loadTick=job.pickup?25:10
+  const commands=[['load',loadTick],['upgrade',12],['unload',200],['release',release]]
+    .sort((a,b)=>a[1]-b[1])
+  let tick=0,at=0,frame,planes=0,riders=0
   function take(stage,group){
     const r=rows[at]
     assert(r&&+r.tick>=tick&&+r.tick<=379,'event '+at+' '+stage+' on '+job.id)
@@ -47,7 +50,7 @@ export function inspectIncoming(job,rows){
   }
   const plane=create('ura0104',1,274,45.890625,170,'Air')
   const carried=create(rider,1,274,36.90625,174,'Land')
-  const enemy=create('url0001',2,322,36.9765625,170,'Land')
+  const enemy=create('url0001',2,...(job.pickup?[290,36.9375,174]:[322,36.9765625,170]),'Land')
   if(probe)for(const m of paths.mounts){
     const [id,index,label,n]=take('bind','aim')
     assert.deepEqual([id,index,label],[enemy,String(m.index),m.label])
@@ -131,11 +134,11 @@ export function inspectIncoming(job,rows){
       if(id===plane)planes++
       if(id===carried)riders++
     }else if(stage==='load'){
-      exact(10,stage,'cargo',[carried,plane])
-      assert.equal(order++,0)
+      exact(loadTick,stage,'cargo',[carried,plane])
+      assert.deepEqual(commands.shift(),[stage,tick])
     }else if(stage==='upgrade'){
       exact(12,stage,'upgrade',[enemy,10000,'MicrowaveLaserGenerator'])
-      assert.equal(order++,1)
+      assert.deepEqual(commands.shift(),[stage,tick])
     }else if(stage==='active'){
       const [,has,progress]=take(stage,'upgrade')
       assert(id===enemy&&['true','false'].includes(has)&&Number.isFinite(+progress))
@@ -144,20 +147,23 @@ export function inspectIncoming(job,rows){
       const [receiver,seat]=take(stage,'cargo')
       assert.equal(receiver,carried)
       if(stage==='attach'){
-        assert(tick>=10&&tick<200&&summary.attached===null)
+        assert(tick>=loadTick&&tick<200&&summary.attached===null)
         summary.attached=tick
         summary.seat=seat
       }else{
-        assert(tick>=200&&summary.detached===null&&summary.attached!==null)
+        assert(summary.detached===null&&summary.attached!==null)
+        assert(tick>=(job.pickup?summary.attached:200))
         assert.equal(seat,summary.seat)
         summary.detached=tick
       }
     }else if(stage==='unload'){
-      exact(200,stage,'cargo',[plane,1,322,36.9140625,186])
-      assert.equal(order++,2)
+      const lost=job.pickup&&summary.health.some(t=>t.id===plane&&t.alive==='false')
+      if(job.pickup&&summary.detached!==null)assert(lost)
+      exact(200,stage,'cargo',[plane,lost?-1:1,322,36.9140625,186])
+      assert.deepEqual(commands.shift(),[stage,tick])
     }else if(stage==='release'){
       exact(release,stage,'aim',[enemy,2])
-      assert.equal(order++,3)
+      assert.deepEqual(commands.shift(),[stage,tick])
     }else if(stage==='command'){
       assert(job.attack&&!summary.direct)
       exact(job.attack,stage,'aim',[enemy,carried])
@@ -194,7 +200,7 @@ export function inspectIncoming(job,rows){
       }else assert.fail(stage)
     }
   }
-  assert(order===4&&planes&&riders&&summary.attached!==null&&summary.detached!==null)
+  assert(!commands.length&&planes&&riders&&summary.attached!==null&&summary.detached!==null)
   assert.equal(rows.at(-2).marker.split('|')[0],'final')
   assert.equal(rows.at(-1).marker,'end')
   assert.equal(summary.direct,job.attack)
@@ -202,7 +208,9 @@ export function inspectIncoming(job,rows){
   assert.deepEqual(summary.stock.map(t=>[t.tick,t.key]),funded?[[10,'before'],[10,'after'],[12,'task'],[200,'drop']]:[])
   if(probe){
     const ticks=[...frames.values()].filter(t=>t.phase==='tick').map(t=>t.tick)
-    assert.deepEqual(ticks,[...(job.support?Array.from({length:76},(_,i)=>i+40):[]),200,...Array.from({length:159},(_,i)=>i+220)])
+    const start=job.pickup?6:40
+    const boarding=job.support?Array.from({length:116-start},(_,i)=>i+start):[]
+    assert.deepEqual(ticks,[...boarding,200,...Array.from({length:159},(_,i)=>i+220)])
   }
   return {owners,summary,describe(i){
     const info=context[i]

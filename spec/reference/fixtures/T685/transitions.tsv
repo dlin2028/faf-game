@@ -1,0 +1,14 @@
+id	stage	slots	firstTick	sequence	phase	seconds	fraction	rate	frames	selected2	selected6	launches	hits
+incoming-685-url0301-laser-p	before-fold	11	5	1	spawn	-	-	-	112	92	90	3	26
+incoming-685-url0301-laser-p	boarding	11	51	113	hit	0.10000000149011612	0.058823529630899429	1	15	15	15	0	5
+incoming-685-url0301-laser-p	attached	11	56	128	attach	0.5	0.29411762952804565	1	13	13	13	1	4
+incoming-685-url0301-laser-p	detached	11	59	141	detach	0.90000009536743164	0.52941179275512695	1	14	5	8	0	2
+incoming-685-url0301-laser-p	reset	11	66	155	tick	0	0	-1	34	0	0	0	0
+incoming-685-url0301-laser-p	reset	0	98	189	tick	-	-	-	178	0	0	0	0
+incoming-685-url0301-held-p	before-fold	11	5	1	spawn	-	-	-	51	0	0	0	0
+incoming-685-url0301-held-p	boarding	11	52	52	tick	0.10000000149011612	0.058823529630899429	1	4	0	0	0	0
+incoming-685-url0301-held-p	attached	11	56	56	attach	0.5	0.29411762952804565	1	13	0	0	0	0
+incoming-685-url0301-held-p	held	11	68	69	tick	1.7000000476837158	1	1	27	23	25	1	5
+incoming-685-url0301-held-p	detached	11	79	96	detach	1.7000000476837158	1	1	13	4	7	0	2
+incoming-685-url0301-held-p	reset	11	86	109	tick	0	0	-1	33	0	0	0	0
+incoming-685-url0301-held-p	reset	0	200	142	tick	-	-	-	160	0	0	0	0
