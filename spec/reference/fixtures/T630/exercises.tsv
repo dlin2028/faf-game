@@ -1,0 +1,43 @@
+id	unit	mechanic	stage	scope	rows	state
+transform-626-a	urs0201	movement	actor	land to water by straight move	50	matched
+transform-626-a	uab0103	damage	health	naval factory health sampled every five ticks	19	matched
+transform-626-p	urs0201	movement	actor	land to water by straight move	50	matched
+transform-626-p	uab0103	damage	health	naval factory health sampled every five ticks	19	matched
+transform-626-p	urs0201	targeting	aim	acquired naval factory and current target point	4	matched
+transform-626-p	urs0201	weapons	launch	third weapon on entry and after the transition	4	matched
+transform-626-p	urs0201	weapons	birth	world position, quaternion and velocity on return	4	matched
+transform-626-p	urs0201	attachment	point	launcher path slot 0	91	matched
+transform-626-p	urs0201	attachment	point	launcher path slot 11	91	matched
+transform-626-p	urs0201	attachment	point	launcher path slot 30	91	matched
+transform-626-p	urs0201	attachment	point	launcher path slot 9	91	matched
+transform-626-p	urs0201	attachment	point	launcher path slot 29	91	matched
+wake-629-a	url0309	construction	build	mobile build at the submerged site	1	matched
+wake-629-a	xrl0403	construction	actor	progress, selection and health during activation	193	matched
+wake-629-a	xrl0403	damage	actor	health while under torpedo attack	193	matched
+wake-629-a	ueb2109	damage	actor	health through destruction and absence	193	matched
+wake-629-p	url0309	construction	build	mobile build at the submerged site	1	matched
+wake-629-p	xrl0403	construction	actor	progress, selection and health during activation	193	matched
+wake-629-p	xrl0403	damage	actor	health while under torpedo attack	193	matched
+wake-629-p	ueb2109	damage	actor	health through destruction and absence	193	matched
+wake-629-p	xrl0403	targeting	aim	naval target and incoming torpedoes	40	matched
+wake-629-p	xrl0403	weapons	launch	torpedoes and countermeasures	40	matched
+wake-629-p	xrl0403	weapons	birth	36 live returns with world XYZ, WXYZ and velocity	36	matched
+wake-629-p	xrl0403	attachment	point	activation slot 0	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 24	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 25	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 26	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 27	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 28	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 29	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 30	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 31	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 32	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 33	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 34	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 35	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 36	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 37	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 38	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 39	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 40	217	matched
+wake-629-p	xrl0403	attachment	point	activation slot 41	217	matched

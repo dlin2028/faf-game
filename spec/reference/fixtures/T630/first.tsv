@@ -1,0 +1,5 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T626	transform-626-a	prior	220	health	60	health	1048577	uab0103	-	1	0
+T626	transform-626-p	prior	184	point	161	x	1	urs0201	11	157	152
+T629	wake-629-a	prior	112	actor	105	health	2	xrl0403	-	93	0
+T629	wake-629-p	prior	15	point	14	fx	2	xrl0403	25	1822	1691

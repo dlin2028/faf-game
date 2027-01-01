@@ -1,0 +1,12 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T625	fire-1-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T625	pods-419-xeb0104-replace-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T625	plume-460-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T625	land-gap-3840-11-2d0d5ca553e4-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T625	fire-fleet-east-xes0102-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T625	plant-594-locks-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T625	structure-622-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T626	transform-626-a	recovered	recovered	different	66	2	1	0	187	state	digest	220	health	health	0	0	0	0	-	-	-	-	-	-
+T626	transform-626-p	recovered	recovered	different	66	2	157	152	187	state	digest	184	point	x	0	0	0	0	-	-	-	-	-	-
+T629	wake-629-a	recovered	recovered	different	129	3	93	0	78	state	digest	112	actor	health	0	0	0	0	-	-	-	-	-	-
+T629	wake-629-p	recovered	recovered	different	129	3	1822	1691	78	state	digest	15	point	fx	0	0	0	0	-	-	-	-	-	-

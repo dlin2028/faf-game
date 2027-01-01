@@ -1,0 +1,7 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T625	fire-1-p	regressed	c021cd057caa05b249a015b8b09b45b1ed5d0f9a7e4783fd9dd997d8acfca908	200	views	14	22	8	215	presence
+T625	fire-1-p	regressed	c021cd057caa05b249a015b8b09b45b1ed5d0f9a7e4783fd9dd997d8acfca908	200	entries	716	1092	376	215	presence
+T625	pods-419-xeb0104-replace-a	regressed	a8d220ea6fb89d51f9851b33ae657c7c38d9efaacdb07fefe22c51c420926e74	900	views	20	22	2	921	presence
+T625	pods-419-xeb0104-replace-a	regressed	a8d220ea6fb89d51f9851b33ae657c7c38d9efaacdb07fefe22c51c420926e74	900	entries	231	253	22	921	presence
+T625	plant-594-locks-p	regressed	3319e339f318dd025b8b070319405792c0dee1ab8b85b433b9f866c98800f3f7	700	views	12	14	2	713	presence
+T625	plant-594-locks-p	regressed	3319e339f318dd025b8b070319405792c0dee1ab8b85b433b9f866c98800f3f7	700	entries	1076	1254	178	713	presence

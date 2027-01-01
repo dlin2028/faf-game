@@ -276,6 +276,9 @@ const approved = [
   ['fd229fe91b5f0f664890b72fba414b65369ededff567468c536de2b8e8e0ba33', 'sim-122', 'Historical'],
   ['40d7a80de86d682aee874477a9282d3c6ae942d0c7e6c4cbdfcf8c7f3e8072eb', 'sim-122', 'Local'],
   ['c87e2c6c80a02113b29024a7f650b3bfd6f5d0459e5ee93cb5f5f7bb421c1db9', 'sim-122', 'Native negotiation'],
+  ['777a0c4624c70f68109e1fd16333959dc15aabaec1f31f9a14d50cd81d4a1b9a', 'sim-123', 'Historical'],
+  ['af7994191706a2ceda44b90cc87197e7e43d2332896ad10ba0bb3d3cdfe39c67', 'sim-123', 'Local'],
+  ['7ab71c2dafd0e933b2645f5e9afb95bc1a579598b02ffc3d8c4792011a329ec4', 'sim-123', 'Native negotiation'],
   ['5f7357e5407501a2ffa253bdb0f5be4adc63d9a4f5c036eec0d2c69fd1f26854', 'sim-108', 'Player']
 ]
 const producers = new Set(['local','skirmish','lan','native-peer','syrtis-peer'])
