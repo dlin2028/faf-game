@@ -187,6 +187,30 @@ for (const row of table('../../reference/fixtures/T359/observed')) {
 }
 
 const channels = Object.groupBy(table('channels'), r => r.group)
+// A retained model may have an independently measured binding even where
+// the earlier inventory recorded only its slot. Keep this action-specific.
+const measuredNames = new Map()
+for (const row of table('../../reference/fixtures/T632/controls')) {
+  const {group, slot, selector} = row
+  if (!['0','2','4','6'].includes(slot)) continue
+  const actor = units.get('xeb2402')
+  const action = actions.find(r => r.group === group)
+  const point = pairs.get(pair(actor)).points[+slot]
+  const channel = channels[group][+slot]
+  assert(retained(actor) && !retained(action) && action.id === actor.id)
+  assert(['304','305'].includes(group) && channel.slot === slot)
+  assert.equal(row.scaleBits, actor.scaleBits)
+  assert.equal(row.parent, String(point.parent))
+  assert.equal(row.restXYZ_WXYZ, bits(point, 1))
+  assert.equal(row.frames, action.frames)
+  assert.equal(row.duration, action.secondsBits)
+  assert.equal(row.referenceDigest, channel.refSha256)
+  const key = group + '/' + slot
+  assert(point.name === '-' && selector && selector !== '-' && !measuredNames.has(key))
+  measuredNames.set(key, selector)
+}
+assert.equal(measuredNames.size, 8)
+
 const mixed = new Map()
 for (const row of [...table('mixed'), ...table('mixed-87'), ...table('mixed-88'), ...table('mixed-89'), ...table('mixed-90'), ...table('mixed-91'), ...table('mixed-92'), ...table('mixed-119')]) {
   const id = [row.group, row.slot, row.pin].join('/')
@@ -243,13 +267,14 @@ function evaluateActions(read, models, readScope) {
         if (!points || !points[i]) return 'unavailable'
         if (fromPackage && retained(u)) return expected === '-' ? 'none' : 'exact'
         if (timing === 'missing') return comparison(expected, '-')
-        const name = points[i].name
+        let name = points[i].name
         // Keep prior mixed-provider comparisons only while their other input is unchanged.
         if (fromPackage) return known(hash('sha256', name).slice(0,32)) ?? 'unobserved'
         if (retained(u)) {
           const status = known(measured)
           if (status) return status
-          if (name === '-') return 'unobserved'
+          if (name === '-') name = measuredNames.get(key + '/' + i)
+          if (!name) return 'unobserved'
         }
         if (!signedKeys.has(name)) signedKeys.set(name, digest(current, current.tracks.indexOf(name)))
         return comparison(expected, signedKeys.get(name))
