@@ -1,3 +1,6 @@
+import { underseaFields,underseaProbes } from './undersea.mjs'
+import { entryFields,entryProbes } from './water-entry.mjs'
+import { structurePointFields,structurePointProbes } from './structure-hits.mjs'
 import assert from 'node:assert/strict'
 import { isLift } from './lift.mjs'
 import { cargoFields, cargoProbes, ordinaryDropRows } from './cargo-observations.mjs'
@@ -33,7 +36,6 @@ import { plumeFields, plumeProbes } from './plume-observations.mjs'
 import { unfoldFields, unfoldProbes } from './unfold-observations.mjs'
 import { rearTurretFields, rearTurretProbes } from './rear-turret-observations.mjs'
 import { mobileHitFields,mobileHitProbes } from './mobile-damage.mjs'
-import { structurePointFields,structurePointProbes } from './structure-hits.mjs'
 import { riderFields,riderProbes } from './rider-damage.mjs'
 import { damageFields,damageProbes } from './socket-damage.mjs'
 
@@ -88,6 +90,8 @@ fields.riderDamage=riderFields
 fields.structureDamage=damageFields
 fields.mobileDamage=mobileHitFields
 fields.structureHits=structurePointFields
+fields.waterEntry=entryFields
+fields.undersea=underseaFields
 fields.boardingContact=boardingFields
 fields.landEffects=landFields
 fields.ferry=ferryFields
@@ -109,6 +113,8 @@ const probes = {
   structureDamage:damageProbes,
   mobileDamage:mobileHitProbes,
   structureHits:structurePointProbes,
+  waterEntry:entryProbes,
+  undersea:underseaProbes,
   boardingContact:boardingProbes,
   landEffects:landProbes,
   structure:structureProbes,
@@ -437,7 +443,7 @@ export function waterline(job,left,right) {
 // Preserve input spellings. In particular a global helper call does not
 // identify a unit unless it is paired with the observed numeric selector.
 export function describeProbe(job,rows) {
-  if (job.kind==='barrier') return
+  if (job.kind==='barrier'||job.kind==='waterEntry') return
   if (job.kind==='crossings' || job.kind==='enhancement' || job.kind==='sonar' || job.kind==='industry') return
   if (job.kind==='fire') return inspectFire(job,rows).describe
   if (job.kind==='injury') return describeInjury(job,rows)

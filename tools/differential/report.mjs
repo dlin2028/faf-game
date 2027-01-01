@@ -1,3 +1,5 @@
+import { activateUndersea } from './inspect-undersea.mjs'
+import { activateEntry } from './inspect-entry.mjs'
 import assert from 'node:assert/strict'
 import { cargoSummary } from './cargo-observations.mjs'
 import { activateDock, dockSummary } from './dock-observations.mjs'
@@ -96,6 +98,10 @@ export function activation(row,neutral=false) {
     if (job.probe&&neutral) activateStructure(job,events,add)
   } else if (job.kind==='plume') {
     if (!job.probe||neutral) activatePlume(job,events,add)
+  } else if (job.kind==='undersea') {
+    if(!job.probe||neutral) activateUndersea(job,events,add)
+  } else if (job.kind==='waterEntry') {
+    if(!job.probe||neutral) activateEntry(job,events,add)
   } else if (job.kind==='unfoldFire') {
     if(job.probe&&neutral) activateUnfold(job,events,add)
   } else if (job.kind==='deathTarget') {
@@ -345,7 +351,7 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire','waterEntry','undersea'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live

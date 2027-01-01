@@ -1,3 +1,6 @@
+import { undersea,underseaCases } from './undersea.mjs'
+import { waterEntry,waterEntryCases } from './water-entry.mjs'
+import { structureHits,structureHitsCases } from './structure-hits.mjs'
 import assert from 'node:assert/strict'
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -47,7 +50,6 @@ import { unfoldFire, unfoldCases } from './unfold.mjs'
 import { deathTarget, deathTargetCases, naturalTargetCases } from './death-target.mjs'
 import { rearTurret, rearTurretCases } from './rear-turret.mjs'
 import { mobileDamage,mobileDamageCases } from './mobile-damage.mjs'
-import { structureHits,structureHitsCases } from './structure-hits.mjs'
 import { riderDamage,riderCases } from './rider-damage.mjs'
 import { structureDamage,structureDamageCases } from './socket-damage.mjs'
 
@@ -71,6 +73,10 @@ generators.mobileDamage=mobileDamage
 families.mobileDamage=mobileDamageCases
 generators.structureHits=structureHits
 families.structureHits=structureHitsCases
+generators.waterEntry=waterEntry
+families.waterEntry=waterEntryCases
+generators.undersea=undersea
+families.undersea=underseaCases
 generators.landEffects=landEffects
 generators.boardingContact=boardingContact
 families.boardingContact=boardingCases

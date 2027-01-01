@@ -1,3 +1,6 @@
+import { inspectUndersea } from './inspect-undersea.mjs'
+import { inspectEntry } from './inspect-entry.mjs'
+import { inspectStructurePoints } from './inspect-structure-points.mjs'
 import assert from 'node:assert/strict'
 import { inspectCargo } from './cargo-observations.mjs'
 import { inspectFire, groundEvidence } from './fire-observations.mjs'
@@ -39,7 +42,6 @@ import { inspectDock } from './dock-observations.mjs'
 import { inspectCrash } from './crash-observations.mjs'
 import { commonEvents, describeProbe, fields, validateArms, validateSink, waterline, waterFacts } from './observations.mjs'
 import { inspectMobileHits } from './inspect-mobile-damage.mjs'
-import { inspectStructurePoints } from './inspect-structure-points.mjs'
 import { inspectRider } from './inspect-rider.mjs'
 import { inspectStructureDamage } from './inspect-structure-damage.mjs'
 
@@ -385,6 +387,8 @@ export function compareEvents(job, left, right) {
   const rider = job.kind==='riderDamage' ? inspectRider(job,left,right) : null
   const damage = job.kind==='structureDamage' ? inspectStructureDamage(job,left,right) : null
   const mobileHits = job.kind==='mobileDamage' ? inspectMobileHits(job,left,right) : null
+  const sea = job.kind==='undersea' ? inspectUndersea(job,left,right) : null
+  const waterEntry = job.kind==='waterEntry' ? inspectEntry(job,left,right) : null
   const structurePoints = job.kind==='structureHits' ? inspectStructurePoints(job,left,right) : null
   const boarding = job.kind==='boardingContact' ? inspectBoarding(job,left,right,difference) : null
   const land = job.kind==='landEffects' ? inspectLand(job,left) : null
@@ -400,7 +404,7 @@ export function compareEvents(job, left, right) {
   const charge = job.kind==='charge' ? inspectCharge(job,left,right) : null
   const engineer = job.kind==='service'&&job.engineer ? inspectEngineers(job,left,right) : null
   const crash = job.kind==='crash' ? inspectCrash(job,left,right,difference) : null
-  const owners = structurePoints?.owners ?? mobileHits?.owners ?? rider?.owners ?? damage?.owners ?? boarding?.owners ?? land?.owners ?? mobile?.owners ?? defense?.owners ?? death?.owners ?? unfold?.owners ?? rearTurret?.owners ?? plume?.owners ?? structure?.owners ?? charge?.owners ?? plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? wreck?.owners ?? generation?.owners ?? strategic?.owners ?? sockets?.owners ?? personal?.owners ?? economy?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const owners = sea?.owners ?? waterEntry?.owners ?? structurePoints?.owners ?? mobileHits?.owners ?? rider?.owners ?? damage?.owners ?? boarding?.owners ?? land?.owners ?? mobile?.owners ?? defense?.owners ?? death?.owners ?? unfold?.owners ?? rearTurret?.owners ?? plume?.owners ?? structure?.owners ?? charge?.owners ?? plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? wreck?.owners ?? generation?.owners ?? strategic?.owners ?? sockets?.owners ?? personal?.owners ?? economy?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   if (crash) Object.assign(summary,{crash:crash.summary,points:crash.points,alignedStages:crash.stages})
   if (dock) Object.assign(summary,{dock:dock.summary,points:dock.points,alignedStages:dock.stages})
@@ -409,6 +413,8 @@ export function compareEvents(job, left, right) {
   if (rider) summary.riderDamage=rider.summary
   if (damage) summary.structureDamage=damage.summary
   if (mobileHits) summary.mobileDamage=mobileHits.summary
+  if (sea) summary.undersea=sea.summary
+  if (waterEntry) summary.waterEntry=waterEntry.summary
   if (structurePoints) summary.structureHits=structurePoints.summary
   if (boarding) Object.assign(summary,{boardingContact:boarding.summary,points:boarding.points,alignedStages:boarding.stages})
   if (land) summary.landEffects=land.summary
@@ -422,7 +428,7 @@ export function compareEvents(job, left, right) {
   if (dive) summary.dive=dive.summary
   if(aim)summary.aim=aim.summary
   if(charge)summary.charge=charge.summary
-  const describe = structurePoints?.describe ?? mobileHits?.describe ?? rider?.describe ?? damage?.describe ?? boarding?.describe ?? land?.describe ?? mobile?.describe ?? defense?.describe ?? wreck?.describe ?? generation?.describe ?? strategic?.describe ?? sockets?.describe ?? personal?.describe ?? economy?.describe ?? death?.describe ?? unfold?.describe ?? rearTurret?.describe ?? plume?.describe ?? structure?.describe ?? charge?.describe ?? plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
+  const describe = sea?.describe ?? waterEntry?.describe ?? structurePoints?.describe ?? mobileHits?.describe ?? rider?.describe ?? damage?.describe ?? boarding?.describe ?? land?.describe ?? mobile?.describe ?? defense?.describe ?? wreck?.describe ?? generation?.describe ?? strategic?.describe ?? sockets?.describe ?? personal?.describe ?? economy?.describe ?? death?.describe ?? unfold?.describe ?? rearTurret?.describe ?? plume?.describe ?? structure?.describe ?? charge?.describe ?? plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (firing&&job.ground&&job.probe)summary.ground=groundEvidence(job,firing,right)
   if (job.water) summary.water=waterFacts(job,left)

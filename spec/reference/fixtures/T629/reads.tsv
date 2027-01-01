@@ -1,0 +1,17 @@
+arm	id	path	provider	reads
+stable	wake-629-a	/units/xrl0404/xrl0404_lod0.scm	units.nx2	1
+stable	wake-629-a	/units/xrl0403/xrl0403_awake.sca	content	1
+stable	wake-629-p	/units/xrl0404/xrl0404_lod0.scm	units.nx2	1
+stable	wake-629-p	/units/xrl0403/xrl0403_awake.sca	content	1
+flare	wake-629-a	/units/xrl0404/xrl0404_lod0.scm	units.nx2	1
+flare	wake-629-a	/units/xrl0403/xrl0403_awake.sca	diagnostic	1
+flare	wake-629-p	/units/xrl0404/xrl0404_lod0.scm	units.nx2	1
+flare	wake-629-p	/units/xrl0403/xrl0403_awake.sca	diagnostic	1
+torpedo	wake-629-a	/units/xrl0404/xrl0404_lod0.scm	units.nx2	1
+torpedo	wake-629-a	/units/xrl0403/xrl0403_awake.sca	diagnostic	1
+torpedo	wake-629-p	/units/xrl0404/xrl0404_lod0.scm	units.nx2	1
+torpedo	wake-629-p	/units/xrl0403/xrl0403_awake.sca	diagnostic	1
+both	wake-629-a	/units/xrl0404/xrl0404_lod0.scm	units.nx2	1
+both	wake-629-a	/units/xrl0403/xrl0403_awake.sca	diagnostic	1
+both	wake-629-p	/units/xrl0404/xrl0404_lod0.scm	units.nx2	1
+both	wake-629-p	/units/xrl0403/xrl0403_awake.sca	diagnostic	1
