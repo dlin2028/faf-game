@@ -1,0 +1,10 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T621	water-3840-ues0201-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T621	fire-1-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T621	dock-410-uab5202-uea0102-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T621	pods-419-xeb0104-replace-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T621	ferry-445-ura0107-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T621	fire-coast-east-urb2205-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T621	fire-coast-west-uab2205-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T621	plant-594-locks-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T622	structure-622-p	matched	recovered	different	0	0	621	621	-	-	-	9	point	x	0	0	0	0	-	-	-	-	-	-

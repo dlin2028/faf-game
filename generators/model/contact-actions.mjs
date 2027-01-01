@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -218,6 +218,8 @@ const activationTargets=measuredControls(activationTargetInputs)
 const carrierLift=measuredControls(carrierLiftInputs)
 const boardingEffects=measuredControls(boardingEffectInputs)
 const damagePoints=measuredControls(damagePointInputs)
+const openerPoints=measuredControls(table=>damagePointInputs(table,true))
+const damageControls=edition=>hasOpenerPoints(edition)?openerPoints():damagePoints()
 
 export function productionModel(record,edition) {
   if (!hasPowerControls(edition)) return record
@@ -480,7 +482,7 @@ export function movementPoints(design,edition) {
     const rider = hasExtraRiderControls(edition) ? extraRiderControls().anchors.get(design.id) ?? [] : []
     const fixed = hasStaticRiderControls(edition) ? staticRiderPoints(design.id) : []
     const landing = hasBoardingEffects(edition) ? boardingEffects().anchors.get(design.id) ?? [] : []
-    const points = hasDamagePoints(edition) ? damagePoints().anchors.get(design.id) ?? [] : []
+    const points = hasDamagePoints(edition) ? damageControls(edition).anchors.get(design.id) ?? [] : []
     if (points.length || landing.length || crossing.length || events.length || impact.length || transfer.length || receiving.length || rider.length || fixed.length) {
       const prior = movement.anchors.get(design.id) ?? []
       const anchors=[...prior,...crossing,...events,...impact,...transfer,...receiving,...rider,...fixed,...landing,...points].sort((a,b)=>a[0]-b[0])
@@ -511,11 +513,16 @@ function applyBoardingEffects(record,edition) {
 
 function applyDamagePoints(record,edition) {
   if (!hasDamagePoints(edition)) return record
-  const patch=damagePoints().actions.get(record.path)
+  const patch=damageControls(edition).actions.get(record.path)
   if (!patch) return record
-  const replace=record.path==='/units/ual0303/ual0303_awalk.sca'
+  const walk=record.path==='/units/ual0303/ual0303_awalk.sca'
+  const open=record.path==='/units/xrb3301/xrb3301_aopen.sca'
+  if (open && (record.motion.length!==2 || record.motion[0].name!=='Lug1' ||
+      record.motion[1].name!=='XRB3301' || patch.motion.length!==2 ||
+      patch.motion[0].name!=='Lug1' || patch.motion[1].name!=='Lug2'))
+    throw Error('Unexpected XRB3301 opener order')
   const names=new Set(record.motion.map(t=>t.name))
-  if (patch.motion.some(t=>names.has(t.name)!==replace))
+  if (patch.motion.some(t=>names.has(t.name)!==(walk || open && t.name==='Lug1')))
     throw Error('Unexpected damage binding on '+record.path)
   return reviseMotion(record,patch)
 }

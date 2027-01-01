@@ -1,0 +1,46 @@
+id	unit	mechanic	stage	scope	rows	state
+structure-622-a	uab2301	damage	hit	scheduled hull damage	92	matched
+structure-622-a	uab2303	damage	hit	scheduled hull damage	80	matched
+structure-622-a	uab2304	damage	hit	scheduled hull damage	92	matched
+structure-622-a	urb2108	damage	hit	scheduled hull damage	92	matched
+structure-622-a	xsb2302	damage	hit	scheduled hull damage	56	matched
+structure-622-a	xsb2303	damage	hit	scheduled hull damage	44	matched
+structure-622-a	xsb2304	damage	hit	scheduled hull damage	40	matched
+structure-622-a	xrb3301	damage	hit	scheduled hull damage	44	matched
+structure-622-a	ueb2305	damage	hit	scheduled hull damage	40	matched
+structure-622-p	uab2301	damage	hit	scheduled hull damage	92	matched
+structure-622-p	uab2301	damage	effect	actual emitter requests and selected slots	132	matched
+structure-622-p	uab2301	damage	point	world position and direction at selected slots	132	matched
+structure-622-p	uab2301	damage	parent	contributing slots at emission	413	matched
+structure-622-p	uab2303	damage	hit	scheduled hull damage	80	matched
+structure-622-p	uab2303	damage	effect	actual emitter requests and selected slots	111	matched
+structure-622-p	uab2303	damage	point	world position and direction at selected slots	111	matched
+structure-622-p	uab2303	damage	parent	contributing slots at emission	414	matched
+structure-622-p	uab2304	damage	hit	scheduled hull damage	92	matched
+structure-622-p	uab2304	damage	effect	actual emitter requests and selected slots	130	matched
+structure-622-p	uab2304	damage	point	world position and direction at selected slots	130	matched
+structure-622-p	uab2304	damage	parent	contributing slots at emission	357	matched
+structure-622-p	urb2108	damage	hit	scheduled hull damage	92	matched
+structure-622-p	urb2108	damage	effect	actual emitter requests and selected slots	134	matched
+structure-622-p	urb2108	damage	point	world position and direction at selected slots	134	matched
+structure-622-p	urb2108	damage	parent	contributing slots at emission	124	matched
+structure-622-p	xsb2302	damage	hit	scheduled hull damage	56	matched
+structure-622-p	xsb2302	damage	effect	actual emitter requests and selected slots	257	matched
+structure-622-p	xsb2302	damage	point	world position and direction at selected slots	257	matched
+structure-622-p	xsb2302	damage	parent	contributing slots at emission	554	matched
+structure-622-p	xsb2303	damage	hit	scheduled hull damage	44	matched
+structure-622-p	xsb2303	damage	effect	actual emitter requests and selected slots	66	matched
+structure-622-p	xsb2303	damage	point	world position and direction at selected slots	66	matched
+structure-622-p	xsb2303	damage	parent	contributing slots at emission	129	matched
+structure-622-p	xsb2304	damage	hit	scheduled hull damage	40	matched
+structure-622-p	xsb2304	damage	effect	actual emitter requests and selected slots	58	matched
+structure-622-p	xsb2304	damage	point	world position and direction at selected slots	58	matched
+structure-622-p	xsb2304	damage	parent	contributing slots at emission	121	matched
+structure-622-p	xrb3301	damage	hit	scheduled hull damage	44	matched
+structure-622-p	xrb3301	damage	effect	actual emitter requests and selected slots	184	matched
+structure-622-p	xrb3301	damage	point	world position and direction at selected slots	184	matched
+structure-622-p	xrb3301	damage	parent	contributing slots at emission	162	matched
+structure-622-p	ueb2305	damage	hit	scheduled hull damage	40	matched
+structure-622-p	ueb2305	damage	effect	actual emitter requests and selected slots	52	matched
+structure-622-p	ueb2305	damage	point	world position and direction at selected slots	52	matched
+structure-622-p	ueb2305	damage	parent	contributing slots at emission	47	matched

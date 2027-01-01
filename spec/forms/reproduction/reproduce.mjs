@@ -1295,6 +1295,15 @@ const mobileDamageLayouts=new Map([
   ['url0401',[[-1,0,0,1,2,2,5,5,5,5,5,5,6,7,8,9,10,11,12,13,14,15,16,17,0,0,0,0,4,18,19,20,21,22,23],['URL0401','Lug1','Turret_Aim','Lug3','Turret_Aim_Barrel','Turret_Fake','Turret_Barrel_D_B01','Turret_Barrel_E_B01','Turret_Barrel_F_B01','Turret_Barrel_B_B01','Turret_Barrel_C_B01','Turret_Barrel_A_B01','Turret_Barrel_D_B02','Turret_Barrel_E_B02','Turret_Barrel_F_B02','Turret_Barrel_B_B02','Turret_Barrel_C_B02','Turret_Barrel_A_B02','Turret_Barrel_D_B03','Turret_Barrel_E_B03','Turret_Barrel_F_B03','Turret_Barrel_B_B03','Turret_Barrel_C_B03','Turret_Barrel_A_B03','Exhaust_Right','Exhaust_Left','Exhaust_Right_Front','Exhaust_Left_Front','Turret_Aim_Barrel_Muzzle','Lug29','Lug30','Lug31','Lug32','Lug33','Lug34']]],
 ])
 
+const openerDamageLayouts=new Map([
+  ['uab2301',[[-1,0,0,0,0,0,0,3,3,7,9,10,10,10,12],['UAB2301','Floatation','Lug2','Turret','Lug4','Lug5','Lug6','Turret_Pivot','Lug8','Turret_Barrel','Turret_Barrel_Recoil','Lug11','Barrel','Lug13','Turret_Muzzle']]],
+  ['uab2303',[[-1,0,0,0,1,4,5,6,6,8,8,6],['UAB2303','Turret','Lug2','Lug3','B01','B02','Turret_Barrel','Turret_Recoil','Lug8','Lug9','Lug10','Turret_Muzzle']]],
+  ['uab2304',[[-1,0,0,1,1,1,1,1,1,8,9,9,9,9,9],['UAB2304','Turret','Floatation','Lug3','Lug4','Lug5','Lug6','Lug7','B05','Turret_Barrel','Lug10','Lug11','Lug12','Turret_Muzzle02','Turret_Muzzle01']]],
+  ['xsb2302',[[-1,0,1,1,1,2,2,2,2,2],['XSB2302','Turret','Turret_B01','Lug3','Lug4','Lug5','Lug6','Lug7','Lug8','Turret_Muzzle']]],
+  ['xsb2303',[[-1,0,1,2,2,2,2],['XSB2303','Turret','Turret_Recoil','Lug3','Lug4','Lug5','Turret_Muzzle']]],
+  ['xsb2304',[[-1,0,1,1,2,2,2],['XSB2304','Turret','Turret_Barrel','Light','Lug4','Muzzle01','Muzzle02']]],
+])
+
 function linkedLayout({ path, detail, joints, scale }) {
   const root = joints[0][0]
   const gun = path==='/units/uxl0021/uxl0021_lod0.scm' && Array.isArray(joints[0][3])
@@ -1303,7 +1312,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     : root === 'DAL311' ? 'dal0310' : root === 'xsb4202' ? 'xsb4201' : root.toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
-  const measuredLayout = [productionLayouts,navalLayouts,extractorLayouts,hydroLayout,staticRiderLayouts,powerLayouts,structureDamageLayouts,mobileDamageLayouts].map(rows=>rows.get(id)).find(row=>
+  const measuredLayout = [productionLayouts,navalLayouts,extractorLayouts,hydroLayout,staticRiderLayouts,powerLayouts,structureDamageLayouts,mobileDamageLayouts,openerDamageLayouts].map(rows=>rows.get(id)).find(row=>
     row && row[0].length===joints.length &&
     row[0].every((parent,i)=>parent===joints[i][1] && row[1][i]===joints[i][0]))
   const prior = waterParents.get(id)

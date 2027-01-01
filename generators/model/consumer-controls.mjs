@@ -28,7 +28,7 @@ export function deathAndTargetInputs(table) {
 
 // T617, T618 and T620. Match the measured local frames to the
 // installed slots before looking up their optional action channels.
-export function damagePointInputs(table) {
+export function damagePointInputs(table, includeStructures=false) {
   const root=new URL('../../spec/reference/fixtures/',import.meta.url)
   const moving=new Map([
     ['51',[2,3,4,5,6,7,9,10,11,12,13,14]],['58',[3,4,5,8,12,13]],
@@ -39,10 +39,31 @@ export function damagePointInputs(table) {
     ['ual0205',[4,6]],['xel0209',[5,9]],['xsl0401',[7,22,23]],
     ['url0401',[14,15,20,21,29,31,32]]
   ])
+  if (includeStructures) {
+    // T622. XRB3301 has an existing binding for Lug1 and no
+    // channel for slot 3, even when the opener is loaded.
+    moving.set('59',[2,4,5,6,8,11,13])
+    moving.set('60',[2,3,8,9,10])
+    moving.set('61',[3,4,5,6,7,10,11,12])
+    moving.set('327',[1,2])
+    rest.set('uab2301',moving.get('59'))
+    rest.set('uab2303',moving.get('60'))
+    rest.set('uab2304',moving.get('61'))
+    rest.set('urb2108',[1,2,3,4,5,6,7,8,13,14])
+    rest.set('xsb2302',[3,4,5,6,7,8])
+    rest.set('xsb2303',[3,4,5])
+    rest.set('xsb2304',[4])
+    rest.set('xrb3301',[1,2,3])
+    rest.set('ueb2305',[1,2,3,4])
+  }
   const actions=new Map(table('actions').map(r=>[r.group,r]))
   const evidence=['T617','T618','T620'].flatMap(k=>table(k+'/channels',root))
   const changes=table('T617/controls',root).filter(r=>r.group==='89' && r.trackExact==='0')
     .concat(table('T618/inputs',root),table('T620/inputs',root))
+  if (includeStructures) {
+    evidence.push(...table('T622/channels',root))
+    changes.push(...table('T622/inputs',root))
+  }
   const samples=new Map(), values=new Map(), numeric=new Map()
   const slots=new Set(), inputs=[], anchors=[]
   for (const row of evidence) {
@@ -60,7 +81,9 @@ export function damagePointInputs(table) {
     slots.add(id+'/'+slot)
     if (joint) anchors.push({id,key:id,slot,parent,name})
     if (!motion) {
-      if (refSha256!=='-' || r.track!=='-1' || (group!=='-' && !(id==='uab2204' && slot==='6' && group==='58')))
+      const unbound = id==='uab2204' && slot==='6' && group==='58' ||
+        id==='xrb3301' && slot==='3' && group==='327'
+      if (refSha256!=='-' || r.track!=='-1' || (group!=='-' && !unbound))
         throw Error('Unexpected motion on '+id+' at '+slot)
       continue
     }
@@ -79,7 +102,7 @@ export function damagePointInputs(table) {
       throw Error('Conflicting damage samples '+key)
     values.set(refSha256,sample)
   }
-  if (samples.size || anchors.length!==33) throw Error('Incomplete damage controls')
+  if (samples.size || anchors.length!==(includeStructures?80:33)) throw Error('Incomplete damage controls')
   const plan=measuredEventPaths(table,[],numeric,moving,{extraInputs:inputs,extraValues:[...values.values()]})
   for (const r of changes) {
     const point=plan.local.get(r.id)?.[+r.slot],actor=plan.roster.get(r.id)

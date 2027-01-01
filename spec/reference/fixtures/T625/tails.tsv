@@ -1,0 +1,7 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T621	water-3840-ues0201-a	regressed	ecace0d75a0e87262e367ed8af8e10d5c00c628f3e3ab398f6f5188ef14604e5	450	views	14	23	9	465	presence
+T621	water-3840-ues0201-a	regressed	ecace0d75a0e87262e367ed8af8e10d5c00c628f3e3ab398f6f5188ef14604e5	450	entries	40	58	18	465	presence
+T621	fire-coast-east-urb2205-a	regressed	cf2216674fbea01025e80964384245064b554ff4520b9fe03c1a5b594a2e5450	200	views	21	16	5	217	presence
+T621	fire-coast-east-urb2205-a	regressed	cf2216674fbea01025e80964384245064b554ff4520b9fe03c1a5b594a2e5450	200	entries	235	185	50	217	presence
+T621	fire-coast-west-uab2205-p	regressed	52fb5e908bfe27ac5574a4b2b8728cbe8a259618cb7fa4433e4a8770cec0212c	200	views	21	22	1	222	presence
+T621	fire-coast-west-uab2205-p	regressed	52fb5e908bfe27ac5574a4b2b8728cbe8a259618cb7fa4433e4a8770cec0212c	200	entries	261	272	11	222	presence

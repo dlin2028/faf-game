@@ -25,15 +25,14 @@ installations. All 60 reads reproduce the live states, checks and 540
 timed army outcomes. Keep the [larger rosters](reference/fixtures/T615/readers.json)
 separate from the two earlier recordings with missing reports.
 
-[Sim-121](reproduction/sim-121.md) corrects damage points on six
-models and five actions. Three observed runs recover 1,588 event
-readings. All [1,924 recordings](reference/fixtures/T621/README.md)
-match through their live limits, including both 11-scout cases.
-The [end audit](reference/fixtures/T621/shutdown.md) matches all
-consumed states, checks, views and entries. 25 recordings agree
-strictly. Output after playback differs in 1,889 runs and ten
-recordings lack eleven scheduled reports. Retain the shared
-XRL0302 activation fault separately.
+[Sim-122](reproduction/sim-122.md) recovers 621 structure
+attachment readings on nine models. All
+[1,926 recordings](reference/fixtures/T625/README.md) agree
+through live playback. The [end audit](reference/fixtures/T625/shutdown.md)
+matches all consumed states, checks, views and entries.
+28 recordings agree strictly. Output after playback differs in
+1,888 runs and ten recordings lack eleven scheduled reports.
+Retain the shared XRL0302 activation fault separately.
 The [Atlas AI controls](reference/fixtures/T601/README.md)
 preserve all historical verdicts and source exceptions through sim-120.
 The [Player installer](../Install-Play.ps1) selects sim-108.
