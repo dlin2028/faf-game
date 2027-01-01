@@ -5,6 +5,28 @@ import { civicMount } from './rig.mjs'
 import { hasLandRoots, hasStaticRiderControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
+// T631 and T632. The first launcher action drives the effect points.
+// The second action also drives the attached satellite through release.
+export function deploymentInputs(table) {
+  const expected=new Map([['304',[1,2,6]],['305',[1,2,5,6]],['306',[6,14]]])
+  const numeric=new Map()
+  const extraInputs=[], extraValues=table('T632/channels',fixtures)
+  for (const r of table('T632/controls',fixtures)) {
+    if (r.referenceDigest===r.sim123Digest) continue
+    const {group,slot}=r
+    if (slot==='2'||slot==='6') numeric.set(group+'/'+slot,slot==='2'?'B01':'B02')
+    const action=group==='304'?'aopen':'aopen01'
+    extraInputs.push({...r,model:'/units/xeb2402/xeb2402_lod0.scm',
+      clip:'/units/xeb2402/xeb2402_'+action+'.sca',refSha256:r.referenceDigest})
+  }
+  const fold=table('T355/other-inputs',fixtures).filter(t=>t.slot==='6'||t.slot==='14')
+  const ids=new Set(fold.map(t=>t.refSha256))
+  extraInputs.push(...fold)
+  extraValues.push(...table('T355/other-values',fixtures).filter(t=>ids.has(t.refSha256)))
+  const plan=measuredEventPaths(table,[],numeric,expected,{ordered:true,extraInputs,extraValues})
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 // T454. The shared clip belongs to UAB2204. Its named emitter paths
 // do not bind on the UAA0310 which also plays it.
 export function chargeInputs(table) {

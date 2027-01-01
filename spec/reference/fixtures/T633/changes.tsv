@@ -1,0 +1,16 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T630	water-3840-uas0103-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	fire-air-390-5-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	cargo-424-url0306-4-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	plume-460-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	turn463-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	land-gap-3840-11-2d0d5ca553e4-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	fire-coast-east-urb2205-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	fire-fleet-east-xes0102-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	water503-395-5-xss0302-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	air-water-507-xea0002-1-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	structure-618-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T630	structure-622-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T631	fold-631-p	matched	recovered	different	0	0	51	50	-	-	-	104	point	x	0	0	0	0	-	-	-	-	-	-
+T632	lift-632-a	recovered	matched	different	7	1	0	0	43	state	digest	-	-	-	0	0	0	0	-	-	-	-	-	-
+T632	lift-632-p	recovered	recovered	different	7	1	1595	1553	43	state	digest	6	point	x	0	0	0	0	-	-	-	-	-	-

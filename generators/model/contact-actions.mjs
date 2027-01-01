@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasDeploymentControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -8,7 +8,7 @@ import { eventInputs } from './event-controls.mjs'
 import { emitterModel, openingInputs } from './unit-emitters.mjs'
 import { powerModel, powerLossInputs } from './power-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
-import { aimModel, activationTargetInputs, carrierLiftInputs, boardingEffectInputs, damagePointInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, structureModel } from './consumer-controls.mjs'
+import { aimModel, activationTargetInputs, carrierLiftInputs, boardingEffectInputs, damagePointInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, deploymentInputs, structureModel } from './consumer-controls.mjs'
 import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs, walkerLossInputs, extraRiderInputs } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -201,6 +201,7 @@ const extraRiderControls=measuredControls(extraRiderInputs)
 const diveControls=measuredControls(diveInputs)
 const receivingControls=measuredControls(receivingInputs)
 const flightControls=measuredControls(table=>receivingInputs(table,true))
+const deploymentControls=measuredControls(deploymentInputs)
 const torpedoControls=measuredControls(table=>receivingInputs(table,true,true))
 const chargeControls=measuredControls(chargeInputs)
 const deathAndTargetControls=measuredControls(deathAndTargetInputs)
@@ -528,9 +529,26 @@ function applyDamagePoints(record,edition) {
   return reviseMotion(record,patch)
 }
 
+const deploymentBindings=new Map([
+  ['/units/xeb2402/xeb2402_aopen.sca',['Tower_B04','XEB2402','B03','Attachpoint01']],
+  ['/units/xeb2402/xeb2402_aopen01.sca',['XEB2402','B03','Attachpoint01']],
+  ['/units/xel0209/xel0209_afold.sca',['XEL0209','Lug3','Lug4','Dust02','Dust01']]
+])
+
+function applyDeployment(record,edition) {
+  if (!hasDeploymentControls(edition)) return record
+  const prior=deploymentBindings.get(record.path)
+  if (!prior) return record
+  const patch=deploymentControls().actions.get(record.path)
+  if (!patch || prior.length!==record.motion.length ||
+      prior.some((name,i)=>record.motion[i].name!==name))
+    throw Error('Unexpected deployment binding on '+record.path)
+  return reviseMotion(record,patch)
+}
+
 export function movementAction(record,edition) {
   const recorded=applyBoardingEffects(earlierMotion(record,edition),edition)
-  return applyDamagePoints(recorded,edition)
+  return applyDeployment(applyDamagePoints(recorded,edition),edition)
 }
 
 function earlierMotion(record,edition) {

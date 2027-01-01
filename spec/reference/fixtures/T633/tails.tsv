@@ -1,0 +1,11 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T630	fire-air-390-5-a	regressed	0503852047ca51048a13624c1b9dd1776120d1b1b8c32c203de7f1d8811c0880	200	views	22	21	1	222	presence
+T630	fire-air-390-5-a	regressed	0503852047ca51048a13624c1b9dd1776120d1b1b8c32c203de7f1d8811c0880	200	entries	275	263	12	222	presence
+T630	plume-460-p	regressed	e9c2707640f85b52d38d1c5efb499632c06526641fc5a870750f047c0ddfec48	200	views	21	22	1	222	presence
+T630	plume-460-p	regressed	e9c2707640f85b52d38d1c5efb499632c06526641fc5a870750f047c0ddfec48	200	entries	95	99	4	222	presence
+T630	land-gap-3840-11-2d0d5ca553e4-a	regressed	b4f2008aea7938c790e014bddad8542c7253af60530d726336bc818b28f4a78f	240	views	21	22	1	262	presence
+T630	land-gap-3840-11-2d0d5ca553e4-a	regressed	b4f2008aea7938c790e014bddad8542c7253af60530d726336bc818b28f4a78f	240	entries	95	99	4	262	presence
+T630	fire-fleet-east-xes0102-a	regressed	e42cdb76c3592862564d498506570caf70ca2ad08110960a174ea5926cb560d9	200	views	18	23	5	219	presence
+T630	fire-fleet-east-xes0102-a	regressed	e42cdb76c3592862564d498506570caf70ca2ad08110960a174ea5926cb560d9	200	entries	244	304	60	219	presence
+T630	structure-622-p	regressed	375a87668945458c3d56ff8739bf7323c4fd9a5d6a0b2d34469b549243a8dba3	62	views	14	20	6	77	presence
+T630	structure-622-p	regressed	375a87668945458c3d56ff8739bf7323c4fd9a5d6a0b2d34469b549243a8dba3	62	entries	4156	5932	1776	77	presence

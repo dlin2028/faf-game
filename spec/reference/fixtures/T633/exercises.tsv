@@ -1,0 +1,27 @@
+id	unit	mechanic	stage	scope	rows	state
+fold-631-a	xel0209	movement	move	water approach and interrupted return	6	matched
+fold-631-a	xel0209	construction	order	three eligible submerged sites	3	matched
+fold-631-a	xel0209	construction	work	focused work interrupted before completion	219	matched
+fold-631-p	xel0209	movement	move	water approach and interrupted return	6	matched
+fold-631-p	xel0209	construction	order	three eligible submerged sites	3	matched
+fold-631-p	xel0209	construction	work	focused work interrupted before completion	219	matched
+fold-631-p	xel0209	terrain	layer	land to water and back to land	6	matched
+fold-631-p	xel0209	construction	binding	named beam socket at effect setup	3	matched
+fold-631-p	xel0209	attachment	point	construction path slot 0	882	matched
+fold-631-p	xel0209	attachment	point	construction path slot 6	882	matched
+fold-631-p	xel0209	attachment	point	construction path slot 8	882	matched
+fold-631-p	xel0209	attachment	point	construction path slot 14	882	matched
+lift-632-a	xeb2402	construction	rider	three automatic launches	207	matched
+lift-632-a	xea0002	transport	rider	carried then detached from launcher	207	matched
+lift-632-p	xeb2402	construction	rider	three automatic launches	207	matched
+lift-632-p	xea0002	transport	rider	carried then detached from launcher	207	matched
+lift-632-p	xeb2402	attachment	read	named satellite socket before transfer	3	matched
+lift-632-p	xeb2402	attachment	point	launcher slot 0	312	matched
+lift-632-p	xeb2402	attachment	point	launcher slot 1	312	matched
+lift-632-p	xeb2402	attachment	point	launcher slot 2	312	matched
+lift-632-p	xeb2402	attachment	point	launcher slot 3	312	matched
+lift-632-p	xeb2402	attachment	point	launcher slot 4	312	matched
+lift-632-p	xeb2402	attachment	point	launcher slot 5	312	matched
+lift-632-p	xeb2402	attachment	point	launcher slot 6	312	matched
+lift-632-p	xeb2402	attachment	point	launcher slot 7	312	matched
+lift-632-p	xea0002	attachment	beam	satellite muzzle and contributing parents	1035	matched
