@@ -1,0 +1,6 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T644	dart-644-open-p	prior	11	slot	115	fx	1	xel0306	2	1110	6
+T644	dart-644-reload-p	prior	11	slot	115	fx	1	xel0306	2	1081	1
+T644	dart-644-reverse-p	prior	11	slot	115	fx	1	xel0306	2	1111	2
+T646	bands-646-open-p	prior	15	point	193	forwardX	7	xel0306	3	87	87
+T646	bands-646-reload-p	prior	60	point	808	forwardX	3	xel0306	2	43	43

@@ -1,0 +1,91 @@
+id	unit	mechanic	stage	scope	rows	state
+dart-644-open-a	xel0306	damage	hit	open damage	3	matched
+dart-644-open-p	xel0306	damage	hit	open damage	3	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 0	212	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 1	206	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 2	206	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 3	206	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 4	212	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 5	206	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 6	206	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 7	206	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 8	206	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 9	208	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 10	206	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 11	207	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 12	206	matched
+dart-644-open-p	xel0306	attachment	slot	open slot 13	206	matched
+dart-644-open-p	xel0306	weapons	launch	open salvo	6	matched
+dart-644-open-p	xel0306	weapons	birth	open salvo	6	matched
+dart-644-reload-a	xel0306	damage	hit	reload damage	3	matched
+dart-644-reload-p	xel0306	damage	hit	reload damage	3	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 0	206	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 1	203	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 2	203	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 3	204	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 4	205	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 5	203	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 6	203	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 7	203	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 8	203	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 9	203	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 10	203	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 11	204	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 12	204	matched
+dart-644-reload-p	xel0306	attachment	slot	reload slot 13	203	matched
+dart-644-reload-p	xel0306	weapons	launch	reload salvo	6	matched
+dart-644-reload-p	xel0306	weapons	birth	reload salvo	6	matched
+dart-644-reverse-a	xel0306	damage	hit	reverse damage	3	matched
+dart-644-reverse-p	xel0306	damage	hit	reverse damage	3	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 0	212	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 1	206	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 2	206	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 3	206	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 4	207	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 5	206	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 6	206	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 7	211	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 8	206	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 9	206	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 10	206	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 11	206	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 12	207	matched
+dart-644-reverse-p	xel0306	attachment	slot	reverse slot 13	206	matched
+dart-644-reverse-p	xel0306	weapons	launch	reverse salvo	6	matched
+dart-644-reverse-p	xel0306	weapons	birth	reverse salvo	6	matched
+bands-646-open-a	xel0306	damage	hit	open repeated damage	60	matched
+bands-646-open-p	xel0306	damage	hit	open repeated damage	60	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 0	89	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 7	4	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 1	11	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 3	11	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 4	35	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 13	8	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 8	4	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 12	5	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 10	11	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 2	5	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 6	1	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 11	8	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 9	4	matched
+bands-646-open-p	xel0306	attachment	point	open path slot 5	7	matched
+bands-646-open-p	xel0306	weapons	muzzle	open salvo	60	matched
+bands-646-open-p	xel0306	weapons	birth	open salvo	60	matched
+bands-646-reload-a	xel0306	damage	hit	reload repeated damage	60	matched
+bands-646-reload-p	xel0306	damage	hit	reload repeated damage	60	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 0	84	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 6	10	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 2	10	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 1	8	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 3	4	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 4	29	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 8	7	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 13	7	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 7	3	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 10	5	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 12	3	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 9	1	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 5	9	matched
+bands-646-reload-p	xel0306	attachment	point	reload path slot 11	3	matched
+bands-646-reload-p	xel0306	weapons	muzzle	reload salvo	60	matched
+bands-646-reload-p	xel0306	weapons	birth	reload salvo	60	matched

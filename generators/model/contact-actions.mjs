@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasRearTorpedoControl, hasDeploymentControls, hasStormControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasRearTorpedoControl, hasLauncherControls, hasDeploymentControls, hasStormControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -8,7 +8,7 @@ import { eventInputs } from './event-controls.mjs'
 import { emitterModel, openingInputs } from './unit-emitters.mjs'
 import { powerModel, powerLossInputs } from './power-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
-import { aimModel, activationTargetInputs, carrierLiftInputs, boardingEffectInputs, damagePointInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, deploymentInputs, stormInputs, structureModel } from './consumer-controls.mjs'
+import { aimModel, activationTargetInputs, carrierLiftInputs, boardingEffectInputs, damagePointInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, deploymentInputs, stormInputs, launcherInputs, structureModel } from './consumer-controls.mjs'
 import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs, walkerLossInputs, extraRiderInputs } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -202,6 +202,7 @@ const diveControls=measuredControls(diveInputs)
 const receivingControls=measuredControls(receivingInputs)
 const flightControls=measuredControls(table=>receivingInputs(table,true))
 const stormControls=measuredControls(stormInputs)
+const launcherControls=measuredControls(launcherInputs)
 const deploymentControls=measuredControls(deploymentInputs)
 const torpedoControls=measuredControls(table=>receivingInputs(table,true,true))
 const rearControls=measuredControls(table=>receivingInputs(table,true,true,{rear:true}))
@@ -559,10 +560,21 @@ function applyStorm(record,edition) {
   return reviseMotion(record,patch)
 }
 
+function applyLauncher(record,edition) {
+  if (!hasLauncherControls(edition)) return record
+  const patch=launcherControls().actions.get(record.path)
+  if (!patch) return record
+  if (record.motion.length!==1 || record.motion[0].name!=='B05_Launcher' ||
+      patch.motion[3].name!=='B05_Launcher')
+    throw Error('Unexpected launcher binding on '+record.path)
+  // The measured set includes the former launcher, in ascending slot order.
+  return reviseMotion({...record,motion:[]},patch)
+}
+
 export function movementAction(record,edition) {
   const recorded=applyBoardingEffects(earlierMotion(record,edition),edition)
   const deployed=applyDeployment(applyDamagePoints(recorded,edition),edition)
-  return applyStorm(deployed,edition)
+  return applyLauncher(applyStorm(deployed,edition),edition)
 }
 
 function earlierMotion(record,edition) {

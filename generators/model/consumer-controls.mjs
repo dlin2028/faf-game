@@ -7,6 +7,45 @@ import { measuredEventPaths } from './event-controls.mjs'
 
 // T636–638. Death and creation can use the same named child at
 // different times. Only bind the tracks on their respective actions.
+// T644 and T646. The existing model names are independent of the
+// numerical attachment selectors chosen at a damage transition.
+export function launcherInputs(table) {
+  const controls=table('T644/inputs',fixtures)
+  const values=table('T644/channels',fixtures)
+  const labels=['XEL0306','Lug1','Lug2','Lug3','B05_Launcher','Lug5','Lug6',
+    'Lug7','Lug8','Lug9','AttachPoint','Projectile_01','Projectile_02','Projectile_03']
+  const numeric=new Map(), expected=new Map(), extraInputs=[]
+  const actor='xel0306', model='/units/xel0306/xel0306_lod0.scm'
+  if (controls.length!==28 || values.length!==18) throw Error('Incomplete launcher controls')
+  for (const [group,action,count,duration] of [
+    ['312','aload','106','40600000'],['313','aopen','46','3fc00000']
+  ]) {
+    const clip='/units/xel0306/xel0306_'+action+'.sca'
+    const slots=[1,2,3,4,5,6,7,8,9]
+    expected.set(group,slots)
+    const rows=controls.filter(r=>r.group===group)
+    if (rows.length!==labels.length) throw Error('Missing launcher slots on '+group)
+    for (const [i,r] of rows.entries()) {
+      if (r.id!==actor || r.slot!==String(i) || r.sim126Bind!==labels[i] ||
+          r.frames!==count || r.duration!==duration || r.sim126Track!==(i===4?'0':'-1'))
+        throw Error('Unexpected launcher binding on '+group+' at '+i)
+      if (!slots.includes(i)) {
+        if (r.track!=='-1' || r.refSha256!=='-') throw Error('Unexpected launcher track')
+        continue
+      }
+      const c=values.find(v=>v.group===group && v.slot===r.slot)
+      if (!c || c.id!==actor || c.frames!==count || c.refSha256!==r.refSha256 ||
+          c.track!==r.track || r.track!==r.slot || r.selector!==(i===4?labels[i]:'-'))
+        throw Error('Unexpected launcher sample on '+group+' at '+i)
+      numeric.set(group+'/'+i,labels[i])
+      extraInputs.push({...r,model,clip,scaleBits:r.scale,selector:labels[i]})
+    }
+  }
+  const plan=measuredEventPaths(table,[],numeric,expected,
+    {ordered:true,extraInputs,extraValues:values})
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 export function stormInputs(table) {
   const expected=new Map([['435',[0,1,2,4,5,6,8,10,12]],['436',[0,1,2,3,6,8,9,12]]])
   const numeric=new Map([['435/0','XSL0401'],['436/0','XSL0401']])
