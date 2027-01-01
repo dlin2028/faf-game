@@ -8,16 +8,23 @@ import { checkedFile, fileMatches, freshDirectory, hashFile } from './files.mjs'
 import { fingerprints, launch, stage } from './headless-match.mjs'
 import { syrtis120Pins } from './neroxis-field.mjs'
 import { verify120 } from './neroxis-library.mjs'
+import { rosterPlan } from './neroxis-rosters.mjs'
+import { notices } from './trial.mjs'
 import { readReplayResults } from './replay/outcomes.mjs'
 import { checkDiagnostics, checkGeneration, checkMounts } from './replay/reader.mjs'
 import { fieldIdentity, readRecording } from './replay/selection.mjs'
 
-const fixture = file => new URL('../spec/reference/fixtures/T602/'+file,import.meta.url)
+const fixture = (suite,file) => new URL('../spec/reference/fixtures/'+suite+'/'+file,import.meta.url)
 const changes = table(new URL('../spec/reproduction/sim-120-changes.tsv',import.meta.url))
-const receipts = table(fixture('trials.tsv')).flatMap(({case:name})=>{
-  const data = JSON.parse(readFileSync(fixture(name+'.json')))
+const cases = [
+  ...table(fixture('T602','trials.tsv')).map(row=>['T602',row.case]),
+  ['T531','default'],['T537','ffa'],['T537','rematch'],
+  ['T541','five'],['T541','sixseed'],['T548','seven'],['T548','eight']
+]
+const receipts = cases.flatMap(([suite,name])=>{
+  const data = JSON.parse(readFileSync(fixture(suite,name+'.json')))
   return [['reference','refSelf'],['player','playerOnRef']].map(([source,route])=>
-    ({name,source,field:data.field,writer:data[source],expected:data.readers[route]}))
+    ({suite,name,source,field:data.field,writer:data[source],expected:data.readers[route]}))
 })
 const required = {
   'state.txt':'stateSHA256','checks.txt':'checkSHA256','lanes.csv':'lanesSHA256',
@@ -26,7 +33,7 @@ const required = {
 
 export function writerReceipt(pin) {
   const hits = receipts.filter(({writer:{replay}})=>pin.sha256===replay.sha256 && pin.bytes===replay.bytes)
-  assert.equal(hits.length,1,'Expected one unchanged T602 recording')
+  assert.equal(hits.length,1,'Expected one unchanged admitted recording')
   return hits[0]
 }
 
@@ -45,18 +52,71 @@ export function verifyCommands({writer,field,expected},recording) {
   assert.equal(recording.advances-writer.end,writer.advancesBeyondEnd)
 }
 
-export function verifyRecheck({writer,expected},files,reports,checks,results,faults) {
+export function verifySmallInputs({suite,name,source,writer},installed,header,reports) {
+  assert.equal(rosterPlan(installed,name).request.matchSha256,writer.matchSHA256)
+  assert.deepEqual({...header.scenario.Options},writer.options)
+  assert.equal(header.scenario.Options.ScfaSimFixes,writer.fixes)
+  assert.equal(writer.source,0)
+  assert.equal(header.sources[0].id,writer.source)
+  assert.deepEqual(header.armies.map(({id,setup:a,sources})=>
+    [id,a.ArmyName,a.PlayerName,a.Team,a.Faction,a.StartSpot,a.Civilian,a.AIPersonality,sources]),
+    writer.armies.map(a=>[a.id,a.name,a.player,a.team,a.faction,a.start,a.civilian,a.personality,a.sources]))
+  const rows = table(fixture(suite,name+'-reports.tsv'))
+  assert.equal(rows.length,Math.floor(writer.end/50)+1)
+  assert.equal(reports.length,rows.length)
+  for (const [i,row] of rows.entries()) {
+    const {source:owner,beat,digest,priorAdvances,offset} = reports[i]
+    assert.deepEqual([owner,beat,digest,priorAdvances,offset],
+      [writer.source,+row.beat,row[source],+row[source+'_prior_advances'],+row[source+'_offset']],
+      'Native report at '+row.beat)
+  }
+}
+
+export function verifySmallStates({suite,name,writer,expected},states,checks) {
+  const live = table(fixture(suite,name+'-live.tsv'))
+  assert.equal(live.length,writer.end+1)
+  assert.equal(expected.shutdown.length,2)
+  const actual = states.trimEnd().split(/\r?\n/)
+  const computed = checks.trimEnd().split(/\r?\n/)
+  for (const [beat,row] of live.entries()) {
+    assert.equal(+row.beat,beat)
+    assert.equal(row.reference_state,row.player_state)
+    assert.equal(row.reference_check,row.player_check)
+    assert.equal(actual[beat],beat+' '+row.reference_state,'State at '+beat)
+    if (beat%50===0) assert.equal(computed[beat/50],beat+' '+row.reference_check,'Check at '+beat)
+  }
+  for (const [i,row] of expected.shutdown.entries()) {
+    const beat = live.length+i
+    assert.equal(row.beat,beat)
+    assert.equal(actual[beat],beat+' '+row.state,'Shutdown state at '+beat)
+    if (beat%50===0) assert.equal(computed[beat/50],beat+' '+row.check,'Shutdown check at '+beat)
+  }
+  assert.equal(actual.length,live.length+2)
+  assert.equal(computed.length,Math.floor((writer.end+2)/50)+1)
+}
+
+export function verifyRecheck({suite,writer,expected},files,reports,checks,results,faults) {
   for(const [path,key] of Object.entries(required))assert.equal(files[path]?.sha256,expected[key],path)
   assert.equal(reports.length,writer.stored)
   const rows = checks.trimEnd().split(/\r?\n/)
-  assert.equal(rows.length,writer.stored)
+  const tail = expected.shutdown.filter(row=>row.check!==null)
+  assert.equal(rows.length,writer.stored+tail.length)
+  for(const [i,{beat,check}] of tail.entries()) {
+    assert(beat>writer.end && beat<=writer.end+2 && beat%50===0)
+    assert.equal(rows[writer.stored+i],beat+' '+check)
+  }
   for(const [i,r] of reports.entries()){
     assert.equal(r.source,writer.source)
     assert.equal(r.beat,i*50)
     assert.equal(rows[i],r.beat+' '+r.digest)
   }
-  assert.equal(writer.ended,true)
-  assert.equal(writer.stoppedBy,'')
+  assert.equal(writer.status,0)
+  assert.equal(writer.serverStates,writer.end+1)
+  assert.equal(writer.stored,Math.floor(writer.end/50)+1)
+  if (suite!=='T531' && suite!=='T537') {
+    assert.equal(writer.ended,true)
+    assert.equal(writer.stoppedBy,'')
+  }
   assert.deepEqual(results,expected.sync)
   assert.deepEqual(results.players.map(p=>[p.army,p.result]),writer.players.map(p=>[p.army,p.result]))
   assert.equal(results.totalDesyncs,0)
@@ -78,7 +138,7 @@ export function boardingCounters(lanes) {
   })
 }
 
-export async function recheckRoster(root,replay,dir,review=false) {
+export async function recheckRoster(root,replay,dir,review=false,staged) {
   const pin = hashFile(replay)
   const match = writerReceipt(pin)
   const {name,source,writer,expected} = match
@@ -92,8 +152,10 @@ export async function recheckRoster(root,replay,dir,review=false) {
   verify(root)
   const installed = JSON.parse(readFileSync(file))
   fieldIdentity(installed,header)
+  const small = match.suite!=='T602'
+  if (small) verifySmallInputs(match,installed,header,reports)
   if(!review)freshDirectory(dir,[root])
-  const toolDir = review ? join(dir,'tools') : stage(dir)
+  const toolDir = staged ?? (review ? join(dir,'tools') : stage(dir))
   const exe = hashFile(checkedFile(toolDir,'headless_x64.exe')).sha256
   assert.equal(exe,expected.exeSHA256)
   try {
@@ -105,11 +167,18 @@ export async function recheckRoster(root,replay,dir,review=false) {
     const text = path=>readFileSync(checkedFile(trial.cwd,path),'utf8')
     const access = text('disk.txt')
     checkGeneration(auditAccess(access,{root,replay,manifest:installed,toolDir,local:trial.local,map:recording.terrain}))
+    if (small) verifySmallStates(match,trial.states,trial.digests)
     const files = fingerprints(trial.cwd)
     const results = await readReplayResults(checkedFile(trial.cwd,'sync.bin'),checkedFile(trial.cwd,'lanes.csv'),
       {end:writer.end,readerBeats:writer.end+3,armies:writer.players.map(p=>p.army)})
     const faults = trial.game.split(/\r?\n/).filter(line=>line.startsWith('warning: Fault running lua script')).length
     verifyRecheck(match,files,reports,trial.digests,results,faults)
+    const detail = {}
+    if (small) {
+      detail.warnings = notices(trial.game)
+      detail.readerChecks = trial.digests.trimEnd().split(/\r?\n/).length
+      assert.deepEqual(detail.warnings,expected.faults)
+    }
     const counters = name==='fourteen' ? boardingCounters(text('lanes.csv')) : []
     const requests = access.toLowerCase().split(/\r?\n/)
     const reads = Object.fromEntries(changes.map(({path})=>{
@@ -117,7 +186,7 @@ export async function recheckRoster(root,replay,dir,review=false) {
       return [path,requests.filter(line=>line===request).length]
     }))
     return {name,source,kit,manifest:manifest.sha256,exe,init:hashFile(checkedFile(root,'init.lua')).sha256,
-      replay:pin.sha256,advances:recording.advances,checks:reports.length,results,faults,counters,reads,files}
+      replay:pin.sha256,advances:recording.advances,checks:reports.length,results,faults,counters,reads,files,...detail}
   } finally {
     fileMatches(replay,pin)
     fileMatches(file,manifest)

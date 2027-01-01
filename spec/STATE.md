@@ -19,6 +19,11 @@ and ordinary readers recover the two decal counters from
 [T602](reference/fixtures/T602/README.md). Keep the 218 shifted
 report positions, the extra advances in Thirteen and shared script
 faults separate from state agreement.
+The [Neroxis playback checks](reference/fixtures/T619/README.md) cover
+15 AI games with two to sixteen seats through both writers and both
+installations. All 60 reads reproduce the live states, checks and 540
+timed army outcomes. Keep the [larger rosters](reference/fixtures/T615/readers.json)
+separate from the two earlier recordings with missing reports.
 
 [Sim-121](reproduction/sim-121.md) corrects damage points on six
 models and five actions. Three observed runs recover 1,588 event

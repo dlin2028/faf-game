@@ -105,3 +105,30 @@ playback test. The other ten are identified for the private
 review archive. Payload accesses in [the read table](fourteen/changed-paths.tsv)
 identify which files the reader used. They cannot establish the
 animation phase or responsible operation on their own.
+
+## Nine through sixteen seats
+
+[All 32 reads](readers.json) use the two [verified installations](verification.tsv).
+Run the [reader](../../../../tools/neroxis-recheck.mjs) on the two untouched
+[T602 recordings](../T602/README.md) of each of the eight games. Use a fresh
+output directory per read. The [smaller fields](../T619/README.md) use the
+same entry point.
+
+```powershell
+node tools/neroxis-recheck.mjs $Kit $Tape $Output
+node --test tests/neroxis-recheck.test.mjs tests/neroxis-small.test.mjs
+```
+
+Each set of eight covers 136,452 live states, 2,732 scheduled reports
+and 100 timed army outcomes. Across the two writers and two readers that
+is 545,808 live states, 10,928 reports and 400 timed outcomes. Every
+read matches the T602 state, check, ordered stream, registry, results
+and terminal beat. All four Fourteen reads match both decal counters.
+Preserve the extra advances after the end of the Thirteen reference
+game. Ending playback at the last result would omit part of that
+recording.
+
+There are 431 shared script faults per set of eight. The replay checks
+detect changes in that count. A matching count still leaves the faults
+themselves unresolved. These are private headless replay reads and do
+not exercise the public service.

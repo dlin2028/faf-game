@@ -69,3 +69,39 @@ test('T615 looks up both decal counters by beat and column',()=>{
   assert.throws(()=>boardingCounters(text(rows).replace('decals_add','other')))
   assert.throws(()=>boardingCounters(text(rows.slice(0,-1))))
 })
+
+test('T615 reads all eight larger rosters from both writers on each verified installation',()=>{
+  const root = name=>new URL('../spec/reference/fixtures/T615/'+name,import.meta.url)
+  const ledger = JSON.parse(readFileSync(root('readers.json')))
+  const installations = table(root('verification.tsv'))
+  const paths = table(new URL('../spec/reproduction/sim-120-changes.tsv',import.meta.url)).map(row=>row.path)
+  assert.equal(ledger.length,32)
+  for(const kit of ['Player','Independent'])for(const source of ['reference','player']){
+    const installation = installations.find(row=>row.installation==='T615-'+kit)
+    const group = ledger.filter(r=>r.kit===kit.toLowerCase()&&r.source===source)
+    assert.equal(group.length,8)
+    let live=0,reports=0,faults=0,players=0
+    for(const data of cases){
+      const row = group.find(r=>r.name===data.case)
+      const {writer,expected} = writerReceipt(data[source].replay)
+      assert.equal(row.replay,writer.replay.sha256)
+      assert.equal(row.manifest,installation.manifestSHA256)
+      assert.equal(row.exe,'4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284')
+      assert.equal(row.init,'3ef0680ee6428fcf6b6d710af368e10ee95ffadd8974d45aa3d9261f81129cba')
+      assert.deepEqual([row.advances,row.checks,row.faults],[writer.advances,writer.stored,expected.scriptFaults])
+      assert.deepEqual(row.results,expected.sync)
+      assert.equal(row.results.totalDesyncs,0)
+      assert.deepEqual([row.results.lastBeat,row.results.readerBeats],[writer.end,writer.end+3])
+      assert.equal(row.results.players.length,writer.players.length)
+      assert.deepEqual(row.counters,data.case==='fourteen'?[576,561]:[])
+      for(const [name,key] of Object.entries(keys))assert.equal(row.files[name].sha256,expected[key])
+      assert.deepEqual(Object.keys(row.reads),paths)
+      for(const n of Object.values(row.reads))assert(Number.isSafeInteger(n)&&n>=0)
+      live+=row.results.lastBeat+1
+      reports+=row.checks
+      faults+=row.faults
+      players+=row.results.players.length
+    }
+    assert.deepEqual([live,reports,faults,players],[136452,2732,431,100])
+  }
+})
