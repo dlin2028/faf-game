@@ -10,7 +10,7 @@ import { recheck } from '../package.mjs'
 import { withStableKit } from './stable-kit.mjs'
 import { readReplay } from '../replay.mjs'
 import { readReplayResults } from '../replay/outcomes.mjs'
-import { actorLab, matchSeed, syrtisKind, syrtisLab, syrtisMounts, syrtisStem } from './actor-lab.mjs'
+import { actorLab, matchSeed, syrtisKind, syrtisLab, syrtisMounts, syrtisStem, yardKind, yardLab } from './actor-lab.mjs'
 import { generate, lines, table } from './cases.mjs'
 import { report } from './report.mjs'
 import { checkFaultPair, checkFaultSource, checkFaultLog } from './fault-replay.mjs'
@@ -23,6 +23,10 @@ const mountsDigest = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03e
 
 function inputs(job){
   const repo=resolve(fixtures,'../../..')
+  if(job.field==='yard'){
+    assert.equal(job.kind,yardKind(job.id))
+    return yardLab(repo,process.env.FAF_GAME_YARD_FIELD,job.id)
+  }
   if(job.field==='syrtis'){
     assert.equal(job.kind,syrtisKind(job.id))
     return {...syrtisLab(repo,process.env.FAF_GAME_SYRTIS_FIELD,job.id),stem:syrtisStem,digest:syrtisMounts}

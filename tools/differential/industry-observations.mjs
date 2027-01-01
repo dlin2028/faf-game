@@ -1,6 +1,12 @@
 import assert from 'node:assert/strict'
+import { clearanceFields } from './factory-clearance.mjs'
+import { checkIndustryPlan } from './industry.mjs'
+import { clearanceTrace } from './clearance-trace.mjs'
+import { eggFields, eggProbes, inspectEgg, activateEgg } from './egg-observations.mjs'
 
 export const industryFields={
+  ...eggFields,
+  ...clearanceFields,
   spawn:'entity id army x y z',grant:'mass energy',frame:'size',
   census:'entity id fraction building paused focus parent',
   order:'entity site operation target canBuild',skip:'entity site operation target canBuild',
@@ -10,7 +16,7 @@ export const industryFields={
   socket:'entity slot selector x y z',
   bank:'mass energy massIncome energyIncome massUsage energyUsage',
 }
-export const industryProbes=['bank','work','pose','clock','point','socket']
+export const industryProbes=['bank','work','pose','clock','point','socket',...Object.keys(clearanceFields),...eggProbes]
 const flag=s=>s==='true'||s==='false'
 const numeric=v=>assert(v.every(k=>k.trim()!=='' && Number.isFinite(+k)),'invalid industry measurement')
 const validId=s=>/^\d+$/.test(s)
@@ -58,7 +64,9 @@ function mobileOutcome(job,entity,frames,orders,history,socketMisses) {
     socketMisses}
 }
 
-function outcome(site,entity,frames,orders) {
+function outcome(site,entity,frames,orders,linked) {
+  const pause=orders.find(o=>o.op==='pause')?.tick??30
+  const resume=orders.find(o=>o.op==='resume')?.tick??45
   const {target,mechanic,role}=site
   const owner=t=>frames[t].get(entity)
   const final=frames.length-1
@@ -70,27 +78,28 @@ function outcome(site,entity,frames,orders) {
     (owner(p.tick)?.focus===p.entity || p.parent===entity))
   const retry=role==='retry',held=role==='held',steady=role==='steady'
   const first=active.find(p=>!retry || p.tick<=45)
-  const resumed=active.find(p=>p.tick>(retry?76:45))
+  const resumed=active.find(p=>p.tick>(retry?76:resume))
   const last=retry?resumed:first
   const grows=!!last && active.some(p=>p.entity===last.entity && p.tick>last.tick && p.fraction>last.fraction)
   const end=last && frames[final].get(last.entity)
   const complete=last && products.find(p=>p.entity===last.entity && p.fraction===1 && !p.building)
   const released=mechanic==='factory' ? !!owner(final) && (end?.parent===end?.entity || end?.parent==='-1') : !owner(final)
-  const issued=orders.every(o=>!o.skipped)
+  const issued=orders.every(o=>!o.skipped&&(!linked||o.op!=='factory'||o.canBuild))
   const finished=issued && !held && grows && !!complete && end?.fraction===1 && !end.building && released
   let heldSamples=0
-  const through=held?final:45
-  if(first && !steady)for(let t=31;t<=through;t++){
+  const through=held?final:resume
+  if(first && !steady)for(let t=pause+1;t<=through;t++){
     const p=frames[t].get(first.entity)
-    if(owner(t)?.paused && p?.building && p.fraction===frames[31].get(first.entity)?.fraction &&
+    if(linked&&(owner(t)?.focus!==first.entity||p?.parent!==entity))continue
+    if(owner(t)?.paused && p?.building && p.fraction===frames[pause+1].get(first.entity)?.fraction &&
         p.fraction>0 && p.fraction<1)heldSamples++
   }
-  const paused=heldSamples===through-30
+  const paused=heldSamples===through-pause
   const cleared=retry && !!first && [75,76].every(t=>owner(t)?.focus==='-1' && !frames[t].has(first.entity))
   const interrupted=issued && paused && (held || (!!resumed && (retry?
     cleared && first.entity!==resumed.entity && grows :
-    first.entity===resumed.entity && active.some(p=>p.tick>45 && p.entity===first.entity &&
-      p.fraction>frames[45].get(first.entity).fraction))))
+    first.entity===resumed.entity && active.some(p=>p.tick>resume && p.entity===first.entity &&
+      p.fraction>frames[resume].get(first.entity).fraction))))
   const result=!issued?'skipped':finished?'complete':held && interrupted?'held':
     !products.length?orders[0].canBuild?'no-product':'blocked':!active.length?'unlinked':'incomplete'
   return {entity,orders,result,finished,interrupted,heldSamples,cleared,
@@ -99,6 +108,8 @@ function outcome(site,entity,frames,orders) {
 }
 
 function validate(job,rows) {
+  const clearance=job.clearance&&clearanceTrace(job,rows)
+  if(clearance)rows=clearance.common
   const owners=new Map(),frames=[],sources=[],orders=job.sites.map(()=>[])
   const clocks={},samples=[]
   const history=[],socketMisses=[]
@@ -113,10 +124,10 @@ function validate(job,rows) {
     assert.deepEqual(v.slice(0,prefix.length),prefix.map(String),key+' at '+t)
     return v.slice(prefix.length)
   }
-  for(const {source,x} of job.sites) {
+  for(const {source,x,y=job.y} of job.sites) {
     const [entity,...rest]=take(5,'spawn')
     assert(validId(entity)&&!owners.has(entity))
-    assert.deepEqual(rest,[source,'1',String(x),String(job.y),String(job.z)])
+    assert.deepEqual(rest,[source,'1',String(x),String(y),String(job.z)])
     owners.set(entity,source)
     sources.push(entity)
   }
@@ -144,12 +155,12 @@ function validate(job,rows) {
       assert([factory,army,owner,building,cargo].every(k=>k==='-1'||validId(k)))
       history.push({tick:t,layer,x,y,z,factory,army,owner,building,cargo})
     }
-    if(job.probe && (job.mobile || changed || prior?.size!==frame.size || t===5 || t>=11&&t<=90 || t%10===0 || t===job.cap-2)){
+    if(job.probe && (job.mobile || job.clearance || changed || prior?.size!==frame.size || t===5 || t>=11&&t<=90 || t%10===0 || t===job.cap-2)){
       if(!job.mobile)numeric(take(t,'bank'))
       const positions=new Map()
       samples.push(t)
       for(const [entity,{id}] of frame){
-        numeric(take(t,'pose',entity))
+        if(!job.clearance)numeric(take(t,'pose',entity))
         const [rate,progress,building,upgrading]=take(t,'work',entity)
         numeric([rate,progress])
         assert(flag(building)&&flag(upgrading))
@@ -160,6 +171,7 @@ function validate(job,rows) {
         const clock=clocks[entity]??={id,ready:0,absent:0,unavailable:[]}
         if(status==='unavailable')clock.unavailable.push(t)
         else clock[status]++
+        if(job.clearance)continue
         for(let s=0;s<job.slots[id];s++){
           const xyz=take(t,'point',entity,s)
           numeric(xyz)
@@ -183,9 +195,9 @@ function validate(job,rows) {
   }
   take(job.cap-1,'end')
   assert.equal(i,rows.length)
-  return {owners,clocks,samples:samples.length,
+  return {owners,clocks,samples:samples.length,clearance:clearance?.summary,
     sites:job.sites.map((s,n)=>job.mobile?
-      mobileOutcome(job,sources[n],frames,orders[n],history,socketMisses):outcome(s,sources[n],frames,orders[n]))}
+      mobileOutcome(job,sources[n],frames,orders[n],history,socketMisses):outcome(s,sources[n],frames,orders[n],!!(s.rally||job.clearance)))}
 }
 
 // Align each site's common markers independently so a missing product at X 52
@@ -203,6 +215,8 @@ function localRows(job,rows) {
 }
 
 export function inspectIndustry(job,left,right,difference){
+  if(job.field==='syrtis'||job.field==='yard'||job.clearance||job.batch?.startsWith('support-725-'))checkIndustryPlan(job)
+  if(job.egg)return inspectEgg(job,left,right,industryFields)
   const ref=validate(job,left)
   let candidate,invalid=null
   try {candidate=validate(job,right)}
@@ -221,7 +235,7 @@ export function inspectIndustry(job,left,right,difference){
     }
     return {...s,reference:ref.sites[n],candidate:candidate?.sites[n]??null,counts}
   })
-  const detail=r=>r?{clocks:r.clocks,samples:r.samples}:null
+  const detail=r=>r?{clocks:r.clocks,samples:r.samples,...(job.clearance?{clearance:r.clearance}:{})}:null
   return {owners:ref.owners,summary:{sites,reference:detail(ref),candidate:detail(candidate),invalid},
     input(entity,tick){
       const key=ref.owners.get(entity)??candidate?.owners.get(entity)
@@ -230,10 +244,41 @@ export function inspectIndustry(job,left,right,difference){
     }}
 }
 
+function cleared(r){
+  return r.attached!==null&&r.move!==null&&r.detached!==null&&r.unblocked!==null&&
+    r.attached<=r.move&&r.move<=r.detached&&r.unblocked>=r.detached&&
+    r.releaseReads.includes(r.detached)&&r.clearanceReads.length>0&&(r.east||r.south)
+}
+
+function scopeCounts(events,stages){
+  const total={rows:0,different:0,first:null}
+  for(const name of stages){
+    const v=events.byStage[name]
+    if(!v)continue
+    total.rows+=v.rows
+    total.different+=v.different
+    if(v.first&&(!total.first||v.first.row<total.first.row))total.first=v.first
+  }
+  return total.rows?total:null
+}
+
 export function activateIndustry(job,events,add){
+  if(job.egg)return activateEgg(job,events,add,scopeCounts)
   for(const s of events.industry.sites){
     const {source,target,mechanic,role,reference:r,counts}=s
-    add(source,mechanic,'census',role+' to '+target,r.finished?counts:null)
+    if(job.clearance&&!job.probe)continue
+    const rollout=events.industry.reference.clearance
+    const completed=r.finished&&(role!=='pause'||r.interrupted)
+    if(job.clearance){
+      const release=completed&&cleared(rollout)
+      const scoped=stages=>scopeCounts(events,stages)
+      add(source,mechanic,'release',role+' to '+target,release?
+        scoped(['census','join','moveoff','release','block','read']):null)
+      const arrived=!job.clearance.arrival||rollout.arrival?.stable>=10
+      add(target,'movement','motion',role+(job.clearance.yard?' south':' east')+' after release',release&&arrived?
+        scoped(['order','release','motion','goal','sample']):null)
+    }else add(source,mechanic,'census',role+' to '+target,
+      (job.field==='syrtis'?completed:r.finished)?counts:null)
     if(role!=='steady')add(source,'interruption','census',role+' on '+target,r.interrupted?counts:null)
     if(job.mobile){
       add(s.helper,'factory','census',source+' to '+target,r.finished?counts:null)

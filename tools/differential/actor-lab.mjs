@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { hash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { basename, join, resolve } from 'node:path'
 
 // T06 field and Lua encodings, narrowed to T113 trial 40.
 export const stem = 'mount/maps/actor_lab.v0001/actor_lab'
@@ -118,7 +118,7 @@ function render(repo, seed, stem=defaultStem, size=256) {
     PlayerOptions:players,
   }
   const scenario = {
-    name:size===256?'Actor Lab':'Syrtis Death Lab', description:'Unit tests', preview:'', map_version:1, type:'skirmish',
+    name:size===256?'Actor Lab':size===512?'Yard Lab':'Syrtis Death Lab', description:'Unit tests', preview:'', map_version:1, type:'skirmish',
     starts:true, size:[size,size], map:prefix+'.scmap', save:prefix+'_save.lua', script:prefix+'_script.lua',
     reclaim:[0,0], norushradius:36, Configurations:{standard:{teams:[{name:'FFA',armies}],customprops:{}}},
   }
@@ -165,6 +165,35 @@ if (import.meta.main) {
   console.log(JSON.stringify(writeLab(resolve(repo),dir,variant)))
 }
 
+// T731 uses the terrain and save from the fourteen-seat field with two lab armies.
+export const yardName='neroxis_map_generator_1.23.0_avkd35zjyaaa4_byeaeaajcucqagkz'
+export const yardStem='mount/maps/lab_yard.v0001/lab_yard'
+export const yardMounts='0ae6e3cc42fbc8682fd59f8fb3626854a3dfed653a6acbce0273ec4eea45d960'
+export const yardPins={
+  'match.lua':'b642092b1133b52b149949dd50784484ad3bd79afb2f89d139d8f7d56c9ad18d',
+  [yardStem+'.scmap']:'acc5a320f77d028aacaaa424d4e0c6b4d2d87fbe1dc273dfb600e6fd91d6242e',
+  [yardStem+'_scenario.lua']:'1611af32af706972d2091c8938cc82be7475d9ec66db2a20d058c639edb38970',
+  [yardStem+'_save.lua']:'a6351bd581a04bab7662a8c59e2a57595f0f563f2ae61e91a18ac2036e4d65f1',
+}
+
+export function yardKind(id){
+  if(/^patrol-740-(?:move|patrol|reclaim)-[ap]$/.test(id))return 'patrol'
+  if(/^patrol-741-(?:move|patrol)-[ap]$/.test(id))return 'patrol'
+  assert(/^industry-clearance-731-(steady|pause)-[ap]$/.test(id),'Unknown yard diagnostic')
+  return 'industry'
+}
+
+export function yardLab(repo,folder,id){
+  yardKind(id)
+  assert(folder&&basename(resolve(folder))===yardName,'Specify the generated map in FAF_GAME_YARD_FIELD')
+  const data=render(repo,scenarioSeed,yardStem,512)
+  for(const ext of ['.scmap','_save.lua'])
+    data[yardStem+ext]=readFileSync(join(folder,yardName+ext))
+  for(const [key,digest]of Object.entries(yardPins))
+    assert.equal(hash('sha256',data[key]),digest,key)
+  return {data,files:{...yardPins},stem:yardStem,digest:yardMounts}
+}
+
 export const syrtisName='neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz'
 export const syrtisStem='mount/maps/lab_syrtis.v0001/lab_syrtis'
 export const syrtisMounts='f600d432720c4228c57b7cca13a75109cf922bd13433b4ecaaa74319fc5d60e3'
@@ -176,7 +205,11 @@ export const syrtisPins={
 }
 
 const syrtisDiagnostics=[
+  ['industry',/^industry-egg-736-(?:xrl0004(?:-retry)?|xrl000[235]|drlk005)$/],
+  ['orbital',/^lift-732-(?:command|loss)$/],
   ['storm',/^storm-(?:637|638-9828)$/],
+  ['industry',/^industry-clearance-(?:722|726)-(?:steady|pause)$/],
+  ['industry',/^industry-support-725-(?:aeon|cybran|seraphim|uef)-(?:air|land)(?:-[uxz][aers]b\d{4})?$/],
   ['rear',/^rear-642$/],
   ['shoreTurn',/^turn-701$/],
   ['boardingContact',/^foot-717-(?:early|late)$/],

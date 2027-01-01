@@ -1,0 +1,3 @@
+branch	states	eventsCommon	spawn	order	attached	firstProduct	firstParent	firstProgress	hold	paused	through	value	resumeGrowth	release	complete	firstMotion	firstExceed	unblock	motion	collision	draw	tread	beamsObserved	emitters	socket	finalXYZWXYZ
+steady	751	2266	5	13	13	13	14	15	0	-	-	-	-	415	415	418	425	426	11	39	0	0	0	10	744	43a92762 42139246 433a8dda 3f1a91b4 bb1b0c90 3f4c1192 b965f7b8
+pause	751	2268	5	13	13	13	14	15	15	211	225	0.48999962210655212	226	430	430	433	440	441	11	39	0	0	0	12	744	43a92762 42139246 433a8dda 3f1a91b4 bb1b0c90 3f4c1192 b965f7b8

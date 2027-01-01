@@ -1,0 +1,17 @@
+id	stream	reference	candidate	rows	first
+industry-clearance-726-steady-a	state	13	13	0	-
+industry-clearance-726-steady-a	checks	0	0	0	-
+industry-clearance-726-steady-a	views	14	23	9	765
+industry-clearance-726-steady-a	entries	96	150	54	765
+industry-clearance-726-steady-p	state	16	16	0	-
+industry-clearance-726-steady-p	checks	0	0	0	-
+industry-clearance-726-steady-p	views	19	26	7	770
+industry-clearance-726-steady-p	entries	129	171	42	770
+industry-clearance-726-pause-a	state	15	15	0	-
+industry-clearance-726-pause-a	checks	0	0	0	-
+industry-clearance-726-pause-a	views	18	25	7	769
+industry-clearance-726-pause-a	entries	122	164	42	769
+industry-clearance-726-pause-p	state	13	13	0	-
+industry-clearance-726-pause-p	checks	0	0	0	-
+industry-clearance-726-pause-p	views	14	23	9	765
+industry-clearance-726-pause-p	entries	96	150	54	765

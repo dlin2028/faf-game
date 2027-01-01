@@ -33,7 +33,8 @@ export function mechanics(unit) {
     damage: true, destruction: true, 'death-effects': applicable(unit.death),
     shields: applicable(unit.shield), economy: applicable(unit.economy), intel: applicable(unit.intel),
     enhancement: applicable(unit.enhancements), special: applicable(unit.abilities),
-    reclaim: has(orders,'RULEUCC_Reclaim'), capture: has(orders,'RULEUCC_Capture')
+    reclaim: has(orders,'RULEUCC_Reclaim'), capture: has(orders,'RULEUCC_Capture'),
+    patrol: has(orders,'RULEUCC_Patrol')
   }
   return Object.keys(traits).filter(k=>traits[k])
 }
@@ -171,7 +172,16 @@ export function inventory(result, trials = []) {
       testedNonExactPaths:new Set(actionPaths.filter(a=>a.differing && a.candidateReads.length).map(a=>a.path)).size}
   }
   summary.points = sampled.summary
-  return {summary,units:unitsById,causes,consumers,actions:actionPaths,points:sampled.points}
+  const inventory = {summary,units:unitsById,causes,consumers,actions:actionPaths,points:sampled.points}
+  if (sampled.props) {
+    inventory.props = sampled.props
+    summary.props = {
+      slots:sampled.props.length,
+      rows:sampled.props.reduce((n,r)=>n+r.rows,0),
+      differentRows:sampled.props.reduce((n,r)=>n+r.different,0)
+    }
+  }
+  return inventory
 }
 
 export function auditInstallation(kit, pin, trials) {

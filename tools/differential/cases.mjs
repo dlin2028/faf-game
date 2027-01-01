@@ -12,6 +12,7 @@ import { crossing, rearCases, shoreCases } from './rear.mjs'
 import { storm,stormCases } from './storm.mjs'
 import { creationEffects,effectsCases } from './creation-effects.mjs'
 import { orbital,orbitalCases } from './orbital.mjs'
+import { recoveryCases } from './orbital-recovery.mjs'
 import { afloat,afloatCases } from './afloat.mjs'
 import { undersea,underseaCases } from './undersea.mjs'
 import { waterEntry,waterEntryCases } from './water-entry.mjs'
@@ -60,6 +61,7 @@ import { indirectFamilies } from './indirect.mjs'
 import { sink, sinkCases } from './sink.mjs'
 import { injury, injuryCases, passiveCases } from './injury.mjs'
 import { service, serviceCases, engineerFamilies } from './service.mjs'
+import { patrol, patrol740, patrol741 } from './patrol.mjs'
 import { shield, shieldCases, powerCases } from './shield.mjs'
 import { structure, structureCases } from './structure.mjs'
 import { plume, plumeCases } from './plume.mjs'
@@ -97,7 +99,11 @@ families.undersea=underseaCases
 generators.afloat=afloat
 families.afloat=afloatCases
 generators.orbital=orbital
+generators.patrol=patrol
+families.patrol740=patrol740
+families.patrol741=patrol741
 families.orbital=orbitalCases
+families.orbitalRecovery=recoveryCases
 generators.creationEffects=creationEffects
 families.creationEffects=effectsCases
 generators.launcherBands=launcherBands

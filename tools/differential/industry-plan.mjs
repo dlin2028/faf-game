@@ -243,6 +243,44 @@ export function planMobileFactories() {
   })
 }
 
+// T725 pairs research and support factories on four reviewed Syrtis sites.
+const row725=[
+  [562,36.90625,36.921875],
+  [610,36.8828125,36.890625],
+  [658,36.9375,36.9453125],
+  [706,36.9609375,36.9296875]
+]
+
+export function planSupportFactories(rows=table('reference/fixtures/T684/operations')){
+  const open=new Set(rows.filter(t=>t.untested.split(',').includes('factory')).map(t=>t.id))
+  const has=(unit,tag)=>unit.categories.split(',').includes(tag)
+  const factories=[...caps.values()].filter(t=>t.variant==='base'&&t.layer==='Land'&&+t.buildRate>0&&
+    has(t,'FACTORY')&&has(t,'STRUCTURE'))
+  const roles=[['RESEARCH','TECH2'],['RESEARCH','TECH3'],['SUPPORTFACTORY','TECH2'],['SUPPORTFACTORY','TECH3']]
+  return ['AEON','CYBRAN','SERAPHIM','UEF'].flatMap(faction=>['LAND','AIR'].map(domain=>{
+    const used=new Set()
+    const routes=roles.map(([kind,tier],i)=>{
+      const group=factories.filter(t=>t.faction===faction&&t.tech===tier&&has(t,domain)&&has(t,kind))
+      assert.equal(group.length,1,[faction,domain,kind,tier].join('/'))
+      const [{id:source,buildRate}]=group
+      const support=kind==='SUPPORTFACTORY'
+      if(support)assert(open.has(source),source+' already covered in T684')
+      const choices=builds.get(source).map(t=>caps.get(t.buildId)).filter(t=>t?.variant==='base'&&
+        t.faction===faction&&t.tech===(support?tier:'TECH1')&&has(t,'MOBILE')&&has(t,domain)
+        &&cost.get(t.id)>0&&!used.has(t.id))
+      choices.sort((a,b)=>cost.get(a.id)-cost.get(b.id)||a.id.localeCompare(b.id))
+      assert(choices.length,source)
+      const target=choices[0].id
+      assert.equal(choices.filter(t=>t.id===target).length,1)
+      used.add(target)
+      const [x,y,goal]=row725[i]
+      return {source,target,mechanic:'factory',role:support?'pause':'steady',x,y,rally:[x+16,goal,502],
+        ticks:10*cost.get(target)/Number(buildRate)}
+    })
+    return {batch:'support-725-'+faction.toLowerCase()+'-'+domain.toLowerCase(),field:'syrtis',routes,hqs:2}
+  }))
+}
+
 export function slotCounts(sites) {
   return Object.fromEntries(sites.flatMap(s=>s.helper?[s.source,s.helper,'zxa0003',s.target]:[s.source,s.target]).map(id=>{
     const n=+roster.get(id)?.count

@@ -1,0 +1,17 @@
+id	stream	reference	candidate	rows	first
+lift-732-command-a	state	15	15	0	-
+lift-732-command-a	checks	0	0	0	-
+lift-732-command-a	views	21	25	4	1522
+lift-732-command-a	entries	217	253	36	1522
+lift-732-command-p	state	12	12	0	-
+lift-732-command-p	checks	0	0	0	-
+lift-732-command-p	views	13	22	9	1514
+lift-732-command-p	entries	139	220	81	1514
+lift-732-loss-a	state	13	13	0	-
+lift-732-loss-a	checks	0	0	0	-
+lift-732-loss-a	views	15	23	8	1516
+lift-732-loss-a	entries	159	231	72	1516
+lift-732-loss-p	state	14	14	0	-
+lift-732-loss-p	checks	0	0	0	-
+lift-732-loss-p	views	18	24	6	1519
+lift-732-loss-p	entries	188	242	54	1519

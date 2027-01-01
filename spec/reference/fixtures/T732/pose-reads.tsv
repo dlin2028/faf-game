@@ -1,0 +1,7 @@
+branch	t	id	selector	xyz	pollMatches
+command	39	1	Attachpoint01	443080de 4213d287 43fb8614	38,39
+command	230	2	0	4430aa6c 42c66a70 43fdd408	230
+command	1258	1	Attachpoint01	443080de 4213d287 43fb8614	1257,1258
+loss	39	1	Attachpoint01	443080de 4213d287 43fb8614	38,39
+loss	180	2	0	4430aa85 42b5a974 43fdd540	180
+loss	1208	1	Attachpoint01	443080de 4213d287 43fb8614	1207,1208

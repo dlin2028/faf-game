@@ -1,11 +1,14 @@
 import assert from 'node:assert/strict'
 import { sha256 } from '../files.mjs'
-import { planIndustry, planMobileFactories, planUpgrades, planYards, slotCounts } from './industry-plan.mjs'
+import { planIndustry, planMobileFactories, planSupportFactories, planUpgrades, planYards, slotCounts } from './industry-plan.mjs'
+import { clearanceCases, arrivalCases, yardCases, clearancePlan, clearanceProbe } from './factory-clearance.mjs'
 import { mobileFactory } from './mobile-factory.mjs'
+import { eggFamilies, eggProductionCase } from './egg-production.mjs'
 
 const {batches}=planIndustry()
 const yards=planYards()
 const upgrades=planUpgrades()
+const support=planSupportFactories()
 const mobile=planMobileFactories()
 const pilot=new Set(['flat-1','beach-1','held'])
 const pairs=groups=>groups.flatMap(({batch,field})=>[false,true].map(probe=>({
@@ -19,6 +22,13 @@ function isolate({batch,field},only,short){
   }))
 }
 export const industryFamilies={
+  ...eggFamilies,
+  supportProduction:pairs(support),
+  supportPilot:pairs(support.filter(t=>t.batch.includes('seraphim'))),
+  supportRest:pairs(support.filter(t=>!t.batch.includes('seraphim'))),
+  factoryClearance:clearanceCases,
+  factoryArrival:arrivalCases,
+  yardClearance:yardCases,
   industry:paired,
   industryPilot:paired.filter(o=>pilot.has(o.batch)),
   industryRest:paired.filter(o=>!pilot.has(o.batch)),
@@ -29,21 +39,41 @@ export const industryFamilies={
   mobileMove:pairs(mobile.filter(r=>r.moving)),
 }
 
+export function checkIndustryPlan(job){
+  const {id,kind,batch,field,probe,only,short}=job
+  const options={id,kind,batch,field,probe}
+  if(only!==undefined)Object.assign(options,{only,short})
+  const {plan,script}=industry(options)
+  assert.deepEqual(job,{id,...plan,digest:sha256(script)},'stale industry feedback')
+}
+
 export function reduceIndustry({job},source){
-  const {plan,script}=industry(job)
-  assert.deepEqual(job,{id:job.id,...plan,digest:sha256(script)},'stale industry feedback')
+  checkIndustryPlan(job)
+  assert(!job.egg,'egg production already has one site')
+  assert(!job.clearance,'clearance already has one site')
   assert(!job.mobile,'mobile factory case already has one site')
   assert(job.sites.some(s=>s.source===source),'select a source in the prior job')
   return isolate(job,source,false)
 }
 
-export function industry({batch,field,probe,only,short}) {
+export function industry(options) {
+  const {batch,field,probe,only,short}=options
+  if(batch?.startsWith('egg-')||options.id?.startsWith('industry-egg-'))return eggProductionCase(options)
+  if(batch?.startsWith('clearance-')||options.id?.startsWith('industry-clearance-')){
+    const plan=clearancePlan(options)
+    return {plan,script:script(plan)}
+  }
   const site=mobile.find(g=>g.batch===batch)
   if(site)return mobileFactory(site,{field,probe,only,short})
-  const group=[...batches,...yards,...upgrades].find(g=>g.batch===batch)
+  const group=[...batches,...yards,...upgrades,...support].find(g=>g.batch===batch)
   assert(group && group.field===field && typeof probe==='boolean','unknown industry plan')
   const {routes,held=false,hqs=0}=group
-  let sites=routes.map(({source,target,mechanic,role},i)=>({
+  const production=support.includes(group)
+  if(production){
+    const allowed=only===undefined?pairs([group]):isolate(group,only,false)
+    assert.deepEqual(options,allowed[+probe])
+  }
+  let sites=production?routes.map(({ticks,...site})=>site):routes.map(({source,target,mechanic,role},i)=>({
     source,target,mechanic,x:52+48*i,role:role??['steady','pause','pause',held?'held':'retry'][i],
   }))
   if(only!==undefined){
@@ -51,9 +81,10 @@ export function industry({batch,field,probe,only,short}) {
     assert(i>=0 && typeof short==='boolean' && !(hqs && short),'unknown isolated source')
     sites=sites.filter((_,n)=>n===i || (i>=hqs && n<hqs))
   }else assert.equal(short,undefined)
-  const [y,z,layer]=field==='flat'?[16,104,'Land']:[12,192,'Water']
+  const [y,z,layer]=production?[sites[0].y,502,'Land']:field==='flat'?[16,104,'Land']:[12,192,'Water']
   const orders=sites.flatMap(({mechanic,role},i)=>{
     const n=i+1,actions=[[12,n,mechanic]]
+    if(production)actions.unshift([10,n,'rally'])
     if(role!=='steady')actions.push([30,n,'pause'])
     if(role==='pause')actions.push([45,n,'resume'])
     if(role==='retry')actions.push([45,n,'clear'],[76,n,mechanic])
@@ -92,10 +123,14 @@ local function watch(u,id,key)
 end
 `
 
-function script({sites,orders,y,z,layer,slots,probe,cap}) {
+function script({sites,orders,y,z,layer,slots,probe,cap,clearance}) {
+  const heights=sites.some(s=>s.y!==undefined)
+  const height=heights?'siteY':y
+  const verbose=probe&&clearance
   const commands=orders.map(([tick,site,op])=>{
-    const {target}=sites[site-1]
+    const {target,rally=clearance?.rally}=sites[site-1]
     const issue={
+      rally:rally&&"IssueFactoryRallyPoint({u},{"+rally.join(',')+"})",
       factory:"IssueBuildFactory({u},'"+target+"',1)",
       upgrade:"IssueUpgrade({u},'"+target+"')",
       pause:'u:SetPaused(true)',resume:'u:SetPaused(false)',
@@ -126,23 +161,23 @@ local function mark(stage,...)
 end
 local slots={${Object.entries(slots).map(([k,n])=>k+'='+n).join(',')}}
 local owners={}
-local function spawn(key,x)
-    local u=CreateUnit(key,1,x,${y},${z},0,0,0,1,'${layer}')
+local function spawn(key,x${heights?',siteY':''})
+    local u=CreateUnit(key,1,x,${height},${z},0,0,0,1,'${layer}')
     u:SetFireState('1')
     table.insert(owners,u)
-    mark('spawn',u:GetEntityId(),key,1,x,${y},${z})
+    mark('spawn',u:GetEntityId(),key,1,x,${height},${z})
 end
 local function entity(u)
     return u and u:GetEntityId() or -1
 end
-${probe?watch:''}
+${probe?(clearance?clearanceProbe(clearance):watch):''}
 local function run()
     WaitTicks(5)
     local b=GetArmyBrain(1)
     b:GiveStorage('ENERGY',1000000)
     b:GiveResource('ENERGY',1000000)
-${sites.map(s=>"    spawn('"+s.source+"',"+s.x+")").join('\n')}
-    local last={}
+${sites.map(s=>"    spawn('"+s.source+"',"+s.x+(heights?','+s.y:'')+")").join('\n')}
+${verbose?'    observe(owners[1])\n':''}    local last={}
     local previous=0
     while GetGameTick()<${cap-1} do
         local t=GetGameTick()
@@ -168,7 +203,7 @@ ${sites.map(s=>"    spawn('"+s.source+"',"+s.x+")").join('\n')}
         previous=table.getn(live)
         last=now
         mark('frame',table.getn(live))
-${probe?`        if changed or t==5 or (t>=11 and t<=90) or math.mod(t,10)==0 or t==${cap-2} then
+${probe?`        if ${clearance?'true':'changed or t==5 or (t>=11 and t<=90) or math.mod(t,10)==0 or t=='+(cap-2)} then
             mark('bank',b:GetEconomyStored('MASS'),b:GetEconomyStored('ENERGY'),
                 b:GetEconomyIncome('MASS'),b:GetEconomyIncome('ENERGY'),
                 b:GetEconomyUsage('MASS'),b:GetEconomyUsage('ENERGY'))
@@ -179,7 +214,7 @@ ${probe?`        if changed or t==5 or (t>=11 and t<=90) or math.mod(t,10)==0 or
 `:''}${commands.join('\n')}
         WaitTicks(1)
     end
-    mark('end')
+${verbose?'    running=false\n':''}    mark('end')
 end
 function OnStart()
     for army=1,2 do

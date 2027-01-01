@@ -46,12 +46,14 @@ function readOperations(bytes,units) {
   const [header,...lines]=bytes.toString('utf8').replace(/\r?\n$/,'').split(/\r?\n/)
   assert.equal(header,'id\tmatched\tdifferent\tblocked\tuntested')
   assert.equal(lines.length,units.length)
+  const beforePatrol=!lines.some(line=>/[\t,]patrol(?:[\t,]|$)/.test(line))
   return lines.map((line,i)=>{
     const cells=line.split('\t')
     assert.equal(cells.length,5)
     const [id,...states]=cells
     assert.equal(id,units[i].id,'operation identity')
     const lists=states.map(v=>v==='-'?[]:v.split(','))
+    if(beforePatrol && units[i].mechanics.includes('patrol'))lists[3].push('patrol')
     assert.deepEqual(lists.flat().sort(),[...units[i].mechanics].sort(),'operation partition for '+id)
     const [matched,different,blocked,untested]=lists
     return {matched,different,blocked,untested}

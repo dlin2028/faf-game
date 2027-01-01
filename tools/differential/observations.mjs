@@ -12,6 +12,7 @@ import { rearFields,rearProbes } from './rear.mjs'
 import { stormFields,stormProbes } from './storm.mjs'
 import { effectsFields,effectsProbes } from './creation-effects.mjs'
 import { orbitalFields,orbitalProbes } from './orbital.mjs'
+import { patrolFields,patrolProbes } from './patrol-observations.mjs'
 import { afloatFields,afloatProbes } from './afloat.mjs'
 import { underseaFields,underseaProbes } from './undersea.mjs'
 import { entryFields,entryProbes } from './water-entry.mjs'
@@ -109,6 +110,7 @@ fields.waterEntry=entryFields
 fields.undersea=underseaFields
 fields.afloat=afloatFields
 fields.orbital=orbitalFields
+fields.patrol=patrolFields
 fields.creationEffects=effectsFields
 fields.launcherBands=launcherFields
 fields.dart=dartFields
@@ -147,6 +149,7 @@ const probes = {
   undersea:underseaProbes,
   afloat:afloatProbes,
   orbital:orbitalProbes,
+  patrol:patrolProbes,
   creationEffects:effectsProbes,
   launcherBands:launcherProbes,
   dart:dartProbes,

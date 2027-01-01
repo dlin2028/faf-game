@@ -6,7 +6,8 @@ import os from 'node:os'
 import { basename, isAbsolute, join, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
 import {
-  actorLab, matchSeed, stem, writeLab, syrtisKind, syrtisLab, syrtisName, syrtisStem, syrtisMounts
+  actorLab, matchSeed, stem, writeLab, syrtisKind, syrtisLab, syrtisName, syrtisStem, syrtisMounts,
+  yardLab, yardStem, yardMounts
 } from './actor-lab.mjs'
 
 const mountPin = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03ed49141'
@@ -57,6 +58,12 @@ function contained(root,path) {
   return !isAbsolute(tail) && tail !== '..' && !tail.startsWith('..\\') && !tail.startsWith('../')
 }
 
+function labStem(variant) {
+  if (variant==='yard') return yardStem
+  if (variant==='syrtis') return syrtisStem
+  return stem
+}
+
 function syrtisField(repo,id) {
   const folder = process.env.FAF_GAME_SYRTIS_FIELD
   assert(folder && basename(resolve(folder)) === syrtisName, 'Specify the Syrtis Plateau folder in FAF_GAME_SYRTIS_FIELD')
@@ -81,9 +88,9 @@ export function inputs({repo,game,faf,bin,variant}) {
     assert(fs.lstatSync(path).isFile())
     return {path,name,sha256:sha(path),bytes:fs.statSync(path).size}
   })
-  const syrtis = variant === 'syrtis'
-  const mounts = [syrtis ? 'lab_syrtis.v0001' : 'actor_lab.v0001', ...archives.map(({name,sha256,bytes}) => ({name,sha256,bytes}))]
-  assert.equal(hash('sha256',JSON.stringify(mounts)),syrtis ? syrtisMounts : mountPin)
+  const lab = labStem(variant).split('/')[2]
+  const mounts = [lab, ...archives.map(({name,sha256,bytes}) => ({name,sha256,bytes}))]
+  assert.equal(hash('sha256',JSON.stringify(mounts)),variant==='yard'?yardMounts:variant==='syrtis'?syrtisMounts:mountPin)
   const verify = () => {
     for (const item of archives) check(item.path,item.sha256)
     for (const item of tools) check(join(bin,item.name),item.sha256)
@@ -106,11 +113,10 @@ function setup(job,source) {
   fs.mkdirSync(dir)
   fs.mkdirSync(join(dir,'bin'))
   let files, trial
-  const field = variant === 'syrtis' ? syrtisStem : stem
-  if (variant === 'syrtis') {
-    syrtisKind(id)
-    const lab = syrtisField(repo,id)
-    fs.mkdirSync(join(dir,'mount/maps/lab_syrtis.v0001'),{recursive:true})
+  const field = labStem(variant)
+  if (variant === 'syrtis' || variant === 'yard') {
+    const lab = variant==='yard' ? yardLab(repo,process.env.FAF_GAME_YARD_FIELD,id) : syrtisField(repo,id)
+    fs.mkdirSync(join(dir,field.slice(0,field.lastIndexOf('/'))),{recursive:true})
     for (const [name,bytes] of Object.entries(lab.data)) put(join(dir,name),bytes)
     files = lab.files
     trial = '40-urs0201-air-auto-34'
@@ -294,7 +300,7 @@ function inventory(dir,record,archives,field) {
 }
 
 export function measurements({dir,record,cap,source,summary}) {
-  const field = summary?.variant === 'syrtis' ? syrtisStem : stem
+  const field = labStem(summary?.variant)
   const writer = capture(dir,'writer')
   const reader = capture(dir,'reader')
   admit(cap,writer,reader,source.expected)
@@ -364,7 +370,7 @@ function cli(args) {
     return roots
   }
   assert(values.out,'Supply --out DIR outside the installation and repository')
-  assert([4,5].includes(positionals.length),'Supply ID SCRIPT SHA256 CAP [flat|slope|beach|syrtis]')
+  assert([4,5].includes(positionals.length),'Supply ID SCRIPT SHA256 CAP [flat|slope|beach|syrtis|yard]')
   const [id,script,digest,cap,variant='flat'] = positionals
   const work = resolve(values.out)
   for (const root of Object.values(roots)) assert(!contained(root,work),'Output overlaps an input root')

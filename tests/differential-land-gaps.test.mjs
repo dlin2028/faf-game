@@ -60,6 +60,30 @@ test('T469 changes eligibility only for observed mechanics and rejects malformed
   for(const seed of [0,-1,0.5,4294967296])assert.throws(()=>plan({},seed))
 })
 
+test('T740 reads a full pre-Patrol partition and rejects partial upgrades',()=>{
+  const lines=operations.toString('utf8').trimEnd().split(/\r?\n/)
+  const eligible=[]
+  const upgraded=lines.map((line,i)=>{
+    if(!i || !units[i-1].mechanics.includes('patrol'))return line
+    eligible.push(i)
+    const row=line.split('\t')
+    row[4]=row[4]==='-'?'patrol':row[4]+',patrol'
+    return row.join('\t')
+  })
+  assert.equal(eligible.length,294)
+  const encode=rows=>Buffer.from(rows.join('\r\n')+'\r\n')
+  const full=encode(upgraded)
+  const earlier=plan(), current=plan({operations:full})
+  assert.deepEqual(current.cases,earlier.cases)
+  assert.deepEqual(current.selection.decisions,earlier.selection.decisions)
+  assert.equal(current.selection.operationsSHA256,sha256(full))
+  assert.notEqual(current.selection.operationsSHA256,earlier.selection.operationsSHA256)
+  const i=eligible[0], j=units.findIndex(u=>!u.mechanics.includes('patrol'))+1
+  for(const partial of [upgraded.with(i,lines[i]),lines.with(i,upgraded[i]),
+    upgraded.with(i,upgraded[i]+',patrol'),upgraded.with(j,upgraded[j]+',patrol')])
+    assert.throws(()=>plan({operations:encode(partial)}),/operation partition/)
+})
+
 import { checkLayerPaths } from '../tools/differential/candidate.mjs'
 
 const fixture=path=>spec('reference/fixtures/T'+path)

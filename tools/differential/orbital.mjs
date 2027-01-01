@@ -1,27 +1,37 @@
 import assert from 'node:assert/strict'
 import {build,cap} from './orbital-probe.mjs'
+import {recovery} from './orbital-recovery.mjs'
+import {activateRecovery,inspectRecovery,recoveryFields,recoveryProbes} from './orbital-recovery-observations.mjs'
 
 export const orbitalCases=[false,true].map(probe=>({
   id:'lift-632-'+(probe?'p':'a'),kind:'orbital',field:'flat',probe
 }))
 
 export function orbital(options){
+  if(options.field==='syrtis')return recovery(options)
   assert.deepEqual(options,orbitalCases[+options.probe])
   return {plan:{...options,cap},script:build(options.probe)}
 }
 
 export const orbitalFields={
+  ...recoveryFields,
   spawn:'lane entity layer bones',rider:'entity product id parent attached',end:'',
   body:'entity x y z qw qx qy qz',clock:'entity time rate duration fraction',
   point:'entity slot x y z fx fy fz',sat:'entity x y z qw qx qy qz',
   beam:'entity slot x y z fx fy fz',read:'entity type selector x y z'
 }
-export const orbitalProbes=['body','clock','point','sat','beam','read']
+export const orbitalProbes=['body','clock','point','sat','beam','read',...recoveryProbes]
 
 const routes=[[0],[0,1],[0,2],[0,2,3],[0,4],[0,4,5],[0,6],[0,6,7]]
 const rider=[0,1,7,11,17]
 
 export function inspectOrbital(job,left){
+  if(job.field==='syrtis'){
+    const {id,kind,field,trigger,probe}=job
+    const {plan}=recovery({id,kind,field,trigger,probe})
+    assert.equal(job.cap,plan.cap)
+    return inspectRecovery(job,left,routes,orbitalFields)
+  }
   const {plan}=orbital({id:job.id,kind:job.kind,field:job.field,probe:job.probe})
   assert.equal(job.cap,plan.cap)
   const owners=new Map(),inputs=new Map(),launchers=[],bindings=[]
@@ -106,6 +116,7 @@ export function inspectOrbital(job,left){
 }
 
 export function activateOrbital(job,events,add){
+  if(job.field==='syrtis')return activateRecovery(job,events,add)
   add('xeb2402','construction','rider','three automatic launches')
   add('xea0002','transport','rider','carried then detached from launcher')
   if(!job.probe)return
