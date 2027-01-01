@@ -13,7 +13,7 @@ export function verifyPlayback(ledger,previous,expected){
     const cases=ledger.checkTrials(previous)
     assert.deepEqual([cases.length,new Set(cases.map(r=>r.batch)).size,sum(cases,'markers')],expected.scope)
     assert.deepEqual([strict.paired,strict.matchedLive,strict.matchedEvents,strict.nativeMismatches,strict.missingReports],
-      [cases.length/2,cases.length,cases.length,0,11])
+      [cases.length/2,cases.length,cases.length,0,expected.missingReports ?? 11])
     assert(cases.every(r=>r.live==='1'&&r.ordered==='1'&&+r.cap+1===+r.states))
     for(const [i,kind]of ['live','ordered'].entries()){
       const recovered=expected.recovered[i]

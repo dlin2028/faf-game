@@ -1,0 +1,11 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T645	fire-air-390-5-a	regressed	0503852047ca51048a13624c1b9dd1776120d1b1b8c32c203de7f1d8811c0880	200	views	22	19	3	220	presence
+T645	fire-air-390-5-a	regressed	0503852047ca51048a13624c1b9dd1776120d1b1b8c32c203de7f1d8811c0880	200	entries	275	239	36	220	presence
+T645	fire-air-390-8-a	regressed	79b4846b39d79d372deeffd28e82b9ca4a06bff936f2b8db236278f210481b08	200	views	17	19	2	218	presence
+T645	fire-air-390-8-a	regressed	79b4846b39d79d372deeffd28e82b9ca4a06bff936f2b8db236278f210481b08	200	entries	217	241	24	218	presence
+T645	fire-fleet-east-urs0203-p	regressed	97ed9ab317fb31f7cee4f62f4dfba1cb1c6b869c84a6804fa941ace1b2e975a5	200	views	17	22	5	218	presence
+T645	fire-fleet-east-urs0203-p	regressed	97ed9ab317fb31f7cee4f62f4dfba1cb1c6b869c84a6804fa941ace1b2e975a5	200	entries	204	254	50	218	presence
+T645	industry-mobile-ues0401-still-p	regressed	af476302af8d8bd71aaea543b6d61ba0b94c92e6c0ef9cebbbea6207aff66d61	250	views	16	22	6	267	presence
+T645	industry-mobile-ues0401-still-p	regressed	af476302af8d8bd71aaea543b6d61ba0b94c92e6c0ef9cebbbea6207aff66d61	250	entries	246	330	84	267	presence
+T645	bands-646-reload-a	regressed	e992e0d0df4f64da073c9143a4e0652d537112cc1b94af6dc5f54e59ed8b77fe	100	views	14	15	1	115	presence
+T645	bands-646-reload-a	regressed	e992e0d0df4f64da073c9143a4e0652d537112cc1b94af6dc5f54e59ed8b77fe	100	entries	1748	1872	124	115	presence

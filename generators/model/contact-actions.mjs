@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasRearTorpedoControl, hasLauncherControls, hasDeploymentControls, hasStormControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasRearTorpedoControl, hasLauncherControls, hasPassengerTargets, hasDeploymentControls, hasStormControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -8,7 +8,7 @@ import { eventInputs } from './event-controls.mjs'
 import { emitterModel, openingInputs } from './unit-emitters.mjs'
 import { powerModel, powerLossInputs } from './power-controls.mjs'
 import { waterImpactInputs } from './water-impact-controls.mjs'
-import { aimModel, activationTargetInputs, carrierLiftInputs, boardingEffectInputs, damagePointInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, deploymentInputs, stormInputs, launcherInputs, structureModel } from './consumer-controls.mjs'
+import { aimModel, activationTargetInputs, carrierLiftInputs, boardingEffectInputs, damagePointInputs, carrierTimerInputs, chargeInputs, deathAndTargetInputs, landActionInputs, yardInputs, upgradeInputs, resourceInputs, diveInputs, receivingInputs, deploymentInputs, stormInputs, launcherInputs, passengerInputs, secondSinkInputs, structureModel } from './consumer-controls.mjs'
 import { transferInputs, transferRoot, cargoLossInputs, alternateRiderInputs, walkerLossInputs, extraRiderInputs } from './transfer-controls.mjs'
 import { crossingInputs, waterInputs, waterPath } from './crossings.mjs'
 
@@ -182,8 +182,8 @@ function measuredControls(inputs) {
   let controls
   return ()=>{
     if (!controls) {
-      const {anchors,bindings,values,reads,additions,sources,roots}=inputs(table)
-      controls={roots,anchors:boarding(anchors),actions:motions(bindings,values,false,reads,sources),additions}
+      const {anchors,bindings,values,reads,additions,sources,roots,previous}=inputs(table)
+      controls={roots,previous,anchors:boarding(anchors),actions:motions(bindings,values,false,reads,sources),additions}
     }
     return controls
   }
@@ -203,6 +203,8 @@ const receivingControls=measuredControls(receivingInputs)
 const flightControls=measuredControls(table=>receivingInputs(table,true))
 const stormControls=measuredControls(stormInputs)
 const launcherControls=measuredControls(launcherInputs)
+const passengerControls=measuredControls(passengerInputs)
+const secondSinkControls=measuredControls(secondSinkInputs)
 const deploymentControls=measuredControls(deploymentInputs)
 const torpedoControls=measuredControls(table=>receivingInputs(table,true,true))
 const rearControls=measuredControls(table=>receivingInputs(table,true,true,{rear:true}))
@@ -571,10 +573,49 @@ function applyLauncher(record,edition) {
   return reviseMotion({...record,motion:[]},patch)
 }
 
+function applySecondSink(record) {
+  const patch=secondSinkControls().actions.get(record.path)
+  if (!patch) return record
+  const expected=['URS0201','Leg_L03_B01','Leg_L01_B01','Turret_AA','Leg_R03_B01',
+    'Leg_R02_B01','Leg_R01_B01','Barrel_AA','Leg_R03_B02','Leg_R02_B02']
+  if (record.motion.length!==expected.length ||
+      record.motion.some((t,i)=>t.name!==expected[i]))
+    throw Error('Unexpected sinking bindings on '+record.path)
+  const revised=reviseMotion(record,patch)
+  if (revised.motion.length!==26) throw Error('Duplicate sinking binding on '+record.path)
+  return revised
+}
+
+function applyPassenger(record) {
+  const {actions,previous}=passengerControls()
+  const patch=actions.get(record.path)
+  if (!patch) return record
+  const {frames,path,motion}=record
+  const bindings=previous.get(path)
+  for (const r of bindings) {
+    const index=motion.findIndex(t=>t.name===r.selector)
+    if (index!==+r.previous) throw Error('Unexpected passenger binding on '+path+' at '+r.slot)
+    if (index<0) continue
+    const samples=Buffer.alloc(frames*28)
+    for (let i=0;i<frames;i++) {
+      const pose=motion[index].sample(i/(frames-1))
+      pose.forEach((v,j)=>samples.writeFloatLE(v,i*28+j*4))
+    }
+    if (hash('sha256',samples)!==r.priorSha256)
+      throw Error('Changed prior passenger motion on '+path+' at '+r.slot)
+  }
+  const omit=bindings.find(t=>t.op==='omit')
+  const retained=omit?motion.filter((_,i)=>i!==+omit.previous):motion
+  const result=reviseMotion({...record,motion:retained},patch)
+  if (result.motion.length!==retained.length+1) throw Error('Passenger track count on '+path)
+  return result
+}
+
 export function movementAction(record,edition) {
   const recorded=applyBoardingEffects(earlierMotion(record,edition),edition)
   const deployed=applyDeployment(applyDamagePoints(recorded,edition),edition)
-  return applyLauncher(applyStorm(deployed,edition),edition)
+  const current=applyLauncher(applyStorm(deployed,edition),edition)
+  return hasPassengerTargets(edition)?applyPassenger(applySecondSink(current)):current
 }
 
 function earlierMotion(record,edition) {

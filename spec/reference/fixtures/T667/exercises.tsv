@@ -1,0 +1,369 @@
+id	unit	mechanic	stage	scope	rows	state
+incoming-663-xsl0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-663-xsl0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-663-xsl0001-early-p	xsl0001	rider	point	carried and released target path	1910	matched
+incoming-663-xsl0001-early-p	url0001	targeting	target	main gun acquisition during landing test	1531	matched
+incoming-663-xsl0001-early-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-663-xsl0001-early-p	xsl0001	damage	damage	incoming damage during release exercise	127	matched
+incoming-663-xsl0001-late-p	ura0104	transport	attach	observed seating	9	matched
+incoming-663-xsl0001-late-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-663-xsl0001-late-p	xsl0001	rider	point	carried and released target path	1820	matched
+incoming-663-xsl0001-late-p	url0001	targeting	target	main gun acquisition during landing test	1459	matched
+incoming-663-xsl0001-late-p	url0001	weapons	birth	RightRipper launch and birth	16	matched
+incoming-663-xsl0001-late-p	xsl0001	damage	damage	incoming damage during release exercise	77	matched
+incoming-663-uel0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-663-uel0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-663-uel0001-early-p	uel0001	rider	point	carried and released target path	1910	matched
+incoming-663-uel0001-early-p	url0001	targeting	target	main gun acquisition during landing test	1531	matched
+incoming-663-uel0001-early-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-663-uel0001-early-p	uel0001	damage	damage	incoming damage during release exercise	127	matched
+incoming-663-uel0001-late-p	ura0104	transport	attach	observed seating	9	matched
+incoming-663-uel0001-late-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-663-uel0001-late-p	uel0001	rider	point	carried and released target path	1820	matched
+incoming-663-uel0001-late-p	url0001	targeting	target	main gun acquisition during landing test	1459	matched
+incoming-663-uel0001-late-p	url0001	weapons	birth	RightRipper launch and birth	16	matched
+incoming-663-uel0001-late-p	uel0001	damage	damage	incoming damage during release exercise	77	matched
+incoming-664-xsl0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-664-xsl0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-664-xsl0001-early-p	xsl0001	rider	point	carried and released target path	1910	matched
+incoming-664-xsl0001-early-p	url0001	targeting	target	main gun acquisition during landing test	1531	matched
+incoming-664-xsl0001-early-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-664-xsl0001-early-p	xsl0001	damage	damage	incoming damage during release exercise	127	matched
+incoming-664-xsl0001-late-p	ura0104	transport	attach	observed seating	9	matched
+incoming-664-xsl0001-late-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-664-xsl0001-late-p	xsl0001	rider	point	carried and released target path	1820	matched
+incoming-664-xsl0001-late-p	url0001	targeting	target	main gun acquisition during landing test	1459	matched
+incoming-664-xsl0001-late-p	url0001	weapons	birth	RightRipper launch and birth	16	matched
+incoming-664-xsl0001-late-p	xsl0001	damage	damage	incoming damage during release exercise	77	matched
+incoming-664-uel0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-664-uel0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-664-uel0001-early-p	uel0001	rider	point	carried and released target path	1910	matched
+incoming-664-uel0001-early-p	url0001	targeting	target	main gun acquisition during landing test	1531	matched
+incoming-664-uel0001-early-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-664-uel0001-early-p	uel0001	damage	damage	incoming damage during release exercise	127	matched
+incoming-664-uel0001-late-p	ura0104	transport	attach	observed seating	9	matched
+incoming-664-uel0001-late-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-664-uel0001-late-p	uel0001	rider	point	carried and released target path	1820	matched
+incoming-664-uel0001-late-p	url0001	targeting	target	main gun acquisition during landing test	1459	matched
+incoming-664-uel0001-late-p	url0001	weapons	birth	RightRipper launch and birth	16	matched
+incoming-664-uel0001-late-p	uel0001	damage	damage	incoming damage during release exercise	77	matched
+incoming-665-xsl0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-665-xsl0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-665-xsl0001-early-p	xsl0001	rider	point	carried and released target path	2058	matched
+incoming-665-xsl0001-early-p	url0001	targeting	target	main gun acquisition during landing test	2067	matched
+incoming-665-xsl0001-early-p	url0001	weapons	birth	RightRipper launch and birth	8	matched
+incoming-665-xsl0001-early-p	url0001	enhancement	active	installed microwave generator	38	matched
+incoming-665-xsl0001-early-p	url0001	weapons	hit	microwave activation and impact	561	matched
+incoming-665-xsl0001-early-p	xsl0001	damage	damage	incoming damage during release exercise	166	matched
+incoming-665-xsl0001-late-p	ura0104	transport	attach	observed seating	9	matched
+incoming-665-xsl0001-late-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-665-xsl0001-late-p	xsl0001	rider	point	carried and released target path	2491	matched
+incoming-665-xsl0001-late-p	url0001	targeting	target	main gun acquisition during landing test	2075	matched
+incoming-665-xsl0001-late-p	url0001	weapons	birth	RightRipper launch and birth	8	matched
+incoming-665-xsl0001-late-p	url0001	enhancement	active	installed microwave generator	38	matched
+incoming-665-xsl0001-late-p	url0001	weapons	hit	microwave activation and impact	563	matched
+incoming-665-xsl0001-late-p	xsl0001	damage	damage	incoming damage during release exercise	119	matched
+incoming-665-uel0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-665-uel0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-665-uel0001-early-p	uel0001	rider	point	carried and released target path	2069	matched
+incoming-665-uel0001-early-p	url0001	targeting	target	main gun acquisition during landing test	2083	matched
+incoming-665-uel0001-early-p	url0001	weapons	birth	RightRipper launch and birth	8	matched
+incoming-665-uel0001-early-p	url0001	enhancement	active	installed microwave generator	38	matched
+incoming-665-uel0001-early-p	url0001	weapons	hit	microwave activation and impact	565	matched
+incoming-665-uel0001-early-p	uel0001	damage	damage	incoming damage during release exercise	168	matched
+incoming-665-uel0001-late-p	ura0104	transport	attach	observed seating	9	matched
+incoming-665-uel0001-late-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-665-uel0001-late-p	uel0001	rider	point	carried and released target path	2492	matched
+incoming-665-uel0001-late-p	url0001	targeting	target	main gun acquisition during landing test	2083	matched
+incoming-665-uel0001-late-p	url0001	weapons	birth	RightRipper launch and birth	8	matched
+incoming-665-uel0001-late-p	url0001	enhancement	active	installed microwave generator	38	matched
+incoming-665-uel0001-late-p	url0001	weapons	hit	microwave activation and impact	565	matched
+incoming-665-uel0001-late-p	uel0001	damage	damage	incoming damage during release exercise	120	matched
+incoming-668-xsl0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-668-xsl0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-668-xsl0001-early-p	xsl0001	rider	point	carried and released target path	4806	matched
+incoming-668-xsl0001-early-p	url0001	targeting	target	main gun acquisition during landing test	2139	matched
+incoming-668-xsl0001-early-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-668-xsl0001-early-p	xsl0001	damage	damage	incoming damage during release exercise	127	matched
+incoming-668-uel0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-668-uel0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-668-uel0001-early-p	uel0001	rider	point	carried and released target path	4272	matched
+incoming-668-uel0001-early-p	url0001	targeting	target	main gun acquisition during landing test	2139	matched
+incoming-668-uel0001-early-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-668-uel0001-early-p	uel0001	damage	damage	incoming damage during release exercise	127	matched
+sink-648-early-a	urs0201	movement	move	enter water before destruction	1	matched
+sink-648-early-a	urs0201	terrain	layer	transition to water	1	matched
+sink-648-early-a	urs0201	destruction	kill	water death	1	matched
+sink-648-early-p	urs0201	movement	move	enter water before destruction	1	matched
+sink-648-early-p	urs0201	terrain	layer	transition to water	1	matched
+sink-648-early-p	urs0201	destruction	kill	water death	1	matched
+sink-648-early-p	urs0201	sinking	stage	seabed contact check	3	matched
+sink-648-early-p	urs0201	death-effects	stage	sinking effects	3	matched
+sink-648-early-p	urs0201	attachment	point	death read chain 0	2	matched
+sink-648-early-p	urs0201	attachment	point	death read chain 2	1	matched
+sink-648-early-p	urs0201	attachment	point	death read chain 14	1	matched
+sink-648-early-p	urs0201	attachment	point	death read chain 33	1	matched
+sink-648-late-a	urs0201	movement	move	enter water before destruction	1	matched
+sink-648-late-a	urs0201	terrain	layer	transition to water	1	matched
+sink-648-late-a	urs0201	destruction	kill	water death	1	matched
+sink-648-late-p	urs0201	movement	move	enter water before destruction	1	matched
+sink-648-late-p	urs0201	terrain	layer	transition to water	1	matched
+sink-648-late-p	urs0201	destruction	kill	water death	1	matched
+sink-648-late-p	urs0201	sinking	stage	seabed contact check	3	matched
+sink-648-late-p	urs0201	death-effects	stage	sinking effects	3	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 0	62	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 7	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 19	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 23	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 25	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 44	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 4	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 16	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 5	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 17	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 38	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 9	1	matched
+sink-648-late-p	urs0201	attachment	point	death read chain 29	1	matched
+sink-648-late-9828-a	urs0201	movement	move	enter water before destruction	1	matched
+sink-648-late-9828-a	urs0201	terrain	layer	transition to water	1	matched
+sink-648-late-9828-a	urs0201	destruction	kill	water death	1	matched
+sink-648-late-9828-p	urs0201	movement	move	enter water before destruction	1	matched
+sink-648-late-9828-p	urs0201	terrain	layer	transition to water	1	matched
+sink-648-late-9828-p	urs0201	destruction	kill	water death	1	matched
+sink-648-late-9828-p	urs0201	sinking	stage	seabed contact check	3	matched
+sink-648-late-9828-p	urs0201	death-effects	stage	sinking effects	3	matched
+sink-648-late-9828-p	urs0201	attachment	point	death read chain 0	89	matched
+sink-648-late-9828-p	urs0201	attachment	point	death read chain 27	1	matched
+sink-648-late-9828-p	urs0201	attachment	point	death read chain 5	1	matched
+sink-648-late-9828-p	urs0201	attachment	point	death read chain 17	1	matched
+sink-648-late-9828-p	urs0201	attachment	point	death read chain 1	1	matched
+sink-648-late-9828-p	urs0201	attachment	point	death read chain 13	1	matched
+sink-648-late-9828-p	urs0201	attachment	point	death read chain 32	1	matched
+sink-648-late-9828-p	urs0201	attachment	point	death read chain 2	1	matched
+sink-648-late-9828-p	urs0201	attachment	point	death read chain 14	1	matched
+sink-648-early-9828-a	urs0201	movement	move	enter water before destruction	1	matched
+sink-648-early-9828-a	urs0201	terrain	layer	transition to water	1	matched
+sink-648-early-9828-a	urs0201	destruction	kill	water death	1	matched
+sink-648-early-9828-p	urs0201	movement	move	enter water before destruction	1	matched
+sink-648-early-9828-p	urs0201	terrain	layer	transition to water	1	matched
+sink-648-early-9828-p	urs0201	destruction	kill	water death	1	matched
+sink-648-early-9828-p	urs0201	sinking	stage	seabed contact check	3	matched
+sink-648-early-9828-p	urs0201	death-effects	stage	sinking effects	3	matched
+sink-648-early-9828-p	urs0201	attachment	point	death read chain 0	2	matched
+sink-648-early-9828-p	urs0201	attachment	point	death read chain 3	1	matched
+sink-648-early-9828-p	urs0201	attachment	point	death read chain 15	1	matched
+sink-648-early-9828-p	urs0201	attachment	point	death read chain 34	1	matched
+sink-650-late-9823-a	urs0201	movement	move	enter water before destruction	1	matched
+sink-650-late-9823-a	urs0201	terrain	layer	transition to water	1	matched
+sink-650-late-9823-a	urs0201	destruction	kill	water death	1	matched
+sink-650-late-9823-p	urs0201	movement	move	enter water before destruction	1	matched
+sink-650-late-9823-p	urs0201	terrain	layer	transition to water	1	matched
+sink-650-late-9823-p	urs0201	destruction	kill	water death	1	matched
+sink-650-late-9823-p	urs0201	sinking	stage	seabed contact check	3	matched
+sink-650-late-9823-p	urs0201	death-effects	stage	sinking effects	3	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 0	103	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 1	1	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 13	1	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 32	1	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 5	1	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 17	1	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 39	1	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 3	1	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 15	1	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 34	1	matched
+sink-650-late-9823-p	urs0201	attachment	point	death read chain 12	1	matched
+vision-655-p	dalk003	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	del0204	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	delk002	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	drl0204	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	drlk001	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	dslk004	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	ual0103	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	ual0104	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	ual0106	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	ual0111	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	ual0202	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	ual0303	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	ual0304	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0103	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0104	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0106	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0111	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0201	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0202	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0205	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0303	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0304	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	uel0307	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	url0103	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	url0104	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	url0106	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	url0107	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	url0111	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	url0202	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	url0205	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	url0303	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	url0304	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	xal0305	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	xel0306	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	xrl0302	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	xsl0104	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	xsl0111	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	xsl0201	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	xsl0202	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	xsl0304	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	126	matched
+vision-655-p	xsl0305	intel	sight	stationary army-one sight and clearance at 12, 22 and 32	135	matched
+preset-656-ual0301-p	ual0301	movement	body	ordinary eastward move and advancing walk clock	1392	matched
+preset-656-ual0301-p	ual0301	targeting	target	visible automatic main weapon selection with spotter	184	matched
+preset-656-ual0301-p	ual0301	weapons	birth	main weapon, moving carrier path and real projectile creation	181	matched
+preset-656-uel0301-p	uel0301	movement	body	ordinary eastward move and advancing walk clock	1566	matched
+preset-656-uel0301-p	uel0301	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-uel0301-p	uel0301	weapons	birth	main weapon, moving carrier path and real projectile creation	161	matched
+preset-656-url0301-p	url0301	movement	body	ordinary eastward move and advancing walk clock	1740	matched
+preset-656-url0301-p	url0301	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-url0301-p	url0301	weapons	birth	main weapon, moving carrier path and real projectile creation	177	matched
+preset-656-xsl0301-p	xsl0301	movement	body	ordinary eastward move and advancing walk clock	1218	matched
+preset-656-xsl0301-p	xsl0301	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-xsl0301-p	xsl0301	weapons	birth	main weapon, moving carrier path and real projectile creation	129	matched
+preset-656-ual0301-simplecombat-p	ual0301_simplecombat	enhancement	equipped	assigned items, surviving slots and main range at startup	197	matched
+preset-656-ual0301-simplecombat-p	ual0301_simplecombat	movement	body	ordinary eastward move and advancing walk clock	1392	matched
+preset-656-ual0301-simplecombat-p	ual0301_simplecombat	targeting	target	visible automatic main weapon selection with spotter	190	matched
+preset-656-ual0301-simplecombat-p	ual0301_simplecombat	weapons	birth	main weapon, moving carrier path and real projectile creation	289	matched
+preset-656-uel0301-combat-p	uel0301_combat	enhancement	equipped	assigned items, surviving slots and main range at startup	237	matched
+preset-656-uel0301-combat-p	uel0301_combat	movement	body	ordinary eastward move and advancing walk clock	1566	matched
+preset-656-uel0301-combat-p	uel0301_combat	targeting	target	visible automatic main weapon selection with spotter	199	matched
+preset-656-uel0301-combat-p	uel0301_combat	weapons	birth	main weapon, moving carrier path and real projectile creation	501	matched
+preset-656-url0301-combat-p	url0301_combat	enhancement	equipped	assigned items, surviving slots and main range at startup	219	matched
+preset-656-url0301-combat-p	url0301_combat	movement	body	ordinary eastward move and advancing walk clock	1740	matched
+preset-656-url0301-combat-p	url0301_combat	targeting	target	visible automatic main weapon selection with spotter	190	matched
+preset-656-url0301-combat-p	url0301_combat	weapons	birth	main weapon, moving carrier path and real projectile creation	353	matched
+preset-656-xsl0301-combat-p	xsl0301_combat	enhancement	equipped	assigned items, surviving slots and main range at startup	196	matched
+preset-656-xsl0301-combat-p	xsl0301_combat	movement	body	ordinary eastward move and advancing walk clock	1218	matched
+preset-656-xsl0301-combat-p	xsl0301_combat	targeting	target	visible automatic main weapon selection with spotter	189	matched
+preset-656-xsl0301-combat-p	xsl0301_combat	weapons	birth	main weapon, moving carrier path and real projectile creation	241	matched
+preset-656-ual0301-engineer-p	ual0301_engineer	enhancement	equipped	assigned items, surviving slots and main range at startup	191	matched
+preset-656-ual0301-engineer-p	ual0301_engineer	movement	body	ordinary eastward move and advancing walk clock	1392	matched
+preset-656-ual0301-engineer-p	ual0301_engineer	targeting	target	visible automatic main weapon selection with spotter	184	matched
+preset-656-ual0301-engineer-p	ual0301_engineer	weapons	birth	main weapon, moving carrier path and real projectile creation	181	matched
+preset-656-ual0301-nanocombat-p	ual0301_nanocombat	enhancement	equipped	assigned items, surviving slots and main range at startup	219	matched
+preset-656-ual0301-nanocombat-p	ual0301_nanocombat	movement	body	ordinary eastward move and advancing walk clock	1392	matched
+preset-656-ual0301-nanocombat-p	ual0301_nanocombat	targeting	target	visible automatic main weapon selection with spotter	190	matched
+preset-656-ual0301-nanocombat-p	ual0301_nanocombat	weapons	birth	main weapon, moving carrier path and real projectile creation	289	matched
+preset-656-ual0301-rambo-p	ual0301_rambo	enhancement	equipped	assigned items, surviving slots and main range at startup	241	matched
+preset-656-ual0301-rambo-p	ual0301_rambo	movement	body	ordinary eastward move and advancing walk clock	1392	matched
+preset-656-ual0301-rambo-p	ual0301_rambo	targeting	target	visible automatic main weapon selection with spotter	190	matched
+preset-656-ual0301-rambo-p	ual0301_rambo	weapons	birth	main weapon, moving carrier path and real projectile creation	289	matched
+preset-656-ual0301-ras-p	ual0301_ras	enhancement	equipped	assigned items, surviving slots and main range at startup	191	matched
+preset-656-ual0301-ras-p	ual0301_ras	movement	body	ordinary eastward move and advancing walk clock	1392	matched
+preset-656-ual0301-ras-p	ual0301_ras	targeting	target	visible automatic main weapon selection with spotter	184	matched
+preset-656-ual0301-ras-p	ual0301_ras	weapons	birth	main weapon, moving carrier path and real projectile creation	181	matched
+preset-656-ual0301-shieldcombat-p	ual0301_shieldcombat	enhancement	equipped	assigned items, surviving slots and main range at startup	219	matched
+preset-656-ual0301-shieldcombat-p	ual0301_shieldcombat	movement	body	ordinary eastward move and advancing walk clock	1392	matched
+preset-656-ual0301-shieldcombat-p	ual0301_shieldcombat	targeting	target	visible automatic main weapon selection with spotter	190	matched
+preset-656-ual0301-shieldcombat-p	ual0301_shieldcombat	weapons	birth	main weapon, moving carrier path and real projectile creation	289	matched
+preset-656-uel0301-bubbleshield-p	uel0301_bubbleshield	enhancement	equipped	assigned items, surviving slots and main range at startup	203	matched
+preset-656-uel0301-bubbleshield-p	uel0301_bubbleshield	movement	body	ordinary eastward move and advancing walk clock	1566	matched
+preset-656-uel0301-bubbleshield-p	uel0301_bubbleshield	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-uel0301-bubbleshield-p	uel0301_bubbleshield	weapons	birth	main weapon, moving carrier path and real projectile creation	161	matched
+preset-656-uel0301-engineer-p	uel0301_engineer	enhancement	equipped	assigned items, surviving slots and main range at startup	189	matched
+preset-656-uel0301-engineer-p	uel0301_engineer	movement	body	ordinary eastward move and advancing walk clock	1566	matched
+preset-656-uel0301-engineer-p	uel0301_engineer	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-uel0301-engineer-p	uel0301_engineer	weapons	birth	main weapon, moving carrier path and real projectile creation	161	matched
+preset-656-uel0301-inteljammer-p	uel0301_inteljammer	enhancement	equipped	assigned items, surviving slots and main range at startup	203	matched
+preset-656-uel0301-inteljammer-p	uel0301_inteljammer	movement	body	ordinary eastward move and advancing walk clock	1566	matched
+preset-656-uel0301-inteljammer-p	uel0301_inteljammer	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-uel0301-inteljammer-p	uel0301_inteljammer	weapons	birth	main weapon, moving carrier path and real projectile creation	161	matched
+preset-656-uel0301-rambo-p	uel0301_rambo	enhancement	equipped	assigned items, surviving slots and main range at startup	268	matched
+preset-656-uel0301-rambo-p	uel0301_rambo	movement	body	ordinary eastward move and advancing walk clock	1566	matched
+preset-656-uel0301-rambo-p	uel0301_rambo	targeting	target	visible automatic main weapon selection with spotter	199	matched
+preset-656-uel0301-rambo-p	uel0301_rambo	weapons	birth	main weapon, moving carrier path and real projectile creation	501	matched
+preset-656-uel0301-ras-p	uel0301_ras	enhancement	equipped	assigned items, surviving slots and main range at startup	189	matched
+preset-656-uel0301-ras-p	uel0301_ras	movement	body	ordinary eastward move and advancing walk clock	1566	matched
+preset-656-uel0301-ras-p	uel0301_ras	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-uel0301-ras-p	uel0301_ras	weapons	birth	main weapon, moving carrier path and real projectile creation	161	matched
+preset-656-url0301-antiair-p	url0301_antiair	enhancement	equipped	assigned items, surviving slots and main range at startup	189	matched
+preset-656-url0301-antiair-p	url0301_antiair	movement	body	ordinary eastward move and advancing walk clock	1740	matched
+preset-656-url0301-antiair-p	url0301_antiair	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-url0301-antiair-p	url0301_antiair	weapons	birth	main weapon, moving carrier path and real projectile creation	177	matched
+preset-656-url0301-cloak-p	url0301_cloak	enhancement	equipped	assigned items, surviving slots and main range at startup	241	matched
+preset-656-url0301-cloak-p	url0301_cloak	movement	body	ordinary eastward move and advancing walk clock	1740	matched
+preset-656-url0301-cloak-p	url0301_cloak	targeting	target	visible automatic main weapon selection with spotter	190	matched
+preset-656-url0301-cloak-p	url0301_cloak	weapons	birth	main weapon, moving carrier path and real projectile creation	353	matched
+preset-656-url0301-engineer-p	url0301_engineer	enhancement	equipped	assigned items, surviving slots and main range at startup	189	matched
+preset-656-url0301-engineer-p	url0301_engineer	movement	body	ordinary eastward move and advancing walk clock	1740	matched
+preset-656-url0301-engineer-p	url0301_engineer	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-url0301-engineer-p	url0301_engineer	weapons	birth	main weapon, moving carrier path and real projectile creation	177	matched
+preset-656-url0301-rambo-p	url0301_rambo	enhancement	equipped	assigned items, surviving slots and main range at startup	241	matched
+preset-656-url0301-rambo-p	url0301_rambo	movement	body	ordinary eastward move and advancing walk clock	1740	matched
+preset-656-url0301-rambo-p	url0301_rambo	targeting	target	visible automatic main weapon selection with spotter	190	matched
+preset-656-url0301-rambo-p	url0301_rambo	weapons	birth	main weapon, moving carrier path and real projectile creation	353	matched
+preset-656-url0301-ras-p	url0301_ras	enhancement	equipped	assigned items, surviving slots and main range at startup	189	matched
+preset-656-url0301-ras-p	url0301_ras	movement	body	ordinary eastward move and advancing walk clock	1740	matched
+preset-656-url0301-ras-p	url0301_ras	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-url0301-ras-p	url0301_ras	weapons	birth	main weapon, moving carrier path and real projectile creation	177	matched
+preset-656-url0301-stealth-p	url0301_stealth	enhancement	equipped	assigned items, surviving slots and main range at startup	189	matched
+preset-656-url0301-stealth-p	url0301_stealth	movement	body	ordinary eastward move and advancing walk clock	1740	matched
+preset-656-url0301-stealth-p	url0301_stealth	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-url0301-stealth-p	url0301_stealth	weapons	birth	main weapon, moving carrier path and real projectile creation	177	matched
+preset-656-xsl0301-advancedcombat-p	xsl0301_advancedcombat	enhancement	equipped	assigned items, surviving slots and main range at startup	238	matched
+preset-656-xsl0301-advancedcombat-p	xsl0301_advancedcombat	movement	body	ordinary eastward move and advancing walk clock	1218	matched
+preset-656-xsl0301-advancedcombat-p	xsl0301_advancedcombat	targeting	target	visible automatic main weapon selection with spotter	189	matched
+preset-656-xsl0301-advancedcombat-p	xsl0301_advancedcombat	weapons	birth	main weapon, moving carrier path and real projectile creation	241	matched
+preset-656-xsl0301-engineer-p	xsl0301_engineer	enhancement	equipped	assigned items, surviving slots and main range at startup	189	matched
+preset-656-xsl0301-engineer-p	xsl0301_engineer	movement	body	ordinary eastward move and advancing walk clock	1218	matched
+preset-656-xsl0301-engineer-p	xsl0301_engineer	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-xsl0301-engineer-p	xsl0301_engineer	weapons	birth	main weapon, moving carrier path and real projectile creation	129	matched
+preset-656-xsl0301-missile-p	xsl0301_missile	enhancement	equipped	assigned items, surviving slots and main range at startup	203	matched
+preset-656-xsl0301-missile-p	xsl0301_missile	movement	body	ordinary eastward move and advancing walk clock	1218	matched
+preset-656-xsl0301-missile-p	xsl0301_missile	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-xsl0301-missile-p	xsl0301_missile	weapons	birth	main weapon, moving carrier path and real projectile creation	129	matched
+preset-656-xsl0301-nanocombat-p	xsl0301_nanocombat	enhancement	equipped	assigned items, surviving slots and main range at startup	217	matched
+preset-656-xsl0301-nanocombat-p	xsl0301_nanocombat	movement	body	ordinary eastward move and advancing walk clock	1218	matched
+preset-656-xsl0301-nanocombat-p	xsl0301_nanocombat	targeting	target	visible automatic main weapon selection with spotter	189	matched
+preset-656-xsl0301-nanocombat-p	xsl0301_nanocombat	weapons	birth	main weapon, moving carrier path and real projectile creation	241	matched
+preset-656-xsl0301-rambo-p	xsl0301_rambo	enhancement	equipped	assigned items, surviving slots and main range at startup	217	matched
+preset-656-xsl0301-rambo-p	xsl0301_rambo	movement	body	ordinary eastward move and advancing walk clock	1218	matched
+preset-656-xsl0301-rambo-p	xsl0301_rambo	targeting	target	visible automatic main weapon selection with spotter	182	matched
+preset-656-xsl0301-rambo-p	xsl0301_rambo	weapons	birth	main weapon, moving carrier path and real projectile creation	129	matched
+flare-659-uab2108-open-p	uab2108	special	stock	ordered tactical production and one-round consumption	7	matched
+flare-659-uab2108-open-p	uab2108	targeting	strike	ground order and launch target	1609	matched
+flare-659-uab2108-open-p	uab2108	weapons	birth	tactical muzzle, projectile and flight	1609	matched
+flare-659-uab2108-defense-p	uab2108	special	stock	ordered tactical production and one-round consumption	7	matched
+flare-659-uab2108-defense-p	uab2108	targeting	strike	ground order and launch target	1590	matched
+flare-659-uab2108-defense-p	uab2108	weapons	birth	tactical muzzle, projectile and flight	1590	matched
+flare-659-uab2108-defense-p	uab4201	targeting	launch	incoming tactical missile at flare launch	1420	matched
+flare-659-uab2108-defense-p	uab4201	weapons	birth	defensive flare launch and flight	1420	matched
+flare-659-uab2108-defense-p	uab4201	special	divert	diversion and prevention relative to bare target under the same attack	4675	matched
+flare-659-xsb2108-open-p	xsb2108	special	stock	ordered tactical production and one-round consumption	7	matched
+flare-659-xsb2108-open-p	xsb2108	targeting	strike	ground order and launch target	1336	matched
+flare-659-xsb2108-open-p	xsb2108	weapons	birth	tactical muzzle, projectile and flight	1336	matched
+flare-659-xsb2108-defense-p	xsb2108	special	stock	ordered tactical production and one-round consumption	7	matched
+flare-659-xsb2108-defense-p	xsb2108	targeting	strike	ground order and launch target	1321	matched
+flare-659-xsb2108-defense-p	xsb2108	weapons	birth	tactical muzzle, projectile and flight	1321	matched
+flare-659-xsb2108-defense-p	uab4201	targeting	launch	incoming tactical missile at flare launch	1420	matched
+flare-659-xsb2108-defense-p	uab4201	weapons	birth	defensive flare launch and flight	1420	matched
+flare-659-xsb2108-defense-p	uab4201	special	divert	diversion and prevention relative to bare target under the same attack	4133	matched
+flare-659-ueb2108-open-p	ueb2108	special	stock	ordered tactical production and one-round consumption	7	matched
+flare-659-ueb2108-open-p	ueb2108	targeting	strike	ground order and launch target	1354	matched
+flare-659-ueb2108-open-p	ueb2108	weapons	birth	tactical muzzle, projectile and flight	1354	matched
+flare-659-ueb2108-defense-p	ueb2108	special	stock	ordered tactical production and one-round consumption	7	matched
+flare-659-ueb2108-defense-p	ueb2108	targeting	strike	ground order and launch target	1345	matched
+flare-659-ueb2108-defense-p	ueb2108	weapons	birth	tactical muzzle, projectile and flight	1345	matched
+flare-659-ueb2108-defense-p	uab4201	targeting	launch	incoming tactical missile at flare launch	1386	matched
+flare-659-ueb2108-defense-p	uab4201	weapons	birth	defensive flare launch and flight	1386	matched
+flare-659-ueb2108-defense-p	uab4201	special	divert	diversion and prevention relative to bare target under the same attack	4141	matched
+split-661-open-p	urb2108	special	stock	production, discharge and first-round count	7	matched
+split-661-open-p	urb2108	targeting	strike	ground order and first rocket target	2046	matched
+split-661-open-p	urb2108	weapons	birth	first rack, parent trajectory and any child launches	2046	matched
+split-661-beam-p	urb2108	special	stock	production, discharge and first-round count	7	matched
+split-661-beam-p	urb2108	targeting	strike	ground order and first rocket target	2011	matched
+split-661-beam-p	urb2108	weapons	birth	first rack, parent trajectory and any child launches	2220	matched
+split-661-beam-p	urb4201	targeting	launch	successive selection of the parent and one child	1686	matched
+split-661-beam-p	urb4201	weapons	hit	two beam activations and confirmed recipients	1686	matched
+split-661-beam-p	urb4201	special	intercept	partial protection after a split and a second interception	6027	matched
+split-661-round-p	urb2108	special	stock	production, discharge and first-round count	7	matched
+split-661-round-p	urb2108	targeting	strike	ground order and first rocket target	2021	matched
+split-661-round-p	urb2108	weapons	birth	first rack, parent trajectory and any child launches	2210	matched
+split-661-round-p	xsb4201	targeting	launch	successive selection of the parent and one child	1843	matched
+split-661-round-p	xsb4201	weapons	impact	two defensive projectiles, recoil path and actual recipients	1843	matched
+split-661-round-p	xsb4201	special	intercept	partial protection after a split and a second interception	6174	matched

@@ -1,0 +1,16 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T663	incoming-663-xsl0001-early-p	prior	41	point	120	x	2	xsl0001	2	1570	1263
+T663	incoming-663-xsl0001-late-p	prior	41	point	120	x	2	xsl0001	2	800	701
+T663	incoming-663-uel0001-early-p	prior	41	point	120	fx	2	uel0001	2	1562	1257
+T663	incoming-663-uel0001-late-p	prior	41	point	120	fx	2	uel0001	2	804	704
+T664	incoming-664-xsl0001-early-p	prior	41	point	123	x	2	xsl0001	2	1570	1263
+T664	incoming-664-xsl0001-late-p	prior	41	point	123	x	2	xsl0001	2	800	701
+T664	incoming-664-uel0001-early-p	prior	41	point	123	fx	2	uel0001	2	1562	1257
+T664	incoming-664-uel0001-late-p	prior	41	point	123	fx	2	uel0001	2	804	704
+T665	incoming-665-xsl0001-early-p	prior	41	point	152	x	2	xsl0001	2	585	585
+T665	incoming-665-xsl0001-late-p	prior	41	point	152	x	2	xsl0001	2	1132	863
+T665	incoming-665-uel0001-early-p	prior	41	point	152	fx	2	uel0001	2	588	588
+T665	incoming-665-uel0001-late-p	prior	41	point	152	fx	2	uel0001	2	1135	864
+T668	incoming-668-xsl0001-early-p	prior	40	point	159	x	2	xsl0001	2	3894	3587
+T668	incoming-668-uel0001-early-p	prior	40	point	149	fx	2	uel0001	2	3362	3057
+T648	sink-648-early-9828-p	prior	180	point	156	fx	1	urs0201	3	3	3

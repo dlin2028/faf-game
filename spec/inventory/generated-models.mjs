@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto'
-import { hasStormControls, hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasUpgradeControls, hasResourceControls, hasAlternateRiderControls, hasWalkerLossControls, hasPowerControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
+import { hasPassengerTargets, hasStormControls, hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasUpgradeControls, hasResourceControls, hasAlternateRiderControls, hasWalkerLossControls, hasPowerControls, hasSharedTakeoffFix, hasHeldControls, hasMovementControls, hasWaterlineControls } from './edition.mjs'
 import { requireFact as check } from './tables.mjs'
 import { modelMarkers } from './creation.mjs'
 
@@ -322,7 +322,9 @@ export function checkSca(entry, b, edition) {
   const signed = (hasBoardingActions(edition) && sinkingRoots.get(entry.vpath)) ||
     (hasContactActions(edition) && signedChannels.get(entry.vpath))
   const approved = new Set()
-  const changes = (hasStormControls(edition) && entry.vpath==='/units/xsl0401/xsl0401_adeath01.sca' &&
+  const changes = (hasPassengerTargets(edition) && entry.vpath==='/units/xsl0001/xsl0001_afold.sca' &&
+    [['Right_Foot','253ef8240a33c7f509af802b70ed0a80bc545df8e23fac1fcad10bc17fab94a0']]) ||
+    (hasStormControls(edition) && entry.vpath==='/units/xsl0401/xsl0401_adeath01.sca' &&
     [['pelvis','01acc7327ca203acb3e0f9f3735f41444468762e9c97c18e5e6866998ff31159']]) ||
     (hasPowerControls(edition) && entry.vpath==='/units/xsb1301/xsb1301_adeath.sca' &&
     [['Orb','e6724a9fe3ff9db3ab18dfbc39203ffaeffb03fb33c221bd5067fba9888a98ed']]) ||

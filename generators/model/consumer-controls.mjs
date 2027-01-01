@@ -5,6 +5,84 @@ import { civicMount } from './rig.mjs'
 import { hasLandRoots, hasStaticRiderControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasStormControls } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
+// T663–666. Leg placement also consumes the lower joints and foot origins.
+export function passengerInputs(table) {
+  const inputs=table('T666/inputs',fixtures)
+  const values=table('T666/values',fixtures)
+  const expected=new Map(), numeric=new Map(), previous=new Map()
+  const uef=[2,3,4,8,9,13,14,23,24]
+  const sera=[2,4,5,7,9,10,13,14,17,22,24]
+  const aliases=new Map([[10,'Left_Leg_B03'],[13,'Right_Leg_B03'],[14,'Left_Ankle'],[17,'Right_Ankle']])
+  const extraInputs=[]
+  for (const [group,slots,frames,bits] of [
+    ['149',uef,77,'40222222'],['150',uef,17,'3f088889'],
+    ['403',sera,81,'402aaaab'],['404',sera,81,'402aaaab']
+  ]) {
+    const fold=group==='149'||group==='403'
+    const id=slots===uef?'uel0001':'xsl0001'
+    const base='/units/'+id+'/'+id
+    const clip=base+(fold?'_afold.sca':'_aunfold.sca')
+    const list=inputs.filter(t=>t.group===group)
+    if (list.length!==slots.length) throw Error('Incomplete passenger chain on '+clip)
+    const retained=[]
+    expected.set(group,retained)
+    previous.set(clip,list)
+    for (const [i,r] of list.entries()) {
+      const slot=slots[i], alias=id==='xsl0001'?aliases.get(slot):null
+      const op=slot===(slots===uef?4:7)?'append':group==='404'&&slot===24?'omit':'replace'
+      if (r.id!==id || r.clip!==clip || r.model!==base+'_lod0.scm' || r.slot!==String(slot) ||
+          r.op!==op || +r.frames!==frames || r.secondsBits!==bits ||
+          (op==='append' ? r.previous!=='-1'||r.priorSha256!=='-' : !/^[0-9]+$/.test(r.previous)) ||
+          (alias && r.selector!==alias)) throw Error('Unexpected passenger control at '+group+'/'+slot)
+      if (op==='omit') {
+        if (r.selector!=='Right_Foot'||r.previous!=='13'||r.refSha256!=='-'||r.source!=='-1')
+          throw Error('Unexpected foot exclusion on '+clip)
+        continue
+      }
+      if (alias) numeric.set(group+'/'+slot,alias)
+      const v=values[extraInputs.length]
+      if (!v || v.id!==id || v.group!==group || v.slot!==r.slot ||
+          v.frames!==r.frames || v.refSha256!==r.refSha256)
+        throw Error('Unexpected passenger values on '+clip)
+      retained.push(slot)
+      extraInputs.push(r)
+    }
+  }
+  if (previous.size!==4 || inputs.length!==40 || values.length!==39)
+    throw Error('Unexpected passenger input count')
+  const plan=measuredEventPaths(table,[],numeric,expected,{ordered:true,extraInputs,extraValues:values})
+  return {...plan,previous,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
+// T648 and T652. Keep the earlier ten control paths in place.
+export function secondSinkInputs(table) {
+  const controls=table('T648/inputs272',fixtures)
+  const values=table('T648/channels272',fixtures)
+  const actor='urs0201', group='272'
+  const model='/units/urs0201/urs0201_lod0.scm'
+  const clip='/units/urs0201/urs0201_asink03.sca'
+  const slots=[1,3,7,9,11,12,13,14,15,16,19,21,22,23,24,25]
+  const numeric=new Map([7,9,19,22,23,24,25].map(i=>[group+'/'+i,'Lug'+i]))
+  if (controls.length!==slots.length || values.length!==slots.length)
+    throw Error('Incomplete sinking controls')
+  const extraInputs=controls.map((r,i)=>{
+    const sample=values[i],slot=String(slots[i])
+    if (r.id!==actor || r.group!==group || r.slot!==slot || r.track!==slot ||
+        r.parent!==r.sim127Parent || r.bindExact!==(numeric.has(group+'/'+slot)?'0':'1') || r.mode!=='append' ||
+        r.frames!=='1303' || r.duration!=='41ad999a' ||
+        sample.id!==actor || sample.group!==group || sample.slot!==slot ||
+        sample.track!==slot || sample.frames!==r.frames || sample.refSha256!==r.refSha256)
+      throw Error('Unexpected sinking control at '+slot)
+    return {...r,model,clip,scaleBits:r.scale}
+  })
+  for (const [slot,name] of [[3,'Leg_L02_B01'],[14,'Leg_L03_B02'],[15,'Leg_L02_B02'],
+    [16,'Leg_L01_B02'],[21,'Leg_R01_B02']]) numeric.set(group+'/'+slot,name)
+  const expected=new Map([[group,slots]])
+  const plan=measuredEventPaths(table,[],numeric,expected,
+    {ordered:true,extraInputs,extraValues:values})
+  return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 // T636–638. Death and creation can use the same named child at
 // different times. Only bind the tracks on their respective actions.
 // T644 and T646. The existing model names are independent of the

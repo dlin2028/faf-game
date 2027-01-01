@@ -25,14 +25,12 @@ installations. All 60 reads reproduce the live states, checks and 540
 timed army outcomes. Keep the [larger rosters](reference/fixtures/T615/readers.json)
 separate from the two earlier recordings with missing reports.
 
-[Sim-127](reproduction/sim-127.md) corrects XEL0306 opening and reload
-reads used by damage effects. The five observed cases now match, with all
-138 projectile births unchanged. All [1,956 recordings](reference/fixtures/T645/README.md)
-agree through live playback. The [end audit](reference/fixtures/T645/shutdown.md)
-matches all consumed states, checks, views and entries.
-28 recordings agree strictly. Output after playback differs in
-1,918 runs and ten recordings lack eleven scheduled reports.
-Retain the shared XRL0302 activation fault separately.
+[Sim-128](reproduction/sim-128.md) corrects UEF and Seraphim commander
+landings and URS0201 sinking. All [2,072 recordings](reference/fixtures/T667/README.md)
+match through playback. The [shutdown check](reference/fixtures/T667/shutdown.md)
+finds 28 strict matches and 2,032 differences confined to later output.
+Twelve recordings lack fourteen reports. Keep the shared XRL0302
+activation fault separate.
 The [Atlas AI controls](reference/fixtures/T601/README.md)
 preserve all historical verdicts and source exceptions through sim-120.
 The [Player installer](../Install-Play.ps1) selects sim-108.
