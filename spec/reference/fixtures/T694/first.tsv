@@ -1,0 +1,40 @@
+id	arm	stage	key	kind	rows	position	direction	firstTick	firstRow	sequence	expected	actual
+releasebuild-694-d3-p	installed	point	6	point	241	30	241	40	8	1	43892ef1 42240494 432e4a96 3ded2839 be3c9139 3f79dea2	43892ef1 42240494 432e4a96 a462977a bdd5ab42 3f7e9a59
+releasebuild-694-d3-p	installed	point	11	point	241	241	241	40	9	1	438930bf 4223d22c 432e47b3 3dfb3834 bea4d693 3f7053aa	4389316f 4223d308 432e4935 b0800000 be433037 3f7b4e68
+releasebuild-694-d3-p	installed	point	13	point	241	241	241	40	10	1	43893464 4222aa55 432e2cda 3dae5320 bf1f8e8d 3f470124	43893969 4222a388 432e39f7 3b5ff849 bdd87fe6 3f7e9066
+releasebuild-694-d3-p	installed	point	18	point	241	241	241	40	11	1	438937d6 422148d6 432e9220 3da7dbf2 bf1f3602 3f475e34	438937cb 42225204 432ebef6 b4f3978a bdd587f1 3f7e9ad0
+releasebuild-694-d3-p	installed	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1012	116	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-694-d3-p	installed	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1013	116	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e
+releasebuild-694-d3-p	installed	clock	aim	clock	125	0	0	258	1015	117	3e1e3caa 3f20ddea	3e220cfe bdf29f30
+releasebuild-694-d3-p	installed	point	3	point	28	0	28	258	1017	117	43a1fffe 42198027 433a7faa 3f74eee4 be8e99fd 3dab90a0	43a1fffe 42198027 433a7faa 3f7506d5 be8e8445 3da3fb50
+releasebuild-694-d3-p	installed	source	Arm_Right_Build	source	1	1	0	258	1041	119	43a23cc6 421878d2 433a14cd	43a23e1e 42190ef5 433a1ac3
+releasebuild-694-d3-p	installed	request	Arm_Right_Build	CreateAttachedEmitter	1	1	0	258	1042	119	43a23cc6 421878d2 433a14cd	43a23e1e 42190ef5 433a1ac3
+releasebuild-694-d3-p	installed	request	Arm_Right_Build	AttachBeamEntityToEntity	3	3	0	258	1043	119	43a23cc6 421878d2 433a14cd	43a23e1e 42190ef5 433a1ac3
+releasebuild-694-d5-p	installed	point	6	point	241	30	241	40	8	1	43892ef1 42240494 432e4a96 3ded2839 be3c9139 3f79dea2	43892ef1 42240494 432e4a96 a462977a bdd5ab42 3f7e9a59
+releasebuild-694-d5-p	installed	point	11	point	241	241	241	40	9	1	438930bf 4223d22c 432e47b3 3dfb3834 bea4d693 3f7053aa	4389316f 4223d308 432e4935 b0800000 be433037 3f7b4e68
+releasebuild-694-d5-p	installed	point	13	point	241	241	241	40	10	1	43893464 4222aa55 432e2cda 3dae5320 bf1f8e8d 3f470124	43893969 4222a388 432e39f7 3b5ff849 bdd87fe6 3f7e9066
+releasebuild-694-d5-p	installed	point	18	point	241	241	241	40	11	1	438937d6 422148d6 432e9220 3da7dbf2 bf1f3602 3f475e34	438937cb 42225204 432ebef6 b4f3978a bdd587f1 3f7e9ad0
+releasebuild-694-d5-p	installed	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1004	115	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-694-d5-p	installed	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1005	115	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e
+releasebuild-694-d5-p	installed	clock	aim	clock	123	0	0	260	1035	119	3e1e7f7f 3e2bef18	3e30ce0b be062138
+releasebuild-694-d5-p	installed	point	3	point	28	0	28	260	1037	119	43a2186d 4218e481 433a8bd5 3f7bb600 be2210d8 3db93660	43a2186d 4218e481 433a8bd5 3f7c1b99 be21967d 3d94bfd0
+releasebuild-694-d5-p	installed	source	Arm_Right_Build	source	1	1	0	260	1061	121	43a24ec2 4218eb17 433a1c87	43a256ea 42189e63 433a25b4
+releasebuild-694-d5-p	installed	request	Arm_Right_Build	CreateAttachedEmitter	1	1	0	260	1062	121	43a24ec2 4218eb17 433a1c87	43a256ea 42189e63 433a25b4
+releasebuild-694-d5-p	installed	request	Arm_Right_Build	AttachBeamEntityToEntity	3	3	0	260	1063	121	43a24ec2 4218eb17 433a1c87	43a256ea 42189e63 433a25b4
+releasebuild-694-d7-p	installed	point	6	point	241	30	241	40	8	1	43892ef1 42240494 432e4a96 3ded2839 be3c9139 3f79dea2	43892ef1 42240494 432e4a96 a462977a bdd5ab42 3f7e9a59
+releasebuild-694-d7-p	installed	point	11	point	241	241	241	40	9	1	438930bf 4223d22c 432e47b3 3dfb3834 bea4d693 3f7053aa	4389316f 4223d308 432e4935 b0800000 be433037 3f7b4e68
+releasebuild-694-d7-p	installed	point	13	point	241	241	241	40	10	1	43893464 4222aa55 432e2cda 3dae5320 bf1f8e8d 3f470124	43893969 4222a388 432e39f7 3b5ff849 bdd87fe6 3f7e9066
+releasebuild-694-d7-p	installed	point	18	point	241	241	241	40	11	1	438937d6 422148d6 432e9220 3da7dbf2 bf1f3602 3f475e34	438937cb 42225204 432ebef6 b4f3978a bdd587f1 3f7e9ad0
+releasebuild-694-d7-p	installed	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1003	115	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-694-d7-p	installed	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1004	115	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e
+releasebuild-694-d7-p	installed	clock	aim	clock	121	0	0	262	1055	121	3e2cff1b be216ae0	3e38e1c5 be270e10
+releasebuild-694-d7-p	installed	point	3	point	28	0	28	262	1057	121	43a21c7e 4217de17 433a8de5 3f7f1912 bcde0037 3da29008	43a21c7e 4217de17 433a8de5 3f7f5129 bcdd8be0 3d8adb68
+releasebuild-694-d7-p	installed	source	Arm_Right_Build	source	1	1	0	262	1081	123	43a25aee 4217bcf2 433a1f89	43a25ad2 4217baea 433a2705
+releasebuild-694-d7-p	installed	request	Arm_Right_Build	CreateAttachedEmitter	1	1	0	262	1082	123	43a25aee 4217bcf2 433a1f89	43a25ad2 4217baea 433a2705
+releasebuild-694-d7-p	installed	request	Arm_Right_Build	AttachBeamEntityToEntity	3	3	0	262	1083	123	43a25aee 4217bcf2 433a1f89	43a25ad2 4217baea 433a2705
+releasebuild-694-d3-p	arm	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1012	116	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-694-d3-p	arm	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1013	116	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e
+releasebuild-694-d5-p	arm	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1004	115	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-694-d5-p	arm	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1005	115	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e
+releasebuild-694-d7-p	arm	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1003	115	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-694-d7-p	arm	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1004	115	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e

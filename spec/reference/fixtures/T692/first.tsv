@@ -1,0 +1,27 @@
+id	arm	stage	key	kind	rows	position	direction	firstTick	firstRow	sequence	expected	actual
+releasebuild-691-early-p	installed	point	6	point	241	30	241	40	8	1	43892ef1 42240494 432e4a96 3ded2839 be3c9139 3f79dea2	43892ef1 42240494 432e4a96 a462977a bdd5ab42 3f7e9a59
+releasebuild-691-early-p	installed	point	11	point	241	241	241	40	9	1	438930bf 4223d22c 432e47b3 3dfb3834 bea4d693 3f7053aa	4389316f 4223d308 432e4935 b0800000 be433037 3f7b4e68
+releasebuild-691-early-p	installed	point	13	point	241	241	241	40	10	1	43893464 4222aa55 432e2cda 3dae5320 bf1f8e8d 3f470124	43893969 4222a388 432e39f7 3b5ff849 bdd87fe6 3f7e9066
+releasebuild-691-early-p	installed	point	18	point	241	241	241	40	11	1	438937d6 422148d6 432e9220 3da7dbf2 bf1f3602 3f475e34	438937cb 42225204 432ebef6 b4f3978a bdd587f1 3f7e9ad0
+releasebuild-691-early-p	installed	clock	aim	clock	127	0	0	256	993	115	3e14b6ea 3f20ddea	3e17de36 bea2359c
+releasebuild-691-early-p	installed	point	3	point	28	0	28	256	995	115	43a2016a 421db369 433a8056 3f74af55 be8ece03 3dbe7d28	43a2016a 421db369 433a8056 3f74c4fe be8ebd23 3db83930
+releasebuild-691-early-p	installed	source	Arm_Right_Build	source	1	1	0	256	1019	117	43a23ea6 421caaae 433a16ba	43a2392a 421ce5ed 433a1a17
+releasebuild-691-early-p	installed	request	Arm_Right_Build	CreateAttachedEmitter	1	1	0	256	1020	117	43a23ea6 421caaae 433a16ba	43a2392a 421ce5ed 433a1a17
+releasebuild-691-early-p	installed	request	Arm_Right_Build	AttachBeamEntityToEntity	3	3	0	256	1021	117	43a23ea6 421caaae 433a16ba	43a2392a 421ce5ed 433a1a17
+releasebuild-691-early-p	installed	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1034	118	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-691-early-p	installed	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1035	118	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e
+releasebuild-691-late-p	installed	point	6	point	241	30	241	40	8	1	43892ef1 42240494 432e4a96 3ded2839 be3c9139 3f79dea2	43892ef1 42240494 432e4a96 a462977a bdd5ab42 3f7e9a59
+releasebuild-691-late-p	installed	point	11	point	241	241	241	40	9	1	438930bf 4223d22c 432e47b3 3dfb3834 bea4d693 3f7053aa	4389316f 4223d308 432e4935 b0800000 be433037 3f7b4e68
+releasebuild-691-late-p	installed	point	13	point	241	241	241	40	10	1	43893464 4222aa55 432e2cda 3dae5320 bf1f8e8d 3f470124	43893969 4222a388 432e39f7 3b5ff849 bdd87fe6 3f7e9066
+releasebuild-691-late-p	installed	point	18	point	241	241	241	40	11	1	438937d6 422148d6 432e9220 3da7dbf2 bf1f3602 3f475e34	438937cb 42225204 432ebef6 b4f3978a bdd587f1 3f7e9ad0
+releasebuild-691-late-p	installed	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1003	115	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-691-late-p	installed	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1004	115	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e
+releasebuild-691-late-p	installed	clock	aim	clock	115	0	0	268	1115	127	3e2fa933 be70c640	3e39abda be6f4840
+releasebuild-691-late-p	installed	point	3	point	28	0	28	268	1117	127	43a21c7e 4217de17 433a8de5 3f7f3e0d b40ae93e 3d9d7030	43a21c7e 4217de17 433a8de5 3f7f6c31 b40ab2ea 3d897810
+releasebuild-691-late-p	installed	source	Arm_Right_Build	source	1	1	0	268	1141	129	43a25a03 42179fa1 433a1f5a	43a259bc 4217a09f 433a26c0
+releasebuild-691-late-p	installed	request	Arm_Right_Build	CreateAttachedEmitter	1	1	0	268	1142	129	43a25a03 42179fa1 433a1f5a	43a259bc 4217a09f 433a26c0
+releasebuild-691-late-p	installed	request	Arm_Right_Build	AttachBeamEntityToEntity	3	3	0	268	1143	129	43a25a03 42179fa1 433a1f5a	43a259bc 4217a09f 433a26c0
+releasebuild-691-early-p	arm	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1034	118	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-691-early-p	arm	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1035	118	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e
+releasebuild-691-late-p	arm	request	Leg_Left_B03	CreateAttachedEmitter	1	1	0	257	1003	115	43a2024d 42175f98 433a9ded	43a20556 42186674 433ab2b8
+releasebuild-691-late-p	arm	request	Leg_Right_B03	CreateAttachedEmitter	1	1	0	257	1004	115	43a208ec 42175f72 433a66c8	43a210e4 421866ac 433a579e

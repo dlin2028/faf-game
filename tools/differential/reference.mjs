@@ -108,7 +108,7 @@ function setup(job,source) {
   let files, trial
   const field = variant === 'syrtis' ? syrtisStem : stem
   if (variant === 'syrtis') {
-    assert(/^(?:storm-(?:637|638-9828)|rear-642|sink-648-(?:early|late)(?:-9828)?|sink-650-late-9823|vision-655|incoming-(?:(?:66[3458]-(?:xsl|uel)|670-(?:ual|url))0001-(?:early|late)|679-uel0301-laser|685-url0301-(?:laser|held)|672-(?:ual0001-laser|url0001-(?:laser|258|259)))|split-661-(?:open|beam|round)|flare-659-(?:uab|xsb|ueb)2108-(?:open|defense)|preset-656-(?:ual|uel|url|xsl)0301(?:-[a-z0-9]+)?)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
+    assert(/^(?:storm-(?:637|638-9828)|rear-642|sink-648-(?:early|late)(?:-9828)?|sink-650-late-9823|vision-655|releasebuild-(?:691-(?:early|late)|694-d[357])|incoming-(?:(?:66[3458]-(?:xsl|uel)|670-(?:ual|url))0001-(?:early|late)|679-uel0301-laser|685-url0301-(?:laser|held)|672-(?:ual0001-laser|url0001-(?:laser|258|259)))|split-661-(?:open|beam|round)|flare-659-(?:uab|xsb|ueb)2108-(?:open|defense)|preset-656-(?:ual|uel|url|xsl)0301(?:-[a-z0-9]+)?)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
     const lab = syrtisField(repo,id)
     fs.mkdirSync(join(dir,'mount/maps/lab_syrtis.v0001'),{recursive:true})
     for (const [name,bytes] of Object.entries(lab.data)) put(join(dir,name),bytes)

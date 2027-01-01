@@ -1,5 +1,6 @@
 import { launcherFields, launcherProbes } from './launcher-bands.mjs'
 import { dartFields, dartProbes } from './dart.mjs'
+import { releaseFields, releaseProbes } from './release-build.mjs'
 import { incomingFields,incomingProbes } from './incoming.mjs'
 import { splitFields,splitProbes } from './split.mjs'
 import { flareFields,flareProbes } from './tactical.mjs'
@@ -111,6 +112,7 @@ fields.creationEffects=effectsFields
 fields.launcherBands=launcherFields
 fields.dart=dartFields
 fields.rear=rearFields
+fields.releaseBuild=releaseFields
 fields.incoming=incomingFields
 fields.split=splitFields
 fields.flare=flareFields
@@ -147,6 +149,7 @@ const probes = {
   launcherBands:launcherProbes,
   dart:dartProbes,
   rear:rearProbes,
+  releaseBuild:releaseProbes,
   incoming:incomingProbes,
   split:splitProbes,
   flare:flareProbes,

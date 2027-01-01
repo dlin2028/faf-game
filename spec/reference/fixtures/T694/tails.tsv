@@ -1,0 +1,13 @@
+id	lane	ordinaryTotal	probeTotal	firstIndex0	firstBeat
+releasebuild-694-d3-p	state	397	394	392	392
+releasebuild-694-d3-p	checks	8	8	-	-
+releasebuild-694-d3-p	views	398	397	393	393
+releasebuild-694-d3-p	entries	12552	12541	12513	393
+releasebuild-694-d5-p	state	395	397	393	393
+releasebuild-694-d5-p	checks	8	8	-	-
+releasebuild-694-d5-p	views	398	402	394	394
+releasebuild-694-d5-p	entries	12546	12580	12518	394
+releasebuild-694-d7-p	state	392	397	390	390
+releasebuild-694-d7-p	checks	8	8	-	-
+releasebuild-694-d7-p	views	393	400	391	391
+releasebuild-694-d7-p	entries	12499	12560	12487	391

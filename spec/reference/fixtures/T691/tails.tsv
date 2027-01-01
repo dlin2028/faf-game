@@ -1,0 +1,9 @@
+id	lane	ordinaryTotal	probeTotal	firstIndex0	firstBeat
+releasebuild-691-early-p	state	393	393	-	-
+releasebuild-691-early-p	checks	8	8	-	-
+releasebuild-691-early-p	views	393	397	393	393
+releasebuild-691-early-p	entries	12512	12544	12512	393
+releasebuild-691-late-p	state	394	394	-	-
+releasebuild-691-late-p	checks	8	8	-	-
+releasebuild-691-late-p	views	395	395	-	-
+releasebuild-691-late-p	entries	12505	12505	-	-
