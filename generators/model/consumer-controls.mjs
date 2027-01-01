@@ -26,6 +26,72 @@ export function deathAndTargetInputs(table) {
   return {...plan,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}
 }
 
+// T617, T618 and T620. Match the measured local frames to the
+// installed slots before looking up their optional action channels.
+export function damagePointInputs(table) {
+  const root=new URL('../../spec/reference/fixtures/',import.meta.url)
+  const moving=new Map([
+    ['51',[2,3,4,5,6,7,9,10,11,12,13,14]],['58',[3,4,5,8,12,13]],
+    ['89',[2,3,7,8,11,12]],['262',[9,14,15,20,21,29,31,32]],['437',[7,22,23]]
+  ])
+  const rest=new Map([
+    ['uab1104',moving.get('51').slice()],['uab2204',[3,4,5,6,8,12,13]],
+    ['ual0205',[4,6]],['xel0209',[5,9]],['xsl0401',[7,22,23]],
+    ['url0401',[14,15,20,21,29,31,32]]
+  ])
+  const actions=new Map(table('actions').map(r=>[r.group,r]))
+  const evidence=['T617','T618','T620'].flatMap(k=>table(k+'/channels',root))
+  const changes=table('T617/controls',root).filter(r=>r.group==='89' && r.trackExact==='0')
+    .concat(table('T618/inputs',root),table('T620/inputs',root))
+  const samples=new Map(), values=new Map(), numeric=new Map()
+  const slots=new Set(), inputs=[], anchors=[]
+  for (const row of evidence) {
+    const key=row.group+'/'+row.slot
+    if (samples.has(key)) throw Error('Repeated damage channel '+key)
+    samples.set(key,row)
+  }
+  for (const r of changes) {
+    const {id,group,slot,parent,selector:name,scale,restXYZ_WXYZ,refSha256}=r
+    const key=group+'/'+slot
+    const joint=rest.get(id)?.includes(+slot) ?? false
+    const motion=moving.get(group)?.includes(+slot) ?? false
+    if ((!joint && !motion) || slots.has(id+'/'+slot) || r.bindExact!==(joint?'0':'1'))
+      throw Error('Unexpected damage control on '+id+' at '+slot)
+    slots.add(id+'/'+slot)
+    if (joint) anchors.push({id,key:id,slot,parent,name})
+    if (!motion) {
+      if (refSha256!=='-' || r.track!=='-1' || (group!=='-' && !(id==='uab2204' && slot==='6' && group==='58')))
+        throw Error('Unexpected motion on '+id+' at '+slot)
+      continue
+    }
+    const action=actions.get(group), sample=samples.get(key)
+    if (action?.id!==id || action.frames!==r.frames || action.secondsBits!==r.duration ||
+        sample?.id!==id || sample.track!==r.track || sample.refSha256!==refSha256 ||
+        sample.frames!==r.frames || r.trackExact!=='0' || r.status!=='moving')
+      throw Error('Invalid damage channel '+key)
+    samples.delete(key)
+    if (name==='Lug'+slot) numeric.set(key,name)
+    inputs.push({id,clip:action.clip,model:'/units/'+id+'/'+id+'_lod0.scm',group,slot,
+      parent,scaleBits:scale,restXYZ_WXYZ,selector:name,refSha256})
+    // Both claws use the same walk sequence before the two rotators.
+    const prior=values.get(refSha256)
+    if (prior && ['id','group','frames','X','Y','Z','QW','QX','QY','QZ'].some(k=>prior[k]!==sample[k]))
+      throw Error('Conflicting damage samples '+key)
+    values.set(refSha256,sample)
+  }
+  if (samples.size || anchors.length!==33) throw Error('Incomplete damage controls')
+  const plan=measuredEventPaths(table,[],numeric,moving,{extraInputs:inputs,extraValues:[...values.values()]})
+  for (const r of changes) {
+    const point=plan.local.get(r.id)?.[+r.slot],actor=plan.roster.get(r.id)
+    const label=point?.selector==='-'?'Lug'+r.slot:point?.selector
+    if (actor?.scaleBits!==r.scale || point?.slot!==r.slot || point.parent!==r.parent ||
+        point.XYZ_WXYZ!==r.restXYZ_WXYZ || label!==r.selector)
+      throw Error('Invalid damage attachment on '+r.id+' at '+r.slot)
+  }
+  anchors.sort((a,b)=>+a.slot- +b.slot)
+  return {...plan,anchors,reads:new Set(plan.sources.keys()),additions:new Set()}
+}
+
 // T607, T611 and T612 share the event decoder. The signed bindings
 // below are simulation controls. Preserve the existing shape and clock.
 export function boardingEffectInputs(table) {

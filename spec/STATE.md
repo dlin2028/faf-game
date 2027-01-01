@@ -20,16 +20,15 @@ and ordinary readers recover the two decal counters from
 report positions, the extra advances in Thirteen and shared script
 faults separate from state agreement.
 
-[Sim-120](reproduction/sim-120.md) restores the missing carrier
-takeoff, walker damage and commander boarding contributions.
-All [1,918 recordings](reference/fixtures/T614/README.md) match
-through their limits. Six newly exercised probes recover 10,000
-ordered markers. Both 11-scout losses fixed in sim-119 stay exact.
-The [end audit](reference/fixtures/T616/README.md) matches all
-consumed states, checks, views and entries. Only 24 recordings
-pass every strict check. Unequal output beyond playback accounts
-for 1,884 failures. Ten recordings lack eleven scheduled reports.
-Retain the shared XRL0302 activation fault separately.
+[Sim-121](reproduction/sim-121.md) corrects damage points on six
+models and five actions. Three observed runs recover 1,588 event
+readings. All [1,924 recordings](reference/fixtures/T621/README.md)
+match through their live limits, including both 11-scout cases.
+The [end audit](reference/fixtures/T621/shutdown.md) matches all
+consumed states, checks, views and entries. 25 recordings agree
+strictly. Output after playback differs in 1,889 runs and ten
+recordings lack eleven scheduled reports. Retain the shared
+XRL0302 activation fault separately.
 The [Atlas AI controls](reference/fixtures/T601/README.md)
 preserve all historical verdicts and source exceptions through sim-120.
 The [Player installer](../Install-Play.ps1) selects sim-108.

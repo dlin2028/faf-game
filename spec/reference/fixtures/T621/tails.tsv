@@ -1,0 +1,9 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T614	dock-410-uab5202-uea0102-a	regressed	144e844421fc0b280ce869d76147d5196812bffd468a2309c67b726c876d79be	450	views	26	24	2	475	presence
+T614	dock-410-uab5202-uea0102-a	regressed	144e844421fc0b280ce869d76147d5196812bffd468a2309c67b726c876d79be	450	entries	171	159	12	475	presence
+T614	dock-410-uel0401-uea0305-long-p	regressed	47875e10989ef37b160418c3948b9c8a82eedf35970278613c374cd028683d9b	900	views	23	26	3	924	presence
+T614	dock-410-uel0401-uea0305-long-p	regressed	47875e10989ef37b160418c3948b9c8a82eedf35970278613c374cd028683d9b	900	entries	275	305	30	924	presence
+T614	ferry-445-ura0107-p	regressed	52693ef46629dd4c50b2fa0bd317b7c4667eb2e24376e182f75e68571222db8d	600	views	22	21	1	622	presence
+T614	ferry-445-ura0107-p	regressed	52693ef46629dd4c50b2fa0bd317b7c4667eb2e24376e182f75e68571222db8d	600	entries	143	137	6	622	presence
+T614	plant-594-locks-p	regressed	3319e339f318dd025b8b070319405792c0dee1ab8b85b433b9f866c98800f3f7	700	views	12	17	5	713	presence
+T614	plant-594-locks-p	regressed	3319e339f318dd025b8b070319405792c0dee1ab8b85b433b9f866c98800f3f7	700	entries	1076	1521	445	713	presence

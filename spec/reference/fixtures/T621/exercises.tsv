@@ -1,0 +1,54 @@
+id	unit	mechanic	stage	scope	rows	state
+rider-617-a	ual0303	rider	attach	transport seat callback	6	matched
+rider-617-a	ual0303	rider	detach	ordinary ground release	6	matched
+rider-617-a	ura0104	release	unload	unload order and occupied seats	3	matched
+rider-617-a	ual0303	damage	hit	hull damage with shield disabled	24	matched
+rider-617-p	ual0303	rider	attach	transport seat callback	6	matched
+rider-617-p	ual0303	rider	detach	ordinary ground release	6	matched
+rider-617-p	ura0104	release	unload	unload order and occupied seats	3	matched
+rider-617-p	ual0303	damage	hit	hull damage with shield disabled	24	matched
+rider-617-p	ual0303	damage	draw	damage sequence including draws outside emitter creation	150	matched
+rider-617-p	ual0303	damage	effect	ordered emitter requests and numeric selectors	22	matched
+rider-617-p	ual0303	damage	point	world position and direction at emitter requests	22	matched
+structure-618-a	uab1104	damage	hit	scheduled hull damage	80	matched
+structure-618-a	uab2204	damage	hit	scheduled hull damage	80	matched
+structure-618-a	uab2305	damage	hit	scheduled hull damage	4	matched
+structure-618-a	uab4302	damage	hit	scheduled hull damage	4	matched
+structure-618-a	xsb2305	damage	hit	scheduled hull damage	4	matched
+structure-618-p	uab1104	damage	hit	scheduled hull damage	80	matched
+structure-618-p	uab1104	damage	effect	actual emitter requests and selected slots	103	matched
+structure-618-p	uab1104	damage	point	world position and direction at selected slots	103	matched
+structure-618-p	uab1104	damage	parent	contributing slots at emission	151	matched
+structure-618-p	uab2204	damage	hit	scheduled hull damage	80	matched
+structure-618-p	uab2204	damage	effect	actual emitter requests and selected slots	104	matched
+structure-618-p	uab2204	damage	point	world position and direction at selected slots	104	matched
+structure-618-p	uab2204	damage	parent	contributing slots at emission	336	matched
+structure-618-p	uab2305	damage	hit	scheduled hull damage	4	matched
+structure-618-p	uab2305	damage	effect	actual emitter requests and selected slots	5	matched
+structure-618-p	uab2305	damage	point	world position and direction at selected slots	5	matched
+structure-618-p	uab4302	damage	hit	scheduled hull damage	4	matched
+structure-618-p	uab4302	damage	effect	actual emitter requests and selected slots	6	matched
+structure-618-p	uab4302	damage	point	world position and direction at selected slots	6	matched
+structure-618-p	xsb2305	damage	hit	scheduled hull damage	4	matched
+structure-618-p	xsb2305	damage	effect	actual emitter requests and selected slots	11	matched
+structure-618-p	xsb2305	damage	point	world position and direction at selected slots	11	matched
+land-620-a	ual0205	damage	hit	scheduled hull damage	96	matched
+land-620-a	xel0209	damage	hit	scheduled hull damage	96	matched
+land-620-a	xsl0401	damage	hit	scheduled hull damage	72	matched
+land-620-a	url0401	damage	hit	scheduled hull damage	80	matched
+land-620-p	ual0205	damage	hit	scheduled hull damage	96	matched
+land-620-p	ual0205	damage	effect	actual emitter requests and selected slots	122	matched
+land-620-p	ual0205	damage	point	world position and direction at selected slots	122	matched
+land-620-p	ual0205	damage	parent	contributing slots at emission	279	matched
+land-620-p	xel0209	damage	hit	scheduled hull damage	96	matched
+land-620-p	xel0209	damage	effect	actual emitter requests and selected slots	116	matched
+land-620-p	xel0209	damage	point	world position and direction at selected slots	116	matched
+land-620-p	xel0209	damage	parent	contributing slots at emission	181	matched
+land-620-p	xsl0401	damage	hit	scheduled hull damage	72	matched
+land-620-p	xsl0401	damage	effect	actual emitter requests and selected slots	244	matched
+land-620-p	xsl0401	damage	point	world position and direction at selected slots	244	matched
+land-620-p	xsl0401	damage	parent	contributing slots at emission	882	matched
+land-620-p	url0401	damage	hit	scheduled hull damage	80	matched
+land-620-p	url0401	damage	effect	actual emitter requests and selected slots	265	matched
+land-620-p	url0401	damage	point	world position and direction at selected slots	265	matched
+land-620-p	url0401	damage	parent	contributing slots at emission	913	matched

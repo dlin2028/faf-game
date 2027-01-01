@@ -1284,6 +1284,17 @@ const staticRiderLayouts=new Map([
   ['url0111',[[-1,0,1,0,0,0,2],['URL0111','Launcher','Missile','Exhaust_Left','Exhaust_Right','AttachPoint','Lug6']]]
 ])
 
+const structureDamageLayouts=new Map([
+  ['uab1104',[[-1,0,0,0,0,0,0,0,1,1,1,1,1,1,1],['UAB1104','Axis','Lug2','Lug3','Lug4','Lug5','Lug6','Lug7','Ring','Lug9','Lug10','Lug11','Lug12','Lug13','Lug14']]],
+  ['uab2204',[[-1,0,0,0,0,0,0,1,1,0,7,10,11,11,11,14,14,14,15],['UAB2204','Turret','Lug2','Lug3','Lug4','Lug5','Floatation','B01','Lug8','Lug9','B02','B03','Lug12','Lug13','Barrel_Right','Barrel_Left','Turret_Right_Muzzle','WepFocus','Turret_Left_Muzzle']]],
+])
+
+const mobileDamageLayouts=new Map([
+  ['ual0205',[[-1,0,0,1,1,1,2,2,2,5,8,0,9,9,10,10,10],['UAL0205','Fuselage_L','Fuselage_R','Lug3','Lug4','Platform_L','Lug6','Lug7','Platform_R','Barrel_L','Barrel_R','AttachPoint','Lug12','Muzzle_L01','WepFocus','Lug15','Muzzle_R01']]],
+  ['xsl0401',[[-1,0,1,1,1,1,1,1,1,3,4,5,6,9,10,11,11,12,12,13,14,16,17,17,18,15,17,19,20,21,24],['XSL0401','pelvis','Torso','Right_Leg_B01','Left_Leg_B17','Chest_B01','Chest_B03','Lug7','Head','Right_Leg_B02','Left_Leg_B14','Left_Arm_B10','Right_Arm_B07','Right_Leg_B03','Left_Leg_B15','Left_Arm_B07','Left_AA_Turret03','Right_Arm_B03','Right_AA_Turret02','Right_Ankle','Left_Ankle','Left_AA_Barrel03','Top_Claw','Bottom_Claw','Right_AA_Barrel02','LeftHand_Muzzle','RightHand_Muzzle','Right_Foot','Left_Foot','Left_AA_Muzzle','Right_AA_Muzzle']]],
+  ['url0401',[[-1,0,0,1,2,2,5,5,5,5,5,5,6,7,8,9,10,11,12,13,14,15,16,17,0,0,0,0,4,18,19,20,21,22,23],['URL0401','Lug1','Turret_Aim','Lug3','Turret_Aim_Barrel','Turret_Fake','Turret_Barrel_D_B01','Turret_Barrel_E_B01','Turret_Barrel_F_B01','Turret_Barrel_B_B01','Turret_Barrel_C_B01','Turret_Barrel_A_B01','Turret_Barrel_D_B02','Turret_Barrel_E_B02','Turret_Barrel_F_B02','Turret_Barrel_B_B02','Turret_Barrel_C_B02','Turret_Barrel_A_B02','Turret_Barrel_D_B03','Turret_Barrel_E_B03','Turret_Barrel_F_B03','Turret_Barrel_B_B03','Turret_Barrel_C_B03','Turret_Barrel_A_B03','Exhaust_Right','Exhaust_Left','Exhaust_Right_Front','Exhaust_Left_Front','Turret_Aim_Barrel_Muzzle','Lug29','Lug30','Lug31','Lug32','Lug33','Lug34']]],
+])
+
 function linkedLayout({ path, detail, joints, scale }) {
   const root = joints[0][0]
   const gun = path==='/units/uxl0021/uxl0021_lod0.scm' && Array.isArray(joints[0][3])
@@ -1292,7 +1303,7 @@ function linkedLayout({ path, detail, joints, scale }) {
     : root === 'DAL311' ? 'dal0310' : root === 'xsb4202' ? 'xsb4201' : root.toLowerCase()
   if (id === 'uaa0310' && joints[4]?.[0] === 'Lug4' && joints[14]?.[1] === 4) return false
   const oldPod = id === 'uel0301' && joints[17]?.[0] === 'Lug17'
-  const measuredLayout = [productionLayouts,navalLayouts,extractorLayouts,hydroLayout,staticRiderLayouts,powerLayouts].map(rows=>rows.get(id)).find(row=>
+  const measuredLayout = [productionLayouts,navalLayouts,extractorLayouts,hydroLayout,staticRiderLayouts,powerLayouts,structureDamageLayouts,mobileDamageLayouts].map(rows=>rows.get(id)).find(row=>
     row && row[0].length===joints.length &&
     row[0].every((parent,i)=>parent===joints[i][1] && row[1][i]===joints[i][0]))
   const prior = waterParents.get(id)
