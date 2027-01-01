@@ -106,7 +106,78 @@ end
 `+tail
 }
 
-function observer(approach){
+export const turnCap=380
+
+export function releaseTurn(probe,delay){
+  const instruments=probe?observer(false,true):''
+  return top+`    local brain=GetArmyBrain(1)
+    brain:GiveStorage('MASS',30000)
+    brain:GiveStorage('ENERGY',3000000)
+    brain:GiveResource('MASS',30000)
+    brain:GiveResource('ENERGY',3000000)
+    local plane=CreateUnit('ura0104',1,274,45.890625,170,0,0,0,1,'Air')
+    local rider=CreateUnit('xsl0301',1,274,36.90625,174,0,0,0,1,'Land')
+    plane:SetFireState('1')
+    rider:SetFireState('1')
+    local id=rider:GetEntityId()
+    mark('spawn',plane:GetEntityId(),plane:GetUnitId(),274,45.890625,170)
+    mark('spawn',id,rider:GetUnitId(),274,36.90625,174)
+    local detached
+    local active=true${instruments}
+    plane:AddOnTransportAttachCallback(function(owner,seat,unit)
+        mark('attach',unit:GetEntityId(),seat)${probe?"\n        sample('attach')":''}
+    end)
+    plane:AddOnTransportDetachCallback(function(owner,seat,unit)
+        if unit==rider and not detached then detached=GetGameTick() end
+        mark('detach',unit:GetEntityId(),seat)${probe?"\n        sample('detach')":''}
+    end)
+    local function move(kind,x,z)
+        local y=GetTerrainHeight(x,z)
+        mark(kind,id,x,y,z)
+        IssueMove({rider},{x,y,z})
+    end
+    while GetGameTick()<379 do
+        local tick=GetGameTick()${probe?"\n        sample('tick')":''}
+        if tick==10 then
+            mark('load',id,plane:GetEntityId())
+            IssueTransportLoad({rider},plane)
+        elseif tick==200 then
+            mark('unload',table.getn(plane:GetCargo()),322,36.9140625,186)
+            IssueTransportUnload({plane},{322,36.9140625,186})
+        elseif detached and tick==detached+1 then
+            move('move',334,198)
+        elseif detached and tick==detached+${delay} then
+            IssueClearCommands({rider})
+            move('redirect',310,198)
+        elseif detached and tick==detached+80 then
+            mark('halt',id)
+            IssueClearCommands({rider})
+            IssueStop({rider})
+        end
+        if tick==377 then
+            mark('cargo',table.getn(plane:GetCargo()))
+            local x,y,z=rider:GetPositionXYZ()
+            mark('settle',id,x,y,z,rider:IsUnitState('Moving'))
+        end
+        WaitTicks(1)
+    end
+    active=false
+    mark('end')
+end
+`+tail
+}
+
+const contactRandom=`    local random=_G.Random
+    if random then
+        _G.Random=function(...)
+            local value=random(unpack(arg))
+            if active and watch then mark('draw',n,arg[1] or '-',arg[2] or '-',value) end
+            return value
+        end
+    end
+`
+
+function observer(approach,turn=false){
   const entity=approach?'rider:GetEntityId(),':''
   const splat=`    local splat=_G.CreateSplatOnBone
     _G.CreateSplatOnBone=function(self,offset,angle,key,sx,sz,level,life,army,...)
@@ -128,13 +199,14 @@ function observer(approach){
         local a,b,c,e=clock(rider.TransAnimation)
         mark('pose',n,stage,rider:GetEntityId(),x,y,z,q[4],q[1],q[2],q[3],rider:GetCurrentLayer(),rider:IsUnitState('Moving'),table.getn(plane:GetCargo()))
         mark('clock',n,t,d,f,r,a,b,c,e)
-        for _,slot in ipairs({0,1,3,4,12,13,16,20,23}) do
+        for _,slot in ipairs({${turn?'0,1,3,4,8,9,10,11':'0,1,3,4,12,13,16,20,23'}}) do
             local px,py,pz=rider:GetPositionXYZ(slot)
             local dx,dy,dz=rider:GetBoneDirection(slot)
-            mark('point',n,slot,px,py,pz,dx,dy,dz)
+            mark('point',n,slot,px,py,pz,dx,dy,dz)${turn?`
+            if slot==10 or slot==11 then mark('floor',n,slot,GetTerrainHeight(px,pz)) end`:''}
         end
     end
-${approach?'':'    local watch=false\n'}    local collide=rider.OnAnimCollision
+${approach?'':'    local watch=false\n'}${turn?contactRandom:''}    local collide=rider.OnAnimCollision
     rider.OnAnimCollision=function(self,bone,x,y,z,...)
         if active then
             sample('contact')

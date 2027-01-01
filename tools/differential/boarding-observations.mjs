@@ -2,9 +2,12 @@ import assert from 'node:assert/strict'
 import { sha256 } from '../files.mjs'
 import { rotate } from '../../spec/v2/evaluate.mjs'
 import { table } from './tables.mjs'
+import { watches } from './walk.mjs'
 import { boardingContact } from './boarding-contact.mjs'
 
 export const boardingFields={
+  redirect:'rider x y z',halt:'rider',settle:'rider x y z moving',
+  floor:'serial slot terrainY',draw:'serial first second value',
   spawn:'entity id x y z',load:'rider carrier',unload:'cargo x y z',move:'rider x y z',
   attach:'rider seat',detach:'rider seat',cargo:'cargo',beam:'carrier slot',motion:'new old',
   'approach-load':'rider second carrier','approach-attach':'rider carrier seat',
@@ -15,14 +18,72 @@ export const boardingFields={
   collision:'serial selector localX localY localZ',read:'serial selector x y z',
   tread:'serial offsetX offsetY offsetZ angle sizeX sizeZ level life army',end:''
 }
-export const boardingProbes=['beam','motion','pose','clock','point','collision','read','tread']
+export const boardingProbes=['floor','draw','beam','motion','pose','clock','point','collision','read','tread']
 const read=name=>table(new URL('../../spec/reference/fixtures/T612/'+name+'.tsv',import.meta.url))
 const slots=[0,1,3,4,12,13,16,20,23]
-const feetSlots={Left_Footprint:20,Right_Footprint:23}
-const calls=['collision','read','tread']
-const samples=['pose','clock','point',...calls]
+const footprints={Left_Footprint:20,Right_Footprint:23}
+const calls=['collision','read','tread','draw']
+const samples=['pose','clock','point','floor',...calls]
+
+const boots={Left_Foot:10,Right_Foot:11}
+const turnSlots=[0,1,3,4,8,9,10,11]
+
+function admitTurn(job,rows){
+  const {cap,carrier,rider,digest,...options}=job
+  const {script,plan}=boardingContact(options)
+  assert.deepEqual(job,{...plan,digest:sha256(script)})
+  const controls=name=>table(new URL('../../spec/v2/attachments/'+name+'.tsv',import.meta.url))
+  const paths=new Map()
+  for(const p of controls('controls').filter(r=>r.key===rider&&turnSlots.includes(+r.slot))){
+    const chain=+p.parent<0?[]:paths.get(+p.parent).chain
+    paths.set(+p.slot,{slot:+p.slot,selector:p.selector,chain:[...chain,+p.slot]})
+  }
+  assert.deepEqual([...paths.keys()],turnSlots)
+  assert.deepEqual(watches(rider).map(({name,slot})=>[name,slot]),Object.entries(boots))
+  for(const [selector,slot]of Object.entries(boots))assert.equal(paths.get(slot).selector,selector)
+  const clips=new Map(controls('actions').filter(r=>r.id===rider).map(r=>[Buffer.from(r.secondsBits,'hex').readFloatBE(),r]))
+  assert.deepEqual([...clips.values()].map(r=>+r.group),[424,425,426])
+  const single=stage=>{
+    const matches=rows.filter(r=>r.marker.split('|')[0]===stage)
+    assert.equal(matches.length,1,stage)
+    const [{tick,marker}]=matches
+    return [+tick,...marker.split('|').slice(1)]
+  }
+  const [d,id,seat]=single('detach')
+  const [load,unit,plane]=single('load')
+  assert.equal(load,10)
+  assert.equal(unit,id)
+  const units=rows.filter(r=>r.marker.startsWith('spawn|'))
+  assert.deepEqual(units.map(r=>[+r.tick,r.marker]),[
+    [5,'spawn|'+plane+'|ura0104|274|45.890625|170'],
+    [5,'spawn|'+id+'|xsl0301|274|36.90625|174']
+  ])
+  const [a,p,b]=single('attach')
+  assert(d>200&&a>10&&a<200&&p===id&&b===seat)
+  assert.deepEqual(single('unload'),[200,'1','322','36.9140625','186'])
+  for(const [stage,delay,x]of [['move',1,'334'],['redirect',job.turn,'310']]){
+    const [tick,unit,px,y,z]=single(stage)
+    assert.deepEqual([tick,unit,px,z],[d+delay,id,x,'198'])
+    assert(y.length&&Number.isFinite(+y))
+  }
+  assert.deepEqual(single('halt'),[d+80,id])
+  assert.deepEqual(single('cargo'),[377,'0'])
+  assert.deepEqual(single('settle').slice(0,2),[377,id])
+  assert.deepEqual(single('end'),[cap-1])
+  const ticks=rows.filter(r=>r.marker.startsWith('pose|')&&r.marker.split('|')[2]==='tick')
+  assert.deepEqual(ticks.map(r=>+r.tick),job.probe?Array.from({length:cap-6},(_,i)=>i+5):[])
+  const group=Map.groupBy(rows,r=>r.marker.split('|',1)[0])
+  const poses=group.get('pose')??[]
+  const stage=kind=>poses.filter(t=>t.marker.split('|')[2]===kind)
+  assert.equal(poses.length,ticks.length+(job.probe?2:0)+stage('contact').length)
+  for(const [name,n]of [['attach',a],['detach',d]])assert.deepEqual(stage(name).map(t=>+t.tick),job.probe?[n]:[])
+  for(const [name,n]of [['clock',1],['point',8],['floor',2]])assert.equal(group.get(name)?.length??0,poses.length*n)
+  assert.equal(group.get('collision')?.length??0,stage('contact').length)
+  return {paths,clips,feetSlots:boots}
+}
 
 function admit(job,rows){
+  if(job.turn)return admitTurn(job,rows)
   const {digest,cap,rider,carrier,...options}=job
   const {plan,script}=boardingContact(options)
   const r=read(job.approach?'approach-reference':'reference').find(r=>r.id===job.id)
@@ -37,7 +98,7 @@ function admit(job,rows){
   }
   assert.deepEqual([...paths.keys()],slots)
   const clips=new Map(read('pins').map(r=>[Buffer.from(r.duration,'hex').readFloatBE(),r]))
-  return {paths,clips}
+  return {paths,clips,feetSlots:footprints}
 }
 
 function clock(values,clips){
@@ -60,7 +121,7 @@ function localFoot(point,body){
 
 // The detector uses the committed body. In transit, a script poll already
 // exposes the next body alongside the previous step's evaluated rig.
-function watchOverlap(sample,polls){
+function watchOverlap(sample,polls,feetSlots){
   const {rider,tick,feet}=sample
   const previous=polls.get(rider+'/'+(tick-1)),earlier=polls.get(rider+'/'+(tick-2))
   if(!previous||!earlier)return
@@ -79,7 +140,7 @@ function watchOverlap(sample,polls){
 
 // Polls, callback samples and the calls made inside a callback have different
 // consumers. An extra contact renumbers subsequent samples, even on other lanes.
-function trace(job,rows,{paths,clips}){
+function trace(job,rows,{paths,clips,feetSlots}){
   const owners=new Map(),planes=new Map(),beams=new Map(),sequence=[],index=new Map(),seen=new Map()
   const polls=new Map(),controllers=new Map()
   const totals={samples:0,contacts:{},localExact:0,reads:0,worldExact:0,treads:0,
@@ -140,12 +201,20 @@ function trace(job,rows,{paths,clips}){
         controllers.set(entity,current.order)
         const key=current.order.join('+')||'rest'
         totals.orders[key]=(totals.orders[key]??0)+1
-        if(call==='tick'&&walk&&transport?.time>0&&!transport.held)totals.overlap.push(current)
+        // T717's final release key still contributes while the walk advances.
+        if(call==='tick'&&walk&&transport?.time>0&&(job.turn||!transport.held))totals.overlap.push(current)
       }
       if(stage==='point'){
         binding=paths.get(+b)
         assert(binding,'unknown foot path')
-        if(+b===20||+b===23)current.feet[b]=args.slice(2)
+        if(Object.values(feetSlots).includes(+b))current.feet[b]=args.slice(2)
+      }
+      if(stage==='floor') {
+        assert(job.turn&&current.feet[b]&&c.length&&Number.isFinite(+c))
+        assert(current.terrain?.[b]===undefined)
+        binding=paths.get(+b)
+        current.terrain??={}
+        current.terrain[b]=+c
       }
       if(calls.includes(stage)){
         assert.equal(call,'contact')
@@ -159,7 +228,7 @@ function trace(job,rows,{paths,clips}){
           }
           totals.contacts[current.layer]=(totals.contacts[current.layer]??0)+1
         }
-        const selector=stage==='tread'?current.selector:b
+        const selector=stage==='tread'||stage==='draw'?current.selector:b
         binding=paths.get(feetSlots[selector])??{selector}
         if(stage==='read'){
           binding={...binding,read:++current.reads}
@@ -173,7 +242,7 @@ function trace(job,rows,{paths,clips}){
         }
       }
     }
-    const base=[tick,entity,stage,call,stage==='point'?binding.slot:''].join('/')
+    const base=[tick,entity,stage,call,stage==='point'||stage==='floor'?binding.slot:''].join('/')
     const n=seen.get(base)??0
     seen.set(base,n+1)
     const key=base+'/'+n
@@ -181,7 +250,7 @@ function trace(job,rows,{paths,clips}){
     index.set(key,observation)
     sequence.push(observation)
   }
-  for(const sample of totals.overlap)watchOverlap(sample,polls)
+  for(const sample of totals.overlap)watchOverlap(sample,polls,feetSlots)
   return {owners,sequence,index,totals}
 }
 
@@ -240,6 +309,8 @@ export function activateBoarding(job,events,add){
     ['collision','collision','OnAnimCollision owner-local foot coordinates'],
     ['read','attachment','GetPosition inside foot callback'],
     ['tread','effect','CreateSplatOnBone arguments at foot callback'],
+    ['draw','random','Lua Random inside foot callback'],
+    ['floor','terrain','sampled terrain height below each foot'],
     ['clock','animation','walk and transport clock samples']
   ]){
     const counts=events.alignedStages[stage]

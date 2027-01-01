@@ -10,7 +10,7 @@ import { recheck } from '../package.mjs'
 import { withStableKit } from './stable-kit.mjs'
 import { readReplay } from '../replay.mjs'
 import { readReplayResults } from '../replay/outcomes.mjs'
-import { actorLab, matchSeed, syrtisLab, syrtisMounts, syrtisStem } from './actor-lab.mjs'
+import { actorLab, matchSeed, syrtisKind, syrtisLab, syrtisMounts, syrtisStem } from './actor-lab.mjs'
 import { generate, lines, table } from './cases.mjs'
 import { report } from './report.mjs'
 import { checkFaultPair, checkFaultSource, checkFaultLog } from './fault-replay.mjs'
@@ -24,7 +24,7 @@ const mountsDigest = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03e
 function inputs(job){
   const repo=resolve(fixtures,'../../..')
   if(job.field==='syrtis'){
-    assert.equal(job.kind,/^releasebuild-(?:691-(?:early|late)|694-d[357]|699-d[13])-[ap]$/.test(job.id)?'releaseBuild':/^incoming-(?:66[3458]|67[029]|685)-/.test(job.id)?'incoming':job.id.startsWith('split-661-')?'split':job.id.startsWith('flare-659-')?'flare':job.id.startsWith('preset-656-')?'preset':job.id.startsWith('vision-655-')?'vision':/^turn-701-[ap]$/.test(job.id)?'shoreTurn':job.id.startsWith('rear-642-')?'rear':/^sink-(648|650)-/.test(job.id)?'shoreDeath':'storm')
+    assert.equal(job.kind,syrtisKind(job.id))
     return {...syrtisLab(repo,process.env.FAF_GAME_SYRTIS_FIELD,job.id),stem:syrtisStem,digest:syrtisMounts}
   }
   return {...actorLab(repo,job.field,job.id),stem:'mount/maps/actor_lab.v0001/actor_lab',digest:mountsDigest}

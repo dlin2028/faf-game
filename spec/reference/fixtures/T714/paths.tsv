@@ -1,0 +1,5 @@
+unit	branch	index	label	category	bound	rack	ordinal	selector	path	calls	births	air
+xsl0101	visible	1	LaserTurret	Direct Fire	true	1	1	Turret_Muzzle	0/1/4/8	54	54	0
+xsl0101	hide	1	LaserTurret	Direct Fire	true	1	1	Turret_Muzzle	0/1/4/8	52	52	0
+xsl0101	reveal	1	LaserTurret	Direct Fire	true	1	1	Turret_Muzzle	0/1/4/8	54	54	0
+xsl0101	move	1	LaserTurret	Direct Fire	true	1	1	Turret_Muzzle	0/1/4/8	51	51	0

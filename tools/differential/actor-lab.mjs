@@ -175,9 +175,30 @@ export const syrtisPins={
   [syrtisStem+'_save.lua']:'d4eaefa43435cde6754d5d9fc6c84aef196d835f5fb5b5c8b2dfdc20c8e14eda',
 }
 
+const syrtisDiagnostics=[
+  ['storm',/^storm-(?:637|638-9828)$/],
+  ['rear',/^rear-642$/],
+  ['shoreTurn',/^turn-701$/],
+  ['boardingContact',/^foot-717-(?:early|late)$/],
+  ['shoreDeath',/^sink-(?:648-(?:early|late)(?:-9828)?|650-late-9823)$/],
+  ['vision',/^vision-655$/],
+  ['releaseBuild',/^releasebuild-(?:691-(?:early|late)|694-d[357]|699-d[13])$/],
+  ['incoming',/^incoming-(?:(?:66[3458]-(?:xsl|uel)|670-(?:ual|url))0001-(?:early|late)|679-uel0301-laser|685-url0301-(?:laser|held)|672-(?:ual0001-laser|url0001-(?:laser|258|259)))$/],
+  ['split',/^split-661-(?:open|beam|round)$/],
+  ['flare',/^flare-659-(?:uab|xsb|ueb)2108-(?:open|defense)$/],
+  ['preset',/^preset-656-(?:ual|uel|url|xsl)0301(?:-[a-z0-9]+)?$/]
+]
+
+export function syrtisKind(id){
+  const pair=/^([a-z0-9-]+)-[ap]$/.exec(id)
+  const match=pair&&syrtisDiagnostics.find(([,test])=>test.test(pair[1]))
+  assert(match,'Unknown Syrtis diagnostic')
+  return match[0]
+}
+
 export function syrtisLab(repo,folder,id){
   assert(folder,'Specify the generated Syrtis Plateau map directory')
-  assert(/^(?:storm-(?:637|638-9828)|rear-642|turn-701|sink-648-(?:early|late)(?:-9828)?|sink-650-late-9823|vision-655|releasebuild-(?:691-(?:early|late)|694-d[357]|699-d[13])|incoming-(?:(?:66[3458]-(?:xsl|uel)|670-(?:ual|url))0001-(?:early|late)|679-uel0301-laser|685-url0301-(?:laser|held)|672-(?:ual0001-laser|url0001-(?:laser|258|259)))|split-661-(?:open|beam|round)|flare-659-(?:uab|xsb|ueb)2108-(?:open|defense)|preset-656-(?:ual|uel|url|xsl)0301(?:-[a-z0-9]+)?)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
+  syrtisKind(id)
   const seed=matchSeed(id)
   const files={...syrtisPins}
   if(seed===9823)files['match.lua']='cc71057f48312252b23f8cb02eba71978c5cfd708ad24522c0eaa5446dfd6379'

@@ -1,0 +1,39 @@
+unit	heading	index	label	category	bound	rack	ordinal	selector	path	calls	births	air
+uas0102	90	1	MainGun	Anti Air	true	1	1	Turret_Muzzle01	0/1/2/5	27	27	27
+uas0303	90	1	AntiAirMissiles01	Anti Air	true	1	1	Muzzle_Right	0/1/3/15	1	1	1
+uas0303	90	2	AntiAirMissiles01	Anti Air	true	1	1	Muzzle_Left	0/2/4/16	2	2	2
+uas0303	90	3	AntiMissile	Defense	true	1	1	Projectile	0/13	0	0	0
+urs0303	90	1	AAGun01	Anti Air	true	1	1	Front_Right_AA_Muzzle_01	0/5/9/33	0	0	0
+urs0303	90	1	AAGun01	Anti Air	true	2	1	Front_Right_AA_Muzzle_02	0/5/9/34	0	0	0
+urs0303	90	1	AAGun01	Anti Air	true	3	1	Front_Right_AA_Muzzle_03	0/5/9/35	0	0	0
+urs0303	90	1	AAGun01	Anti Air	true	4	1	Front_Right_AA_Muzzle_04	0/5/9/36	0	0	0
+urs0303	90	2	AAGun02	Anti Air	true	1	1	Back_Right_AA_Muzzle_01	0/4/8/29	0	0	0
+urs0303	90	2	AAGun02	Anti Air	true	2	1	Back_Right_AA_Muzzle_02	0/4/8/30	0	0	0
+urs0303	90	2	AAGun02	Anti Air	true	3	1	Back_Right_AA_Muzzle_03	0/4/8/31	0	0	0
+urs0303	90	2	AAGun02	Anti Air	true	4	1	Back_Right_AA_Muzzle_04	0/4/8/32	0	0	0
+urs0303	90	3	AAGun03	Anti Air	true	1	1	Back_Left_AA_Muzzle_01	0/3/7/25	1	1	1
+urs0303	90	3	AAGun03	Anti Air	true	2	1	Back_Left_AA_Muzzle_02	0/3/7/26	1	1	1
+urs0303	90	3	AAGun03	Anti Air	true	3	1	Back_Left_AA_Muzzle_03	0/3/7/27	1	1	1
+urs0303	90	3	AAGun03	Anti Air	true	4	1	Back_Left_AA_Muzzle_04	0/3/7/28	1	1	1
+urs0303	90	4	AAGun04	Anti Air	true	1	1	Front_Left_AA_Muzzle_01	0/2/6/21	1	1	1
+urs0303	90	4	AAGun04	Anti Air	true	2	1	Front_Left_AA_Muzzle_02	0/2/6/24	1	1	1
+urs0303	90	4	AAGun04	Anti Air	true	3	1	Front_Left_AA_Muzzle_03	0/2/6/22	1	1	1
+urs0303	90	4	AAGun04	Anti Air	true	4	1	Front_Left_AA_Muzzle_04	0/2/6/23	1	1	1
+urs0303	90	5	RedirectMissile	Defense	true	1	1	Zapper_Muzzle	0/1/20	0	0	0
+urs0303	-90	1	AAGun01	Anti Air	true	1	1	Front_Right_AA_Muzzle_01	0/5/9/33	1	1	1
+urs0303	-90	1	AAGun01	Anti Air	true	2	1	Front_Right_AA_Muzzle_02	0/5/9/34	1	1	1
+urs0303	-90	1	AAGun01	Anti Air	true	3	1	Front_Right_AA_Muzzle_03	0/5/9/35	1	1	1
+urs0303	-90	1	AAGun01	Anti Air	true	4	1	Front_Right_AA_Muzzle_04	0/5/9/36	1	1	1
+urs0303	-90	2	AAGun02	Anti Air	true	1	1	Back_Right_AA_Muzzle_01	0/4/8/29	1	1	1
+urs0303	-90	2	AAGun02	Anti Air	true	2	1	Back_Right_AA_Muzzle_02	0/4/8/30	1	1	1
+urs0303	-90	2	AAGun02	Anti Air	true	3	1	Back_Right_AA_Muzzle_03	0/4/8/31	1	1	1
+urs0303	-90	2	AAGun02	Anti Air	true	4	1	Back_Right_AA_Muzzle_04	0/4/8/32	1	1	1
+urs0303	-90	3	AAGun03	Anti Air	true	1	1	Back_Left_AA_Muzzle_01	0/3/7/25	1	1	1
+urs0303	-90	3	AAGun03	Anti Air	true	2	1	Back_Left_AA_Muzzle_02	0/3/7/26	0	0	0
+urs0303	-90	3	AAGun03	Anti Air	true	3	1	Back_Left_AA_Muzzle_03	0/3/7/27	0	0	0
+urs0303	-90	3	AAGun03	Anti Air	true	4	1	Back_Left_AA_Muzzle_04	0/3/7/28	0	0	0
+urs0303	-90	4	AAGun04	Anti Air	true	1	1	Front_Left_AA_Muzzle_01	0/2/6/21	1	1	1
+urs0303	-90	4	AAGun04	Anti Air	true	2	1	Front_Left_AA_Muzzle_02	0/2/6/24	0	0	0
+urs0303	-90	4	AAGun04	Anti Air	true	3	1	Front_Left_AA_Muzzle_03	0/2/6/22	0	0	0
+urs0303	-90	4	AAGun04	Anti Air	true	4	1	Front_Left_AA_Muzzle_04	0/2/6/23	0	0	0
+urs0303	-90	5	RedirectMissile	Defense	true	1	1	Zapper_Muzzle	0/1/20	0	0	0

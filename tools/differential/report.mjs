@@ -198,8 +198,15 @@ export function activation(row,neutral=false) {
       for (const slot of job.route) add(job.rider,'attachment','point','slot '+slot,events.points[job.rider+'/'+slot])
     }
   } else if (job.kind==='fire') {
-    if(job.strike&&job.probe&&!neutral)return items
+    if((job.strike||job.cloak||job.precision)&&job.probe&&!neutral)return items
     for (const a of events.fire) {
+      if(a.stance&&job.precision!=='normal')
+        add(a.id,'special','stance','sniper setting after '+job.precision,a.events.stance)
+      if(job.cloak&&job.probe){
+        add(a.id,'intel','sight','cloak, stealth, vision and radar after '+job.cloak,a.events.sight)
+        if(a.gates.some(g=>!g.enabled)||a.events.gate?.different)
+          add(a.id,'special','gate','observed weapon enable requests after '+job.cloak,a.events.gate)
+      }
       if(job.nanite==='issue') {
         const installed=a.upgrades.find(r=>r.tick===job.start-1)?.installed
         const status=a.events.upgrade
@@ -230,6 +237,7 @@ export function activation(row,neutral=false) {
           add(a.id,'weapons','launch',scope+' call',s.events.launch ?? null)
           add(a.id,'attachment','muzzle',scope+' sampled XYZ',linked(s.events.muzzle))
           add(a.id,'weapons','birth',scope+' projectile',linked(s.events.birth))
+          if(job.precision) add(a.id,'weapons','ammo',scope+' projectile type',linked(s.events.ammo))
         }
       }
     }
@@ -408,7 +416,7 @@ export function report(batch) {
       if (clean.job.kind==='shoreTurn') {
         pair.sameLiveBehavior &&= clean.decals.digest===probe.decals.digest
       }
-      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire','waterEntry','undersea','afloat','orbital','creationEffects','storm','rear','shoreTurn','shoreDeath','dart','launcherBands','vision','preset','flare','split','incoming','releaseBuild'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.entry||probe.job.strike||probe.job.cloak||probe.job.precision||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire','waterEntry','undersea','afloat','orbital','creationEffects','storm','rear','shoreTurn','shoreDeath','dart','launcherBands','vision','preset','flare','split','incoming','releaseBuild'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live

@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict'
 import { strikeFields, strikeReader } from './strike-observations.mjs'
+import { switchTick, sniper } from './long-range.mjs'
+import { scoutReader } from './scout.mjs'
 import { runtimeMounts } from './fire.mjs'
 
 export const fireFields={
   ...strikeFields,
+  switch:'entity enabled',stance:'entity bit',ammo:'serial blueprint',
+  scout:'entity action',gate:'entity index enabled',sight:'entity bit cloak stealth vision radar moving attacking',
   spawn:'entity id army x y z w qx qy qz fire health',
   health:'entity target health dead gone',
   handoff:'source entity id owner x y z layer health','weapon-layer':'serial entity layer',
@@ -18,7 +22,7 @@ export const fireFields={
   missing:'entity phase serial slot',
   birth:'serial projectile x y z w qx qy qz vx vy vz','no-shot':'serial'
 }
-export const fireProbes=Object.keys(fireFields).filter(k=>!['spawn','handoff','health','cross','return','fund','task','upgrade','attack','automatic','layer'].includes(k))
+export const fireProbes=Object.keys(fireFields).filter(k=>!['spawn','handoff','health','cross','return','fund','task','upgrade','attack','automatic','layer','scout','switch'].includes(k))
 const finite=values=>assert(values.every(v=>v.trim() && Number.isFinite(+v)),'nonfinite fire sample')
 const integer=v=>assert.match(v,/^\d+$/)
 const bool=v=>assert(['true','false'].includes(v))
@@ -244,6 +248,13 @@ export function inspectFire(job,rows) {
       shot.birth=birth
       count('births')
       observe({...info,projectile},sequence,stage('birth'))
+      if(job.precision) {
+        const [blueprint]=take(t,'ammo',serial)
+        assert.match(blueprint,/^[a-z0-9_./-]+$/i)
+        assert.notEqual(blueprint,'-','empty projectile identity')
+        shot.blueprint=blueprint
+        observe({...info,projectile},sequence,stage('ammo'))
+      }
     } else {
       take(t,'no-shot',serial)
       count('noShots')
@@ -251,10 +262,12 @@ export function inspectFire(job,rows) {
     }
     pose(t,a,'after',shot)
   }
+  const scout=job.cloak&&scoutReader(job,fire[0],{take,observe,group,bool,finite})
   function launches(t) {
     while(rows[i]?.tick===String(t)){
       const stage=rows[i].marker.split('|',1)[0]
       if(stage==='launch')launch(t)
+      else if(scout&&stage==='gate')scout.gate(t)
       else if(strike&&stage==='release')strike.release(t)
       else if(strike&&stage==='closed')strike.close(t)
       else break
@@ -267,6 +280,9 @@ export function inspectFire(job,rows) {
   }
   for(let t=setup;t<cap-1;t++) {
     launches(t)
+    if(job.precision&&t===switchTick(job.precision))take(t,'switch',fire[0].entity,true)
+    scout?.order(t)
+    if(scout)launches(t)
     if(job.nanite) {
       const a=fire[0]
       if(t===20) take(t,'task',a.entity,job.nanite,'NaniteMissileSystem')
@@ -283,12 +299,23 @@ export function inspectFire(job,rows) {
       const {entity,hp}=spawn(t,job.enemy,2,x+dx,z+dz,0,1)
       a.target=entity
       a.initialHealth=hp
-      if(job.coastal||job.strike?.water)take(t,'layer',entity,'Water')
+      if(job.coastal||job.strike?.water)take(t,'layer',entity,job.air?'Air':'Water')
       if(job.air) take(t,'cross',entity,x-dx,25,z+dz)
     }
     if(t===job.ground?.order){
       if(job.entry)fire[0].handoff.orderLayer=sea(take(t,'layer',fire[0].entity)[0])
       take(t,job.strike?.auto?'automatic':'attack',fire[0].entity,fire[0].target)
+    }
+    if(scout) {
+      launches(t)
+      scout.sample(t)
+    }
+    if(probe&&sniper(job.precision)){
+      const a=fire[0]
+      const [value]=take(t,'stance',a.entity)
+      bool(value)
+      ;(a.stance??=[]).push({tick:t,sniper:value==='true'})
+      observe({entity:a.entity,input:{mode:job.precision}},group(a.events,'stance'))
     }
     const check=job.health.includes(t)
     for(const a of fire) {

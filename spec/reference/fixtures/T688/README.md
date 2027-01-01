@@ -54,6 +54,14 @@ command bytes and the [two report positions](checks.tsv) for each
 beat. Playback approval remains separate. Every pair carried a
 complete sequence at beats 0 through 400 in steps of 50.
 
+Check both playback directions as an unordered list with multiplicity.
+For M02 and M05 each desktop must play the other seat’s recording
+exactly once. M01, M03 and M04 have no such playbacks. For each of
+the five attempts, require both writers on each headless profile
+(`original` and `player`). Reject a duplicated direction, a missing
+combination or an unknown profile even when the file hashes and
+score checks pass.
+
 ## What was observed
 
 All five trials completed. Both peers recorded identical command

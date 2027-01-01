@@ -55,6 +55,26 @@ test('T688 pins the changed Player and keeps the original inputs, field and cont
   assert.equal(inputs.filter(r => r.status === 'match').length, 49)
 })
 
+function checkPlayback(id, plays, readers) {
+  const exchange = ['m02', 'm05'].includes(id)
+  assert.deepEqual(plays.map(p => [p.writer, p.reader]).sort(), exchange
+    ? [['guest', 'host'], ['host', 'guest']] : [])
+  assert.deepEqual(readers.map(r => [r.profile, r.writer]).sort(), [
+    ['original', 'guest'], ['original', 'host'], ['player', 'guest'], ['player', 'host']
+  ])
+}
+
+test('T688 rejects duplicated playback directions and unknown reader profiles', () => {
+  for (const id of ['m02', 'm05']) {
+    const plays = select('opposite', id)
+    const readers = select('readers', id)
+    checkPlayback(id, plays.toReversed(), readers.toReversed())
+    for (const p of plays) assert.throws(() => checkPlayback(id, [p, p], readers), assert.AssertionError)
+    const unknown = [{ ...readers[0], profile: 'unverified' }, ...readers.slice(1)]
+    assert.throws(() => checkPlayback(id, plays, unknown), assert.AssertionError)
+  }
+})
+
 test('T688 retains both writers, all scheduled reports and the directional scope of every attempt', () => {
   assert.deepEqual(trials.map(t => t.id), ['m01', 'm02', 'm03', 'm04', 'm05'])
   let states = 0
@@ -83,8 +103,7 @@ test('T688 retains both writers, all scheduled reports and the directional scope
       assert.match(r.digest, /^[0-9a-f]{32}$/)
       for (const pos of [+r.host, +r.guest]) assert(pos >= +r.beat && pos - +r.beat < 128 && pos < +t.advances)
     }
-    assert.equal(readers.length, 4)
-    assert.equal(new Set(readers.map(r => r.profile + '/' + r.writer)).size, 4)
+    checkPlayback(t.id, plays, readers)
     for (const r of readers) {
       assert.equal(r.pre, recordings.find(w => w.writer === r.writer).sha256)
       assert.equal(r.post, r.pre)
@@ -96,9 +115,7 @@ test('T688 retains both writers, all scheduled reports and the directional scope
     for (const k of ['reader', 'state', 'reports', 'sync', 'lanes', 'registry', 'trace']) {
       assert.equal(new Set(readers.map(r => r[k])).size, 1)
     }
-    assert.equal(plays.length, ['m02','m05'].includes(t.id) ? 2 : 0)
     for (const p of plays) {
-      assert.notEqual(p.writer, p.reader)
       assert.equal(p.source, recordings.find(r => r.writer === p.writer).sha256)
       assert.equal(p.executable, recordings.find(r => r.writer === p.reader).executable)
       assert(p.score === 'true' && p.endEvents === '2' && p.errors === '0' && p.desync === '0')

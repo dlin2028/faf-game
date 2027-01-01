@@ -1,0 +1,12 @@
+unit	slot	parent	selector	scale	scaled_XYZ_WXYZ	channels
+uab0101	0	-1	-	3e8ccccd	00000000 00000000 00000000 3f800000 33da827a 00000000 00000000	39:rest,40:rest
+uab0101	10	0	-	3e8ccccd	00000000 3ed6324f b39775b6 3f800000 2ab80000 00000000 00000000	39:constant,40:constant
+uab0101	18	10	Right_Hardpoint01	3e8ccccd	3fe5c303 bdaf82de bfdc5a1b 3f745a2c b4745a2d 3e98aeb8 b398aeb8	39:constant,40:constant
+uab0101	19	10	Right_Hardpoint02	3e8ccccd	3fdfd6b5 bdcbac85 3fe0394f 3f7f563b b47f563d 3d935165 b2935166	39:constant,40:constant
+uab0101	20	10	Left_Hardpoint01	3e8ccccd	bfe09bf4 bdaf82df bfdf2b01 3f745a2c b4745a2d be98aeb8 3398aeb8	39:constant,40:constant
+uab0101	21	10	Left_Hardpoint02	3e8ccccd	bfe09bed bdcbac97 3fe0394e 3f7f563b b47f563b bd935165 32935165	39:constant,40:constant
+uab0101	31	0	Attachpoint	3e8ccccd	bb453694 3f05a1d5 3eb16893 3f800000 b5e00002 00000000 00000000	39:constant,40:constant
+xsl0101	0	-1	-	3d83126f	00000000 00000000 00000000 3f7fffff 33800000 00000000 00000000	406:rest,407:rest,408:rest,409:rest,410:rest
+xsl0101	1	0	-	3d83126f	00000000 3edb14f7 bd80fb05 3f800000 00000000 00000000 00000000	406:moving,407:moving,408:moving,409:none,410:moving
+xsl0101	4	1	Turret	3d83126f	bdf4510a bb276b03 3dc289ff 3f800000 00000000 00000000 00000000	406:moving,407:moving,408:moving,409:moving,410:moving
+xsl0101	8	4	Turret_Muzzle	3d83126f	baef9688 3c062b44 3e25ec54 3f800000 00000000 00000000 00000000	406:moving,407:moving,408:moving,409:moving,410:moving

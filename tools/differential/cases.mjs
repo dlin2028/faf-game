@@ -24,7 +24,7 @@ import { dock, dockFamilies } from './dock.mjs'
 import { plant, plantFamilies } from './plant.mjs'
 import { mobileBuilder, mobileFamilies } from './mobile-builders.mjs'
 import { landEffects, landCases, activeCases } from './land-effects.mjs'
-import { boardingContact, boardingCases, approachCases } from './boarding-contact.mjs'
+import { boardingContact, boardingCases, approachCases, turnCases } from './boarding-contact.mjs'
 import { ferry, ferryFamilies } from './ferry.mjs'
 import { dive, diveFamilies } from './dive.mjs'
 import { aim, aimFamilies } from './aim.mjs'
@@ -53,6 +53,8 @@ import { airTargets, airUpgrade, airReturn } from './air-targets.mjs'
 import { coastalFamilies } from './coastal.mjs'
 import { strikeFamilies } from './strike.mjs'
 import { groundFamilies } from './ground-targets.mjs'
+import { scoutFamilies } from './scout.mjs'
+import { precisionFamilies } from './long-range.mjs'
 import { fire, fireCases } from './fire.mjs'
 import { indirectFamilies } from './indirect.mjs'
 import { sink, sinkCases } from './sink.mjs'
@@ -134,6 +136,7 @@ generators.landEffects=landEffects
 generators.boardingContact=boardingContact
 families.boardingContact=boardingCases
 families.boardingApproach=approachCases
+families.releaseTurn=turnCases
 families.landEffects=landCases
 families.activeEffects=activeCases
 Object.assign(families,mobileFamilies)
@@ -168,7 +171,7 @@ generators.dive=dive
 generators.aim=aim
 generators.charge=charge
 families.charge=chargeCases
-Object.assign(families,coastalFamilies,strikeFamilies,plantFamilies,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,ferryFamilies,aimFamilies,groundFamilies)
+Object.assign(families,coastalFamilies,strikeFamilies,plantFamilies,engineerFamilies,indirectFamilies,podFamilies,diveFamilies,ferryFamilies,aimFamilies,groundFamilies,scoutFamilies,precisionFamilies)
 
 export function familyCases(name) {
   if (name==='airTargets' || name==='airPilot' || name==='airRest') {

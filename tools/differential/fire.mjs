@@ -3,6 +3,8 @@ import { table } from './tables.mjs'
 import { groundTarget, targetObservation } from './ground-targets.mjs'
 import { coastalPlan, followDeployment } from './coastal.mjs'
 import { strikePlan, rackObserver, flightObserver } from './strike.mjs'
+import { precisionPlan, precisionRoute, selectMode, modeSample, ammoSample, sniper } from './long-range.mjs'
+import { scoutPlan, scoutCommands, observeGate, scoutSample } from './scout.mjs'
 import { indirectSupport } from './indirect.mjs'
 
 const pilot=['uel0106','url0107','ual0106','uel0202','xsl0202','uel0303','url0202','xsb2101']
@@ -54,11 +56,11 @@ export function fireActor(id) {
 
 // T342 seeded cases and their isolated reductions use the runtime inventory.
 // T338 has a frozen script and event schema.
-export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|coast-(?:east|west)-[a-z0-9]+|fleet-(?:east|turn)-[a-z0-9]+|strike-[a-z0-9]+|indirect-[a-z0-9]+|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
+export const runtimeMounts=id=>/^fire-(?:\d+-\d+|one|precision-(?:normal|sniper|change|disrupt|cannon)|cloak-(?:visible|hide|reveal|move)|coast-(?:east|west)-[a-z0-9]+|fleet-(?:east|turn|intercept|reverse)-[a-z0-9]+|strike-[a-z0-9]+|indirect-[a-z0-9]+|air-\d+-\d+|aa-(?:idle|issue)|return-(?:hold|move))-/.test(id)
 
 export function fire(options={},observation) {
   const {id,actors,air=false,nanite,revisit,field='flat',probe=false,start=20,cap=200,health=[start+1,50,100,150,cap-2]}=options
-  const extra=strikePlan(options) ?? coastalPlan(options)
+  const extra=precisionPlan(options) ?? scoutPlan(options) ?? strikePlan(options) ?? coastalPlan(options)
   const ground=extra?.ground??groundTarget(options)
   const water=extra?.coastal || extra?.strike?.water
   assert.equal(field,water?'beach':'flat')
@@ -73,7 +75,7 @@ export function fire(options={},observation) {
     assert.equal(start,23)
     assert.equal(cap,200)
   }
-  assert.equal(air,extra?.seed===707 || !!upgrade || !!repeat || /^fire-air-\d+-\d+-[ap]$/.test(id??''),'invalid air firing request')
+  assert.equal(air,extra?.seed===707 || extra?.seed===711 || !!upgrade || !!repeat || /^fire-air-\d+-\d+-[ap]$/.test(id??''),'invalid air firing request')
   if(upgrade) {
     assert.equal(actors.length,1)
     assert.equal(actors[0].id,'url0301')
@@ -85,11 +87,11 @@ export function fire(options={},observation) {
     Number.isSafeInteger(t) && t>(i?health[i-1]:start) && t<cap-1))
   assert(Array.isArray(actors) && actors.length>0 && actors.length<=8)
   assert.equal(new Set(actors.map(a=>a.id)).size,actors.length,'duplicate fire actor')
-  const support=indirectSupport({id,actors,probe,start,cap,health})
+  const support=extra?.support??indirectSupport({id,actors,probe,start,cap,health})
   const sites=new Set(['24,124','32,32','224,32'])
   const radii=new Map()
   function site(x,z) {
-    assert(x>0 && x<256 && z>0 && (z<144 || water&&z===192),'outside Actor Lab field')
+    assert(x>0 && x<256 && z>0 && (z<144 || water&&(z===192 || air&&z===176)),'outside Actor Lab field')
     const key=[x,z].join(',')
     assert(!sites.has(key),'overlapping fire sites')
     sites.add(key)
@@ -104,6 +106,7 @@ export function fire(options={},observation) {
       site(x-dx,z+dz)
     }
     const resolved=fireActor(id)
+    if(extra?.precision==='cannon')precisionRoute(resolved)
     if(route!==undefined)assert.deepEqual(route,resolved.route)
     if(mounts!==undefined)assert.deepEqual(mounts,resolved.mounts)
     const distance=Math.hypot(dx,dz)
@@ -139,7 +142,7 @@ export function fire(options={},observation) {
   return {plan,script:scenario(plan,runtimeMounts(id),observation)}
 }
 
-function diagnostics(stop,air,ground,strike,entry) {
+function diagnostics(stop,air,ground,strike,entry,cloak,precision) {
   return `
 local calls=0${strike?rackObserver:''}
 local function pose(row,phase,serial)
@@ -159,7 +162,7 @@ local function pose(row,phase,serial)
 end
 local function bind(row,index)
     local u,id=row.actor,row.id
-    local gun=u:GetWeapon(index)${strike?`\n    observeRack(row,index,gun)`:''}
+    local gun=u:GetWeapon(index)${cloak?observeGate:''}${strike?`\n    observeRack(row,index,gun)`:''}
     local create=gun and gun.CreateProjectileForWeapon
     mark('bind',id,index,row.count,create and true or false)
     if not create then return end
@@ -191,7 +194,7 @@ local function bind(row,index)
                 local x,y,z=p:GetPositionXYZ()
                 local q=p:GetOrientation()
                 local i,j,k=p:GetVelocity()
-                mark('birth',n,p:GetEntityId(),x,y,z,q[4],q[1],q[2],q[3],i,j,k)
+                mark('birth',n,p:GetEntityId(),x,y,z,q[4],q[1],q[2],q[3],i,j,k)${precision?ammoSample:''}
             else
                 mark('no-shot',n)
             end
@@ -203,7 +206,7 @@ local function bind(row,index)
 end`
 }
 
-function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit,support,ground,strike,coastal,entry,submerged},runtime,observation) {
+function scenario({actors,probe,cap,start,health,enemy,power,air,nanite,work,revisit,support,ground,strike,coastal,entry,submerged,cloak,precision},runtime,observation) {
   const bindings=runtime?`local live=row.actor:GetWeaponCount()
         mark('runtime',row.id,live)
         for index=1,live do bind(row,index) end
@@ -226,11 +229,14 @@ local function mark(kind,...)
         table.insert(fields,tostring(v))
     end
     LOG(table.concat(fields,'|'))
-end${probe?diagnostics(cap-1,air,ground,strike,entry):observation?.observer??''}
+end${probe?diagnostics(cap-1,air,ground,strike,entry,cloak,precision):observation?.observer??''}
 local function place(key,army,x,z,qy,w,fire)
     ${submerged?`local sub=army==1 and key~='${power}'
     local y=sub and 8 or (army==2 and 12 or 16)
-    local u=CreateUnit(key,army,x,y,z,0,qy,0,w,sub and 'Sub' or (army==2 and 'Water' or 'Land'))`:coastal?`local water=key~='${power}'
+    local u=CreateUnit(key,army,x,y,z,0,qy,0,w,sub and 'Sub' or (army==2 and 'Water' or 'Land'))`:coastal&&air?`local ship=army==1 and key~='${power}'
+    local y=ship and 12 or (army==2 and 25 or 16)
+    local layer=ship and 'Water' or (army==2 and 'Air' or 'Land')
+    local u=CreateUnit(key,army,x,y,z,0,qy,0,w,layer)`:coastal?`local water=key~='${power}'
     local y=water and 12 or 16
     local u=CreateUnit(key,army,x,y,z,0,qy,0,w,water and 'Water' or 'Land')`:strike?`local flying=${air?'': 'army==1 and '}key~='${power}'
     local y=flying and 25 or ${strike.water?'(army==2 and 12 or 16)':'16'}
@@ -263,7 +269,7 @@ ${rows.join('\n')}
     brain:GiveResource('ENERGY',50000)
     mark('fund',rows[1].id,2000,50000)`:''}
     while GetGameTick()<${cap-1} do
-        local t=GetGameTick()${nanite?`
+        local t=GetGameTick()${cloak?scoutCommands(cloak):''}${precision?selectMode(precision):''}${nanite?`
         if t==20 then
             mark('task',rows[1].id,'${nanite}','NaniteMissileSystem')${nanite==='issue'?`
             IssueScript({actor},{TaskName='EnhanceTask',Enhancement='NaniteMissileSystem'})`:''}
@@ -289,7 +295,7 @@ ${rows.join('\n')}
         end
         `:''}local check=${health.map(t=>'t=='+t).join(' or ')}
         for _,row in ipairs(rows) do
-${observation?.sample??''}            if check then
+${observation?.sample??''}${probe&&cloak?scoutSample:''}${probe&&sniper(precision)?modeSample:''}            if check then
                 local u=row.enemy
                 if u:BeenDestroyed() then
                     mark('health',row.id,row.target,'-',true,true)

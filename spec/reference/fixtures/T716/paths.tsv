@@ -1,0 +1,9 @@
+unit	branch	index	label	category	bound	rack	ordinal	selector	path	calls	births	air
+xsl0305	normal	2	MainGun	Direct Fire	true	1	1	Muzzle	0/1/3	9	9	0
+xsl0305	normal	3	SniperGun	Direct Fire	true	1	1	Muzzle	0/1/3	0	0	0
+xsl0305	sniper	2	MainGun	Direct Fire	true	1	1	Muzzle	0/1/3	3	3	0
+xsl0305	sniper	3	SniperGun	Direct Fire	true	1	1	Muzzle	0/1/3	0	0	0
+xsl0305	change	2	MainGun	Direct Fire	true	1	1	Muzzle	0/1/3	3	3	0
+xsl0305	change	3	SniperGun	Direct Fire	true	1	1	Muzzle	0/1/3	0	0	0
+dal0310	disrupt	1	MainGun	Direct Fire	true	1	1	Turret_Barrel_Muzzle	0/1/2/4	16	16	0
+xeb2306	cannon	1	MainGun	Direct Fire	true	1	1	Gun_Muzzle	0/1/2/5	49	49	0

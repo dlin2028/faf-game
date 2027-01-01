@@ -53,7 +53,28 @@ function fleetApproach(turn){
   })
 }
 
+const fresh=new Set(fixture('T684/operations')
+  .filter(r=>r.untested.split(',').includes('weapons')).map(r=>r.id))
+const screens=fixture('T306/capabilities').filter(r=>
+  fresh.has(r.id)&&r.variant==='base'&&r.layer==='Water'&&r.motion==='RULEUMT_Water'&&
+  guns.get(r.id)?.some(w=>w.category==='Anti Air'&&w.hasProjectile==='1'&&
+    w.firingLayers.split(',').includes('Water>Air')))
+  .map(r=>r.id).sort()
+function shipCrossing(id){
+  return [false,true].map(probe=>({
+    id:'fire-fleet-intercept-'+id+'-'+(probe?'p':'a'),
+    kind:'fire',field:'beach',air:true,probe,seed:711,start:8,cap:400,
+    health:[9,20,40,60,80,100,150,200,250,300,350,398],
+    actors:[{id,x:80,z:192,dx:12,dz:-16,heading:90}]
+  }))
+}
+
 export const coastalFamilies={
+  fleetInterceptPilot:screens.slice(0,1).flatMap(shipCrossing),
+  fleetIntercept:screens.slice(1).flatMap(shipCrossing),
+  fleetInterceptReverse:shipCrossing('urs0303').map(t=>({
+    ...t,id:t.id.replace('intercept-','reverse-'),actors:[{...t.actors[0],heading:-90}]
+  })),
   coastal:east.filter(fixed),
   coastalTurn:west.filter(fixed),
   coastalDiscarded:discarded,
@@ -77,8 +98,11 @@ export function coastalPlan(options){
   assert.equal(actors.length,1)
   if(options.ground){
     const {id:key,x,z,dx,dz,heading}=actors[0]
-    assert.deepEqual({id,actors:[{id:key,x,z,dx,dz,heading}],probe,kind,field,start,cap,health},expected)
+    const actual={id,actors:[{id:key,x,z,dx,dz,heading}],probe,kind,field,start,cap,health}
+    if(expected.air)Object.assign(actual,{air:options.air,seed:options.seed})
+    assert.deepEqual(actual,expected)
   }else assert.deepEqual(options,expected)
+  if(expected.air)return {coastal:true,seed:expected.seed,ground:targetRoute('uea0107',10)}
   if(id.startsWith('fire-fleet-')){
     const actor=fleet.find(s=>s.id===actors[0].id)
     const c=Buffer.from(sha256('3840/'+actor.id),'hex')[2]
