@@ -1,0 +1,15 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T633	water-3840-uas0103-p	regressed	54a23443c1c411908afb22c5c72b60ac28519dd20a26d282ec6b5afc39207051	450	views	17	23	6	468	presence
+T633	water-3840-uas0103-p	regressed	54a23443c1c411908afb22c5c72b60ac28519dd20a26d282ec6b5afc39207051	450	entries	46	58	12	468	presence
+T633	cargo-424-url0306-4-a	regressed	d181de99f6acdb895b0a1d171603d43470f7a6f2eeaf2a2d7d01e5dfc4cc8c7e	500	views	20	22	2	521	presence
+T633	cargo-424-url0306-4-a	regressed	d181de99f6acdb895b0a1d171603d43470f7a6f2eeaf2a2d7d01e5dfc4cc8c7e	500	entries	51	55	4	521	presence
+T633	turn463-p	regressed	c53feb6acddd3d3461125bead80cd276eeadab5bab1a0e2408ed3dacc4def6c3	160	views	18	21	3	179	presence
+T633	turn463-p	regressed	c53feb6acddd3d3461125bead80cd276eeadab5bab1a0e2408ed3dacc4def6c3	160	entries	164	188	24	179	presence
+T633	fire-coast-east-urb2205-a	regressed	cf2216674fbea01025e80964384245064b554ff4520b9fe03c1a5b594a2e5450	200	views	21	22	1	222	presence
+T633	fire-coast-east-urb2205-a	regressed	cf2216674fbea01025e80964384245064b554ff4520b9fe03c1a5b594a2e5450	200	entries	235	245	10	222	presence
+T633	water503-395-5-xss0302-a	regressed	538dfd08760940ff97f83fc99b8a21ec59dd06352e20782b66eb927b0576996b	450	views	14	22	8	465	presence
+T633	water503-395-5-xss0302-a	regressed	538dfd08760940ff97f83fc99b8a21ec59dd06352e20782b66eb927b0576996b	450	entries	39	55	16	465	presence
+T633	air-water-507-xea0002-1-p	regressed	63c1bd191d8f7c67a81caff750a5fe5ffd730e237fad63e38a79874bdcd14f70	450	views	24	26	2	475	presence
+T633	air-water-507-xea0002-1-p	regressed	63c1bd191d8f7c67a81caff750a5fe5ffd730e237fad63e38a79874bdcd14f70	450	entries	63	67	4	475	presence
+T633	structure-618-a	regressed	48574827f2d9bd3100551ef1a7d82dac09345d723cea9883a8f55fc828941c38	110	views	14	15	1	125	presence
+T633	structure-618-a	regressed	48574827f2d9bd3100551ef1a7d82dac09345d723cea9883a8f55fc828941c38	110	entries	1300	1392	92	125	presence

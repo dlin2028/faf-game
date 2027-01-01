@@ -25,13 +25,13 @@ installations. All 60 reads reproduce the live states, checks and 540
 timed army outcomes. Keep the [larger rosters](reference/fixtures/T615/readers.json)
 separate from the two earlier recordings with missing reports.
 
-[Sim-124](reproduction/sim-124.md) recovers the satellite deployment
-at beat 43 with and without probes. Both checks at beat 50 agree.
-All [1,934 recordings](reference/fixtures/T633/README.md) agree
-through live playback. The [end audit](reference/fixtures/T633/shutdown.md)
+[Sim-125](reproduction/sim-125.md) corrects three rest frames and two
+XSL0401 destruction actions. All 1,057 unequal observations now agree.
+All [1,940 recordings](reference/fixtures/T639/README.md) agree through
+live playback. The [end audit](reference/fixtures/T639/shutdown.md)
 matches all consumed states, checks, views and entries.
-31 recordings agree strictly. Output after playback differs in
-1,893 runs and ten recordings lack eleven scheduled reports.
+27 recordings agree strictly. Output after playback differs in
+1,903 runs and ten recordings lack eleven scheduled reports.
 Retain the shared XRL0302 activation fault separately.
 The [Atlas AI controls](reference/fixtures/T601/README.md)
 preserve all historical verdicts and source exceptions through sim-120.

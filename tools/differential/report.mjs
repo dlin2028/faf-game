@@ -5,6 +5,7 @@ import { activateAfloat } from './afloat.mjs'
 import { activateUndersea } from './inspect-undersea.mjs'
 import { activateEntry } from './inspect-entry.mjs'
 import assert from 'node:assert/strict'
+import { matchSeed } from './actor-lab.mjs'
 import { cargoSummary } from './cargo-observations.mjs'
 import { activateDock, dockSummary } from './dock-observations.mjs'
 import { readFileSync } from 'node:fs'
@@ -335,8 +336,9 @@ function probeImpact(a,b,job) {
   return { matched:!firstEvent && !first,events:!firstEvent,rows,firstEvent,first }
 }
 
-function family(job) {
+export function family(job) {
   const { id, probe, digest, ...inputs } = job
+  if (job.kind==='storm') inputs.seed=matchSeed(id)
   return sha256(JSON.stringify(inputs))
 }
 

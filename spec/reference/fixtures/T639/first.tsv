@@ -1,0 +1,4 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T636	effects-636-p	prior	5	frame	5	x	1	xsl0402	1	158	46
+T637	storm-637-p	prior	10	joint	160	x	1	xsl0401	0	451	194
+T638	storm-638-9828-p	prior	10	joint	160	x	1	xsl0401	0	448	195

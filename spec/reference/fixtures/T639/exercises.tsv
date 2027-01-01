@@ -1,0 +1,26 @@
+id	unit	mechanic	stage	scope	rows	state
+effects-636-a	ueb4203	damage	hit	four hits per structure	32	matched
+effects-636-a	xsb1104	damage	hit	four hits per structure	32	matched
+effects-636-p	ueb4203	damage	hit	four hits per structure	32	matched
+effects-636-p	ueb4203	attachment	point	requested damage paths	62	matched
+effects-636-p	xsb1104	damage	hit	four hits per structure	32	matched
+effects-636-p	xsb1104	attachment	point	requested damage paths	73	matched
+effects-636-p	xsl0402	attachment	frame	named emitter and spawn	14	matched
+storm-637-a	xsl0401	destruction	strike	lethal damage to a completed experimental	1	matched
+storm-637-p	xsl0401	destruction	strike	lethal damage to a completed experimental	1	matched
+storm-637-p	xsl0401	death-effects	burst	named and numeric burst requests	6	matched
+storm-637-p	xsl0401	attachment	segment	burst slots and contributing parents	20	matched
+storm-637-p	xsl0401	attachment	joint	periodic torso and head paths	260	matched
+storm-637-p	xsl0402	attachment	point	replacement emitter and muzzle paths	582	matched
+storm-637-p	xsl0402	weapons	start	automatic beam starts after creation	39	matched
+storm-637-p	xsl0402	targeting	impact	beam contact with the passive target	79	matched
+storm-637-p	url0001	damage	damage	damage callbacks from the replacement	11	matched
+storm-638-9828-a	xsl0401	destruction	strike	lethal damage to a completed experimental	1	matched
+storm-638-9828-p	xsl0401	destruction	strike	lethal damage to a completed experimental	1	matched
+storm-638-9828-p	xsl0401	death-effects	burst	named and numeric burst requests	6	matched
+storm-638-9828-p	xsl0401	attachment	segment	burst slots and contributing parents	20	matched
+storm-638-9828-p	xsl0401	attachment	joint	periodic torso and head paths	256	matched
+storm-638-9828-p	xsl0402	attachment	point	replacement emitter and muzzle paths	585	matched
+storm-638-9828-p	xsl0402	weapons	start	automatic beam starts after creation	39	matched
+storm-638-9828-p	xsl0402	targeting	impact	beam contact with the passive target	80	matched
+storm-638-9828-p	url0001	damage	damage	damage callbacks from the replacement	11	matched

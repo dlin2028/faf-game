@@ -2,8 +2,62 @@
 // binds under the measured gameplay transforms.
 import { frame } from './frames.mjs'
 import { civicMount } from './rig.mjs'
-import { hasLandRoots, hasStaticRiderControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects } from '../../spec/inventory/edition.mjs'
+import { hasLandRoots, hasStaticRiderControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasStormControls } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
+
+// T636–638. Death and creation can use the same named child at
+// different times. Only bind the tracks on their respective actions.
+export function stormInputs(table) {
+  const expected=new Map([['435',[0,1,2,4,5,6,8,10,12]],['436',[0,1,2,3,6,8,9,12]]])
+  const numeric=new Map([['435/0','XSL0401'],['436/0','XSL0401']])
+  const extraInputs=[], samples=new Map()
+  for (const [trial,group,suffix] of [['T637','435','01'],['T638','436','02']]) {
+    const inputs=table(trial+'/inputs',fixtures)
+    const channels=table(trial+'/channels',fixtures)
+    if (channels.length!==inputs.length) throw Error('Incomplete death samples on '+trial)
+    for (const [i,r] of inputs.entries()) {
+      const c=channels[i]
+      if (r.group!==group || r.id!=='xsl0401' || r.frames!=='121' ||
+          r.duration!=='40800000' || r.bindExact!=='1' ||
+          r.mode!==(i?'append':'replace') || c.frames!==r.frames ||
+          c.group!==group || c.id!==r.id || c.slot!==r.slot || c.track!==r.track ||
+          c.refSha256!==r.refSha256 || (!i && r.selector!=='-'))
+        throw Error('Unexpected death sample on '+trial+' at '+r.slot)
+      const selector=i?r.selector:'XSL0401'
+      extraInputs.push({...r,selector,scaleBits:r.scale,model:'/units/xsl0401/xsl0401_lod0.scm',
+        clip:'/units/xsl0401/xsl0401_adeath'+suffix+'.sca'})
+      const prior=samples.get(r.refSha256)
+      if (prior && (i || ['X','Y','Z','QW','QX','QY','QZ'].some(k=>prior[k]!==c[k])))
+        throw Error('Inconsistent shared death root')
+      samples.set(r.refSha256,c)
+    }
+  }
+  const plan=measuredEventPaths(table,[],numeric,expected,
+    {ordered:true,extraInputs,extraValues:[...samples.values()]})
+  const leaves=new Map([['xsl0402','Outer_Tentaclebase'],['ueb4203','Spinner'],['xsb1104','Blades']])
+  const pins=table('T636/pins',fixtures)
+  const rest=table('T636/inputs',fixtures)
+  const anchors=[]
+  if (pins.length!==leaves.size || rest.length!==2*leaves.size) throw Error('Missing effect inputs')
+  for (const {id,model,count,scale} of pins) {
+    const actor=plan.roster.get(id), name=leaves.get(id)
+    const rows=rest.filter(r=>r.id===id)
+    if (!name || actor?.model!==model || actor.count!==count || actor.scaleBits!==scale ||
+        rows.length!==2)
+      throw Error('Unexpected effect model on '+id)
+    for (const [i,r] of rows.entries()) {
+      const point=plan.local.get(id)[i]
+      if (r.slot!==String(i) || r.parent!==String(i-1) || r.scale!==scale ||
+          r.selector!==point.selector || point.slot!==r.slot || point.parent!==r.parent ||
+          point.XYZ_WXYZ!==r.restXYZ_WXYZ || (i && r.selector!==name))
+        throw Error('Unexpected effect attachment on '+id+' at '+i)
+    }
+    leaves.delete(id)
+    // XSL0402 first needs the measured aim root in aimModel.
+    if (id!=='xsl0402') anchors.push({id,key:id,slot:'1',parent:'0',name})
+  }
+  return {...plan,anchors,reads:new Set(plan.sources.keys()),additions:new Set()}
+}
 
 // T631 and T632. The first launcher action drives the effect points.
 // The second action also drives the attached satellite through release.
@@ -679,11 +733,15 @@ export function aimModel(record,table) {
       design.bones.length!==count || points.length!==count)
     throw Error('Unexpected aim model '+record.path)
   const bones=design.bones.slice()
-  for (const [i,slot] of slots.entries()) {
+  const bindings=slots.map((slot,i)=>[slot,slots[i-1]??-1])
+  if (id==='xsl0402' && hasStormControls(design.edition)) {
+    if (bones.some(b=>b.parent===1)) throw Error('Unexpected creation branch on '+id)
+    bindings.push([1,0])
+  }
+  for (const [slot,parent] of bindings) {
     const point=points[slot],joint=bones[slot]
-    const parent=i===0?-1:slots[i-1]
     if (point.slot!==String(slot) || +point.parent!==parent ||
-        joint.name!==point.selector || joint.i!==slot || joint.parent!==(i===0?-1:0) ||
+        joint.name!==point.selector || joint.i!==slot || joint.parent!==(slot===0?-1:0) ||
         joint.rotation || joint.restRotation || joint.pitch || joint.aft)
       throw Error('Invalid aim control '+id+' at '+slot)
     bones[slot]={...joint,parent,...localPose(point)}
