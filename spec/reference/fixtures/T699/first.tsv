@@ -1,0 +1,59 @@
+id	arm	stage	key	kind	rows	position	direction	firstTick	firstRow	sequence	expected	actual
+releasebuild-699-d1-p	installed	point	3	point	246	246	246	37	114	8	43891728 421b5635 432e1d47 bd5940e4 3eae646e 3f704f21	4389195d 421aba6b 432e2132 b53ca0b9 3b505b96 3f7fffab
+releasebuild-699-d1-p	installed	point	4	point	246	246	246	37	115	8	4388e986 421b4a10 432e1a18 bdd4671b bef4e318 3f5f3ee8	4388e845 421aad5b 432e1dc5 353e71c9 3b505b8f 3f7fffab
+releasebuild-699-d1-p	installed	point	5	point	246	34	246	37	116	8	438929d9 421d18f3 432e2515 3a432abc 3df65e7f 3f7e240d	438929d9 421d18f3 432e2515 3e0d5b2c 3d668dfd 3f7d23aa
+releasebuild-699-d1-p	installed	point	8	point	246	246	246	37	117	8	43891dcb 42193ef9 432e4adb bd16e8f6 3e4e38a7 3f7a93d8	43891e02 4218cfd5 432e48e8 b52ed59e bad7449b 3f7fffe9
+releasebuild-699-d1-p	installed	point	9	point	246	246	246	37	118	8	4388e433 42196290 432dd1f9 be081564 bf3a288b 3f2c67c8	4388e3a0 4218c2c5 432e457b 3530a35d bad744ab 3f7fffe9
+releasebuild-699-d1-p	installed	point	10	point	246	246	246	37	119	8	43892090 42178164 432e87fd 35cc6000 3ed663d4 3f6879f0	43891df3 42173bbb 432e3f2d 31955461 3a3d8622 3f7ffffc
+releasebuild-699-d1-p	installed	point	11	point	246	246	246	37	120	8	4388df6f 4217add3 432d916f bb7d14f4 bf4b51d1 3f1b8d14	4388e37a 42172eaa 432e3bc0 3124b656 3a3d8602 3f7ffffc
+releasebuild-699-d1-p	installed	point	13	point	246	246	246	37	121	8	43892a26 421d033e 432ecb2d 3a432abd 3df65e8f 3f7e240d	4389359a 421cd8a1 432ec8cf 3e0d5b2b 3d668e1d 3f7d23aa
+releasebuild-699-d1-p	installed	point	16	point	246	246	246	37	122	8	438921de 4217021c 432e721c 3d16e8f4 be4e389d bf7a93d2	43891e65 42167e0e 432e51f1 352edb5f 3ad749ac bf7fffe2
+releasebuild-699-d1-p	installed	point	17	point	246	246	246	37	123	8	4388e16b 4217b614 432d6af6 3e081564 3f3a2890 bf2c67b8	4388e3a6 421670fe 432e4e80 b530b232 3ad751bc bf7fffe2
+releasebuild-699-d1-p	installed	clock	aim	clock	129	0	0	256	1941	125	3e82bd1b bf20d50e	3e6b4ad7 bf20d50e
+releasebuild-699-d1-p	installed	point	2	point	30	0	30	256	1944	125	43a1ffec 421cdb07 433a7f65 3f7e07dc 3dfce673 bc0f9500	43a1ffec 421cdb07 433a7f65 3f7dfac9 3dfe7944 3c8994e0
+releasebuild-699-d1-p	installed	source	Left_Arm_Muzzle	source	1	1	0	256	1988	127	43a24a07 421cf1aa 433a3cf5	43a2444e 421c961c 433a2d99
+releasebuild-699-d1-p	installed	request	Left_Arm_Muzzle	CreateAttachedEmitter	1	1	0	256	1989	127	43a24a07 421cf1aa 433a3cf5	43a2444e 421c961c 433a2d99
+releasebuild-699-d1-p	installed	request	Left_Arm_Muzzle	AttachBeamEntityToEntity	2	2	0	256	1990	127	43a24a07 421cf1aa 433a3cf5	43a2444e 421c961c 433a2d99
+releasebuild-699-d1-p	installed	request	Left_Exhaust	CreateAttachedEmitter	1	1	0	257	2024	129	43a28075 421a7e37 433ad127	43a22d94 421668ca 433a6505
+releasebuild-699-d1-p	installed	request	Right_Exhaust	CreateAttachedEmitter	1	1	0	257	2040	130	43a27606 421aaf15 433afd7d	43a21796 42165775 433ac94d
+releasebuild-699-d3-p	installed	point	3	point	246	246	246	37	114	8	43891728 421b5635 432e1d47 bd5940e4 3eae646e 3f704f21	4389195d 421aba6b 432e2132 b53ca0b9 3b505b96 3f7fffab
+releasebuild-699-d3-p	installed	point	4	point	246	246	246	37	115	8	4388e986 421b4a10 432e1a18 bdd4671b bef4e318 3f5f3ee8	4388e845 421aad5b 432e1dc5 353e71c9 3b505b8f 3f7fffab
+releasebuild-699-d3-p	installed	point	5	point	246	32	246	37	116	8	438929d9 421d18f3 432e2515 3a432abc 3df65e7f 3f7e240d	438929d9 421d18f3 432e2515 3e0d5b2c 3d668dfd 3f7d23aa
+releasebuild-699-d3-p	installed	point	8	point	246	246	246	37	117	8	43891dcb 42193ef9 432e4adb bd16e8f6 3e4e38a7 3f7a93d8	43891e02 4218cfd5 432e48e8 b52ed59e bad7449b 3f7fffe9
+releasebuild-699-d3-p	installed	point	9	point	246	246	246	37	118	8	4388e433 42196290 432dd1f9 be081564 bf3a288b 3f2c67c8	4388e3a0 4218c2c5 432e457b 3530a35d bad744ab 3f7fffe9
+releasebuild-699-d3-p	installed	point	10	point	246	246	246	37	119	8	43892090 42178164 432e87fd 35cc6000 3ed663d4 3f6879f0	43891df3 42173bbb 432e3f2d 31955461 3a3d8622 3f7ffffc
+releasebuild-699-d3-p	installed	point	11	point	246	246	246	37	120	8	4388df6f 4217add3 432d916f bb7d14f4 bf4b51d1 3f1b8d14	4388e37a 42172eaa 432e3bc0 3124b656 3a3d8602 3f7ffffc
+releasebuild-699-d3-p	installed	point	13	point	246	246	246	37	121	8	43892a26 421d033e 432ecb2d 3a432abd 3df65e8f 3f7e240d	4389359a 421cd8a1 432ec8cf 3e0d5b2b 3d668e1d 3f7d23aa
+releasebuild-699-d3-p	installed	point	16	point	246	246	246	37	122	8	438921de 4217021c 432e721c 3d16e8f4 be4e389d bf7a93d2	43891e65 42167e0e 432e51f1 352edb5f 3ad749ac bf7fffe2
+releasebuild-699-d3-p	installed	point	17	point	246	246	246	37	123	8	4388e16b 4217b614 432d6af6 3e081564 3f3a2890 bf2c67b8	4388e3a6 421670fe 432e4e80 b530b232 3ad751bc bf7fffe2
+releasebuild-699-d3-p	installed	request	Left_Exhaust	CreateAttachedEmitter	1	1	0	257	1989	127	43a28075 421a7e37 433ad127	43a22d94 421668ca 433a6505
+releasebuild-699-d3-p	installed	request	Right_Exhaust	CreateAttachedEmitter	1	1	0	257	2005	128	43a27606 421aaf15 433afd7d	43a21796 42165775 433ac94d
+releasebuild-699-d3-p	installed	clock	aim	clock	125	0	0	258	2007	129	3e7b17d4 bf20d50e	3e61e4c6 bf0fe91a
+releasebuild-699-d3-p	installed	point	2	point	28	0	28	258	2010	129	43a1fec2 421951df 433a7eca 3f7e07bf 3dfd8b44 3ab3ea00	43a1fec2 421951df 433a7eca 3f7debb8 3dfeff7c 3cd4b820
+releasebuild-699-d3-p	installed	source	Left_Arm_Muzzle	source	1	1	0	258	2054	131	43a24931 42196906 433a3ddb	43a246b9 42193120 433a2e2b
+releasebuild-699-d3-p	installed	request	Left_Arm_Muzzle	CreateAttachedEmitter	1	1	0	258	2055	131	43a24931 42196906 433a3ddb	43a246b9 42193120 433a2e2b
+releasebuild-699-d3-p	installed	request	Left_Arm_Muzzle	AttachBeamEntityToEntity	2	2	0	258	2056	131	43a24931 42196906 433a3ddb	43a246b9 42193120 433a2e2b
+releasebuild-699-d1-p	arm	point	3	point	246	246	246	37	114	8	43891728 421b5635 432e1d47 bd5940e4 3eae646e 3f704f21	4389195d 421aba6b 432e2132 b53ca0b9 3b505b96 3f7fffab
+releasebuild-699-d1-p	arm	point	4	point	246	246	246	37	115	8	4388e986 421b4a10 432e1a18 bdd4671b bef4e318 3f5f3ee8	4388e845 421aad5b 432e1dc5 353e71c9 3b505b8f 3f7fffab
+releasebuild-699-d1-p	arm	point	8	point	246	246	246	37	117	8	43891dcb 42193ef9 432e4adb bd16e8f6 3e4e38a7 3f7a93d8	43891e02 4218cfd5 432e48e8 b52ed59e bad7449b 3f7fffe9
+releasebuild-699-d1-p	arm	point	9	point	246	246	246	37	118	8	4388e433 42196290 432dd1f9 be081564 bf3a288b 3f2c67c8	4388e3a0 4218c2c5 432e457b 3530a35d bad744ab 3f7fffe9
+releasebuild-699-d1-p	arm	point	10	point	246	246	246	37	119	8	43892090 42178164 432e87fd 35cc6000 3ed663d4 3f6879f0	43891df3 42173bbb 432e3f2d 31955461 3a3d8622 3f7ffffc
+releasebuild-699-d1-p	arm	point	11	point	246	246	246	37	120	8	4388df6f 4217add3 432d916f bb7d14f4 bf4b51d1 3f1b8d14	4388e37a 42172eaa 432e3bc0 3124b656 3a3d8602 3f7ffffc
+releasebuild-699-d1-p	arm	point	16	point	246	246	246	37	122	8	438921de 4217021c 432e721c 3d16e8f4 be4e389d bf7a93d2	43891e65 42167e0e 432e51f1 352edb5f 3ad749ac bf7fffe2
+releasebuild-699-d1-p	arm	point	17	point	246	246	246	37	123	8	4388e16b 4217b614 432d6af6 3e081564 3f3a2890 bf2c67b8	4388e3a6 421670fe 432e4e80 b530b232 3ad751bc bf7fffe2
+releasebuild-699-d1-p	arm	request	Left_Exhaust	CreateAttachedEmitter	1	1	0	257	2024	129	43a28075 421a7e37 433ad127	43a22d94 421668ca 433a6505
+releasebuild-699-d1-p	arm	request	Right_Exhaust	CreateAttachedEmitter	1	1	0	257	2040	130	43a27606 421aaf15 433afd7d	43a21796 42165775 433ac94d
+releasebuild-699-d3-p	arm	point	3	point	246	246	246	37	114	8	43891728 421b5635 432e1d47 bd5940e4 3eae646e 3f704f21	4389195d 421aba6b 432e2132 b53ca0b9 3b505b96 3f7fffab
+releasebuild-699-d3-p	arm	point	4	point	246	246	246	37	115	8	4388e986 421b4a10 432e1a18 bdd4671b bef4e318 3f5f3ee8	4388e845 421aad5b 432e1dc5 353e71c9 3b505b8f 3f7fffab
+releasebuild-699-d3-p	arm	point	8	point	246	246	246	37	117	8	43891dcb 42193ef9 432e4adb bd16e8f6 3e4e38a7 3f7a93d8	43891e02 4218cfd5 432e48e8 b52ed59e bad7449b 3f7fffe9
+releasebuild-699-d3-p	arm	point	9	point	246	246	246	37	118	8	4388e433 42196290 432dd1f9 be081564 bf3a288b 3f2c67c8	4388e3a0 4218c2c5 432e457b 3530a35d bad744ab 3f7fffe9
+releasebuild-699-d3-p	arm	point	10	point	246	246	246	37	119	8	43892090 42178164 432e87fd 35cc6000 3ed663d4 3f6879f0	43891df3 42173bbb 432e3f2d 31955461 3a3d8622 3f7ffffc
+releasebuild-699-d3-p	arm	point	11	point	246	246	246	37	120	8	4388df6f 4217add3 432d916f bb7d14f4 bf4b51d1 3f1b8d14	4388e37a 42172eaa 432e3bc0 3124b656 3a3d8602 3f7ffffc
+releasebuild-699-d3-p	arm	point	16	point	246	246	246	37	122	8	438921de 4217021c 432e721c 3d16e8f4 be4e389d bf7a93d2	43891e65 42167e0e 432e51f1 352edb5f 3ad749ac bf7fffe2
+releasebuild-699-d3-p	arm	point	17	point	246	246	246	37	123	8	4388e16b 4217b614 432d6af6 3e081564 3f3a2890 bf2c67b8	4388e3a6 421670fe 432e4e80 b530b232 3ad751bc bf7fffe2
+releasebuild-699-d3-p	arm	request	Left_Exhaust	CreateAttachedEmitter	1	1	0	257	1989	127	43a28075 421a7e37 433ad127	43a22d94 421668ca 433a6505
+releasebuild-699-d3-p	arm	request	Right_Exhaust	CreateAttachedEmitter	1	1	0	257	2005	128	43a27606 421aaf15 433afd7d	43a21796 42165775 433ac94d
+releasebuild-699-d1-p	landing	point	10	point	246	246	246	37	119	8	43892090 42178164 432e87fd 35cc6000 3ed663d4 3f6879f0	43892089 4217ac0f 432e5604 bd17690c 3e5096cb 3f7a742d
+releasebuild-699-d1-p	landing	point	11	point	246	246	246	37	120	8	4388df6f 4217add3 432d916f bb7d14f4 bf4b51d1 3f1b8d14	4388e332 42186d31 432d8124 be080327 bf39bf93 3f2cd9c2
+releasebuild-699-d3-p	landing	point	10	point	246	246	246	37	119	8	43892090 42178164 432e87fd 35cc6000 3ed663d4 3f6879f0	43892089 4217ac0f 432e5604 bd17690c 3e5096cb 3f7a742d
+releasebuild-699-d3-p	landing	point	11	point	246	246	246	37	120	8	4388df6f 4217add3 432d916f bb7d14f4 bf4b51d1 3f1b8d14	4388e332 42186d31 432d8124 be080327 bf39bf93 3f2cd9c2

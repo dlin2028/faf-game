@@ -1,6 +1,6 @@
 import { launcherBands, launcherBandCases } from './launcher-bands.mjs'
 import { dart, dartCases } from './dart.mjs'
-import { releaseBuild, releaseCases, travelCases } from './release-build.mjs'
+import { releaseBuild, releaseCases, travelCases, seraphimCases } from './release-build.mjs'
 import { incoming, incomingFamilies } from './incoming.mjs'
 import { split, splitCases } from './split.mjs'
 import { flare, tacticalCases } from './tactical.mjs'
@@ -107,6 +107,7 @@ families.shore=shoreCases
 generators.releaseBuild=releaseBuild
 families.releaseBuild=releaseCases
 families.releaseTravel=travelCases
+families.releaseSeraphim=seraphimCases
 generators.incoming=incoming
 Object.assign(families,incomingFamilies)
 generators.split=split

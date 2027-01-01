@@ -9,6 +9,22 @@ function pair(id, delay) {
 export const releaseCases = [...pair('691-early', 1), ...pair('691-late', 13)]
 export const travelCases = [3, 5, 7].flatMap(delay => pair('694-d' + delay, delay))
 
+export const seraphimCases = [1, 3].flatMap(delay => pair('699-d' + delay, delay))
+
+const aeon = {
+  unit: 'ual0301', productKey: 'uab1101', first: 40,
+  slots: [0,3,6,11,13,18], exhaust: false,
+}
+const seraphim = {
+  unit: 'xsl0301', productKey: 'xsb1101', first: 30,
+  slots: [0,1,2,3,4,5,8,9,10,11,13,16,17], exhaust: true,
+}
+export function releaseProfile({id, delay, probe}) {
+  const entry = [...releaseCases, ...travelCases, ...seraphimCases].find(c => c.id === id)
+  assert(entry && entry.delay === delay && entry.probe === probe, 'Unknown release case')
+  return seraphimCases.includes(entry) ? seraphim : aeon
+}
+
 const observed = {
   pose: 'entity serial stage x y z qw qx qy qz',
   clock: 'entity serial seconds duration fraction rate heading pitch',
@@ -45,7 +61,7 @@ watch('CreateAttachedEmitter')
 watch('AttachBeamEntityToEntity')
 `
 
-const watch = `    local serial=0
+const watch = ({ slots, exhaust }) => `    local serial=0
     local function observe(stage)
         serial=serial+1
         local u=rider
@@ -60,7 +76,7 @@ const watch = `    local serial=0
         local arm=u.BuildArmManipulator
         if arm then h,p=arm:GetHeadingPitch() end
         mark('clock',id,serial,t,d,f,r,h,p)
-        for _,slot in ipairs({0,3,6,11,13,18}) do
+        for _,slot in ipairs({${slots.join(',')}}) do
             local x,y,z=u:GetPositionXYZ(slot)
             local i,j,k=u:GetBoneDirection(slot)
             mark('point',id,serial,slot,x,y,z,i,j,k)
@@ -90,14 +106,15 @@ const watch = `    local serial=0
     end
     request=function(key,u,slot,other,target)
         if u~=rider or not detached or u:BeenDestroyed() then return end
-        local product=-1
+${exhaust ? "        if slot=='Left_Exhaust' or slot=='Right_Exhaust' then observe('landing') end\n" : ''}        local product=-1
         if key=='AttachBeamEntityToEntity' then product=entity(other) else target='-' end
         local a,b,c=u:GetPositionXYZ(slot)
         mark('request',id,serial,key,slot,a,b,c,product,target)
     end`
 
 export function releaseBuild(options) {
-  assert.deepEqual(options, [...releaseCases, ...travelCases].find(c => c.id === options.id))
+  assert.deepEqual(options, [...releaseCases, ...travelCases, ...seraphimCases].find(c => c.id === options.id))
+  const profile = releaseProfile(options)
   const { delay, probe } = options
   const script = (probe ? hooks : '') + `local setup=import('/lua/sim/ScenarioUtilities.lua')
 local framework=import('/lua/ScenarioFramework.lua')
@@ -130,12 +147,12 @@ local function run()
     brain:GiveResource('MASS',30000)
     brain:GiveResource('ENERGY',3000000)
     local plane=place('ura0104',274,45.890625,170,'Air')
-    local rider=place('ual0301',274,36.90625,174,'Land')
+    local rider=place('${profile.unit}',274,36.90625,174,'Land')
     local id,carrier=entity(rider),entity(plane)
-    local product='uab1101'
+    local product='${profile.productKey}'
     local site={328,36.875,186}
     local detached
-${probe ? watch : ''}
+${probe ? watch(profile) : ''}
     plane:AddOnTransportAttachCallback(function(owner,seat,unit)
         mark('attach',entity(unit),seat)
     end)
@@ -156,7 +173,7 @@ ${probe ? watch : ''}
             mark('bank',brain:GetEconomyStored('MASS'),brain:GetEconomyStored('ENERGY'),
                 brain:GetEconomyIncome('MASS'),brain:GetEconomyIncome('ENERGY'),
                 brain:GetEconomyUsage('MASS'),brain:GetEconomyUsage('ENERGY'))
-        end${probe ? "\n        if (t>=40 and t<=115) or t>=220 then observe('tick') end" : ''}
+        end${probe ? "\n        if (t>=" + profile.first + " and t<=115) or t>=220 then observe('tick') end" : ''}
         if detached and t==detached+${delay} then
             local allowed=rider:CanBuild(product)
             local valid=brain:CanBuildStructureAt(product,site)

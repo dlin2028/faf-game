@@ -1,11 +1,40 @@
 import assert from 'node:assert/strict'
-import { releaseFields, releaseProbes } from './release-build.mjs'
+import { releaseFields, releaseProbes, releaseProfile } from './release-build.mjs'
 
 const byStage = (events, stage) => events.filter(row => row.stage === stage)
 const numeric = v => typeof v==='string' && v.trim()!=='' && Number.isFinite(Number(v))
 const xyz = r => [r.x,r.y,r.z]
 const flag = v => ['true','false'].includes(v)
-const path = [0,3,6,11,13,18]
+
+function validateLanding(events, build, detach, product) {
+  const controls = byStage(events,'request')
+  const exhaust = byStage(events,'pose').filter(r => r.phase==='landing')
+  assert.equal(exhaust.length,2)
+  const named = ['Left_Exhaust','Right_Exhaust']
+  for (const [i,p] of exhaust.entries()) {
+    const call = controls.find(r => r.serial===p.serial)
+    assert(call)
+    assert.deepEqual([call.kind,call.selector,call.tick,p.tick],['CreateAttachedEmitter',named[i],detach.tick+5,detach.tick+5])
+    const point = events.find(r => r.stage==='point' && r.serial===p.serial && +r.slot===16+i)
+    assert.deepEqual(xyz(call),xyz(point))
+  }
+  const sources = byStage(events,'source')
+  assert.equal(sources.length,1)
+  const source = sources[0]
+  const calls = controls.filter(r => r.serial===source.serial)
+  assert.deepEqual([controls.length,source.selector,+source.ordinal,source.tick],[5,'Left_Arm_Muzzle',1,build.tick+3])
+  assert.deepEqual(calls.map(r => [r.kind,r.product,r.target]),[
+    ['CreateAttachedEmitter','-1','-'],
+    ['AttachBeamEntityToEntity',product,'-1'],
+    ['AttachBeamEntityToEntity',product,'-1'],
+  ])
+  const origin = events.find(r => r.stage==='point' && r.serial===source.serial && r.slot==='13')
+  assert.deepEqual(xyz(source),xyz(origin))
+  for (const call of calls) {
+    assert(call.index>source.index && call.tick===source.tick && call.selector===source.selector)
+    assert.deepEqual(xyz(call),xyz(source))
+  }
+}
 
 function positionOnly({stage,field,reference,candidate}) {
   const allowed = stage==='point' ? ['x','y','z','fx','fy','fz'] :
@@ -16,6 +45,7 @@ function positionOnly({stage,field,reference,candidate}) {
 }
 
 export function inspectRelease(job, rows) {
+  const { unit, productKey, first: start, slots: path, exhaust } = releaseProfile(job)
   const events = rows.map(({ tick, marker }, index) => {
     const [stage, ...args] = marker.split('|')
     assert(Object.hasOwn(releaseFields, stage), stage)
@@ -32,7 +62,7 @@ export function inspectRelease(job, rows) {
     return found[0]
   }
   const spawned = many('spawn')
-  assert.deepEqual(spawned.map(r => [r.unit,+r.army,r.tick]), [['ura0104',1,5],['ual0301',1,5]])
+  assert.deepEqual(spawned.map(r => [r.unit,+r.army,r.tick]), [['ura0104',1,5],[unit,1,5]])
   assert.deepEqual(spawned.map(r=>[...xyz(r).map(Number),r.layer]),[
     [274,45.890625,170,'Air'], [274,36.90625,174,'Land'],
   ])
@@ -45,7 +75,7 @@ export function inspectRelease(job, rows) {
   assert.equal(detach.entity,rider)
   assert(attach.seat && attach.seat===detach.seat)
   assert(load.tick<=attach.tick && attach.tick<unload.tick && unload.tick<detach.tick)
-  assert.deepEqual([build.tick,build.entity,build.product,+build.x,+build.y,+build.z], [detach.tick+job.delay,rider,'uab1101',328,36.875,186])
+  assert.deepEqual([build.tick,build.entity,build.product,+build.x,+build.y,+build.z], [detach.tick+job.delay,rider,productKey,328,36.875,186])
   assert([build.allowed,build.valid,build.issued].every(flag) && numeric(build.rate))
   assert.equal(build.issued, String(build.allowed==='true' && build.valid==='true'))
   assert.equal(one('end').tick,job.cap-1)
@@ -68,7 +98,7 @@ export function inspectRelease(job, rows) {
     }
     assert.equal(r.count,'1')
     assert(build.issued==='true' && r.tick>=build.tick)
-    assert.equal(r.key,'uab1101')
+    assert.equal(r.key,productKey)
     assert(numeric(r.product) && +r.product>=0 && ![plane,rider].includes(r.product))
     product ??= r.product
     assert.equal(product,r.product)
@@ -89,15 +119,15 @@ export function inspectRelease(job, rows) {
   const poses=many('pose')
   if(job.probe){
     assert.equal(summary.poses,many('clock').length)
-    assert.equal(6*summary.poses,many('point').length)
+    assert.equal(path.length*summary.poses,many('point').length)
     const ticks=poses.filter(r=>r.phase==='tick').map(r=>r.tick)
-    assert.deepEqual(ticks,Array.from({length:340},(_,i)=>40+i).filter(t=>t<=115||t>=220))
+    assert.deepEqual(ticks,Array.from({length:job.cap-start},(_,i)=>start+i).filter(t=>t<=115||t>=220))
     assert.deepEqual(poses.filter(p=>p.phase==='detach').map(p=>p.tick),[detach.tick])
     for(const [i,p] of poses.entries()){
       assert(p.entity===rider && +p.serial===i+1)
-      assert(['tick','detach','prepare','start','stop','effect'].includes(p.phase))
+      assert(['tick','detach','prepare','start','stop','effect'].includes(p.phase) || (exhaust && p.phase==='landing'))
       assert([...xyz(p),p.qw,p.qx,p.qy,p.qz].every(numeric))
-      const data=events.slice(p.index+1,p.index+8)
+      const data=events.slice(p.index+1,p.index+2+path.length)
       assert(data.every(r=>r.entity===rider && r.serial===p.serial && r.tick===p.tick))
       assert.equal(data[0].stage,'clock')
       const c=data[0]
@@ -109,10 +139,10 @@ export function inspectRelease(job, rows) {
     const effects=new Set()
     for(const r of events.filter(r=>['source','request','effect'].includes(r.stage))){
       const p=poses[+r.serial-1]
-      assert(p && p.index+7<r.index && !(poses[+r.serial]?.index<r.index))
+      assert(p && p.index+1+path.length<r.index && !(poses[+r.serial]?.index<r.index))
       assert(r.entity===rider && xyz(r).every(numeric))
       if (r.stage==='effect') {
-        assert(product && r.product===product && r.key==='uab1101')
+        assert(product && r.product===product && r.key===productKey)
         assert(p.phase==='effect' && r.tick===p.tick && !effects.has(r.serial))
         effects.add(r.serial)
       } else if(r.stage==='source') {
@@ -124,9 +154,10 @@ export function inspectRelease(job, rows) {
       }
     }
     assert.equal(effects.size,poses.filter(r=>r.phase==='effect').length)
+    if(exhaust) validateLanding(events,build,detach,product)
   }
-  const owners=new Map([[plane,'ura0104'],[rider,'ual0301']])
-  if(product) owners.set(product,'uab1101')
+  const owners=new Map([[plane,'ura0104'],[rider,unit]])
+  if(product) owners.set(product,productKey)
   return {owners,summary,describe(i){
     const row=events[i]
     if(!row)return
@@ -140,14 +171,15 @@ export function inspectRelease(job, rows) {
 }
 
 export function activateRelease(job,events,add){
+  const { unit, productKey, slots: path } = releaseProfile(job)
   const r=events.releaseBuild
   add('ura0104','transport','attach','observed seating')
   add('ura0104','release','detach','detachment before construction')
-  if(r.issued && r.growth>=0) add('ual0301','construction','work','focused construction of uab1101')
+  if(r.issued && r.growth>=0) add(unit,'construction','work','focused construction of '+productKey)
   if(!job.probe) return
   for(const slot of path)
-    add('ual0301','attachment','point','sampled builder slot '+slot,events.points['ual0301/'+slot] ?? null)
-  add('ual0301','attachment','clock','transport clock and build arm heading and pitch')
-  if(r.sources) add('ual0301','construction','source','declared construction effect origin')
-  if(r.requests) add('ual0301','attachment','request','observed emitter and beam requests')
+    add(unit,'attachment','point','sampled builder slot '+slot,events.points[unit+'/'+slot] ?? null)
+  add(unit,'attachment','clock','transport clock and build arm heading and pitch')
+  if(r.sources) add(unit,'construction','source','declared construction effect origin')
+  if(r.requests) add(unit,'attachment','request','observed emitter and beam requests')
 }

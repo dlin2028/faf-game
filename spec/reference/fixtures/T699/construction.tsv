@@ -1,0 +1,5 @@
+id	attach	detach	order	allowed	valid	issued	firstProduct	firstFocus	firstProgress	complete	attributed	product	x	y	z
+releasebuild-699-d3-a	41	252	255	true	true	true	258	258	260	282	22	3	328.5	36.875	186.5
+releasebuild-699-d3-p	41	252	255	true	true	true	258	258	260	282	22	3	328.5	36.875	186.5
+releasebuild-699-d1-a	41	252	253	true	true	true	256	256	258	280	22	3	328.5	36.875	186.5
+releasebuild-699-d1-p	41	252	253	true	true	true	256	256	258	280	22	3	328.5	36.875	186.5

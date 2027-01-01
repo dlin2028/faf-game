@@ -21,6 +21,9 @@ function index(rows, name) {
 
 export function readRelease(n) {
   const rows = read(n)
+  const chain = n===699 ?
+    [[0,-1],[1,0],[2,1],[3,1],[4,1],[5,2],[8,3],[9,4],[10,8],[11,9],[13,5],[16,8],[17,9]] :
+    [[0,-1],[3,0],[6,3],[11,6],[13,11],[18,13]]
   const tables = { work: [], bank: [], timeline: [], points: [], stages: [] }
   const data = { work: index(rows, 'work'), bank: index(rows, 'bank') }
   const timelines = index(rows, 'timeline'), local = index(rows, 'local'), world = index(rows, 'world')
@@ -47,12 +50,12 @@ export function readRelease(n) {
     add(id, event, tick, 'pose', 2, sequence, phase, ...pose)
     add(id, +event+1, tick, 'clock', 2, sequence, seconds,duration,fraction,rate,heading,pitch)
     const path = route.split(',')
-    assert.equal(path.length, 6)
+    assert.equal(path.length, chain.length)
     for (const [i, pair] of path.entries()) {
       const [a,b] = pair.split('/')
       const {slot,parent,...inputs} = local(a)
       const {worldWXYZ,...observed} = world(b)
-      assert.deepEqual([+slot,+parent], [[0,-1],[3,0],[6,3],[11,6],[13,11],[18,13]][i])
+      assert.deepEqual([+slot,+parent], chain[i])
       assert.equal(slot, observed.slot)
       const worldXYZ = words([observed.x,observed.y,observed.z])
       const forward = words([observed.forwardX,observed.forwardY,observed.forwardZ])
