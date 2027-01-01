@@ -1,0 +1,5 @@
+id	neutral	attach	detach	firstPostDetachAdvance	active	firstRipperTarget	firstMLGTarget	firstRipperLeg	firstMLGLeg	firstLaunch	firstLaunchSlot	firstLegLaunch	births	beamStarts	hits	damageCount	riderHP
+incoming-672-ual0001-laser-p	true	41	252	258	17	261	258	-	-	262	1	-	4	1	36	39	0
+incoming-672-url0001-laser-p	true	41	252	258	17	261	258	-	-	262	6	-	3	1	36	36	0
+incoming-672-url0001-258-p	true	41	252	258	-	261	-	-	-	262	2	-	12	0	0	12	8999.7783203125
+incoming-672-url0001-259-p	true	41	252	258	-	261	-	-	-	262	2	-	12	0	0	12	8999.7783203125

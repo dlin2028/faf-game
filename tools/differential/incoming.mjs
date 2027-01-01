@@ -22,16 +22,30 @@ incomingFamilies.sustainedSecond=sustained.slice(4)
 
 const support=incomingFamilies.incoming.filter(t=>t.release===225).map(t=>({...t,id:t.id.replace('663','668'),support:true}))
 incomingFamilies.incomingSupports=support
+const other=['ual0001','url0001'].map((rider,i)=>sets[i].map(t=>({...t,
+  id:t.id.replace('663','670').replace(t.rider,rider),rider,support:true,other:true})))
+incomingFamilies.incomingOther=other.flat()
+incomingFamilies.incomingAeon=other[0]
+incomingFamilies.incomingCybran=other[1]
+const assignment=[['ual0001','laser'],['url0001','laser'],['url0001',258],['url0001',259]]
+  .flatMap(([rider,kind])=>[false,true].map(probe=>({
+    id:'incoming-672-'+rider+'-'+kind+'-'+(probe?'p':'a'),kind:'incoming',field:'syrtis',
+    rider,probe,release:225,support:true,assign:true,
+    ...(kind==='laser'?{funded:true,sustained:true}:{attack:kind})
+  })))
+incomingFamilies.incomingAssignment=assignment
 
 const controls=table(new URL('../../spec/v2/attachments/controls.tsv',import.meta.url))
-const declared={xsl0001:[-1,8,7,3,2,4],uel0001:[4,6,5,1,3,2]}
+const declared={xsl0001:[-1,8,7,3,2,4],uel0001:[4,6,5,1,3,2],
+  ual0001:[4,6,5,1,3,2],url0001:[5,2,10,6,9,13,16]}
+const feet={xsl0001:[22,24],uel0001:[23,24],ual0001:[20,21],url0001:[20,23]}
 export function incomingPaths(rider,includeFeet=false){
-  assert(riders.includes(rider))
+  assert(Object.hasOwn(declared,rider))
   const rows=controls.filter(r=>r.key===rider)
   const slots=rows.filter(r=>r.roles.split(',').includes('target')).map(r=>+r.slot)
   assert.deepEqual(slots,declared[rider].filter(k=>k>=0).sort((a,b)=>a-b))
   const route=new Set()
-  const watched=includeFeet?[...slots,...(rider==='xsl0001'?[22,24]:[23,24])]:slots
+  const watched=includeFeet?[...slots,...feet[rider]]:slots
   for(const slot of watched){
     for(let k=slot;k>=0;k=+rows[k].parent){
       assert(+rows[k].slot===k&&+rows[k].parent<k)
@@ -76,13 +90,24 @@ export const incomingFields={
   upgrade:'entity rate item',
   active:'entity ready progress',
   release:'entity state',
+  command:'entity target',
   health:'entity alive hp',
   final:'entity carrier cargo ready',
   end:'',
   ...watched
 }
 
-function watch(paths){
+function watch(paths,assign){
+  const assignment=assign?`    local function follow(gun,which)
+        local nextTarget=gun.OnGotTarget
+        gun.OnGotTarget=function(self,...)
+            if GetGameTick()<379 then observe(which) end
+            return nextTarget(self,unpack(arg))
+        end
+    end
+    follow(first,'assigned-2')
+    follow(laser,'assigned-6')
+`:''
   return projectileProbe+`
     local count=0
     local shots=0
@@ -142,7 +167,7 @@ function watch(paths){
     end
     mark('bind',attacker,2,first:GetBlueprint().Label,enemy:GetBoneCount(),false)
     mark('bind',attacker,6,laser:GetBlueprint().Label,enemy:GetBoneCount(),not not beam)
-    local fire=first.CreateProjectileForWeapon
+${assignment}    local fire=first.CreateProjectileForWeapon
     first.CreateProjectileForWeapon=function(self,selector,...)
         if GetGameTick()>=379 then return fire(self,selector,unpack(arg)) end
         shots=shots+1
@@ -200,7 +225,7 @@ function watch(paths){
 }
 
 export function incoming(options){
-  assert.deepEqual(options,(options.support?support:options.sustained?sustained:options.funded?funded:incomingFamilies.incoming).find(t=>t.id===options.id))
+  assert.deepEqual(options,(options.assign?assignment:options.other?incomingFamilies.incomingOther:options.support?support:options.sustained?sustained:options.funded?funded:incomingFamilies.incoming).find(t=>t.id===options.id))
   const {probe,rider,release}=options
   const sustain=options.sustained?`
         if t>=13 and t<=40 then
@@ -252,7 +277,7 @@ local function run()
     local function active()
         return not not enemy:HasEnhancement(upgrade)
     end
-    ${probe?watch(paths):''}
+    ${probe?watch(paths,options.assign):''}
     plane:AddOnTransportAttachCallback(function(owner,seat,unit)
         mark('attach',unit:GetEntityId(),seat)${probe?"\n        observe('attach')":''}
     end)
@@ -291,7 +316,10 @@ local function run()
             IssueTransportUnload({plane},{322,36.9140625,186})
         elseif t==${release} then
             enemy:SetFireState('2')
-            mark('release',attacker,2)
+            mark('release',attacker,2)${options.attack?`
+        elseif t==${options.attack} then
+            mark('command',attacker,carried)
+            IssueAttack({enemy},rider)`:''}
         end
         WaitTicks(1)
     end

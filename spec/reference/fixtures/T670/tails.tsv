@@ -1,0 +1,17 @@
+pair	lane	ordinary	probe	firstUnequalBeat	firstUnequalLive
+incoming-670-ual0001-early	state	16	3	382	-
+incoming-670-ual0001-early	checks	0	0	-	-
+incoming-670-ual0001-early	views	18	4	383	-
+incoming-670-ual0001-early	entries	189	40	383	-
+incoming-670-ual0001-late	state	12	12	-	-
+incoming-670-ual0001-late	checks	0	0	-	-
+incoming-670-ual0001-late	views	14	13	394	-
+incoming-670-ual0001-late	entries	145	136	394	-
+incoming-670-url0001-early	state	14	13	392	-
+incoming-670-url0001-early	checks	0	0	-	-
+incoming-670-url0001-early	views	15	19	393	-
+incoming-670-url0001-early	entries	171	204	393	-
+incoming-670-url0001-late	state	16	14	393	-
+incoming-670-url0001-late	checks	0	0	-	-
+incoming-670-url0001-late	views	19	17	394	-
+incoming-670-url0001-late	entries	206	184	394	-

@@ -1,0 +1,9 @@
+id	attach	detach	slot	active	frames	points	targets	unique	ambiguous	unresolved	other	shots	births	requests	hits	damage
+incoming-670-ual0001-early-p	41	252	Attachpoint_Lrg_01	-	267	5073	142	142	0	0	0	12	12	2	0	12
+incoming-670-ual0001-late-p	41	252	Attachpoint_Lrg_01	-	258	4902	88	88	0	0	0	8	8	2	0	7
+incoming-670-url0001-early-p	41	252	Attachpoint_Lrg_01	-	267	5340	142	142	0	0	0	12	12	2	0	12
+incoming-670-url0001-late-p	41	252	Attachpoint_Lrg_01	-	258	5160	88	88	0	0	0	8	8	2	0	7
+incoming-672-ual0001-laser-p	41	252	Attachpoint_Lrg_01	17	330	5464	230	230	0	0	0	4	4	5	36	39
+incoming-672-url0001-laser-p	41	252	Attachpoint_Lrg_01	17	326	5638	223	223	0	0	0	3	3	5	36	36
+incoming-672-url0001-258-p	41	252	Attachpoint_Lrg_01	-	268	5360	143	143	0	0	0	12	12	2	0	12
+incoming-672-url0001-259-p	41	252	Attachpoint_Lrg_01	-	268	5360	143	143	0	0	0	12	12	2	0	12

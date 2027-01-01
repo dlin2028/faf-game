@@ -1,0 +1,13 @@
+id	tick	sequence	phase	ordinaryPoll	sameSeconds	sameFraction	sameRiderBody	points	samePoints	sameSelection	T670poll	T670sameRiderBody	T670samePoints
+incoming-672-ual0001-laser-p	258	123	assigned-6	124	true	true	true	13	13	true	123	true	13
+incoming-672-ual0001-laser-p	259	126	start	125	true	true	true	13	13	true	124	true	13
+incoming-672-ual0001-laser-p	261	135	assigned-2	136	true	true	true	13	13	true	126	true	13
+incoming-672-ual0001-laser-p	262	140	launch	139	true	true	true	13	13	true	127	true	13
+incoming-672-url0001-laser-p	258	123	assigned-6	124	true	true	true	14	14	true	123	true	14
+incoming-672-url0001-laser-p	259	126	start	125	true	true	true	14	14	true	124	true	14
+incoming-672-url0001-laser-p	261	134	assigned-2	135	true	true	true	14	14	true	126	true	14
+incoming-672-url0001-laser-p	262	139	launch	138	true	true	true	14	14	true	127	true	14
+incoming-672-url0001-258-p	261	126	assigned-2	127	true	true	true	14	14	true	126	true	14
+incoming-672-url0001-258-p	262	129	launch	128	true	true	true	14	14	true	127	true	14
+incoming-672-url0001-259-p	261	126	assigned-2	127	true	true	true	14	14	true	126	true	14
+incoming-672-url0001-259-p	262	129	launch	128	true	true	true	14	14	true	127	true	14

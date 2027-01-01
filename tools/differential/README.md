@@ -248,6 +248,11 @@ at observation time and preserves ambiguity. A displaced emitter on an
 inactive beam does not establish a beam hit. Keep the generated Syrtis
 field pinned and compare ordinary and observed results separately.
 
+Use `incomingOther` for [Aeon and Cybran riders](../../spec/reference/fixtures/T670/README.md).
+Use `incomingAssignment` for [target acquisition and launch](../../spec/reference/fixtures/T672/README.md).
+Verify the tick and selection again at launch. The narrow correction
+and the complete pose correction are separate [T671 tests](../../spec/reference/fixtures/T671/README.md).
+
 ## Reference reviewer
 
 Only the specification reviewer runs this step. Follow

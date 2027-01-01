@@ -1,0 +1,17 @@
+pair	lane	ordinary	probe	firstUnequalBeat	firstUnequalLive
+incoming-672-ual0001-laser	state	13	13	-	-
+incoming-672-ual0001-laser	checks	0	0	-	-
+incoming-672-ual0001-laser	views	15	14	395	-
+incoming-672-ual0001-laser	entries	84	80	395	-
+incoming-672-url0001-laser	state	13	16	392	-
+incoming-672-url0001-laser	checks	0	0	-	-
+incoming-672-url0001-laser	views	14	17	393	-
+incoming-672-url0001-laser	entries	178	217	393	-
+incoming-672-url0001-258	state	16	13	392	-
+incoming-672-url0001-258	checks	0	0	-	-
+incoming-672-url0001-258	views	17	14	393	-
+incoming-672-url0001-258	entries	195	159	393	-
+incoming-672-url0001-259	state	15	13	392	-
+incoming-672-url0001-259	checks	0	0	-	-
+incoming-672-url0001-259	views	19	14	393	-
+incoming-672-url0001-259	entries	210	159	393	-

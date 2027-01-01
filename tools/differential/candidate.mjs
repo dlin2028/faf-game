@@ -24,7 +24,7 @@ const mountsDigest = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03e
 function inputs(job){
   const repo=resolve(fixtures,'../../..')
   if(job.field==='syrtis'){
-    assert.equal(job.kind,/^incoming-66[3458]-/.test(job.id)?'incoming':job.id.startsWith('split-661-')?'split':job.id.startsWith('flare-659-')?'flare':job.id.startsWith('preset-656-')?'preset':job.id.startsWith('vision-655-')?'vision':job.id.startsWith('rear-642-')?'rear':/^sink-(648|650)-/.test(job.id)?'shoreDeath':'storm')
+    assert.equal(job.kind,/^incoming-(?:66[3458]|67[02])-/.test(job.id)?'incoming':job.id.startsWith('split-661-')?'split':job.id.startsWith('flare-659-')?'flare':job.id.startsWith('preset-656-')?'preset':job.id.startsWith('vision-655-')?'vision':job.id.startsWith('rear-642-')?'rear':/^sink-(648|650)-/.test(job.id)?'shoreDeath':'storm')
     return {...syrtisLab(repo,process.env.FAF_GAME_SYRTIS_FIELD,job.id),stem:syrtisStem,digest:syrtisMounts}
   }
   return {...actorLab(repo,job.field,job.id),stem:'mount/maps/actor_lab.v0001/actor_lab',digest:mountsDigest}

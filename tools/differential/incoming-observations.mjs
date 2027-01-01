@@ -12,7 +12,7 @@ export function matchesIncoming(paths,points,absent,goal){
 
 export function inspectIncoming(job,rows){
   const {rider,release,probe,funded,sustained}=job
-  const options=(job.support?incomingFamilies.incomingSupports:sustained?incomingFamilies.sustained:funded?incomingFamilies.funded:incomingFamilies.incoming).find(t=>t.id===job.id)
+  const options=(job.assign?incomingFamilies.incomingAssignment:job.other?incomingFamilies.incomingOther:job.support?incomingFamilies.incomingSupports:sustained?incomingFamilies.sustained:funded?incomingFamilies.funded:incomingFamilies.incoming).find(t=>t.id===job.id)
   assert(options&&job.cap===380)
   for(const [k,v]of Object.entries(options))assert.equal(job[k],v)
   const paths=incomingPaths(rider,job.support)
@@ -104,6 +104,13 @@ export function inspectIncoming(job,rows){
     if(stage==='frame'){
       assert(probe)
       snapshot()
+      if(frame.phase.startsWith('assigned-')){
+        assert(job.assign&&['assigned-2','assigned-6'].includes(frame.phase))
+        const index=+frame.phase.slice(-1)
+        const current=frame.targets.find(t=>t.index===index)
+        assert(current)
+        ;(summary.assignments??=[]).push({tick,n:frame.n,clock:frame.clock,...current})
+      }
       continue
     }
     if(stage==='balance'){
@@ -151,6 +158,10 @@ export function inspectIncoming(job,rows){
     }else if(stage==='release'){
       exact(release,stage,'aim',[enemy,2])
       assert.equal(order++,3)
+    }else if(stage==='command'){
+      assert(job.attack&&!summary.direct)
+      exact(job.attack,stage,'aim',[enemy,carried])
+      summary.direct=tick
     }else if(stage==='final'){
       exact(379,stage,'cargo',[carried,plane,summary.health.some(t=>t.id===plane&&t.alive==='false')?-1:0,summary.available!==null])
     }else if(stage==='end'){
@@ -186,6 +197,7 @@ export function inspectIncoming(job,rows){
   assert(order===4&&planes&&riders&&summary.attached!==null&&summary.detached!==null)
   assert.equal(rows.at(-2).marker.split('|')[0],'final')
   assert.equal(rows.at(-1).marker,'end')
+  assert.equal(summary.direct,job.attack)
   assert.equal(summary.supply.length,sustained?28:0)
   assert.deepEqual(summary.stock.map(t=>[t.tick,t.key]),funded?[[10,'before'],[10,'after'],[12,'task'],[200,'drop']]:[])
   if(probe){
