@@ -25,13 +25,13 @@ installations. All 60 reads reproduce the live states, checks and 540
 timed army outcomes. Keep the [larger rosters](reference/fixtures/T615/readers.json)
 separate from the two earlier recordings with missing reports.
 
-[Sim-125](reproduction/sim-125.md) corrects three rest frames and two
-XSL0401 destruction actions. All 1,057 unequal observations now agree.
-All [1,940 recordings](reference/fixtures/T639/README.md) agree through
-live playback. The [end audit](reference/fixtures/T639/shutdown.md)
+[Sim-126](reproduction/sim-126.md) corrects the URS0201 rear weapon and
+target path during the water transition. Six live failures, including
+two on Syrtis, now match. All [1,946 recordings](reference/fixtures/T641/README.md)
+agree through live playback. The [end audit](reference/fixtures/T641/shutdown.md)
 matches all consumed states, checks, views and entries.
-27 recordings agree strictly. Output after playback differs in
-1,903 runs and ten recordings lack eleven scheduled reports.
+35 recordings agree strictly. Output after playback differs in
+1,901 runs and ten recordings lack eleven scheduled reports.
 Retain the shared XRL0302 activation fault separately.
 The [Atlas AI controls](reference/fixtures/T601/README.md)
 preserve all historical verdicts and source exceptions through sim-120.

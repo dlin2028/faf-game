@@ -1,0 +1,79 @@
+id	unit	mechanic	stage	scope	rows	state
+rear-640-a	urs0201	movement	move	enter water under live torpedo fire	1	matched
+rear-640-a	urs0201	terrain	actor	land to water transition	122	matched
+rear-640-p	urs0201	movement	move	enter water under live torpedo fire	1	matched
+rear-640-p	urs0201	terrain	actor	land to water transition	122	matched
+rear-640-p	urs0201	attachment	point	crossing slot 0	107	matched
+rear-640-p	urs0201	attachment	point	crossing slot 7	107	matched
+rear-640-p	urs0201	attachment	point	crossing slot 19	107	matched
+rear-640-p	urs0201	attachment	point	crossing slot 23	107	matched
+rear-640-p	urs0201	attachment	point	crossing slot 25	107	matched
+rear-640-p	urs0201	attachment	point	crossing slot 44	107	matched
+rear-640-p	urs0201	attachment	point	crossing slot 12	107	matched
+rear-640-p	urs0201	attachment	point	crossing slot 22	107	matched
+rear-640-p	urs0201	attachment	point	crossing slot 24	107	matched
+rear-640-p	urs0201	attachment	point	crossing slot 43	107	matched
+rear-640-p	urs0201	weapons	muzzle	defensive projectile	4	matched
+rear-640-p	urs0201	weapons	birth	defensive projectile	4	matched
+rear-640-p	urs0201	weapons	flight	defensive projectile	31	matched
+rear-640-p	urs0201	weapons	contact	defensive projectile	3	matched
+rear-640-p	urs0201	targeting	aim	defensive projectile	4	matched
+rear-640-p	urs0201	targeting	goal	defensive projectile	31	matched
+rear-640-p	ueb2109	weapons	muzzle	incoming torpedo	4	matched
+rear-640-p	ueb2109	weapons	birth	incoming torpedo	4	matched
+rear-640-p	ueb2109	weapons	flight	incoming torpedo	89	matched
+rear-640-p	ueb2109	weapons	contact	incoming torpedo	2	matched
+rear-640-p	ueb2109	targeting	aim	incoming torpedo	4	matched
+rear-640-p	ueb2109	targeting	goal	incoming torpedo	89	matched
+rear-640b-a	urs0201	movement	move	enter water under live torpedo fire	1	matched
+rear-640b-a	urs0201	terrain	actor	land to water transition	104	matched
+rear-640b-p	urs0201	movement	move	enter water under live torpedo fire	1	matched
+rear-640b-p	urs0201	terrain	actor	land to water transition	104	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 0	84	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 7	84	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 19	84	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 23	84	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 25	84	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 44	84	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 12	84	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 22	84	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 24	84	matched
+rear-640b-p	urs0201	attachment	point	crossing slot 43	84	matched
+rear-640b-p	urs0201	weapons	muzzle	defensive projectile	4	matched
+rear-640b-p	urs0201	weapons	birth	defensive projectile	4	matched
+rear-640b-p	urs0201	weapons	flight	defensive projectile	29	matched
+rear-640b-p	urs0201	weapons	contact	defensive projectile	4	matched
+rear-640b-p	urs0201	targeting	aim	defensive projectile	4	matched
+rear-640b-p	urs0201	targeting	goal	defensive projectile	29	matched
+rear-640b-p	ueb2109	weapons	muzzle	incoming torpedo	4	matched
+rear-640b-p	ueb2109	weapons	birth	incoming torpedo	4	matched
+rear-640b-p	ueb2109	weapons	flight	incoming torpedo	94	matched
+rear-640b-p	ueb2109	weapons	contact	incoming torpedo	3	matched
+rear-640b-p	ueb2109	targeting	aim	incoming torpedo	4	matched
+rear-640b-p	ueb2109	targeting	goal	incoming torpedo	94	matched
+rear-642-a	urs0201	movement	move	enter water under live torpedo fire	1	matched
+rear-642-a	urs0201	terrain	actor	land to water transition	132	matched
+rear-642-p	urs0201	movement	move	enter water under live torpedo fire	1	matched
+rear-642-p	urs0201	terrain	actor	land to water transition	132	matched
+rear-642-p	urs0201	attachment	point	crossing slot 0	119	matched
+rear-642-p	urs0201	attachment	point	crossing slot 7	119	matched
+rear-642-p	urs0201	attachment	point	crossing slot 19	119	matched
+rear-642-p	urs0201	attachment	point	crossing slot 23	119	matched
+rear-642-p	urs0201	attachment	point	crossing slot 25	119	matched
+rear-642-p	urs0201	attachment	point	crossing slot 44	119	matched
+rear-642-p	urs0201	attachment	point	crossing slot 12	119	matched
+rear-642-p	urs0201	attachment	point	crossing slot 22	119	matched
+rear-642-p	urs0201	attachment	point	crossing slot 24	119	matched
+rear-642-p	urs0201	attachment	point	crossing slot 43	119	matched
+rear-642-p	urs0201	weapons	muzzle	defensive projectile	4	matched
+rear-642-p	urs0201	weapons	birth	defensive projectile	4	matched
+rear-642-p	urs0201	weapons	flight	defensive projectile	33	matched
+rear-642-p	urs0201	weapons	contact	defensive projectile	4	matched
+rear-642-p	urs0201	targeting	aim	defensive projectile	4	matched
+rear-642-p	urs0201	targeting	goal	defensive projectile	33	matched
+rear-642-p	ueb2109	weapons	muzzle	incoming torpedo	4	matched
+rear-642-p	ueb2109	weapons	birth	incoming torpedo	4	matched
+rear-642-p	ueb2109	weapons	flight	incoming torpedo	94	matched
+rear-642-p	ueb2109	weapons	contact	incoming torpedo	4	matched
+rear-642-p	ueb2109	targeting	aim	incoming torpedo	4	matched
+rear-642-p	ueb2109	targeting	goal	incoming torpedo	94	matched

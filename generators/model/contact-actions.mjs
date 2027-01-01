@@ -1,6 +1,6 @@
 import { hash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasDeploymentControls, hasStormControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
+import { hasBoardingActions, hasContactActions, hasCrossingControls, hasNavalControls, hasProductionControls, hasEventControls, hasWaterImpactControls, hasTransferControls, hasConsumerControls, hasFlightControls, hasSharedTakeoffFix, hasEmitterControls, hasDeathAndTargetControls, hasLandRoots, hasYardControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasNaturalTargets, hasCargoLossControls, hasAlternateRiderControls, hasWalkerLossControls, hasExtraRiderControls, hasStaticRiderControls, hasPowerControls, hasDamageEmitters, hasCarrierTimers, hasActivationTargets, hasCarrierTakeoff, hasBoardingEffects, hasDamagePoints, hasOpenerPoints, hasTorpedoParents, hasRearTorpedoControl, hasDeploymentControls, hasStormControls, hasHeldControls, hasMovementControls, hasWaterlineControls } from '../../spec/inventory/edition.mjs'
 import { sinkingInputs, shipLossInputs } from './sinking-controls.mjs'
 import { navalInputs } from './naval-controls.mjs'
 import { productionInputs } from './production-controls.mjs'
@@ -204,6 +204,7 @@ const flightControls=measuredControls(table=>receivingInputs(table,true))
 const stormControls=measuredControls(stormInputs)
 const deploymentControls=measuredControls(deploymentInputs)
 const torpedoControls=measuredControls(table=>receivingInputs(table,true,true))
+const rearControls=measuredControls(table=>receivingInputs(table,true,true,{rear:true}))
 const chargeControls=measuredControls(chargeInputs)
 const deathAndTargetControls=measuredControls(deathAndTargetInputs)
 const initialLand=measuredControls(landActionInputs)
@@ -579,7 +580,8 @@ function earlierMotion(record,edition) {
   if (!hasTransferControls(edition)) return water
   const transfer=apply(water,transferControls())
   if (!hasConsumerControls(edition)) return transfer
-  const actions=hasTorpedoParents(edition) ? torpedoControls() :
+  const actions=hasRearTorpedoControl(edition) ? rearControls() :
+    hasTorpedoParents(edition) ? torpedoControls() :
     hasFlightControls(edition) ? flightControls() : receivingControls()
   const flight=apply(apply(transfer,diveControls()),actions)
   const emitters=hasEmitterControls(edition) ? apply(flight,chargeControls()) : flight

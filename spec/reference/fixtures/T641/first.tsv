@@ -1,0 +1,4 @@
+set	case	side	tick	stage	row	field	entity	id	slot	eventsUnequal	pointsUnequal
+T640	rear-640-p	prior	184	point	378	y	1	urs0201	7	131	80
+T640	rear-640b-p	prior	184	point	61	y	1	urs0201	7	118	110
+T642	rear-642-p	prior	179	point	474	x	1	urs0201	7	1234	771

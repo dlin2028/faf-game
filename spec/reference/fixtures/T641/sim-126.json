@@ -1,0 +1,306 @@
+{
+  "pin": "932f47521000a8becbfbd7c6dd5d810820f9f8a56f9317f560d648c1f18d52e6",
+  "ids": 675,
+  "variants": {
+    "base": 593,
+    "spawn": 37,
+    "external": 7,
+    "preset": 25,
+    "placeholder": 13
+  },
+  "exercisedIds": 610,
+  "queries": {
+    "exact": 4548,
+    "absent": 220,
+    "special": 184,
+    "count": 73,
+    "local": 5,
+    "undisclosed": 4
+  },
+  "structural": {
+    "groups": 170,
+    "paths": 199,
+    "t246Groups": 0,
+    "t246Models": 0
+  },
+  "actions": {
+    "ids": 276,
+    "entries": 545,
+    "groups": 482,
+    "paths": 477,
+    "timing": {
+      "retained": 133,
+      "exact": 337,
+      "missing": 7
+    },
+    "read": 333,
+    "readTiming": {
+      "retained": 77,
+      "exact": 256
+    },
+    "channels": {
+      "exact": 8241,
+      "none": 2947,
+      "different": 459,
+      "omitted": 1351,
+      "extra": 14
+    },
+    "missing": [],
+    "observedNonExactPaths": 96,
+    "testedNonExactPaths": 117
+  },
+  "applicable": {
+    "movement": 223,
+    "terrain": 617,
+    "collision": 675,
+    "targeting": 378,
+    "weapons": 284,
+    "damage": 675,
+    "destruction": 675,
+    "death-effects": 228,
+    "intel": 594,
+    "special": 491,
+    "rider": 162,
+    "docking": 48,
+    "factory": 85,
+    "transport": 21,
+    "release": 21,
+    "construction": 166,
+    "interruption": 166,
+    "shields": 22,
+    "economy": 220,
+    "upgrade": 69,
+    "naval": 67,
+    "repair": 60,
+    "enhancement": 33,
+    "reclaim": 59,
+    "capture": 52,
+    "sinking": 42
+  },
+  "operations": {
+    "counts": {
+      "matched": 2429,
+      "different": 0,
+      "blocked": 100,
+      "untested": 3604
+    },
+    "totals": {
+      "movement": {
+        "matched": 123,
+        "different": 0,
+        "blocked": 0,
+        "untested": 100
+      },
+      "terrain": {
+        "matched": 90,
+        "different": 0,
+        "blocked": 17,
+        "untested": 510
+      },
+      "collision": {
+        "matched": 95,
+        "different": 0,
+        "blocked": 20,
+        "untested": 560
+      },
+      "targeting": {
+        "matched": 165,
+        "different": 0,
+        "blocked": 0,
+        "untested": 213
+      },
+      "weapons": {
+        "matched": 165,
+        "different": 0,
+        "blocked": 0,
+        "untested": 119
+      },
+      "damage": {
+        "matched": 426,
+        "different": 0,
+        "blocked": 20,
+        "untested": 229
+      },
+      "destruction": {
+        "matched": 442,
+        "different": 0,
+        "blocked": 20,
+        "untested": 213
+      },
+      "death-effects": {
+        "matched": 128,
+        "different": 0,
+        "blocked": 0,
+        "untested": 100
+      },
+      "intel": {
+        "matched": 10,
+        "different": 0,
+        "blocked": 19,
+        "untested": 565
+      },
+      "special": {
+        "matched": 39,
+        "different": 0,
+        "blocked": 1,
+        "untested": 451
+      },
+      "rider": {
+        "matched": 25,
+        "different": 0,
+        "blocked": 1,
+        "untested": 136
+      },
+      "docking": {
+        "matched": 47,
+        "different": 0,
+        "blocked": 0,
+        "untested": 1
+      },
+      "factory": {
+        "matched": 60,
+        "different": 0,
+        "blocked": 0,
+        "untested": 25
+      },
+      "transport": {
+        "matched": 10,
+        "different": 0,
+        "blocked": 0,
+        "untested": 11
+      },
+      "release": {
+        "matched": 10,
+        "different": 0,
+        "blocked": 0,
+        "untested": 11
+      },
+      "construction": {
+        "matched": 47,
+        "different": 0,
+        "blocked": 0,
+        "untested": 119
+      },
+      "interruption": {
+        "matched": 139,
+        "different": 0,
+        "blocked": 0,
+        "untested": 27
+      },
+      "shields": {
+        "matched": 22,
+        "different": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "economy": {
+        "matched": 75,
+        "different": 0,
+        "blocked": 0,
+        "untested": 145
+      },
+      "upgrade": {
+        "matched": 69,
+        "different": 0,
+        "blocked": 0,
+        "untested": 0
+      },
+      "naval": {
+        "matched": 42,
+        "different": 0,
+        "blocked": 0,
+        "untested": 25
+      },
+      "repair": {
+        "matched": 52,
+        "different": 0,
+        "blocked": 1,
+        "untested": 7
+      },
+      "enhancement": {
+        "matched": 8,
+        "different": 0,
+        "blocked": 0,
+        "untested": 25
+      },
+      "reclaim": {
+        "matched": 49,
+        "different": 0,
+        "blocked": 1,
+        "untested": 9
+      },
+      "capture": {
+        "matched": 49,
+        "different": 0,
+        "blocked": 0,
+        "untested": 3
+      },
+      "sinking": {
+        "matched": 42,
+        "different": 0,
+        "blocked": 0,
+        "untested": 0
+      }
+    }
+  },
+  "comparison": {
+    "trials": 1946,
+    "paired": 973,
+    "matchedLive": 1946,
+    "matchedEvents": 1946,
+    "strict": 35,
+    "exactTails": 37,
+    "nativeMismatches": 0,
+    "missingReports": 11,
+    "metrics": {
+      "state": {
+        "live": 936708,
+        "differentRows": 0,
+        "differentTicks": 0,
+        "tailDifferences": 0
+      },
+      "checks": {
+        "live": 20512,
+        "differentRows": 0,
+        "differentTicks": 0,
+        "tailDifferences": 0
+      },
+      "views": {
+        "live": 936708,
+        "differentRows": 0,
+        "differentTicks": 0,
+        "tailDifferences": 13285
+      },
+      "entries": {
+        "live": 12357554,
+        "differentRows": 0,
+        "differentTicks": 0,
+        "tailDifferences": 108237
+      }
+    }
+  },
+  "prior": "888df6c42be1b98faa8886631357b82ae20afb30f5d468bf240037e892936934",
+  "delta": {
+    "jobs": 1946,
+    "nonNeutral": 0,
+    "incomplete": 0,
+    "live": {
+      "matched": 1940,
+      "recovered": 6,
+      "regressed": 0,
+      "different": 0
+    },
+    "ordered": {
+      "matched": 1943,
+      "recovered": 3,
+      "regressed": 0,
+      "different": 0
+    },
+    "strict": {
+      "matched": 24,
+      "recovered": 11,
+      "regressed": 3,
+      "different": 1908
+    }
+  }
+}

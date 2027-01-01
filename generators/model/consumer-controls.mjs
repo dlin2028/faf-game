@@ -758,7 +758,7 @@ export function aimModel(record,table) {
 
 // Include the T433 target controls and the T432 water point in the
 // existing movement hierarchy. Keep the action slots in numeric order.
-export function receivingInputs(table,flight=false,torpedoes=false) {
+export function receivingInputs(table,flight=false,torpedoes=false,{rear=false}={}) {
   const roster=new Map(table('roster').map(r=>[r.id,r]))
   const points=Map.groupBy(table('controls'),r=>r.key)
   function anchor(id,scale,count,slot,parent,name) {
@@ -812,15 +812,17 @@ export function receivingInputs(table,flight=false,torpedoes=false) {
     }
   }
   // T626 confirmed both launcher parents during the reverse transition.
-  // T431 measured additional channels on this action. Leave those untouched.
+  // T640 also observed slot 7 during rear targeting and defensive fire.
   let extra
   if (torpedoes) {
     const prefix='T431/urs0201-273-other-'
-    const extraInputs=table(prefix+'inputs',fixtures).filter(t=>t.slot==='9'||t.slot==='11')
+    const slots=rear ? [7,9,11] : [9,11]
+    const extraInputs=table(prefix+'inputs',fixtures).filter(t=>slots.includes(+t.slot))
     const digests=new Set(extraInputs.map(t=>t.refSha256))
     const extraValues=table(prefix+'values',fixtures).filter(t=>digests.has(t.refSha256))
+    if (rear) names.set('273/7','Lug7')
     names.set('273/9','Lug9')
-    expected.set('273',[0,9,11])
+    expected.set('273',[0,...slots])
     // T629 observed the same launch-time dependency on the awakening
     // XRL0403. Its mesh comes from the resolved XRL0404 package.
     const group='342',clip='/units/xrl0403/xrl0403_awake.sca'

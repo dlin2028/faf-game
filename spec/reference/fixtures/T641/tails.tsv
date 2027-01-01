@@ -1,0 +1,7 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T639	air-water-421-xsa0304-13-a	regressed	1545d3cd1a3a3bb04c2ff40349f5b1a4004465761bf9eb27c02ced40192aa738	450	views	21	22	1	472	presence
+T639	air-water-421-xsa0304-13-a	regressed	1545d3cd1a3a3bb04c2ff40349f5b1a4004465761bf9eb27c02ced40192aa738	450	entries	53	55	2	472	presence
+T639	industry-advance-shield-a	regressed	8d5054c1029f4bf715a44095fa0a9be97f3bb87eda76ecd28d1a6811b1dc4c4b	3100	views	25	26	1	3126	presence
+T639	industry-advance-shield-a	regressed	8d5054c1029f4bf715a44095fa0a9be97f3bb87eda76ecd28d1a6811b1dc4c4b	3100	entries	355	365	10	3126	presence
+T639	aim514-p	regressed	4a527c10fbb957d9bb995c7e91530d9a64d8c70572413fd6e4c10cc0e01ae5cb	200	views	17	24	7	218	presence
+T639	aim514-p	regressed	4a527c10fbb957d9bb995c7e91530d9a64d8c70572413fd6e4c10cc0e01ae5cb	200	entries	256	340	84	218	presence
