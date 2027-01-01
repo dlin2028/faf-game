@@ -1,3 +1,5 @@
+import { orbital,orbitalCases } from './orbital.mjs'
+import { afloat,afloatCases } from './afloat.mjs'
 import { undersea,underseaCases } from './undersea.mjs'
 import { waterEntry,waterEntryCases } from './water-entry.mjs'
 import { structureHits,structureHitsCases } from './structure-hits.mjs'
@@ -77,6 +79,10 @@ generators.waterEntry=waterEntry
 families.waterEntry=waterEntryCases
 generators.undersea=undersea
 families.undersea=underseaCases
+generators.afloat=afloat
+families.afloat=afloatCases
+generators.orbital=orbital
+families.orbital=orbitalCases
 generators.landEffects=landEffects
 generators.boardingContact=boardingContact
 families.boardingContact=boardingCases

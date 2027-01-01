@@ -1,0 +1,13 @@
+arm	entity	tick	selector	slot	value	equal
+stable	3	121	Arm_Muzzle	14	4281bc06 4147ebc5 431c73eb	1
+stable	1	122	Arm_Muzzle	14	3ff5e52c 4147ebc5 431c4631	1
+stable	2	122	Arm_Muzzle	14	412e88d0 4147ebc5 431c31fe	0
+arm	3	121	Arm_Muzzle	14	4281bc06 4147ebc5 431c73eb	1
+arm	1	122	Arm_Muzzle	14	3ff5e52c 4147ebc5 431c4631	1
+arm	2	122	Arm_Muzzle	14	412e88d0 4147ebc5 431c31fe	0
+socket	3	121	Arm_Muzzle	14	4281bc06 4147ebc5 431c73eb	1
+socket	1	122	Arm_Muzzle	14	3ff5e52c 4147ebc5 431c4631	1
+socket	2	122	Arm_Muzzle	14	412e88cf 4147ebc5 431c31fe	1
+both	3	121	Arm_Muzzle	14	4281bc06 4147ebc5 431c73eb	1
+both	1	122	Arm_Muzzle	14	3ff5e52c 4147ebc5 431c4631	1
+both	2	122	Arm_Muzzle	14	412e88cf 4147ebc5 431c31fe	1

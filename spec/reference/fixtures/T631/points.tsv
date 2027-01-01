@@ -1,0 +1,17 @@
+arm	slot	observed	moving	focus
+stable	0	882	0	0
+stable	6	882	5	0
+stable	8	882	5	0
+stable	14	882	5	35
+arm	0	882	0	0
+arm	6	882	0	0
+arm	8	882	0	0
+arm	14	882	0	35
+socket	0	882	0	0
+socket	6	882	5	0
+socket	8	882	5	0
+socket	14	882	5	0
+both	0	882	0	0
+both	6	882	0	0
+both	8	882	0	0
+both	14	882	0	0

@@ -1,0 +1,13 @@
+arm	entity	tick	selector	value	equal
+stable	1	39	Attachpoint01	40a32fff 417fea1e 4281122a	1
+stable	2	39	Attachpoint01	40dcd001 417fea1e 42beedd7	1
+stable	3	39	Attachpoint01	43100378 417fea1e 42fa1852	1
+socket	1	39	Attachpoint01	40a32fff 417fea1e 4281122a	1
+socket	2	39	Attachpoint01	40dcd001 417fea1e 42beedd7	1
+socket	3	39	Attachpoint01	43100378 417fea1e 42fa1852	1
+effects	1	39	Attachpoint01	40a32fff 417fea1e 4281122a	1
+effects	2	39	Attachpoint01	40dcd001 417fea1e 42beedd7	1
+effects	3	39	Attachpoint01	43100378 417fea1e 42fa1852	1
+both	1	39	Attachpoint01	40a32fff 417fea1e 4281122a	1
+both	2	39	Attachpoint01	40dcd001 417fea1e 42beedd7	1
+both	3	39	Attachpoint01	43100378 417fea1e 42fa1852	1

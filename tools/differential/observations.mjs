@@ -1,3 +1,5 @@
+import { orbitalFields,orbitalProbes } from './orbital.mjs'
+import { afloatFields,afloatProbes } from './afloat.mjs'
 import { underseaFields,underseaProbes } from './undersea.mjs'
 import { entryFields,entryProbes } from './water-entry.mjs'
 import { structurePointFields,structurePointProbes } from './structure-hits.mjs'
@@ -92,6 +94,8 @@ fields.mobileDamage=mobileHitFields
 fields.structureHits=structurePointFields
 fields.waterEntry=entryFields
 fields.undersea=underseaFields
+fields.afloat=afloatFields
+fields.orbital=orbitalFields
 fields.boardingContact=boardingFields
 fields.landEffects=landFields
 fields.ferry=ferryFields
@@ -115,6 +119,8 @@ const probes = {
   structureHits:structurePointProbes,
   waterEntry:entryProbes,
   undersea:underseaProbes,
+  afloat:afloatProbes,
+  orbital:orbitalProbes,
   boardingContact:boardingProbes,
   landEffects:landProbes,
   structure:structureProbes,

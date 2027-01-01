@@ -1,0 +1,7 @@
+mode	points	matched	unequal	unequalFocused	unequalNamed
+refref	3528	3528	0	0	0
+refsim	3528	3478	50	35	1
+refonly6	3528	3493	35	35	1
+refonly14	3528	3513	15	0	0
+refboth	3528	3528	0	0	0
+simsim	3528	3528	0	0	0

@@ -1,0 +1,4 @@
+opID	op	path	entity	slot	selector	product	siteXYZ	callbackTick	bindingOrdinal	refBindingXYZ	simBindingXYZ	created	ended	end	emissions	firstEmit	lastEmit	unequalSameTickPoints
+108	AttachBeamEntityToEntity	/effects/emitters/build_beam_01_emit.bp	3	14	Arm_Muzzle	4	42850000 41400000 431e8000	121	2132	4281bc06 4147ebc5 431c73eb	4281bc06 4147ebc5 431c73eb	122	190	script	68	122	189	0
+112	AttachBeamEntityToEntity	/effects/emitters/build_beam_01_emit.bp	1	14	Arm_Muzzle	5	40900000 41400000 431e8000	122	2155	3ff5e52c 4147ebc5 431c4631	3ff5e52c 4147ebc5 431c4631	123	190	script	67	123	189	34
+116	AttachBeamEntityToEntity	/effects/emitters/build_beam_01_emit.bp	2	14	Arm_Muzzle	6	41480000 41400000 431c8000	122	2157	412e88cf 4147ebc5 431c31fe	412e88d0 4147ebc5 431c31fe	123	190	script	67	123	189	0
