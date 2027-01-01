@@ -1,0 +1,16 @@
+id	unit	mechanic	stage	state	rows	different	control
+split-661-open-p	urb2108	special	stock	matched	7	0	-
+split-661-open-p	urb2108	targeting	strike	matched	2046	0	-
+split-661-open-p	urb2108	weapons	birth	matched	2046	0	-
+split-661-beam-p	urb2108	special	stock	matched	7	0	-
+split-661-beam-p	urb2108	targeting	strike	matched	2011	0	-
+split-661-beam-p	urb2108	weapons	birth	matched	2220	0	-
+split-661-beam-p	urb4201	targeting	launch	matched	1686	0	-
+split-661-beam-p	urb4201	weapons	hit	matched	1686	0	-
+split-661-beam-p	urb4201	special	intercept	matched	6027	0	split-661-open-p
+split-661-round-p	urb2108	special	stock	matched	7	0	-
+split-661-round-p	urb2108	targeting	strike	matched	2021	0	-
+split-661-round-p	urb2108	weapons	birth	matched	2210	0	-
+split-661-round-p	xsb4201	targeting	launch	matched	1843	0	-
+split-661-round-p	xsb4201	weapons	impact	matched	1843	0	-
+split-661-round-p	xsb4201	special	intercept	matched	6174	0	split-661-open-p

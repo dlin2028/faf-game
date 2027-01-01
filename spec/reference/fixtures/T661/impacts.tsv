@@ -1,0 +1,10 @@
+id	event	tick	actor	projectile	kind	victim
+split-661-open-p	1518	492	1048577	269484033	Unit	2
+split-661-beam-p	2697	483	1048577	269484032	Terrain	-1
+split-661-beam-p	2800	487	1048577	269484036	Terrain	-1
+split-661-beam-p	2947	495	1048577	269484034	Terrain	-1
+split-661-round-p	2394	470	1	268435456	Projectile	269484033
+split-661-round-p	2813	485	1	268435457	Projectile	269484035
+split-661-round-p	2850	486	1048577	269484032	Terrain	-1
+split-661-round-p	3001	493	1048577	269484036	Terrain	-1
+split-661-round-p	3031	494	1048577	269484034	Terrain	-1

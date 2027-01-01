@@ -1,0 +1,7 @@
+id	event	tick	actor	phase	number	kind	selector	target
+split-661-beam-p	28	5	1	stop	0	nil	-	-1
+split-661-beam-p	2170	465	1	start	1	string	Turret_Muzzle	269484033
+split-661-beam-p	2272	467	1	stop	1	table	-	-1
+split-661-beam-p	2663	483	1	start	2	string	Turret_Muzzle	269484035
+split-661-beam-p	2747	485	1	stop	2	table	-	-1
+split-661-beam-p	3064	502	1	stop	2	nil	-	-1

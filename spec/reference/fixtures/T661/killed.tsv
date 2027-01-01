@@ -1,0 +1,5 @@
+id	event	tick	actor	projectile	source	type	overkill	hp
+split-661-beam-p	2202	465	1048577	269484033	1	Normal	1	0
+split-661-beam-p	2695	483	1048577	269484035	1	Normal	1	0
+split-661-round-p	2405	470	1048577	269484033	1	Normal	1	0
+split-661-round-p	2824	485	1048577	269484035	1	Normal	1	0

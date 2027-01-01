@@ -13,6 +13,14 @@ const podMatches = new Map([
 ])
 
 export function matchSeed(id='') {
+  if (id.startsWith('sink-650-')) {
+    assert(/^sink-650-late-9823-[ap]$/.test(id),'Unregistered late seed')
+    return 9823
+  }
+  if (id.startsWith('sink-648-late-9828-') || id.startsWith('sink-648-early-9828-')) {
+    assert(/^sink-648-(?:early|late)-9828-[ap]$/.test(id),'Unregistered shore seed')
+    return 9828
+  }
   if (id.startsWith('storm-638-')) {
     assert(/^storm-638-9828-[ap]$/.test(id),'Unregistered replacement match')
     return 9828
@@ -169,9 +177,10 @@ export const syrtisPins={
 
 export function syrtisLab(repo,folder,id){
   assert(folder,'Specify the generated Syrtis Plateau map directory')
-  assert(/^(?:storm-(?:637|638-9828)|rear-642)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
+  assert(/^(?:storm-(?:637|638-9828)|rear-642|sink-648-(?:early|late)(?:-9828)?|sink-650-late-9823|vision-655|split-661-(?:open|beam|round)|flare-659-(?:uab|xsb|ueb)2108-(?:open|defense)|preset-656-(?:ual|uel|url|xsl)0301(?:-[a-z0-9]+)?)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
   const seed=matchSeed(id)
   const files={...syrtisPins}
+  if(seed===9823)files['match.lua']='cc71057f48312252b23f8cb02eba71978c5cfd708ad24522c0eaa5446dfd6379'
   if(seed===9828)files['match.lua']='26509751c8aecb3f64cc6632a7750ef6ad501df41c8fd9d5c39078e2c15b19f1'
   const data=render(repo,seed,syrtisStem,1024)
   for(const ext of ['.scmap','_save.lua'])

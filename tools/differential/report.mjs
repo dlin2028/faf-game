@@ -1,5 +1,10 @@
 import { activateLauncherBands } from './launcher-bands.mjs'
 import { activateDart, schedule as dartSchedule } from './dart.mjs'
+import { activateSplit, splitContrasts } from './split-observations.mjs'
+import { activateFlare, flareContrasts } from './flare-observations.mjs'
+import { activatePreset } from './preset-observations.mjs'
+import { activateVision } from './vision.mjs'
+import { activateShoreDeath, killTick } from './shore-death.mjs'
 import { activateRear, placementTick } from './rear.mjs'
 import { activateStorm } from './storm.mjs'
 import { activateCreationEffects } from './creation-effects.mjs'
@@ -110,6 +115,16 @@ export function activation(row,neutral=false) {
     if(!job.probe||neutral) activateLauncherBands(job,events,add)
   } else if (job.kind==='dart') {
     if(!job.probe||neutral) activateDart(job,events,add)
+  } else if (job.kind==='split') {
+    if(job.probe&&neutral) activateSplit(job,events,add)
+  } else if (job.kind==='flare') {
+    if(job.probe&&neutral) activateFlare(job,events,add)
+  } else if (job.kind==='preset') {
+    if(job.probe&&neutral) activatePreset(job,events,add)
+  } else if (job.kind==='vision') {
+    if(job.probe&&neutral) activateVision(events,add)
+  } else if (job.kind==='shoreDeath') {
+    if(!job.probe||neutral) activateShoreDeath(job,events,add)
   } else if (job.kind==='rear') {
     if(!job.probe||neutral) activateRear(job,events,add)
   } else if (job.kind==='storm') {
@@ -349,6 +364,10 @@ export function family(job) {
   const { id, probe, digest, ...inputs } = job
   if (job.kind==='storm') inputs.seed=matchSeed(id)
   if (job.kind==='rear') inputs.placed=placementTick(id)
+  if (job.kind==='shoreDeath') {
+    inputs.seed=matchSeed(id)
+    inputs.killed=killTick(id)
+  }
   if (job.kind==='dart') inputs.schedule = dartSchedule(job)
   return sha256(JSON.stringify(inputs))
 }
@@ -376,7 +395,7 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire','waterEntry','undersea','afloat','orbital','creationEffects','storm','rear','dart','launcherBands'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire','waterEntry','undersea','afloat','orbital','creationEffects','storm','rear','shoreDeath','dart','launcherBands','vision','preset','flare','split'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
@@ -387,6 +406,7 @@ export function report(batch) {
         (probe.job.kind!=='riderDamage'||probe.events.riderDamage.poseFieldsOnly) &&
         (probe.job.kind!=='launcherBands'||probe.events.launcherBands.poseFieldsOnly) &&
         (probe.job.kind!=='dart'||probe.events.dart.poseFieldsOnly) &&
+        (probe.job.kind!=='shoreDeath'||probe.events.shoreDeath.poseFieldsOnly) &&
         (probe.job.kind!=='rear'||probe.events.rear.poseFieldsOnly) &&
         (probe.job.kind!=='structureHits'||probe.events.structureHits.poseFieldsOnly) &&
         (probe.job.kind!=='mobileDamage'||probe.events.mobileDamage.poseFieldsOnly) &&
@@ -407,6 +427,8 @@ export function report(batch) {
     }
     pairs.push(pair)
   }
+  flareContrasts(trials,pairs)
+  splitContrasts(trials,pairs)
   const count = test => trials.filter(test).length
   const sum = select => trials.reduce((n,t)=>n+select(t),0)
   const metrics = Object.fromEntries(streams.map(k=>[k,{

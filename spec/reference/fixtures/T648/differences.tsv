@@ -1,0 +1,7 @@
+arm	id	row	tick	slot	xyz	forward	observed
+base	sink-648-early-9828-p	155	180	3	43e18edc 41bcbf71 441b4922	3f6d2681 3eaf557c 3e2081b0	3f6d2682 3eaf557b 3e2081b0
+base	sink-648-early-9828-p	156	180	15	43e1c375 41be116b 441b4de8	bf2e47a2 bf2d7024 be8e929c	bf2e47a2 bf2d7024 be8e9298
+base	sink-648-early-9828-p	157	180	34	43e17d68 41bb226f 441b43f2	bf7a403d be3edecc bdc959b0	bf7a403f be3edec7 bdc959c0
+omit3	sink-648-early-9828-p	155	180	3	43e18edc 41bcbf71 441b4922	3f6d2681 3eaf557c 3e2081b0	3f6d2682 3eaf557b 3e2081b0
+omit3	sink-648-early-9828-p	156	180	15	43e1c375 41be116b 441b4de8	bf2e47a2 bf2d7024 be8e929c	bf2e47a2 bf2d7024 be8e9298
+omit3	sink-648-early-9828-p	157	180	34	43e17d68 41bb226f 441b43f2	bf7a403d be3edecc bdc959b0	bf7a403f be3edec7 bdc959c0

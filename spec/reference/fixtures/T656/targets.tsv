@@ -1,0 +1,5 @@
+key	alive	entity	seen	radar	chosen	x	y	z	w	qx	qy	qz
+1	false	-1	false	false	-1	-	-	-	-	-	-	-
+2	true	1048577	false	false	-1	360	36.9453125	342	1	0	0	0
+3	true	1048577	true	false	-1	360	36.9453125	342	1	0	0	0
+4	true	1048577	true	false	1048577	360	36.9453125	342	1	0	0	0

@@ -1,0 +1,10 @@
+id	event	tick	actor	weapon	label	slotCount
+flare-659-uab2108-open-p	3	5	1048577	1	CruiseMissile	9
+flare-659-uab2108-defense-p	3	5	1048577	1	CruiseMissile	9
+flare-659-uab2108-defense-p	5	5	1	1	AntiMissile	7
+flare-659-xsb2108-open-p	3	5	1048577	1	CruiseMissile	9
+flare-659-xsb2108-defense-p	3	5	1048577	1	CruiseMissile	9
+flare-659-xsb2108-defense-p	5	5	1	1	AntiMissile	7
+flare-659-ueb2108-open-p	3	5	1048577	1	CruiseMissile	8
+flare-659-ueb2108-defense-p	3	5	1048577	1	CruiseMissile	8
+flare-659-ueb2108-defense-p	5	5	1	1	AntiMissile	7

@@ -1,0 +1,7 @@
+id	event	tick	actor	projectile	kind	victim
+flare-659-uab2108-open-p	1242	497	1048577	269484033	Unit	2
+flare-659-uab2108-defense-p	2457	512	1	268435456	Air	-1
+flare-659-xsb2108-open-p	875	466	1048577	269484033	Unit	2
+flare-659-xsb2108-defense-p	1882	480	1	268435457	Air	-1
+flare-659-ueb2108-open-p	988	485	1048577	269484033	Unit	2
+flare-659-ueb2108-defense-p	1905	483	1	268435456	Projectile	-1

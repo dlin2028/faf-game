@@ -1,0 +1,6 @@
+pair	seed	choiceIndex	pick	observedGroup	observedRate	observedDelay
+sink-648-early	9821	309	194	271	3f5e523f	3ee2fdb2
+sink-648-late	9821	569	199	271	3fa518c2	3e2bff07
+sink-648-late-9828	9828	566	133	271	3f5bb38e	3ea30309
+sink-648-early-9828	9828	311	33	272	3fa60758	3e3a1f63
+sink-650-late-9823	9823	560	190	271	3f3d7b84	3e9d662d

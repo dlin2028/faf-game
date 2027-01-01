@@ -20,7 +20,7 @@ export function sink({subject='drop',probe=false,field='flat'}={}) {
   return {plan,script:subject==='drop'?cargo(plan):scenario(plan)}
 }
 
-function observation({parents,carrierParents,seed}) {
+export function observation({parents,carrierParents,seed}) {
   return `${carrierParents?'\n    do\n    local unit=plane':''}
     local sequence=0
     local draw=0

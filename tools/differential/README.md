@@ -191,6 +191,52 @@ Report a changed damage selection, an unequal attachment and a failed
 live comparison independently. Only a measured launch can establish a
 birth difference.
 
+## Sinking on generated terrain
+
+Use the [T648 procedure](../../spec/reference/fixtures/T648/README.md)
+with the pinned Syrtis field available to both providers. Generate
+`shoreDeath` for the first two timing pairs and use `shoreSeed`,
+`shoreEarlySeed` and `shoreLate` for the other match seeds. Each
+pair has an ordinary arm and an observed arm. Group by kill tick,
+match seed and field. Compare markers within each recording. Preserve
+the final moving pose through death, distinguish the new clock from
+its first evaluated pose and sample every requested ancestor.
+Run `node --test tests/differential-shore-death.test.mjs` for the
+installed and isolated controls.
+
+## Land vision
+
+Generate `--family vision` for the [41 stationary land observers](../../spec/reference/fixtures/T655/README.md).
+Use the pinned Syrtis field for both arms. The ordinary and observed
+recordings must agree through the cap before assigning coverage. The
+standalone `vision-radius.mjs` diagnostic takes a previously verified
+control and a fresh output directory. It changes one observer and
+requires detection in sight, scheduled checks and native desyncs.
+Keep the fault directory out of ordinary reruns and reports.
+
+## Support commander presets
+
+Use `--family presetPilot`, then `--family presetRest`, for the
+[T656 cases](../../spec/reference/fixtures/T656/README.md).
+The combined family `preset` covers all 25 assigned variants and
+their four bare controls. Use the generated Syrtis field. Compare
+installation timing, observed live radius, movement, targeting and
+main fire on each pair. Keep an incomplete report even if a repeat
+of the same scenario stores it.
+
+## Tactical missiles and flare defense
+
+Use `--family flare` on Syrtis to run the [T659 schedule](../../spec/reference/fixtures/T659/README.md).
+Keep all 12 recordings in one batch. The defense comparison requires
+an otherwise identical bare attack and neutral probes on both arms.
+
+## Split missiles under beam and projectile defense
+
+Use `--family split` for the [six T661 cases](../../spec/reference/fixtures/T661/README.md).
+Run all three pairs together on Syrtis. A fragment may damage the target
+after a successful interception. Record the actual damage and surviving
+children alongside the hit and launcher notification.
+
 ## Reference reviewer
 
 Only the specification reviewer runs this step. Follow

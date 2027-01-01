@@ -1,0 +1,13 @@
+id	position	trial	launcher	defended	probe	source	defense	target	endTick	jobSHA256	replayBytes
+flare-659-uab2108-open-a	1	40-urs0201-air-auto-34	uab2108	false	false	1048577	-	2	559	2e9a06bfe864abd0b49b74462a7ba69adaff8a915ac4bb8ea2ad5c775357d5c3	6177
+flare-659-uab2108-open-p	2	40-urs0201-air-auto-34	uab2108	false	true	1048577	-	2	559	c8a2d1ef49070f0318864e459b224befae2726e55a209552b3e8228bdcaf1f8c	6191
+flare-659-uab2108-defense-a	3	40-urs0201-air-auto-34	uab2108	true	false	1048577	1	3	559	01c087690ea45559cb46f9edfca04a276b1a5d5ea327f1d93d9c834958d30843	6170
+flare-659-uab2108-defense-p	4	40-urs0201-air-auto-34	uab2108	true	true	1048577	1	3	559	177b019ce718da108610e0b81af1bbdaaac4a44021293cf86c51465ab8e54080	6184
+flare-659-xsb2108-open-a	5	40-urs0201-air-auto-34	xsb2108	false	false	1048577	-	2	559	4103501bb23bfcc0562ebf32d2cb964fbd9ed639aa77f89733123aedb76ca102	6177
+flare-659-xsb2108-open-p	6	40-urs0201-air-auto-34	xsb2108	false	true	1048577	-	2	559	a84088aecdd53ed9a5c4bef61612e1e14619c1d5b4e15c3ea69a2078b7dea018	6177
+flare-659-xsb2108-defense-a	7	40-urs0201-air-auto-34	xsb2108	true	false	1048577	1	3	559	7a6df5786de9c6e6db8280ab2b337621c64d22ed4f5eeb9be12f9e65760e7af0	6170
+flare-659-xsb2108-defense-p	8	40-urs0201-air-auto-34	xsb2108	true	true	1048577	1	3	559	3c93e5b2095228fccaa239c42c14174e52a9665c32235c1cec46f09a6171f1bf	6184
+flare-659-ueb2108-open-a	9	40-urs0201-air-auto-34	ueb2108	false	false	1048577	-	2	559	edd18d5b478fc15860d4c5ed738311217e6a87b6ebfdaddc82af62f79e7e322d	6191
+flare-659-ueb2108-open-p	10	40-urs0201-air-auto-34	ueb2108	false	true	1048577	-	2	559	d3285dd9b1ba42470688472a6ccbc63f53d7e1df77ea527cbe266b5145b4a22d	6177
+flare-659-ueb2108-defense-a	11	40-urs0201-air-auto-34	ueb2108	true	false	1048577	1	3	559	8295afc378be732f2dc6a2e4f8229584cdf5c2be71ebf0f3dd16659d66a91d3a	6198
+flare-659-ueb2108-defense-p	12	40-urs0201-air-auto-34	ueb2108	true	true	1048577	1	3	559	5f1007d86a5bc7b901877ba225cb974e4d61a394551a1f0b752fcdbd6ec5c972	6177

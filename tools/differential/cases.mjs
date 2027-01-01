@@ -1,5 +1,10 @@
 import { launcherBands, launcherBandCases } from './launcher-bands.mjs'
 import { dart, dartCases } from './dart.mjs'
+import { split, splitCases } from './split.mjs'
+import { flare, tacticalCases } from './tactical.mjs'
+import { preset, presetCases, presetPilot, presetRest } from './preset.mjs'
+import { vision, visionCases } from './vision.mjs'
+import { shoreDeath, shoreDeathCases, shoreSeedCases, shoreEarlySeedCases, shoreLateCases } from './shore-death.mjs'
 import { crossing, rearCases, shoreCases } from './rear.mjs'
 import { storm,stormCases } from './storm.mjs'
 import { creationEffects,effectsCases } from './creation-effects.mjs'
@@ -97,6 +102,21 @@ families.launcherBands=launcherBandCases
 families.dart=dartCases
 families.rear=rearCases
 families.shore=shoreCases
+generators.split=split
+families.split=splitCases
+generators.flare=flare
+families.flare=tacticalCases
+generators.preset=preset
+families.preset=presetCases
+families.presetPilot=presetPilot
+families.presetRest=presetRest
+generators.vision=vision
+families.vision=visionCases
+generators.shoreDeath=shoreDeath
+families.shoreDeath=shoreDeathCases
+families.shoreSeed=shoreSeedCases
+families.shoreEarlySeed=shoreEarlySeedCases
+families.shoreLate=shoreLateCases
 generators.storm=storm
 families.storm=stormCases
 generators.landEffects=landEffects

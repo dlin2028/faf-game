@@ -24,7 +24,7 @@ const mountsDigest = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03e
 function inputs(job){
   const repo=resolve(fixtures,'../../..')
   if(job.field==='syrtis'){
-    assert.equal(job.kind,job.id.startsWith('rear-642-')?'rear':'storm')
+    assert.equal(job.kind,job.id.startsWith('split-661-')?'split':job.id.startsWith('flare-659-')?'flare':job.id.startsWith('preset-656-')?'preset':job.id.startsWith('vision-655-')?'vision':job.id.startsWith('rear-642-')?'rear':/^sink-(648|650)-/.test(job.id)?'shoreDeath':'storm')
     return {...syrtisLab(repo,process.env.FAF_GAME_SYRTIS_FIELD,job.id),stem:syrtisStem,digest:syrtisMounts}
   }
   return {...actorLab(repo,job.field,job.id),stem:'mount/maps/actor_lab.v0001/actor_lab',digest:mountsDigest}
@@ -286,6 +286,56 @@ export function verifyBatchTools(receipt) {
 
 export const runBatch = options => run(options, false)
 export const diagnoseRiderFault = options => run(options, true)
+
+// A separate stimulus constructed before launch. Keep this outside
+// installed batches, which always require the original scenario digest.
+export async function diagnoseVisionRadius({work,kit,pin,bin,out}){
+  const {job,script}=generate({id:'vision-655-p',kind:'vision',field:'syrtis',probe:true})
+  const lab=inputs(job)
+  const origin=reference(work,job,false,lab)
+  const {m,replay}=origin
+  const install=recheck(kit,pin)
+  assert.equal(install.engine,engine)
+  assert.equal(Number(install.faf),3840)
+  const packages=install.files.filter(r=>r.path.startsWith('packages/'))
+  assert.equal(packages.length,9)
+  assert.deepEqual(packages.map(f=>[basename(f.path),f.sha256]),m.mounts.slice(1,10).map(f=>[f.name,f.sha256]))
+  const root=freshDirectory(out,[work,kit,bin])
+  const tools=freshDirectory(join(root,'bin'))
+  for(const tool of pins.tools){
+    if(tool.name==='server_x64.exe')continue
+    const path=checkedFile(bin,tool.name)
+    fileMatches(path,tool)
+    copyFileSync(path,join(tools,tool.name),constants.COPYFILE_EXCL)
+  }
+  const line="            actor:SetFireState('1')"
+  assert.equal(script.split(line).length,2)
+  const injected=script.replace(line,line+"\n            if n==1 then actor:SetIntelRadius('Vision',4) end")
+  const diagnostic=sha256(injected)
+  const dir=freshDirectory(join(root,'reduced-radius'))
+  const stimulus=lab.stem+'_script.lua'
+  mkdirSync(dirname(join(dir,lab.stem)),{recursive:true})
+  for(const name of Object.keys(m.files)){
+    if(name!=='match.lua')put(join(dir,name),name===stimulus?injected:lab.data[name])
+  }
+  const check=()=>{
+    origin.check()
+    for(const tool of pins.tools)if(tool.name!=='server_x64.exe')fileMatches(checkedFile(tools,tool.name),tool)
+    for(const [name,expected]of Object.entries(m.files)){
+      if(name!=='match.lua')verify(dir,name,name===stimulus?diagnostic:expected)
+    }
+  }
+  const mounts=[join(dir,'mount'),...packages.map(f=>join(kit,f.path)),join(kit,'content')]
+  check()
+  const run=await play(dir,join(tools,'headless_x64.exe'),replay,mounts,undefined,true)
+  check()
+  const reads=auditReads(join(dir,'access.txt'),replay,[...mounts,tools,dir],lab.stem.slice(6))
+  recheck(kit,pin)
+  const data={sensitivityOnly:true,id:job.id,pin,original:job.digest,diagnostic,
+    replay:m.replaySHA256,manifest:origin.identity.sha256,reads,...run}
+  save(join(dir,'radius-observation.json'),data)
+  return data
+}
 
 export async function runSeries({batches,kit,pin,bin,logsync=false}) {
   assert(batches.length && bin,'a fresh group needs recordings and tools')

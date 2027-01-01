@@ -1,5 +1,10 @@
 import { launcherFields, launcherProbes } from './launcher-bands.mjs'
 import { dartFields, dartProbes } from './dart.mjs'
+import { splitFields,splitProbes } from './split.mjs'
+import { flareFields,flareProbes } from './tactical.mjs'
+import { presetFields,presetProbes } from './preset.mjs'
+import { visionFields,visionProbes } from './vision.mjs'
+import { shoreDeathFields,shoreDeathProbes } from './shore-death.mjs'
 import { rearFields,rearProbes } from './rear.mjs'
 import { stormFields,stormProbes } from './storm.mjs'
 import { effectsFields,effectsProbes } from './creation-effects.mjs'
@@ -105,6 +110,11 @@ fields.creationEffects=effectsFields
 fields.launcherBands=launcherFields
 fields.dart=dartFields
 fields.rear=rearFields
+fields.split=splitFields
+fields.flare=flareFields
+fields.preset=presetFields
+fields.vision=visionFields
+fields.shoreDeath=shoreDeathFields
 fields.storm=stormFields
 fields.boardingContact=boardingFields
 fields.landEffects=landFields
@@ -135,6 +145,11 @@ const probes = {
   launcherBands:launcherProbes,
   dart:dartProbes,
   rear:rearProbes,
+  split:splitProbes,
+  flare:flareProbes,
+  preset:presetProbes,
+  vision:visionProbes,
+  shoreDeath:shoreDeathProbes,
   storm:stormProbes,
   boardingContact:boardingProbes,
   landEffects:landProbes,

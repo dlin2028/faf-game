@@ -1,0 +1,6 @@
+id	event	tick	actor	weapon	label	slotCount
+split-661-open-p	3	5	1048577	1	CruiseMissile	15
+split-661-beam-p	3	5	1048577	1	CruiseMissile	15
+split-661-beam-p	5	5	1	1	Turret01	4
+split-661-round-p	3	5	1048577	1	CruiseMissile	15
+split-661-round-p	5	5	1	1	AntiMissile	5

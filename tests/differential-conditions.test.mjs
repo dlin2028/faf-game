@@ -32,3 +32,10 @@ test('T649 separates tower placement ticks and the generated crossing',()=>{
   assert.notEqual(early.field,shore.field)
   assert.equal(new Set([early,late,shore].map(family)).size,3)
 })
+
+test('T649 groups by kill time and match seed, preserving repeated scripts',()=>{
+  const jobs=conditions('shoreDeath','shoreSeed','shoreEarlySeed','shoreLate')
+  const ordinary=jobs.filter(t=>!t.probe)
+  assert.equal(new Set(ordinary.map(t=>t.digest)).size,2)
+  assert.equal(new Set(ordinary.map(family)).size,5)
+})

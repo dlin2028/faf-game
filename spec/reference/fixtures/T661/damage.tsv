@@ -1,0 +1,5 @@
+id	event	tick	actor	projectile	source	amount	type	hp
+split-661-beam-p	2201	465	1048577	269484033	1	1	Normal	1
+split-661-beam-p	2694	483	1048577	269484035	1	1	Normal	1
+split-661-round-p	2404	470	1048577	269484033	1	1	Normal	1
+split-661-round-p	2823	485	1048577	269484035	1	1	Normal	1

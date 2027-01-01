@@ -1,0 +1,7 @@
+id	position	trial	launcher	defended	probe	source	defense	target	endTick	jobSHA256	replayBytes
+split-661-open-a	1	40-urs0201-air-auto-34	urb2108	false	false	1048577	-	2	559	818db06528d6dfe955aa05ce860ec946ed5ef5522ed1547e906aa9107ac85127	6198
+split-661-open-p	2	40-urs0201-air-auto-34	urb2108	false	true	1048577	-	2	559	0ae32ab5df9364b3583592b326073643793f38d83cae7c917db73888c0023d90	6163
+split-661-beam-a	3	40-urs0201-air-auto-34	urb2108	true	false	1048577	1	3	559	4dddfe121dcf3069c1903b2b88b187f8a677927b52faac12c8fbbeb6f8b0327d	6177
+split-661-beam-p	4	40-urs0201-air-auto-34	urb2108	true	true	1048577	1	3	559	20d518689c955403bd48c7ce723e7e13886a8fa9c44b9e23e4ad91f8893d140d	6170
+split-661-round-a	5	40-urs0201-air-auto-34	urb2108	true	false	1048577	1	3	559	9f8af819dcc65ecf1815cf82f4dfd6a2a1a9425f6cb1df820c219e9f393c6880	6198
+split-661-round-p	6	40-urs0201-air-auto-34	urb2108	true	true	1048577	1	3	559	6bb2dedc9bbe3c46045ca7908c0ec11048103c773dac35312115bb7f81dfcc84	6191

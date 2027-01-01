@@ -1,0 +1,13 @@
+pair	lane	ordinary	probe	firstUnequalBeat	firstUnequalLive
+split-661-open	state	16	11	570	-
+split-661-open	checks	0	0	-	-
+split-661-open	views	17	12	571	-
+split-661-open	entries	151	106	571	-
+split-661-beam	state	13	12	571	-
+split-661-beam	checks	0	0	-	-
+split-661-beam	views	14	14	572	-
+split-661-beam	entries	176	173	572	-
+split-661-round	state	16	15	574	-
+split-661-round	checks	0	0	-	-
+split-661-round	views	17	17	575	-
+split-661-round	entries	185	184	575	-
