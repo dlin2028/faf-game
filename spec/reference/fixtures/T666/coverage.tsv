@@ -1,0 +1,15 @@
+id	attach	detach	slot	active	frames	points	targets	unique	ambiguous	unresolved	other	shots	births	requests	hits	damage
+incoming-663-xsl0001-early-p	41	252	Attachpoint_Lrg_01	-	191	2483	142	142	0	0	0	12	12	2	0	12
+incoming-663-xsl0001-late-p	41	252	Attachpoint_Lrg_01	-	182	2366	88	88	0	0	0	8	8	2	0	7
+incoming-663-uel0001-early-p	41	252	Attachpoint_Lrg_01	-	191	2483	142	142	0	0	0	12	12	2	0	12
+incoming-663-uel0001-late-p	41	252	Attachpoint_Lrg_01	-	182	2366	88	88	0	0	0	8	8	2	0	7
+incoming-664-xsl0001-early-p	41	252	Attachpoint_Lrg_01	-	191	2483	142	142	0	0	0	12	12	2	0	12
+incoming-664-xsl0001-late-p	41	252	Attachpoint_Lrg_01	-	182	2366	88	88	0	0	0	8	8	2	0	7
+incoming-664-uel0001-early-p	41	252	Attachpoint_Lrg_01	-	191	2483	142	142	0	0	0	12	12	2	0	12
+incoming-664-uel0001-late-p	41	252	Attachpoint_Lrg_01	-	182	2366	88	88	0	0	0	8	8	2	0	7
+incoming-665-xsl0001-early-p	41	252	Attachpoint_Lrg_01	17	258	2948	239	239	0	0	0	4	4	5	40	41
+incoming-665-xsl0001-late-p	41	252	Attachpoint_Lrg_01	17	259	3290	256	256	0	0	0	4	4	5	40	42
+incoming-665-uel0001-early-p	41	252	Attachpoint_Lrg_01	17	260	2967	252	252	0	0	0	4	4	5	40	43
+incoming-665-uel0001-late-p	41	252	Attachpoint_Lrg_01	17	260	3296	258	258	0	0	0	4	4	5	40	43
+incoming-668-xsl0001-early-p	41	252	Attachpoint_Lrg_01	-	267	5607	142	142	0	0	0	12	12	2	0	12
+incoming-668-uel0001-early-p	41	252	Attachpoint_Lrg_01	-	267	5073	142	142	0	0	0	12	12	2	0	12

@@ -1,5 +1,6 @@
 import { launcherBands, launcherBandCases } from './launcher-bands.mjs'
 import { dart, dartCases } from './dart.mjs'
+import { incoming, incomingFamilies } from './incoming.mjs'
 import { split, splitCases } from './split.mjs'
 import { flare, tacticalCases } from './tactical.mjs'
 import { preset, presetCases, presetPilot, presetRest } from './preset.mjs'
@@ -102,6 +103,8 @@ families.launcherBands=launcherBandCases
 families.dart=dartCases
 families.rear=rearCases
 families.shore=shoreCases
+generators.incoming=incoming
+Object.assign(families,incomingFamilies)
 generators.split=split
 families.split=splitCases
 generators.flare=flare

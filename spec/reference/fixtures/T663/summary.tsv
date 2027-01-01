@@ -1,0 +1,5 @@
+id	neutral	attach	detach	firstPostDetachAdvance	active	firstRipperTarget	firstMLGTarget	firstRipperLeg	firstMLGLeg	firstLaunch	firstLaunchSlot	firstLegLaunch	births	beamStarts	hits	damageCount	riderHP
+incoming-663-xsl0001-early-p	true	41	252	258	-	261	-	261	-	262	4	262	12	0	0	12	10411
+incoming-663-xsl0001-late-p	true	41	252	258	-	306	-	-	-	307	3	-	8	0	0	7	10866
+incoming-663-uel0001-early-p	true	41	252	258	-	261	-	261	-	262	2	262	12	0	0	12	10911
+incoming-663-uel0001-late-p	true	41	252	258	-	306	-	-	-	307	1	-	8	0	0	7	11366

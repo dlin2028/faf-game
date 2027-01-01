@@ -1,0 +1,5 @@
+id	position	trial	rider	release	probe	carrierEntity	riderEntity	enemyEntity	endTick	jobSHA256	replayBytes
+incoming-668-xsl0001-early-a	1	40-urs0201-air-auto-34	xsl0001	225	false	1	2	1048577	379	03b3357749824f356737d9eb56f43efc8f438d51fc4b48d7d77b56546a231423	4825
+incoming-668-xsl0001-early-p	2	40-urs0201-air-auto-34	xsl0001	225	true	1	2	1048577	379	684279c8d7466e111ac743f05a7cdfcac80a2e295abdd7f50516b79985fe8c0a	4846
+incoming-668-uel0001-early-a	3	40-urs0201-air-auto-34	uel0001	225	false	1	2	1048577	379	aecaca7daf1eaaf1c007853ee705d4b07fc7678ca59510012ced12a8c85f4afb	4832
+incoming-668-uel0001-early-p	4	40-urs0201-air-auto-34	uel0001	225	true	1	2	1048577	379	f639eef8f1d595a36030192b8ec756027b3657452deac6123a731938021362c1	4839

@@ -1,0 +1,9 @@
+id	position	trial	rider	release	probe	carrierEntity	riderEntity	enemyEntity	endTick	jobSHA256	replayBytes
+incoming-664-xsl0001-early-a	1	40-urs0201-air-auto-34	xsl0001	225	false	1	2	1048577	379	581c73466e470f6f4515aa02538f2f5ac925cacf436a9b406b594ae0ee92fc69	4846
+incoming-664-xsl0001-early-p	2	40-urs0201-air-auto-34	xsl0001	225	true	1	2	1048577	379	66cf0b4994c024b67e527e9abe5f83237fb6cba389d9d1fd53d8ebaa7b301d95	4839
+incoming-664-xsl0001-late-a	3	40-urs0201-air-auto-34	xsl0001	305	false	1	2	1048577	379	dfcae102fe8e37af26f257e230bf2beab6f3bbfa20a7620b63c4fb5c96b51f0c	4804
+incoming-664-xsl0001-late-p	4	40-urs0201-air-auto-34	xsl0001	305	true	1	2	1048577	379	07dec4a1fd856f243d82de899d2d8c2e28a5f767cefbac45f30034cfdb3fab1a	4846
+incoming-664-uel0001-early-a	1	40-urs0201-air-auto-34	uel0001	225	false	1	2	1048577	379	28e54675aa4d8c8f7b9bdc05333e3b09e3e85a2548467c9b3a433d44a784f780	4839
+incoming-664-uel0001-early-p	2	40-urs0201-air-auto-34	uel0001	225	true	1	2	1048577	379	54d2ace1fc48cea306a9ea6a6cafc4416e96a5b4c8c24c66e67d335ee4fdbf5d	4825
+incoming-664-uel0001-late-a	3	40-urs0201-air-auto-34	uel0001	305	false	1	2	1048577	379	2517fd3b4a88aec6d2be95f2d613ebfc7ea9f0035dbc92ca155f2f3a406b0403	4825
+incoming-664-uel0001-late-p	4	40-urs0201-air-auto-34	uel0001	305	true	1	2	1048577	379	0c1adfaef98626c8979740186bae5737e94169caba8327b8a68e9c279b2faaa9	4825

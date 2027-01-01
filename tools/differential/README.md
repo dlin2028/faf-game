@@ -237,6 +237,17 @@ Run all three pairs together on Syrtis. A fragment may damage the target
 after a successful interception. Record the actual damage and surviving
 children alongside the hit and launcher notification.
 
+## Incoming fire on transported commanders
+
+Use `incoming` for [four release pairs](../../spec/reference/fixtures/T663/README.md).
+Use `fundedFirst` and `fundedSecond` for the two [single-grant batches](../../spec/reference/fixtures/T664/README.md).
+The [sustained](../../spec/reference/fixtures/T665/README.md) family
+activates the beam. Add `incomingSupports` for lower-chain reads during
+fold. The driver resolves each acquired XYZ against the target order
+at observation time and preserves ambiguity. A displaced emitter on an
+inactive beam does not establish a beam hit. Keep the generated Syrtis
+field pinned and compare ordinary and observed results separately.
+
 ## Reference reviewer
 
 Only the specification reviewer runs this step. Follow

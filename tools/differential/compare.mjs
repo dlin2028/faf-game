@@ -1,5 +1,6 @@
 import { inspectLauncherBands } from './launcher-bands.mjs'
 import { inspectDart } from './dart.mjs'
+import { inspectIncoming } from './incoming-observations.mjs'
 import { inspectSplit } from './split-observations.mjs'
 import { inspectFlare } from './flare-observations.mjs'
 import { inspectPreset } from './preset-observations.mjs'
@@ -416,7 +417,8 @@ export function compareEvents(job, left, right) {
   const mobileHits = job.kind==='mobileDamage' ? inspectMobileHits(job,left,right) : null
   const bands = job.kind==='launcherBands' ? inspectLauncherBands(job,left) : null
   const dart = job.kind==='dart' ? inspectDart(job,left) : null
-  const tactical = job.kind==='flare' ? inspectFlare(job,left) : job.kind==='split' ? inspectSplit(job,left) : null
+  const tactical = job.kind==='flare' ? inspectFlare(job,left) : job.kind==='split' ? inspectSplit(job,left) :
+    job.kind==='incoming' ? inspectIncoming(job,left) : null
   const support = job.kind==='preset' ? inspectPreset(job,left) : null
   const sight = job.kind==='vision' ? inspectVision(job,left) : null
   const sinking = job.kind==='shoreDeath' ? inspectShoreDeath(job,left) : null

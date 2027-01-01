@@ -1,0 +1,15 @@
+arm	lane	primaryLive	repeatLive	firstLiveDifference	primaryTail	repeatTail	firstTailDifference
+a	state	381	381	-	12	12	-
+a	checks	8	8	-	0	0	-
+a	views	381	381	-	12	13	393
+a	entries	19608	19608	-	826	893	393
+a	events	174	174	-	0	0	-
+a	results	3	3	-	0	0	-
+a	order	5334	5334	-	0	0	-
+p	state	381	381	-	3	12	382
+p	checks	8	8	-	0	0	-
+p	views	381	381	-	4	13	383
+p	entries	19608	19608	-	272	893	383
+p	events	4941	4941	-	0	0	-
+p	results	3	3	-	0	0	-
+p	order	5334	5334	-	0	0	-
