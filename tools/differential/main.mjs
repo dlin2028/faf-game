@@ -25,8 +25,11 @@ const strings = ['out','cases','work','bin','kit','pin','game','faf','seed','fee
 const options = Object.fromEntries(strings.map(key=>[key,{type:'string'}]))
 options.work.multiple = true
 options.bounded={type:'boolean'}
+options.grouped={type:'boolean'}
+options.logsync={type:'boolean'}
 const { values, positionals } = parseArgs({ options, allowPositionals:true })
 const [mode,...dirs] = positionals
+if(values.grouped || values.logsync)assert.equal(mode,'rerun','use --grouped or --logsync with rerun')
 if (values.plan!==undefined) assert(['rerun','delta'].includes(mode),'use --plan with rerun or delta')
 const rosterPlan = mode==='plan' && ['injury','injuryGaps','fire','travel','water'].includes(values.family) && values.seed!==undefined
 if (values.only!==undefined || values.except!==undefined)
@@ -117,11 +120,11 @@ if (rosterPlan) {
   }
 } else if (mode==='rerun' || mode==='delta') {
   const allowed=['plan','kit','pin','out']
-  if (mode==='rerun') allowed.push('bin')
+  if (mode==='rerun') allowed.push('bin','grouped','logsync')
   assert(!dirs.length && Object.keys(values).every(k=>allowed.includes(k)),'unexpected batch option')
   const out=root('out')
   const {data,delta}=await repeat({ ...settings(), out, plan:root('plan'),
-    bin:mode==='rerun' ? root('bin') : undefined })
+    bin:mode==='rerun' ? root('bin') : undefined, grouped:values.grouped, logsync:values.logsync })
   writeReport(out,data)
   writeCoverage(out,data.trials)
   save(join(out,'delta.json'),delta)

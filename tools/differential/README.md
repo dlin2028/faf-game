@@ -494,6 +494,41 @@ contain the actual results. Exclude these trials from both sides
 when comparing editions. Use the newly measured installation as
 the baseline for the next sweep.
 
+## Verifying several batches against one installation
+
+For a fresh `rerun` on one fixed installation you can add `--grouped`.
+Keep all the usual arguments and the same plan. By default the runner
+checks the entire installation before and after each batch. Grouping
+checks it twice per invocation, with a recursive file watcher during
+the interval. A reported write or watcher error invalidates the run,
+including a write subsequently reversed. Use a local immutable input
+tree that supports recursive watching. A watcher cannot prove the
+absence of every transient modification.
+
+Each recording still uses a separate process. Tool pins, generated
+commands, reference recording identities and accessed paths are checked
+on each run. The group withholds verified receipts until all launches
+and the closing scan succeed. If it fails, retain the output for
+diagnosis and use a new destination for the next attempt. There is no
+cross-run cache. Offline comparison, fault diagnostics and overlays
+remain separate.
+
+The [four-recording check](../../spec/reference/fixtures/T651/README.md)
+includes the individual stream hashes and observed overhead.
+
+## Capturing a complete event log
+
+Add `--logsync` to a fresh `rerun` to record `/logsync` on every
+headless launch. This uses scfa-re's synchronous log writer. It works
+independently of `--grouped`. Keep the prior installation, content
+pins, reader, commands, field, settings and recordings unchanged
+for the same comparison.
+
+A successful child exit cannot certify the event log. Keep an
+unfinished attempt separate and rerun in an empty destination.
+The [T654 check](../../spec/reference/fixtures/T654/README.md)
+retains two incomplete captures and their exact prefix lengths.
+
 ## Coastal firing and shipyard release
 
 Generate the 44 [T478–481 recordings](../../spec/reference/fixtures/T481/README.md)

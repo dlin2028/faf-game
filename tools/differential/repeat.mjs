@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { freshDirectory } from '../files.mjs'
-import { runBatch, verifyBatchTools } from './candidate.mjs'
+import { runBatch, runSeries, verifyBatchTools } from './candidate.mjs'
 import { loadCases } from './plan.mjs'
 import { generate } from './cases.mjs'
 import { readBatch, report } from './report.mjs'
@@ -87,20 +87,34 @@ function checked(batch,root,pin) {
   return {verified,data}
 }
 
-export async function repeat({plan,kit,pin,bin,out}) {
+export async function repeat({plan,kit,pin,bin,out,grouped=false,logsync=false}) {
+  if(grouped || logsync)assert(bin,'grouped or synchronous logging requires rerun')
   const source=read(plan)
   const batches=batchPlan(source,dirname(plan),pin,!!bin)
   inputs(batches)
   const roots=batches.flatMap(b=>[b.cases,b.work,...(b.firstRun?[]:[b.priorBatch]),...(bin?[]:[b.currentBatch])])
   const dir=freshDirectory(out,[kit,...roots,...(bin?[bin]:[])])
   const completed=[],current=[]
-  for(const batch of batches){
+  let runs
+  if(grouped){
+    try {
+      const jobs=batches.map(batch=>{
+        if(!batch.firstRun)checked(batch,batch.priorBatch,source.before)
+        return {work:batch.work,out:join(dir,'batch-'+batch.name),cases:batch.options}
+      })
+      runs=await runSeries({batches:jobs,kit,pin,bin,logsync})
+    } catch(error) {
+      save(join(dir,'incomplete.json'),progress(source.before,pin,batches,completed))
+      throw new Error('Unfinished installation group',{cause:error})
+    }
+  }
+  for(const [i,batch] of batches.entries()){
     const {name,work,options}=batch
     try {
       const old=batch.firstRun?null:checked(batch,batch.priorBatch,source.before)
       const first=old&&report(old.data)
       const path=bin ? join(dir,'batch-'+name) : batch.currentBatch
-      const run=bin && await runBatch({work,kit,pin,bin,out:path,cases:options})
+      const run=grouped ? runs[i] : bin && await runBatch({work,kit,pin,bin,out:path,cases:options,logsync})
       const next=checked(batch,path,pin)
       const last=run || report(next.data)
       const after={verified:next.verified,batch:last}

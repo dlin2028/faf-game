@@ -7,6 +7,7 @@ import { basename, dirname, join, resolve } from 'node:path'
 import pins from '../../spec/reproduction/pins.json' with { type: 'json' }
 import { checkedFile, fileMatches, freshDirectory, hashFile, sha256 } from '../files.mjs'
 import { recheck } from '../package.mjs'
+import { withStableKit } from './stable-kit.mjs'
 import { readReplay } from '../replay.mjs'
 import { readReplayResults } from '../replay/outcomes.mjs'
 import { actorLab, matchSeed, syrtisLab, syrtisMounts, syrtisStem } from './actor-lab.mjs'
@@ -118,7 +119,7 @@ function auditReads(log, replay, roots, field) {
   })
 }
 
-async function play(dir, exe, replay, mounts, faultCase) {
+async function play(dir, exe, replay, mounts, faultCase, logsync) {
   const p = name => join(dir, name)
   const env = { SystemRoot: process.env.SystemRoot, windir: process.env.windir, SCFA_NET_LOCAL_ADDRESS: '127.0.0.1' }
   for (const key of ['HOME','USERPROFILE','LOCALAPPDATA','TEMP','TMP','APPDATA','SCFA_ONLINE_VAULT']) {
@@ -133,6 +134,7 @@ async function play(dir, exe, replay, mounts, faultCase) {
     '--blueprint-order','order.txt','--disk-trace','access.txt','--lane-sizes','lanes.csv','--sync-dump','sync.bin',
     '/init',p('init.lua'),'/prefs',p('empty.prefs'),'/log',p('engine.log'),'/cachedir',p('cache'),
     '/nosound','/nosteam','/notelemetry','/nobugreport','--digests',p('checks.txt'),'--state-digests',p('state.txt')]
+  if (logsync) args.push('/logsync')
   const priority = os.constants.priority.PRIORITY_BELOW_NORMAL
   save(p('launch.json'), { exe, args, env, mounts, priority, init: sha256(init) })
   const child = spawn(exe, args, { cwd: dir, env, windowsHide: true, timeout: 900000, stdio: ['ignore','pipe','pipe'] })
@@ -285,12 +287,33 @@ export function verifyBatchTools(receipt) {
 export const runBatch = options => run(options, false)
 export const diagnoseRiderFault = options => run(options, true)
 
-async function run({ work, kit, pin, bin, out, cases, layer }, quarantine) {
+export async function runSeries({batches,kit,pin,bin,logsync=false}) {
+  assert(batches.length && bin,'a fresh group needs recordings and tools')
+  assert.match(pin,/^[a-f0-9]{64}$/)
+  for(const batch of batches){
+    assert.deepEqual(Object.keys(batch).sort(),['cases','out','work'],'unexpected grouped batch option')
+  }
+  const receipts=[]
+  const results=await withStableKit(kit,()=>recheck(kit,pin),async (install,stable)=>{
+    const data=[]
+    for(const {work,out,cases} of batches){
+      stable()
+      data.push(await run({work,out,cases,kit,pin,bin,logsync},false,{install,stable,receipts}))
+    }
+    return data
+  })
+  assert.equal(receipts.length,batches.length)
+  for(const {root,receipt} of receipts)save(join(root,'verified.json'),receipt)
+  return results
+}
+
+async function run({ work, kit, pin, bin, out, cases, layer, logsync = false }, quarantine, group) {
+  if(group)assert(!layer && !quarantine)
   const jobs = cases.map(generate)
   if (quarantine) checkFaultPair(jobs)
   assert(jobs.length > 0 && new Set(jobs.map(({ job }) => job.id)).size === jobs.length)
   assert.match(pin, /^[a-f0-9]{64}$/)
-  const install = recheck(kit, pin)
+  const install = group ? group.install : recheck(kit, pin)
   assert.equal(install.engine, engine)
   assert.equal(Number(install.faf), 3840)
   const packages = install.files.filter(f => f.path.startsWith('packages/'))
@@ -318,6 +341,7 @@ async function run({ work, kit, pin, bin, out, cases, layer }, quarantine) {
       if (name !== 'match.lua') put(join(dir,name), name === scriptName ? script : data[name])
     }
     const check = () => {
+      group?.stable()
       origin.check()
       pilot?.check()
       for (const tool of pins.tools) {
@@ -329,7 +353,7 @@ async function run({ work, kit, pin, bin, out, cases, layer }, quarantine) {
     }
     const mounts = [join(dir,'mount'), ...(pilot ? [pilot.directory] : []), ...packages.map(f => join(kit,f.path)), join(kit,'content')]
     check()
-    const run = await play(dir, join(tools,'headless_x64.exe'), replay, mounts, quarantine ? job.id : undefined)
+    const run = await play(dir, join(tools,'headless_x64.exe'), replay, mounts, quarantine ? job.id : undefined, logsync)
     check()
     const reads = auditReads(join(dir,'access.txt'), replay, [...mounts, tools, dir], stem.slice(6))
     const record = {
@@ -343,9 +367,11 @@ async function run({ work, kit, pin, bin, out, cases, layer }, quarantine) {
     console.log(job.id, record.native, 'native mismatches,', reads.length, 'model and action paths')
     results.push({ dir, ref, record })
   }
-  recheck(kit, pin)
+  if (!group) recheck(kit, pin)
   const data = report(results)
   if (quarantine) return { quarantined:true, ...data }
-  save(join(root, 'verified.json'), { pin, overlay: pilot?.digest ?? null, engine, tools: pins.tools, cases: results.map(({ record }) => record.job.id) })
+  const receipt = { pin, overlay: pilot?.digest ?? null, engine, tools: pins.tools, cases: results.map(({ record }) => record.job.id) }
+  if (group) group.receipts.push({root,receipt})
+  else save(join(root, 'verified.json'), receipt)
   return data
 }
