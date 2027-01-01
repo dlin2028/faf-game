@@ -1,0 +1,11 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T667	turn463-p	regressed	c53feb6acddd3d3461125bead80cd276eeadab5bab1a0e2408ed3dacc4def6c3	160	views	18	21	3	179	presence
+T667	turn463-p	regressed	c53feb6acddd3d3461125bead80cd276eeadab5bab1a0e2408ed3dacc4def6c3	160	entries	164	188	24	179	presence
+T667	structure-618-a	regressed	48574827f2d9bd3100551ef1a7d82dac09345d723cea9883a8f55fc828941c38	110	views	14	23	9	125	presence
+T667	structure-618-a	regressed	48574827f2d9bd3100551ef1a7d82dac09345d723cea9883a8f55fc828941c38	110	entries	1300	2128	828	125	presence
+T667	structure-622-p	regressed	375a87668945458c3d56ff8739bf7323c4fd9a5d6a0b2d34469b549243a8dba3	62	views	14	15	1	77	presence
+T667	structure-622-p	regressed	375a87668945458c3d56ff8739bf7323c4fd9a5d6a0b2d34469b549243a8dba3	62	entries	4156	4452	296	77	presence
+T667	bands-646-open-a	regressed	cd5ae8ff276d5c810ed8912326cc5e8f08ca0cf6c3a8f75ea8ef406dd4b39509	100	views	15	17	2	116	presence
+T667	bands-646-open-a	regressed	cd5ae8ff276d5c810ed8912326cc5e8f08ca0cf6c3a8f75ea8ef406dd4b39509	100	entries	1873	2121	248	116	presence
+T667	bands-646-open-p	regressed	af39f594b28d31531e394fd73c6cd0f6007e5e4739ddb791c279fda5e69f2062	100	views	15	20	5	116	presence
+T667	bands-646-open-p	regressed	af39f594b28d31531e394fd73c6cd0f6007e5e4739ddb791c279fda5e69f2062	100	entries	1873	2493	620	116	presence

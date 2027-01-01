@@ -5,50 +5,72 @@ import { civicMount } from './rig.mjs'
 import { hasLandRoots, hasStaticRiderControls, hasUpgradeControls, hasResourceControls, hasSinkingControls, hasWaterEffects, hasStormControls } from '../../spec/inventory/edition.mjs'
 import { measuredEventPaths } from './event-controls.mjs'
 
-// T663–666. Leg placement also consumes the lower joints and foot origins.
+// Each placement controller reads a complete chain even when the target
+// belongs to the upper leg. Omitted motion leaves the model slot intact.
+const uef=[2,3,4,8,9,13,14,23,24], sera=[2,4,5,7,9,10,13,14,17,22,24]
+const aeon=[2,3,5,8,9,12,13,20,21], cybran=[5,6]
+const sourcesByPassenger=[
+  ['T666','uel0001',uef,[4],['149',77,'40222222'],['150',17,'3f088889']],
+  ['T666','xsl0001',sera,[7],['403',81,'402aaaab'],['404',81,'402aaaab']],
+  ['T671','ual0001',aeon,[5],['74',81,'402aaaab'],['75',17,'3f088889']],
+  ['T671','url0001',cybran,[5,6],['239',81,'402aaaab'],['240',17,'3f088889']]
+]
+const omittedPassengerTracks=new Map([
+  ['404/24',['Right_Foot',13]],
+  ['74/20',['Right_Exhaust',7]],['74/21',['Left_Exhaust',8]],
+  ['75/20',['Right_Exhaust',7]],['75/21',['Left_Exhaust',8]]
+])
+
 export function passengerInputs(table) {
-  const inputs=table('T666/inputs',fixtures)
-  const values=table('T666/values',fixtures)
+  return passengerMotions(table,'T666')
+}
+
+export function remainingPassengerInputs(table) {
+  return passengerMotions(table,'T671')
+}
+
+function passengerMotions(table,source) {
+  const inputs=table(source+'/inputs',fixtures),values=table(source+'/values',fixtures)
   const expected=new Map(), numeric=new Map(), previous=new Map()
-  const uef=[2,3,4,8,9,13,14,23,24]
-  const sera=[2,4,5,7,9,10,13,14,17,22,24]
   const aliases=new Map([[10,'Left_Leg_B03'],[13,'Right_Leg_B03'],[14,'Left_Ankle'],[17,'Right_Ankle']])
   const extraInputs=[]
-  for (const [group,slots,frames,bits] of [
-    ['149',uef,77,'40222222'],['150',uef,17,'3f088889'],
-    ['403',sera,81,'402aaaab'],['404',sera,81,'402aaaab']
-  ]) {
-    const fold=group==='149'||group==='403'
-    const id=slots===uef?'uel0001':'xsl0001'
+  for (const [set,id,slots,added,fold,release] of sourcesByPassenger) {
+    if (set!==source) continue
     const base='/units/'+id+'/'+id
-    const clip=base+(fold?'_afold.sca':'_aunfold.sca')
-    const list=inputs.filter(t=>t.group===group)
-    if (list.length!==slots.length) throw Error('Incomplete passenger chain on '+clip)
-    const retained=[]
-    expected.set(group,retained)
-    previous.set(clip,list)
-    for (const [i,r] of list.entries()) {
-      const slot=slots[i], alias=id==='xsl0001'?aliases.get(slot):null
-      const op=slot===(slots===uef?4:7)?'append':group==='404'&&slot===24?'omit':'replace'
-      if (r.id!==id || r.clip!==clip || r.model!==base+'_lod0.scm' || r.slot!==String(slot) ||
-          r.op!==op || +r.frames!==frames || r.secondsBits!==bits ||
-          (op==='append' ? r.previous!=='-1'||r.priorSha256!=='-' : !/^[0-9]+$/.test(r.previous)) ||
-          (alias && r.selector!==alias)) throw Error('Unexpected passenger control at '+group+'/'+slot)
-      if (op==='omit') {
-        if (r.selector!=='Right_Foot'||r.previous!=='13'||r.refSha256!=='-'||r.source!=='-1')
-          throw Error('Unexpected foot exclusion on '+clip)
-        continue
+    for (const action of [fold,release]) {
+      const [group,frames,bits]=action
+      const clip=base+(action===fold?'_afold.sca':'_aunfold.sca')
+      const list=inputs.filter(t=>t.group===group)
+      if (list.length!==slots.length) throw Error('Incomplete passenger chain on '+clip)
+      const retained=[]
+      expected.set(group,retained)
+      previous.set(clip,list)
+      for (const [i,r] of list.entries()) {
+        const slot=slots[i], key=group+'/'+slot
+        const alias=id==='xsl0001'?aliases.get(slot):null
+        const omit=omittedPassengerTracks.get(key)
+        const op=added.includes(slot)?'append':omit?'omit':'replace'
+        if (r.id!==id || r.clip!==clip || r.model!==base+'_lod0.scm' || r.slot!==String(slot) ||
+            r.op!==op || +r.frames!==frames || r.secondsBits!==bits ||
+            (op==='append' ? r.previous!=='-1'||r.priorSha256!=='-' : !/^[0-9]+$/.test(r.previous)) ||
+            (alias && r.selector!==alias)) throw Error('Unexpected passenger control at '+key)
+        if (omit) {
+          if (r.selector!==omit[0] || r.previous!==String(omit[1]) || r.refSha256!=='-' || r.source!=='-1')
+            throw Error('Unexpected foot exclusion on '+clip)
+          continue
+        }
+        if (alias) numeric.set(key,alias)
+        const v=values[extraInputs.length]
+        if (!v || v.id!==id || v.group!==group || v.slot!==r.slot ||
+            v.frames!==r.frames || v.refSha256!==r.refSha256)
+          throw Error('Unexpected passenger values on '+clip)
+        retained.push(slot)
+        extraInputs.push(r)
       }
-      if (alias) numeric.set(group+'/'+slot,alias)
-      const v=values[extraInputs.length]
-      if (!v || v.id!==id || v.group!==group || v.slot!==r.slot ||
-          v.frames!==r.frames || v.refSha256!==r.refSha256)
-        throw Error('Unexpected passenger values on '+clip)
-      retained.push(slot)
-      extraInputs.push(r)
     }
   }
-  if (previous.size!==4 || inputs.length!==40 || values.length!==39)
+  if (previous.size!==4 || inputs.length!==(source==='T666'?40:22) ||
+      values.length!==extraInputs.length)
     throw Error('Unexpected passenger input count')
   const plan=measuredEventPaths(table,[],numeric,expected,{ordered:true,extraInputs,extraValues:values})
   return {...plan,previous,anchors:[],reads:new Set(plan.sources.keys()),additions:new Set()}

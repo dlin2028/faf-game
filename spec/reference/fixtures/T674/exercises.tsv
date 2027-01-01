@@ -1,0 +1,53 @@
+id	unit	mechanic	stage	scope	rows	state
+incoming-670-ual0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-670-ual0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-670-ual0001-early-p	ual0001	rider	point	carried and released target path	4272	matched
+incoming-670-ual0001-early-p	url0001	targeting	target	main gun acquisition during landing test	2139	matched
+incoming-670-ual0001-early-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-670-ual0001-early-p	ual0001	damage	damage	incoming damage during release exercise	127	matched
+incoming-670-ual0001-late-p	ura0104	transport	attach	observed seating	9	matched
+incoming-670-ual0001-late-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-670-ual0001-late-p	ual0001	rider	point	carried and released target path	4128	matched
+incoming-670-ual0001-late-p	url0001	targeting	target	main gun acquisition during landing test	2067	matched
+incoming-670-ual0001-late-p	url0001	weapons	birth	RightRipper launch and birth	16	matched
+incoming-670-ual0001-late-p	ual0001	damage	damage	incoming damage during release exercise	77	matched
+incoming-670-url0001-early-p	ura0104	transport	attach	observed seating	9	matched
+incoming-670-url0001-early-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-670-url0001-early-p	url0001	rider	point	carried and released target path	4539	matched
+incoming-670-url0001-early-p	url0001	targeting	target	main gun acquisition during landing test	2139	matched
+incoming-670-url0001-early-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-670-url0001-early-p	url0001	damage	damage	incoming damage during release exercise	127	matched
+incoming-670-url0001-late-p	ura0104	transport	attach	observed seating	9	matched
+incoming-670-url0001-late-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-670-url0001-late-p	url0001	rider	point	carried and released target path	4386	matched
+incoming-670-url0001-late-p	url0001	targeting	target	main gun acquisition during landing test	2067	matched
+incoming-670-url0001-late-p	url0001	weapons	birth	RightRipper launch and birth	16	matched
+incoming-670-url0001-late-p	url0001	damage	damage	incoming damage during release exercise	77	matched
+incoming-672-ual0001-laser-p	ura0104	transport	attach	observed seating	9	matched
+incoming-672-ual0001-laser-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-672-ual0001-laser-p	ual0001	rider	point	carried and released target path	4350	matched
+incoming-672-ual0001-laser-p	url0001	targeting	target	main gun acquisition during landing test	2643	matched
+incoming-672-ual0001-laser-p	url0001	weapons	birth	RightRipper launch and birth	8	matched
+incoming-672-ual0001-laser-p	url0001	enhancement	active	installed microwave generator	38	matched
+incoming-672-ual0001-laser-p	url0001	weapons	hit	microwave activation and impact	701	matched
+incoming-672-ual0001-laser-p	ual0001	damage	damage	incoming damage during release exercise	164	matched
+incoming-672-url0001-laser-p	ura0104	transport	attach	observed seating	9	matched
+incoming-672-url0001-laser-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-672-url0001-laser-p	url0001	rider	point	carried and released target path	4534	matched
+incoming-672-url0001-laser-p	url0001	targeting	target	main gun acquisition during landing test	2611	matched
+incoming-672-url0001-laser-p	url0001	weapons	birth	RightRipper launch and birth	6	matched
+incoming-672-url0001-laser-p	url0001	enhancement	active	installed microwave generator	38	matched
+incoming-672-url0001-laser-p	url0001	weapons	hit	microwave activation and impact	693	matched
+incoming-672-url0001-laser-p	url0001	damage	damage	incoming damage during release exercise	161	matched
+incoming-672-url0001-258-p	ura0104	transport	attach	observed seating	9	matched
+incoming-672-url0001-258-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-672-url0001-258-p	url0001	rider	point	carried and released target path	4556	matched
+incoming-672-url0001-258-p	url0001	targeting	target	main gun acquisition during landing test	2148	matched
+incoming-672-url0001-258-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-672-url0001-258-p	url0001	damage	damage	incoming damage during release exercise	127	matched
+incoming-672-url0001-259-p	ura0104	transport	attach	observed seating	9	matched
+incoming-672-url0001-259-p	ura0104	release	detach	unload location, seat and cargo transition	9	matched
+incoming-672-url0001-259-p	url0001	rider	point	carried and released target path	4556	matched
+incoming-672-url0001-259-p	url0001	targeting	target	main gun acquisition during landing test	2148	matched
+incoming-672-url0001-259-p	url0001	weapons	birth	RightRipper launch and birth	24	matched
+incoming-672-url0001-259-p	url0001	damage	damage	incoming damage during release exercise	127	matched

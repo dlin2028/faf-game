@@ -25,11 +25,11 @@ installations. All 60 reads reproduce the live states, checks and 540
 timed army outcomes. Keep the [larger rosters](reference/fixtures/T615/readers.json)
 separate from the two earlier recordings with missing reports.
 
-[Sim-128](reproduction/sim-128.md) corrects UEF and Seraphim commander
-landings and URS0201 sinking. All [2,072 recordings](reference/fixtures/T667/README.md)
-match through playback. The [shutdown check](reference/fixtures/T667/shutdown.md)
-finds 28 strict matches and 2,032 differences confined to later output.
-Twelve recordings lack fourteen reports. Keep the shared XRL0302
+[Sim-129](reproduction/sim-129.md) corrects Aeon and Cybran commander
+landings. All [2,088 recordings](reference/fixtures/T674/README.md)
+match through playback. The [shutdown check](reference/fixtures/T674/shutdown.md)
+finds 31 strict matches and 2,044 differences confined to later output.
+Thirteen recordings lack fifteen reports. Keep the shared XRL0302
 activation fault separate.
 The [Atlas AI controls](reference/fixtures/T601/README.md)
 preserve all historical verdicts and source exceptions through sim-120.
