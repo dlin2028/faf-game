@@ -21,6 +21,7 @@ export const base113 = '29b79698d2d565193b94a16660ed9e12917510c3340651e8be74150e
 export const base114 = '63c8109f91e9b61eec0f06379ff4eaa72f8c203d948d3d27a6ff9974e260e054'
 export const base118 = '3db9e18c1b8f92696b9694c5be192e975873e28c4c59c620ee7e82af59bc84e5'
 export const base120 = 'f46ac5d1773334407309608ec45d776cb9396ee65d351214f8e2653a4556d3d2'
+export const base124 = '04e38cc55f80db16eac4316e6ebc465514ae78f7d83fb737f407a54749274974'
 export const base116 = '7e03e191340df7cc191c9c76701fced4b405fb60fc0af17da1161300c49969ee'
 export const neroxis112 = 'bc4e8fc9fb2480a20e3c0bb8f2b718324efa7574b2ae5983db5a0d95862168af'
 const measured = new URL('../spec/reference/fixtures/T525/markers.tsv', import.meta.url)
@@ -195,7 +196,7 @@ export function install112(output, base, fields) {
 
 // The multi-field installer extends this plan before pinning the final catalog.
 export function plateauPlan(base, pin) {
-  assert([base113, base114, base116, base118, base120].includes(pin), 'Unsupported three-field base or seven-field base')
+  assert([base113, base114, base116, base118, base120, base124].includes(pin), 'Unsupported three-field base or seven-field base')
   const { manifest, updates } = addDesktop(fieldPlan(base, pin))
   const { path, image } = hostImage(manifest)
   updates.set(path,image)

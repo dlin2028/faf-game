@@ -63,6 +63,12 @@ const library120 = {
   manifestHash: 'f1e50e9ae3606af83435640f207cd6e31e1b037ad706467e0342a727f1a5fa09',
 }
 
+const library124 = {
+  ...library120,
+  edition: 'sim-124',
+  manifestHash: '195ec8a84ea02eff83cce16ccff8001fb1c1c91b97969272a335649f7bfcdcf3',
+}
+
 function field({file, pin}) {
   return JSON.parse(pinned(file, pin))
 }
@@ -104,7 +110,7 @@ function paint(profile) {
     ...playerSurfaces(encodeDDS, Raster),
     ...guestScorch(encodeDDS, Raster),
   ]
-  if ([library,library116,library118,library120].includes(profile)) rows.push(...hostSurfaces(encodeDDS, Raster))
+  if ([library,library116,library118,library120,library124].includes(profile)) rows.push(...hostSurfaces(encodeDDS, Raster))
   const images = new Map(rows.map(([path, bytes]) => ['content' + path, bytes]))
   assert.equal(rows.length, profile.images)
   assert.equal(images.size, profile.images)
@@ -156,6 +162,10 @@ export function catalog120() {
   return extend(library120, desktop(library120.edition), paint(library120))
 }
 
+export function catalog124() {
+  return extend(library124, desktop(library124.edition), paint(library124))
+}
+
 function checkProfile(profile, directory) {
   const root = physical(directory)
   const bytes = readFileSync(physical(join(root, 'manifest.json'), 'file'))
@@ -168,6 +178,7 @@ export const checkThree = directory => checkProfile(library, directory)
 export const check116 = directory => checkProfile(library116, directory)
 export const check118 = directory => checkProfile(library118, directory)
 export const check120 = directory => checkProfile(library120, directory)
+export const check124 = directory => checkProfile(library124, directory)
 
 export function install(independent, fields, output) {
   return build(original, independent, [fields], output)
@@ -187,6 +198,10 @@ export function install118(independent, first, second, third, fourth, fifth, six
 
 export function install120(independent, first, second, third, fourth, fifth, sixth, seventh, output) {
   return build(library120, independent, [first, second, third, fourth, fifth, sixth, seventh], output)
+}
+
+export function install124(independent, first, second, third, fourth, fifth, sixth, seventh, output) {
+  return build(library124, independent, [first, second, third, fourth, fifth, sixth, seventh], output)
 }
 
 function build(profile, independent, roots, output) {
@@ -241,10 +256,11 @@ if (import.meta.main) {
       ['install-116', install116], ['check-116', check116],
       ['install-118', install118], ['check-118', check118],
       ['install-120', install120], ['check-120', check120],
+      ['install-124', install124], ['check-124', check124],
     ])
     const run = commands.get(mode)
     assert(run && run.length === args.length,
-      'Expected install INDEPENDENT PLATEAU OUTPUT, install-three or install-116 INDEPENDENT PLATEAU SIX EIGHT OUTPUT, install-118 or install-120 INDEPENDENT PLATEAU SIX EIGHT TEN TWELVE FOURTEEN SIXTEEN OUTPUT or check[-three|-116|-118|-120] FOLDER')
+      'Expected install INDEPENDENT PLATEAU OUTPUT, install-three or install-116 INDEPENDENT PLATEAU SIX EIGHT OUTPUT, install-118, install-120 or install-124 INDEPENDENT PLATEAU SIX EIGHT TEN TWELVE FOURTEEN SIXTEEN OUTPUT or check[-three|-116|-118|-120|-124] FOLDER')
     process.stdout.write(serialize(run(...args)))
   } catch (error) {
     console.error(error.message)

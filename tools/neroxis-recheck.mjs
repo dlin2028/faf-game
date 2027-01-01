@@ -1,13 +1,13 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
-import { check120 } from '../spec/reproduction/syrtis.mjs'
+import { check120, check124 } from '../spec/reproduction/syrtis.mjs'
 import { auditAccess, auditRegistry } from './access.mjs'
 import { table } from './differential/tables.mjs'
 import { checkedFile, fileMatches, freshDirectory, hashFile } from './files.mjs'
 import { fingerprints, launch, stage } from './headless-match.mjs'
-import { syrtis120Pins } from './neroxis-field.mjs'
-import { verify120 } from './neroxis-library.mjs'
+import { syrtis120Pins, syrtis124Pins } from './neroxis-field.mjs'
+import { verify120, verify124 } from './neroxis-library.mjs'
 import { rosterPlan } from './neroxis-rosters.mjs'
 import { notices } from './trial.mjs'
 import { readReplayResults } from './replay/outcomes.mjs'
@@ -15,7 +15,24 @@ import { checkDiagnostics, checkGeneration, checkMounts } from './replay/reader.
 import { fieldIdentity, readRecording } from './replay/selection.mjs'
 
 const fixture = (suite,file) => new URL('../spec/reference/fixtures/'+suite+'/'+file,import.meta.url)
-const changes = table(new URL('../spec/reproduction/sim-120-changes.tsv',import.meta.url))
+const profiles = [
+  {pins:syrtis120Pins, player:verify120, independent:check120, editions:[120]},
+  {pins:syrtis124Pins, player:verify124, independent:check124, editions:[121,122,123,124]},
+]
+
+export function readerProfile(digest) {
+  for (const {pins,editions,...checks} of profiles) {
+    const kit = Object.keys(pins).find(name=>pins[name]===digest)
+    if (!kit) continue
+    const paths = new Set()
+    for (const n of editions) {
+      const changes = table(new URL('../spec/reproduction/sim-'+n+'-changes.tsv',import.meta.url))
+      for (const {path} of changes) paths.add(path)
+    }
+    return {kit,verify:checks[kit],paths:[...paths]}
+  }
+  throw Error('Expected a verified T615 or T635 installation')
+}
 const cases = [
   ...table(fixture('T602','trials.tsv')).map(row=>['T602',row.case]),
   ['T531','default'],['T537','ffa'],['T537','rematch'],
@@ -146,9 +163,7 @@ export async function recheckRoster(root,replay,dir,review=false,staged) {
   verifyCommands(match,recording)
   const file = checkedFile(root,'manifest.json')
   const manifest = hashFile(file)
-  const kit = Object.keys(syrtis120Pins).find(k=>syrtis120Pins[k]===manifest.sha256)
-  assert(kit,'Expected T615 Player or Independent')
-  const verify = kit==='player' ? verify120 : check120
+  const {kit,verify,paths} = readerProfile(manifest.sha256)
   verify(root)
   const installed = JSON.parse(readFileSync(file))
   fieldIdentity(installed,header)
@@ -181,7 +196,7 @@ export async function recheckRoster(root,replay,dir,review=false,staged) {
     }
     const counters = name==='fourteen' ? boardingCounters(text('lanes.csv')) : []
     const requests = access.toLowerCase().split(/\r?\n/)
-    const reads = Object.fromEntries(changes.map(({path})=>{
+    const reads = Object.fromEntries(paths.map(path=>{
       const request = 'read '+join(root,path).toLowerCase()
       return [path,requests.filter(line=>line===request).length]
     }))

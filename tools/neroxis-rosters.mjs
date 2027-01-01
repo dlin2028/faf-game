@@ -6,7 +6,7 @@ import { runHeadlessReader, runHeadlessWriter, stage } from './headless-match.mj
 import { matchPlan } from './match.mjs'
 import { generatedPlan } from './neroxis-ai.mjs'
 import { generatedName, six, eight, ten, twelve, fourteen, sixteen } from './neroxis-field.mjs'
-import { libraryPin, verifyLibrary, eightPin, verifyEight, neroxis114, verify114, neroxis116, verify116, neroxis118, verify118, neroxis120, verify120 } from './neroxis-library.mjs'
+import { libraryPin, verifyLibrary, eightPin, verifyEight, neroxis114, verify114, neroxis116, verify116, neroxis118, verify118, neroxis120, verify120, neroxis124, verify124 } from './neroxis-library.mjs'
 import { neroxis112, verifyPlayer } from './neroxis-player.mjs'
 import { inputList, mountFile } from './runtime.mjs'
 import { notices } from './trial.mjs'
@@ -116,7 +116,8 @@ function snapshot(writer) {
 export async function runRoster(root,dir,variant,review=false) {
   const data = readFileSync(checkedFile(root,'manifest.json'))
   const manifestSha256 = sha256(data)
-  const verify = manifestSha256 === neroxis120 ? () => verify120(root)
+  const verify = manifestSha256 === neroxis124 ? () => verify124(root)
+    : manifestSha256 === neroxis120 ? () => verify120(root)
     : manifestSha256 === neroxis118 ? () => verify118(root)
     : manifestSha256 === neroxis116 ? () => verify116(root)
     : manifestSha256 === neroxis114 ? () => verify114(root)
