@@ -1,13 +1,15 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
-import { check120, check124 } from '../spec/reproduction/syrtis.mjs'
+import { setImmediate } from 'node:timers/promises'
+import { withStableKit } from './differential/stable-kit.mjs'
+import { check120, check124, check129 } from '../spec/reproduction/syrtis.mjs'
 import { auditAccess, auditRegistry } from './access.mjs'
 import { table } from './differential/tables.mjs'
 import { checkedFile, fileMatches, freshDirectory, hashFile } from './files.mjs'
 import { fingerprints, launch, stage } from './headless-match.mjs'
-import { syrtis120Pins, syrtis124Pins } from './neroxis-field.mjs'
-import { verify120, verify124 } from './neroxis-library.mjs'
+import { syrtis120Pins, syrtis124Pins, syrtis129Pins } from './neroxis-field.mjs'
+import { verify120, verify124, verify129 } from './neroxis-library.mjs'
 import { rosterPlan } from './neroxis-rosters.mjs'
 import { notices } from './trial.mjs'
 import { readReplayResults } from './replay/outcomes.mjs'
@@ -18,6 +20,7 @@ const fixture = (suite,file) => new URL('../spec/reference/fixtures/'+suite+'/'+
 const profiles = [
   {pins:syrtis120Pins, player:verify120, independent:check120, editions:[120]},
   {pins:syrtis124Pins, player:verify124, independent:check124, editions:[121,122,123,124]},
+  {pins:syrtis129Pins, player:verify129, independent:check129, editions:[125,126,127,128,129]},
 ]
 
 export function readerProfile(digest) {
@@ -31,7 +34,7 @@ export function readerProfile(digest) {
     }
     return {kit,verify:checks[kit],paths:[...paths]}
   }
-  throw Error('Expected a verified T615 or T635 installation')
+  throw Error('Expected a verified T615, T635 or T677 installation')
 }
 const cases = [
   ...table(fixture('T602','trials.tsv')).map(row=>['T602',row.case]),
@@ -155,16 +158,29 @@ export function boardingCounters(lanes) {
   })
 }
 
-export async function recheckRoster(root,replay,dir,review=false,staged) {
-  const pin = hashFile(replay)
-  const match = writerReceipt(pin)
-  const {name,source,writer,expected} = match
-  const {recording,header,reports} = readRecording(readFileSync(replay),'local')
-  verifyCommands(match,recording)
+function installation(root) {
   const file = checkedFile(root,'manifest.json')
   const manifest = hashFile(file)
   const {kit,verify,paths} = readerProfile(manifest.sha256)
-  verify(root)
+  function check() {
+    fileMatches(file,manifest)
+    verify(root)
+    fileMatches(file,manifest)
+  }
+  return {root,kit,file,manifest,paths,check}
+}
+
+function tape(replay) {
+  const pin = hashFile(replay)
+  return {replay,pin,match:writerReceipt(pin)}
+}
+
+async function readMember({root,kit,file,manifest,paths},{replay,pin,match},dir,review,staged) {
+  fileMatches(file,manifest)
+  fileMatches(replay,pin)
+  const {name,source,writer,expected} = match
+  const {recording,header,reports} = readRecording(readFileSync(replay),'local')
+  verifyCommands(match,recording)
   const installed = JSON.parse(readFileSync(file))
   fieldIdentity(installed,header)
   const small = match.suite!=='T602'
@@ -205,14 +221,65 @@ export async function recheckRoster(root,replay,dir,review=false,staged) {
   } finally {
     fileMatches(replay,pin)
     fileMatches(file,manifest)
-    verify(root)
   }
 }
 
+export async function recheckRoster(root,replay,dir,review=false,staged) {
+  const task = tape(replay)
+  const profile = installation(root)
+  profile.check()
+  try {
+    return await readMember(profile,task,dir,review,staged)
+  } finally {
+    profile.check()
+  }
+}
+
+export function rosterGroupNames(pins) {
+  assert(pins.length>=2,'Expected at least two recordings')
+  const names = pins.map(pin=>{
+    const {name,source} = writerReceipt(pin)
+    return name+'-'+source
+  })
+  assert.equal(new Set(names).size,names.length,'Duplicate roster recording')
+  return names
+}
+
+export async function recheckRosterGroup(root,replays,dir,review=false) {
+  const tasks = replays.map(tape)
+  const names = rosterGroupNames(tasks.map(t=>t.pin))
+  const profile = installation(root)
+  const check = () => {
+    profile.check()
+    for (const {replay,pin} of tasks) fileMatches(replay,pin)
+  }
+  return withStableKit(root,check,async (_,stable)=>{
+    const tools = review ? join(dir,'tools') : stage(freshDirectory(dir,[root]))
+    const results = []
+    for (const [i,task] of tasks.entries()) {
+      stable()
+      results.push(await readMember(profile,task,join(dir,names[i]),review,tools))
+      await setImmediate()
+    }
+    return results
+  })
+}
+
 if(import.meta.main){
-  const [kit,tape,out,mode,...extra]=process.argv.slice(2)
-  assert(kit && tape && out && (mode===undefined || mode==='--review') && !extra.length,
-    'Use KIT TAPE OUT [--review]')
-  const receipt=await recheckRoster(resolve(kit),resolve(tape),resolve(out),mode==='--review')
-  console.log(JSON.stringify(receipt))
+  const args=process.argv.slice(2)
+  if(args[0]==='--grouped'){
+    const [,kit,out,...files]=args
+    const review=files.at(-1)==='--review'
+    if(review)files.pop()
+    assert(kit && out && files.length>=2 && files.every(p=>!p.startsWith('--')),
+      'Use --grouped KIT OUT TAPE TAPE... [--review]')
+    const result=await recheckRosterGroup(resolve(kit),files.map(p=>resolve(p)),resolve(out),review)
+    console.log(JSON.stringify(result))
+  }else{
+    const [kit,tape,out,mode,...extra]=args
+    assert(kit && tape && out && (mode===undefined || mode==='--review') && !extra.length,
+      'Use KIT TAPE OUT [--review]')
+    const receipt=await recheckRoster(resolve(kit),resolve(tape),resolve(out),mode==='--review')
+    console.log(JSON.stringify(receipt))
+  }
 }
