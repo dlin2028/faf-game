@@ -17,12 +17,16 @@ export const structures622=Object.entries(structures).flatMap(([id,s],j)=>
  })))
 export function structureDamage(probe=false){
  if(typeof probe!=='boolean')throw new TypeError('probe')
- const schedule=structures622.map(({id,x,z,at})=>{
-  const {damage}=structures[id]
+ return runStructureHits(structures,structures622,probe?observeDamage:null)
+}
+
+export function runStructureHits(models,sites,observer,intro='',spawn=''){
+ const schedule=sites.map(({id,x,z,at})=>{
+  const {damage}=models[id]
   const hits=at.map((t,j)=>'['+t+']='+damage[j]).join(',')
   return "        {'"+id+"',"+x+","+z+",{"+hits+"}}"
  }).join(',\n')
- const parents=Object.entries(structures).map(([id,s])=>id+'={'+s.parents.join(',')+'}').join(',\n        ')
+ const parents=Object.entries(models).map(([id,s])=>id+'={'+s.parents.join(',')+'}').join(',\n        ')
  return `local setup=import('/lua/sim/ScenarioUtilities.lua')
 function OnPopulate()
     setup.InitializeArmies()
@@ -40,13 +44,13 @@ local function exercise(source)
     local active=true
     local actors={
 ${schedule}
-    }${probe?observe(parents):''}
+    }${observer?observer(parents):''}${intro}
     for i,row in ipairs(actors) do
         local u=CreateUnit(row[1],1,row[2],16,row[3],0,0,0,1,'Land')
         u:SetFireState('1')
         row.actor=u
         row.id=u:GetEntityId()
-        mark('spawn',i,row.id,u:GetUnitId(),row[2],16,row[3],u:GetHealth(),u:GetBoneCount(),u:GetCurrentLayer())${probe?'\n        hook(u)':''}
+        mark('spawn',i,row.id,u:GetUnitId(),row[2],16,row[3],u:GetHealth(),u:GetBoneCount(),u:GetCurrentLayer())${observer?'\n        hook(u)':''}${spawn}
     end
     while GetGameTick()<61 do
         local tick=GetGameTick()
@@ -80,7 +84,7 @@ function OnStart()
 end
 `
 }
-function observe(parents){
+export function observeDamage(parents){
 return `
     local parents={
         ${parents}

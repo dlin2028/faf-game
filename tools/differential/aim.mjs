@@ -72,7 +72,7 @@ const projectile=cap=>`local function watch(u,v)
 end
 `
 
-const observer=({route,cap,order})=>`
+export const observer=({route,cap,order})=>`
 local function eid(u)
     local ok,id=pcall(function() return u:GetEntityId() end)
     return ok and id or -1

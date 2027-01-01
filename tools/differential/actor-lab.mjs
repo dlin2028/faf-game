@@ -13,6 +13,10 @@ const podMatches = new Map([
 ])
 
 export function matchSeed(id='') {
+  if (id.startsWith('storm-638-')) {
+    assert(/^storm-638-9828-[ap]$/.test(id),'Unregistered replacement match')
+    return 9828
+  }
   if (!id.startsWith('pods-589-')) return scenarioSeed
   const match=/^pods-589-xeb0104-(982[2-4])-[ap]$/.exec(id)
   assert(match,'Unregistered station pod match')
@@ -76,7 +80,8 @@ export function terrain(variant) {
   return data
 }
 
-function render(repo, seed) {
+const defaultStem=stem
+function render(repo, seed, stem=defaultStem, size=256) {
   const reference = join(repo, 'spec/reference/fixtures')
   const settings = JSON.parse(readFileSync(join(reference, 'T01/settings.json'), 'utf8'))
   assert.equal(settings.revision, 3840)
@@ -105,8 +110,8 @@ function render(repo, seed) {
     PlayerOptions:players,
   }
   const scenario = {
-    name:'Actor Lab', description:'Unit tests', preview:'', map_version:1, type:'skirmish',
-    starts:true, size:[256,256], map:prefix+'.scmap', save:prefix+'_save.lua', script:prefix+'_script.lua',
+    name:size===256?'Actor Lab':'Syrtis Death Lab', description:'Unit tests', preview:'', map_version:1, type:'skirmish',
+    starts:true, size:[size,size], map:prefix+'.scmap', save:prefix+'_save.lua', script:prefix+'_script.lua',
     reclaim:[0,0], norushradius:36, Configurations:{standard:{teams:[{name:'FFA',armies}],customprops:{}}},
   }
   return {
@@ -150,4 +155,28 @@ if (import.meta.main) {
   actorLab(resolve(repo),variant)
   mkdirSync(dir)
   console.log(JSON.stringify(writeLab(resolve(repo),dir,variant)))
+}
+
+export const syrtisName='neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz'
+export const syrtisStem='mount/maps/lab_syrtis.v0001/lab_syrtis'
+export const syrtisMounts='f600d432720c4228c57b7cca13a75109cf922bd13433b4ecaaa74319fc5d60e3'
+export const syrtisPins={
+  'match.lua':'71e7e7faa9f6a38bce474f43c3595b5e3c270fe21f76c2248e2418297307c34c',
+  [syrtisStem+'.scmap']:'c8bd77137fe135ed10c8d63239ec774f904a8be37e2ae71109302685fbf6eae4',
+  [syrtisStem+'_scenario.lua']:'3fc8e92b5bd850d1cc20006e95222a2510624884ac9f6ab46aae012fe70d5ccb',
+  [syrtisStem+'_save.lua']:'d4eaefa43435cde6754d5d9fc6c84aef196d835f5fb5b5c8b2dfdc20c8e14eda',
+}
+
+export function syrtisLab(repo,folder,id){
+  assert(folder,'Specify the generated Syrtis Plateau map directory')
+  assert(/^storm-(?:637|638-9828)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
+  const seed=matchSeed(id)
+  const files={...syrtisPins}
+  if(seed===9828)files['match.lua']='26509751c8aecb3f64cc6632a7750ef6ad501df41c8fd9d5c39078e2c15b19f1'
+  const data=render(repo,seed,syrtisStem,1024)
+  for(const ext of ['.scmap','_save.lua'])
+    data[syrtisStem+ext]=readFileSync(join(folder,syrtisName+ext))
+  for(const [key,digest]of Object.entries(files))
+    assert.equal(hash('sha256',data[key]),digest,key)
+  return {data,files}
 }

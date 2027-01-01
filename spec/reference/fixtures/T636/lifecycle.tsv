@@ -1,0 +1,17 @@
+marker	tick	id	entity	selector	axis	spawn	health	bones	groupsPerBand	fixed	hits	final	finalTick
+30	5	ueb4203	2	Spinner	y	31	225	2	1	0	4	34	60
+36	5	ueb4203	3	Spinner	y	37	225	2	1	0	4	34	60
+42	5	ueb4203	4	Spinner	y	43	225	2	1	0	4	34	60
+48	5	ueb4203	5	Spinner	y	49	225	2	1	0	4	34	60
+54	5	ueb4203	6	Spinner	y	55	225	2	1	0	4	34	60
+60	5	ueb4203	7	Spinner	y	61	225	2	1	0	4	34	60
+66	5	ueb4203	8	Spinner	y	67	225	2	1	0	4	34	60
+72	5	ueb4203	9	Spinner	y	73	225	2	1	0	4	34	60
+78	5	xsb1104	10	Blades	y	79	360	2	1	0	4	55	60
+84	5	xsb1104	11	Blades	y	85	360	2	1	0	4	55	60
+90	5	xsb1104	12	Blades	y	91	360	2	1	0	4	55	60
+96	5	xsb1104	13	Blades	y	97	360	2	1	0	4	55	60
+102	5	xsb1104	14	Blades	y	103	360	2	1	0	4	55	60
+108	5	xsb1104	15	Blades	y	109	360	2	1	0	4	55	60
+114	5	xsb1104	16	Blades	y	115	360	2	1	0	4	55	60
+120	5	xsb1104	17	Blades	y	121	360	2	1	0	4	55	60

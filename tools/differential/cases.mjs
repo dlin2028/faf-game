@@ -1,3 +1,5 @@
+import { storm,stormCases } from './storm.mjs'
+import { creationEffects,effectsCases } from './creation-effects.mjs'
 import { orbital,orbitalCases } from './orbital.mjs'
 import { afloat,afloatCases } from './afloat.mjs'
 import { undersea,underseaCases } from './undersea.mjs'
@@ -83,6 +85,10 @@ generators.afloat=afloat
 families.afloat=afloatCases
 generators.orbital=orbital
 families.orbital=orbitalCases
+generators.creationEffects=creationEffects
+families.creationEffects=effectsCases
+generators.storm=storm
+families.storm=stormCases
 generators.landEffects=landEffects
 generators.boardingContact=boardingContact
 families.boardingContact=boardingCases

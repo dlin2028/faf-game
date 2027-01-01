@@ -3,9 +3,11 @@ import { spawn } from 'node:child_process'
 import { createHash, hash } from 'node:crypto'
 import * as fs from 'node:fs'
 import os from 'node:os'
-import { isAbsolute, join, relative, resolve } from 'node:path'
+import { basename, isAbsolute, join, relative, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { actorLab, matchSeed, stem, writeLab } from './actor-lab.mjs'
+import {
+  actorLab, matchSeed, stem, writeLab, syrtisLab, syrtisName, syrtisStem, syrtisMounts
+} from './actor-lab.mjs'
 
 const mountPin = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03ed49141'
 const revision = '3478e1617c8d20e97d5ec1789c58b70ebf759406'
@@ -55,7 +57,13 @@ function contained(root,path) {
   return !isAbsolute(tail) && tail !== '..' && !tail.startsWith('..\\') && !tail.startsWith('../')
 }
 
-export function inputs({repo,game,faf,bin}) {
+function syrtisField(repo,id) {
+  const folder = process.env.FAF_GAME_SYRTIS_FIELD
+  assert(folder && basename(resolve(folder)) === syrtisName, 'Specify the Syrtis Plateau folder in FAF_GAME_SYRTIS_FIELD')
+  return syrtisLab(repo,resolve(folder),id)
+}
+
+export function inputs({repo,game,faf,bin,variant}) {
   const fixtures = join(repo,'spec/reference/fixtures')
   const {tools} = json(join(repo,'spec/reproduction/pins.json'))
   const expected = lines(join(fixtures,'T02/registry.tsv')).slice(1).map(line => {
@@ -73,8 +81,9 @@ export function inputs({repo,game,faf,bin}) {
     assert(fs.lstatSync(path).isFile())
     return {path,name,sha256:sha(path),bytes:fs.statSync(path).size}
   })
-  const mounts = ['actor_lab.v0001', ...archives.map(({name,sha256,bytes}) => ({name,sha256,bytes}))]
-  assert.equal(hash('sha256',JSON.stringify(mounts)),mountPin)
+  const syrtis = variant === 'syrtis'
+  const mounts = [syrtis ? 'lab_syrtis.v0001' : 'actor_lab.v0001', ...archives.map(({name,sha256,bytes}) => ({name,sha256,bytes}))]
+  assert.equal(hash('sha256',JSON.stringify(mounts)),syrtis ? syrtisMounts : mountPin)
   const verify = () => {
     for (const item of archives) check(item.path,item.sha256)
     for (const item of tools) check(join(bin,item.name),item.sha256)
@@ -96,18 +105,29 @@ function setup(job,source) {
   const record = join(work,replay)
   fs.mkdirSync(dir)
   fs.mkdirSync(join(dir,'bin'))
-  const files = writeLab(repo,dir,variant,id)
-  files[stem+'_script.lua'] = digest
-  copy(script,join(dir,stem+'_script.lua'),digest)
+  let files, trial
+  const field = variant === 'syrtis' ? syrtisStem : stem
+  if (variant === 'syrtis') {
+    assert(/^storm-(?:637|638-9828)-[ap]$/.test(id),'Unknown Syrtis diagnostic')
+    const lab = syrtisField(repo,id)
+    fs.mkdirSync(join(dir,'mount/maps/lab_syrtis.v0001'),{recursive:true})
+    for (const [name,bytes] of Object.entries(lab.data)) put(join(dir,name),bytes)
+    files = lab.files
+    trial = '40-urs0201-air-auto-34'
+  } else {
+    files = writeLab(repo,dir,variant,id)
+    trial = actorLab(repo,variant,id).trial
+  }
+  files[field+'_script.lua'] = digest
+  copy(script,join(dir,field+'_script.lua'),digest)
   for (const t of source.tools) copy(join(bin,t.name),join(dir,'bin',t.name),t.sha256)
   const guard = () => {
     check(script,digest)
     for (const [name,pin] of Object.entries(files)) check(join(dir,name),pin)
     for (const t of source.tools) check(join(dir,'bin',t.name),t.sha256)
   }
-  const lab = actorLab(repo,variant,id)
   const summary = {
-    seed:matchSeed(id), trial:lab.trial, files, tools:source.tools, mounts:source.mounts,
+    seed:matchSeed(id), trial, files, tools:source.tools, mounts:source.mounts,
     id, variant, cap, digest, commit:revision, runnerSHA256:sha(import.meta.filename), replay,
   }
   guard()
@@ -247,7 +267,7 @@ function admit(cap,writer,reader,registry) {
   assert(reader.views.length>=cap+1)
 }
 
-function inventory(dir,record,archives) {
+function inventory(dir,record,archives,field) {
   const roots = [
     ...archives.map(t => [t.name,norm(t.path)]),
     ['field',norm(join(dir,'mount'))], ['tools',norm(join(dir,'bin'))],
@@ -269,16 +289,17 @@ function inventory(dir,record,archives) {
       hits.set(key,(hits.get(key)||0)+1)
     }
   }
-  for (const p of [record,join(dir,stem+'.scmap'),join(dir,stem+'_script.lua')]) assert(seen.has(norm(p)))
+  for (const p of [record,join(dir,field+'.scmap'),join(dir,field+'_script.lua')]) assert(seen.has(norm(p)))
   return [...hits].map(([key,n]) => [...key.split('|'),n])
 }
 
-export function measurements({dir,record,cap,source}) {
+export function measurements({dir,record,cap,source,summary}) {
+  const field = summary?.variant === 'syrtis' ? syrtisStem : stem
   const writer = capture(dir,'writer')
   const reader = capture(dir,'reader')
   admit(cap,writer,reader,source.expected)
   const match = json(join(dir,'writer/output/result.json'))
-  assert.equal(match.map,'/maps/actor_lab.v0001/actor_lab.scmap')
+  assert.equal(match.map,field.slice(5)+'.scmap')
   assert.equal(match.ended,false)
   assert.equal(match.stoppedBy,'--stop-beat')
   assert.equal(match.beats,cap+1)
@@ -293,7 +314,7 @@ export function measurements({dir,record,cap,source}) {
   })
   assert(events.some(([tick,message]) => tick<=cap && message==='end'),'Missing end marker')
   assert(events.every(([tick],i) => tick>=0 && tick<=cap && (!i || tick>=events[i-1][0])))
-  const access = inventory(dir,record,source.archives)
+  const access = inventory(dir,record,source.archives,field)
   return {writer,reader,access,events,results}
 }
 
@@ -343,7 +364,7 @@ function cli(args) {
     return roots
   }
   assert(values.out,'Supply --out DIR outside the installation and repository')
-  assert([4,5].includes(positionals.length),'Supply ID SCRIPT SHA256 CAP [flat|slope]')
+  assert([4,5].includes(positionals.length),'Supply ID SCRIPT SHA256 CAP [flat|slope|beach|syrtis]')
   const [id,script,digest,cap,variant='flat'] = positionals
   const work = resolve(values.out)
   for (const root of Object.values(roots)) assert(!contained(root,work),'Output overlaps an input root')

@@ -1,0 +1,8 @@
+provider	path	reads
+field	/maps/lab_syrtis.v0001/lab_syrtis.scmap	1
+field	/maps/lab_syrtis.v0001/lab_syrtis_save.lua	1
+field	/maps/lab_syrtis.v0001/lab_syrtis_script.lua	1
+units.scd	/units/url0001/url0001_lod0.scm	1
+units.scd	/units/xsl0401/xsl0401_lod0.scm	1
+units.scd	/units/xsl0401/xsl0401_adeath02.sca	1
+units.scd	/units/xsl0402/xsl0402_lod0.scm	1

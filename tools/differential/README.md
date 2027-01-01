@@ -123,6 +123,32 @@ node $tool compare --kit $kit --pin $pin --out C:/lab/summary @batch
 Compare installed runs separately from [the URS0303 intervention](REDIRECT.md)
 and other diagnostic layers. A new seeded `water` plan can change order.
 
+## Creation, destruction and replacement
+
+Use the fixed families `creationEffects` and `storm`.
+[Creation and damage](../../spec/reference/fixtures/T636/README.md)
+use the flat field. [Group 435](../../spec/reference/fixtures/T637/README.md)
+and [group 436](../../spec/reference/fixtures/T638/README.md) use a
+diagnostic field derived from Syrtis Plateau. Prepare a fresh case
+directory and capture directory per family. Both roles supply the
+same pinned generated folder. An installed name cannot replace a
+check of the terrain and save.
+
+```powershell
+$tool = 'tools/differential/main.mjs'
+$env:FAF_GAME_SYRTIS_FIELD = (Resolve-Path 'out/Neroxis 124/content/maps/neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz').Path
+node $tool plan --family creationEffects --out C:/lab/creation-cases
+node $tool plan --family storm --out C:/lab/storm-cases
+node --test tests/differential-storm.test.mjs
+```
+
+Follow the reference and candidate steps below with these cases.
+Only the specification reviewer runs the reference step. Give
+implementation work the screened tables and use the private working
+directory as an opaque input to the comparison runner. Keep separate
+live, ordered and shutdown verdicts. The two destruction paths share
+script hashes and differ in match seed and recording identity.
+
 ## Reference reviewer
 
 Only the specification reviewer runs this step. Follow

@@ -3,13 +3,13 @@ import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { constants, copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import os from 'node:os'
-import { basename, join, resolve } from 'node:path'
+import { basename, dirname, join, resolve } from 'node:path'
 import pins from '../../spec/reproduction/pins.json' with { type: 'json' }
 import { checkedFile, fileMatches, freshDirectory, hashFile, sha256 } from '../files.mjs'
 import { recheck } from '../package.mjs'
 import { readReplay } from '../replay.mjs'
 import { readReplayResults } from '../replay/outcomes.mjs'
-import { actorLab, fieldPins, matchSeed } from './actor-lab.mjs'
+import { actorLab, matchSeed, syrtisLab, syrtisMounts, syrtisStem } from './actor-lab.mjs'
 import { generate, lines, table } from './cases.mjs'
 import { report } from './report.mjs'
 import { checkFaultPair, checkFaultSource, checkFaultLog } from './fault-replay.mjs'
@@ -20,9 +20,14 @@ const registry = table(join(fixtures, 'T02/registry.tsv')).map(r => r.ordinal + 
 const engine = '3478e1617c8d20e97d5ec1789c58b70ebf759406'
 const mountsDigest = 'a21a476bc1bad664f1af6809906fc02f650d9a68269453389d2113d03ed49141'
 
-const field = 'maps/actor_lab.v0001/actor_lab'
-const stem = 'mount/' + field
-const scriptName = stem + '_script.lua'
+function inputs(job){
+  const repo=resolve(fixtures,'../../..')
+  if(job.field==='syrtis'){
+    assert.equal(job.kind,'storm')
+    return {...syrtisLab(repo,process.env.FAF_GAME_SYRTIS_FIELD,job.id),stem:syrtisStem,digest:syrtisMounts}
+  }
+  return {...actorLab(repo,job.field,job.id),stem:'mount/maps/actor_lab.v0001/actor_lab',digest:mountsDigest}
+}
 const outputs = ['state.txt','checks.txt','views.txt','entries.txt','order.txt','events.tsv','access.tsv','results.tsv']
 const norm = path => path.replaceAll('\\', '/').toLowerCase()
 const json = path => JSON.parse(readFileSync(path, 'utf8'))
@@ -35,7 +40,7 @@ function verify(root, name, sha) {
   return p
 }
 
-function reference(work, job, quarantine, files) {
+function reference(work, job, quarantine, lab) {
   const { id, digest, cap } = job
   const ref = join(work, 'screened', id)
   const manifest = checkedFile(ref, 'manifest.json')
@@ -49,14 +54,8 @@ function reference(work, job, quarantine, files) {
   assert.equal(m.seed, matchSeed(id))
   assert.equal(m.commit, engine)
   assert.deepEqual(m.tools, pins.tools)
-  assert.equal(sha256(JSON.stringify(m.mounts)), mountsDigest)
-  assert.deepEqual(m.files, {
-    'match.lua': files['match.lua'],
-    [stem + '.scmap']: fieldPins[job.field],
-    [stem + '_scenario.lua']: trial.scenario,
-    [stem + '_save.lua']: trial.save,
-    [scriptName]: digest
-  })
+  assert.equal(sha256(JSON.stringify(m.mounts)), lab.digest)
+  assert.deepEqual(m.files, {...lab.files, [lab.stem+'_script.lua']:digest})
   assert.equal(m.writer.states, cap + 1)
   assert.equal(m.writer.checks, Math.floor(cap / 50) + 1)
   assert.equal(m.writer.stoppedBy, '--stop-beat')
@@ -85,7 +84,7 @@ function reference(work, job, quarantine, files) {
   const { header, reports, orders, stream } = readReplay(readFileSync(replay), { profile: 'advance-eof', diagnostic: true })
   assert.equal(stream.sha256, m.replaySHA256)
   assert.equal(header.seed, m.seed)
-  assert.equal(header.terrain, '/' + field + '.scmap')
+  assert.equal(header.terrain, lab.stem.slice(5) + '.scmap')
   assert.deepEqual(header.armies.map(a => [a.setup.ArmyName, a.setup.Team]), [['ARMY_1', 2], ['ARMY_2', 3]])
   assert.equal(orders.length, 0)
   const checks = lines(join(ref, 'checks.txt'))
@@ -95,7 +94,7 @@ function reference(work, job, quarantine, files) {
   return { m, ref, check, identity, replay, reports }
 }
 
-function auditReads(log, replay, roots) {
+function auditReads(log, replay, roots, field) {
   const seen = new Set()
   const reads = new Map()
   for (const line of lines(log)) {
@@ -306,13 +305,15 @@ async function run({ work, kit, pin, bin, out, cases, layer }, quarantine) {
   const pilot = prepareLayer(root,layer,install,jobs)
   const results = []
   for (const { job, script } of jobs) {
-    const { data, files } = actorLab(resolve(fixtures, '../../..'), job.field, job.id)
-    const origin = reference(work, job, quarantine, files)
+    const lab=inputs(job)
+    const {data,stem}=lab
+    const scriptName=stem+'_script.lua'
+    const origin = reference(work, job, quarantine, lab)
     const { m, replay, ref, identity } = origin
     assert.equal(packages.length, 9)
     assert.deepEqual(packages.map(f => [basename(f.path),f.sha256]), m.mounts.slice(1,10).map(f => [f.name,f.sha256]))
     const dir = freshDirectory(join(root, job.id))
-    mkdirSync(join(dir,'mount/maps/actor_lab.v0001'), {recursive: true})
+    mkdirSync(dirname(join(dir,stem)), {recursive: true})
     for (const name of Object.keys(m.files)) {
       if (name !== 'match.lua') put(join(dir,name), name === scriptName ? script : data[name])
     }
@@ -330,7 +331,7 @@ async function run({ work, kit, pin, bin, out, cases, layer }, quarantine) {
     check()
     const run = await play(dir, join(tools,'headless_x64.exe'), replay, mounts, quarantine ? job.id : undefined)
     check()
-    const reads = auditReads(join(dir,'access.txt'), replay, [...mounts, tools, dir])
+    const reads = auditReads(join(dir,'access.txt'), replay, [...mounts, tools, dir], stem.slice(6))
     const record = {
       job, overlay: pilot?.digest ?? null, manifest: identity.sha256, candidate: pin, replay: m.replaySHA256,
       reports: origin.reports.map(({ beat, digest }) => ({ beat, digest })),

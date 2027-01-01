@@ -1,0 +1,9 @@
+variant	match_seed	first_draw	predicted_choice	method
+T637	9821	1	1	reference-control
+preferred-1	9822	0	1	predicted-only
+preferred-2	9823	0	1	predicted-only
+nearby	9824	1	1	predicted-only
+nearby	9825	0	1	predicted-only
+nearby	9826	0	1	predicted-only
+nearby	9827	0	1	predicted-only
+first-attempt	9828	2	2	predicted

@@ -1,0 +1,11 @@
+arm	kind	rows	unequal	first	tick	slot	xyz	forward
+stable	frame	224	112	5	5	1	112	48
+stable	point	135	46	422	9	1	46	22
+xsl0402	frame	224	105	35	5	1	105	48
+xsl0402	point	135	46	422	9	1	46	22
+ueb4203	frame	224	64	5	5	1	64	0
+ueb4203	point	135	24	526	12	1	24	0
+xsb1104	frame	224	55	5	5	1	55	48
+xsb1104	point	135	22	422	9	1	22	22
+full	frame	224	0	-	-	-	0	0
+full	point	135	0	-	-	-	0	0
