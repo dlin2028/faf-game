@@ -62,7 +62,7 @@ export function inspectDamage(job,rows,candidate,config){
       const s=schedule[owners.size]
       const {parents,hp}=models[s.id]
       assert.deepEqual([t,+key,+value,a,+b,+c,+d,+e,+g,p[8]],
-        [5,owners.size+1,owners.size+2,s.id,s.x,16,s.z,hp,parents.length,'Land'])
+        [5,owners.size+1,owners.size+(config.firstEntity??2),s.id,s.x,16,s.z,hp,parents.length,'Land'])
       owners.set(value,a)
       actors.set(value,{...s,hp,hit:0,seen:false})
       trace[i]={entity:value}
@@ -133,7 +133,7 @@ export function inspectDamage(job,rows,candidate,config){
       if(stage==='clock'){
         call.source=value
         call.clock=p.slice(2)
-        frame.next=frame.controls.shift()
+        frame.next=frame.controls.shift()??'point'
       }else if(stage!=='point'&&stage!=='body'){
         config.capture(call,stage,p)
         frame.next=frame.controls.shift()??'point'

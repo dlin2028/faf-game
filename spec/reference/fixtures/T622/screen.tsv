@@ -1,0 +1,15 @@
+id	model	scale	manifestModelSHA256	priorFirst	priorSlots	fixedOffsets	socket	arm	permanentOpener	actors
+uab2108	/units/uab2108/uab2108_lod0.scm	3d23d70a	d02773216263b833a55791e6eca1c7754b1ac45e1a0e8ddd3fad4b57651a9bac	2,3,4,5,7,8	2,3,4,5,7,8	4	0	exclude-fixed-root	-	0
+uab2301	/units/uab2301/uab2301_lod0.scm	3ecccccd	642b8d2921ffd67fb7f118697578c65a7c3d57e776b7c7bfbcb3ce7a8c2f59f5	2,4,5,6,8,11,13	2,4,5,6,8,11,13	0	numeric	exercise	59	23
+uab2303	/units/uab2303/uab2303_lod0.scm	3eb33333	23bb85bb296016611ccd50a59020895c38cb693bdbb1fb047dde35675e25a3d1	2,3,8	2,3,8,9,10	0	numeric	exercise	60	20
+uab2304	/units/uab2304/uab2304_lod0.scm	3e800000	1cc3f0639dafdef06f1daac8471204404a8b1bcf4e08b7667c2bbe20588bbb34	3,4,5,6,7,10,11,12	3,4,5,6,7,10,11,12	0	numeric	exercise	61	23
+urb2108	/units/urb2108/urb2108_lod0.scm	3d23d70a	28d1163b40d29afb772a2e6fbe0d3b13abe71c3f19a0aefcfb18f5a05b9e49f0	1,2,3,4,5,6,7,8,13,14	1,2,3,4,5,6,7,8,13,14	0	numeric	exercise	-	23
+xsb2108	/units/xsb2108/xsb2108_lod0.scm	3d4ccccd	3d6183336aaefa6ea67d01484172ae5aa272edeb8486865efcc684877be67a7d	1,2,3,4,5,6,7	1,2,3,4,5,6,7	4	0	exclude-fixed-root	-	0
+xsb2302	/units/xsb2302/xsb2302_lod0.scm	3d4ccccd	7894ef510414fb2d2098bfb77df9444ec24b6257f2b1d7567715b07350de77ad	3,4,5,6,7,8	3,4,5,6,7,8	0	numeric	exercise	-	14
+xsb2303	/units/xsb2303/xsb2303_lod0.scm	3cf5c28f	3082e19070b72b02b79ae14a213cc20980a887f6c2077fcb359ef8cdccfc7394	3,4,5	3,4,5	0	numeric	exercise	-	11
+xsb2304	/units/xsb2304/xsb2304_lod0.scm	3d449ba6	fa4c2b5eea382bb140eeca6fe58c4f22c0b300f5cc264cf4c75d4e164b51dd78	4	4	0	numeric	exercise	-	10
+xrb3301	/units/xrb3301/xrb3301_lod0.scm	3d6978d5	38cb800eba4648912431af4c4d23c705e48c5c587062a37e0acb80eacfb90131	1,2,3	1,2,3	0	numeric	exercise	327	11
+ueb2305	/units/ueb2305/ueb2305_lod0.scm	3d23d70a	2a29ec5110481bbdd3fe8c2938143385129ea2782dd74ed87f3101644e2852c4	1,2,3,4	1,2,3,4	0	numeric	exercise	-	10
+urb2305	/units/urb2305/urb2305_lod0.scm	3e428f5c	076c2e74f78c9c9d5bdc55682b4222d705bca84d08410f4d940a72389267450e	1,2,3,4,5,6	1,2,3,4,5,6	5	0	exclude-fixed-root	-	0
+urb4302	/units/urb4302/urb4302_lod0.scm	3dcccccd	6de2df09bd480dc11b836a4ad2cecaf60481d432d1edd68e6cce2622e8ecee39	2,3,4	2,3,4	6	0	exclude-fixed-root	-	0
+xsb4302	/units/xsb4302/xsb4302_lod0.scm	3d4ccccd	28ecdcb2cdd5822b29d357f6dbcba87e6928800022634fa288264a51085e3f2b	2,3,4,5,6	2,3,4,5,6	5	0	exclude-fixed-root	-	0

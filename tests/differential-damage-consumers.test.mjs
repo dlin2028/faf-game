@@ -7,6 +7,7 @@ import { activation } from '../tools/differential/report.mjs'
 import { riderProbes } from '../tools/differential/rider-damage.mjs'
 import { damageProbes } from '../tools/differential/socket-damage.mjs'
 import { mobileHitProbes } from '../tools/differential/mobile-damage.mjs'
+import { structurePointProbes } from '../tools/differential/structure-hits.mjs'
 import { decimal } from './screened-decimal.mjs'
 
 const read=(set,name)=>table(new URL('../spec/reference/fixtures/T'+set+'/'+name+'.tsv',import.meta.url))
@@ -27,11 +28,12 @@ function pair(set,family,probes){
 const rider=pair(617,'riderDamage',riderProbes)
 const site=pair(618,'structureDamage',damageProbes)
 const land=pair(620,'mobileDamage',mobileHitProbes)
+const opening=pair(622,'structureHits',structurePointProbes)
 const alter=(rows,n,field,value)=>rows.with(n-1,{...rows[n-1],
   marker:rows[n-1].marker.split('|').with(field,value).join('|')})
 
 for(const [sample,expected]of [[rider,[321,7,9609,154,9607,4,7]],[site,[111,3,9869,432,2978,5,17]],
-  [land,[122,3,30685,947,11790,4,16]]]){
+  [land,[122,3,30685,947,11790,4,16]], [opening,[63,2,17337,1451,12479,9,36]]]){
   const {set,clean,job,ordinary,rows}=sample
   test('T'+set+' verifies both scripts, event logs, reference inputs and live outcomes',()=>{
     const refs=read(set,'reference')
@@ -44,11 +46,11 @@ for(const [sample,expected]of [[rider,[321,7,9609,154,9607,4,7]],[site,[111,3,98
       assert.deepEqual([base.seed,base.cap,+base.state,+base.checks,+base.stored,+base.views,+base.entries,+base.extraFaults],
         ['9821',String(job.cap),states,checks,checks,states,entries,0])
       const arms=runs.filter(r=>r.id===base.id)
-      assert.equal(arms.length,set===617?4:set===618?5:7)
+      assert.equal(arms.length,set===620?7:set===618?5:4)
       for(const r of arms){
         assert.deepEqual([r.scriptSHA256,r.replaySHA256,r.native,r.live,r.states,r.checks,r.views,r.entries,r.stored,r.markers],
           [base.scriptSHA256,base.replaySHA256,'0','1',base.state,base.checks,base.views,base.entries,base.stored,base.markers])
-        assert.equal(r.candidate,'f46ac5d1773334407309608ec45d776cb9396ee65d351214f8e2653a4556d3d2')
+        assert.equal(r.candidate,set===622?'793dc2cc2b51e381f673b13d92c6efa57ba005fc92a3363400b178e43943876f':'f46ac5d1773334407309608ec45d776cb9396ee65d351214f8e2653a4556d3d2')
         assert.equal(+r.stateTail+ +r.checksTail,0)
         if(!i||r.arm==='full')assert.equal(r.unequal,'0')
         assert.equal(r.eventsSHA256===base.eventsSHA256,r.unequal==='0')
@@ -249,5 +251,96 @@ test('T620 rejects a missing rotator, shifted selector or false extra hit before
   const events=compareEvents(job,rows,alter(rows,793,2,'100'))
   assert.equal(events.first.stage,'claws')
   assert.equal(events.mobileDamage.poseFieldsOnly,false)
+  assert(!activation({job,events},true).some(r=>r.stage==='point'))
+})
+
+test('T622 isolates 605 selected slots and 16 unequal parents during structure damage',()=>{
+  const {job,rows}=opening
+  const {calls}=compareEvents(job,rows,rows).structureHits
+  const changes=read(622,'disagreements')
+  const arms=read(622,'arms')
+  const stages=read(622,'stages')
+  assert.equal(changes.length,1396)
+  assert.equal(stages.length,3445)
+  assert.equal(calls.length,1124)
+  for(const stage of stages){
+    const r=rows[+stage.ordinal-1]
+    const bits=stage.observedXYZ_forward.split(' ').map(decimal)
+    assert.equal(r.marker,['point',stage.serial,stage.slot,...bits].join('|'))
+    assert.equal(stage.verified,'1')
+  }
+  for(const [arm,selected,parents] of [['base',605,16],['rest',261,16],['motion',482,16],['full',0,0]]){
+    const run=arms.find(r=>r.arm===arm&&r.id===job.id)
+    const candidate=rows.slice()
+    const changed=changes.filter(r=>r.arm===arm)
+    assert.equal(changed.length,selected+parents)
+    let previous=0
+    for(const r of changed){
+      assert(+r.row>previous)
+      previous=+r.row
+      const i=+r.row-1
+      const [stage,serial,slot]=rows[i].marker.split('|')
+      const call=calls[+serial-1]
+      assert.deepEqual([stage,serial,slot,call.ordinal,call.entity,call.id,call.tick],
+        ['point',r.serial,r.slot,+r.requestOrdinal,r.entity,r.id,+r.tick])
+      assert.equal(r.role,call.row===i+1?'selected':'parent')
+      const words=r.observedXYZ_forward.split(' ').map(decimal)
+      candidate[i]={tick:r.tick,marker:[stage,serial,slot,...words].join('|')}
+    }
+    assert.equal(digest(candidate),run.eventsSHA256)
+    const events=compareEvents(job,rows,candidate),t=events.structureHits
+    assert(t.poseFieldsOnly)
+    assert.deepEqual([t.draws,t.inGroup,t.bands,t.groups,t.calls.length,t.points,t.offsets],
+      [1562,1170,580,585,1124,3445,0])
+    assert.equal(events.different,selected+parents)
+    assert.equal(events.different,+run.unequal)
+    for(const [id,count]of Object.entries(t.counts)){
+      assert.equal(count.point.different,+run[id])
+      assert.equal(count.parent.different,+run['parent_'+id])
+    }
+    if(arm==='base'){
+      const e=events.first
+      assert.deepEqual([e.tick,e.row,e.entity,e.id,e.slot,e.field],[9,1052,'17','uab2301',5,'x'])
+      assert.deepEqual([e.input.ordinal,e.input.serial,e.input.draw,e.input.route],[1047,3,296,[0,5]])
+      const claims=activation({job,events},true)
+      assert.deepEqual(claims.filter(x=>x.stage==='parent'&&x.different).map(x=>x.id),['uab2303'])
+    }
+  }
+})
+
+test('T622 limits track repairs to affected numeric reads, including the position-only case',()=>{
+  const {job,rows}=opening
+  const actual=compareEvents(job,rows,rows).structureHits.calls
+  const requested=new Set(actual.map(c=>c.id+' '+c.slot))
+  const inputs=read(622,'inputs')
+  assert.equal(inputs.length,47)
+  const channels=read(622,'channels')
+  assert.equal(channels.length,22)
+  for(const r of inputs){
+    assert(requested.has(r.id+' '+r.slot))
+    assert.equal(actual.filter(c=>c.id===r.id&&c.slot===+r.slot).length,+r.hits)
+    const matches=channels.filter(c=>c.id===r.id&&c.slot===r.slot)
+    assert.equal(matches.length,r.status==='moving'?1:0)
+    if(matches.length)assert.equal(matches[0].refSha256,r.refSha256)
+  }
+  assert.deepEqual(inputs.filter(r=>r.group==='327').map(r=>[r.slot,r.fix]),
+    [['1','rest+replace'],['2','rest+append'],['3','rest-only']])
+  const counts=read(622,'counts')
+  const total=key=>counts.reduce((sum,r)=>sum+ +r[key],0)
+  assert.deepEqual(['advancing','held','rest','xyz','forward'].map(total),[154,138,313,605,576])
+  const fixed=read(622,'screen').filter(r=>r.arm==='exclude-fixed-root')
+  assert.equal(fixed.length,5)
+  assert(fixed.every(r=>r.socket==='0'&&!actual.some(c=>c.id===r.id)))
+})
+
+test('T622 rejects shifted draws, incorrect selectors, missing aim and incomplete parents',()=>{
+  const {job,rows}=opening
+  for(const invalid of [
+    alter(rows,1046,4,'14'),alter(rows,1047,6,'4'),rows.toSpliced(1049,1),
+    rows.toSpliced(1050,1),alter(rows,1052,2,'0'),alter(rows,1,2,'2')
+  ])assert.throws(()=>compareEvents(job,invalid,invalid))
+  const events=compareEvents(job,rows,alter(rows,1050,2,'2'))
+  assert.equal(events.first.stage,'aim')
+  assert.equal(events.structureHits.poseFieldsOnly,false)
   assert(!activation({job,events},true).some(r=>r.stage==='point'))
 })

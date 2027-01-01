@@ -84,7 +84,7 @@ export function activation(row,neutral=false) {
     if (!job.probe || neutral) activatePlant(job,events,add)
   } else if (job.kind==='riderDamage') {
     if(!job.probe||neutral)activateRiders(job,events,add)
-  } else if (job.kind==='mobileDamage'||job.kind==='structureDamage') {
+  } else if (job.kind==='structureHits'||job.kind==='mobileDamage'||job.kind==='structureDamage') {
     if(!job.probe||neutral)activateDamage(job,events,add)
   } else if (job.kind==='boardingContact') {
     if(job.probe&&neutral)activateBoarding(job,events,add)
@@ -345,13 +345,14 @@ export function report(batch) {
       for (const side of ['ref','dir']) pair[side==='ref'?'reference':'candidate'] =
         probeImpact(a[side],b[side],clean.job)
       pair.sameLiveBehavior = pair.reference.matched && pair.candidate.matched
-      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if ((probe.job.entry||probe.job.strike||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live
       pair.poseOnly = pair.sameLiveBehavior && clean.live && probe.live && probe.events.different>0 &&
         (probe.job.kind!=='landEffects'||probe.events.landEffects.aligned) &&
         (probe.job.kind!=='riderDamage'||probe.events.riderDamage.poseFieldsOnly) &&
+        (probe.job.kind!=='structureHits'||probe.events.structureHits.poseFieldsOnly) &&
         (probe.job.kind!=='mobileDamage'||probe.events.mobileDamage.poseFieldsOnly) &&
         (probe.job.kind!=='structureDamage'||probe.events.structureDamage.poseFieldsOnly) &&
         (probe.job.kind!=='boardingContact'||probe.events.boardingContact.poseFieldsOnly) &&
