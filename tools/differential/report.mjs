@@ -1,6 +1,7 @@
 import { activateLauncherBands } from './launcher-bands.mjs'
 import { activateDart, schedule as dartSchedule } from './dart.mjs'
 import { activateRelease } from './release-observations.mjs'
+import { releaseProfile } from './release-build.mjs'
 import { activateIncoming } from './incoming-observations.mjs'
 import { activateSplit, splitContrasts } from './split-observations.mjs'
 import { activateFlare, flareContrasts } from './flare-observations.mjs'
@@ -387,6 +388,7 @@ export function family(job) {
     inputs.killed=killTick(id)
   }
   if (job.kind==='dart') inputs.schedule = dartSchedule(job)
+  if (job.kind==='releaseBuild') inputs.profile = releaseProfile(job)
   return sha256(JSON.stringify(inputs))
 }
 

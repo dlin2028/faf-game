@@ -14,6 +14,26 @@ const {traces,tables} = readRelease(699)
 const cases = familyCases('releaseSeraphim').map(generate)
 const references = rows(699,'reference')
 
+test('T706 keeps release pairs with the same delay on separate builders', () => {
+  const jobs = ['releaseBuild','releaseTravel','releaseSeraphim']
+    .flatMap(name => familyCases(name).map(c => generate(c).job))
+  assert.equal(jobs.length,14)
+  const groups = Map.groupBy(jobs,family)
+  assert.equal(groups.size,7)
+  for (const arms of groups.values()) {
+    assert.deepEqual(arms.map(job => job.probe),[false,true])
+    assert.equal(arms[0].id.slice(0,-1),arms[1].id.slice(0,-1))
+  }
+  for (const delay of [1,3]) {
+    const a = jobs.filter(job => job.delay === delay && !job.probe)
+    assert.equal(a.length,2)
+    assert.notEqual(family(a[0]),family(a[1]))
+  }
+  const first = cases[0].job
+  for (const change of [{delay:3},{probe:true},{id:'releasebuild-other-a'}])
+    assert.throws(() => family({...first,...change}),/Unknown release case/)
+})
+
 test('T699 binds each order to its ordinary and observed builders and to the native check stream', () => {
   assert.deepEqual(cases.map(t => t.job.delay),[1,1,3,3])
   assert.equal(new Set(cases.map(t => family(t.job))).size,2)

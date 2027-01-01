@@ -1,0 +1,7 @@
+set	case	strict	replaySHA256	cap	stream	referenceTailRows	candidateTailRows	differentRows	firstTick	firstField
+T697	water395-395-3-xas0306-a	regressed	bb79811286b47bdb5f0bc687b0a106af019fed7f783e4bd6619cc96f6495faa5	450	views	20	24	4	471	presence
+T697	water395-395-3-xas0306-a	regressed	bb79811286b47bdb5f0bc687b0a106af019fed7f783e4bd6619cc96f6495faa5	450	entries	53	61	8	471	presence
+T697	structure-618-p	regressed	6bb76af32ff231a24ce7279d1e570bb4b8d51fe05be078cc71ae9c3b3c1d9989	110	views	12	13	1	123	presence
+T697	structure-618-p	regressed	6bb76af32ff231a24ce7279d1e570bb4b8d51fe05be078cc71ae9c3b3c1d9989	110	entries	1114	1206	92	123	presence
+T697	bands-646-reload-a	regressed	e992e0d0df4f64da073c9143a4e0652d537112cc1b94af6dc5f54e59ed8b77fe	100	views	14	18	4	115	presence
+T697	bands-646-reload-a	regressed	e992e0d0df4f64da073c9143a4e0652d537112cc1b94af6dc5f54e59ed8b77fe	100	entries	1748	2244	496	115	presence

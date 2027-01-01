@@ -1,0 +1,68 @@
+id	unit	mechanic	stage	scope	rows	state
+releasebuild-699-d1-a	ura0104	transport	attach	observed seating	1	matched
+releasebuild-699-d1-a	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-699-d1-a	xsl0301	construction	work	focused construction of xsb1101	160	matched
+releasebuild-699-d1-p	ura0104	transport	attach	observed seating	1	matched
+releasebuild-699-d1-p	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-699-d1-p	xsl0301	construction	work	focused construction of xsb1101	160	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 0	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 1	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 2	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 3	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 4	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 5	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 8	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 9	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 10	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 11	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 13	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 16	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	point	sampled builder slot 17	253	matched
+releasebuild-699-d1-p	xsl0301	attachment	clock	transport clock and build arm heading and pitch	253	matched
+releasebuild-699-d1-p	xsl0301	construction	source	declared construction effect origin	1	matched
+releasebuild-699-d1-p	xsl0301	attachment	request	observed emitter and beam requests	5	matched
+releasebuild-699-d3-a	ura0104	transport	attach	observed seating	1	matched
+releasebuild-699-d3-a	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-699-d3-a	xsl0301	construction	work	focused construction of xsb1101	160	matched
+releasebuild-699-d3-p	ura0104	transport	attach	observed seating	1	matched
+releasebuild-699-d3-p	ura0104	release	detach	detachment before construction	1	matched
+releasebuild-699-d3-p	xsl0301	construction	work	focused construction of xsb1101	160	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 0	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 1	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 2	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 3	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 4	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 5	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 8	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 9	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 10	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 11	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 13	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 16	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	point	sampled builder slot 17	253	matched
+releasebuild-699-d3-p	xsl0301	attachment	clock	transport clock and build arm heading and pitch	253	matched
+releasebuild-699-d3-p	xsl0301	construction	source	declared construction effect origin	1	matched
+releasebuild-699-d3-p	xsl0301	attachment	request	observed emitter and beam requests	5	matched
+foot-717-early-p	xsl0301	attachment	point	sampled footprint chain xsl0301/0	376	matched
+foot-717-early-p	xsl0301	attachment	point	sampled footprint chain xsl0301/1	376	matched
+foot-717-early-p	xsl0301	attachment	point	sampled footprint chain xsl0301/3	376	matched
+foot-717-early-p	xsl0301	attachment	point	sampled footprint chain xsl0301/4	376	matched
+foot-717-early-p	xsl0301	attachment	point	sampled footprint chain xsl0301/8	376	matched
+foot-717-early-p	xsl0301	attachment	point	sampled footprint chain xsl0301/9	376	matched
+foot-717-early-p	xsl0301	attachment	point	sampled footprint chain xsl0301/10	376	matched
+foot-717-early-p	xsl0301	attachment	point	sampled footprint chain xsl0301/11	376	matched
+foot-717-early-p	xsl0301	terrain	floor	sampled terrain height below each foot	752	matched
+foot-717-early-p	xsl0301	animation	clock	walk and transport clock samples	376	matched
+foot-717-late-p	xsl0301	attachment	point	sampled footprint chain xsl0301/0	377	matched
+foot-717-late-p	xsl0301	attachment	point	sampled footprint chain xsl0301/1	377	matched
+foot-717-late-p	xsl0301	attachment	point	sampled footprint chain xsl0301/3	377	matched
+foot-717-late-p	xsl0301	attachment	point	sampled footprint chain xsl0301/4	377	matched
+foot-717-late-p	xsl0301	attachment	point	sampled footprint chain xsl0301/8	377	matched
+foot-717-late-p	xsl0301	attachment	point	sampled footprint chain xsl0301/9	377	matched
+foot-717-late-p	xsl0301	attachment	point	sampled footprint chain xsl0301/10	377	matched
+foot-717-late-p	xsl0301	attachment	point	sampled footprint chain xsl0301/11	377	matched
+foot-717-late-p	xsl0301	collision	collision	OnAnimCollision owner-local foot coordinates	1	matched
+foot-717-late-p	xsl0301	attachment	read	GetPosition inside foot callback	2	matched
+foot-717-late-p	xsl0301	effect	tread	CreateSplatOnBone arguments at foot callback	1	matched
+foot-717-late-p	xsl0301	terrain	floor	sampled terrain height below each foot	754	matched
+foot-717-late-p	xsl0301	animation	clock	walk and transport clock samples	377	matched

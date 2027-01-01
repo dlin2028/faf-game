@@ -1,0 +1,5 @@
+trial	sample	id	replay	events	states	checks	stored	entries	markers	points	builds	effects	sources	requests	live	ordered	strict	changedReads
+T699	reference	releasebuild-699-d1-a	669e844a38cb8f60ec07f058338cf44e99b2c07884447c9d544a30b293f3a930	e290c4abab502b16c7b2238db2ff5ad0a8d4ab0518880543fb2a975eab498fd9	381	8	8	12380	329	0	1	0	0	0	1	1	0	2
+T699	reference	releasebuild-699-d1-p	b593608670b33c913d612a26c82439e385a459e54b86c81dbd2df74859b016fc	535a5fa567baaeecef2f42502cc0c26bc6fceb0aa33198c6e78c8a4c89ddc5cf	381	8	8	12380	4131	3289	1	1	1	5	1	1	0	2
+T699	reference	releasebuild-699-d3-a	aa10e8ab6574eb8a181e0667ccc892ebd4a497053543e008a356d2251bb52691	acb0ff2e59819f2ed9d8adeba5113c2a2404b36d930c240ce404c76af1b684c1	381	8	8	12376	329	0	1	0	0	0	1	1	0	2
+T699	reference	releasebuild-699-d3-p	7d8b61ed8d82aa76c75809d677bbd64434b04f8c7cddd5fdc3ca94bb2722dbe2	d0e7cd4b10c8823a87acd6efeb0dd1ed0c8ddad413c182a5a60ca9ba7a91e130	381	8	8	12376	4131	3289	1	1	1	5	1	1	0	2

@@ -8,16 +8,29 @@ export function verifyPlayback(ledger,previous,expected){
   const strict=report.comparison
   const sum=(list,key)=>list.reduce((n,r)=>n+Number(r[key]),0)
   const label=expected.set
+  const markers=expected.markerDifferences??{}
+  const mismatches=Object.keys(markers)
 
   test(label+' covers every admitted pair with the same recordings and no live regressions',()=>{
     const cases=ledger.checkTrials(previous)
     assert.deepEqual([cases.length,new Set(cases.map(r=>r.batch)).size,sum(cases,'markers')],expected.scope)
     assert.deepEqual([strict.paired,strict.matchedLive,strict.matchedEvents,strict.nativeMismatches,strict.missingReports],
-      [cases.length/2,cases.length,cases.length,0,expected.missingReports ?? 11])
-    assert(cases.every(r=>r.live==='1'&&r.ordered==='1'&&+r.cap+1===+r.states))
+      [cases.length/2,cases.length,cases.length-mismatches.length,0,expected.missingReports ?? 11])
+    assert(cases.every(r=>r.live==='1'&&r.ordered===(markers[r.id]?'0':'1')&&+r.cap+1===+r.states))
+    assert.deepEqual(cases.filter(r=>r.ordered==='0').map(r=>r.id).sort(),mismatches.toSorted())
+    for(const id of mismatches){
+      assert(Number.isSafeInteger(markers[id])&&markers[id]>0)
+      const events=rows('first').filter(r=>r.case===id)
+      const prior=events.find(r=>r.side==='prior')
+      const current=events.find(r=>r.side==='current')
+      assert.equal(events.length,2)
+      assert.equal(+prior.eventsUnequal,markers[id])
+      assert.deepEqual(current,{...prior,side:'current'})
+    }
     for(const [i,kind]of ['live','ordered'].entries()){
       const recovered=expected.recovered[i]
-      assert.deepEqual(report.delta[kind],{matched:cases.length-recovered,recovered,regressed:0,different:0})
+      const different=kind==='ordered'?mismatches.length:0
+      assert.deepEqual(report.delta[kind],{matched:cases.length-recovered-different,recovered,regressed:0,different})
     }
     assert.deepEqual(Object.values(strict.metrics).map(({live,differentRows,differentTicks,tailDifferences})=>
       [live,differentRows,differentTicks,tailDifferences]),expected.metrics)
@@ -59,9 +72,9 @@ export function verifyPlayback(ledger,previous,expected){
       assert.deepEqual(pair.map(t=>t.run),['base','repeat'])
       for(const t of pair){
         for(const k of ['scriptSHA256','replaySHA256','cap'])assert.equal(t[k],run[k])
-        assert.deepEqual([t.live,t.events,t.native,+t.modelsInChange],['1','0','0',expected.loaded[id]??0])
+        assert.deepEqual([t.live,t.events,t.native,+t.modelsInChange],['1',String(markers[id]??0),'0',expected.loaded[id]??0])
         const same=t.views===t.referenceViews&&t.entries===t.referenceEntries
-        assert.equal(+t.strict,+(same&&run.checks===run.stored))
+        assert.equal(+t.strict,+(same&&!markers[id]&&run.checks===run.stored))
       }
       assert.equal(pair[0].strict,run.strict)
       const change=changes.find(t=>t.case===id)
@@ -87,6 +100,7 @@ export function verifyPlayback(ledger,previous,expected){
     assert.equal(records.length,original.length)
     const byId=new Map(original.map(t=>[t.id,t]))
     const counts={strict:0,suffix:0,missing:0}
+    if(mismatches.length)counts.markers=0
     let longer=0
     const fields=['states','checks','views','entries']
     const totals=[0,0,0,0],extra=[0,0]
@@ -116,7 +130,11 @@ export function verifyPlayback(ledger,previous,expected){
       const entries=+r.observedEntries- +r.sourceEntries
       extra[0]+=Math.abs(views)
       extra[1]+=Math.abs(entries)
-      if(+r.missing){
+      if(markers[r.case]){
+        counts.markers++
+        assert.deepEqual([+r.missing,r.strict,r.suffix],[0,'0','0'])
+        assert.equal(r.reasons,views===0?'no view suffix|markers':'markers')
+      }else if(+r.missing){
         counts.missing++
         assert.equal(r.reasons,views===0?'no view suffix|missing reports':'missing reports')
         assert.equal(r.strict+r.suffix,'00')

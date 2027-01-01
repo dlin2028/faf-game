@@ -25,12 +25,12 @@ installations. All 60 reads reproduce the live states, checks and 540
 timed army outcomes. Keep the [larger rosters](reference/fixtures/T615/readers.json)
 separate from the two earlier recordings with missing reports.
 
-[Sim-131](reproduction/sim-131.md) restores Aeon support commander controls
-during release and construction. All [2,104 recordings](reference/fixtures/T697/README.md)
-match through playback. The [shutdown check](reference/fixtures/T697/shutdown.md)
-finds 28 strict matches and 2,063 differences confined to later output.
-Thirteen recordings lack fifteen reports. Keep the shared XRL0302
-activation fault separate.
+[Sim-132](reproduction/sim-132.md) restores Seraphim support commander
+release controls. All [2,180 recordings](reference/fixtures/T706/README.md)
+match live state. One URS0201 probe retains 2,949 different points.
+The [shutdown check](reference/fixtures/T706/shutdown.md) finds 32 strict matches
+and 2,134 differences confined to later output. Thirteen recordings
+lack fifteen reports. Keep the shared XRL0302 activation fault separate.
 The [Atlas AI controls](reference/fixtures/T601/README.md)
 preserve all historical verdicts and source exceptions through sim-120.
 The [Player installer](../Install-Play.ps1) selects sim-108.

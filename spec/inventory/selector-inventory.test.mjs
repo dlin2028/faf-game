@@ -107,7 +107,7 @@ test('the selector checks also accept the unmodified tables without the digest g
 
 test('only the seven T104 pairs separate sim-34 from the D11 catalog', () => {
   assert.deepEqual(selection(['--edition', 'sim-34', '--summary']), { edition: 'sim-34', args: ['--summary'] })
-  for (const name of ['sim-132', 'SIM-34', '', null, ['sim-34']]) {
+  for (const name of ['sim-133', 'SIM-34', '', null, ['sim-34']]) {
     assert.throws(() => selection(['--edition', name]))
   }
   const catalog = validate(fromTables(read, 'sim-34'), 'sim-34')

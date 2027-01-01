@@ -17,7 +17,8 @@ const sourcesByPassenger=[
   ['T680','uel0301',[1,2,4,5,9,11,12],[9],['160',51,'3fd55555']],
   ['T687','url0301',[1,2,4,5,14,15,20,22],[],['254',18,'3fd9999a','_afold01.sca']],
   ['T692','ual0301',[1,2,4,5,6,9,10,11,13],[6,11,13],['83',81,'402aaaab']],
-  ['T692','ual0301',[6,11,13],[6,11,13],['84',17,'3f088889','_aunfold.sca']]
+  ['T692','ual0301',[6,11,13],[6,11,13],['84',17,'3f088889','_aunfold.sca']],
+  ['T700','xsl0301',[3,4,5,8,9,10,11,13,16,17],[5,13,16,17],['424',76,'40200000'],['425',11,'3eaaaaab']]
 ]
 const omittedPassengerTracks=new Map([
   ['404/24',['Right_Foot',13]],
@@ -39,6 +40,10 @@ export function supportFoldInputs(table) {
 
 export function releaseBuildInputs(table) {
   return passengerMotions(table,'T692')
+}
+
+export function seraphimReleaseInputs(table) {
+  return passengerMotions(table,'T700')
 }
 
 function passengerMotions(table,...sources) {

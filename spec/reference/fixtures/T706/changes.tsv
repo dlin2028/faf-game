@@ -1,0 +1,15 @@
+set	case	live	ordered	strict	priorStatesUnequal	priorChecksUnequal	priorEventsUnequal	priorPointsUnequal	priorLiveTick	priorLiveStage	priorLiveField	priorOrderedTick	priorOrderedStage	priorOrderedField	currentStatesUnequal	currentChecksUnequal	currentEventsUnequal	currentPointsUnequal	currentLiveTick	currentLiveStage	currentLiveField	currentOrderedTick	currentOrderedStage	currentOrderedField
+T697	crash405-uaa0310-3-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T697	water395-395-3-xas0306-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T697	fire-air-390-5-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T697	pods-419-xeb0104-replace-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T697	dive-426-xss0201-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T697	cargo-422-ual0111-4-a	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T697	plant-594-locks-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T697	structure-618-p	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T697	bands-646-reload-a	matched	matched	regressed	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T697	incoming-670-url0001-early-p	matched	matched	recovered	0	0	0	0	-	-	-	-	-	-	0	0	0	0	-	-	-	-	-	-
+T699	releasebuild-699-d1-p	matched	recovered	different	0	0	2625	2490	-	-	-	37	point	x	0	0	0	0	-	-	-	-	-	-
+T699	releasebuild-699-d3-p	matched	recovered	different	0	0	2619	2488	-	-	-	37	point	x	0	0	0	0	-	-	-	-	-	-
+T717	foot-717-early-p	matched	recovered	different	0	0	3589	2547	-	-	-	37	point	x	0	0	0	0	-	-	-	-	-	-
+T717	foot-717-late-p	matched	recovered	different	0	0	3683	2606	-	-	-	37	point	x	0	0	0	0	-	-	-	-	-	-
