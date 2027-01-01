@@ -38,8 +38,8 @@ export function readerProfile(digest) {
 }
 const cases = [
   ...table(fixture('T602','trials.tsv')).map(row=>['T602',row.case]),
-  ['T531','default'],['T537','ffa'],['T537','rematch'],
-  ['T541','five'],['T541','sixseed'],['T548','seven'],['T548','eight']
+  ['T531','default'],['T531','norush'],['T537','ffa'],['T537','rematch'],
+  ['T541','five'],['T541','sixseed'],['T541','open'],['T548','seven'],['T548','eight']
 ]
 const receipts = cases.flatMap(([suite,name])=>{
   const data = JSON.parse(readFileSync(fixture(suite,name+'.json')))
