@@ -18,6 +18,24 @@ function table(name) {
 
 const trials = table('trials')
 const select = (name, id) => table(name).filter(row => row.id === id)
+const reportHash = reports => hash('sha256', reports.map(r => r.beat + ' ' + r.digest + '\r\n').join(''))
+
+test('T688 binds all 20 reader outputs to the scheduled native report bytes', () => {
+  let checked = 0
+  for (const t of trials) {
+    const reports = select('checks', t.id)
+    const expected = reportHash(reports)
+    for (const r of select('readers', t.id)) {
+      assert.equal(r.reports, expected)
+      checked++
+    }
+    const last = reports.at(-1)
+    last.digest = (last.digest[0] === '0' ? '1' : '0') + last.digest.slice(1)
+    assert.notEqual(reportHash(reports), expected)
+  }
+  assert.equal(checked, 20)
+})
+
 function exercise(t) {
   return {
     scope: t.scope, end: +t.end,

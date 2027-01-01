@@ -98,6 +98,30 @@ test('reject matching but unexpected options, rosters, controls and inert callba
   assert.throws(() => both({ overflow: 4 }))
 })
 
+test('reject a reversed report sequence per seat even when both recordings agree', () => {
+  for (const delayed of [0, 1]) {
+    const trial = last => both({ turns: 110, change(commands, turn, source) {
+      if (source === delayed && turn === 50 + source) commands.pop()
+      if (source === delayed && turn === 101) commands.push(check(50))
+      if (turn === (source === delayed ? last : 100)) commands.push(check(100))
+    } }, 105)
+    assert.throws(() => trial(100), /report order/)
+    const valid = trial(102)
+    assert.deepEqual(valid.reports.map(r => r.positions[delayed]), [0, 101, 102])
+    assert.equal(valid.reports[2].positions[1 - delayed], 100)
+  }
+})
+
+test('a completed final beat contributes its own report even if the writer advances beyond it', () => {
+  const trial = (end, last) => both({ turns: end + 9, change(commands, turn, source) {
+    if (turn >= 100 && turn <= last + source && (turn - source) % 50 === 0) commands.push(check(turn - source))
+  } }, end)
+  assert.equal(trial(449, 400).reports.length, 9)
+  assert.throws(() => trial(450, 400), /Missing scheduled report/)
+  assert.throws(() => trial(449, 450), /Unscheduled report/)
+  assert.equal(trial(450, 450).reports.length, 10)
+})
+
 test('report coverage cannot be supplied by two files with the same omissions or out-of-window reports', () => {
   assert.throws(() => both({ turns: 158 }, 59))
   assert.throws(() => both({ turns: 51 }, 50))

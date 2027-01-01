@@ -96,6 +96,7 @@ function checkCommands({ header, records, advances }, end, exercise) {
   const moves = []
   requireControl(advances >= end && advances <= end + 98, 'End outside recorded interval')
   const pairs = new Map()
+  const lastReport = [-1, -1]
   let order
   let next = 0
   const startup = [1, 3, 5, 11, 1, 3, 5, 11, 0]
@@ -117,6 +118,8 @@ function checkCommands({ header, records, advances }, end, exercise) {
         if (!pairs.has(beat)) pairs.set(beat, { beat, digest, positions: [null, null] })
         const pair = pairs.get(beat)
         requireControl(pair.digest === digest && pair.positions[source] === null, 'Mismatched or duplicate report')
+        requireControl(beat > lastReport[source], 'Invalid report order within seat')
+        lastReport[source] = beat
         pair.positions[source] = priorAdvances
         break
       }
