@@ -25,10 +25,18 @@ function inspect(bytes) {
   return { header, commands, records, identity, advances: stream.delta }
 }
 
-function checkRoster({ scenario, terrain, mods, cheats, sources, armies }) {
+const syrtis = 'neroxis_map_generator_1.23.0_azd74asom6luk_aqfqeaqjcucqagkz'
+
+function checkRoster({ version, scenario, terrain, mods, cheats, sources, armies }, exercise) {
   const opts = scenario.Options
-  requireControl(terrain === '/maps/SCMP_012/SCMP_012.scmap' &&
-    opts.ScenarioFile === '/maps/scmp_012/scmp_012_scenario.lua', 'Unexpected map')
+  if (exercise) {
+    const path = '/maps/' + syrtis + '/' + syrtis
+    requireControl(version === 3840 && terrain === path + '.scmap' && opts.ScenarioFile === path + '_scenario.lua' &&
+      scenario.size?.[1] === 1024 && scenario.size?.[2] === 1024, 'Expected FAF 3840 on Syrtis Plateau')
+  } else {
+    requireControl(terrain === '/maps/SCMP_012/SCMP_012.scmap' &&
+      opts.ScenarioFile === '/maps/scmp_012/scmp_012_scenario.lua', 'Unexpected map')
+  }
   requireControl(!cheats && opts.CheatsEnabled === 'false' && (!mods || !Object.keys(mods).length) &&
     !('ScfaSimFixes' in opts) && opts.Timeouts === '3' && opts.Victory === 'demoralization' &&
     opts.TeamLock === 'locked' && opts.Share === 'FullShare', 'Unexpected lobby settings')
@@ -41,7 +49,7 @@ function checkRoster({ scenario, terrain, mods, cheats, sources, armies }) {
       setup.ArmyName === 'ARMY_' + (i + 1) && setup.StartSpot === i + 1 &&
       setup.Team === i + 2 && setup.Faction === [1, 3][i], 'Unexpected player or authority')
   }
-  for (const [i, name] of ['ARMY_9', 'NEUTRAL_CIVILIAN'].entries()) {
+  for (const [i, name] of [exercise ? 'ARMY_17' : 'ARMY_9', 'NEUTRAL_CIVILIAN'].entries()) {
     const { setup, sources: owners } = armies[i + 2]
     requireControl(!owners.length && setup.Human === false && setup.Civilian === true &&
       !('OwnerID' in setup) && setup.ArmyName === name, 'Unexpected civilian')
@@ -61,7 +69,31 @@ function checkCallback(record) {
   return false
 }
 
-function checkCommands({ header, records, advances }, end) {
+function commanderMove({ source, priorAdvances, entities, typeName, target, target2, clearQueue,
+  blueprint, cells, object, commandId, offset }) {
+  const [x, y, z] = target.position ?? []
+  requireControl(priorAdvances > 0 && typeName === 'Move' && target.type === 2 && !target2.type &&
+    [x, y, z].every(Number.isFinite) && x >= 0 && x < 1024 && z >= 0 && z < 1024 &&
+    clearQueue && !blueprint && !cells.length && object === null &&
+    entities.length === 1 && entities[0] === (source << 20), 'Expected an in-bounds move by the issuing commander')
+  return { source, priorAdvances, entity: entities[0], commandId, position: [x, y, z], offset }
+}
+
+function verifyMoves({ role, scope }, moves, order) {
+  const player = role === 'host' ? 0 : 1
+  requireControl(order.source === player, 'Finish came from the wrong seat')
+  requireControl(moves.every(m => m.priorAdvances < order.priorAdvances), 'Late commander move')
+  if (scope === 'one-seat') {
+    requireControl(moves.length === 1 && moves[0].source === player, 'Expected only the Player commander to move')
+  } else {
+    requireControl(moves.length === 2 && moves[0].source !== moves[1].source, 'Expected one move per commander')
+    const [a, b] = moves.map(m => m.position)
+    requireControl(a[0] !== b[0] || a[2] !== b[2], 'Commanders share a destination')
+  }
+}
+
+function checkCommands({ header, records, advances }, end, exercise) {
+  const moves = []
   requireControl(advances >= end && advances <= end + 98, 'End outside recorded interval')
   const pairs = new Map()
   let order
@@ -95,6 +127,10 @@ function checkCommands({ header, records, advances }, end) {
         requireControl(!priorAdvances && record.key === 'CustomName' && record.entity === (source << 20) &&
           record.value === header.sources[source].name, 'Unexpected commander assignment')
         break
+      case 12:
+        requireControl(exercise, 'Unexpected control command')
+        moves.push(commanderMove(record))
+        break
       case 22:
         if (checkCallback(record)) {
           requireControl(!order && priorAdvances < end, 'Repeated or late commander request')
@@ -108,20 +144,32 @@ function checkCommands({ header, records, advances }, end) {
   const reports = [...pairs.values()].sort((a, b) => a.beat - b.beat)
   requireControl(reports.length === 1 + Math.floor(end / 50) &&
     reports.every((r, i) => r.beat === 50 * i && !r.positions.includes(null)), 'Missing scheduled report')
-  return { order, reports }
+  if (!exercise) return { order, reports }
+  verifyMoves(exercise, moves, order)
+  return { ...exercise, moves, order, reports }
 }
 
 export function comparePeerControl(host, guest, end) {
+  return comparePair(host, guest, end)
+}
+
+export function compareSyrtisOrders(host, guest, end, role, scope) {
+  requireControl(role === 'host' || role === 'guest', 'Expected a Player role')
+  requireControl(scope === 'one-seat' || scope === 'two-seat', 'Expected a move scope')
+  return comparePair(host, guest, end, { role, scope })
+}
+
+function comparePair(host, guest, end, exercise) {
   requireControl(Number.isSafeInteger(end) && end > 0 && end <= 2147483647, 'Expected a positive reader end beat')
   const a = inspect(host)
   const b = inspect(guest)
   const reorderedTables = compareHeaders(a.header, b.header, requireControl, 'peer')
   requireControl(a.commands.equals(b.commands), 'Command bytes differ')
-  checkRoster(a.header)
-  const { order, reports } = checkCommands(a, end)
+  checkRoster(a.header, exercise)
+  const sequence = checkCommands(a, end, exercise)
   return {
     version: a.header.version, seed: a.header.seed, end, advances: a.advances, reorderedTables,
-    host: a.identity, guest: b.identity, commandsSha256: sha256(a.commands), order, reports,
+    host: a.identity, guest: b.identity, commandsSha256: sha256(a.commands), ...sequence,
     playbackAuthorized: false,
   }
 }

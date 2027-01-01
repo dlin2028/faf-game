@@ -1,15 +1,18 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { zstdCompressSync } from 'node:zlib'
-import { comparePeerControl } from '../tools/peer-control.mjs'
-import { concat, z, int, frame, blob, callback } from './helpers/encode.mjs'
+import { fieldName } from '../tools/neroxis.mjs'
+import { comparePeerControl, compareSyrtisOrders } from '../tools/peer-control.mjs'
+import { concat, z, int, float, frame, blob, callback } from './helpers/encode.mjs'
 
-function sample({ reverse, revision = '3840', key = 1, seed = 11, actor = 0, message = 'example',
+function sample({ reverse, syrtis = false, revision = '3840', key = 1, seed = 11, actor = 0, message = 'example',
   settings, setup, order, event, turns = 65, overflow, change = () => {} } = {}) {
   const names = ['North', 'South']
   const scene = {
-    map: '/maps/SCMP_012/SCMP_012.scmap', size: new Map([[key, 256]]),
-    Options: { ScenarioFile: '/maps/scmp_012/scmp_012_scenario.lua', Victory: 'demoralization',
+    map: syrtis ? fieldPath + '.scmap' : '/maps/SCMP_012/SCMP_012.scmap',
+    size: new Map(syrtis ? [[1, 1024], [2, 1024]] : [[key, 256]]),
+    Options: { ScenarioFile: syrtis ? fieldPath + '_scenario.lua' : '/maps/scmp_012/scmp_012_scenario.lua',
+      Victory: 'demoralization',
       TeamLock: 'locked', Share: 'FullShare', Timeouts: '3', CheatsEnabled: 'false', ...settings },
   }
   const parts = [
@@ -23,7 +26,7 @@ function sample({ reverse, revision = '3840', key = 1, seed = 11, actor = 0, mes
     setup?.(player, i)
     parts.push(blob(player), Buffer.of(i, 255))
   }
-  for (const ArmyName of ['ARMY_9', 'NEUTRAL_CIVILIAN']) {
+  for (const ArmyName of [syrtis ? 'ARMY_17' : 'ARMY_9', 'NEUTRAL_CIVILIAN']) {
     parts.push(blob({ ArmyName, Human: false, Civilian: true }), Buffer.of(255))
   }
   parts.push(int(seed))
@@ -112,4 +115,56 @@ test('report coverage cannot be supplied by two files with the same omissions or
     if (position === 177) assert.equal(trial().reports[1].positions[1], 177)
     else assert.throws(trial)
   }
+})
+
+const fieldPath = '/maps/' + fieldName + '/' + fieldName
+const move = (i, { entity = i << 20, x = 22 + i, z: groundZ = 25 } = {}) =>
+  frame(12, int(1), int(entity), int(i << 24), int(-1), Buffer.of(2), int(-1),
+    Buffer.of(2), float(x), float(1), float(groundZ), Buffer.of(0),
+    int(-1), z(''), int(0), int(1), int(1), Buffer.of(2, 1))
+
+function pair(actor, movements, options = {}) {
+  const config = {
+    actor, syrtis: true, ...options,
+    change(commands, turn, source) {
+      for (const [at, i, args] of movements) if (source === i && at === turn) commands.push(move(i, args))
+    },
+  }
+  return [sample(config), sample({ ...config, reverse: true }), 59, actor ? 'guest' : 'host']
+}
+
+test('Syrtis keeps directional moves and moves from both seats separate for each Player role', () => {
+  for (const i of [0, 1]) {
+    const single = pair(i, [[2, i]])
+    const order = compareSyrtisOrders(...single, 'one-seat')
+    assert.equal(order.scope, 'one-seat')
+    assert.deepEqual(order.moves.map(m => [m.source, m.priorAdvances, m.entity, m.commandId, m.position]),
+      [[i, 2, i << 20, i << 24, [22 + i, 1, 25]]])
+    assert(order.moves[0].offset > 0 && !order.playbackAuthorized)
+    assert.throws(() => compareSyrtisOrders(...single, 'two-seat'), /one move per commander/)
+    assert.throws(() => comparePeerControl(...single))
+    const both = pair(i, [[1, 1], [2, 0]])
+    const result = compareSyrtisOrders(...both, 'two-seat')
+    assert.deepEqual(result.moves.map(m => m.source), [1, 0])
+    assert.deepEqual(result.order, { source: i, priorAdvances: 4 })
+    assert.throws(() => compareSyrtisOrders(...both, 'one-seat'), /only the Player/)
+    assert.throws(() => compareSyrtisOrders(...both), /scope/)
+    assert.throws(() => compareSyrtisOrders(...both.slice(0, 3), i ? 'host' : 'guest', 'two-seat'), /wrong seat/)
+  }
+})
+
+test('Syrtis rejects wrong authority, bounds, destinations, late and duplicate orders in matching streams', () => {
+  for (const commands of [[], [[2, 0], [3, 0]], [[2, 0], [2, 1, { entity: 0 }]],
+    [[1, 1], [2, 0, { x: 1024 }]], [[1, 1], [2, 0, { z: -1 }]], [[2, 1], [3, 0, { x: 23 }]],
+    [[1, 0], [4, 1]], [[1, 1], [3, 0], [2, 1]]]) {
+    assert.throws(() => compareSyrtisOrders(...pair(0, commands), 'two-seat'))
+  }
+  const single = [[2, 0]]
+  assert.throws(() => compareSyrtisOrders(...pair(0, [[2, 1]]), 'one-seat'))
+  assert.throws(() => compareSyrtisOrders(...pair(0, single, { syrtis: false }), 'one-seat'))
+  assert.throws(() => compareSyrtisOrders(...pair(0, single, { revision: '3841' }), 'one-seat'))
+  assert.throws(() => compareSyrtisOrders(...pair(0, single, { settings: { ScfaSimFixes: 31 } }), 'one-seat'))
+  const [host, , end, role] = pair(0, single)
+  const [, changed] = pair(0, [[2, 0, { x: 30 }]])
+  assert.throws(() => compareSyrtisOrders(host, changed, end, role, 'one-seat'), /Command bytes differ/)
 })
