@@ -177,6 +177,7 @@ export const yardPins={
 }
 
 export function yardKind(id){
+  if(/^service-763-(?:[ap]|complete-a|complete-fx-p)$/.test(id))return 'yardService'
   if(/^patrol-740-(?:move|patrol|reclaim)-[ap]$/.test(id))return 'patrol'
   if(/^patrol-741-(?:move|patrol)-[ap]$/.test(id))return 'patrol'
   assert(/^industry-clearance-731-(steady|pause)-[ap]$/.test(id),'Unknown yard diagnostic')

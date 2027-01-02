@@ -62,6 +62,7 @@ import { sink, sinkCases } from './sink.mjs'
 import { injury, injuryCases, passiveCases } from './injury.mjs'
 import { service, serviceCases, engineerFamilies } from './service.mjs'
 import { patrol, patrol740, patrol741 } from './patrol.mjs'
+import { yardService, service763, service763Pilot } from './yard-service.mjs'
 import { shield, shieldCases, powerCases } from './shield.mjs'
 import { structure, structureCases } from './structure.mjs'
 import { plume, plumeCases } from './plume.mjs'
@@ -100,6 +101,9 @@ generators.afloat=afloat
 families.afloat=afloatCases
 generators.orbital=orbital
 generators.patrol=patrol
+generators.yardService=yardService
+families.service763=service763
+families.service763Pilot=service763Pilot
 families.patrol740=patrol740
 families.patrol741=patrol741
 families.orbital=orbitalCases

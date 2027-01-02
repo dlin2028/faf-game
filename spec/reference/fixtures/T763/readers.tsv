@@ -1,0 +1,5 @@
+id	pin	states	views	entries	computed	stored	native	events	unequal	unitPoints	rockPoints	effects	live	strict	paths
+service-763-a	ea3f45076a09f772b5335263b6bf126d3f652f417e29a736cc63603fe392ef14	241	241	16504	5	5	0	3533	0	0	0	0	true	false	9
+service-763-p	ea3f45076a09f772b5335263b6bf126d3f652f417e29a736cc63603fe392ef14	241	241	16504	5	5	0	18890	61	5198	61	5	true	false	9
+service-763-complete-a	ea3f45076a09f772b5335263b6bf126d3f652f417e29a736cc63603fe392ef14	321	321	19016	7	7	0	4733	0	0	0	0	true	false	9
+service-763-complete-fx-p	ea3f45076a09f772b5335263b6bf126d3f652f417e29a736cc63603fe392ef14	321	321	19016	7	7	0	27281	61	9230	61	41	true	false	9

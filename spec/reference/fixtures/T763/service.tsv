@@ -1,0 +1,8 @@
+lane	id	mechanic	T706	completion	tick	rows
+1	ual0105	repair	matched	matched	139	629
+2	ual0303	repair	untested	matched	138	629
+3	url0107	repair	untested	matched	274	629
+4	xrl0403	repair	untested	matched	28	629
+5	ual0105	reclaim	matched	matched	30	629
+6	ual0303	reclaim	untested	matched	30	629
+7	xrl0403	reclaim	untested	matched	16	629
