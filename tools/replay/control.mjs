@@ -58,6 +58,16 @@ function commanderMove({ source, priorAdvances, entities, typeName, target, targ
   return { source, priorAdvances, entity: entities[0], commandId, position: [x, y, z], offset }
 }
 
+function commanderStop({ source, priorAdvances, entities, type, typeName, target, target2, clearQueue,
+  blueprint, cells, object, commandId, offset }, role) {
+  const peer = role === 'host' ? 1 : 0
+  requireControl(source === peer && entities.length === 1 && entities[0] === (peer << 20),
+    'Stop must come from the peer commander')
+  requireControl(priorAdvances > 0 && type === 1 && typeName === 'Stop' && !target.type && !target2.type &&
+    clearQueue === 1 && !blueprint && !cells.length && object === null, 'Expected an immediate untargeted Stop')
+  return { source, priorAdvances, entity: entities[0], commandId, type, typeName, offset }
+}
+
 function verifyMoves({ role, scope }, moves, order) {
   const player = role === 'host' ? 0 : 1
   requireControl(order.source === player, 'Finish came from the wrong seat')
@@ -83,7 +93,9 @@ function checkCombat(moves, end) {
 
 export function checkCommands({ header, records, advances }, end, exercise) {
   const combat = exercise?.producer === 'syrtis-combat'
+  const withStop = exercise?.producer === 'syrtis-stop'
   const moves = []
+  let stop
   requireControl(advances >= end && advances <= end + 98, 'End outside recorded interval')
   const pairs = new Map()
   const lastReport = [-1, -1]
@@ -122,7 +134,10 @@ export function checkCommands({ header, records, advances }, end, exercise) {
         break
       case 12:
         requireControl(exercise, 'Unexpected control command')
-        moves.push(commanderMove(record))
+        if (withStop && record.typeName === 'Stop') {
+          requireControl(!stop, 'Duplicate Stop')
+          stop = commanderStop(record, exercise.role)
+        } else moves.push(commanderMove(record))
         break
       case 22:
         if (checkCallback(record)) {
@@ -139,6 +154,11 @@ export function checkCommands({ header, records, advances }, end, exercise) {
   requireControl(reports.length === 1 + Math.floor(end / 50) &&
     reports.every((r, i) => r.beat === 50 * i && !r.positions.includes(null)), 'Missing scheduled report')
   if (!exercise) return { order, reports }
+  if (withStop) {
+    requireControl(stop && stop.priorAdvances < order.priorAdvances, 'Missing or late peer Stop')
+    verifyMoves({ role: exercise.role, scope: 'one-seat' }, moves, order)
+    return { ...exercise, moves, stop, order, reports }
+  }
   if (combat) checkCombat(moves, end)
   else verifyMoves(exercise, moves, order)
   return { ...exercise, moves, order: order ?? null, reports }

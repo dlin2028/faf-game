@@ -3,7 +3,7 @@ import test from 'node:test'
 import { zstdCompressSync } from 'node:zlib'
 import { readRecording, resolvePaths } from '../tools/replay/selection.mjs'
 import { fieldName } from '../tools/neroxis.mjs'
-import { comparePeerControl, compareSyrtisCombat, compareSyrtisLaunch, compareSyrtisOrders } from '../tools/peer-control.mjs'
+import { comparePeerControl, compareSyrtisCombat, compareSyrtisLaunch, compareSyrtisOrders, compareSyrtisStop } from '../tools/peer-control.mjs'
 import { concat, z, int, float, frame, blob, callback } from './helpers/encode.mjs'
 
 function sample({ reverse, playback = false, syrtis = false, revision = '3840', key = 1, seed = 11, actor = 0, message = 'example',
@@ -296,6 +296,49 @@ test('T752 requires the explicit playback bounds and the ordinary drive checks',
   for (const args of [make(),make('435','host'),make('435','cpu','one-seat'),
     make('435','host','any'),make('435','host','one-seat').with(-1,'first'),
     make('435','host','one-seat').with(-2,'D:\\other')]) assert.throws(() => read(args))
+})
+
+const stop = (i, { entity = i << 20, at = false, clear = 1 } = {}) =>
+  frame(12, int(1), int(entity), int(i << 24), int(-1), Buffer.of(1), int(-1),
+    ...(at ? [Buffer.of(2), float(2), float(1), float(3)] : [Buffer.of(0)]), Buffer.of(0),
+    int(-1), z(''), int(0), int(1), int(1), Buffer.of(2, clear))
+
+function stopFiles(actor, { peer = 1 - actor, when = 3, twice, moveAt = 2, ...options } = {}) {
+  const make = reverse => sample({
+    actor, reverse, syrtis: true,
+    change(commands, turn, source) {
+      if (turn === moveAt && source === actor) commands.push(move(actor))
+      if (source === peer && (turn === when || (twice && turn === 2))) commands.push(stop(peer, options))
+    },
+  })
+  return [make(false), make(true), 59, actor ? 'guest' : 'host']
+}
+
+test('T762 keeps a real Stop from the peer distinct from two Moves in either role', () => {
+  for (const actor of [0, 1]) {
+    for (const when of [1, 2, 3]) {
+      const files = stopFiles(actor, { when })
+      const checked = compareSyrtisStop(...files)
+      assert.equal(checked.playbackAuthorized, false)
+      assert.equal(checked.moves.length, 1)
+      assert.equal(checked.moves[0].source, actor)
+      assert.equal(checked.order.source, actor)
+      assert.equal(checked.stop.source, 1 - actor)
+      assert.equal(checked.stop.entity, (1 - actor) << 20)
+      assert.equal(checked.stop.priorAdvances, when)
+      assert.equal(checked.stop.typeName, 'Stop')
+      for (const scope of ['one-seat', 'two-seat']) assert.throws(() => compareSyrtisOrders(...files, scope))
+    }
+  }
+})
+
+test('T762 rejects missing, wrong, repeated, late and targeted Stops even in matching files', () => {
+  for (const options of [
+    { when: -1 }, { when: 4 }, { twice: true }, { peer: 0 }, { entity: 0 }, { at: true },
+    { clear: 0 }, { moveAt: -1 }, { moveAt: 5 },
+  ]) assert.throws(() => compareSyrtisStop(...stopFiles(0, options)))
+  assert.throws(() => compareSyrtisStop(...stopFiles(0).with(3, 'guest')))
+  assert.throws(() => compareSyrtisStop(...stopFiles(0).with(1, stopFiles(0, { when: 1 })[1])))
 })
 
 const north = [2, 0, { x: 516, z: 557 }]
