@@ -206,6 +206,17 @@ installed and isolated controls.
 
 ## Land vision
 
+Use `--family landSight` for the [five further groups](../../spec/changes/2027-01-02-land-sight.md).
+The independent families are `landSightFactories`, `landSightDeployment`,
+`landSightPower`, `landSightDefenses` and `landSightShore`.
+If a producer or target disappears unexpectedly, retain the failed
+arm and keep the pair outside the accepted set. Review the
+[installed results and exclusions](../../spec/reference/fixtures/T803/README.md).
+Run `node tools/differential/operation-progress.mjs --current` for
+the latest measured operations. Use `--through T802` or
+`--through T803` to select a past result and omit all options to
+reproduce T787.
+
 Use `--family structureVision` for the [40 unarmed land structures](../../spec/changes/2027-01-02-structure-vision.md).
 The targets are 6, 12 and 22 units from the observer. Carry both the
 ordinary arm and its probe through the same installed `run --logsync`.

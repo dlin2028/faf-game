@@ -82,7 +82,8 @@ test('T802 preserves the longer two near contacts independently of middle contac
 })
 
 test('T802 credits sight for forty new ID and operation pairs and preserves every prior verdict', () => {
-  const previous = operationProgress(), result = currentProgress()
+  const previous = operationProgress(), result = currentProgress('T802')
+  assert.throws(() => currentProgress('T000'), /Unknown operation milestone/)
   assert.deepEqual(result.totals, { untested: 3267, matched: 2766, different: 0, blocked: 100 })
   assert.deepEqual(result.observations, { measured: 258, extension: 6, incomplete: 4, unobserved: 4 })
   const expected = structuredClone(previous.operations)

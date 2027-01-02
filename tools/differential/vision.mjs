@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
+import { sha256 } from '../files.mjs'
 import { table } from './tables.mjs'
 
 const source=name=>table(new URL('../../spec/reference/fixtures/T306/'+name+'.tsv',import.meta.url))
-const start=20, width=36, life=18, cap=1500
+const start=20, width=36, life=18
 const ids='dalk003 del0204 delk002 drl0204 drlk001 dslk004 ual0103 ual0104 ual0106 ual0111 ual0202 ual0303 ual0304 uel0103 uel0104 uel0106 uel0111 uel0201 uel0202 uel0205 uel0303 uel0304 uel0307 url0103 url0104 url0106 url0107 url0111 url0202 url0205 url0303 url0304 xal0305 xel0306 xrl0302 xsl0104 xsl0111 xsl0201 xsl0202 xsl0304 xsl0305'.split(' ')
 
 const structures={
@@ -12,18 +13,46 @@ const structures={
 }
 const radii=new Map(Object.entries(structures).flatMap(([radius,names])=>
   names.split(' ').map(id=>[id,+radius])))
-const mobile={positions:[340,350,360],ids,select:r=>r.motion==='RULEUMT_Land'}
-const stationary={positions:[334,340,350],ids:[...radii.keys()].sort(),
+const mobile={cap:1500,positions:[340,350,360],ids,select:r=>r.motion==='RULEUMT_Land'}
+const stationary={cap:1500,positions:[334,340,350],ids:[...radii.keys()].sort(),
   select:r=>r.motion==='RULEUMT_None'&&r.categories.split(',').includes('STRUCTURE')&&
     r.factory==='0'&&r.weaponCount==='0'}
 
 const pair=n=>[false,true].map(probe=>({
   id:'vision-'+n+'-'+(probe?'p':'a'),kind:'vision',field:'syrtis',probe
 }))
-export const visionCases=pair(655)
-export const structureVisionCases=pair(802)
+const groundStructure=r=>r.motion==='RULEUMT_None'&&r.categories.split(',').includes('STRUCTURE')
+const shortFactory=new Set(['drlk005','xrl0002','xrl0003','xrl0004','xrl0005'])
+const amphibious=new Set(['RULEUMT_Hover','RULEUMT_Amphibious','RULEUMT_AmphibiousFloating'])
+const sightGroups={
+  factories:{cap:1650,positions:[336,340,350],select:r=>groundStructure(r)&&r.factory==='1'&&!shortFactory.has(r.id),
+    digest:'bcec6f35c144e92598c88d7cbd5cbf5040e1b6567b08cf6ed93374a8c8fa3c19'},
+  deployment:{cap:250,positions:[330,334,340],select:r=>groundStructure(r)&&r.factory==='1'&&shortFactory.has(r.id),
+    digest:'3bed39e2f280fd2a8530b427de1050f5d1502e4418b81910516da527323c61cb'},
+  power:{cap:950,positions:[336,340,350],select:r=>groundStructure(r)&&r.weaponKinds==='Death',
+    digest:'65100aae7f240bdc0bc33e00d486936b2e406734bb235d2ce96c1bbd5bd57912'},
+  defenses:{cap:1750,positions:[340,350,360],select:r=>groundStructure(r)&&+r.weaponCount>0&&r.weaponKinds!=='Death',
+    digest:'515e578ddea22fda75bd415fbde64e4ea0930c2133e3a6ccaa05f6e66d42ebf7'},
+  shore:{cap:1100,positions:[340,350,382],select:r=>amphibious.has(r.motion),
+    digest:'fb05ef49fdff5d812875c50e7f4c1cef245a30d07345cfcb05e919ec52062de2'}
+}
 
-const panels=new Map([...visionCases.map(job=>[job.id,mobile]),...structureVisionCases.map(job=>[job.id,stationary])])
+const panels=new Map(), optionsById=new Map()
+function register(name,panel){
+  const cases=pair(name)
+  for(const job of cases){
+    assert(!panels.has(job.id))
+    panels.set(job.id,panel)
+    optionsById.set(job.id,Object.freeze(job))
+  }
+  return Object.freeze(cases)
+}
+export const visionCases=register(655,mobile)
+export const structureVisionCases=register(802,stationary)
+export const landSightFamilies=Object.fromEntries(Object.entries(sightGroups)
+  .map(([name,panel])=>['landSight'+name[0].toUpperCase()+name.slice(1),register('803-'+name,panel)]))
+landSightFamilies.landSight=Object.values(landSightFamilies).flat()
+
 const cached=new Map()
 export function visionActors(caseId='vision-655-a'){
   const panel=panels.get(caseId)
@@ -31,7 +60,7 @@ export function visionActors(caseId='vision-655-a'){
   if(cached.has(panel))return cached.get(panel)
   const list=source('capabilities').filter(r=>r.variant==='base'&&r.layer==='Land'&&
     panel.select(r)&&r.intel==='VisionRadius,WaterVisionRadius').map(r=>r.id).sort()
-  assert.deepEqual(list,panel.ids)
+  if(panel.ids)assert.deepEqual(list,panel.ids)
   const elements=source('behaviors').filter(r=>r.group==='intel'&&list.includes(r.id))
   assert.equal(elements.length,list.length)
   const inputs=new Map(elements.map(r=>[r.id,r.measuredFields]))
@@ -43,7 +72,11 @@ export function visionActors(caseId='vision-655-a'){
     return Object.freeze({id,radius,tick,removed:tick+life})
   })
   if(panel===mobile)assert.deepEqual([18,20,22,24,26].map(v=>actors.filter(t=>t.radius===v).length),[11,12,4,2,12])
-  assert(start+width*actors.length<cap)
+  if(panel.digest){
+    const values=actors.map(a=>a.id+'\t'+a.radius+'\n').join('')
+    assert.equal(sha256(values),panel.digest,caseId+' sight declarations')
+  }
+  assert(start+width*actors.length<panel.cap)
   cached.set(panel,Object.freeze(actors))
   return actors
 }
@@ -69,9 +102,19 @@ const readVision=`
     end`
 
 export function vision(options){
-  assert.deepEqual(options,[...visionCases,...structureVisionCases].find(r=>r.id===options.id))
+  assert.deepEqual(options,optionsById.get(options.id))
   const actors=visionActors(options.id)
-  const {positions}=panels.get(options.id)
+  const {positions,cap}=panels.get(options.id)
+  const heights=positions.map(x=>x===336?36.9375:x===382?36.8515625:36.9453125)
+  const varied=new Set(heights).size>1
+  const guarded=options.id.startsWith('vision-803-')
+  const targetCheck=guarded?"\n        if not target or target:BeenDestroyed() then mark('gone','target',i) return end":''
+  const observerCheck=guarded?"\n            if not actor or actor:BeenDestroyed() then mark('gone','observer',names[n]) return end":''
+  const activeCheck=guarded?`
+        for i=1,3 do
+            if targets[i]:BeenDestroyed() then mark('gone','target',i) return end
+        end
+        if actor and actor:BeenDestroyed() then mark('gone','observer',names[n]) return end`:''
   const script=`local setup=import('/lua/sim/ScenarioUtilities.lua')
 local framework=import('/lua/ScenarioFramework.lua')
 function OnPopulate()
@@ -90,9 +133,9 @@ local function run()
     WaitTicks(5)
     local names={${actors.map(a=>"'"+a.id+"'").join(',')}}
     local targets={}
-    local locations={${positions.join(',')}}
+    local locations={${positions.join(',')}}${varied?'\n    local elevations={'+heights.join(',')+'}':''}
     for i=1,3 do
-        local target=CreateUnit('uel0103',2,locations[i],36.9453125,342,0,0,0,1,'Land')
+        local target=CreateUnit('uel0103',2,locations[i],${varied?'elevations[i]':heights[0]},342,0,0,0,1,'Land')${targetCheck}
         target:SetFireState('1')
         targets[i]=target
         mark('target',i,target:GetEntityId(),target:GetUnitId(),target:GetCurrentLayer())
@@ -101,10 +144,10 @@ local function run()
     local actor=nil
     local id=-1
     local nextAt=20
-    while GetGameTick()<1499 do
-        local tick=GetGameTick()
+    while GetGameTick()<${cap-1} do
+        local tick=GetGameTick()${activeCheck}
         if n<=${actors.length} and tick==nextAt then
-            actor=CreateUnit(names[n],1,328,36.953125,342,0,0,0,1,'Land')
+            actor=CreateUnit(names[n],1,328,36.953125,342,0,0,0,1,'Land')${observerCheck}
             actor:SetFireState('1')
             id=actor:GetEntityId()
             mark('observe',id,n,actor:GetUnitId(),actor:GetCurrentLayer())
@@ -142,8 +185,15 @@ export const visionProbes=['observer','sight']
 export function inspectVision(job,rows){
   const {id,kind,probe,field}=job
   assert.equal(vision({id,kind,probe,field}).plan.cap,job.cap)
+  if(id.startsWith('vision-803-')){
+    const gone=rows.find(row=>row.marker.startsWith('gone|'))
+    if(gone){
+      const [,role,unit]=gone.marker.split('|')
+      assert.fail('missing '+role+' '+unit+' at '+gone.tick)
+    }
+  }
   const actors=visionActors(id)
-  const slots=panels.get(id).positions
+  const {positions:slots,cap}=panels.get(id)
   const targets=[], owners=new Map(), trace=new Map(),windows=[]
   const context=new Map()
   let at=0

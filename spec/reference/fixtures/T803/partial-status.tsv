@@ -1,0 +1,6 @@
+index	id	entity	layer	active	removedAt	sightings	eligible	reasons
+1	drlk005	1	Land	18	38	108	0	incomplete-job,unverified-pair,near-loss,far-sight,end-contact
+2	xrl0002	3	Land	18	74	108	0	incomplete-job,unverified-pair,preexisting-contact,near-loss,far-sight,end-contact
+3	xrl0003	5	Land	18	110	69	0	incomplete-job,unverified-pair,preexisting-contact,incomplete-target-1,near-loss,incomplete-target-2,incomplete-target-3,far-sight
+4	xrl0004	-	-	0	-	0	0	incomplete-job,unverified-pair,missing-observer,unfinished-observer,incomplete-target-1,no-near-acquisition,near-loss,incomplete-target-2,incomplete-target-3
+5	xrl0005	-	-	0	-	0	0	incomplete-job,unverified-pair,missing-observer,unfinished-observer,incomplete-target-1,no-near-acquisition,near-loss,incomplete-target-2,incomplete-target-3

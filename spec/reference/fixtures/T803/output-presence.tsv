@@ -1,0 +1,13 @@
+id	producer	output	sourceLoad	outputLoad	role	entity	scriptTick	uBeats	firstE	lastE	rowsE	gapsE	firstN	lastN	rowsN	gapsN	dBeats
+vision-803-deployment-a	drlk005	drlk001	1	2	producer	1	20	20	20	37	18	0	20	37	18	0	38
+vision-803-deployment-a	drlk005	drlk001	1	2	inferred-product	2	20	20	20	250	231	0	20	250	231	0	-
+vision-803-deployment-a	xrl0002	url0309	4	5	producer	3	56	56	56	73	18	0	56	73	18	0	74
+vision-803-deployment-a	xrl0002	url0309	4	5	inferred-product	4	56	56	56	250	195	0	56	250	195	0	-
+vision-803-deployment-a	xrl0003	xrl0305	8	9	producer	5	92	92	92	109	18	0	92	109	18	0	110
+vision-803-deployment-a	xrl0003	xrl0305	8	9	inferred-product	6	92	92	92	250	159	0	92	250	159	0	-
+vision-803-deployment-p	drlk005	drlk001	1	2	producer	1	20	20	20	37	18	0	20	37	18	0	38
+vision-803-deployment-p	drlk005	drlk001	1	2	inferred-product	2	20	20	20	250	231	0	20	250	231	0	-
+vision-803-deployment-p	xrl0002	url0309	4	5	producer	3	56	56	56	73	18	0	56	73	18	0	74
+vision-803-deployment-p	xrl0002	url0309	4	5	inferred-product	4	56	56	56	250	195	0	56	250	195	0	-
+vision-803-deployment-p	xrl0003	xrl0305	8	9	producer	5	92	92	92	109	18	0	92	109	18	0	110
+vision-803-deployment-p	xrl0003	xrl0305	8	9	inferred-product	6	92	92	92	250	159	0	92	250	159	0	-

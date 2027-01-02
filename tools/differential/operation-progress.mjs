@@ -8,7 +8,7 @@ import { table } from './tables.mjs'
 const fixture = name => new URL('../../spec/reference/fixtures/' + name, import.meta.url)
 const rows = name => table(fixture(name + '.tsv'))
 const panels = [722,725,726,731,732,736,740,741,763,771,778,785,788].map(n => 'T' + n)
-const additions = ['T802']
+const additions = ['T802','T803']
 const pin = JSON.parse(readFileSync(fixture('T706/sim-132.json'))).pin
 const statuses = ['untested','blocked','matched','different']
 const key = t => t.panel + '/' + t.id
@@ -50,8 +50,12 @@ function index(list, get) {
 }
 
 export function panelEvidence(current = false) {
+  return panelRows(current ? panels.concat(additions) : panels)
+}
+
+function panelRows(names) {
   const accounts = []
-  for (const panel of current ? panels.concat(additions) : panels) {
+  for (const panel of names) {
     const installed = index(rows(panel + '/readers'), t => t.id)
     const arms = rows(panel + '/arms')
     assert.equal(arms.length, installed.size)
@@ -100,10 +104,13 @@ export function operationProgress(arms = rows('T787/arms'), exercises = rows('T7
   return collect(panelEvidence(), arms, exercises)
 }
 
-export function currentProgress() {
-  const enrollments = rows('T787/arms').concat(additions.flatMap(p => rows(p + '/enrollment')))
-  const observations = rows('T787/exercises').concat(additions.flatMap(p => rows(p + '/exercises')))
-  return collect(panelEvidence(true), enrollments, observations)
+export function currentProgress(through = additions.at(-1)) {
+  const end = additions.indexOf(through)
+  assert(end >= 0, 'Unknown operation milestone')
+  const selected = additions.slice(0, end + 1)
+  const enrollments = rows('T787/arms').concat(selected.flatMap(p => rows(p + '/enrollment')))
+  const observations = rows('T787/exercises').concat(selected.flatMap(p => rows(p + '/exercises')))
+  return collect(panelRows(panels.concat(selected)), enrollments, observations)
 }
 
 function collect(accounts, arms, exercises) {
@@ -206,11 +213,18 @@ export function tabulate(list) {
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2)
-  const current = args.at(-1) === '--current'
-  if (current) args.pop()
+  let through
+  if (args.at(-1) === '--current') {
+    through = additions.at(-1)
+    args.pop()
+  } else if (args.at(-2) === '--through') {
+    through = args.pop()
+    assert(through, 'Missing operation milestone')
+    args.pop()
+  }
   const choice = args[0] ?? 'summary'
   assert(['summary','operations','changes'].includes(choice) && args.length <= 1)
-  const { operations, changes, totals, observations } = current ? currentProgress() : operationProgress()
+  const { operations, changes, totals, observations } = through ? currentProgress(through) : operationProgress()
   if (choice === 'summary') console.log(JSON.stringify({ids:operations.length,totals,changes:changes.length,observations}))
   else process.stdout.write(tabulate(choice === 'operations' ? operations : changes))
 }
