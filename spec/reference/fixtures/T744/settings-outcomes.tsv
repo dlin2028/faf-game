@@ -1,0 +1,17 @@
+name	source	kit	army	result	beat
+norush	player	player	1	victory 10	6601
+norush	player	player	2	defeat -10	6549
+norush	reference	player	1	victory 10	6601
+norush	reference	player	2	defeat -10	6549
+open	player	player	1	victory 10	18245
+open	player	player	2	defeat -10	18193
+open	reference	player	1	victory 10	18245
+open	reference	player	2	defeat -10	18193
+norush	player	independent	1	victory 10	6601
+norush	player	independent	2	defeat -10	6549
+norush	reference	independent	1	victory 10	6601
+norush	reference	independent	2	defeat -10	6549
+open	player	independent	1	victory 10	18245
+open	player	independent	2	defeat -10	18193
+open	reference	independent	1	victory 10	18245
+open	reference	independent	2	defeat -10	18193

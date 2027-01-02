@@ -1,0 +1,11 @@
+name	index	army	result	beat
+teams	1	2	defeat -10	7197
+teams	2	4	defeat -10	8725
+teams	3	1	victory 10	8777
+teams	4	3	victory 10	8777
+six	1	2	defeat -10	8813
+six	2	6	defeat -10	10473
+six	3	4	defeat -10	11173
+six	4	1	victory 10	11225
+six	5	3	victory 10	11225
+six	6	5	victory 10	11225

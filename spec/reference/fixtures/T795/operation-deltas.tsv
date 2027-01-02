@@ -1,0 +1,6 @@
+name	operation	mount	path	old	fresh
+teams	read	16	/projectiles/tdfgauss01/tdfgauss01_lod0.scm	63	66
+teams	read	16	/projectiles/tifnapalmcarpetbomb01/tifnapalmcarpetbomb01_lod0.scm	38	39
+teams	stat	17	/props/defaultwreckage/defaultwreckage_prop.bp	1	2
+six	read	16	/projectiles/tdfgauss01/tdfgauss01_lod0.scm	318	319
+six	stat	6	/meshes/explosions/oblivion_explosion01_prop.bp	1	2

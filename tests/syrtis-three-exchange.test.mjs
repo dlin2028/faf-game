@@ -5,7 +5,7 @@ import duel from '../spec/reference/scenario-duel.json' with { type:'json' }
 import { table } from '../tools/differential/tables.mjs'
 import { diagnosePlayback } from '../tools/evidence.mjs'
 import { sha256 } from '../tools/files.mjs'
-import { syrtis114Pins, syrtis116Pins, threeFields } from '../tools/neroxis-field.mjs'
+import { syrtis114Pins, syrtis116Pins, syrtis132Pins, threeFields, sevenFields } from '../tools/neroxis-field.mjs'
 import { rosterPlan } from '../tools/neroxis-rosters.mjs'
 import { screenSyrtis, syrtisCase } from '../tools/syrtis-exchange.mjs'
 
@@ -29,6 +29,14 @@ const updated = {
     '11ffef5c2ca57596481b4759c4cdb8b7b2a77ad6a7223d8ee7d0c67a8ac94dab'],
   eight:['94d2ed865be775ec9c63cf3d622ee5b618e71095a8fdfed3b31ff46f009f0f3d',
     'c9d515f0c1392627354bca7e0c4788eb5ed017547415a41b094b2bc7d934c260']
+}
+const sim132 = {
+  default:['e545a565da5e02f9626f80c5155d16f3123b5c84916614f002125f16dddec433',
+    '0a3dce9619291320524a231abd75d46d7b60721686b01984459c7c20a893587a'],
+  sixseed:['2dfdebf606f2e6c22e49aa7c38daf0cdde84c1d6f9640bae26d117a563e1b409',
+    '913229cbe576d8093ad2737c7b4e171554cfa7cace18ab3e04414ebaf2272ff2'],
+  eight:['9a68a4f1ac0acfb156c5a7536e12bad04fe33b4323295e43b30f85c2e7bb42a9',
+    'ac3a7c565ff886a2ba783f8e13583ff4df0d47fbf9d393e4ad03024c4cbdd95e']
 }
 const scenarios = [
   {id:duel.id,title:duel.title,slots:duel.starts.length,scenarioFile:duel.expected.scenarioFile}, ...threeFields
@@ -69,7 +77,9 @@ const exchanges = [
   {set:'T555',pins:syrtis114Pins,captures:original,bytes:2739612706,
     times:[[[6268,6268],95,250],[[13340,13340],240,200],[[16900,16900],309,150]]},
   {set:'T581',pins:syrtis116Pins,captures:updated,bytes:2739622058,
-    times:[[[6266,6269],96,150],[[13340,13340],182,150],[[16900,16900],278,150]]}
+    times:[[[6266,6269],96,150],[[13340,13340],182,150],[[16900,16900],278,150]]},
+  {set:'T782',pins:syrtis132Pins,captures:sim132,bytes:2759423934,
+    times:[[[6268,6268],87,150],[[13340,13340],193,150],[[16900,16900],226,150]]}
 ]
 
 for (const {set,pins,captures,bytes,times} of exchanges) {
@@ -84,11 +94,12 @@ for (const {set,pins,captures,bytes,times} of exchanges) {
       const {reference,field,readers:{refSelf}} = read(path)
       const receipt = read(set+'/'+variant)
       const {writers,readers,inputs,comparison,native} = receipt
-      const {request} = rosterPlan({scenarios},variant)
+      const installed = pins === syrtis132Pins ? [scenarios[0], ...sevenFields] : scenarios
+      const {request} = rosterPlan({scenarios:installed},variant)
       const beats = end+1, samples = Math.ceil(beats/50), extra = variant === 'eight' ? 1 : 0
       assert.equal(receipt.variant,variant)
       assert.deepEqual(syrtisCase(pins.player,variant),{pins,fixture})
-      assert.deepEqual(inputs,{generated:6433,bytes,runtime:191,additional:prior.inputs.additional})
+      assert.deepEqual(inputs,{generated:pins === syrtis132Pins ? 6461 : 6433,bytes,runtime:191,additional:prior.inputs.additional})
       assert.deepEqual([field,request.map,request.scenarioFile],[threeFields[index].id,'/maps/'+field+'/'+field+'.scmap',threeFields[index].scenarioFile])
       assert.deepEqual([request.matchSha256,request.seed],[reference.matchSHA256,reference.seed])
       const seats = list => list.map(({army,name,team}) => [army,name,team])
@@ -109,7 +120,7 @@ for (const {set,pins,captures,bytes,times} of exchanges) {
         const diagnostic = diagnosePlayback(live,playback,{reports})
         assert.deepEqual(diagnostic,refSelf.verification)
         assert.deepEqual([reports.length,diagnostic.reports.covered],[samples,samples])
-        assert(reports.every((r,j) => r.beat === 50*j && r.priorAdvances < count &&
+        assert(reports.every((r,j) => r.source === 0 && r.beat === 50*j && r.priorAdvances < count &&
           (!j || r.priorAdvances >= reports[j-1].priorAdvances)))
         assert.deepEqual(w.verified,{beats,lastBeat:end,winner:2,built:reference.players.map(p => p.built),
           advances:count,commands:0,extraAdvances:count-beats,samples,states:beats,
@@ -164,3 +175,23 @@ for (const {set,pins,captures,bytes,times} of exchanges) {
     }
   })
 }
+
+test('T782 distinguishes report placement from a wrong digest or issuing seat', () => {
+  const fixture = read('T531/default')
+  const {reference, readers:{refSelf}} = fixture
+  const [live, playback] = lanes('T531/default', reference, refSelf)
+  const {writers, comparison} = read('T782/default')
+  const {beat} = comparison.reportPlacement[0]
+  const probe = (edit) => {
+    const reports = structuredClone(writers.independent.live.reports)
+    edit(reports.find(r => r.beat === beat))
+    return diagnosePlayback(live, playback, {reports}).reports
+  }
+  const baseline = probe(() => {})
+  assert.equal(baseline.covered, 126)
+  const changed = probe(r => { r.digest = (r.digest[0] === '1' ? '0' : '1') + r.digest.slice(1) })
+  const wrong = probe(r => { r.source = 1 })
+  assert.deepEqual(changed.different, [beat])
+  assert.deepEqual(wrong.wrongSource, [beat])
+  assert.deepEqual([changed.covered, wrong.covered], [125, 125])
+})

@@ -1,0 +1,2498 @@
+{
+  "variant": "default",
+  "inputs": {
+    "generated": 6461,
+    "bytes": 2759423934,
+    "runtime": 191,
+    "additional": [
+      "Maps.cmd",
+      "Maps.ps1",
+      "Maps.xaml",
+      "NOTICE.md",
+      "Play.cmd",
+      "Play.ps1",
+      "Recordings.ps1",
+      "Recordings.xaml",
+      "Skirmish.ps1",
+      "Skirmish.xaml",
+      "SkirmishPlan.ps1",
+      "content/field/session.lua",
+      "fields.json",
+      "skirmish.json"
+    ]
+  },
+  "comparison": {
+    "states": {
+      "production": 6256,
+      "independent": 6256,
+      "differences": 0,
+      "firstTick": null
+    },
+    "checks": {
+      "production": 126,
+      "independent": 126,
+      "differences": 0,
+      "firstTick": null
+    },
+    "advances": [
+      6268,
+      6268
+    ],
+    "reportPlacement": [
+      {
+        "beat": 150,
+        "player": 150,
+        "independent": 155
+      },
+      {
+        "beat": 200,
+        "player": 200,
+        "independent": 205
+      },
+      {
+        "beat": 250,
+        "player": 250,
+        "independent": 254
+      },
+      {
+        "beat": 300,
+        "player": 300,
+        "independent": 304
+      },
+      {
+        "beat": 350,
+        "player": 350,
+        "independent": 354
+      },
+      {
+        "beat": 400,
+        "player": 400,
+        "independent": 404
+      },
+      {
+        "beat": 450,
+        "player": 456,
+        "independent": 454
+      },
+      {
+        "beat": 500,
+        "player": 506,
+        "independent": 504
+      },
+      {
+        "beat": 550,
+        "player": 555,
+        "independent": 553
+      },
+      {
+        "beat": 600,
+        "player": 606,
+        "independent": 603
+      },
+      {
+        "beat": 650,
+        "player": 650,
+        "independent": 653
+      },
+      {
+        "beat": 700,
+        "player": 700,
+        "independent": 704
+      },
+      {
+        "beat": 750,
+        "player": 750,
+        "independent": 754
+      },
+      {
+        "beat": 800,
+        "player": 801,
+        "independent": 804
+      },
+      {
+        "beat": 850,
+        "player": 851,
+        "independent": 854
+      },
+      {
+        "beat": 900,
+        "player": 901,
+        "independent": 904
+      },
+      {
+        "beat": 950,
+        "player": 951,
+        "independent": 954
+      },
+      {
+        "beat": 1000,
+        "player": 1001,
+        "independent": 1006
+      },
+      {
+        "beat": 1050,
+        "player": 1051,
+        "independent": 1056
+      },
+      {
+        "beat": 1150,
+        "player": 1152,
+        "independent": 1150
+      },
+      {
+        "beat": 1250,
+        "player": 1252,
+        "independent": 1251
+      },
+      {
+        "beat": 1400,
+        "player": 1401,
+        "independent": 1402
+      },
+      {
+        "beat": 1600,
+        "player": 1602,
+        "independent": 1601
+      },
+      {
+        "beat": 1650,
+        "player": 1652,
+        "independent": 1651
+      },
+      {
+        "beat": 1700,
+        "player": 1702,
+        "independent": 1701
+      },
+      {
+        "beat": 1750,
+        "player": 1752,
+        "independent": 1750
+      },
+      {
+        "beat": 1800,
+        "player": 1802,
+        "independent": 1800
+      },
+      {
+        "beat": 1850,
+        "player": 1851,
+        "independent": 1850
+      },
+      {
+        "beat": 1900,
+        "player": 1901,
+        "independent": 1900
+      },
+      {
+        "beat": 1950,
+        "player": 1951,
+        "independent": 1950
+      },
+      {
+        "beat": 2000,
+        "player": 2001,
+        "independent": 2000
+      },
+      {
+        "beat": 2050,
+        "player": 2051,
+        "independent": 2050
+      },
+      {
+        "beat": 2100,
+        "player": 2100,
+        "independent": 2106
+      },
+      {
+        "beat": 2150,
+        "player": 2150,
+        "independent": 2151
+      },
+      {
+        "beat": 2450,
+        "player": 2456,
+        "independent": 2455
+      },
+      {
+        "beat": 2500,
+        "player": 2500,
+        "independent": 2505
+      },
+      {
+        "beat": 2550,
+        "player": 2551,
+        "independent": 2550
+      },
+      {
+        "beat": 2600,
+        "player": 2603,
+        "independent": 2600
+      },
+      {
+        "beat": 2650,
+        "player": 2652,
+        "independent": 2650
+      },
+      {
+        "beat": 2700,
+        "player": 2704,
+        "independent": 2706
+      },
+      {
+        "beat": 2750,
+        "player": 2756,
+        "independent": 2755
+      },
+      {
+        "beat": 2800,
+        "player": 2806,
+        "independent": 2805
+      },
+      {
+        "beat": 2850,
+        "player": 2851,
+        "independent": 2850
+      },
+      {
+        "beat": 2900,
+        "player": 2901,
+        "independent": 2900
+      },
+      {
+        "beat": 2950,
+        "player": 2951,
+        "independent": 2950
+      },
+      {
+        "beat": 3000,
+        "player": 3001,
+        "independent": 3000
+      },
+      {
+        "beat": 3050,
+        "player": 3051,
+        "independent": 3050
+      },
+      {
+        "beat": 3100,
+        "player": 3101,
+        "independent": 3100
+      },
+      {
+        "beat": 3150,
+        "player": 3150,
+        "independent": 3155
+      },
+      {
+        "beat": 3200,
+        "player": 3200,
+        "independent": 3205
+      },
+      {
+        "beat": 3250,
+        "player": 3251,
+        "independent": 3255
+      },
+      {
+        "beat": 3300,
+        "player": 3301,
+        "independent": 3305
+      },
+      {
+        "beat": 3350,
+        "player": 3351,
+        "independent": 3355
+      },
+      {
+        "beat": 3400,
+        "player": 3401,
+        "independent": 3404
+      },
+      {
+        "beat": 3450,
+        "player": 3451,
+        "independent": 3450
+      },
+      {
+        "beat": 3500,
+        "player": 3501,
+        "independent": 3506
+      },
+      {
+        "beat": 3750,
+        "player": 3751,
+        "independent": 3752
+      },
+      {
+        "beat": 3800,
+        "player": 3801,
+        "independent": 3802
+      },
+      {
+        "beat": 3850,
+        "player": 3851,
+        "independent": 3852
+      },
+      {
+        "beat": 3900,
+        "player": 3901,
+        "independent": 3902
+      },
+      {
+        "beat": 3950,
+        "player": 3951,
+        "independent": 3952
+      },
+      {
+        "beat": 4000,
+        "player": 4002,
+        "independent": 4003
+      },
+      {
+        "beat": 4050,
+        "player": 4052,
+        "independent": 4053
+      },
+      {
+        "beat": 4100,
+        "player": 4103,
+        "independent": 4105
+      },
+      {
+        "beat": 4150,
+        "player": 4155,
+        "independent": 4154
+      },
+      {
+        "beat": 4350,
+        "player": 4353,
+        "independent": 4352
+      },
+      {
+        "beat": 4400,
+        "player": 4403,
+        "independent": 4402
+      },
+      {
+        "beat": 4450,
+        "player": 4455,
+        "independent": 4454
+      },
+      {
+        "beat": 4550,
+        "player": 4554,
+        "independent": 4555
+      },
+      {
+        "beat": 4900,
+        "player": 4906,
+        "independent": 4907
+      },
+      {
+        "beat": 4950,
+        "player": 4950,
+        "independent": 4951
+      },
+      {
+        "beat": 5050,
+        "player": 5055,
+        "independent": 5053
+      },
+      {
+        "beat": 5100,
+        "player": 5105,
+        "independent": 5103
+      },
+      {
+        "beat": 5150,
+        "player": 5153,
+        "independent": 5155
+      },
+      {
+        "beat": 5200,
+        "player": 5205,
+        "independent": 5200
+      },
+      {
+        "beat": 5250,
+        "player": 5250,
+        "independent": 5255
+      },
+      {
+        "beat": 5300,
+        "player": 5300,
+        "independent": 5301
+      },
+      {
+        "beat": 5350,
+        "player": 5351,
+        "independent": 5352
+      },
+      {
+        "beat": 5400,
+        "player": 5402,
+        "independent": 5403
+      },
+      {
+        "beat": 5450,
+        "player": 5452,
+        "independent": 5453
+      },
+      {
+        "beat": 5500,
+        "player": 5504,
+        "independent": 5505
+      },
+      {
+        "beat": 5550,
+        "player": 5555,
+        "independent": 5552
+      },
+      {
+        "beat": 5600,
+        "player": 5607,
+        "independent": 5602
+      },
+      {
+        "beat": 5650,
+        "player": 5651,
+        "independent": 5652
+      },
+      {
+        "beat": 5850,
+        "player": 5853,
+        "independent": 5855
+      },
+      {
+        "beat": 6100,
+        "player": 6103,
+        "independent": 6104
+      },
+      {
+        "beat": 6150,
+        "player": 6152,
+        "independent": 6154
+      }
+    ]
+  },
+  "native": {
+    "header": 3524,
+    "headerSHA256": "b10d7591539adc5b41cfe7ce347133362e078d0a64df3e6b11c0981d18a25e09",
+    "firstByte": 4647
+  },
+  "writers": {
+    "player": {
+      "status": 0,
+      "mounts": 11,
+      "manifestSha256": "7810cb32a7dde2da0b567c0cfa346c4de1291681b6e25d87b255b612871004f2",
+      "matchSha256": "965f9af0359579267b3310ccc3b3dcde05c64b53d04c6ec9295a913a8dd931b6",
+      "capture": {
+        "bytes": 50302,
+        "sha256": "e545a565da5e02f9626f80c5155d16f3123b5c84916614f002125f16dddec433"
+      },
+      "verified": {
+        "beats": 6256,
+        "lastBeat": 6255,
+        "winner": 2,
+        "built": [
+          409,
+          109
+        ],
+        "advances": 6268,
+        "commands": 0,
+        "extraAdvances": 12,
+        "samples": 126,
+        "states": 6256,
+        "sameBeatReports": 23
+      },
+      "live": {
+        "stateSHA256": "75f5562c2565623b7ab52fe38e48c9a56f16a00650c06d7a25b98415c3536c20",
+        "checkSHA256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6",
+        "reports": [
+          {
+            "beat": 0,
+            "priorAdvances": 0,
+            "source": 0,
+            "digest": "ebbdf7577758ae7bc9a86cf15132d8fc"
+          },
+          {
+            "beat": 50,
+            "priorAdvances": 64,
+            "source": 0,
+            "digest": "67c30fe06d5284e6636b4871092e670f"
+          },
+          {
+            "beat": 100,
+            "priorAdvances": 114,
+            "source": 0,
+            "digest": "42748ac3e444920869f2ee237c7b32d8"
+          },
+          {
+            "beat": 150,
+            "priorAdvances": 150,
+            "source": 0,
+            "digest": "9568608cccbe5b1d8443ad0be6d6f33c"
+          },
+          {
+            "beat": 200,
+            "priorAdvances": 200,
+            "source": 0,
+            "digest": "df456580efbdcb2d255125f56cc3d88e"
+          },
+          {
+            "beat": 250,
+            "priorAdvances": 250,
+            "source": 0,
+            "digest": "88e972db03441a7d8978928b4a842de0"
+          },
+          {
+            "beat": 300,
+            "priorAdvances": 300,
+            "source": 0,
+            "digest": "eceb5dfa6b05b273d9e0045ea867537d"
+          },
+          {
+            "beat": 350,
+            "priorAdvances": 350,
+            "source": 0,
+            "digest": "504d16add986770e24b9d0bcbf1a903a"
+          },
+          {
+            "beat": 400,
+            "priorAdvances": 400,
+            "source": 0,
+            "digest": "5330e40bb148d571bbd5495d13c04d25"
+          },
+          {
+            "beat": 450,
+            "priorAdvances": 456,
+            "source": 0,
+            "digest": "35bc68807695a06ad6f14aacc05f54d2"
+          },
+          {
+            "beat": 500,
+            "priorAdvances": 506,
+            "source": 0,
+            "digest": "715d067a3860b1a29d6228af5f942519"
+          },
+          {
+            "beat": 550,
+            "priorAdvances": 555,
+            "source": 0,
+            "digest": "a8c839d284dca7824d9471a659511c79"
+          },
+          {
+            "beat": 600,
+            "priorAdvances": 606,
+            "source": 0,
+            "digest": "29081fa5f5cbae769978e54de27ffb39"
+          },
+          {
+            "beat": 650,
+            "priorAdvances": 650,
+            "source": 0,
+            "digest": "185c6612d52a2605e88a1df34cc0a155"
+          },
+          {
+            "beat": 700,
+            "priorAdvances": 700,
+            "source": 0,
+            "digest": "6eb9daf3632db7546e319b7cb7a7ccaa"
+          },
+          {
+            "beat": 750,
+            "priorAdvances": 750,
+            "source": 0,
+            "digest": "5503fbbc4553a711d87477bbcad7daf3"
+          },
+          {
+            "beat": 800,
+            "priorAdvances": 801,
+            "source": 0,
+            "digest": "fc603a3eb4f779106833498cdcadc16a"
+          },
+          {
+            "beat": 850,
+            "priorAdvances": 851,
+            "source": 0,
+            "digest": "d8220e8f93e757534d55dac1fd7897f6"
+          },
+          {
+            "beat": 900,
+            "priorAdvances": 901,
+            "source": 0,
+            "digest": "b2a5ceab2bb0a7a823b2c7959aece9f3"
+          },
+          {
+            "beat": 950,
+            "priorAdvances": 951,
+            "source": 0,
+            "digest": "fd299c40c16ccf9206c0f2c9a4dee45e"
+          },
+          {
+            "beat": 1000,
+            "priorAdvances": 1001,
+            "source": 0,
+            "digest": "0dd8613387d4573c1625c9f5ad8a85d8"
+          },
+          {
+            "beat": 1050,
+            "priorAdvances": 1051,
+            "source": 0,
+            "digest": "a578c870eecc7f6129e28577ee933312"
+          },
+          {
+            "beat": 1100,
+            "priorAdvances": 1101,
+            "source": 0,
+            "digest": "b6c9149bd56d594885b3ca2d77643725"
+          },
+          {
+            "beat": 1150,
+            "priorAdvances": 1152,
+            "source": 0,
+            "digest": "5d4310cfe0649e1bd31e797f469b8ebe"
+          },
+          {
+            "beat": 1200,
+            "priorAdvances": 1202,
+            "source": 0,
+            "digest": "5ff744b4632dd80579e40b2bc1dce72c"
+          },
+          {
+            "beat": 1250,
+            "priorAdvances": 1252,
+            "source": 0,
+            "digest": "0115f0b7f55295ac8f77cb0d6f3c1d2f"
+          },
+          {
+            "beat": 1300,
+            "priorAdvances": 1302,
+            "source": 0,
+            "digest": "792d0f15154d61751f25a15561a98e1e"
+          },
+          {
+            "beat": 1350,
+            "priorAdvances": 1352,
+            "source": 0,
+            "digest": "d4b0ba98f62e40e350a66582fc611493"
+          },
+          {
+            "beat": 1400,
+            "priorAdvances": 1401,
+            "source": 0,
+            "digest": "8dbed83f205b5ac5d9aee1e37bfeee9f"
+          },
+          {
+            "beat": 1450,
+            "priorAdvances": 1451,
+            "source": 0,
+            "digest": "ab542eea8f6eafd757430f4acb28c720"
+          },
+          {
+            "beat": 1500,
+            "priorAdvances": 1501,
+            "source": 0,
+            "digest": "f7379d3666969b2160fa09a08f768bd1"
+          },
+          {
+            "beat": 1550,
+            "priorAdvances": 1551,
+            "source": 0,
+            "digest": "cf819d617f075910b26a0f7a7a2f02b2"
+          },
+          {
+            "beat": 1600,
+            "priorAdvances": 1602,
+            "source": 0,
+            "digest": "27eaf7320dac4fae24a7a93666bb1401"
+          },
+          {
+            "beat": 1650,
+            "priorAdvances": 1652,
+            "source": 0,
+            "digest": "801dab27f60625d7694232597d6e037d"
+          },
+          {
+            "beat": 1700,
+            "priorAdvances": 1702,
+            "source": 0,
+            "digest": "92ecf9be41daad81e228cb030c1a5639"
+          },
+          {
+            "beat": 1750,
+            "priorAdvances": 1752,
+            "source": 0,
+            "digest": "98ebce1db02b1193341caa1be5604c6b"
+          },
+          {
+            "beat": 1800,
+            "priorAdvances": 1802,
+            "source": 0,
+            "digest": "e96e6df9e61cd4b7c7cbafb14d5da91f"
+          },
+          {
+            "beat": 1850,
+            "priorAdvances": 1851,
+            "source": 0,
+            "digest": "02e380446737ad59ddc4079fc8906a93"
+          },
+          {
+            "beat": 1900,
+            "priorAdvances": 1901,
+            "source": 0,
+            "digest": "1c5ee4506ee3f95d535ebf9d68e26a89"
+          },
+          {
+            "beat": 1950,
+            "priorAdvances": 1951,
+            "source": 0,
+            "digest": "9d0129023a6a1b0e5ac43595e44cdc80"
+          },
+          {
+            "beat": 2000,
+            "priorAdvances": 2001,
+            "source": 0,
+            "digest": "21a6424b2cd31c2f4ca88742ef6a5059"
+          },
+          {
+            "beat": 2050,
+            "priorAdvances": 2051,
+            "source": 0,
+            "digest": "68cef98f33423c224f760c47fbba8aeb"
+          },
+          {
+            "beat": 2100,
+            "priorAdvances": 2100,
+            "source": 0,
+            "digest": "e9f729df6e9fffadf3b33f1e0dc60faa"
+          },
+          {
+            "beat": 2150,
+            "priorAdvances": 2150,
+            "source": 0,
+            "digest": "71f9188038885c22ea6f59ec49e0be91"
+          },
+          {
+            "beat": 2200,
+            "priorAdvances": 2202,
+            "source": 0,
+            "digest": "21db27433eae8ca8e0ea6490eee1f9ec"
+          },
+          {
+            "beat": 2250,
+            "priorAdvances": 2253,
+            "source": 0,
+            "digest": "cb09a32ac8272f3d4005f62e7d2e7da1"
+          },
+          {
+            "beat": 2300,
+            "priorAdvances": 2303,
+            "source": 0,
+            "digest": "b1001084dd2fd1879ef8c96d1764970c"
+          },
+          {
+            "beat": 2350,
+            "priorAdvances": 2355,
+            "source": 0,
+            "digest": "42337a75238b2fb314eae0cb094ffe3f"
+          },
+          {
+            "beat": 2400,
+            "priorAdvances": 2405,
+            "source": 0,
+            "digest": "138402160bf7a24668e6715472be51a2"
+          },
+          {
+            "beat": 2450,
+            "priorAdvances": 2456,
+            "source": 0,
+            "digest": "60342802541756ed3a4ee8457f9e2b55"
+          },
+          {
+            "beat": 2500,
+            "priorAdvances": 2500,
+            "source": 0,
+            "digest": "81b274918c8059d360ab709de35d2230"
+          },
+          {
+            "beat": 2550,
+            "priorAdvances": 2551,
+            "source": 0,
+            "digest": "9d6d067182d8565f53f91323edc2ac8c"
+          },
+          {
+            "beat": 2600,
+            "priorAdvances": 2603,
+            "source": 0,
+            "digest": "235fece364ce2692f0881ae18d4ec958"
+          },
+          {
+            "beat": 2650,
+            "priorAdvances": 2652,
+            "source": 0,
+            "digest": "4236df237ef317544fd5c9efaa0c7713"
+          },
+          {
+            "beat": 2700,
+            "priorAdvances": 2704,
+            "source": 0,
+            "digest": "9475e54cb3c4cfbfe2c76302242469bb"
+          },
+          {
+            "beat": 2750,
+            "priorAdvances": 2756,
+            "source": 0,
+            "digest": "94780a0cb7e79394d8c17f3fb828e0e7"
+          },
+          {
+            "beat": 2800,
+            "priorAdvances": 2806,
+            "source": 0,
+            "digest": "4df41dd78b28c966e20d344191bff459"
+          },
+          {
+            "beat": 2850,
+            "priorAdvances": 2851,
+            "source": 0,
+            "digest": "747a75d56200eeedc53fcd892d6b24fb"
+          },
+          {
+            "beat": 2900,
+            "priorAdvances": 2901,
+            "source": 0,
+            "digest": "c1508ed8c0b6b7e36b263bab598ede73"
+          },
+          {
+            "beat": 2950,
+            "priorAdvances": 2951,
+            "source": 0,
+            "digest": "d9303ece9930bd79ef231010a050f5f8"
+          },
+          {
+            "beat": 3000,
+            "priorAdvances": 3001,
+            "source": 0,
+            "digest": "c3eb6233451240dba3ca68be769b8a4d"
+          },
+          {
+            "beat": 3050,
+            "priorAdvances": 3051,
+            "source": 0,
+            "digest": "792200327fd7def7e1a1efba667f4eb7"
+          },
+          {
+            "beat": 3100,
+            "priorAdvances": 3101,
+            "source": 0,
+            "digest": "38b23c63b39eb5cc333eda5e4e3d9797"
+          },
+          {
+            "beat": 3150,
+            "priorAdvances": 3150,
+            "source": 0,
+            "digest": "73b5d22752cc00f9a5918952367cc2fd"
+          },
+          {
+            "beat": 3200,
+            "priorAdvances": 3200,
+            "source": 0,
+            "digest": "13ec07ba68ac9595ce161146743dec49"
+          },
+          {
+            "beat": 3250,
+            "priorAdvances": 3251,
+            "source": 0,
+            "digest": "7e63d6e08c6ddce5d51930ce777cfee2"
+          },
+          {
+            "beat": 3300,
+            "priorAdvances": 3301,
+            "source": 0,
+            "digest": "d5d6cb307f082bd43a32df07770cf538"
+          },
+          {
+            "beat": 3350,
+            "priorAdvances": 3351,
+            "source": 0,
+            "digest": "ef987b50d90314d73a6bafa2f9b9c98e"
+          },
+          {
+            "beat": 3400,
+            "priorAdvances": 3401,
+            "source": 0,
+            "digest": "4e0c15a365244201a4c45463f6dd9413"
+          },
+          {
+            "beat": 3450,
+            "priorAdvances": 3451,
+            "source": 0,
+            "digest": "aa32c09ed58378f1550a2e3f17aea28b"
+          },
+          {
+            "beat": 3500,
+            "priorAdvances": 3501,
+            "source": 0,
+            "digest": "71cc4de16ea40e8d6d397a6b4081d162"
+          },
+          {
+            "beat": 3550,
+            "priorAdvances": 3551,
+            "source": 0,
+            "digest": "8b6fcc966c0050e67d67a0051517906d"
+          },
+          {
+            "beat": 3600,
+            "priorAdvances": 3601,
+            "source": 0,
+            "digest": "0ffbab35db92dc889da5788887bc363e"
+          },
+          {
+            "beat": 3650,
+            "priorAdvances": 3651,
+            "source": 0,
+            "digest": "0c834e45fdb3c3e45ae4c1a7ca433010"
+          },
+          {
+            "beat": 3700,
+            "priorAdvances": 3701,
+            "source": 0,
+            "digest": "49b494cbd888e1ab7ecb67c035f4fd3f"
+          },
+          {
+            "beat": 3750,
+            "priorAdvances": 3751,
+            "source": 0,
+            "digest": "92bd6278bfd36e46e3e94e380c109496"
+          },
+          {
+            "beat": 3800,
+            "priorAdvances": 3801,
+            "source": 0,
+            "digest": "3dd3553e69bcbf46676f3717e1f5d100"
+          },
+          {
+            "beat": 3850,
+            "priorAdvances": 3851,
+            "source": 0,
+            "digest": "06e6112d4c1d53ddee4d55709edd89fc"
+          },
+          {
+            "beat": 3900,
+            "priorAdvances": 3901,
+            "source": 0,
+            "digest": "671a4c72421da1d9308a8e6ccbdb4cad"
+          },
+          {
+            "beat": 3950,
+            "priorAdvances": 3951,
+            "source": 0,
+            "digest": "1e01cc02460049a275624d08c4dd50fe"
+          },
+          {
+            "beat": 4000,
+            "priorAdvances": 4002,
+            "source": 0,
+            "digest": "7d6db6a8d70fe8f51201166ebc2c9c2d"
+          },
+          {
+            "beat": 4050,
+            "priorAdvances": 4052,
+            "source": 0,
+            "digest": "bc63f3bbf66a3e65cb91efacf852efbe"
+          },
+          {
+            "beat": 4100,
+            "priorAdvances": 4103,
+            "source": 0,
+            "digest": "98b03699ca83e67e0366361d156b3754"
+          },
+          {
+            "beat": 4150,
+            "priorAdvances": 4155,
+            "source": 0,
+            "digest": "c5d7ac7fa655e49e2f91dcc32a15115e"
+          },
+          {
+            "beat": 4200,
+            "priorAdvances": 4206,
+            "source": 0,
+            "digest": "e6e7ebbbf53b2c6c5150b32c6900094a"
+          },
+          {
+            "beat": 4250,
+            "priorAdvances": 4250,
+            "source": 0,
+            "digest": "2fce0b0c9c85cf50e680108a6e6c8d21"
+          },
+          {
+            "beat": 4300,
+            "priorAdvances": 4301,
+            "source": 0,
+            "digest": "b0ddcb8ec96d26de97bbbcb9600c10bf"
+          },
+          {
+            "beat": 4350,
+            "priorAdvances": 4353,
+            "source": 0,
+            "digest": "1b0a30922c3577d72ba61bc466d75008"
+          },
+          {
+            "beat": 4400,
+            "priorAdvances": 4403,
+            "source": 0,
+            "digest": "a78b2771db58116a72e0e4f293f84dfb"
+          },
+          {
+            "beat": 4450,
+            "priorAdvances": 4455,
+            "source": 0,
+            "digest": "5b74811fc8c4afb5f3151a83baa635b1"
+          },
+          {
+            "beat": 4500,
+            "priorAdvances": 4505,
+            "source": 0,
+            "digest": "179b3bf0e428205e3158f4b601f0e9d8"
+          },
+          {
+            "beat": 4550,
+            "priorAdvances": 4554,
+            "source": 0,
+            "digest": "a6bab6beaecb59d9651e2d29d2b9e527"
+          },
+          {
+            "beat": 4600,
+            "priorAdvances": 4600,
+            "source": 0,
+            "digest": "ae3b2993587f31c82a59c4b7b7fe7a27"
+          },
+          {
+            "beat": 4650,
+            "priorAdvances": 4651,
+            "source": 0,
+            "digest": "80aae898e274194429e5dcbc548372b2"
+          },
+          {
+            "beat": 4700,
+            "priorAdvances": 4703,
+            "source": 0,
+            "digest": "6927306f56d881b41272495b1bd74b6c"
+          },
+          {
+            "beat": 4750,
+            "priorAdvances": 4753,
+            "source": 0,
+            "digest": "e88f2c91d96878fe4d5860aeefbb6f07"
+          },
+          {
+            "beat": 4800,
+            "priorAdvances": 4804,
+            "source": 0,
+            "digest": "20106e3f71b5a676244358f09509cffb"
+          },
+          {
+            "beat": 4850,
+            "priorAdvances": 4855,
+            "source": 0,
+            "digest": "56350625825a935aa1e074fe385cd370"
+          },
+          {
+            "beat": 4900,
+            "priorAdvances": 4906,
+            "source": 0,
+            "digest": "556d955c3600841151b554d1ce73a468"
+          },
+          {
+            "beat": 4950,
+            "priorAdvances": 4950,
+            "source": 0,
+            "digest": "ab6095a295caf62cd5a2dbf6d19c4892"
+          },
+          {
+            "beat": 5000,
+            "priorAdvances": 5002,
+            "source": 0,
+            "digest": "5a309e6f5b94cba3b14d29c6f18129f7"
+          },
+          {
+            "beat": 5050,
+            "priorAdvances": 5055,
+            "source": 0,
+            "digest": "686c4190001cf98db317fe06641352ae"
+          },
+          {
+            "beat": 5100,
+            "priorAdvances": 5105,
+            "source": 0,
+            "digest": "2853b3f01cb769b38caa20428b5ec29e"
+          },
+          {
+            "beat": 5150,
+            "priorAdvances": 5153,
+            "source": 0,
+            "digest": "2fb35a7fcbf22781cd8e2ea26c7db2e2"
+          },
+          {
+            "beat": 5200,
+            "priorAdvances": 5205,
+            "source": 0,
+            "digest": "6cfd4586bb9baf9eaf2c2b68692d9c21"
+          },
+          {
+            "beat": 5250,
+            "priorAdvances": 5250,
+            "source": 0,
+            "digest": "f3692d85634b735292d83a9314c8cade"
+          },
+          {
+            "beat": 5300,
+            "priorAdvances": 5300,
+            "source": 0,
+            "digest": "4db0ad6e1524438a61277a9ce22c3a96"
+          },
+          {
+            "beat": 5350,
+            "priorAdvances": 5351,
+            "source": 0,
+            "digest": "a07d92f73e982f531e0118cb1f9482c3"
+          },
+          {
+            "beat": 5400,
+            "priorAdvances": 5402,
+            "source": 0,
+            "digest": "53ecabe8b16b13c43ec47217bf5051a4"
+          },
+          {
+            "beat": 5450,
+            "priorAdvances": 5452,
+            "source": 0,
+            "digest": "140a6f90dc2ca305e636852da401f27c"
+          },
+          {
+            "beat": 5500,
+            "priorAdvances": 5504,
+            "source": 0,
+            "digest": "946563584d2240165ddb0093ba02915e"
+          },
+          {
+            "beat": 5550,
+            "priorAdvances": 5555,
+            "source": 0,
+            "digest": "9a2621f5e5cd202dd697429334a38e43"
+          },
+          {
+            "beat": 5600,
+            "priorAdvances": 5607,
+            "source": 0,
+            "digest": "9bf95b803c07bc8149812d1fed292fea"
+          },
+          {
+            "beat": 5650,
+            "priorAdvances": 5651,
+            "source": 0,
+            "digest": "a06e43470a5200db7c117140a60e0b3a"
+          },
+          {
+            "beat": 5700,
+            "priorAdvances": 5702,
+            "source": 0,
+            "digest": "3100f0427825fa7eed877b9e3e9a0b39"
+          },
+          {
+            "beat": 5750,
+            "priorAdvances": 5753,
+            "source": 0,
+            "digest": "2445dca065d2260622699eae03deee3e"
+          },
+          {
+            "beat": 5800,
+            "priorAdvances": 5803,
+            "source": 0,
+            "digest": "106515e3c347cd9cd6ed598fab9508bb"
+          },
+          {
+            "beat": 5850,
+            "priorAdvances": 5853,
+            "source": 0,
+            "digest": "6cd25809b739b01ca6fe066bef1ecb59"
+          },
+          {
+            "beat": 5900,
+            "priorAdvances": 5900,
+            "source": 0,
+            "digest": "611ffa326b5b861340ad67d5ffc06ced"
+          },
+          {
+            "beat": 5950,
+            "priorAdvances": 5950,
+            "source": 0,
+            "digest": "f3ec8f647e42e1e4091a29befd1802c3"
+          },
+          {
+            "beat": 6000,
+            "priorAdvances": 6000,
+            "source": 0,
+            "digest": "7e958cff9d98c5fadeaa088f47492211"
+          },
+          {
+            "beat": 6050,
+            "priorAdvances": 6051,
+            "source": 0,
+            "digest": "18d324b02b29c0545169960c29d21b3b"
+          },
+          {
+            "beat": 6100,
+            "priorAdvances": 6103,
+            "source": 0,
+            "digest": "bd46637e92f3e408caaf5bdfacc32ea2"
+          },
+          {
+            "beat": 6150,
+            "priorAdvances": 6152,
+            "source": 0,
+            "digest": "d94f82e40358268039ccf5e94693abbf"
+          },
+          {
+            "beat": 6200,
+            "priorAdvances": 6204,
+            "source": 0,
+            "digest": "d6b6c4fc7f79666f29b0de9fc83762e3"
+          },
+          {
+            "beat": 6250,
+            "priorAdvances": 6255,
+            "source": 0,
+            "digest": "17be5c13a817c1394632fc12ecd133f2"
+          }
+        ]
+      }
+    },
+    "independent": {
+      "status": 0,
+      "mounts": 11,
+      "manifestSha256": "7dc6290424615d2f939d0839a8c56575e32d85a7f36063d0cdfa0b748c6395ed",
+      "matchSha256": "965f9af0359579267b3310ccc3b3dcde05c64b53d04c6ec9295a913a8dd931b6",
+      "capture": {
+        "bytes": 50302,
+        "sha256": "0a3dce9619291320524a231abd75d46d7b60721686b01984459c7c20a893587a"
+      },
+      "verified": {
+        "beats": 6256,
+        "lastBeat": 6255,
+        "winner": 2,
+        "built": [
+          409,
+          109
+        ],
+        "advances": 6268,
+        "commands": 0,
+        "extraAdvances": 12,
+        "samples": 126,
+        "states": 6256,
+        "sameBeatReports": 25
+      },
+      "live": {
+        "stateSHA256": "75f5562c2565623b7ab52fe38e48c9a56f16a00650c06d7a25b98415c3536c20",
+        "checkSHA256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6",
+        "reports": [
+          {
+            "beat": 0,
+            "priorAdvances": 0,
+            "source": 0,
+            "digest": "ebbdf7577758ae7bc9a86cf15132d8fc"
+          },
+          {
+            "beat": 50,
+            "priorAdvances": 64,
+            "source": 0,
+            "digest": "67c30fe06d5284e6636b4871092e670f"
+          },
+          {
+            "beat": 100,
+            "priorAdvances": 114,
+            "source": 0,
+            "digest": "42748ac3e444920869f2ee237c7b32d8"
+          },
+          {
+            "beat": 150,
+            "priorAdvances": 155,
+            "source": 0,
+            "digest": "9568608cccbe5b1d8443ad0be6d6f33c"
+          },
+          {
+            "beat": 200,
+            "priorAdvances": 205,
+            "source": 0,
+            "digest": "df456580efbdcb2d255125f56cc3d88e"
+          },
+          {
+            "beat": 250,
+            "priorAdvances": 254,
+            "source": 0,
+            "digest": "88e972db03441a7d8978928b4a842de0"
+          },
+          {
+            "beat": 300,
+            "priorAdvances": 304,
+            "source": 0,
+            "digest": "eceb5dfa6b05b273d9e0045ea867537d"
+          },
+          {
+            "beat": 350,
+            "priorAdvances": 354,
+            "source": 0,
+            "digest": "504d16add986770e24b9d0bcbf1a903a"
+          },
+          {
+            "beat": 400,
+            "priorAdvances": 404,
+            "source": 0,
+            "digest": "5330e40bb148d571bbd5495d13c04d25"
+          },
+          {
+            "beat": 450,
+            "priorAdvances": 454,
+            "source": 0,
+            "digest": "35bc68807695a06ad6f14aacc05f54d2"
+          },
+          {
+            "beat": 500,
+            "priorAdvances": 504,
+            "source": 0,
+            "digest": "715d067a3860b1a29d6228af5f942519"
+          },
+          {
+            "beat": 550,
+            "priorAdvances": 553,
+            "source": 0,
+            "digest": "a8c839d284dca7824d9471a659511c79"
+          },
+          {
+            "beat": 600,
+            "priorAdvances": 603,
+            "source": 0,
+            "digest": "29081fa5f5cbae769978e54de27ffb39"
+          },
+          {
+            "beat": 650,
+            "priorAdvances": 653,
+            "source": 0,
+            "digest": "185c6612d52a2605e88a1df34cc0a155"
+          },
+          {
+            "beat": 700,
+            "priorAdvances": 704,
+            "source": 0,
+            "digest": "6eb9daf3632db7546e319b7cb7a7ccaa"
+          },
+          {
+            "beat": 750,
+            "priorAdvances": 754,
+            "source": 0,
+            "digest": "5503fbbc4553a711d87477bbcad7daf3"
+          },
+          {
+            "beat": 800,
+            "priorAdvances": 804,
+            "source": 0,
+            "digest": "fc603a3eb4f779106833498cdcadc16a"
+          },
+          {
+            "beat": 850,
+            "priorAdvances": 854,
+            "source": 0,
+            "digest": "d8220e8f93e757534d55dac1fd7897f6"
+          },
+          {
+            "beat": 900,
+            "priorAdvances": 904,
+            "source": 0,
+            "digest": "b2a5ceab2bb0a7a823b2c7959aece9f3"
+          },
+          {
+            "beat": 950,
+            "priorAdvances": 954,
+            "source": 0,
+            "digest": "fd299c40c16ccf9206c0f2c9a4dee45e"
+          },
+          {
+            "beat": 1000,
+            "priorAdvances": 1006,
+            "source": 0,
+            "digest": "0dd8613387d4573c1625c9f5ad8a85d8"
+          },
+          {
+            "beat": 1050,
+            "priorAdvances": 1056,
+            "source": 0,
+            "digest": "a578c870eecc7f6129e28577ee933312"
+          },
+          {
+            "beat": 1100,
+            "priorAdvances": 1101,
+            "source": 0,
+            "digest": "b6c9149bd56d594885b3ca2d77643725"
+          },
+          {
+            "beat": 1150,
+            "priorAdvances": 1150,
+            "source": 0,
+            "digest": "5d4310cfe0649e1bd31e797f469b8ebe"
+          },
+          {
+            "beat": 1200,
+            "priorAdvances": 1202,
+            "source": 0,
+            "digest": "5ff744b4632dd80579e40b2bc1dce72c"
+          },
+          {
+            "beat": 1250,
+            "priorAdvances": 1251,
+            "source": 0,
+            "digest": "0115f0b7f55295ac8f77cb0d6f3c1d2f"
+          },
+          {
+            "beat": 1300,
+            "priorAdvances": 1302,
+            "source": 0,
+            "digest": "792d0f15154d61751f25a15561a98e1e"
+          },
+          {
+            "beat": 1350,
+            "priorAdvances": 1352,
+            "source": 0,
+            "digest": "d4b0ba98f62e40e350a66582fc611493"
+          },
+          {
+            "beat": 1400,
+            "priorAdvances": 1402,
+            "source": 0,
+            "digest": "8dbed83f205b5ac5d9aee1e37bfeee9f"
+          },
+          {
+            "beat": 1450,
+            "priorAdvances": 1451,
+            "source": 0,
+            "digest": "ab542eea8f6eafd757430f4acb28c720"
+          },
+          {
+            "beat": 1500,
+            "priorAdvances": 1501,
+            "source": 0,
+            "digest": "f7379d3666969b2160fa09a08f768bd1"
+          },
+          {
+            "beat": 1550,
+            "priorAdvances": 1551,
+            "source": 0,
+            "digest": "cf819d617f075910b26a0f7a7a2f02b2"
+          },
+          {
+            "beat": 1600,
+            "priorAdvances": 1601,
+            "source": 0,
+            "digest": "27eaf7320dac4fae24a7a93666bb1401"
+          },
+          {
+            "beat": 1650,
+            "priorAdvances": 1651,
+            "source": 0,
+            "digest": "801dab27f60625d7694232597d6e037d"
+          },
+          {
+            "beat": 1700,
+            "priorAdvances": 1701,
+            "source": 0,
+            "digest": "92ecf9be41daad81e228cb030c1a5639"
+          },
+          {
+            "beat": 1750,
+            "priorAdvances": 1750,
+            "source": 0,
+            "digest": "98ebce1db02b1193341caa1be5604c6b"
+          },
+          {
+            "beat": 1800,
+            "priorAdvances": 1800,
+            "source": 0,
+            "digest": "e96e6df9e61cd4b7c7cbafb14d5da91f"
+          },
+          {
+            "beat": 1850,
+            "priorAdvances": 1850,
+            "source": 0,
+            "digest": "02e380446737ad59ddc4079fc8906a93"
+          },
+          {
+            "beat": 1900,
+            "priorAdvances": 1900,
+            "source": 0,
+            "digest": "1c5ee4506ee3f95d535ebf9d68e26a89"
+          },
+          {
+            "beat": 1950,
+            "priorAdvances": 1950,
+            "source": 0,
+            "digest": "9d0129023a6a1b0e5ac43595e44cdc80"
+          },
+          {
+            "beat": 2000,
+            "priorAdvances": 2000,
+            "source": 0,
+            "digest": "21a6424b2cd31c2f4ca88742ef6a5059"
+          },
+          {
+            "beat": 2050,
+            "priorAdvances": 2050,
+            "source": 0,
+            "digest": "68cef98f33423c224f760c47fbba8aeb"
+          },
+          {
+            "beat": 2100,
+            "priorAdvances": 2106,
+            "source": 0,
+            "digest": "e9f729df6e9fffadf3b33f1e0dc60faa"
+          },
+          {
+            "beat": 2150,
+            "priorAdvances": 2151,
+            "source": 0,
+            "digest": "71f9188038885c22ea6f59ec49e0be91"
+          },
+          {
+            "beat": 2200,
+            "priorAdvances": 2202,
+            "source": 0,
+            "digest": "21db27433eae8ca8e0ea6490eee1f9ec"
+          },
+          {
+            "beat": 2250,
+            "priorAdvances": 2253,
+            "source": 0,
+            "digest": "cb09a32ac8272f3d4005f62e7d2e7da1"
+          },
+          {
+            "beat": 2300,
+            "priorAdvances": 2303,
+            "source": 0,
+            "digest": "b1001084dd2fd1879ef8c96d1764970c"
+          },
+          {
+            "beat": 2350,
+            "priorAdvances": 2355,
+            "source": 0,
+            "digest": "42337a75238b2fb314eae0cb094ffe3f"
+          },
+          {
+            "beat": 2400,
+            "priorAdvances": 2405,
+            "source": 0,
+            "digest": "138402160bf7a24668e6715472be51a2"
+          },
+          {
+            "beat": 2450,
+            "priorAdvances": 2455,
+            "source": 0,
+            "digest": "60342802541756ed3a4ee8457f9e2b55"
+          },
+          {
+            "beat": 2500,
+            "priorAdvances": 2505,
+            "source": 0,
+            "digest": "81b274918c8059d360ab709de35d2230"
+          },
+          {
+            "beat": 2550,
+            "priorAdvances": 2550,
+            "source": 0,
+            "digest": "9d6d067182d8565f53f91323edc2ac8c"
+          },
+          {
+            "beat": 2600,
+            "priorAdvances": 2600,
+            "source": 0,
+            "digest": "235fece364ce2692f0881ae18d4ec958"
+          },
+          {
+            "beat": 2650,
+            "priorAdvances": 2650,
+            "source": 0,
+            "digest": "4236df237ef317544fd5c9efaa0c7713"
+          },
+          {
+            "beat": 2700,
+            "priorAdvances": 2706,
+            "source": 0,
+            "digest": "9475e54cb3c4cfbfe2c76302242469bb"
+          },
+          {
+            "beat": 2750,
+            "priorAdvances": 2755,
+            "source": 0,
+            "digest": "94780a0cb7e79394d8c17f3fb828e0e7"
+          },
+          {
+            "beat": 2800,
+            "priorAdvances": 2805,
+            "source": 0,
+            "digest": "4df41dd78b28c966e20d344191bff459"
+          },
+          {
+            "beat": 2850,
+            "priorAdvances": 2850,
+            "source": 0,
+            "digest": "747a75d56200eeedc53fcd892d6b24fb"
+          },
+          {
+            "beat": 2900,
+            "priorAdvances": 2900,
+            "source": 0,
+            "digest": "c1508ed8c0b6b7e36b263bab598ede73"
+          },
+          {
+            "beat": 2950,
+            "priorAdvances": 2950,
+            "source": 0,
+            "digest": "d9303ece9930bd79ef231010a050f5f8"
+          },
+          {
+            "beat": 3000,
+            "priorAdvances": 3000,
+            "source": 0,
+            "digest": "c3eb6233451240dba3ca68be769b8a4d"
+          },
+          {
+            "beat": 3050,
+            "priorAdvances": 3050,
+            "source": 0,
+            "digest": "792200327fd7def7e1a1efba667f4eb7"
+          },
+          {
+            "beat": 3100,
+            "priorAdvances": 3100,
+            "source": 0,
+            "digest": "38b23c63b39eb5cc333eda5e4e3d9797"
+          },
+          {
+            "beat": 3150,
+            "priorAdvances": 3155,
+            "source": 0,
+            "digest": "73b5d22752cc00f9a5918952367cc2fd"
+          },
+          {
+            "beat": 3200,
+            "priorAdvances": 3205,
+            "source": 0,
+            "digest": "13ec07ba68ac9595ce161146743dec49"
+          },
+          {
+            "beat": 3250,
+            "priorAdvances": 3255,
+            "source": 0,
+            "digest": "7e63d6e08c6ddce5d51930ce777cfee2"
+          },
+          {
+            "beat": 3300,
+            "priorAdvances": 3305,
+            "source": 0,
+            "digest": "d5d6cb307f082bd43a32df07770cf538"
+          },
+          {
+            "beat": 3350,
+            "priorAdvances": 3355,
+            "source": 0,
+            "digest": "ef987b50d90314d73a6bafa2f9b9c98e"
+          },
+          {
+            "beat": 3400,
+            "priorAdvances": 3404,
+            "source": 0,
+            "digest": "4e0c15a365244201a4c45463f6dd9413"
+          },
+          {
+            "beat": 3450,
+            "priorAdvances": 3450,
+            "source": 0,
+            "digest": "aa32c09ed58378f1550a2e3f17aea28b"
+          },
+          {
+            "beat": 3500,
+            "priorAdvances": 3506,
+            "source": 0,
+            "digest": "71cc4de16ea40e8d6d397a6b4081d162"
+          },
+          {
+            "beat": 3550,
+            "priorAdvances": 3551,
+            "source": 0,
+            "digest": "8b6fcc966c0050e67d67a0051517906d"
+          },
+          {
+            "beat": 3600,
+            "priorAdvances": 3601,
+            "source": 0,
+            "digest": "0ffbab35db92dc889da5788887bc363e"
+          },
+          {
+            "beat": 3650,
+            "priorAdvances": 3651,
+            "source": 0,
+            "digest": "0c834e45fdb3c3e45ae4c1a7ca433010"
+          },
+          {
+            "beat": 3700,
+            "priorAdvances": 3701,
+            "source": 0,
+            "digest": "49b494cbd888e1ab7ecb67c035f4fd3f"
+          },
+          {
+            "beat": 3750,
+            "priorAdvances": 3752,
+            "source": 0,
+            "digest": "92bd6278bfd36e46e3e94e380c109496"
+          },
+          {
+            "beat": 3800,
+            "priorAdvances": 3802,
+            "source": 0,
+            "digest": "3dd3553e69bcbf46676f3717e1f5d100"
+          },
+          {
+            "beat": 3850,
+            "priorAdvances": 3852,
+            "source": 0,
+            "digest": "06e6112d4c1d53ddee4d55709edd89fc"
+          },
+          {
+            "beat": 3900,
+            "priorAdvances": 3902,
+            "source": 0,
+            "digest": "671a4c72421da1d9308a8e6ccbdb4cad"
+          },
+          {
+            "beat": 3950,
+            "priorAdvances": 3952,
+            "source": 0,
+            "digest": "1e01cc02460049a275624d08c4dd50fe"
+          },
+          {
+            "beat": 4000,
+            "priorAdvances": 4003,
+            "source": 0,
+            "digest": "7d6db6a8d70fe8f51201166ebc2c9c2d"
+          },
+          {
+            "beat": 4050,
+            "priorAdvances": 4053,
+            "source": 0,
+            "digest": "bc63f3bbf66a3e65cb91efacf852efbe"
+          },
+          {
+            "beat": 4100,
+            "priorAdvances": 4105,
+            "source": 0,
+            "digest": "98b03699ca83e67e0366361d156b3754"
+          },
+          {
+            "beat": 4150,
+            "priorAdvances": 4154,
+            "source": 0,
+            "digest": "c5d7ac7fa655e49e2f91dcc32a15115e"
+          },
+          {
+            "beat": 4200,
+            "priorAdvances": 4206,
+            "source": 0,
+            "digest": "e6e7ebbbf53b2c6c5150b32c6900094a"
+          },
+          {
+            "beat": 4250,
+            "priorAdvances": 4250,
+            "source": 0,
+            "digest": "2fce0b0c9c85cf50e680108a6e6c8d21"
+          },
+          {
+            "beat": 4300,
+            "priorAdvances": 4301,
+            "source": 0,
+            "digest": "b0ddcb8ec96d26de97bbbcb9600c10bf"
+          },
+          {
+            "beat": 4350,
+            "priorAdvances": 4352,
+            "source": 0,
+            "digest": "1b0a30922c3577d72ba61bc466d75008"
+          },
+          {
+            "beat": 4400,
+            "priorAdvances": 4402,
+            "source": 0,
+            "digest": "a78b2771db58116a72e0e4f293f84dfb"
+          },
+          {
+            "beat": 4450,
+            "priorAdvances": 4454,
+            "source": 0,
+            "digest": "5b74811fc8c4afb5f3151a83baa635b1"
+          },
+          {
+            "beat": 4500,
+            "priorAdvances": 4505,
+            "source": 0,
+            "digest": "179b3bf0e428205e3158f4b601f0e9d8"
+          },
+          {
+            "beat": 4550,
+            "priorAdvances": 4555,
+            "source": 0,
+            "digest": "a6bab6beaecb59d9651e2d29d2b9e527"
+          },
+          {
+            "beat": 4600,
+            "priorAdvances": 4600,
+            "source": 0,
+            "digest": "ae3b2993587f31c82a59c4b7b7fe7a27"
+          },
+          {
+            "beat": 4650,
+            "priorAdvances": 4651,
+            "source": 0,
+            "digest": "80aae898e274194429e5dcbc548372b2"
+          },
+          {
+            "beat": 4700,
+            "priorAdvances": 4703,
+            "source": 0,
+            "digest": "6927306f56d881b41272495b1bd74b6c"
+          },
+          {
+            "beat": 4750,
+            "priorAdvances": 4753,
+            "source": 0,
+            "digest": "e88f2c91d96878fe4d5860aeefbb6f07"
+          },
+          {
+            "beat": 4800,
+            "priorAdvances": 4804,
+            "source": 0,
+            "digest": "20106e3f71b5a676244358f09509cffb"
+          },
+          {
+            "beat": 4850,
+            "priorAdvances": 4855,
+            "source": 0,
+            "digest": "56350625825a935aa1e074fe385cd370"
+          },
+          {
+            "beat": 4900,
+            "priorAdvances": 4907,
+            "source": 0,
+            "digest": "556d955c3600841151b554d1ce73a468"
+          },
+          {
+            "beat": 4950,
+            "priorAdvances": 4951,
+            "source": 0,
+            "digest": "ab6095a295caf62cd5a2dbf6d19c4892"
+          },
+          {
+            "beat": 5000,
+            "priorAdvances": 5002,
+            "source": 0,
+            "digest": "5a309e6f5b94cba3b14d29c6f18129f7"
+          },
+          {
+            "beat": 5050,
+            "priorAdvances": 5053,
+            "source": 0,
+            "digest": "686c4190001cf98db317fe06641352ae"
+          },
+          {
+            "beat": 5100,
+            "priorAdvances": 5103,
+            "source": 0,
+            "digest": "2853b3f01cb769b38caa20428b5ec29e"
+          },
+          {
+            "beat": 5150,
+            "priorAdvances": 5155,
+            "source": 0,
+            "digest": "2fb35a7fcbf22781cd8e2ea26c7db2e2"
+          },
+          {
+            "beat": 5200,
+            "priorAdvances": 5200,
+            "source": 0,
+            "digest": "6cfd4586bb9baf9eaf2c2b68692d9c21"
+          },
+          {
+            "beat": 5250,
+            "priorAdvances": 5255,
+            "source": 0,
+            "digest": "f3692d85634b735292d83a9314c8cade"
+          },
+          {
+            "beat": 5300,
+            "priorAdvances": 5301,
+            "source": 0,
+            "digest": "4db0ad6e1524438a61277a9ce22c3a96"
+          },
+          {
+            "beat": 5350,
+            "priorAdvances": 5352,
+            "source": 0,
+            "digest": "a07d92f73e982f531e0118cb1f9482c3"
+          },
+          {
+            "beat": 5400,
+            "priorAdvances": 5403,
+            "source": 0,
+            "digest": "53ecabe8b16b13c43ec47217bf5051a4"
+          },
+          {
+            "beat": 5450,
+            "priorAdvances": 5453,
+            "source": 0,
+            "digest": "140a6f90dc2ca305e636852da401f27c"
+          },
+          {
+            "beat": 5500,
+            "priorAdvances": 5505,
+            "source": 0,
+            "digest": "946563584d2240165ddb0093ba02915e"
+          },
+          {
+            "beat": 5550,
+            "priorAdvances": 5552,
+            "source": 0,
+            "digest": "9a2621f5e5cd202dd697429334a38e43"
+          },
+          {
+            "beat": 5600,
+            "priorAdvances": 5602,
+            "source": 0,
+            "digest": "9bf95b803c07bc8149812d1fed292fea"
+          },
+          {
+            "beat": 5650,
+            "priorAdvances": 5652,
+            "source": 0,
+            "digest": "a06e43470a5200db7c117140a60e0b3a"
+          },
+          {
+            "beat": 5700,
+            "priorAdvances": 5702,
+            "source": 0,
+            "digest": "3100f0427825fa7eed877b9e3e9a0b39"
+          },
+          {
+            "beat": 5750,
+            "priorAdvances": 5753,
+            "source": 0,
+            "digest": "2445dca065d2260622699eae03deee3e"
+          },
+          {
+            "beat": 5800,
+            "priorAdvances": 5803,
+            "source": 0,
+            "digest": "106515e3c347cd9cd6ed598fab9508bb"
+          },
+          {
+            "beat": 5850,
+            "priorAdvances": 5855,
+            "source": 0,
+            "digest": "6cd25809b739b01ca6fe066bef1ecb59"
+          },
+          {
+            "beat": 5900,
+            "priorAdvances": 5900,
+            "source": 0,
+            "digest": "611ffa326b5b861340ad67d5ffc06ced"
+          },
+          {
+            "beat": 5950,
+            "priorAdvances": 5950,
+            "source": 0,
+            "digest": "f3ec8f647e42e1e4091a29befd1802c3"
+          },
+          {
+            "beat": 6000,
+            "priorAdvances": 6000,
+            "source": 0,
+            "digest": "7e958cff9d98c5fadeaa088f47492211"
+          },
+          {
+            "beat": 6050,
+            "priorAdvances": 6051,
+            "source": 0,
+            "digest": "18d324b02b29c0545169960c29d21b3b"
+          },
+          {
+            "beat": 6100,
+            "priorAdvances": 6104,
+            "source": 0,
+            "digest": "bd46637e92f3e408caaf5bdfacc32ea2"
+          },
+          {
+            "beat": 6150,
+            "priorAdvances": 6154,
+            "source": 0,
+            "digest": "d94f82e40358268039ccf5e94693abbf"
+          },
+          {
+            "beat": 6200,
+            "priorAdvances": 6204,
+            "source": 0,
+            "digest": "d6b6c4fc7f79666f29b0de9fc83762e3"
+          },
+          {
+            "beat": 6250,
+            "priorAdvances": 6255,
+            "source": 0,
+            "digest": "17be5c13a817c1394632fc12ecd133f2"
+          }
+        ]
+      }
+    }
+  },
+  "readers": {
+    "player-to-player": {
+      "status": 0,
+      "mounts": 11,
+      "sourceManifest": "7810cb32a7dde2da0b567c0cfa346c4de1291681b6e25d87b255b612871004f2",
+      "targetManifest": "7810cb32a7dde2da0b567c0cfa346c4de1291681b6e25d87b255b612871004f2",
+      "replayStates": 6258,
+      "replaySamples": 126,
+      "access": {
+        "operations": {
+          "read": 246,
+          "map": 9714,
+          "open": 2,
+          "stat": 11582,
+          "list": 20,
+          "listed": 4786
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 76,
+        "models": 54
+      },
+      "registry": {
+        "registrations": 5334
+      },
+      "logs": {
+        "server": {
+          "otherWarning": 7,
+          "preferences": 1
+        },
+        "reader": {
+          "otherWarning": 7,
+          "preferences": 1
+        }
+      },
+      "outcomes": {
+        "lastBeat": 6255,
+        "readerBeats": 6258,
+        "frames": 6258,
+        "syncBytes": 1122049,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 6225
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 6173
+          }
+        ]
+      },
+      "trace": {
+        "state.txt": {
+          "bytes": 142824,
+          "sha256": "f1e5a1c272bededb9bc61486d0200dcb64976c71255716e998ba8b7978928052"
+        },
+        "checks.txt": {
+          "bytes": 4891,
+          "sha256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6"
+        },
+        "sync.bin": {
+          "bytes": 1172113,
+          "sha256": "c346db0d4b5123591d5d8637fffff1f184a7d62df88e5cc64ff58e0f805d35a2"
+        },
+        "lanes.csv": {
+          "bytes": 467621,
+          "sha256": "2d092aec15cf9d41e9cc5434d043af5f3d1550b17521bae62a0b19560430de59"
+        },
+        "blueprint.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        }
+      },
+      "diagnostic": {
+        "states": {
+          "live": 6256,
+          "tail": 2,
+          "differences": 0,
+          "first": null
+        },
+        "checks": {
+          "live": 126,
+          "tail": 0,
+          "differences": 0,
+          "first": null
+        },
+        "reports": {
+          "total": 126,
+          "covered": 126,
+          "missing": [],
+          "extra": [],
+          "duplicate": [],
+          "outOfOrder": [],
+          "different": [],
+          "wrongSource": [],
+          "badTiming": []
+        }
+      },
+      "replaySHA256": "e545a565da5e02f9626f80c5155d16f3123b5c84916614f002125f16dddec433"
+    },
+    "player-to-independent": {
+      "status": 0,
+      "mounts": 11,
+      "sourceManifest": "7810cb32a7dde2da0b567c0cfa346c4de1291681b6e25d87b255b612871004f2",
+      "targetManifest": "7dc6290424615d2f939d0839a8c56575e32d85a7f36063d0cdfa0b748c6395ed",
+      "replayStates": 6258,
+      "replaySamples": 126,
+      "access": {
+        "operations": {
+          "read": 246,
+          "map": 9714,
+          "open": 2,
+          "stat": 11583,
+          "list": 20,
+          "listed": 4786
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 76,
+        "models": 54
+      },
+      "registry": {
+        "registrations": 5334
+      },
+      "logs": {
+        "server": {
+          "otherWarning": 7,
+          "preferences": 1
+        },
+        "reader": {
+          "otherWarning": 7,
+          "preferences": 1
+        }
+      },
+      "outcomes": {
+        "lastBeat": 6255,
+        "readerBeats": 6258,
+        "frames": 6258,
+        "syncBytes": 1122049,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 6225
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 6173
+          }
+        ]
+      },
+      "trace": {
+        "state.txt": {
+          "bytes": 142824,
+          "sha256": "f1e5a1c272bededb9bc61486d0200dcb64976c71255716e998ba8b7978928052"
+        },
+        "checks.txt": {
+          "bytes": 4891,
+          "sha256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6"
+        },
+        "sync.bin": {
+          "bytes": 1172113,
+          "sha256": "c346db0d4b5123591d5d8637fffff1f184a7d62df88e5cc64ff58e0f805d35a2"
+        },
+        "lanes.csv": {
+          "bytes": 467621,
+          "sha256": "2d092aec15cf9d41e9cc5434d043af5f3d1550b17521bae62a0b19560430de59"
+        },
+        "blueprint.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        }
+      },
+      "diagnostic": {
+        "states": {
+          "live": 6256,
+          "tail": 2,
+          "differences": 0,
+          "first": null
+        },
+        "checks": {
+          "live": 126,
+          "tail": 0,
+          "differences": 0,
+          "first": null
+        },
+        "reports": {
+          "total": 126,
+          "covered": 126,
+          "missing": [],
+          "extra": [],
+          "duplicate": [],
+          "outOfOrder": [],
+          "different": [],
+          "wrongSource": [],
+          "badTiming": []
+        }
+      },
+      "replaySHA256": "e545a565da5e02f9626f80c5155d16f3123b5c84916614f002125f16dddec433"
+    },
+    "independent-to-player": {
+      "status": 0,
+      "mounts": 11,
+      "sourceManifest": "7dc6290424615d2f939d0839a8c56575e32d85a7f36063d0cdfa0b748c6395ed",
+      "targetManifest": "7810cb32a7dde2da0b567c0cfa346c4de1291681b6e25d87b255b612871004f2",
+      "replayStates": 6258,
+      "replaySamples": 126,
+      "access": {
+        "operations": {
+          "read": 246,
+          "map": 9714,
+          "open": 2,
+          "stat": 11581,
+          "list": 20,
+          "listed": 4786
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 76,
+        "models": 54
+      },
+      "registry": {
+        "registrations": 5334
+      },
+      "logs": {
+        "server": {
+          "otherWarning": 7,
+          "preferences": 1
+        },
+        "reader": {
+          "otherWarning": 7,
+          "preferences": 1
+        }
+      },
+      "outcomes": {
+        "lastBeat": 6255,
+        "readerBeats": 6258,
+        "frames": 6258,
+        "syncBytes": 1122049,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 6225
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 6173
+          }
+        ]
+      },
+      "trace": {
+        "state.txt": {
+          "bytes": 142824,
+          "sha256": "f1e5a1c272bededb9bc61486d0200dcb64976c71255716e998ba8b7978928052"
+        },
+        "checks.txt": {
+          "bytes": 4891,
+          "sha256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6"
+        },
+        "sync.bin": {
+          "bytes": 1172113,
+          "sha256": "c346db0d4b5123591d5d8637fffff1f184a7d62df88e5cc64ff58e0f805d35a2"
+        },
+        "lanes.csv": {
+          "bytes": 467621,
+          "sha256": "2d092aec15cf9d41e9cc5434d043af5f3d1550b17521bae62a0b19560430de59"
+        },
+        "blueprint.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        }
+      },
+      "diagnostic": {
+        "states": {
+          "live": 6256,
+          "tail": 2,
+          "differences": 0,
+          "first": null
+        },
+        "checks": {
+          "live": 126,
+          "tail": 0,
+          "differences": 0,
+          "first": null
+        },
+        "reports": {
+          "total": 126,
+          "covered": 126,
+          "missing": [],
+          "extra": [],
+          "duplicate": [],
+          "outOfOrder": [],
+          "different": [],
+          "wrongSource": [],
+          "badTiming": []
+        }
+      },
+      "replaySHA256": "0a3dce9619291320524a231abd75d46d7b60721686b01984459c7c20a893587a"
+    },
+    "independent-to-independent": {
+      "status": 0,
+      "mounts": 11,
+      "sourceManifest": "7dc6290424615d2f939d0839a8c56575e32d85a7f36063d0cdfa0b748c6395ed",
+      "targetManifest": "7dc6290424615d2f939d0839a8c56575e32d85a7f36063d0cdfa0b748c6395ed",
+      "replayStates": 6258,
+      "replaySamples": 126,
+      "access": {
+        "operations": {
+          "read": 246,
+          "map": 9714,
+          "open": 2,
+          "stat": 11582,
+          "list": 20,
+          "listed": 4786
+        },
+        "packages": [
+          "effects",
+          "env",
+          "loc",
+          "lua",
+          "meshes",
+          "projectiles",
+          "units"
+        ],
+        "generation": "606cdcc464c9d167",
+        "content": 76,
+        "models": 54
+      },
+      "registry": {
+        "registrations": 5334
+      },
+      "logs": {
+        "server": {
+          "otherWarning": 7,
+          "preferences": 1
+        },
+        "reader": {
+          "otherWarning": 7,
+          "preferences": 1
+        }
+      },
+      "outcomes": {
+        "lastBeat": 6255,
+        "readerBeats": 6258,
+        "frames": 6258,
+        "syncBytes": 1122049,
+        "players": [
+          {
+            "army": 1,
+            "result": "victory 10",
+            "beat": 6225
+          },
+          {
+            "army": 2,
+            "result": "defeat -10",
+            "beat": 6173
+          }
+        ]
+      },
+      "trace": {
+        "state.txt": {
+          "bytes": 142824,
+          "sha256": "f1e5a1c272bededb9bc61486d0200dcb64976c71255716e998ba8b7978928052"
+        },
+        "checks.txt": {
+          "bytes": 4891,
+          "sha256": "13d242f8e80c3c5e9b7c43b3c55a29f8e18ce4552b80f789b327384b08668af6"
+        },
+        "sync.bin": {
+          "bytes": 1172113,
+          "sha256": "c346db0d4b5123591d5d8637fffff1f184a7d62df88e5cc64ff58e0f805d35a2"
+        },
+        "lanes.csv": {
+          "bytes": 467621,
+          "sha256": "2d092aec15cf9d41e9cc5434d043af5f3d1550b17521bae62a0b19560430de59"
+        },
+        "blueprint.txt": {
+          "bytes": 233415,
+          "sha256": "bf9f898ef792740ecf989204cdb7346c70f7b2e9c96a9a61a07f79ff89b9b4e0"
+        }
+      },
+      "diagnostic": {
+        "states": {
+          "live": 6256,
+          "tail": 2,
+          "differences": 0,
+          "first": null
+        },
+        "checks": {
+          "live": 126,
+          "tail": 0,
+          "differences": 0,
+          "first": null
+        },
+        "reports": {
+          "total": 126,
+          "covered": 126,
+          "missing": [],
+          "extra": [],
+          "duplicate": [],
+          "outOfOrder": [],
+          "different": [],
+          "wrongSource": [],
+          "badTiming": []
+        }
+      },
+      "replaySHA256": "0a3dce9619291320524a231abd75d46d7b60721686b01984459c7c20a893587a"
+    }
+  }
+}

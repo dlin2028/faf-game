@@ -53,17 +53,17 @@ const required = {
   'sync.bin':'syncSHA256','blueprint.txt':'registrySHA256'
 }
 
-function completeRepeats() {
-  const servers = table(fixture('T756','servers.tsv'))
-  const repeats = JSON.parse(readFileSync(fixture('T634','writers.json')))
+function completeRepeats(suite, serverSuite, source) {
+  const servers = table(fixture(serverSuite,'servers.tsv'))
+  const repeats = JSON.parse(readFileSync(fixture(suite,'writers.json')))
   assert.deepEqual(repeats.map(r=>[r.variant,r.suite]),[['teams',537],['six',539]])
   assert.deepEqual(servers.map(s=>s.name),repeats.map(r=>r.variant))
   return repeats.map((r,i)=>{
     const name = r.variant
     const liveSuite = 'T'+r.suite
     const prior = JSON.parse(readFileSync(fixture(liveSuite,name+'.json')))
-    const baseline = prior.player
-    const reader = prior.readers.playerOnRef
+    const baseline = prior[source]
+    const reader = source === 'player' ? prior.readers.playerOnRef : prior.readers.refSelf
     const s = servers[i]
     assert.deepEqual([s.replay,+s.status,s.ended,s.stoppedBy,+s.end,+s.states,+s.checks],
       [r.replay.sha256,0,'true','-',r.end,r.states,r.checks])
@@ -72,7 +72,19 @@ function completeRepeats() {
     assert.deepEqual(r.header,{bytes:baseline.rawHeaderBytes,sha256:baseline.rawHeaderSHA256})
     assert.equal(r.commands.bytes+r.header.bytes,r.replay.bytes)
     assert.notEqual(r.replay.sha256,baseline.replay.sha256)
+    if (source === 'reference') {
+      assert.equal(r.initSHA256,baseline.initSHA256)
+      assert.equal(r.trace['blueprint.txt'].sha256,reader.registrySHA256)
+    }
+    assert.equal(r.writer,baseline.exeSHA256)
     assert.equal(r.reader,reader.exeSHA256)
+    assert.equal(r.serverState,baseline.stateSHA256)
+    assert.equal(r.serverChecks,baseline.checkSHA256)
+    assert.deepEqual(r.faults.server,baseline.faults)
+    assert.equal(r.states,r.end+1)
+    assert.equal(r.readerStates,r.states+2)
+    assert.equal(r.checks,Math.floor(r.end/50)+1)
+    for (const k of ['state.txt','checks.txt','lanes.csv','sync.bin']) assert(Object.hasOwn(r.trace,k))
     assert.deepEqual(r.timings,reader.sync.players)
     assert.deepEqual(r.faults.reader,reader.faults)
     for (const [path,identity] of Object.entries(r.trace)) assert.equal(identity.sha256,reader[required[path]])
@@ -87,10 +99,11 @@ function completeRepeats() {
       serverChecks:r.checks,stored:r.timing.stored
     }
     const expected = { ...reader, recording:r.replay.sha256 }
-    return { suite:'T634',liveSuite,name,source:'player',field:r.field,writer,expected,timing:r.timing }
+    return { suite,liveSuite,name,source,field:r.field,writer,expected,timing:r.timing }
   })
 }
-receipts.push(...completeRepeats())
+receipts.push(...completeRepeats('T634','T756','player'))
+receipts.push(...completeRepeats('T795','T795','reference'))
 
 export function writerReceipt(pin) {
   const hits = receipts.filter(({writer:{replay}})=>pin.sha256===replay.sha256 && pin.bytes===replay.bytes)
@@ -113,8 +126,10 @@ export function verifyCommands({writer,field,expected},recording) {
   assert.equal(recording.advances-writer.end,writer.advancesBeyondEnd)
 }
 
-function checkRepeat({name,liveSuite,writer,timing},reports) {
-  const rows = table(fixture('T634',name+'.tsv'))
+function checkRepeat({name,suite,source,liveSuite,writer,timing},reports) {
+  assert.equal(source,suite === 'T634' ? 'player' : 'reference')
+  assert.equal(liveSuite,name === 'teams' ? 'T537' : 'T539')
+  const rows = table(fixture(suite,name+'.tsv'))
   assert.equal(reports.length,rows.length)
   const checks = table(fixture(liveSuite,name+'-live.tsv')).filter(r=>+r.beat%50===0)
     .map(r=>({beat:+r.beat,digest:r.reference_check}))
@@ -139,7 +154,7 @@ export function verifySmallInputs(match,installed,header,reports) {
   assert.deepEqual(header.armies.map(({id,setup:a,sources})=>
     [id,a.ArmyName,a.PlayerName,a.Team,a.Faction,a.StartSpot,a.Civilian,a.AIPersonality,sources]),
     writer.armies.map(a=>[a.id,a.name,a.player,a.team,a.faction,a.start,a.civilian,a.personality,a.sources]))
-  if (suite==='T634') return checkRepeat(match,reports)
+  if (suite==='T634' || suite==='T795') return checkRepeat(match,reports)
   const rows = table(fixture(suite,name+'-reports.tsv'))
   assert.equal(rows.length,Math.floor(writer.end/50)+1)
   assert.equal(reports.length,rows.length)

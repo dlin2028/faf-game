@@ -1,0 +1,294 @@
+[
+  {
+    "name": "teams",
+    "attempt": 2,
+    "suite": 537,
+    "init": "12f2d24131ea9f8414b81922ca172b6691e0605c27343f104925807ee6cbf042",
+    "profile": "reference-reader",
+    "access": {
+      "name": "teams",
+      "map": 9973,
+      "read": 632,
+      "open": 2,
+      "stat": 11965,
+      "list": 22,
+      "listed": 4791,
+      "unique_payloads": 5588,
+      "meshes": 134,
+      "unit_meshes": 103,
+      "unexpected_sources": 0,
+      "missing_field_inputs": 0,
+      "changes": "read,stat",
+      "operations": "1eca4189b291ef610aa152ba89dcc46977e2751ba87d70941b38a04aa7a5f4e5",
+      "payloads": "a177c345c6c0703ea3326fa86042c7ea773d503f21d96f537077f9ebe65aa135",
+      "payloadsEqual": true,
+      "payloadsFirstDifferent": "-",
+      "operationsEqual": false,
+      "operationsFirstDifferent": 10135
+    },
+    "scriptFaults": 1,
+    "registrations": 5334,
+    "shutdown": [
+      {
+        "beat": 8808,
+        "state": "28b619033ca00f06",
+        "check": null
+      },
+      {
+        "beat": 8809,
+        "state": "0d3a63bb8358432f",
+        "check": null
+      }
+    ],
+    "sync": {
+      "lastBeat": 8807,
+      "readerBeats": 8810,
+      "frames": 8810,
+      "syncBytes": 2540220,
+      "players": [
+        {
+          "army": 1,
+          "result": "victory 10",
+          "beat": 8777
+        },
+        {
+          "army": 2,
+          "result": "defeat -10",
+          "beat": 7197
+        },
+        {
+          "army": 3,
+          "result": "victory 10",
+          "beat": 8777
+        },
+        {
+          "army": 4,
+          "result": "defeat -10",
+          "beat": 8725
+        }
+      ],
+      "events": [
+        {
+          "army": 2,
+          "result": "defeat -10",
+          "beat": 7197
+        },
+        {
+          "army": 4,
+          "result": "defeat -10",
+          "beat": 8725
+        },
+        {
+          "army": 1,
+          "result": "victory 10",
+          "beat": 8777
+        },
+        {
+          "army": 3,
+          "result": "victory 10",
+          "beat": 8777
+        }
+      ],
+      "missing": [],
+      "desyncs": [],
+      "totalDesyncs": 0
+    },
+    "earlier": "0655271116dd14ebc3190cbea740ceaaac258bb67b11b3b1efff0090ac1e06ae",
+    "earlierReader": "0655271116dd14ebc3190cbea740ceaaac258bb67b11b3b1efff0090ac1e06ae",
+    "player": "53663c4ad8f61baa972220c9f02b773c11ff11c385f4f5e8361622c318f67d18",
+    "readerProcess": "49411184ab0e80723858f6fcb4e7dc5ae03b9a8f2e20fb628c675002dd032be9",
+    "readerFiles": "3b758ccf18362c326e6319c3370f8d3576e1328a09ffc1ffea9997106ad7d0b7",
+    "execution": [
+      {
+        "name": "teams",
+        "role": "server",
+        "started": "2027-01-02T03:42:58.904Z",
+        "finished": "2027-01-02T03:44:28.417Z",
+        "exe": "d7ebf767c4ab903b487662f63e189365309813f57494b02aa9bf6df14c84396b",
+        "input": "c19f1ae1911cfb1a7bfb31d714286a8c0e75ce1b8ca0a090aab34300324ed3a0",
+        "init": "12f2d24131ea9f8414b81922ca172b6691e0605c27343f104925807ee6cbf042",
+        "files": "228f00e37014d388812390988ff2b716541d89e87b0a6f97f729f5306ecb8c21",
+        "mounts": 22,
+        "order": "60c7ee374e15e0b3610c66d22708bdfade5f05f382d31a0b258be539fe8e038b",
+        "runtime": "5995767eb26f091264e6eb353a5e9cea90ea0042f0d010bcd0a884d0039a3c54",
+        "warnings": 11,
+        "oldWarnings": 11,
+        "firstWarningDifference": "-",
+        "scriptFaults": 1
+      },
+      {
+        "name": "teams",
+        "role": "reference",
+        "started": "2027-01-02T03:44:33.392Z",
+        "finished": "2027-01-02T03:45:11.180Z",
+        "exe": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+        "input": "c4687b5948279360c42a6833aa0db84dbbb975d3cb9767072b891522614198a6",
+        "init": "12f2d24131ea9f8414b81922ca172b6691e0605c27343f104925807ee6cbf042",
+        "files": "3b758ccf18362c326e6319c3370f8d3576e1328a09ffc1ffea9997106ad7d0b7",
+        "mounts": 22,
+        "order": "0d8aa239d221ca7dfaf98f518cdc3af6e426fb4b3059d4e4e4af1f6e490153ae",
+        "runtime": "5995767eb26f091264e6eb353a5e9cea90ea0042f0d010bcd0a884d0039a3c54",
+        "warnings": 11,
+        "oldWarnings": 11,
+        "firstWarningDifference": "-",
+        "scriptFaults": 1
+      }
+    ]
+  },
+  {
+    "name": "six",
+    "attempt": 2,
+    "suite": 539,
+    "init": "319d073120a8ef82f09c7ae7bd3497a8120ba8d6eda5949c4a2d7255727dbfaa",
+    "profile": "reference-reader",
+    "access": {
+      "name": "six",
+      "map": 10042,
+      "read": 1086,
+      "open": 2,
+      "stat": 11168,
+      "list": 24,
+      "listed": 4791,
+      "unique_payloads": 5717,
+      "meshes": 177,
+      "unit_meshes": 143,
+      "unexpected_sources": 0,
+      "missing_field_inputs": 0,
+      "changes": "read,stat",
+      "operations": "a02a4eb53c090db12a3643c43cd843b34f4d2411b78bd7caed7cbb02b0a45516",
+      "payloads": "3e79cae3a224c7fcf17b7e544fb1809e8c685f3b46084b644b8bb9866caa332d",
+      "payloadsEqual": true,
+      "payloadsFirstDifferent": "-",
+      "operationsEqual": false,
+      "operationsFirstDifferent": 10438
+    },
+    "scriptFaults": 31,
+    "registrations": 5334,
+    "shutdown": [
+      {
+        "beat": 11256,
+        "state": "5d61e2a4b4a2935f",
+        "check": null
+      },
+      {
+        "beat": 11257,
+        "state": "4f35df61e0e172be",
+        "check": null
+      }
+    ],
+    "sync": {
+      "lastBeat": 11255,
+      "readerBeats": 11258,
+      "frames": 11258,
+      "syncBytes": 4648607,
+      "players": [
+        {
+          "army": 1,
+          "result": "victory 10",
+          "beat": 11225
+        },
+        {
+          "army": 2,
+          "result": "defeat -10",
+          "beat": 8813
+        },
+        {
+          "army": 3,
+          "result": "victory 10",
+          "beat": 11225
+        },
+        {
+          "army": 4,
+          "result": "defeat -10",
+          "beat": 11173
+        },
+        {
+          "army": 5,
+          "result": "victory 10",
+          "beat": 11225
+        },
+        {
+          "army": 6,
+          "result": "defeat -10",
+          "beat": 10473
+        }
+      ],
+      "events": [
+        {
+          "army": 2,
+          "result": "defeat -10",
+          "beat": 8813
+        },
+        {
+          "army": 6,
+          "result": "defeat -10",
+          "beat": 10473
+        },
+        {
+          "army": 4,
+          "result": "defeat -10",
+          "beat": 11173
+        },
+        {
+          "army": 1,
+          "result": "victory 10",
+          "beat": 11225
+        },
+        {
+          "army": 3,
+          "result": "victory 10",
+          "beat": 11225
+        },
+        {
+          "army": 5,
+          "result": "victory 10",
+          "beat": 11225
+        }
+      ],
+      "missing": [],
+      "desyncs": [],
+      "totalDesyncs": 0
+    },
+    "earlier": "598220ae38df3fb9bce366fbb9c0899c5bca82f948bf83b9677106b914876dfa",
+    "earlierReader": "598220ae38df3fb9bce366fbb9c0899c5bca82f948bf83b9677106b914876dfa",
+    "player": "6817e93623cd827c1755fb6fb7b728d2060402b87d8662ceafe9e4a8dbd7983e",
+    "readerProcess": "24ea18013013a312eb4057646b1143a44c16c434093afd7521b58ebbed09a31d",
+    "readerFiles": "788802a36ced05b72769bc8509135c11f577582d35b3ed0ac34dd29c9e5ae0e8",
+    "execution": [
+      {
+        "name": "six",
+        "role": "server",
+        "started": "2027-01-02T03:45:16.254Z",
+        "finished": "2027-01-02T03:47:09.785Z",
+        "exe": "d7ebf767c4ab903b487662f63e189365309813f57494b02aa9bf6df14c84396b",
+        "input": "b5955ba7d83b00f6c6c7dc28708cfddc820e68adf8faa2c4ad205ba3d8aaf5b6",
+        "init": "319d073120a8ef82f09c7ae7bd3497a8120ba8d6eda5949c4a2d7255727dbfaa",
+        "files": "8d3b53ef9d78e29aa06f0f0e0c9da73210557e9b0a3948371249708c90ea9410",
+        "mounts": 22,
+        "order": "c37abd981c5dada61b71bd94de9ec566d04eb51c2d807eff57d5b26d0bb04996",
+        "runtime": "5995767eb26f091264e6eb353a5e9cea90ea0042f0d010bcd0a884d0039a3c54",
+        "warnings": 54,
+        "oldWarnings": 54,
+        "firstWarningDifference": "-",
+        "scriptFaults": 31
+      },
+      {
+        "name": "six",
+        "role": "reference",
+        "started": "2027-01-02T03:47:14.846Z",
+        "finished": "2027-01-02T03:48:30.105Z",
+        "exe": "4ebbb405e1c32620750c0232ffe64d7100700dd9b857c118b1878508d8980284",
+        "input": "4a3aa299f6054e25127ec21219849c26a632155ac3f8dcee2456f84bd0f068ac",
+        "init": "319d073120a8ef82f09c7ae7bd3497a8120ba8d6eda5949c4a2d7255727dbfaa",
+        "files": "788802a36ced05b72769bc8509135c11f577582d35b3ed0ac34dd29c9e5ae0e8",
+        "mounts": 22,
+        "order": "0f3f4f167437c3547980611781ab257c9f0f8cfbcb4ce1243deeda2012fede2b",
+        "runtime": "5995767eb26f091264e6eb353a5e9cea90ea0042f0d010bcd0a884d0039a3c54",
+        "warnings": 50,
+        "oldWarnings": 50,
+        "firstWarningDifference": "-",
+        "scriptFaults": 31
+      }
+    ]
+  }
+]

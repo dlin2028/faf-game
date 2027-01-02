@@ -1,0 +1,21 @@
+name	source	kit	army	result	beat
+teams	reference	player	1	victory 10	8777
+teams	reference	player	2	defeat -10	7197
+teams	reference	player	3	victory 10	8777
+teams	reference	player	4	defeat -10	8725
+six	reference	player	1	victory 10	11225
+six	reference	player	2	defeat -10	8813
+six	reference	player	3	victory 10	11225
+six	reference	player	4	defeat -10	11173
+six	reference	player	5	victory 10	11225
+six	reference	player	6	defeat -10	10473
+teams	reference	independent	1	victory 10	8777
+teams	reference	independent	2	defeat -10	7197
+teams	reference	independent	3	victory 10	8777
+teams	reference	independent	4	defeat -10	8725
+six	reference	independent	1	victory 10	11225
+six	reference	independent	2	defeat -10	8813
+six	reference	independent	3	victory 10	11225
+six	reference	independent	4	defeat -10	11173
+six	reference	independent	5	victory 10	11225
+six	reference	independent	6	defeat -10	10473

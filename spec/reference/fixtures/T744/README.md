@@ -57,3 +57,58 @@ Giving m02 host an end of 434 left all nine checks intact, but both
 readers reached 435. The comparison rejected it with exit code 1.
 These private playbacks leave ordinary lobby admission, map delivery
 and service exchange open.
+
+## AI playback on seven Neroxis fields
+
+The [15 games](trial-readers.tsv) from [T677](../T677/README.md)
+and [two settings games](settings-readers.tsv) from
+[T742](../T742/README.md) each have a Player and a reference writer.
+We played every recording on both relocated installations. No live
+state, ordered Sync sequence, check, army result or result time
+differed within a case. The two settings games retain one-minute
+no-rush and prebuilt no-fog respectively.
+
+| Cases | Reads | Live states | Shutdown states | Computed checks | Stored reports | Timed results | Shared script faults |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Two to sixteen seats | 60 | 880,416 | 120 | 17,636 | 17,628 | 540 | 2,216 |
+| No-rush and open | 8 | 99,632 | 16 | 1,996 | 1,996 | 16 | 12 |
+| All 17 inputs | 68 | 980,048 | 136 | 19,632 | 19,624 | 556 | 2,228 |
+
+The eight additional computations were at 7,000 for Rematch and
+16,900 for Eight, one beat after each end on four reads. The
+[135 army results](outcomes.tsv) each repeated four times.
+[Settings results](settings-outcomes.tsv) list every read. The
+settings readers logged 152 warnings including the twelve faults.
+None of the 68 reads loaded any of the [six action files](paths.tsv)
+changed since sim-129. Retain [per-recording access counts](reads.tsv).
+These results cover replay stability on the installed providers.
+The action changes need their own focused [simulation tests](../T706/README.md).
+
+### Exclusions and repeat procedure
+
+The installation watcher interrupted seven attempts. Retain the
+Independent small-seat attempt, both lower-seat groups, both
+thirteen-seat groups and both sixteen-seat groups outside the
+accepted files. Notifications included an environment directory,
+a sphere model and a projectile model. Additional inventories showed
+stable file contents, sizes and write stamps. Some access times
+changed. These observations cannot assign a cause to every notification.
+Fresh groups passed the same watcher and closed-output review. No
+partial group contributes to the table.
+
+Use the [T744 contract](../../../changes/2027-01-01-seven-fields-132.md)
+and [grouped procedure](../../../changes/2027-01-01-grouped-neroxis-reads.md)
+for each installation with initially empty directories. Keep the
+complete original recordings in separate groups by game. For example,
+supply both Sixteen writers on each installation and reverse their
+order on review.
+
+```powershell
+node tools/neroxis-recheck.mjs --grouped $Kit $Output $SixteenPlayer $SixteenReference
+node tools/neroxis-recheck.mjs --grouped $Kit $Output $SixteenReference $SixteenPlayer --review
+node --test tests/neroxis-132-playback.test.mjs
+```
+
+The four [earlier incomplete Teams and Six files](../T634/README.md)
+are excluded. The [complete Player repeats](../T756/README.md)
+and [new live writers](../T782/README.md) have separate counts.
