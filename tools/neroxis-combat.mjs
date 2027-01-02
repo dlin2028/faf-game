@@ -41,16 +41,35 @@ function track(samples, { entity, position, priorAdvances: move }) {
     }
     assert(!absent, 'Commander reappeared')
     if (horizontal(row.xyz, start.xyz)) first ??= row
-    if (horizontal(row.xyz, position) < horizontal(closest.xyz, position)) closest = row
+    if (position && horizontal(row.xyz, position) < horizontal(closest.xyz, position)) closest = row
+    if (!position && horizontal(row.xyz, start.xyz) > horizontal(closest.xyz, start.xyz)) closest = row
     if (row.health < samples[tick - 1].health) {
       hit ??= row
       losses++
     }
     if (row.dead || row.health <= 0) loss ??= row
   }
+  if (!position) {
+    assert(hit, 'No damage to the defending commander')
+    return { entity, move: null, start, first: first ?? null, furthest: closest, hit, losses,
+      loss: loss ?? null, absent: absent ?? null }
+  }
   assert(first && closest !== start, 'No approach to the target')
   assert(hit && hit.tick > first.tick, 'No damage after movement')
   return { entity, move, start, first, closest, hit, losses, loss: loss ?? null, absent: absent ?? null }
+}
+
+function samplesFor(lines, end, source) {
+  const samples = [null]
+  for (let tick = 1; tick <= end + 1; tick++) {
+    samples.push(readSample(lines[2 * (tick - 1) + source], tick, source))
+  }
+  return samples
+}
+
+function finish(tracks, lines) {
+  assert(tracks.some(r => r.loss), 'No observed commander loss')
+  return { tracks, rows: lines.length, digest: hash('sha256', lines.join('\n') + '\n') }
 }
 
 // The caller supplies the text after "info: M757|" in encounter order.
@@ -63,12 +82,35 @@ export function measureCombat({ producer, moves, end, order }, lines) {
   const tracks = [0, 1].map(source => {
     const move = moves.find(m => m.source === source)
     assert.equal(move?.entity, source << 20)
-    const samples = [null]
-    for (let tick = 1; tick <= end + 1; tick++) {
-      samples.push(readSample(lines[2 * (tick - 1) + source], tick, source))
-    }
-    return track(samples, move)
+    assert(Array.isArray(move.position))
+    return track(samplesFor(lines, end, source), move)
   })
-  assert(tracks.some(r => r.loss), 'No observed commander loss')
-  return { tracks, rows: lines.length, digest: hash('sha256', lines.join('\n') + '\n') }
+  return finish(tracks, lines)
+}
+
+export function measureApproach({ producer, role, moves, end, order }, lines) {
+  assert.equal(producer, 'syrtis-approach')
+  assert(['host', 'guest'].includes(role))
+  assert.equal(order, null)
+  assert(Number.isSafeInteger(end) && end > 0 && end < 9000)
+  assert.equal(lines.length, 2 * (end + 1), 'Incomplete approach observation')
+  assert.equal(moves.length, 1)
+  const [move] = moves
+  const player = role === 'host' ? 0 : 1
+  assert.equal(move.source, player)
+  assert.equal(move.entity, player << 20)
+  assert(Array.isArray(move.position))
+  const samples = [0, 1].map(i => samplesFor(lines, end, i))
+  const tracks = samples.map((list, i) => i === player ? track(list, move)
+    : track(list, { entity: i << 20, priorAdvances: move.priorAdvances }))
+  assert(tracks[1 - player].hit.tick > tracks[player].first.tick, 'Damage before the approach')
+  let nearest
+  for (let tick = move.priorAdvances; tick <= end + 1; tick++) {
+    const a = samples[0][tick], b = samples[1][tick]
+    if (!a || !b || a.dead || b.dead || a.health <= 0 || b.health <= 0) break
+    const distance = horizontal(a.xyz, b.xyz)
+    if (!nearest || distance < nearest.distance) nearest = { tick, distance }
+  }
+  assert(nearest && nearest.tick > move.priorAdvances, 'No approach to the defending commander')
+  return { ...finish(tracks, lines), nearest }
 }

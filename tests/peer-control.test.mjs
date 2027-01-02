@@ -3,7 +3,7 @@ import test from 'node:test'
 import { zstdCompressSync } from 'node:zlib'
 import { readRecording, resolvePaths } from '../tools/replay/selection.mjs'
 import { fieldName } from '../tools/neroxis.mjs'
-import { comparePeerControl, compareSyrtisCombat, compareSyrtisLaunch, compareSyrtisOrders, compareSyrtisStop } from '../tools/peer-control.mjs'
+import { comparePeerControl, compareSyrtisApproach, compareSyrtisCombat, compareSyrtisLaunch, compareSyrtisOrders, compareSyrtisStop } from '../tools/peer-control.mjs'
 import { concat, z, int, float, frame, blob, callback } from './helpers/encode.mjs'
 
 function sample({ reverse, playback = false, syrtis = false, revision = '3840', key = 1, seed = 11, actor = 0, message = 'example',
@@ -303,9 +303,9 @@ const stop = (i, { entity = i << 20, at = false, clear = 1 } = {}) =>
     ...(at ? [Buffer.of(2), float(2), float(1), float(3)] : [Buffer.of(0)]), Buffer.of(0),
     int(-1), z(''), int(0), int(1), int(1), Buffer.of(2, clear))
 
-function stopFiles(actor, { peer = 1 - actor, when = 3, twice, moveAt = 2, ...options } = {}) {
+function stopFiles(actor, { peer = 1 - actor, when = 3, twice, moveAt = 2, playback = false, ...options } = {}) {
   const make = reverse => sample({
-    actor, reverse, syrtis: true,
+    actor, reverse, syrtis: true, playback,
     change(commands, turn, source) {
       if (turn === moveAt && source === actor) commands.push(move(actor))
       if (source === peer && (turn === when || (twice && turn === 2))) commands.push(stop(peer, options))
@@ -384,4 +384,72 @@ test('T757 checks the assigned sites, radius, authority, reports and ordering', 
     [[2, 0, { ...north[2], entity: 1 }], south],
   ]) assert.throws(() => compareSyrtisCombat(...battle(0, moves)))
   assert.throws(() => compareSyrtisCombat(...battle(0, undefined, { turns: 51 }).with(2, 50)), /Missing scheduled report/)
+})
+
+const approach = (actor, site, extra = {}) => pair(actor, [[2, actor, site]], { actor: -1, ...extra })
+
+test('T764 accepts one Player approach from either mixed seat without explicit fixes or a finish', () => {
+  for (const [actor, site] of [[0, { x: 821, z: 384 }], [1, { x: 203, z: 640 }]]) {
+    const files = approach(actor, site)
+    const pair = compareSyrtisApproach(...files)
+    assert.equal(pair.scope, 'one-seat')
+    assert.equal(pair.role, files[3])
+    assert.equal(pair.order, null)
+    assert.equal(pair.producer, 'syrtis-approach')
+    assert.deepEqual(pair.moves.map(m => [m.source, m.entity, ...m.position]), [[actor, actor << 20, site.x, 1, site.z]])
+    assert.deepEqual(pair.reports.map(r => r.positions), [[0, 0], [50, 51]])
+    assert.throws(() => compareSyrtisOrders(...files, 'one-seat'))
+    assert.throws(() => compareSyrtisCombat(...files))
+    assert.throws(() => compareSyrtisApproach(...files.with(3, actor ? 'host' : 'guest')))
+    assert.throws(() => compareSyrtisApproach(...approach(actor, site, { actor })), /self-destruct/)
+    assert.throws(() => compareSyrtisApproach(...approach(actor, site, { settings: { ScfaSimFixes: launchFixes } })))
+  }
+})
+
+test('T764 requires the correct site, owner, exact order count and report coverage on both writers', () => {
+  const target = { x: 824, z: 384 }
+  const north = [2, 0, target]
+  const south = [2, 1, { x: 203, z: 640 }]
+  const files = approach(0, target)
+  assert.equal(compareSyrtisApproach(...files).moves.length, 1)
+  assert.throws(() => compareSyrtisApproach(...files.with(1, approach(0, { ...target, x: 821 })[1])))
+  assert.throws(() => compareSyrtisApproach(...approach(0, target, { turns: 51 }).with(2, 50)), /Missing scheduled report/)
+  for (const moves of [[], [north, south], [north, [3, 0, target]], [south],
+    [[2, 0, { ...target, z: 384.1 }]], [[59, 0, target]], [[2, 0, { ...target, entity: 1048576 }]],
+  ]) assert.throws(() => compareSyrtisApproach(...pair(0, moves, { actor: -1 })))
+})
+
+test('T770 binds both mixed command profiles to distinct scopes for playback and selection', () => {
+  const parse = (producer, role, scope) => resolvePaths(
+    [producer, '59', role, scope, 't.scfareplay', 'first', 'second', 'out'],
+    'C:\\bin', 'C:\\test', ['C:'])
+  for (const actor of [0, 1]) {
+    const stop = stopFiles(actor, { playback: true })
+    const approachFiles = approach(actor, actor ? { x: 203, z: 640 } : { x: 821, z: 384 }, { playback: true })
+    for (const [files, producer, scope, inspect] of [
+      [stop, 'syrtis-stop', 'two-seat', compareSyrtisStop],
+      [approachFiles, 'syrtis-approach', 'one-seat', compareSyrtisApproach],
+    ]) {
+      const role = files[3]
+      const other = role === 'host' ? 'guest' : 'host'
+      const wrong = scope === 'one-seat' ? 'two-seat' : 'one-seat'
+      const control = { end: 59, role, scope }
+      assert.deepEqual(parse(producer, role, scope).control, control)
+      assert.throws(() => parse(producer, role, wrong))
+      const pair = inspect(...files)
+      for (const file of files.slice(0, 2)) {
+        const read = (name, control) => readRecording(file, name, control)
+        const result = read(producer, control).recording
+        assert.deepEqual(result.control, control)
+        assert.equal(result.commands.sha256, pair.commandsSha256)
+        assert.throws(() => read(producer, { ...control, role: other }))
+        assert.throws(() => read(producer, { ...control, scope: wrong }))
+        assert.throws(() => read(producer, { ...control, end: 9000 }))
+        assert.throws(() => read(producer))
+        assert.throws(() => read('syrtis-orders', control))
+        assert.throws(() => read('syrtis-combat', { ...control, scope: 'two-seat' }))
+        assert.throws(() => read(producer === 'syrtis-stop' ? 'syrtis-approach' : 'syrtis-stop', { ...control, scope: wrong }))
+      }
+    }
+  }
 })

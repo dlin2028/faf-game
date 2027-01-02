@@ -1,0 +1,25 @@
+id	reader	n	line	observer	type	army	result
+m01	peer	1	127	North	GameResult	1	defeat -10
+m01	peer	2	128	South	GameResult	1	defeat -10
+m01	peer	3	130	North	GameResult	2	victory 10
+m01	peer	4	131	South	GameResult	2	victory 10
+m01	peer	5	133	South	GameEnded	-	-
+m01	peer	6	136	North	GameEnded	-	-
+m01	player	1	459	North	GameResult	1	defeat -10
+m01	player	2	460	South	GameResult	1	defeat -10
+m01	player	3	464	North	GameResult	2	victory 10
+m01	player	4	465	South	GameResult	2	victory 10
+m01	player	5	468	South	GameEnded	-	-
+m01	player	6	471	North	GameEnded	-	-
+m03	peer	1	127	North	GameResult	2	defeat -10
+m03	peer	2	128	South	GameResult	2	defeat -10
+m03	peer	3	130	North	GameResult	1	victory 10
+m03	peer	4	131	South	GameResult	1	victory 10
+m03	peer	5	133	North	GameEnded	-	-
+m03	peer	6	136	South	GameEnded	-	-
+m03	player	1	458	North	GameResult	2	defeat -10
+m03	player	2	459	South	GameResult	2	defeat -10
+m03	player	3	463	North	GameResult	1	victory 10
+m03	player	4	464	South	GameResult	1	victory 10
+m03	player	5	467	North	GameEnded	-	-
+m03	player	6	470	South	GameEnded	-	-

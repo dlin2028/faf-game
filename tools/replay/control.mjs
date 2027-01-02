@@ -1,4 +1,5 @@
 import { faf3840Fixes, isLaunchProfile } from './header.mjs'
+import { acceptsScope } from './syrtis.mjs'
 
 export function requireControl(ok, reason) {
   if (!ok) throw new Error(reason)
@@ -81,6 +82,16 @@ function verifyMoves({ role, scope }, moves, order) {
   }
 }
 
+function checkApproach(moves, role, end) {
+  const player = role === 'host' ? 0 : 1
+  requireControl(end < 9000, 'Approach reached the live watchdog')
+  requireControl(moves.length === 1 && moves[0].source === player, 'Expected only the Player commander to move')
+  const { position: [x, , z], priorAdvances } = moves[0]
+  const [targetX, targetZ] = player === 0 ? [821, 384] : [203, 640]
+  requireControl(priorAdvances < end, 'Late commander move')
+  requireControl(Math.hypot(x - targetX, z - targetZ) <= 3, 'Commander missed the approach site')
+}
+
 function checkCombat(moves, end) {
   requireControl(end < 6000, 'Combat reached the live watchdog')
   requireControl(moves.length === 2 && moves[0].source !== moves[1].source, 'Expected one move per commander')
@@ -92,7 +103,8 @@ function checkCombat(moves, end) {
 }
 
 export function checkCommands({ header, records, advances }, end, exercise) {
-  const combat = exercise?.producer === 'syrtis-combat'
+  const approach = exercise?.producer === 'syrtis-approach'
+  const combat = approach || exercise?.producer === 'syrtis-combat'
   const withStop = exercise?.producer === 'syrtis-stop'
   const moves = []
   let stop
@@ -159,7 +171,8 @@ export function checkCommands({ header, records, advances }, end, exercise) {
     verifyMoves({ role: exercise.role, scope: 'one-seat' }, moves, order)
     return { ...exercise, moves, stop, order, reports }
   }
-  if (combat) checkCombat(moves, end)
+  if (approach) checkApproach(moves, exercise.role, end)
+  else if (combat) checkCombat(moves, end)
   else verifyMoves(exercise, moves, order)
   return { ...exercise, moves, order: order ?? null, reports }
 }
@@ -174,7 +187,7 @@ export function moveControl(end, role, scope) {
 export function verifyOrderStream({ end, role, scope } = {}, header, records, advances, producer) {
   const launch = isLaunchProfile(producer)
   const control = moveControl(end, role, scope)
-  requireControl(!launch || scope === 'two-seat', 'Launch profile requires two issuing seats')
+  requireControl(acceptsScope(producer, scope), 'Unexpected order scope for this profile')
   checkRoster(header, true, launch)
   checkCommands({ header, records, advances }, end, { ...control, producer })
   return control

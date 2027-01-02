@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 import { Reader, ReplayError, fail, maxFile, sha256, unwrap } from './replay/binary.mjs'
 import { isLaunchProfile, readHeader } from './replay/header.mjs'
 import { readCommands } from './replay/commands.mjs'
-import { isOrderProfile, isSyrtisPeer, syrtisRoster } from './replay/syrtis.mjs'
+import { isOrderProfile, isSyrtisPeer, orderProfiles, syrtisRoster } from './replay/syrtis.mjs'
 import { verifyOrderStream } from './replay/control.mjs'
 
 export { ReplayError, scrKeys } from './replay/binary.mjs'
@@ -26,7 +26,7 @@ function compare(expected, header, stream, container) {
 }
 
 const producerFlags = ['--peer', '--native-peer', '--lan', '--skirmish', '--syrtis-peer']
-const producers = new Set(['local', 'syrtis-orders', 'syrtis-launch', 'syrtis-combat', ...producerFlags.map(flag => flag.slice(2))])
+const producers = new Set(['local', ...orderProfiles, ...producerFlags.map(flag => flag.slice(2))])
 
 export function readReplay(buffer, {
   profile = 'canonical', producer = 'local', expected = {}, diagnostic = false, blueprints, control,

@@ -6,8 +6,21 @@ import settings from '../../spec/reference/fixtures/T01/settings.json' with { ty
 
 const extras = ['ARMY_17', 'NEUTRAL_CIVILIAN']
 
+const orderScopes = Object.freeze({
+  'syrtis-orders': null,
+  'syrtis-launch': 'two-seat',
+  'syrtis-combat': 'two-seat',
+  'syrtis-stop': 'two-seat',
+  'syrtis-approach': 'one-seat',
+})
+export const orderProfiles = Object.freeze(Object.keys(orderScopes))
+
 export function isOrderProfile(producer) {
-  return producer === 'syrtis-orders' || isLaunchProfile(producer)
+  return orderProfiles.includes(producer)
+}
+
+export function acceptsScope(producer, scope) {
+  return isOrderProfile(producer) && (orderScopes[producer] === null || orderScopes[producer] === scope)
 }
 
 export function isSyrtisPeer(producer) {

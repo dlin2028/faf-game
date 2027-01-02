@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { measureCombat } from '../tools/neroxis-combat.mjs'
+import { measureApproach, measureCombat } from '../tools/neroxis-combat.mjs'
 
 const pair = {
   producer: 'syrtis-combat', order: null, end: 19,
@@ -52,4 +52,27 @@ test('T757 requires continuous typed samples from both seats and measured combat
   bad(lines.map(s => s.includes('url0001') ? s.replace('|80|0', '|100|0') : s))
   bad(lines.map(s => s.replace(/\|0\|1$/, '|75|0')))
   assert.throws(() => measureCombat({ ...pair, order: { source: 0 } }, lines))
+})
+
+test('T764 uses the one recorded Move as the observation boundary for both commanders', () => {
+  const exercise = { ...pair, producer: 'syrtis-approach', role: 'host', moves: pair.moves.slice(1) }
+  const lines = markers().map(s => s.replace('|530|', '|536|'))
+  const result = measureApproach(exercise, lines)
+  const [mover, defender] = result.tracks
+  assert.deepEqual([mover.first.tick, mover.closest.tick, mover.loss.tick, defender.hit.tick], [15, 15, 18, 16])
+  assert.equal(defender.move, null)
+  assert.equal(defender.first, null)
+  assert.deepEqual(defender.furthest, defender.start)
+  assert.deepEqual(result.nearest, { tick: 15, distance: 20 })
+  const displaced = lines.with(33, lines[33].replace('|536|', '|538|'))
+  assert.equal(measureApproach(exercise, displaced).tracks[1].furthest.tick, 17)
+  const guest = { ...exercise, role: 'guest', moves: pair.moves.slice(0, 1) }
+  const north = markers().map(s => s.replace('|516|', '|510|'))
+  assert.equal(measureApproach(guest, north).tracks[0].move, null)
+  assert.throws(() => measureApproach({ ...exercise, role: 'guest' }, lines))
+  assert.throws(() => measureApproach({ ...exercise, moves: pair.moves }, lines))
+  assert.throws(() => measureApproach(exercise, lines.slice(2)))
+  assert.throws(() => measureApproach(exercise, lines.map(s => s.includes('url0001') ? s.replace('|80|0', '|100|0') : s)))
+  assert.throws(() => measureApproach(exercise, lines.with(19, lines[19].replace('|536|', '|535|'))))
+  assert.throws(() => measureApproach(exercise, lines.map(s => s.replace('|536|', '|480|'))))
 })

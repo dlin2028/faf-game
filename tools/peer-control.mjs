@@ -38,6 +38,11 @@ export function compareSyrtisStop(host, guest, end, role) {
   return comparePair(host, guest, end, { role, scope: 'two-seat', producer: 'syrtis-stop' })
 }
 
+export function compareSyrtisApproach(host, guest, end, role) {
+  moveControl(end, role, 'one-seat')
+  return comparePair(host, guest, end, { role, scope: 'one-seat', producer: 'syrtis-approach' })
+}
+
 export function compareSyrtisLaunch(host, guest, end, role) {
   return compareLaunch(host, guest, end, role, 'syrtis-launch')
 }
