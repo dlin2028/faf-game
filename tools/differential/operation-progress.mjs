@@ -8,6 +8,7 @@ import { table } from './tables.mjs'
 const fixture = name => new URL('../../spec/reference/fixtures/' + name, import.meta.url)
 const rows = name => table(fixture(name + '.tsv'))
 const panels = [722,725,726,731,732,736,740,741,763,771,778,785,788].map(n => 'T' + n)
+const additions = ['T802']
 const pin = JSON.parse(readFileSync(fixture('T706/sim-132.json'))).pin
 const statuses = ['untested','blocked','matched','different']
 const key = t => t.panel + '/' + t.id
@@ -21,6 +22,7 @@ const stages = new Map(Object.entries({
   reclaim: ['work', 'activity'],
   repair: ['work'],
   capture: ['activity'],
+  intel: ['sight'],
   destruction: ['discarded'],
   'death-effects': ['branch', 'link']
 }))
@@ -47,9 +49,9 @@ function index(list, get) {
   return result
 }
 
-export function panelEvidence() {
+export function panelEvidence(current = false) {
   const accounts = []
-  for (const panel of panels) {
+  for (const panel of current ? panels.concat(additions) : panels) {
     const installed = index(rows(panel + '/readers'), t => t.id)
     const arms = rows(panel + '/arms')
     assert.equal(arms.length, installed.size)
@@ -65,10 +67,19 @@ export function panelEvidence() {
         assert.match(a[k], /^[0-9a-f]{64}$/)
         if (k in r) assert.equal(r[k], a[k])
       }
+      if (additions.includes(panel)) {
+        assert.match(a.eventsSHA256, /^[0-9a-f]{64}$/)
+        if (r.ordered === '1') assert.equal(a.eventsSHA256, r.eventsSHA256)
+        assert.equal(a.views, a.states)
+        assert(count(a.advances) >= count(a.cap))
+      }
+      let lastAdvance = 0
       const reports = a.beatAtAdvance.split(',').map(t => {
         const [beat, advance, extra] = t.split('@')
         assert.equal(extra, undefined)
-        assert(count(advance) >= count(beat))
+        assert(count(advance) >= count(beat) && +advance >= lastAdvance)
+        if (a.advances !== undefined) assert(+advance <= count(a.advances))
+        lastAdvance = +advance
         return +beat
       })
       assert.equal(reports.length, count(a.stored))
@@ -86,7 +97,17 @@ export function panelEvidence() {
 // Attachments have their own point inventory. Preserve the original
 // mechanic denominator even when a later protocol adds another order.
 export function operationProgress(arms = rows('T787/arms'), exercises = rows('T787/exercises')) {
-  const evidence = index(panelEvidence(), key)
+  return collect(panelEvidence(), arms, exercises)
+}
+
+export function currentProgress() {
+  const enrollments = rows('T787/arms').concat(additions.flatMap(p => rows(p + '/enrollment')))
+  const observations = rows('T787/exercises').concat(additions.flatMap(p => rows(p + '/exercises')))
+  return collect(panelEvidence(true), enrollments, observations)
+}
+
+function collect(accounts, arms, exercises) {
+  const evidence = index(accounts, key)
   const enrolled = index(arms, key)
   assert.equal(enrolled.size, evidence.size)
   const seen = new Map()
@@ -184,9 +205,12 @@ export function tabulate(list) {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const { operations, changes, totals, observations } = operationProgress()
-  const choice = process.argv[2] ?? 'summary'
-  assert(['summary','operations','changes'].includes(choice) && process.argv.length <= 3)
+  const args = process.argv.slice(2)
+  const current = args.at(-1) === '--current'
+  if (current) args.pop()
+  const choice = args[0] ?? 'summary'
+  assert(['summary','operations','changes'].includes(choice) && args.length <= 1)
+  const { operations, changes, totals, observations } = current ? currentProgress() : operationProgress()
   if (choice === 'summary') console.log(JSON.stringify({ids:operations.length,totals,changes:changes.length,observations}))
   else process.stdout.write(tabulate(choice === 'operations' ? operations : changes))
 }

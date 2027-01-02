@@ -134,7 +134,7 @@ export function activation(row,neutral=false) {
   } else if (job.kind==='preset') {
     if(job.probe&&neutral) activatePreset(job,events,add)
   } else if (job.kind==='vision') {
-    if(job.probe&&neutral) activateVision(events,add)
+    if(job.probe&&neutral) activateVision(events,add,job.id)
   } else if (job.kind==='shoreDeath') {
     if(!job.probe||neutral) activateShoreDeath(job,events,add)
   } else if (job.kind==='shoreTurn') {

@@ -218,7 +218,7 @@ const syrtisDiagnostics=[
   ['shoreTurn',/^turn-701$/],
   ['boardingContact',/^foot-717-(?:early|late)$/],
   ['shoreDeath',/^sink-(?:648-(?:early|late)(?:-9828)?|650-late-9823)$/],
-  ['vision',/^vision-655$/],
+  ['vision',/^vision-(?:655|802)$/],
   ['releaseBuild',/^releasebuild-(?:691-(?:early|late)|694-d[357]|699-d[13])$/],
   ['incoming',/^incoming-(?:(?:66[3458]-(?:xsl|uel)|670-(?:ual|url))0001-(?:early|late)|679-uel0301-laser|685-url0301-(?:laser|held)|672-(?:ual0001-laser|url0001-(?:laser|258|259)))$/],
   ['split',/^split-661-(?:open|beam|round)$/],

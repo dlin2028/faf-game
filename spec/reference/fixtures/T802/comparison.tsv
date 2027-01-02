@@ -1,0 +1,9 @@
+id	stream	reference	installed	differingBeats	first	field
+vision-802-a	state	13	13	0	-	-
+vision-802-a	checks	0	0	0	-	-
+vision-802-a	views	15	23	8	1516	presence
+vision-802-a	entries	42	58	8	1516	presence
+vision-802-p	state	13	13	0	-	-
+vision-802-p	checks	0	0	0	-	-
+vision-802-p	views	22	23	1	1523	presence
+vision-802-p	entries	56	58	1	1523	presence

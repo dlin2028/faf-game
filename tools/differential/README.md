@@ -206,6 +206,11 @@ installed and isolated controls.
 
 ## Land vision
 
+Use `--family structureVision` for the [40 unarmed land structures](../../spec/changes/2027-01-02-structure-vision.md).
+The targets are 6, 12 and 22 units from the observer. Carry both the
+ordinary arm and its probe through the same installed `run --logsync`.
+Count an exercise only when probing leaves live behavior unchanged.
+
 Generate `--family vision` for the [41 stationary land observers](../../spec/reference/fixtures/T655/README.md).
 Use the pinned Syrtis field for both arms. The ordinary and observed
 recordings must agree through the cap before assigning coverage. The
@@ -607,9 +612,9 @@ includes the individual stream hashes and observed overhead.
 
 ## Capturing a complete event log
 
-Add `--logsync` to a fresh `rerun` to record `/logsync` on every
-headless launch. This uses scfa-re's synchronous log writer. It works
-independently of `--grouped`. Keep the prior installation, content
+Add `--logsync` to `run` or `rerun` to record `/logsync` on every
+headless launch. This uses scfa-re's synchronous log writer. Only
+`rerun` accepts `--grouped`. Keep the prior installation, content
 pins, reader, commands, field, settings and recordings unchanged
 for the same comparison.
 

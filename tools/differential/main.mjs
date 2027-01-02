@@ -29,7 +29,8 @@ options.grouped={type:'boolean'}
 options.logsync={type:'boolean'}
 const { values, positionals } = parseArgs({ options, allowPositionals:true })
 const [mode,...dirs] = positionals
-if(values.grouped || values.logsync)assert.equal(mode,'rerun','use --grouped or --logsync with rerun')
+if(values.grouped)assert.equal(mode,'rerun','use --grouped with rerun')
+if(values.logsync)assert(mode==='run'||mode==='rerun','use --logsync with run or rerun')
 if (values.plan!==undefined) assert(['rerun','delta'].includes(mode),'use --plan with rerun or delta')
 const rosterPlan = mode==='plan' && ['injury','injuryGaps','fire','travel','water'].includes(values.family) && values.seed!==undefined
 if (values.only!==undefined || values.except!==undefined)
@@ -137,7 +138,7 @@ if (rosterPlan) {
   console.log('Quarantined T540 pair',JSON.stringify(data.summary))
 } else if (mode==='run') {
   const out = root('out')
-  const data = await runBatch({ ...settings(), out, bin:root('bin'), work:root('work'),
+  const data = await runBatch({ ...settings(), out, bin:root('bin'), work:root('work'), logsync:values.logsync,
     cases:loadCases(root('cases')),layer:layer() })
   writeReport(out,data)
   if (!values.layer) writeCoverage(out,data.trials)

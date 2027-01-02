@@ -5,7 +5,7 @@ import { incoming, incomingFamilies } from './incoming.mjs'
 import { split, splitCases } from './split.mjs'
 import { flare, tacticalCases } from './tactical.mjs'
 import { preset, presetCases, presetPilot, presetRest } from './preset.mjs'
-import { vision, visionCases } from './vision.mjs'
+import { vision, visionCases, structureVisionCases } from './vision.mjs'
 import { shoreDeath, shoreDeathCases, shoreSeedCases, shoreEarlySeedCases, shoreLateCases } from './shore-death.mjs'
 import { shoreTurn, shoreTurnCases } from './shore-turn.mjs'
 import { crossing, rearCases, shoreCases } from './rear.mjs'
@@ -141,6 +141,7 @@ families.presetPilot=presetPilot
 families.presetRest=presetRest
 generators.vision=vision
 families.vision=visionCases
+families.structureVision=structureVisionCases
 generators.shoreDeath=shoreDeath
 families.shoreDeath=shoreDeathCases
 families.shoreSeed=shoreSeedCases

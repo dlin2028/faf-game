@@ -2,32 +2,51 @@ import assert from 'node:assert/strict'
 import { table } from './tables.mjs'
 
 const source=name=>table(new URL('../../spec/reference/fixtures/T306/'+name+'.tsv',import.meta.url))
-const slots=[340,350,360], start=20, width=36, life=18, cap=1500
+const start=20, width=36, life=18, cap=1500
 const ids='dalk003 del0204 delk002 drl0204 drlk001 dslk004 ual0103 ual0104 ual0106 ual0111 ual0202 ual0303 ual0304 uel0103 uel0104 uel0106 uel0111 uel0201 uel0202 uel0205 uel0303 uel0304 uel0307 url0103 url0104 url0106 url0107 url0111 url0202 url0205 url0303 url0304 xal0305 xel0306 xrl0302 xsl0104 xsl0111 xsl0201 xsl0202 xsl0304 xsl0305'.split(' ')
 
-let cached
-export function visionActors(){
-  if(cached)return cached
+const structures={
+  10:'uab1102 uab1103 uab1106 uab5202 ueb1102 ueb1103 ueb1106 ueb5202 urb1102 urb1103 urb1106 urb5202 xsb1102 xsb1103 xsb1106 xsb5202',
+  14:'xeb0104 xeb0204 xrb0104 xrb0204 xrb0304',
+  20:'uab1202 uab1302 uab4202 uab4301 ueb1202 ueb1302 ueb4202 ueb4301 urb1202 urb1302 urb4202 urb4204 urb4205 urb4206 urb4207 xsb1202 xsb1302 xsb4202 xsb4301'
+}
+const radii=new Map(Object.entries(structures).flatMap(([radius,names])=>
+  names.split(' ').map(id=>[id,+radius])))
+const mobile={positions:[340,350,360],ids,select:r=>r.motion==='RULEUMT_Land'}
+const stationary={positions:[334,340,350],ids:[...radii.keys()].sort(),
+  select:r=>r.motion==='RULEUMT_None'&&r.categories.split(',').includes('STRUCTURE')&&
+    r.factory==='0'&&r.weaponCount==='0'}
+
+const pair=n=>[false,true].map(probe=>({
+  id:'vision-'+n+'-'+(probe?'p':'a'),kind:'vision',field:'syrtis',probe
+}))
+export const visionCases=pair(655)
+export const structureVisionCases=pair(802)
+
+const panels=new Map([...visionCases.map(job=>[job.id,mobile]),...structureVisionCases.map(job=>[job.id,stationary])])
+const cached=new Map()
+export function visionActors(caseId='vision-655-a'){
+  const panel=panels.get(caseId)
+  assert(panel,'Unknown sight test')
+  if(cached.has(panel))return cached.get(panel)
   const list=source('capabilities').filter(r=>r.variant==='base'&&r.layer==='Land'&&
-    r.motion==='RULEUMT_Land'&&r.intel==='VisionRadius,WaterVisionRadius')
-    .map(r=>r.id).sort()
-  assert.deepEqual(list,ids)
-  const elements=source('behaviors').filter(r=>r.group==='intel'&&ids.includes(r.id))
-  assert.equal(elements.length,ids.length)
+    panel.select(r)&&r.intel==='VisionRadius,WaterVisionRadius').map(r=>r.id).sort()
+  assert.deepEqual(list,panel.ids)
+  const elements=source('behaviors').filter(r=>r.group==='intel'&&list.includes(r.id))
+  assert.equal(elements.length,list.length)
+  const inputs=new Map(elements.map(r=>[r.id,r.measuredFields]))
+  assert.equal(inputs.size,list.length)
   const actors=list.map((id,i)=>{
-    const input=elements.find(r=>r.id===id).measuredFields
-    const radius=Number(input.match(/(?:^|,)VisionRadius=(\d+)(?:,|$)/)[1])
+    const radius=Number(inputs.get(id).match(/(?:^|,)VisionRadius=(\d+)(?:,|$)/)[1])
+    if(panel===stationary)assert.equal(radius,radii.get(id),id)
     const tick=start+width*i
     return Object.freeze({id,radius,tick,removed:tick+life})
   })
-  assert.deepEqual([18,20,22,24,26].map(v=>actors.filter(t=>t.radius===v).length),[11,12,4,2,12])
-  cached=Object.freeze(actors)
-  return cached
+  if(panel===mobile)assert.deepEqual([18,20,22,24,26].map(v=>actors.filter(t=>t.radius===v).length),[11,12,4,2,12])
+  assert(start+width*actors.length<cap)
+  cached.set(panel,Object.freeze(actors))
+  return actors
 }
-
-export const visionCases=[false,true].map(probe=>({
-  id:'vision-655-'+(probe?'p':'a'),kind:'vision',field:'syrtis',probe
-}))
 
 const readVision=`
     local function sample(actor,id)
@@ -50,8 +69,9 @@ const readVision=`
     end`
 
 export function vision(options){
-  assert.deepEqual(options,visionCases.find(r=>r.id===options.id))
-  const actors=visionActors()
+  assert.deepEqual(options,[...visionCases,...structureVisionCases].find(r=>r.id===options.id))
+  const actors=visionActors(options.id)
+  const {positions}=panels.get(options.id)
   const script=`local setup=import('/lua/sim/ScenarioUtilities.lua')
 local framework=import('/lua/ScenarioFramework.lua')
 function OnPopulate()
@@ -70,7 +90,7 @@ local function run()
     WaitTicks(5)
     local names={${actors.map(a=>"'"+a.id+"'").join(',')}}
     local targets={}
-    local locations={340,350,360}
+    local locations={${positions.join(',')}}
     for i=1,3 do
         local target=CreateUnit('uel0103',2,locations[i],36.9453125,342,0,0,0,1,'Land')
         target:SetFireState('1')
@@ -83,7 +103,7 @@ local function run()
     local nextAt=20
     while GetGameTick()<1499 do
         local tick=GetGameTick()
-        if n<=41 and tick==nextAt then
+        if n<=${actors.length} and tick==nextAt then
             actor=CreateUnit(names[n],1,328,36.953125,342,0,0,0,1,'Land')
             actor:SetFireState('1')
             id=actor:GetEntityId()
@@ -122,7 +142,8 @@ export const visionProbes=['observer','sight']
 export function inspectVision(job,rows){
   const {id,kind,probe,field}=job
   assert.equal(vision({id,kind,probe,field}).plan.cap,job.cap)
-  const actors=visionActors()
+  const actors=visionActors(id)
+  const slots=panels.get(id).positions
   const targets=[], owners=new Map(), trace=new Map(),windows=[]
   const context=new Map()
   let at=0
@@ -226,9 +247,11 @@ export function inspectVision(job,rows){
   }}
 }
 
-export function activateVision(events,add){
+export function activateVision(events,add,caseId){
+  const [near,middle,far]=panels.get(caseId).positions.map(x=>x-328)
+  const scope='stationary army-one sight and clearance at '+near+', '+middle+' and '+far
   for(const w of events.vision.windows){
     const counts=w.exercised?{rows:w.rows,different:w.different,first:w.first}:null
-    add(w.id,'intel','sight','stationary army-one sight and clearance at 12, 22 and 32',counts)
+    add(w.id,'intel','sight',scope,counts)
   }
 }
