@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
-import { freshDirectory } from '../files.mjs'
+import { checkedFile, fileMatches, freshDirectory, sha256 } from '../files.mjs'
 import { runBatch, runSeries, verifyBatchTools } from './candidate.mjs'
 import { loadCases } from './plan.mjs'
 import { generate } from './cases.mjs'
@@ -83,7 +83,16 @@ function checked(batch,root,pin) {
   assert.deepEqual(new Set(verified.cases),new Set(batch.ids),batch.name+' cases')
   const data=readBatch(root,batch.work)
   const byId=new Map(batch.options.map(o=>[o.id,generate(o).job]))
-  for(const {record} of data)assert.deepEqual(record.job,byId.get(record.job.id),record.job.id)
+  for(const {record,ref} of data){
+    const {job}=record
+    assert.deepEqual(job,byId.get(job.id),job.id)
+    const bytes=readFileSync(checkedFile(ref,'manifest.json'))
+    assert.equal(sha256(bytes),record.manifest,job.id+' reference manifest')
+    const source=JSON.parse(bytes)
+    assert.deepEqual([source.id,source.digest,source.variant,source.cap,source.replaySHA256],
+      [job.id,job.digest,job.field,job.cap,record.replay],job.id+' reference identity')
+    fileMatches(checkedFile(batch.work,source.replay),{bytes:source.replayBytes,sha256:record.replay})
+  }
   return {verified,data}
 }
 
