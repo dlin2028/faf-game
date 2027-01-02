@@ -15,6 +15,7 @@ import { activateCreationEffects } from './creation-effects.mjs'
 import { activateOrbital } from './orbital.mjs'
 import { activatePatrol } from './patrol-observations.mjs'
 import { activateYardService } from './yard-service-observations.mjs'
+import { activateYardHelpers } from './yard-helper-observations.mjs'
 import { activateAfloat } from './afloat.mjs'
 import { activateUndersea } from './inspect-undersea.mjs'
 import { activateEntry } from './inspect-entry.mjs'
@@ -149,6 +150,8 @@ export function activation(row,neutral=false) {
     if(!job.probe||neutral) activatePatrol(job,events,add)
   } else if (job.kind==='yardService') {
     if(!job.probe||neutral) activateYardService(job,events,add)
+  } else if (job.kind==='yardHelpers') {
+    if(job.probe&&neutral)activateYardHelpers(events,add)
   } else if (job.kind==='afloat') {
     if(!job.probe||neutral) activateAfloat(job,events,add)
   } else if (job.kind==='undersea') {
@@ -424,7 +427,7 @@ export function report(batch) {
       if (clean.job.kind==='shoreTurn') {
         pair.sameLiveBehavior &&= clean.decals.digest===probe.decals.digest
       }
-      if (((probe.job.kind==='industry'&&['yard','syrtis'].includes(probe.job.field))||probe.job.entry||probe.job.strike||probe.job.cloak||probe.job.precision||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire','waterEntry','undersea','afloat','orbital','patrol','yardService','creationEffects','storm','rear','shoreTurn','shoreDeath','dart','launcherBands','vision','preset','flare','split','incoming','releaseBuild'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
+      if (((probe.job.kind==='industry'&&['yard','syrtis'].includes(probe.job.field))||probe.job.entry||probe.job.strike||probe.job.cloak||probe.job.precision||probe.job.amounts||['wreck','defense','generation','strategic','sockets','personal','economy','plant','mobileBuilders','landEffects','riderDamage','structureHits','mobileDamage','structureDamage','boardingContact','ferry','charge','structure','plume','rearTurret','unfoldFire','waterEntry','undersea','afloat','orbital','patrol','yardService','yardHelpers','creationEffects','storm','rear','shoreTurn','shoreDeath','dart','launcherBands','vision','preset','flare','split','incoming','releaseBuild'].includes(probe.job.kind)) && pair.sameLiveBehavior) probe.exercises=activation(probe,true)
       if (probe.job.kind==='deathTarget'&&pair.sameLiveBehavior&&loadedDeathTarget(clean))
         probe.exercises=activation(probe,true)
       pair.confirmedDivergence = pair.sameLiveBehavior && !clean.live && !probe.live

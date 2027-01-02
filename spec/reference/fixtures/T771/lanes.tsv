@@ -1,0 +1,9 @@
+id	serial	entity	unit	owner	first	last	nativeFirst	nativeLast	nativeTicks	repairStart	repairLast	productive	ticks	stop	resume	complete	reclaimFirst	reclaimLast	reclaimTicks	reclaimZero	targetHpDown	removed	confirmed
+helpers-771-a	1	6	uea0003	1	7	238	6	240	235	86	125	86	33	100	107	126	183	190	8	8	183	191	0
+helpers-771-a	3	8	ura0001o	3	85	159	84	158	75	94	144	94	39	103	115	145	-	-	0	0	-	-	0
+helpers-771-a	4	9	ura0002o	3	85	161	84	160	77	94	144	94	41	103	113	145	-	-	0	0	-	-	0
+helpers-771-a	5	10	ura0003o	3	85	177	84	176	93	94	144	94	41	103	113	145	-	-	0	0	-	-	0
+helpers-771-p	1	6	uea0003	1	7	238	6	240	235	86	125	86	33	100	107	126	183	190	8	8	183	191	1
+helpers-771-p	3	8	ura0001o	3	85	159	84	158	75	94	144	94	39	103	115	145	-	-	0	0	-	-	0
+helpers-771-p	4	9	ura0002o	3	85	161	84	160	77	94	144	94	41	103	113	145	-	-	0	0	-	-	0
+helpers-771-p	5	10	ura0003o	3	85	177	84	176	93	94	144	94	41	103	113	145	-	-	0	0	-	-	0

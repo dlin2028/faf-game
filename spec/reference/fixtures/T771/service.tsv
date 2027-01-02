@@ -1,0 +1,10 @@
+helper	id	mechanic	T706	state	tick	rows
+6	uea0003	repair	matched	matched	126	935
+6	uea0003	interruption	matched	matched	107	935
+6	uea0003	reclaim	untested	matched	191	934
+8	ura0001o	repair	untested	matched	145	621
+8	ura0001o	interruption	untested	matched	115	621
+9	ura0002o	repair	untested	matched	145	625
+9	ura0002o	interruption	untested	matched	113	625
+10	ura0003o	repair	untested	matched	145	657
+10	ura0003o	interruption	untested	matched	113	657

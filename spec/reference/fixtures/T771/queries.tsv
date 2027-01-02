@@ -1,0 +1,8 @@
+id	row	tick	entity	unit	draws	type	selector	xyz
+helpers-771-p	96	6	1	uel0301_engineer	0	string	AttachSpecial01	42cc87e2 421a45d3 4349ae45
+helpers-771-p	99	6	2	ueb1201	2	nil	-	42bc0000 4213b800 434a0000
+helpers-771-p	102	6	4	ueb1201	4	nil	-	42fc0000 4213b800 43200000
+helpers-771-p	105	6	5	ueb1101	6	nil	-	42d40000 4213a800 434a0000
+helpers-771-p	11920	181	5	ueb1101	135	nil	-	42d40000 4213a800 434a0000
+helpers-771-p	12044	183	5	ueb1101	135	nil	-	42d40000 4213a800 434a0000
+helpers-771-p	12468	191	5	ueb1101	141	nil	-	42d40000 4213a800 434a0000

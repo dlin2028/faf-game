@@ -1,0 +1,9 @@
+id	stream	reference	candidate	different	first	field
+helpers-771-a	state	15	15	0	-	-
+helpers-771-a	checks	1	1	0	-	-
+helpers-771-a	views	16	22	6	257	presence
+helpers-771-a	entries	302	410	6	257	presence
+helpers-771-p	state	12	12	0	-	-
+helpers-771-p	checks	1	1	0	-	-
+helpers-771-p	views	20	22	2	261	presence
+helpers-771-p	entries	371	407	2	261	presence
