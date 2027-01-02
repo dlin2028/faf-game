@@ -10,6 +10,7 @@ import { checkedFile, fileMatches, freshDirectory, hashFile } from './files.mjs'
 import { fingerprints, launch, stage } from './headless-match.mjs'
 import { syrtis120Pins, syrtis124Pins, syrtis129Pins, syrtis132Pins } from './neroxis-field.mjs'
 import { verify120, verify124, verify129, verify132 } from './neroxis-library.mjs'
+import { reportWindow } from './neroxis-timing.mjs'
 import { rosterPlan } from './neroxis-rosters.mjs'
 import { notices } from './trial.mjs'
 import { readReplayResults } from './replay/outcomes.mjs'
@@ -52,6 +53,45 @@ const required = {
   'sync.bin':'syncSHA256','blueprint.txt':'registrySHA256'
 }
 
+function completeRepeats() {
+  const servers = table(fixture('T756','servers.tsv'))
+  const repeats = JSON.parse(readFileSync(fixture('T634','writers.json')))
+  assert.deepEqual(repeats.map(r=>[r.variant,r.suite]),[['teams',537],['six',539]])
+  assert.deepEqual(servers.map(s=>s.name),repeats.map(r=>r.variant))
+  return repeats.map((r,i)=>{
+    const name = r.variant
+    const liveSuite = 'T'+r.suite
+    const prior = JSON.parse(readFileSync(fixture(liveSuite,name+'.json')))
+    const baseline = prior.player
+    const reader = prior.readers.playerOnRef
+    const s = servers[i]
+    assert.deepEqual([s.replay,+s.status,s.ended,s.stoppedBy,+s.end,+s.states,+s.checks],
+      [r.replay.sha256,0,'true','-',r.end,r.states,r.checks])
+    assert.deepEqual([prior.field,baseline.seed,baseline.matchSHA256,baseline.end,baseline.players],
+      [r.field,r.seed,r.matchSHA256,r.end,r.players])
+    assert.deepEqual(r.header,{bytes:baseline.rawHeaderBytes,sha256:baseline.rawHeaderSHA256})
+    assert.equal(r.commands.bytes+r.header.bytes,r.replay.bytes)
+    assert.notEqual(r.replay.sha256,baseline.replay.sha256)
+    assert.equal(r.reader,reader.exeSHA256)
+    assert.deepEqual(r.timings,reader.sync.players)
+    assert.deepEqual(r.faults.reader,reader.faults)
+    for (const [path,identity] of Object.entries(r.trace)) assert.equal(identity.sha256,reader[required[path]])
+    assert(r.timing.complete && r.timing.stored===r.checks)
+    assert.equal(r.extraAdvances,r.advances-r.states)
+    const writer = {
+      status:+s.status,ended:s.ended==='true',stoppedBy:s.stoppedBy==='-'?'':s.stoppedBy,
+      options:baseline.options,source:baseline.source,armies:baseline.armies,fixes:baseline.fixes,
+      players:r.players,replay:r.replay,seed:r.seed,matchSHA256:r.matchSHA256,
+      rawHeaderBytes:r.header.bytes,rawHeaderSHA256:r.header.sha256,rawCommandRegionSHA256:r.commands.sha256,
+      advances:r.advances,advancesBeyondEnd:r.advances-r.end,end:r.end,serverStates:r.states,
+      serverChecks:r.checks,stored:r.timing.stored
+    }
+    const expected = { ...reader, recording:r.replay.sha256 }
+    return { suite:'T634',liveSuite,name,source:'player',field:r.field,writer,expected,timing:r.timing }
+  })
+}
+receipts.push(...completeRepeats())
+
 export function writerReceipt(pin) {
   const hits = receipts.filter(({writer:{replay}})=>pin.sha256===replay.sha256 && pin.bytes===replay.bytes)
   assert.equal(hits.length,1,'Expected one unchanged admitted recording')
@@ -73,7 +113,24 @@ export function verifyCommands({writer,field,expected},recording) {
   assert.equal(recording.advances-writer.end,writer.advancesBeyondEnd)
 }
 
-export function verifySmallInputs({suite,name,source,writer},installed,header,reports) {
+function checkRepeat({name,liveSuite,writer,timing},reports) {
+  const rows = table(fixture('T634',name+'.tsv'))
+  assert.equal(reports.length,rows.length)
+  const checks = table(fixture(liveSuite,name+'-live.tsv')).filter(r=>+r.beat%50===0)
+    .map(r=>({beat:+r.beat,digest:r.reference_check}))
+  const window = reportWindow({end:writer.end,advances:writer.advances,
+    header:writer.rawHeaderBytes,bytes:writer.replay.bytes,checks,reports})
+  assert.deepEqual(window,timing)
+  for (const [i,r] of reports.entries()) {
+    const row = rows[i]
+    assert.deepEqual([r.source,r.beat,r.digest,r.offset,r.priorAdvances,writer.advances-r.priorAdvances],
+      [+row.source,+row.beat,row.digest,+row.offset,+row.priorAdvances,+row.subsequentAdvances],
+      'Repeat report at '+r.beat)
+  }
+}
+
+export function verifySmallInputs(match,installed,header,reports) {
+  const {suite,name,source,writer} = match
   assert.equal(rosterPlan(installed,name).request.matchSha256,writer.matchSHA256)
   assert.deepEqual({...header.scenario.Options},writer.options)
   assert.equal(header.scenario.Options.ScfaSimFixes,writer.fixes)
@@ -82,6 +139,7 @@ export function verifySmallInputs({suite,name,source,writer},installed,header,re
   assert.deepEqual(header.armies.map(({id,setup:a,sources})=>
     [id,a.ArmyName,a.PlayerName,a.Team,a.Faction,a.StartSpot,a.Civilian,a.AIPersonality,sources]),
     writer.armies.map(a=>[a.id,a.name,a.player,a.team,a.faction,a.start,a.civilian,a.personality,a.sources]))
+  if (suite==='T634') return checkRepeat(match,reports)
   const rows = table(fixture(suite,name+'-reports.tsv'))
   assert.equal(rows.length,Math.floor(writer.end/50)+1)
   assert.equal(reports.length,rows.length)
@@ -93,8 +151,8 @@ export function verifySmallInputs({suite,name,source,writer},installed,header,re
   }
 }
 
-export function verifySmallStates({suite,name,writer,expected},states,checks) {
-  const live = table(fixture(suite,name+'-live.tsv'))
+export function verifySmallStates({suite,liveSuite=suite,name,writer,expected},states,checks) {
+  const live = table(fixture(liveSuite,name+'-live.tsv'))
   assert.equal(live.length,writer.end+1)
   assert.equal(expected.shutdown.length,2)
   const actual = states.trimEnd().split(/\r?\n/)

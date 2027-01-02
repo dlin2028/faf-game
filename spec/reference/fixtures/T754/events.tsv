@@ -1,0 +1,13 @@
+id	line	observer	event	army	result	beat
+m51	127	North	GameResult	1	defeat -10	-
+m51	128	South	GameResult	1	defeat -10	-
+m51	130	North	GameResult	2	victory 10	-
+m51	131	South	GameResult	2	victory 10	-
+m51	133	North	GameEnded	-	-	-
+m51	135	South	GameEnded	-	-	-
+m52	127	North	GameResult	2	defeat -10	-
+m52	128	South	GameResult	2	defeat -10	-
+m52	130	North	GameResult	1	victory 10	-
+m52	131	South	GameResult	1	victory 10	-
+m52	133	North	GameEnded	-	-	-
+m52	135	South	GameEnded	-	-	-
