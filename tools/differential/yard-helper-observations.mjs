@@ -20,12 +20,13 @@ export const helperFields={
 }
 const bots=['ura0001o','ura0002o','ura0003o']
 const childIds=['uea0003',...bots]
-const named={Arm_Right_Build:23,Build:40,Muzzle_01:1,Exhaust01:7}
+const named={Arm_Right_Build:23,Build:40,Muzzle_01:1,Exhaust01:7,Left_Arm_Muzzle:25}
 const routes={
   uel0301_engineer:[[0,3,7,14,16,23],[0,3,19]],url0301_combat:[[0,3,12,18,26,28,40]],
-  ueb1201:[[0]],ueb1101:[[0,1,7],[0,2,3],[0,2,6]]
+  uel0001:[[0,1,5,20],[0,1,5,10,15,25],[0,1,6,21]],
+  ueb1201:[[0]],ueb1101:[[0,1,7],[0,2,3],[0,2,4],[0,2,5],[0,2,6]]
 }
-function path(unit,slot){
+export function path(unit,slot){
   const route=(routes[unit]??[[0,1]]).find(a=>a.includes(slot))
   return route?.slice(0,route.indexOf(slot)+1)
 }
@@ -34,11 +35,9 @@ const flags=(...args)=>args.forEach(x=>assert(x==='true'||x==='false'))
 const counts=()=>({rows:0,different:0,first:null})
 const sample=(a,t)=>{a.first??=t;a.last=t;a.ticks++}
 
-export function inspectYardHelpers(job,rows,right,difference){
-  const {id,kind,field,probe}=job
-  const expected=yardHelpers({id,kind,field,probe})
-  assert.deepEqual(job,{...expected.plan,digest:sha256(expected.script)})
-  const owners=new Map(),lives=new Map(),orders=[],sites=[],actors=[],callbacks=[],effects=[],queries=[]
+export function helperReader(job,rows,right,difference,fields){
+  const {probe}=job
+  const owners=new Map(),callbacks=[],effects=[],queries=[]
   let i=0,draws=0
   const stage=()=>rows[i]?.marker.split('|',1)[0]
   function read(t,name,...values){
@@ -46,7 +45,7 @@ export function inspectYardHelpers(job,rows,right,difference){
     assert(row&&+row.tick===t,name+' at '+t)
     const [key,...args]=row.marker.split('|')
     assert.equal(key,name)
-    assert.equal(args.length,helperFields[name].split(' ').filter(Boolean).length,name)
+    assert.equal(args.length,fields[name].split(' ').filter(Boolean).length,name)
     for(const [j,value] of values.entries())assert.equal(args[j],String(value),name+' at '+t)
     return args.slice(values.length)
   }
@@ -77,7 +76,8 @@ export function inspectYardHelpers(job,rows,right,difference){
         queries.push({...call,type:parts[0],selector:parts[1],xyz:parts.slice(2).map(Number)})
       }else{
         const [method,type,selector,target,anchor,...xyz]=parts
-        const slot=type==='number'?+selector:named[selector]
+        const slot=type==='number'?+selector:call.unit==='uel0001'&&selector==='AttachSpecial01'?21:
+          call.unit==='uel0001'&&selector==='UEL0001'?0:named[selector]
         const unknown=xyz.every(v=>v==='-')
         if(slot<0)assert(unknown)
         if(!unknown)xyz.forEach(number)
@@ -94,6 +94,18 @@ export function inspectYardHelpers(job,rows,right,difference){
     for(const v of [...clock,...take(t,'move',e)])if(v!=='-'&&v!=='error')number(v)
     for(const n of slots)take(t,'point',e,n).forEach(number)
   }
+  return {owners,take,pose,stage,assess,cursor:()=>i,summary:()=>({draws,effects,queries,callbacks}),end:()=>{
+    take(job.cap-1,'end')
+    assert.equal(i,rows.length)
+  }}
+}
+
+export function inspectYardHelpers(job,rows,right,difference){
+  const {id,kind,field,probe}=job
+  const expected=yardHelpers({id,kind,field,probe})
+  assert.deepEqual(job,{...expected.plan,digest:sha256(expected.script)})
+  const lives=new Map(),orders=[],sites=[],actors=[]
+  const {owners,take,pose,stage,assess,end,summary}=helperReader(job,rows,right,difference,helperFields)
   function work(t,e){
     const [focus,reclaim,fix,clear,value,depth,head]=take(t,'work',e)
     for(const v of [focus,reclaim,value,depth,head])number(v)
@@ -219,8 +231,8 @@ export function inspectYardHelpers(job,rows,right,difference){
     for(let n=1;n<=+total;n++)link(t,actors[1].entity,'bot',n)
     take(t,'bank').forEach(number)
   }
-  take(job.cap-1,'end')
-  assert.equal(i,rows.length)
+  end()
+  const {draws,effects,queries,callbacks}=summary()
   const issued=(t,n)=>orders.some(o=>o.t===t&&o.lane===n&&o.status==='issue')
   const reclaim=sites[2]
   const callback=callbacks.find(c=>c.entity===reclaim.entity&&c.method==='OnReclaimed')

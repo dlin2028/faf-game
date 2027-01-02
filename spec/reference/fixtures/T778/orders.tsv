@@ -1,0 +1,5 @@
+t	lane	action	subject	serial	target	count	attached	depth	queue	eligible	status
+180	1	Reclaim	1	1	2	1	false	0	-	-	issue
+240	1	Capture	5	7	1048577	1	true	1	29	true	issue
+460	2	Reclaim	3	4	4	1	false	0	-	-	issue
+560	2	Capture	2	10	1048578	1	false	1	29	true	issue

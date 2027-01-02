@@ -1,0 +1,5 @@
+child	serial	id	mechanic	prior	state	tick	rows
+5	7	uea0003	reclaim	T771	matched	192	7349
+5	7	uea0003	capture	untested	matched	258	7349
+2	10	uea0001	reclaim	untested	matched	522	6444
+2	10	uea0001	capture	untested	matched	686	6444

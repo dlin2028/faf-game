@@ -15,6 +15,7 @@ import { orbitalFields,orbitalProbes } from './orbital.mjs'
 import { patrolFields,patrolProbes } from './patrol-observations.mjs'
 import { yardFields,yardProbes } from './yard-service-observations.mjs'
 import { helperFields,helperProbes } from './yard-helper-observations.mjs'
+import { podOrderFields } from './pod-order-observations.mjs'
 import { afloatFields,afloatProbes } from './afloat.mjs'
 import { underseaFields,underseaProbes } from './undersea.mjs'
 import { entryFields,entryProbes } from './water-entry.mjs'
@@ -115,6 +116,7 @@ fields.orbital=orbitalFields
 fields.patrol=patrolFields
 fields.yardService=yardFields
 fields.yardHelpers=helperFields
+fields.podOrders=podOrderFields
 fields.creationEffects=effectsFields
 fields.launcherBands=launcherFields
 fields.dart=dartFields
@@ -156,6 +158,7 @@ const probes = {
   patrol:patrolProbes,
   yardService:yardProbes,
   yardHelpers:helperProbes,
+  podOrders:helperProbes,
   creationEffects:effectsProbes,
   launcherBands:launcherProbes,
   dart:dartProbes,

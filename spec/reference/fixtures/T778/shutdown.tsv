@@ -1,0 +1,9 @@
+id	stream	reference	candidate	different	first	field
+pods-778-a	state	13	13	0	-	-
+pods-778-a	checks	0	0	0	-	-
+pods-778-a	views	14	23	9	735	presence
+pods-778-a	entries	264	426	9	735	presence
+pods-778-p	state	13	13	0	-	-
+pods-778-p	checks	0	0	0	-	-
+pods-778-p	views	14	21	7	735	presence
+pods-778-p	entries	264	390	7	735	presence

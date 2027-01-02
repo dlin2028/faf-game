@@ -1,0 +1,5 @@
+id	lane	pod	owner	friendly	enemy	equipped	first	firstAttach	subject	serial	reclaim	ownerStart	childStart	childLast	reclaimSamples	zeroProgress	firstDecrease	reclaimed	removed	other	otherTarget	capture	queueBefore	attachedAtIssue	queued	callback	firstCapturing	lastCapturing	progress	captureTicks	captured	transfer	finalEntity	finalSerial	finalHP	returned	confirmed
+pods-778-a	1	uea0003	1	2	1048577	-	7	32	5	7	180	181	183	191	9	9	183	-	192	195	804257974	240	29	true	240	-	241	257	242	17	-	258	7	9	600	293	0
+pods-778-a	2	uea0001	3	4	1048578	418	418	441	2	10	460	461	463	494	32	32	463	-	522	531	804257974	560	29	false	560	-	561	685	562	125	-	686	4	12	600	713	0
+pods-778-p	1	uea0003	1	2	1048577	-	7	32	5	7	180	181	183	191	9	9	183	192	192	195	804257974	240	29	true	240	241	241	257	242	17	258	258	7	9	600	293	1
+pods-778-p	2	uea0001	3	4	1048578	418	418	441	2	10	460	461	463	494	32	32	463	522	522	531	804257974	560	29	false	560	561	561	685	562	125	686	686	4	12	600	713	1

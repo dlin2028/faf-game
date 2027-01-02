@@ -1,0 +1,5 @@
+src	stream	ordinary	probe	common	first
+cases	state	13	13	13	-
+cases	checks	0	0	0	-
+cases	entries	264	264	264	-
+cases	views	14	14	14	-

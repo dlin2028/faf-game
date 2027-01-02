@@ -177,6 +177,7 @@ export const yardPins={
 }
 
 export function yardKind(id){
+  if(/^pods-778-[ap]$/.test(id))return 'podOrders'
   if(/^helpers-771-[ap]$/.test(id))return 'yardHelpers'
   if(/^service-763-(?:[ap]|complete-a|complete-fx-p)$/.test(id))return 'yardService'
   if(/^patrol-740-(?:move|patrol|reclaim)-[ap]$/.test(id))return 'patrol'

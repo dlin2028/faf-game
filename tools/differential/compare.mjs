@@ -15,6 +15,7 @@ import { inspectOrbital } from './orbital.mjs'
 import { inspectPatrol } from './patrol-observations.mjs'
 import { inspectYardService } from './yard-service-observations.mjs'
 import { inspectYardHelpers } from './yard-helper-observations.mjs'
+import { inspectPodOrders } from './pod-order-observations.mjs'
 import { inspectAfloat } from './afloat.mjs'
 import { inspectUndersea } from './inspect-undersea.mjs'
 import { inspectEntry } from './inspect-entry.mjs'
@@ -435,6 +436,7 @@ export function compareEvents(job, left, right) {
   const patrol = job.kind==='patrol' ? inspectPatrol(job,left,right) : null
   const yardService = job.kind==='yardService' ? inspectYardService(job,left,right,difference) : null
   const yardHelpers = job.kind==='yardHelpers' ? inspectYardHelpers(job,left,right,difference) : null
+  const podOrders = job.kind==='podOrders' ? inspectPodOrders(job,left,right,difference) : null
   const afloat = job.kind==='afloat' ? inspectAfloat(job,left) : null
   const sea = job.kind==='undersea' ? inspectUndersea(job,left,right) : null
   const waterEntry = job.kind==='waterEntry' ? inspectEntry(job,left,right) : null
@@ -453,7 +455,7 @@ export function compareEvents(job, left, right) {
   const charge = job.kind==='charge' ? inspectCharge(job,left,right) : null
   const engineer = job.kind==='service'&&job.engineer ? inspectEngineers(job,left,right) : null
   const crash = job.kind==='crash' ? inspectCrash(job,left,right,difference) : null
-  const owners = yardHelpers?.owners ?? yardService?.owners ?? patrol?.owners ?? tactical?.owners ?? support?.owners ?? sight?.owners ?? bands?.owners ?? dart?.owners ?? sinking?.owners ?? opposed?.owners ?? storm?.owners ?? creationEffects?.owners ?? orbital?.owners ?? afloat?.owners ?? sea?.owners ?? waterEntry?.owners ?? structurePoints?.owners ?? mobileHits?.owners ?? rider?.owners ?? damage?.owners ?? boarding?.owners ?? land?.owners ?? mobile?.owners ?? defense?.owners ?? death?.owners ?? unfold?.owners ?? rearTurret?.owners ?? plume?.owners ?? structure?.owners ?? charge?.owners ?? plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? wreck?.owners ?? generation?.owners ?? strategic?.owners ?? sockets?.owners ?? personal?.owners ?? economy?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
+  const owners = podOrders?.owners ?? yardHelpers?.owners ?? yardService?.owners ?? patrol?.owners ?? tactical?.owners ?? support?.owners ?? sight?.owners ?? bands?.owners ?? dart?.owners ?? sinking?.owners ?? opposed?.owners ?? storm?.owners ?? creationEffects?.owners ?? orbital?.owners ?? afloat?.owners ?? sea?.owners ?? waterEntry?.owners ?? structurePoints?.owners ?? mobileHits?.owners ?? rider?.owners ?? damage?.owners ?? boarding?.owners ?? land?.owners ?? mobile?.owners ?? defense?.owners ?? death?.owners ?? unfold?.owners ?? rearTurret?.owners ?? plume?.owners ?? structure?.owners ?? charge?.owners ?? plant?.owners ?? ferry?.owners ?? aim?.owners ?? dive?.owners ?? pods?.owners ?? engineer?.owners ?? dock?.owners ?? crash?.owners ?? barrier?.owners ?? wreck?.owners ?? generation?.owners ?? strategic?.owners ?? sockets?.owners ?? personal?.owners ?? economy?.owners ?? industry?.owners ?? sonar?.owners ?? enhanced?.owners ?? crossings?.owners ?? firing?.owners ?? {walk:validateWalk,ride:validateRide,works:validateWorks,arms:validateArms,sink:validateSink,shield:validateShield,service:validateService,injury:validateInjury}[job.kind](job,left)
   const summary = { reference: left.length, candidate: right.length, different: 0, first: null, byStage: {}, points: {} }
   if (crash) Object.assign(summary,{crash:crash.summary,points:crash.points,alignedStages:crash.stages})
   if (dock) Object.assign(summary,{dock:dock.summary,points:dock.points,alignedStages:dock.stages})
@@ -477,6 +479,7 @@ export function compareEvents(job, left, right) {
   if (patrol) summary.patrol=patrol.summary
   if (yardService) summary.yardService=yardService.summary
   if (yardHelpers) summary.yardHelpers=yardHelpers.summary
+  if (podOrders) summary.podOrders=podOrders.summary
   if (afloat) summary.afloat=afloat.summary
   if (sea) summary.undersea=sea.summary
   if (waterEntry) summary.waterEntry=waterEntry.summary
@@ -493,7 +496,7 @@ export function compareEvents(job, left, right) {
   if (dive) summary.dive=dive.summary
   if(aim)summary.aim=aim.summary
   if(charge)summary.charge=charge.summary
-  const describe = yardHelpers?.describe ?? yardService?.describe ?? patrol?.describe ?? tactical?.describe ?? support?.describe ?? sight?.describe ?? bands?.describe ?? dart?.describe ?? sinking?.describe ?? opposed?.describe ?? storm?.describe ?? creationEffects?.describe ?? orbital?.describe ?? afloat?.describe ?? sea?.describe ?? waterEntry?.describe ?? structurePoints?.describe ?? mobileHits?.describe ?? rider?.describe ?? damage?.describe ?? boarding?.describe ?? land?.describe ?? mobile?.describe ?? defense?.describe ?? wreck?.describe ?? generation?.describe ?? strategic?.describe ?? sockets?.describe ?? personal?.describe ?? economy?.describe ?? death?.describe ?? unfold?.describe ?? rearTurret?.describe ?? plume?.describe ?? structure?.describe ?? charge?.describe ?? plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
+  const describe = podOrders?.describe ?? yardHelpers?.describe ?? yardService?.describe ?? patrol?.describe ?? tactical?.describe ?? support?.describe ?? sight?.describe ?? bands?.describe ?? dart?.describe ?? sinking?.describe ?? opposed?.describe ?? storm?.describe ?? creationEffects?.describe ?? orbital?.describe ?? afloat?.describe ?? sea?.describe ?? waterEntry?.describe ?? structurePoints?.describe ?? mobileHits?.describe ?? rider?.describe ?? damage?.describe ?? boarding?.describe ?? land?.describe ?? mobile?.describe ?? defense?.describe ?? wreck?.describe ?? generation?.describe ?? strategic?.describe ?? sockets?.describe ?? personal?.describe ?? economy?.describe ?? death?.describe ?? unfold?.describe ?? rearTurret?.describe ?? plume?.describe ?? structure?.describe ?? charge?.describe ?? plant?.describe ?? ferry?.describe ?? aim?.describe ?? dive?.describe ?? pods?.describe ?? dock?.describe ?? crash?.describe ?? firing?.describe ?? (fields[job.kind] && describeProbe(job,left))
   if (firing) Object.assign(summary,{fire:firing.fire,shots:firing.shots})
   if (firing&&job.ground&&job.probe)summary.ground=groundEvidence(job,firing,right)
   if (job.water) summary.water=waterFacts(job,left)
@@ -531,7 +534,7 @@ export function compareEvents(job, left, right) {
       ['launch','point'].includes(stage) ? [...owners.keys()][1] : key
     const stats = summary.byStage[stage] ??= { rows: 0, different: 0 }
     stats.rows++
-    const id = owners.get(entity)
+    const id = podOrders ? probe?.input?.unit : owners.get(entity)
     const point = !boarding && !dock && !crossings && !crash && !(mobile && probe?.missing) && (['watch','point'].includes(stage) || dart && stage==='slot' || land && stage==='socket' || creationEffects && stage==='frame' || storm && ['joint','segment'].includes(stage)) && id && slot!==undefined ?
       (summary.points[id + '/' + slot] ??= { rows: 0, different: 0, first: null }) : null
     const assessed=effects&&id ? fieldStats(effects,id,stage) : null

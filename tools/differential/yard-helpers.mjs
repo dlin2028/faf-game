@@ -32,7 +32,7 @@ capture('CreateEmitterAtBone')
 capture('AttachBeamEntityToEntity')
 `
 
-function scenario({probe,spawns,cap}){
+export function helperSetup(probe){
   return `${probe?early:''}local setup=import('/lua/sim/ScenarioUtilities.lua')
 local framework=import('/lua/ScenarioFramework.lua')
 function OnPopulate()
@@ -59,7 +59,11 @@ local function land(key,x,z)
 end
 local function live(u)
     return u and not u:BeenDestroyed() and not u.Dead
-end
+end`
+}
+
+function scenario({probe,spawns,cap}){
+  return `${helperSetup(probe)}
 local function work(u,id)
     local q=u:GetCommandQueue()
     mark('work',id,entity(u:GetFocusUnit()),entity(u.EntityBeingReclaimed),
@@ -85,7 +89,7 @@ local function order(t,i,u,v)
     if t==100 then IssueClearCommands({u})
     elseif t==180 then IssueReclaim({u},v)
     else IssueRepair({u},v) end
-end${probe?watch:''}
+end${probe?helperWatch(cap-1):''}
 local lifetimes={}
 local serial=0
 local function link(owner,u,kind,n)
@@ -159,7 +163,7 @@ end
 `
 }
 
-const watch=`
+export const helperWatch=(end,extra='')=>`
 local function arm(a)
     if not a then return '-','-' end
     local ok,h,p=pcall(function() return a:GetHeadingPitch() end)
@@ -201,7 +205,7 @@ local function bind(u)
     local original=u.GetPosition
     u.GetPosition=function(self,...)
         local pos=original(self,unpack(arg))
-        if GetGameTick()<239 and pos then
+        if GetGameTick()<${end} and pos then
             mark('query',id,type(arg[1]),arg[1] or '-',pos[1],pos[2],pos[3],draws)
         end
         return pos
@@ -210,16 +214,16 @@ local function bind(u)
         local fn=u[key]
         if not fn then return end
         u[key]=function(self,...)
-            if GetGameTick()<239 then mark('callback',id,key,watched[arg[1]] or -1,draws) end
+            if GetGameTick()<${end} then mark('callback',id,key,watched[arg[1]] or -1,draws) end
             return fn(self,unpack(arg))
         end
     end
     for _,name in ipairs({'OnStartBuild','OnStopBuild','CreateBuildEffects','StopBuildingEffects',
         'OnStartRepair','OnStopRepair','OnStartReclaim','OnStopReclaim','CreateReclaimEffects','OnReclaimed',
-        'OnTransportAttach','OnTransportDetach','OnDestroy'}) do hook(name) end
+        'OnTransportAttach','OnTransportDetach','OnDestroy'${extra}}) do hook(name) end
 end
 request=function(name,u,slot,peer,bone)
-    if GetGameTick()<239 and watched[u] and live(u) then
+    if GetGameTick()<${end} and watched[u] and live(u) then
         local x,y,z='-','-','-'
         if (type(slot)=='string' or type(slot)=='number' and slot>=0) and u:IsValidBone(slot) then
             x,y,z=u:GetPositionXYZ(slot)
@@ -233,7 +237,7 @@ local function randomObserver()
     local old=Random
     _G.Random=function(...)
         local value=old(unpack(arg))
-        if GetGameTick()<239 then
+        if GetGameTick()<${end} then
             draws=draws+1
             mark('random',draws,arg[1] or '-',arg[2] or '-',value)
         end
