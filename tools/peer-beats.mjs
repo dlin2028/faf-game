@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { createHash, hash } from 'node:crypto'
 import { lstatSync, readdirSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import { compareSyrtisLaunch } from './peer-control.mjs'
+import { compareSyrtisCombat, compareSyrtisLaunch } from './peer-control.mjs'
 import { readLocalFile } from './replay.mjs'
 
 const names = ['host', 'guest', 'host-reader', 'guest-reader']
@@ -104,10 +104,13 @@ export function recountBeats({ end, reports }, roots) {
 }
 
 if (import.meta.main) {
-  const [host, guest, beat, role, ...roots] = process.argv.slice(2)
+  const args = process.argv.slice(2)
+  const combat = args[0] === '--combat'
+  const [host, guest, beat, role, ...roots] = combat ? args.slice(1) : args
   assert(roots.length === 4 && /^[1-9]\d{0,4}$/.test(beat),
-    'Use node tools/peer-beats.mjs HOST GUEST END ROLE LIVE_HOST LIVE_GUEST HOST_READER GUEST_READER')
-  const pair = compareSyrtisLaunch(readLocalFile(host), readLocalFile(guest), Number(beat), role)
+    'Use node tools/peer-beats.mjs [--combat] HOST GUEST END ROLE LIVE_HOST LIVE_GUEST HOST_READER GUEST_READER')
+  const compare = combat ? compareSyrtisCombat : compareSyrtisLaunch
+  const pair = compare(readLocalFile(host), readLocalFile(guest), Number(beat), role)
   const result = recountBeats(pair, roots)
   console.log(JSON.stringify({ commandsSha256: pair.commandsSha256, ...result }))
   if (!result.ok) process.exitCode = 1

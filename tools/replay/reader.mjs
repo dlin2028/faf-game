@@ -4,6 +4,7 @@ import { isDeepStrictEqual as equal } from 'node:util'
 import { auditAccess, auditRegistry } from '../access.mjs'
 import { checkedFile, hashFile, requireFact } from '../files.mjs'
 import { inputList } from '../runtime.mjs'
+import { isLaunchProfile } from './header.mjs'
 import { isSyrtisPeer } from './syrtis.mjs'
 import { notices } from '../trial.mjs'
 import { nativeSummary, isNativeCounterLine, samples, coverage } from './comparison.mjs'
@@ -36,7 +37,7 @@ export function command({root,replay,role,output}, windows) {
 }
 
 export function checkMounts(game, root, local, producer) {
-  const origin = isSyrtisPeer(producer) && producer !== 'syrtis-launch' ? 'game version' : "the launch's record"
+  const origin = isSyrtisPeer(producer) && !isLaunchProfile(producer) ? 'game version' : "the launch's record"
   const lines = game.split(/\r?\n/)
   const packages = inputList().filter(file=>file.source==='faf').map(file=>file.path)
   const expected = [...packages,'content'].map(path=>

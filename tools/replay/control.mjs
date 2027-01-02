@@ -1,4 +1,4 @@
-import { faf3840Fixes } from './header.mjs'
+import { faf3840Fixes, isLaunchProfile } from './header.mjs'
 
 export function requireControl(ok, reason) {
   if (!ok) throw new Error(reason)
@@ -71,7 +71,18 @@ function verifyMoves({ role, scope }, moves, order) {
   }
 }
 
+function checkCombat(moves, end) {
+  requireControl(end < 6000, 'Combat reached the live watchdog')
+  requireControl(moves.length === 2 && moves[0].source !== moves[1].source, 'Expected one move per commander')
+  for (const { source, position: [x, , z], priorAdvances } of moves) {
+    requireControl(priorAdvances < end, 'Late commander move')
+    const site = source === 0 ? 516 : 530
+    requireControl(Math.hypot(x - site, z - 557) <= 3, 'Commander missed its assigned combat site')
+  }
+}
+
 export function checkCommands({ header, records, advances }, end, exercise) {
+  const combat = exercise?.producer === 'syrtis-combat'
   const moves = []
   requireControl(advances >= end && advances <= end + 98, 'End outside recorded interval')
   const pairs = new Map()
@@ -115,6 +126,7 @@ export function checkCommands({ header, records, advances }, end, exercise) {
         break
       case 22:
         if (checkCallback(record)) {
+          requireControl(!combat, 'Unexpected self-destruct in combat')
           requireControl(!order && priorAdvances < end, 'Repeated or late commander request')
           order = { source, priorAdvances }
         }
@@ -122,13 +134,14 @@ export function checkCommands({ header, records, advances }, end, exercise) {
       default: throw new Error('Unexpected control command')
     }
   }
-  requireControl(order && !next, 'Missing control order or unfinished turn')
+  requireControl((combat || order) && !next, 'Missing control order or unfinished turn')
   const reports = [...pairs.values()].sort((a, b) => a.beat - b.beat)
   requireControl(reports.length === 1 + Math.floor(end / 50) &&
     reports.every((r, i) => r.beat === 50 * i && !r.positions.includes(null)), 'Missing scheduled report')
   if (!exercise) return { order, reports }
-  verifyMoves(exercise, moves, order)
-  return { ...exercise, moves, order, reports }
+  if (combat) checkCombat(moves, end)
+  else verifyMoves(exercise, moves, order)
+  return { ...exercise, moves, order: order ?? null, reports }
 }
 
 export function moveControl(end, role, scope) {
@@ -138,10 +151,11 @@ export function moveControl(end, role, scope) {
   return { end, role, scope }
 }
 
-export function verifyOrderStream({ end, role, scope } = {}, header, records, advances, launch) {
+export function verifyOrderStream({ end, role, scope } = {}, header, records, advances, producer) {
+  const launch = isLaunchProfile(producer)
   const control = moveControl(end, role, scope)
   requireControl(!launch || scope === 'two-seat', 'Launch profile requires two issuing seats')
   checkRoster(header, true, launch)
-  checkCommands({ header, records, advances }, end, control)
+  checkCommands({ header, records, advances }, end, { ...control, producer })
   return control
 }

@@ -3,11 +3,11 @@ import { sha256 } from './replay/binary.mjs'
 import { compareHeaders } from './replay/compare.mjs'
 import { checkCommands, checkRoster, moveControl, requireControl } from './replay/control.mjs'
 
-function inspect(bytes, control) {
+function inspect(bytes, control, producer) {
   if (!(bytes instanceof Uint8Array)) throw new TypeError('Expected recording bytes')
   const input = Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength)
   const replay = readReplay(input, control
-    ? { producer: 'syrtis-launch', profile: 'advance-eof', control }
+    ? { producer, profile: 'advance-eof', control }
     : { producer: 'peer', profile: 'advance-eof', diagnostic: true })
   const { header, stream, issues, records, container, closure } = replay
   requireControl(container.encoding === 'raw' && closure.finalAdvance, 'Expected raw Advance-terminated recording')
@@ -34,14 +34,22 @@ export function compareSyrtisOrders(host, guest, end, role, scope) {
 }
 
 export function compareSyrtisLaunch(host, guest, end, role) {
+  return compareLaunch(host, guest, end, role, 'syrtis-launch')
+}
+
+export function compareSyrtisCombat(host, guest, end, role) {
+  return compareLaunch(host, guest, end, role, 'syrtis-combat')
+}
+
+function compareLaunch(host, guest, end, role, producer) {
   const control = moveControl(end, role, 'two-seat')
-  return comparePair(host, guest, end, { role, scope: control.scope, producer: 'syrtis-launch' }, control)
+  return comparePair(host, guest, end, { role, scope: control.scope, producer }, control)
 }
 
 function comparePair(host, guest, end, exercise, control) {
   requireControl(Number.isSafeInteger(end) && end > 0 && end <= 2147483647, 'Expected a positive reader end beat')
-  const a = inspect(host, control)
-  const b = inspect(guest, control)
+  const a = inspect(host, control, exercise?.producer)
+  const b = inspect(guest, control, exercise?.producer)
   const reorderedTables = compareHeaders(a.header, b.header, requireControl, 'peer')
   requireControl(a.commands.equals(b.commands), 'Command bytes differ')
   if (!control) checkRoster(a.header, exercise)

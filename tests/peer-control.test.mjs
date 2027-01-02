@@ -3,7 +3,7 @@ import test from 'node:test'
 import { zstdCompressSync } from 'node:zlib'
 import { readRecording, resolvePaths } from '../tools/replay/selection.mjs'
 import { fieldName } from '../tools/neroxis.mjs'
-import { comparePeerControl, compareSyrtisLaunch, compareSyrtisOrders } from '../tools/peer-control.mjs'
+import { comparePeerControl, compareSyrtisCombat, compareSyrtisLaunch, compareSyrtisOrders } from '../tools/peer-control.mjs'
 import { concat, z, int, float, frame, blob, callback } from './helpers/encode.mjs'
 
 function sample({ reverse, playback = false, syrtis = false, revision = '3840', key = 1, seed = 11, actor = 0, message = 'example',
@@ -296,4 +296,49 @@ test('T752 requires the explicit playback bounds and the ordinary drive checks',
   for (const args of [make(),make('435','host'),make('435','cpu','one-seat'),
     make('435','host','any'),make('435','host','one-seat').with(-1,'first'),
     make('435','host','one-seat').with(-2,'D:\\other')]) assert.throws(() => read(args))
+})
+
+const north = [2, 0, { x: 516, z: 557 }]
+const south = [1, 1, { x: 530, z: 557 }]
+const battle = (actor, moves = [north, south], extra = {}) => pair(actor, moves, {
+  actor: -1, playback: true, settings: { ScfaSimFixes: launchFixes }, ...extra,
+})
+
+test('T757 retains both native moves without a finishing command for each Player role', () => {
+  for (const actor of [0, 1]) {
+    const files = battle(actor)
+    const session = compareSyrtisCombat(...files)
+    assert.equal(session.producer, 'syrtis-combat')
+    assert.equal(session.role, files[3])
+    assert.equal(session.order, null)
+    assert.deepEqual(session.moves.map(m => [m.source, m.priorAdvances, ...m.position]),
+      [[1, 1, 530, 1, 557], [0, 2, 516, 1, 557]])
+    assert.deepEqual(session.reports.map(r => r.positions), [[0, 0], [50, 51]])
+    assert.throws(() => compareSyrtisLaunch(...files))
+    const control = { role: files[3], end: 59, scope: 'two-seat' }
+    for (const file of files.slice(0, 2)) {
+      const read = c => readRecording(file, 'syrtis-combat', c)
+      const { recording } = read(control)
+      assert.equal(recording.commands.sha256, session.commandsSha256)
+      assert.deepEqual(recording.control, control)
+      assert.throws(() => read({ ...control, scope: 'one-seat' }))
+      assert.throws(() => read({ ...control, end: 6000 }))
+      assert.throws(() => readRecording(file, 'syrtis-launch', control))
+    }
+    assert.throws(() => compareSyrtisCombat(...battle(actor, undefined, { actor })), /self-destruct/i)
+    assert.throws(() => compareSyrtisCombat(...battle(actor, undefined, { settings: {} })))
+  }
+})
+
+test('T757 checks the assigned sites, radius, authority, reports and ordering', () => {
+  const altered = (x, z, turn = 2) => [turn, 0, { x, z }]
+  const within = battle(0, [altered(513, 557), south])
+  assert.equal(compareSyrtisCombat(...within).moves.length, 2)
+  assert.throws(() => compareSyrtisCombat(...within.with(1, battle(0)[1])), /Command bytes/)
+  for (const moves of [
+    [north], [south, north, [3, 0, north[2]]], [[1, 1, north[2]], [2, 0, south[2]]],
+    [altered(513, 556.99), south], [altered(516, 557, 59), south],
+    [[2, 0, { ...north[2], entity: 1 }], south],
+  ]) assert.throws(() => compareSyrtisCombat(...battle(0, moves)))
+  assert.throws(() => compareSyrtisCombat(...battle(0, undefined, { turns: 51 }).with(2, 50)), /Missing scheduled report/)
 })

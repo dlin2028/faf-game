@@ -1,7 +1,7 @@
 import { win32 } from 'node:path'
 import { requireFact, sha256 } from '../files.mjs'
 import { readReplay } from '../replay.mjs'
-import { isNativeRoster } from './header.mjs'
+import { isLaunchProfile, isNativeRoster } from './header.mjs'
 import { generatedField } from '../neroxis-field.mjs'
 import { isOrderProfile, syrtisInputs, syrtisRoster } from './syrtis.mjs'
 import { moveControl } from './control.mjs'
@@ -309,9 +309,9 @@ const approved = [
   ['7a03fa4570515431ea2222a78623164e27efe4108dceeff7b45998c1d88706a0', 'sim-132', 'Native negotiation'],
   ['5f7357e5407501a2ffa253bdb0f5be4adc63d9a4f5c036eec0d2c69fd1f26854', 'sim-108', 'Player']
 ]
-const producers = new Set(['local','skirmish','lan','native-peer','syrtis-peer','syrtis-orders','syrtis-launch'])
+const producers = new Set(['local','skirmish','lan','native-peer','syrtis-peer','syrtis-orders','syrtis-launch','syrtis-combat'])
 export const usage = 'Usage  node tools/compare-replay.mjs local|skirmish|lan|native-peer|syrtis-peer GAME.scfareplay FIRST SECOND NEW_FOLDER\n' +
-  '       node tools/compare-replay.mjs syrtis-orders|syrtis-launch END PLAYER_ROLE MOVE_SCOPE GAME.scfareplay FIRST SECOND NEW_FOLDER'
+  '       node tools/compare-replay.mjs syrtis-orders|syrtis-launch|syrtis-combat END PLAYER_ROLE MOVE_SCOPE GAME.scfareplay FIRST SECOND NEW_FOLDER'
 
 export function edition(manifest) {
   const entry = approved.find(([hash])=>hash===manifest)
@@ -343,7 +343,7 @@ export function resolvePaths(args, tools, cwd, drives) {
     const [beat,role,scope] = paths.splice(0,3)
     requireFact(typeof beat==='string' && /^[1-9]\d*$/.test(beat),usage)
     control = moveControl(Number(beat),role,scope)
-    requireFact(producer!=='syrtis-launch' || scope==='two-seat',usage)
+    requireFact(!isLaunchProfile(producer) || scope==='two-seat',usage)
   }
   requireFact(producers.has(producer) && paths.length===4,usage)
   const [replay,first,second,output,bin] = [...paths,tools].map(p=>local(p,cwd,drives))

@@ -2,7 +2,7 @@ import { closeSync, fstatSync, openSync, readSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { resolve } from 'node:path'
 import { Reader, ReplayError, fail, maxFile, sha256, unwrap } from './replay/binary.mjs'
-import { readHeader } from './replay/header.mjs'
+import { isLaunchProfile, readHeader } from './replay/header.mjs'
 import { readCommands } from './replay/commands.mjs'
 import { isOrderProfile, isSyrtisPeer, syrtisRoster } from './replay/syrtis.mjs'
 import { verifyOrderStream } from './replay/control.mjs'
@@ -26,7 +26,7 @@ function compare(expected, header, stream, container) {
 }
 
 const producerFlags = ['--peer', '--native-peer', '--lan', '--skirmish', '--syrtis-peer']
-const producers = new Set(['local', 'syrtis-orders', 'syrtis-launch', ...producerFlags.map(flag => flag.slice(2))])
+const producers = new Set(['local', 'syrtis-orders', 'syrtis-launch', 'syrtis-combat', ...producerFlags.map(flag => flag.slice(2))])
 
 export function readReplay(buffer, {
   profile = 'canonical', producer = 'local', expected = {}, diagnostic = false, blueprints, control,
@@ -47,7 +47,7 @@ export function readReplay(buffer, {
   const r = new Reader(raw)
   const controlled = isSyrtisPeer(producer)
   const moving = isOrderProfile(producer)
-  const launch = producer === 'syrtis-launch'
+  const launch = isLaunchProfile(producer)
   if (!moving && control !== undefined) throw new TypeError('Unexpected movement profile')
   const header = readHeader(r, controlled && !launch ? 'peer' : producer, unsupported)
   if (controlled) {
@@ -82,7 +82,7 @@ export function readReplay(buffer, {
   }
   container.size = bytes.length
   container.sha256 = container.encoding === 'raw' ? stream.sha256 : sha256(bytes)
-  if (moving) commands.control = verifyOrderStream(control, header, commands.records, stream.delta, launch)
+  if (moving) commands.control = verifyOrderStream(control, header, commands.records, stream.delta, producer)
   compare(expected, header, stream, container)
   return { producer, container, stream, header, ...commands, issues, playbackAuthorized: false }
 }

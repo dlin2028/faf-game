@@ -1,0 +1,32 @@
+{
+  "qualified": false,
+  "reason": "UI timer failed after score. Both desktops required forced closure.",
+  "seed": 18529742,
+  "host": "a1b1da204275668d4833ba2c6473b7194aecd71e489fc4ee893db9bf0f4ba8d9",
+  "guest": "34687e0dcd65081cfce4a453cab7ad63b752df163e8d36db3b72bda94faedb25",
+  "commands": "963fc0d54840d8fe7cd3992efa03d7658beee9078bc1ad0cc45d68eef5cba4c1",
+  "advances": 3521,
+  "end": 3515,
+  "results": [
+    {
+      "army": 1,
+      "result": "defeat -10",
+      "beat": 3485
+    },
+    {
+      "army": 2,
+      "result": "defeat -10",
+      "beat": 3481
+    }
+  ],
+  "reports": 71,
+  "reads": 4,
+  "observation": "d46f1ff7f86517f89e52172fc0c653cf05efaea493e9f3b4558fc538ca99f5d8",
+  "samples": 7032,
+  "control": {
+    "source": "7dd8436ac1f3b08014cc55ae4196eb88d11d679141e9875f3187500528e35644",
+    "exit": 0,
+    "score": true,
+    "log": "a93d1069ee444ec63e2acdfdb0a02fd8e1ee02983486b4664c771b179daff1c1"
+  }
+}

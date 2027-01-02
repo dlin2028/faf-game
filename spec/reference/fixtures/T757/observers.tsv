@@ -1,0 +1,49 @@
+id	seat	line	observer	type	army	result
+m03	host	5392	North	GameResult	1	defeat -10
+m03	host	5393	North	GameResult	2	defeat -10
+m03	host	5394	South	GameResult	1	defeat -10
+m03	host	5395	South	GameResult	2	defeat -10
+m03	host	5401	North	GameEnded	-	-
+m03	host	5403	South	GameEnded	-	-
+m03	guest	618	North	GameResult	1	defeat -10
+m03	guest	619	North	GameResult	2	defeat -10
+m03	guest	620	South	GameResult	1	defeat -10
+m03	guest	621	South	GameResult	2	defeat -10
+m03	guest	627	North	GameEnded	-	-
+m03	guest	629	South	GameEnded	-	-
+m02	host	637	North	GameResult	2	defeat -10
+m02	host	638	South	GameResult	2	defeat -10
+m02	host	641	North	GameResult	1	defeat -10
+m02	host	642	South	GameResult	1	defeat -10
+m02	host	649	North	GameEnded	-	-
+m02	host	651	South	GameEnded	-	-
+m02	guest	5388	North	GameResult	2	defeat -10
+m02	guest	5389	South	GameResult	2	defeat -10
+m02	guest	5392	North	GameResult	1	defeat -10
+m02	guest	5393	South	GameResult	1	defeat -10
+m02	guest	5399	North	GameEnded	-	-
+m02	guest	5401	South	GameEnded	-	-
+m51	host	5375	North	GameResult	1	defeat -10
+m51	host	5376	North	GameResult	2	defeat -10
+m51	host	5377	South	GameResult	1	defeat -10
+m51	host	5378	South	GameResult	2	defeat -10
+m51	host	5384	North	GameEnded	-	-
+m51	host	5386	South	GameEnded	-	-
+m51	guest	618	North	GameResult	1	defeat -10
+m51	guest	619	North	GameResult	2	defeat -10
+m51	guest	620	South	GameResult	1	defeat -10
+m51	guest	621	South	GameResult	2	defeat -10
+m51	guest	627	North	GameEnded	-	-
+m51	guest	629	South	GameEnded	-	-
+m52	host	639	North	GameResult	1	defeat -10
+m52	host	640	North	GameResult	2	defeat -10
+m52	host	641	South	GameResult	1	defeat -10
+m52	host	642	South	GameResult	2	defeat -10
+m52	host	648	North	GameEnded	-	-
+m52	host	650	South	GameEnded	-	-
+m52	guest	5361	North	GameResult	1	defeat -10
+m52	guest	5362	North	GameResult	2	defeat -10
+m52	guest	5363	South	GameResult	1	defeat -10
+m52	guest	5364	South	GameResult	2	defeat -10
+m52	guest	5370	North	GameEnded	-	-
+m52	guest	5372	South	GameEnded	-	-

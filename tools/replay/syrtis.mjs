@@ -1,13 +1,13 @@
 import { requireFact } from '../files.mjs'
 import { generatedField, plateau } from '../neroxis-field.mjs'
 import { fieldRecipe } from '../neroxis.mjs'
-import { faf3840Fixes } from './header.mjs'
+import { faf3840Fixes, isLaunchProfile } from './header.mjs'
 import settings from '../../spec/reference/fixtures/T01/settings.json' with { type: 'json' }
 
 const extras = ['ARMY_17', 'NEUTRAL_CIVILIAN']
 
 export function isOrderProfile(producer) {
-  return producer === 'syrtis-orders' || producer === 'syrtis-launch'
+  return producer === 'syrtis-orders' || isLaunchProfile(producer)
 }
 
 export function isSyrtisPeer(producer) {
@@ -33,7 +33,7 @@ export function syrtisRoster(header, producer) {
   requireFact(count >= 2 && count <= field.slots && armies.every((a, i) => a.id === i),
     'Invalid generated field roster')
   if (peer) {
-    const validFixes = producer === 'syrtis-launch'
+    const validFixes = isLaunchProfile(producer)
       ? options.ScfaSimFixes === faf3840Fixes
       : !Object.hasOwn(options, 'ScfaSimFixes')
     requireFact(field === plateau && count === 2 && sources.length === 2 &&
