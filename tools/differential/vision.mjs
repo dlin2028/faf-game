@@ -52,6 +52,7 @@ export const structureVisionCases=register(802,stationary)
 export const landSightFamilies=Object.fromEntries(Object.entries(sightGroups)
   .map(([name,panel])=>['landSight'+name[0].toUpperCase()+name.slice(1),register('803-'+name,panel)]))
 landSightFamilies.landSight=Object.values(landSightFamilies).flat()
+landSightFamilies.producerSight=register('804-isolated',sightGroups.deployment)
 
 const cached=new Map()
 export function visionActors(caseId='vision-655-a'){
@@ -81,6 +82,63 @@ export function visionActors(caseId='vision-655-a'){
   return actors
 }
 
+const isolated=id=>id.startsWith('vision-804-')
+const recipes=new Map(table(new URL('../../spec/reference/fixtures/T736/recipes.tsv',import.meta.url))
+  .map(r=>[r.id,r.target]))
+
+function isolateProducts(actors){
+  const products=actors.map(({id})=>recipes.get(id))
+  assert(products.every(id=>/^[a-z0-9]+$/.test(id??'')))
+  assert.equal(new Set(products).size,actors.length)
+  return `
+    local products={${products.map(id=>"'"+id+"'").join(',')}}
+    local outputs={}
+    for _,key in ipairs(products) do outputs[key]=true end
+    local army=GetArmyBrain(1)
+    local function census()
+        local child=nil
+        local count=0
+        for _,u in ipairs(army:GetListOfUnits(categories.ALLUNITS,false,false)) do
+            if u and not u:BeenDestroyed() and outputs[u:GetUnitId()] then
+                count=count+1
+                child=u
+            end
+        end
+        return count,child
+    end
+    local function isolate(actor,id,n)
+        local count,child=census()
+        if count~=1 then mark('gone','product',n,'count',count) return false end
+        if child==actor or child:GetUnitId()~=products[n] then
+            mark('gone','product',n,'type',child:GetUnitId()) return false
+        end
+        for i=1,3 do
+            if child==targets[i] then mark('gone','product',n,'target',i) return false end
+        end
+        if child:IsBeingBuilt() or child:GetFractionComplete()~=1 then
+            mark('gone','product',n,'incomplete') return false
+        end
+        local pointer=actor.Spawn
+        local linked=false
+        if pointer then
+            local kind=type(pointer)
+            if (kind~='table' and kind~='userdata') or not pointer.BeenDestroyed then
+                mark('gone','product',n,'pointer-type',kind) return false
+            end
+            if not pointer:BeenDestroyed() then
+                if child~=pointer then mark('gone','product',n,'pointer-conflict') return false end
+                linked=true
+            end
+        end
+        mark('product',id,n,child:GetEntityId(),child:GetUnitId(),linked,count)
+        child:Destroy()
+        if not child:BeenDestroyed() or census()~=0 then
+            mark('gone','product',n,'disposal') return false
+        end
+        return true
+    end`
+}
+
 const readVision=`
     local function sample(actor,id)
         if actor then
@@ -107,7 +165,8 @@ export function vision(options){
   const {positions,cap}=panels.get(options.id)
   const heights=positions.map(x=>x===336?36.9375:x===382?36.8515625:36.9453125)
   const varied=new Set(heights).size>1
-  const guarded=options.id.startsWith('vision-803-')
+  const isolate=isolated(options.id)
+  const guarded=isolate||options.id.startsWith('vision-803-')
   const targetCheck=guarded?"\n        if not target or target:BeenDestroyed() then mark('gone','target',i) return end":''
   const observerCheck=guarded?"\n            if not actor or actor:BeenDestroyed() then mark('gone','observer',names[n]) return end":''
   const activeCheck=guarded?`
@@ -139,18 +198,18 @@ local function run()
         target:SetFireState('1')
         targets[i]=target
         mark('target',i,target:GetEntityId(),target:GetUnitId(),target:GetCurrentLayer())
-    end${options.probe?readVision:''}
+    end${isolate?isolateProducts(actors):''}${options.probe?readVision:''}
     local n=1
     local actor=nil
     local id=-1
     local nextAt=20
     while GetGameTick()<${cap-1} do
-        local tick=GetGameTick()${activeCheck}
+        local tick=GetGameTick()${activeCheck}${isolate?"\n        if census()~=0 then mark('gone','product',n,'remaining') return end":''}
         if n<=${actors.length} and tick==nextAt then
             actor=CreateUnit(names[n],1,328,36.953125,342,0,0,0,1,'Land')${observerCheck}
             actor:SetFireState('1')
             id=actor:GetEntityId()
-            mark('observe',id,n,actor:GetUnitId(),actor:GetCurrentLayer())
+            mark('observe',id,n,actor:GetUnitId(),actor:GetCurrentLayer())${isolate?"\n            if not isolate(actor,id,n) then return end":''}
         elseif actor and tick==nextAt+18 then
             actor:Destroy()
             mark('remove',id,n)
@@ -174,6 +233,7 @@ end
 
 export const visionFields={
   target:'index target type layer',observe:'entity index type layer',remove:'entity index',
+  product:'entity index child type linked count',
   observer:'entity enabled radius x y z qw qx qy qz',
   sight:'entity index target present seen radar x y z qw qx qy qz',end:''
 }
@@ -185,10 +245,11 @@ export const visionProbes=['observer','sight']
 export function inspectVision(job,rows){
   const {id,kind,probe,field}=job
   assert.equal(vision({id,kind,probe,field}).plan.cap,job.cap)
-  if(id.startsWith('vision-803-')){
+  if(isolated(id)||id.startsWith('vision-803-')){
     const gone=rows.find(row=>row.marker.startsWith('gone|'))
     if(gone){
-      const [,role,unit]=gone.marker.split('|')
+      const [,role,unit,...why]=gone.marker.split('|')
+      if(role==='product')assert.fail('invalid product '+unit+' at '+gone.tick+' '+why.join(' '))
       assert.fail('missing '+role+' '+unit+' at '+gone.tick)
     }
   }
@@ -235,6 +296,13 @@ export function inspectVision(job,rows){
         active:0,samples:0,rows:0,different:0,first:null,
         targets:targets.map(target=>({target,present:0,radar:0,seen:0,acquired:null,lost:null}))}
       context.set(at-1,{entity,id:type,input:{army:1,index:+index,start:tick,field}})
+      if(isolated(id)){
+        const [parent,step,child,product,linked,count]=take(tick,'product')
+        assert.deepEqual([parent,step,product,count],[entity,index,recipes.get(type),'1'])
+        assert(/^(?:0|[1-9]\d*)$/.test(child)&&child!==entity&&!targets.includes(child))
+        window.product={child,type:product,linked:flag(linked),count:+count}
+        context.set(at-1,{entity,id:type,input:{army:1,index:+index,start:tick,field,product:window.product}})
+      }
       windows.push(window)
     }
     if(tick===window?.removed){
@@ -294,12 +362,15 @@ export function inspectVision(job,rows){
   },difference(i,delta){
     const hit=trace.get(i)
     if(hit){hit.window.different++;hit.window.first??=delta}
+    const control=context.get(i)?.input
+    if(control?.product)windows[control.index-1].exercised=false
   }}
 }
 
 export function activateVision(events,add,caseId){
   const [near,middle,far]=panels.get(caseId).positions.map(x=>x-328)
-  const scope='stationary army-one sight and clearance at '+near+', '+middle+' and '+far
+  const scope='stationary army-one sight and clearance at '+near+', '+middle+' and '+far+
+    (isolated(caseId)?' after product disposal':'')
   for(const w of events.vision.windows){
     const counts=w.exercised?{rows:w.rows,different:w.different,first:w.first}:null
     add(w.id,'intel','sight',scope,counts)

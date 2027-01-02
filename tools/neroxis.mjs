@@ -36,6 +36,10 @@ export const fourteenName = register('T599/14', 'fe7e46b00210f2ddeee03832ff59d5d
 export const sixteenName = register('T599/16', '5d1e725da4c5a675e8b9d499d27fec83b6ff1429ad4183bbc9497349b0d4cf13',
   '0ff300b8a7f32ea96cb2891742b31fe548ebe5b1402edac9e5a5aebd23be9598')
 
+// Open water for navigation diagnostics. Keep the Player's seven-map catalog fixed.
+export const openWaterName = register('T805', 'c30112379e69f13af21cdeb95a8c952da4f8c70c4ad09b230e800cb567f8d9ee',
+  'b2c63dc3e61b9760ade4a2c8974ccebe2b52e84b11d60380cc9dada510f1c56d')
+
 export function fieldRecipe(name) {
   assert(recipes.has(name), 'Unsupported Neroxis map or generator version')
   return JSON.parse(recipes.get(name).text)

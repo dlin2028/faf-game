@@ -8,7 +8,7 @@ import { table } from './tables.mjs'
 const fixture = name => new URL('../../spec/reference/fixtures/' + name, import.meta.url)
 const rows = name => table(fixture(name + '.tsv'))
 const panels = [722,725,726,731,732,736,740,741,763,771,778,785,788].map(n => 'T' + n)
-const additions = ['T802','T803']
+const additions = ['T802','T803','T804']
 const pin = JSON.parse(readFileSync(fixture('T706/sim-132.json'))).pin
 const statuses = ['untested','blocked','matched','different']
 const key = t => t.panel + '/' + t.id

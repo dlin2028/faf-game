@@ -1,0 +1,9 @@
+id	stream	reference	installed	differingBeats	first	field
+vision-804-isolated-a	state	13	13	0	-	-
+vision-804-isolated-a	checks	0	0	0	-	-
+vision-804-isolated-a	views	14	23	9	265	presence
+vision-804-isolated-a	entries	68	104	9	265	presence
+vision-804-isolated-p	state	16	16	0	-	-
+vision-804-isolated-p	checks	0	0	0	-	-
+vision-804-isolated-p	views	17	26	9	268	presence
+vision-804-isolated-p	entries	83	119	9	268	presence

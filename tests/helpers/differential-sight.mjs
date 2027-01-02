@@ -36,7 +36,7 @@ function contacts(observers,positions,transitions){
 
 // Expand each inclusive interval exactly once. Decimal fields retain
 // the measured serialization even when two strings round to the same float.
-export function sightMarkers({observers,bodies,positions,cap=1500,transitions},probe,reduced=false){
+export function sightMarkers({observers,bodies,positions,cap=1500,transitions,products},probe,reduced=false){
   const spans=probe&&transitions?contacts(observers,positions,transitions):null
   const poses=new Map()
   for(const r of bodies){
@@ -55,6 +55,7 @@ export function sightMarkers({observers,bodies,positions,cap=1500,transitions},p
   const targets=bodies.filter(t=>t.kind==='target'&&t.firstTick==='5')
   assert.deepEqual(targets.map(t=>+t.X),positions)
   for(const t of targets)add(5,'target',t.index,t.entity,t.id,'Land')
+  if(products)assert.equal(products.length,observers.length)
   let watcher
   for(let tick=5;tick<cap-1;tick++){
     const body=(kind,r)=>{
@@ -67,6 +68,11 @@ export function sightMarkers({observers,bodies,positions,cap=1500,transitions},p
     if(next){
       watcher=next
       add(tick,'observe',next.entity,next.index,next.id,'Land')
+      if(products){
+        const r=products[+next.index-1]
+        assert.deepEqual([+r.tick,r.entity,r.index],[tick,next.entity,next.index])
+        add(tick,'product',r.entity,r.index,r.child,r.type,r.linked,r.count)
+      }
     }
     if(tick===+watcher?.removed)add(tick,'remove',watcher.entity,watcher.index)
     if(!probe)continue

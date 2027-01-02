@@ -9,109 +9,143 @@ import { activation } from '../tools/differential/report.mjs'
 import { sightMarkers } from './helpers/differential-sight.mjs'
 
 const rows = (name, suite = 'T803') => table(new URL('../spec/reference/fixtures/' + suite + '/' + name + '.tsv', import.meta.url))
-const grouped = name => Map.groupBy(rows(name), r => r.group)
-const observers = grouped('observers'), bodies = grouped('bodies'), contacts = grouped('transitions')
-const tails = grouped('tails'), comparisons = Map.groupBy(rows('comparison'), r => r.id)
 const controls = rows('identities', 'T802')[0]
-const readings = rows('readers'), receipts = rows('arms'), identities = rows('identities')
-const exercised = rows('exercises')
-const jobs = familyCases('landSight').filter(t => !t.id.startsWith('vision-803-deployment-')).map(t => generate(t).job)
 const sum = (data, k) => data.reduce((n, r) => n + Number(r[k]), 0)
+const panels = [
+  { suite:'T803', previous:'T802', family:'landSight', units:147, states:10908, reports:226, total:2913 },
+  { suite:'T804', previous:'T803', family:'producerSight', units:5, states:502, reports:12, total:2913 }
+]
 
-test('T803 binds every sight recording to its field, revision, script and installed read', () => {
-  for (const data of [readings, receipts, identities]) assert.deepEqual(data.map(r => r.id), jobs.map(j => j.id))
-  assert.equal(new Set(readings.map(t => t.replay)).size, jobs.length)
-  assert.equal(new Set(receipts.map(t => t.manifest)).size, jobs.length)
-  for (const [i, job] of jobs.entries()) {
-    const a = receipts[i], r = readings[i], f = identities[i]
-    assert.deepEqual([a.script, r.script, a.manifest, a.replay], [job.digest, job.digest, r.manifest, r.replay])
-    assert.deepEqual([+a.cap, +a.seed, +a.states, +a.views], [job.cap, 9821, job.cap + 1, job.cap + 1])
-    assert.deepEqual([a.eventsSHA256, r.eventsSHA256], [f['events.tsv'], f['events.tsv']])
-    for (const k of ['commit', 'variant', 'mapSHA256', 'saveSHA256', 'headless_x64.exe', 'server_x64.exe', 'scfa-lua.nx2']) {
-      assert.equal(f[k], controls[k], job.id + ' ' + k)
+for (const { suite, previous, family, units, states, reports, total } of panels) {
+  const data = name => rows(name, suite)
+  const grouped = name => Map.groupBy(data(name), r => r.group)
+  const observers = grouped('observers'), bodies = grouped('bodies'), contacts = grouped('transitions')
+  const tails = grouped('tails'), comparisons = Map.groupBy(data('comparison'), r => r.id)
+  const readings = data('readers'), receipts = data('arms'), identities = data('identities')
+  const exercised = data('exercises')
+  const removed = suite === 'T804' ? data('products') : undefined
+  const jobs = familyCases(family).filter(t => !t.id.startsWith('vision-803-deployment-')).map(t => generate(t).job)
+
+  test(suite + ' binds every sight recording to its field, revision, script and installed read', () => {
+    for (const records of [readings, receipts, identities]) assert.deepEqual(records.map(r => r.id), jobs.map(j => j.id))
+    assert.equal(new Set(readings.map(t => t.replay)).size, jobs.length)
+    assert.equal(new Set(receipts.map(t => t.manifest)).size, jobs.length)
+    for (const [i, job] of jobs.entries()) {
+      const a = receipts[i], r = readings[i], f = identities[i]
+      assert.deepEqual([a.script, r.script, a.manifest, a.replay], [job.digest, job.digest, r.manifest, r.replay])
+      assert.deepEqual([+a.cap, +a.seed, +a.states, +a.views], [job.cap, 9821, job.cap + 1, job.cap + 1])
+      assert.deepEqual([a.eventsSHA256, r.eventsSHA256], [f['events.tsv'], f['events.tsv']])
+      for (const k of ['commit', 'variant', 'mapSHA256', 'saveSHA256', 'headless_x64.exe', 'server_x64.exe', 'scfa-lua.nx2']) {
+        assert.equal(f[k], controls[k], job.id + ' ' + k)
+      }
+      assert.deepEqual([r.logsync, r.unresolved, r.live, r.native, r.ordered, r.unequal], ['1', '1,2', '1', '0', '1', '0'])
+      assert.deepEqual([r.checks, r.stored, a.stored, a.missing], [a.computed, a.computed, a.computed, '-'])
+      const group = job.id.split('-')[2]
+      const extra = comparisons.get(job.id)
+      const original = tails.get(group)
+      assert.deepEqual(extra.map(t => t.stream), ['state', 'checks', 'views', 'entries'])
+      for (const [j, lane] of extra.entries()) {
+        assert.equal(original[j].lane, lane.stream)
+        assert.equal(original[j][job.probe ? 'probe' : 'ordinary'], lane.reference)
+        if (lane.first === '-') {
+          assert.equal(lane.differingBeats, '0')
+          assert.equal(lane.installed, lane.reference)
+        } else {
+          assert(+lane.first > job.cap && +lane.differingBeats > 0)
+        }
+      }
+      assert.equal(+r.strict, Number(extra.every(t => t.first === '-')))
     }
-    assert.deepEqual([r.logsync, r.unresolved, r.live, r.native, r.ordered, r.unequal], ['1', '1,2', '1', '0', '1', '0'])
-    assert.deepEqual([r.checks, r.stored, a.stored, a.missing], [a.computed, a.computed, a.computed, '-'])
-    const group = job.id.split('-')[2]
-    const extra = comparisons.get(job.id)
-    const original = tails.get(group)
-    assert.deepEqual(extra.map(t => t.stream), ['state', 'checks', 'views', 'entries'])
-    for (const [j, lane] of extra.entries()) {
-      assert.equal(original[j].lane, lane.stream)
-      assert.equal(original[j][job.probe ? 'probe' : 'ordinary'], lane.reference)
-      if (lane.first === '-') {
-        assert.equal(lane.differingBeats, '0')
-        assert.equal(lane.installed, lane.reference)
-      } else {
-        assert(+lane.first > job.cap && +lane.differingBeats > 0)
+  })
+
+  test(suite + ' reconstructs the recorded contacts and poses of every group with no predictive radius rule', () => {
+    for (const [i, job] of jobs.entries()) {
+      const group = job.id.split('-')[2], actors = observers.get(group)
+      const positions = contacts.get(group).filter(t => +t.tick === 20).map(t => 328 + Number(t.offset))
+      assert.equal(positions.length, 3)
+      const products = removed?.filter(r => r.id === job.id)
+      const markers = sightMarkers({ observers: actors, bodies: bodies.get(group), positions, cap: job.cap,
+        transitions: contacts.get(group), products }, job.probe)
+      if (products) {
+        assert.equal(products.length, actors.length)
+        for (const [j, r] of products.entries()) {
+          assert.deepEqual([r.producer, r.linked, r.valid, r.disposalGuardPassed], [actors[j].id, 'true', '1', '1'])
+          assert(markers[+r.row - 1].marker.startsWith('product|'))
+        }
+      }
+      const digest = hash('sha256', 'tick\tmarker\n' + markers.map(r => r.tick + '\t' + r.marker + '\n').join(''))
+      const a = receipts[i]
+      assert.deepEqual([digest, markers.length], [a.eventsSHA256, +a.events])
+      assert.equal(+a.common, 4 + 2 * actors.length + (products?.length ?? 0))
+      const events = compareEvents(job, markers, markers)
+      const observed = activation({ job, events }, true)
+      const stored = exercised.filter(t => t.id === job.id)
+      assert.deepEqual(observed.map(t => [t.id, t.scope, t.rows ?? 0, t.different ?? 0, t.state]),
+        stored.map(t => [t.unit, t.scope, +t.rows, +t.unequal, t.state]))
+      assert.equal(observed.length, job.probe ? actors.length : 0)
+      if (!job.probe) continue
+      for (const [j, w] of events.vision.windows.entries()) {
+        const o = actors[j]
+        assert.deepEqual([o.id, o.entity, +o.radius, +o.arrival, +o.removed, +o.on],
+          [w.id, w.entity, w.radius, w.tick, w.removed, w.active])
+        assert.equal(+o.windowEnd, j + 1 === actors.length ? job.cap - 2 : w.tick + 35)
+        assert.equal(w.rows, w.active + 3 * (+o.windowEnd - w.tick + 1))
+        assert(!w.preexisting && !w.carryover)
+        if (products) {
+          const c = data('closure')[j]
+          assert.deepEqual([c.index, c.id, c.preexisting, c.endContact, c.eligible], [o.index, o.id, '0', '0', '0'])
+          assert(!w.exercised && w.nominal && w.enabled && w.active === 18)
+          assert.equal(w.radius, 4)
+          for (const [k, t] of w.targets.entries()) {
+            assert.deepEqual([t.acquired, t.lost, t.seen, t.radar], [w.tick + 1, w.tick + (k ? 3 : 21), k ? 2 : 20, 0])
+          }
+        } else assert(w.exercised)
+        for (const [k, name] of ['near', 'middle', 'far'].entries()) {
+          const t = w.targets[k]
+          assert.deepEqual(['Acquire', 'Clear', 'Seen', 'RetainedOnly', 'Radar'].map(s => +o[name + s]),
+            [t.acquired ?? -1, t.lost ?? -1, t.seen, t.present - t.seen, t.radar])
+        }
       }
     }
-    assert.equal(+r.strict, Number(extra.every(t => t.first === '-')))
-  }
-})
+  })
 
-test('T803 reconstructs the recorded contacts and poses of every group with no predictive radius rule', () => {
-  for (const [i, job] of jobs.entries()) {
-    const group = job.id.split('-')[2], actors = observers.get(group)
-    const positions = contacts.get(group).filter(t => +t.tick === 20).map(t => 328 + Number(t.offset))
-    assert.equal(positions.length, 3)
-    const markers = sightMarkers({ observers: actors, bodies: bodies.get(group), positions, cap: job.cap,
-      transitions: contacts.get(group) }, job.probe)
-    const digest = hash('sha256', 'tick\tmarker\n' + markers.map(r => r.tick + '\t' + r.marker + '\n').join(''))
-    const a = receipts[i]
-    assert.deepEqual([digest, markers.length], [a.eventsSHA256, +a.events])
-    assert.equal(+a.common, 4 + 2 * actors.length)
-    const events = compareEvents(job, markers, markers)
-    const observed = activation({ job, events }, true)
-    const stored = exercised.filter(t => t.id === job.id)
-    assert.deepEqual(observed.map(t => [t.id, t.scope, t.rows, t.different, t.state]),
-      stored.map(t => [t.unit, t.scope, +t.rows, +t.unequal, t.state]))
-    assert.equal(observed.length, job.probe ? actors.length : 0)
-    if (!job.probe) continue
-    for (const [j, w] of events.vision.windows.entries()) {
-      const o = actors[j]
-      assert.deepEqual([o.id, o.entity, +o.radius, +o.arrival, +o.removed, +o.on],
-        [w.id, w.entity, w.radius, w.tick, w.removed, w.active])
-      assert.equal(+o.windowEnd, j + 1 === actors.length ? job.cap - 2 : w.tick + 35)
-      assert.equal(w.rows, w.active + 3 * (+o.windowEnd - w.tick + 1))
-      assert(w.exercised && !w.preexisting && !w.carryover)
-      for (const [k, name] of ['near', 'middle', 'far'].entries()) {
-        const t = w.targets[k]
-        assert.deepEqual(['Acquire', 'Clear', 'Seen', 'RetainedOnly', 'Radar'].map(s => +o[name + s]),
-          [t.acquired ?? -1, t.lost ?? -1, t.seen, t.present - t.seen, t.radar])
-      }
+  test(suite + ' updates only eligible stationary sight operations from ' + previous, () => {
+    const earlier = currentProgress(previous), after = currentProgress(suite)
+    const byId = new Map(exercised.map(t => [t.unit, t]))
+    assert.equal(byId.size, units)
+    assert.equal(exercised.length, byId.size)
+    assert.equal(sum(receipts, 'states'), states)
+    assert.equal(sum(receipts, 'computed'), reports)
+    assert.equal(sum(receipts, 'stored'), reports)
+    if (removed) {
+      assert(exercised.every(t => t.state === 'unobserved' && t.rows === '0' && t.unequal === '0'))
+      assert.deepEqual(after.operations, earlier.operations)
+      assert.deepEqual(after.changes, earlier.changes)
+      assert.deepEqual(after.totals, earlier.totals)
+      assert.equal(after.observations.unobserved, earlier.observations.unobserved + units)
+      return
     }
-  }
-})
-
-test('T803 only credits the new stationary sight observations on top of T802', () => {
-  const earlier = currentProgress('T802'), after = currentProgress('T803')
-  const byId = new Map(exercised.map(t => [t.unit, t]))
-  assert.equal(byId.size, 147)
-  assert.equal(exercised.length, byId.size)
-  assert.equal(sum(receipts, 'states'), 10908)
-  assert.equal(sum(receipts, 'computed'), 226)
-  assert.equal(sum(receipts, 'stored'), 226)
-  const expected = structuredClone(earlier.operations)
-  const seen = new Set()
-  for (const r of expected) {
-    const exercise = byId.get(r.id)
-    if (!exercise) continue
-    seen.add(r.id)
-    assert.equal(exercise.mechanic, 'intel')
-    assert.equal(exercise.stage, 'sight')
-    const open = r.untested.split(',')
-    assert(open.includes('intel'))
-    r.untested = open.filter(k => k !== 'intel').join(',') || '-'
-    const previous = r.matched === '-' ? [] : r.matched.split(',')
-    r.matched = previous.concat('intel').sort().join(',')
-    const delta = after.changes.find(t => t.id === r.id && t.mechanic === 'intel')
-    assert.equal(delta.sources, 'T803/' + exercise.id + '/' + exercise.seq)
-  }
-  assert.equal(seen.size, 147)
-  assert.deepEqual(after.operations, expected)
-  assert.deepEqual(after.totals, { matched: 2913, untested: 3120, blocked: 100, different: 0 })
-})
+    const expected = structuredClone(earlier.operations)
+    const seen = new Set()
+    for (const r of expected) {
+      const exercise = byId.get(r.id)
+      if (!exercise) continue
+      seen.add(r.id)
+      assert.equal(exercise.mechanic, 'intel')
+      assert.equal(exercise.stage, 'sight')
+      const open = r.untested.split(',')
+      assert(open.includes('intel'))
+      r.untested = open.filter(k => k !== 'intel').join(',') || '-'
+      const existing = r.matched === '-' ? [] : r.matched.split(',')
+      r.matched = existing.concat('intel').sort().join(',')
+      const delta = after.changes.find(t => t.id === r.id && t.mechanic === 'intel')
+      assert.equal(delta.sources, suite + '/' + exercise.id + '/' + exercise.seq)
+    }
+    assert.equal(seen.size, units)
+    assert.deepEqual(after.operations, expected)
+    assert.deepEqual(after.totals, { matched: total, untested: earlier.totals.untested - units, blocked: 100, different: 0 })
+  })
+}
 
 test('T803 keeps both incomplete deployment prefixes and never credits either arm', () => {
   const partial = rows('partial'), reports = rows('partial-reports')
@@ -124,8 +158,8 @@ test('T803 keeps both incomplete deployment prefixes and never credits either ar
     assert.deepEqual([a.goneRole, a.goneSubject, a.goneTick, a.completed, a.receipt], ['target', '1', '115', '0', '0'])
     assert.deepEqual([a.writerStatus, a.readerStatus, a.writerReaderStates, a.writerReaderChecks, a.writerReaderMarkers],
       ['0', '0', '1', '1', '1'])
-    assert(!readings.some(t => t.id === a.id))
-    assert(!exercised.some(t => t.id === a.id))
+    assert(!rows('readers').some(t => t.id === a.id))
+    assert(!rows('exercises').some(t => t.id === a.id))
     assert.deepEqual([a.states, a.views, a.entries, a.computed], ['251', '251', '13079', '6'])
     const schedule = reports.filter(t => t.id === a.id)
     assert.deepEqual(schedule.map(t => +t.beat), [0, 50, 100, 150, 200, 250])

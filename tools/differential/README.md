@@ -217,6 +217,11 @@ the latest measured operations. Use `--through T802` or
 `--through T803` to select a past result and omit all options to
 reproduce T787.
 
+Use `--family producerSight` for the [isolated product follow-up](../../spec/reference/fixtures/T804/README.md).
+Run both arms with the same census and disposal guards. This pair
+tracks five producers despite ID reuse. Keep transient contact in
+the sight verdict even when all recordings match.
+
 Use `--family structureVision` for the [40 unarmed land structures](../../spec/changes/2027-01-02-structure-vision.md).
 The targets are 6, 12 and 22 units from the observer. Carry both the
 ordinary arm and its probe through the same installed `run --logsync`.

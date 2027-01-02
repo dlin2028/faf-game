@@ -1,0 +1,11 @@
+id	row	tick	entity	index	producer	child	type	linked	count	valid	disposalGuardPassed
+vision-804-isolated-a	5	20	1	1	drlk005	2	drlk001	true	1	1	1
+vision-804-isolated-a	8	56	3	2	xrl0002	4	url0309	true	1	1	1
+vision-804-isolated-a	11	92	5	3	xrl0003	6	xrl0305	true	1	1	1
+vision-804-isolated-a	14	128	2	4	xrl0004	7	url0205	true	1	1	1
+vision-804-isolated-a	17	164	1	5	xrl0005	4	url0304	true	1	1	1
+vision-804-isolated-p	50	20	1	1	drlk005	2	drlk001	true	1	1	1
+vision-804-isolated-p	179	56	3	2	xrl0002	4	url0309	true	1	1	1
+vision-804-isolated-p	308	92	5	3	xrl0003	6	xrl0305	true	1	1	1
+vision-804-isolated-p	437	128	2	4	xrl0004	7	url0205	true	1	1	1
+vision-804-isolated-p	566	164	1	5	xrl0005	4	url0304	true	1	1	1
