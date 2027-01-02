@@ -2,9 +2,11 @@ import assert from 'node:assert/strict'
 import { clearanceFields } from './factory-clearance.mjs'
 import { checkIndustryPlan } from './industry.mjs'
 import { clearanceTrace } from './clearance-trace.mjs'
+import { hqFields,hqTrace,hqWatch,hqOutcome } from './hq-observations.mjs'
 import { eggFields, eggProbes, inspectEgg, activateEgg } from './egg-observations.mjs'
 
 export const industryFields={
+  ...hqFields,hid:'entity serial',
   ...eggFields,
   ...clearanceFields,
   spawn:'entity id army x y z',grant:'mass energy',frame:'size',
@@ -16,7 +18,7 @@ export const industryFields={
   socket:'entity slot selector x y z',
   bank:'mass energy massIncome energyIncome massUsage energyUsage',
 }
-export const industryProbes=['bank','work','pose','clock','point','socket',...Object.keys(clearanceFields),...eggProbes]
+export const industryProbes=['bank','work','pose','clock','point','socket',...Object.keys(clearanceFields),...eggProbes,...Object.keys(hqFields)]
 const flag=s=>s==='true'||s==='false'
 const numeric=v=>assert(v.every(k=>k.trim()!=='' && Number.isFinite(+k)),'invalid industry measurement')
 const validId=s=>/^\d+$/.test(s)
@@ -108,6 +110,8 @@ function outcome(site,entity,frames,orders,linked) {
 }
 
 function validate(job,rows) {
+  const hq=job.hq&&hqTrace(job,rows)
+  if(hq)rows=hq.common
   const clearance=job.clearance&&clearanceTrace(job,rows)
   if(clearance)rows=clearance.common
   const owners=new Map(),frames=[],sources=[],orders=job.sites.map(()=>[])
@@ -146,6 +150,11 @@ function validate(job,rows) {
       const building=b==='true'
       if(previous?.building!==building || previous.parent!==parent)changed=true
       frame.set(entity,{entity,id,tick:t,fraction:+f,building,paused:p==='true',focus,parent})
+      if(hq){
+        const [serial]=take(t,'hid',entity)
+        assert(validId(serial)&&+serial>0)
+        frame.get(entity).serial=serial
+      }
     }
     take(t,'frame',frame.size)
     if(t===5)assert(sources.every(s=>frame.has(s)),'missing source')
@@ -155,7 +164,7 @@ function validate(job,rows) {
       assert([factory,army,owner,building,cargo].every(k=>k==='-1'||validId(k)))
       history.push({tick:t,layer,x,y,z,factory,army,owner,building,cargo})
     }
-    if(job.probe && (job.mobile || job.clearance || changed || prior?.size!==frame.size || t===5 || t>=11&&t<=90 || t%10===0 || t===job.cap-2)){
+    if(job.probe && (job.mobile || job.clearance || hq || changed || prior?.size!==frame.size || t===5 || t>=11&&t<=90 || t%10===0 || t===job.cap-2)){
       if(!job.mobile)numeric(take(t,'bank'))
       const positions=new Map()
       samples.push(t)
@@ -177,6 +186,7 @@ function validate(job,rows) {
           numeric(xyz)
           if(job.mobile && entity===sources[0])positions.set(s,xyz.slice(0,3))
         }
+        if(hq)hqWatch(t,entity,job.sites[sources.indexOf(entity)],take)
       }
       if(job.mobile)for(const {slot,name} of job.sockets){
         const named=take(t,'socket',sources[0],slot,name)
@@ -195,9 +205,10 @@ function validate(job,rows) {
   }
   take(job.cap-1,'end')
   assert.equal(i,rows.length)
-  return {owners,clocks,samples:samples.length,clearance:clearance?.summary,
-    sites:job.sites.map((s,n)=>job.mobile?
-      mobileOutcome(job,sources[n],frames,orders[n],history,socketMisses):outcome(s,sources[n],frames,orders[n],!!(s.rally||job.clearance)))}
+  const sites=job.sites.map((s,n)=>job.mobile?
+    mobileOutcome(job,sources[n],frames,orders[n],history,socketMisses):outcome(s,sources[n],frames,orders[n],!!(s.rally||job.clearance)))
+  return {owners,clocks,samples:samples.length,clearance:clearance?.summary,hq:hq?.summary,
+    sites:hq?sites.map(s=>hqOutcome(s,frames)):sites}
 }
 
 // Align each site's common markers independently so a missing product at X 52
@@ -205,10 +216,13 @@ function validate(job,rows) {
 function localRows(job,rows) {
   if(job.mobile)return [rows.filter(r=>!industryProbes.includes(r.marker.split('|',1)[0]))]
   const sites=job.sites.map(()=>[])
+  const ids=new Map()
   for(const row of rows){
-    const [stage,,id]=row.marker.split('|')
+    const [stage,e,id]=row.marker.split('|')
     const index=stage==='order'||stage==='skip'?Number(id)-1:
-      stage==='census'||stage==='spawn'?job.sites.findIndex(s=>s.source===id || s.target===id):-1
+      stage==='census'||stage==='spawn'?job.sites.findIndex(s=>s.source===id || s.target===id):
+      job.hq&&stage==='hid'?ids.get(e):-1
+    if(job.hq&&stage==='census')ids.set(e,index)
     sites[index]?.push(row)
   }
   return sites
@@ -235,7 +249,7 @@ export function inspectIndustry(job,left,right,difference){
     }
     return {...s,reference:ref.sites[n],candidate:candidate?.sites[n]??null,counts}
   })
-  const detail=r=>r?{clocks:r.clocks,samples:r.samples,...(job.clearance?{clearance:r.clearance}:{})}:null
+  const detail=r=>r?{clocks:r.clocks,samples:r.samples,...(job.clearance?{clearance:r.clearance}:{}),...(job.hq?{hq:r.hq}:{})}:null
   return {owners:ref.owners,summary:{sites,reference:detail(ref),candidate:detail(candidate),invalid},
     input(entity,tick){
       const key=ref.owners.get(entity)??candidate?.owners.get(entity)
@@ -266,7 +280,7 @@ export function activateIndustry(job,events,add){
   if(job.egg)return activateEgg(job,events,add,scopeCounts)
   for(const s of events.industry.sites){
     const {source,target,mechanic,role,reference:r,counts}=s
-    if(job.clearance&&!job.probe)continue
+    if((job.clearance||job.hq)&&!job.probe)continue
     const rollout=events.industry.reference.clearance
     const completed=r.finished&&(role!=='pause'||r.interrupted)
     if(job.clearance){

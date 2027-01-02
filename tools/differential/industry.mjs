@@ -4,6 +4,7 @@ import { planIndustry, planMobileFactories, planSupportFactories, planUpgrades, 
 import { clearanceCases, arrivalCases, yardCases, clearancePlan, clearanceProbe } from './factory-clearance.mjs'
 import { mobileFactory } from './mobile-factory.mjs'
 import { eggFamilies, eggProductionCase } from './egg-production.mjs'
+import { hqCases,hqPlan,hqLife,hqProbe } from './headquarters.mjs'
 
 const {batches}=planIndustry()
 const yards=planYards()
@@ -22,6 +23,7 @@ function isolate({batch,field},only,short){
   }))
 }
 export const industryFamilies={
+  hq785:hqCases,
   ...eggFamilies,
   supportProduction:pairs(support),
   supportPilot:pairs(support.filter(t=>t.batch.includes('seraphim'))),
@@ -49,6 +51,7 @@ export function checkIndustryPlan(job){
 
 export function reduceIndustry({job},source){
   checkIndustryPlan(job)
+  assert(!job.hq,'headquarters share one schedule')
   assert(!job.egg,'egg production already has one site')
   assert(!job.clearance,'clearance already has one site')
   assert(!job.mobile,'mobile factory case already has one site')
@@ -58,6 +61,10 @@ export function reduceIndustry({job},source){
 
 export function industry(options) {
   const {batch,field,probe,only,short}=options
+  if(batch==='hq-785'){
+    const plan=hqPlan(options,support)
+    return {plan,script:script(plan)}
+  }
   if(batch?.startsWith('egg-')||options.id?.startsWith('industry-egg-'))return eggProductionCase(options)
   if(batch?.startsWith('clearance-')||options.id?.startsWith('industry-clearance-')){
     const plan=clearancePlan(options)
@@ -123,7 +130,7 @@ local function watch(u,id,key)
 end
 `
 
-function script({sites,orders,y,z,layer,slots,probe,cap,clearance}) {
+function script({sites,orders,y,z,layer,slots,probe,cap,clearance,hq}) {
   const heights=sites.some(s=>s.y!==undefined)
   const height=heights?'siteY':y
   const verbose=probe&&clearance
@@ -131,7 +138,7 @@ function script({sites,orders,y,z,layer,slots,probe,cap,clearance}) {
     const {target,rally=clearance?.rally}=sites[site-1]
     const issue={
       rally:rally&&"IssueFactoryRallyPoint({u},{"+rally.join(',')+"})",
-      factory:"IssueBuildFactory({u},'"+target+"',1)",
+      factory:(hq?"if u:CanBuild('"+target+"') then ":"")+"IssueBuildFactory({u},'"+target+"',1)"+(hq?" end":""),
       upgrade:"IssueUpgrade({u},'"+target+"')",
       pause:'u:SetPaused(true)',resume:'u:SetPaused(false)',
       clear:'IssueClearCommands({u})\n                IssueStop({u})\n                u:SetPaused(false)',
@@ -170,14 +177,14 @@ end
 local function entity(u)
     return u and u:GetEntityId() or -1
 end
-${probe?(clearance?clearanceProbe(clearance):watch):''}
+${hq?hqLife:''}${probe?(clearance?clearanceProbe(clearance):watch):''}${probe&&hq?hqProbe(sites):''}
 local function run()
     WaitTicks(5)
     local b=GetArmyBrain(1)
     b:GiveStorage('ENERGY',1000000)
     b:GiveResource('ENERGY',1000000)
 ${sites.map(s=>"    spawn('"+s.source+"',"+s.x+(heights?','+s.y:'')+")").join('\n')}
-${verbose?'    observe(owners[1])\n':''}    local last={}
+${verbose?'    observe(owners[1])\n':probe&&hq?'    shared()\n':''}    local last={}
     local previous=0
     while GetGameTick()<${cap-1} do
         local t=GetGameTick()
@@ -196,14 +203,14 @@ ${verbose?'    observe(owners[1])\n':''}    local last={}
                 now[id]=tostring(building)..'/'..tostring(parent)
                 if last[id]~=now[id] then changed=true end
                 table.insert(live,u)
-                mark('census',id,u:GetUnitId(),u:GetFractionComplete(),building,u:IsPaused(),entity(u:GetFocusUnit()),parent)
+                mark('census',id,u:GetUnitId(),u:GetFractionComplete(),building,u:IsPaused(),entity(u:GetFocusUnit()),parent)${hq?"\n                mark('hid',id,serial(u))":''}
             end
         end
         if table.getn(live)~=previous then changed=true end
         previous=table.getn(live)
         last=now
         mark('frame',table.getn(live))
-${probe?`        if ${clearance?'true':'changed or t==5 or (t>=11 and t<=90) or math.mod(t,10)==0 or t=='+(cap-2)} then
+${probe?`        if ${clearance||hq?'true':'changed or t==5 or (t>=11 and t<=90) or math.mod(t,10)==0 or t=='+(cap-2)} then
             mark('bank',b:GetEconomyStored('MASS'),b:GetEconomyStored('ENERGY'),
                 b:GetEconomyIncome('MASS'),b:GetEconomyIncome('ENERGY'),
                 b:GetEconomyUsage('MASS'),b:GetEconomyUsage('ENERGY'))

@@ -1,0 +1,9 @@
+row	t	e	unit	draws	op	slot	target	anchor
+1908	13	5	ual0106	8	attach	-2	1	Attachpoint
+1914	13	6	url0106	8	attach	-2	2	Attachpoint
+1920	13	7	uel0106	8	attach	-2	3	Attachpoint
+1926	13	8	xsl0104	8	attach	-2	4	Attachpoint
+10745	43	7	uel0106	134	detach	true	3	Attachpoint
+11341	45	6	url0106	134	detach	true	2	Attachpoint
+11943	47	5	ual0106	134	detach	true	1	Attachpoint
+14010	54	8	xsl0104	136	detach	true	4	Attachpoint

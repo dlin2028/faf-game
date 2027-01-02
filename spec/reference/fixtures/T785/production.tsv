@@ -1,0 +1,5 @@
+source	target	child	serial	held	regrowth	complete	free	rows	state
+uab0301	ual0106	5	5	15	36	47	48	565	matched
+urb0301	url0106	6	6	15	36	45	46	565	matched
+ueb0301	uel0106	7	7	15	36	43	44	565	matched
+xsb0301	xsl0104	8	8	15	36	54	55	565	matched

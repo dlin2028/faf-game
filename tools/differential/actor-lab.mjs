@@ -208,6 +208,7 @@ export const syrtisPins={
 }
 
 const syrtisDiagnostics=[
+  ['industry',/^industry-hq-785$/],
   ['industry',/^industry-egg-736-(?:xrl0004(?:-retry)?|xrl000[235]|drlk005)$/],
   ['orbital',/^lift-732-(?:command|loss)$/],
   ['storm',/^storm-(?:637|638-9828)$/],

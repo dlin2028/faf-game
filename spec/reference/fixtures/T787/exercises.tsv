@@ -1,0 +1,233 @@
+panel	id	seq	unit	mechanic	stage	scope	state	rows	unequal
+T722	industry-clearance-722-pause-a	1	xsb0201	factory	census	pause to xsl0202	matched	1085	0
+T722	industry-clearance-722-pause-a	2	xsb0201	interruption	census	pause on xsl0202	matched	1085	0
+T722	industry-clearance-722-pause-p	1	xsb0201	factory	census	pause to xsl0202	matched	1085	0
+T722	industry-clearance-722-pause-p	2	xsb0201	interruption	census	pause on xsl0202	matched	1085	0
+T722	industry-clearance-722-steady-a	1	xsb0201	factory	census	steady to xsl0202	matched	1083	0
+T722	industry-clearance-722-steady-p	1	xsb0201	factory	census	steady to xsl0202	matched	1083	0
+T725	industry-support-725-aeon-air-a	1	uab0202	factory	census	steady to uaa0101	matched	1183	0
+T725	industry-support-725-aeon-air-a	2	uab0302	factory	census	steady to uaa0102	matched	1183	0
+T725	industry-support-725-aeon-air-a	3	zab9502	factory	census	pause to daa0206	matched	1185	0
+T725	industry-support-725-aeon-air-a	4	zab9502	interruption	census	pause on daa0206	matched	1185	0
+T725	industry-support-725-aeon-air-a	5	zab9602	factory	census	pause to uaa0302	matched	1185	0
+T725	industry-support-725-aeon-air-a	6	zab9602	interruption	census	pause on uaa0302	matched	1185	0
+T725	industry-support-725-aeon-air-p	1	uab0202	factory	census	steady to uaa0101	matched	1183	0
+T725	industry-support-725-aeon-air-p	2	uab0302	factory	census	steady to uaa0102	matched	1183	0
+T725	industry-support-725-aeon-air-p	3	zab9502	factory	census	pause to daa0206	matched	1185	0
+T725	industry-support-725-aeon-air-p	4	zab9502	interruption	census	pause on daa0206	matched	1185	0
+T725	industry-support-725-aeon-air-p	5	zab9602	factory	census	pause to uaa0302	matched	1185	0
+T725	industry-support-725-aeon-air-p	6	zab9602	interruption	census	pause on uaa0302	matched	1185	0
+T725	industry-support-725-aeon-land-a	1	uab0201	factory	census	steady to ual0101	matched	783	0
+T725	industry-support-725-aeon-land-a	2	uab0301	factory	census	steady to ual0106	matched	783	0
+T725	industry-support-725-aeon-land-a	3	zab9501	factory	census	pause to ual0208	matched	785	0
+T725	industry-support-725-aeon-land-a	4	zab9501	interruption	census	pause on ual0208	matched	785	0
+T725	industry-support-725-aeon-land-a	5	zab9601	factory	census	pause to ual0309	matched	785	0
+T725	industry-support-725-aeon-land-a	6	zab9601	interruption	census	pause on ual0309	matched	785	0
+T725	industry-support-725-aeon-land-p	1	uab0201	factory	census	steady to ual0101	matched	783	0
+T725	industry-support-725-aeon-land-p	2	uab0301	factory	census	steady to ual0106	matched	783	0
+T725	industry-support-725-aeon-land-p	3	zab9501	factory	census	pause to ual0208	matched	785	0
+T725	industry-support-725-aeon-land-p	4	zab9501	interruption	census	pause on ual0208	matched	785	0
+T725	industry-support-725-aeon-land-p	5	zab9601	factory	census	pause to ual0309	matched	785	0
+T725	industry-support-725-aeon-land-p	6	zab9601	interruption	census	pause on ual0309	matched	785	0
+T725	industry-support-725-cybran-air-a	1	urb0202	factory	census	steady to ura0101	matched	1183	0
+T725	industry-support-725-cybran-air-a	2	urb0302	factory	census	steady to ura0102	matched	1183	0
+T725	industry-support-725-cybran-air-a	3	zrb9502	factory	census	pause to ura0204	matched	1185	0
+T725	industry-support-725-cybran-air-a	4	zrb9502	interruption	census	pause on ura0204	matched	1185	0
+T725	industry-support-725-cybran-air-a	5	zrb9602	factory	census	pause to ura0302	matched	1185	0
+T725	industry-support-725-cybran-air-a	6	zrb9602	interruption	census	pause on ura0302	matched	1185	0
+T725	industry-support-725-cybran-air-p	1	urb0202	factory	census	steady to ura0101	matched	1183	0
+T725	industry-support-725-cybran-air-p	2	urb0302	factory	census	steady to ura0102	matched	1183	0
+T725	industry-support-725-cybran-air-p	3	zrb9502	factory	census	pause to ura0204	matched	1185	0
+T725	industry-support-725-cybran-air-p	4	zrb9502	interruption	census	pause on ura0204	matched	1185	0
+T725	industry-support-725-cybran-air-p	5	zrb9602	factory	census	pause to ura0302	matched	1185	0
+T725	industry-support-725-cybran-air-p	6	zrb9602	interruption	census	pause on ura0302	matched	1185	0
+T725	industry-support-725-cybran-land-a	1	urb0201	factory	census	steady to url0101	matched	783	0
+T725	industry-support-725-cybran-land-a	2	urb0301	factory	census	steady to url0106	matched	783	0
+T725	industry-support-725-cybran-land-a	3	zrb9501	factory	census	pause to url0208	matched	785	0
+T725	industry-support-725-cybran-land-a	4	zrb9501	interruption	census	pause on url0208	matched	785	0
+T725	industry-support-725-cybran-land-a	5	zrb9601	factory	census	pause to url0309	matched	785	0
+T725	industry-support-725-cybran-land-a	6	zrb9601	interruption	census	pause on url0309	matched	785	0
+T725	industry-support-725-cybran-land-p	1	urb0201	factory	census	steady to url0101	matched	783	0
+T725	industry-support-725-cybran-land-p	2	urb0301	factory	census	steady to url0106	matched	783	0
+T725	industry-support-725-cybran-land-p	3	zrb9501	factory	census	pause to url0208	matched	785	0
+T725	industry-support-725-cybran-land-p	4	zrb9501	interruption	census	pause on url0208	matched	785	0
+T725	industry-support-725-cybran-land-p	5	zrb9601	factory	census	pause to url0309	matched	785	0
+T725	industry-support-725-cybran-land-p	6	zrb9601	interruption	census	pause on url0309	matched	785	0
+T725	industry-support-725-seraphim-air-a	1	xsb0202	factory	census	steady to xsa0101	matched	1183	0
+T725	industry-support-725-seraphim-air-a	2	xsb0302	factory	census	steady to xsa0102	matched	1183	0
+T725	industry-support-725-seraphim-air-a	3	zsb9502	factory	census	pause to xsa0204	matched	1185	0
+T725	industry-support-725-seraphim-air-a	4	zsb9502	interruption	census	pause on xsa0204	matched	1185	0
+T725	industry-support-725-seraphim-air-a	5	zsb9602	factory	census	pause to xsa0302	matched	1185	0
+T725	industry-support-725-seraphim-air-a	6	zsb9602	interruption	census	pause on xsa0302	matched	1185	0
+T725	industry-support-725-seraphim-air-p	1	xsb0202	factory	census	steady to xsa0101	matched	1183	0
+T725	industry-support-725-seraphim-air-p	2	xsb0302	factory	census	steady to xsa0102	matched	1183	0
+T725	industry-support-725-seraphim-air-p	3	zsb9502	factory	census	pause to xsa0204	matched	1185	0
+T725	industry-support-725-seraphim-air-p	4	zsb9502	interruption	census	pause on xsa0204	matched	1185	0
+T725	industry-support-725-seraphim-air-p	5	zsb9602	factory	census	pause to xsa0302	matched	1185	0
+T725	industry-support-725-seraphim-air-p	6	zsb9602	interruption	census	pause on xsa0302	matched	1185	0
+T725	industry-support-725-seraphim-land-a	1	xsb0201	factory	census	steady to xsl0101	matched	783	0
+T725	industry-support-725-seraphim-land-a	2	xsb0301	factory	census	steady to xsl0104	matched	783	0
+T725	industry-support-725-seraphim-land-a	3	zsb9501	factory	census	pause to xsl0208	matched	785	0
+T725	industry-support-725-seraphim-land-a	4	zsb9501	interruption	census	pause on xsl0208	matched	785	0
+T725	industry-support-725-seraphim-land-a	5	zsb9601	factory	census	pause to xsl0309	matched	785	0
+T725	industry-support-725-seraphim-land-a	6	zsb9601	interruption	census	pause on xsl0309	matched	785	0
+T725	industry-support-725-seraphim-land-p	1	xsb0201	factory	census	steady to xsl0101	matched	783	0
+T725	industry-support-725-seraphim-land-p	2	xsb0301	factory	census	steady to xsl0104	matched	783	0
+T725	industry-support-725-seraphim-land-p	3	zsb9501	factory	census	pause to xsl0208	matched	785	0
+T725	industry-support-725-seraphim-land-p	4	zsb9501	interruption	census	pause on xsl0208	matched	785	0
+T725	industry-support-725-seraphim-land-p	5	zsb9601	factory	census	pause to xsl0309	matched	785	0
+T725	industry-support-725-seraphim-land-p	6	zsb9601	interruption	census	pause on xsl0309	matched	785	0
+T725	industry-support-725-uef-air-a	1	ueb0202	factory	census	steady to uea0101	matched	1083	0
+T725	industry-support-725-uef-air-a	2	ueb0302	factory	census	steady to uea0102	matched	1083	0
+T725	industry-support-725-uef-air-a	3	zeb9502	factory	census	pause to uea0203	matched	1085	0
+T725	industry-support-725-uef-air-a	4	zeb9502	interruption	census	pause on uea0203	matched	1085	0
+T725	industry-support-725-uef-air-a	5	zeb9602	factory	census	pause to uea0302	matched	1085	0
+T725	industry-support-725-uef-air-a	6	zeb9602	interruption	census	pause on uea0302	matched	1085	0
+T725	industry-support-725-uef-air-p	1	ueb0202	factory	census	steady to uea0101	matched	1083	0
+T725	industry-support-725-uef-air-p	2	ueb0302	factory	census	steady to uea0102	matched	1083	0
+T725	industry-support-725-uef-air-p	3	zeb9502	factory	census	pause to uea0203	matched	1085	0
+T725	industry-support-725-uef-air-p	4	zeb9502	interruption	census	pause on uea0203	matched	1085	0
+T725	industry-support-725-uef-air-p	5	zeb9602	factory	census	pause to uea0302	matched	1085	0
+T725	industry-support-725-uef-air-p	6	zeb9602	interruption	census	pause on uea0302	matched	1085	0
+T725	industry-support-725-uef-land-a	1	ueb0201	factory	census	steady to uel0101	matched	783	0
+T725	industry-support-725-uef-land-a	2	ueb0301	factory	census	steady to uel0106	matched	783	0
+T725	industry-support-725-uef-land-a	3	zeb9501	factory	census	pause to uel0208	matched	785	0
+T725	industry-support-725-uef-land-a	4	zeb9501	interruption	census	pause on uel0208	matched	785	0
+T725	industry-support-725-uef-land-a	5	zeb9601	factory	census	pause to uel0309	matched	785	0
+T725	industry-support-725-uef-land-a	6	zeb9601	interruption	census	pause on uel0309	matched	785	0
+T725	industry-support-725-uef-land-p	1	ueb0201	factory	census	steady to uel0101	matched	783	0
+T725	industry-support-725-uef-land-p	2	ueb0301	factory	census	steady to uel0106	matched	783	0
+T725	industry-support-725-uef-land-p	3	zeb9501	factory	census	pause to uel0208	matched	785	0
+T725	industry-support-725-uef-land-p	4	zeb9501	interruption	census	pause on uel0208	matched	785	0
+T725	industry-support-725-uef-land-p	5	zeb9601	factory	census	pause to uel0309	matched	785	0
+T725	industry-support-725-uef-land-p	6	zeb9601	interruption	census	pause on uel0309	matched	785	0
+T726	industry-clearance-726-pause-a	1	xsb0201	factory	census	pause to xsl0202	matched	1485	0
+T726	industry-clearance-726-pause-a	2	xsb0201	interruption	census	pause on xsl0202	matched	1485	0
+T726	industry-clearance-726-pause-p	1	xsb0201	factory	census	pause to xsl0202	matched	1485	0
+T726	industry-clearance-726-pause-p	2	xsb0201	interruption	census	pause on xsl0202	matched	1485	0
+T726	industry-clearance-726-steady-a	1	xsb0201	factory	census	steady to xsl0202	matched	1483	0
+T726	industry-clearance-726-steady-p	1	xsb0201	factory	census	steady to xsl0202	matched	1483	0
+T731	industry-clearance-731-pause-p	1	xsb0103	factory	release	pause to xss0103	matched	1904	0
+T731	industry-clearance-731-pause-p	2	xss0103	movement	motion	pause south after release	matched	2853	0
+T731	industry-clearance-731-pause-p	3	xsb0103	interruption	census	pause on xss0103	matched	1884	0
+T731	industry-clearance-731-steady-p	1	xsb0103	factory	release	steady to xss0103	matched	1904	0
+T731	industry-clearance-731-steady-p	2	xss0103	movement	motion	steady south after release	matched	2846	0
+T732	lift-732-command-a	1	xeb2402	factory	factory	replacement through construction and release after command	matched	4297	0
+T732	lift-732-command-a	2	xea0002	destruction	discarded	first satellite removed after command	matched	1214	0
+T732	lift-732-command-p	1	xeb2402	factory	factory	replacement through construction and release after command	matched	4297	0
+T732	lift-732-command-p	2	xea0002	destruction	discarded	first satellite removed after command	matched	1214	0
+T732	lift-732-command-p	3	xea0002	death-effects	branch	ordered death callbacks	matched	5	0
+T732	lift-732-command-p	4	xea0002	death-effects	link	debris attachment	matched	2	0
+T732	lift-732-loss-a	1	xeb2402	factory	factory	replacement through construction and release after loss	matched	4347	0
+T732	lift-732-loss-a	2	xea0002	destruction	discarded	first satellite removed after loss	matched	1268	0
+T732	lift-732-loss-p	1	xeb2402	factory	factory	replacement through construction and release after loss	matched	4347	0
+T732	lift-732-loss-p	2	xea0002	destruction	discarded	first satellite removed after loss	matched	1268	0
+T732	lift-732-loss-p	3	xea0002	death-effects	branch	ordered death callbacks	matched	5	0
+T732	lift-732-loss-p	4	xea0002	death-effects	link	debris attachment	matched	2	0
+T736	industry-egg-736-drlk005-a	1	drlk005	factory	subject	one-shot production drlk005 to drlk001 (produced)	matched	2722	0
+T736	industry-egg-736-drlk005-a	2	xrl0403	construction	subject	mobile build drlk005 to drlk001 (produced)	matched	2722	0
+T736	industry-egg-736-drlk005-p	1	drlk005	factory	subject	one-shot production drlk005 to drlk001 (produced)	matched	2724	0
+T736	industry-egg-736-drlk005-p	2	xrl0403	construction	subject	mobile build drlk005 to drlk001 (produced)	matched	2724	0
+T736	industry-egg-736-xrl0002-a	1	xrl0002	factory	subject	one-shot production xrl0002 to url0309 (produced)	matched	2866	0
+T736	industry-egg-736-xrl0002-a	2	xrl0403	construction	subject	mobile build xrl0002 to url0309 (produced)	matched	2866	0
+T736	industry-egg-736-xrl0002-p	1	xrl0002	factory	subject	one-shot production xrl0002 to url0309 (produced)	matched	2868	0
+T736	industry-egg-736-xrl0002-p	2	xrl0403	construction	subject	mobile build xrl0002 to url0309 (produced)	matched	2868	0
+T736	industry-egg-736-xrl0003-a	1	xrl0003	factory	subject	one-shot production xrl0003 to xrl0305 (produced)	matched	2542	0
+T736	industry-egg-736-xrl0003-a	2	xrl0403	construction	subject	mobile build xrl0003 to xrl0305 (produced)	matched	2542	0
+T736	industry-egg-736-xrl0003-p	1	xrl0003	factory	subject	one-shot production xrl0003 to xrl0305 (produced)	matched	2544	0
+T736	industry-egg-736-xrl0003-p	2	xrl0403	construction	subject	mobile build xrl0003 to xrl0305 (produced)	matched	2544	0
+T736	industry-egg-736-xrl0004-a	1	xrl0004	factory	subject	one-shot production xrl0004 to url0205 (produced)	matched	2942	0
+T736	industry-egg-736-xrl0004-a	2	xrl0403	construction	subject	mobile build xrl0004 to url0205 (produced)	matched	2942	0
+T736	industry-egg-736-xrl0004-p	1	xrl0004	factory	subject	one-shot production xrl0004 to url0205 (produced)	matched	2944	0
+T736	industry-egg-736-xrl0004-p	2	xrl0403	construction	subject	mobile build xrl0004 to url0205 (produced)	matched	2944	0
+T736	industry-egg-736-xrl0004-retry-a	1	xrl0004	factory	subject	one-shot production xrl0004 to url0205 (rejoined)	matched	2921	0
+T736	industry-egg-736-xrl0004-retry-a	2	xrl0403	construction	subject	mobile build xrl0004 to url0205 (rejoined)	matched	2921	0
+T736	industry-egg-736-xrl0004-retry-a	3	xrl0403	interruption	cancel	partial work on xrl0004	matched	2921	0
+T736	industry-egg-736-xrl0004-retry-p	1	xrl0004	factory	subject	one-shot production xrl0004 to url0205 (rejoined)	matched	2923	0
+T736	industry-egg-736-xrl0004-retry-p	2	xrl0403	construction	subject	mobile build xrl0004 to url0205 (rejoined)	matched	2923	0
+T736	industry-egg-736-xrl0004-retry-p	3	xrl0403	interruption	cancel	partial work on xrl0004	matched	2923	0
+T736	industry-egg-736-xrl0005-a	1	xrl0005	factory	subject	one-shot production xrl0005 to url0304 (produced)	matched	2592	0
+T736	industry-egg-736-xrl0005-a	2	xrl0403	construction	subject	mobile build xrl0005 to url0304 (produced)	matched	2592	0
+T736	industry-egg-736-xrl0005-p	1	xrl0005	factory	subject	one-shot production xrl0005 to url0304 (produced)	matched	2594	0
+T736	industry-egg-736-xrl0005-p	2	xrl0403	construction	subject	mobile build xrl0005 to url0304 (produced)	matched	2594	0
+T740	patrol-740-move-a	1	ual0105	movement	travel	move path around boulder	matched	235	0
+T740	patrol-740-move-p	1	ual0105	movement	travel	move path around boulder	matched	235	0
+T740	patrol-740-patrol-a	1	ual0105	movement	travel	patrol path around boulder	matched	235	0
+T740	patrol-740-patrol-a	2	ual0105	patrol	order	single patrol command	matched	235	0
+T740	patrol-740-patrol-a	3	ual0105	movement	travel	patrol return leg	unobserved	0	0
+T740	patrol-740-patrol-a	4	ual0105	reclaim	work	patrol on identified boulder	matched	705	0
+T740	patrol-740-patrol-p	1	ual0105	movement	travel	patrol path around boulder	matched	235	0
+T740	patrol-740-patrol-p	2	ual0105	patrol	order	single patrol command	matched	235	0
+T740	patrol-740-patrol-p	3	ual0105	movement	travel	patrol return leg	unobserved	0	0
+T740	patrol-740-patrol-p	4	ual0105	reclaim	work	patrol on identified boulder	matched	705	0
+T740	patrol-740-reclaim-a	1	ual0105	reclaim	work	reclaim on identified boulder	matched	705	0
+T740	patrol-740-reclaim-p	1	ual0105	reclaim	work	reclaim on identified boulder	matched	705	0
+T741	patrol-741-move-a	1	ual0105	movement	travel	move path around boulder	matched	561	0
+T741	patrol-741-move-a	2	ual0105	movement	queue	remove both move waypoints	matched	561	0
+T741	patrol-741-move-a	3	ual0105	movement	travel	move return leg	matched	561	0
+T741	patrol-741-move-p	1	ual0105	movement	travel	move path around boulder	matched	561	0
+T741	patrol-741-move-p	2	ual0105	movement	queue	remove both move waypoints	matched	561	0
+T741	patrol-741-move-p	3	ual0105	movement	travel	move return leg	matched	561	0
+T741	patrol-741-patrol-a	1	ual0105	movement	travel	patrol path around boulder	matched	928	0
+T741	patrol-741-patrol-a	2	ual0105	patrol	queue	rotate both patrol waypoints	matched	928	0
+T741	patrol-741-patrol-a	3	ual0105	movement	travel	patrol return leg	matched	928	0
+T741	patrol-741-patrol-a	4	ual0105	patrol	travel	renewed outward leg	matched	928	0
+T741	patrol-741-patrol-a	5	ual0105	reclaim	work	patrol on identified boulder	matched	946	0
+T741	patrol-741-patrol-p	1	ual0105	movement	travel	patrol path around boulder	matched	928	0
+T741	patrol-741-patrol-p	2	ual0105	patrol	queue	rotate both patrol waypoints	matched	928	0
+T741	patrol-741-patrol-p	3	ual0105	movement	travel	patrol return leg	matched	928	0
+T741	patrol-741-patrol-p	4	ual0105	patrol	travel	renewed outward leg	matched	928	0
+T741	patrol-741-patrol-p	5	ual0105	reclaim	work	patrol on identified boulder	matched	946	0
+T763	service-763-a	1	ual0105	repair	work	same allied UEB1101 restored to 600 HP	matched	469	0
+T763	service-763-a	2	ual0303	repair	work	same allied UEB1101 restored to 600 HP	matched	469	0
+T763	service-763-a	3	url0107	repair	work	same allied UEB1101 restored to 600 HP	unobserved	0	0
+T763	service-763-a	4	xrl0403	repair	work	same allied UEB1101 restored to 600 HP	matched	469	0
+T763	service-763-a	5	ual0105	reclaim	work	identified neutral boulder removed	matched	469	0
+T763	service-763-a	6	ual0303	reclaim	work	identified neutral boulder removed	matched	469	0
+T763	service-763-a	7	xrl0403	reclaim	work	identified neutral boulder removed	matched	469	0
+T763	service-763-complete-a	1	ual0105	repair	work	same allied UEB1101 restored to 600 HP	matched	629	0
+T763	service-763-complete-a	2	ual0303	repair	work	same allied UEB1101 restored to 600 HP	matched	629	0
+T763	service-763-complete-a	3	url0107	repair	work	same allied UEB1101 restored to 600 HP	matched	629	0
+T763	service-763-complete-a	4	xrl0403	repair	work	same allied UEB1101 restored to 600 HP	matched	629	0
+T763	service-763-complete-a	5	ual0105	reclaim	work	identified neutral boulder removed	matched	629	0
+T763	service-763-complete-a	6	ual0303	reclaim	work	identified neutral boulder removed	matched	629	0
+T763	service-763-complete-a	7	xrl0403	reclaim	work	identified neutral boulder removed	matched	629	0
+T763	service-763-complete-fx-p	1	ual0105	repair	work	same allied UEB1101 restored to 600 HP	matched	629	0
+T763	service-763-complete-fx-p	2	ual0303	repair	work	same allied UEB1101 restored to 600 HP	matched	629	0
+T763	service-763-complete-fx-p	3	url0107	repair	work	same allied UEB1101 restored to 600 HP	matched	629	0
+T763	service-763-complete-fx-p	4	xrl0403	repair	work	same allied UEB1101 restored to 600 HP	matched	629	0
+T763	service-763-complete-fx-p	5	ual0105	reclaim	work	identified neutral boulder removed	matched	629	0
+T763	service-763-complete-fx-p	6	ual0303	reclaim	work	identified neutral boulder removed	matched	629	0
+T763	service-763-complete-fx-p	7	xrl0403	reclaim	work	identified neutral boulder removed	matched	629	0
+T763	service-763-p	1	ual0105	repair	work	same allied UEB1101 restored to 600 HP	matched	469	0
+T763	service-763-p	2	ual0303	repair	work	same allied UEB1101 restored to 600 HP	matched	469	0
+T763	service-763-p	3	url0107	repair	work	same allied UEB1101 restored to 600 HP	unobserved	0	0
+T763	service-763-p	4	xrl0403	repair	work	same allied UEB1101 restored to 600 HP	matched	469	0
+T763	service-763-p	5	ual0105	reclaim	work	identified neutral boulder removed	matched	469	0
+T763	service-763-p	6	ual0303	reclaim	work	identified neutral boulder removed	matched	469	0
+T763	service-763-p	7	xrl0403	reclaim	work	identified neutral boulder removed	matched	469	0
+T771	helpers-771-p	1	uea0003	repair	work	focused helper during allied UEB1201 restoration	matched	935	0
+T771	helpers-771-p	2	uea0003	interruption	work	same helper stopped and resumed repair	matched	935	0
+T771	helpers-771-p	3	uea0003	reclaim	work	joint UEB1101 reclaim with falling HP and removal	matched	934	0
+T771	helpers-771-p	4	ura0001o	repair	work	focused helper during allied UEB1201 restoration	matched	621	0
+T771	helpers-771-p	5	ura0001o	interruption	work	same helper stopped and resumed repair	matched	621	0
+T771	helpers-771-p	6	ura0002o	repair	work	focused helper during allied UEB1201 restoration	matched	625	0
+T771	helpers-771-p	7	ura0002o	interruption	work	same helper stopped and resumed repair	matched	625	0
+T771	helpers-771-p	8	ura0003o	repair	work	focused helper during allied UEB1201 restoration	matched	657	0
+T771	helpers-771-p	9	ura0003o	interruption	work	same helper stopped and resumed repair	matched	657	0
+T778	pods-778-p	1	uea0003	reclaim	activity	owner-issued UEB1101 reclaim with focused pod and removal	matched	7349	0
+T778	pods-778-p	2	uea0003	capture	activity	direct pod capture and UEB1101 ownership transfer	matched	7349	0
+T778	pods-778-p	3	uea0001	reclaim	activity	owner-issued UEB1101 reclaim with focused pod and removal	matched	6444	0
+T778	pods-778-p	4	uea0001	capture	activity	direct pod capture and UEB1101 ownership transfer	matched	6444	0
+T785	industry-hq-785-p	1	uab0301	factory	census	pause to ual0106	matched	565	0
+T785	industry-hq-785-p	2	uab0301	interruption	census	pause on ual0106	matched	565	0
+T785	industry-hq-785-p	3	urb0301	factory	census	pause to url0106	matched	565	0
+T785	industry-hq-785-p	4	urb0301	interruption	census	pause on url0106	matched	565	0
+T785	industry-hq-785-p	5	ueb0301	factory	census	pause to uel0106	matched	565	0
+T785	industry-hq-785-p	6	ueb0301	interruption	census	pause on uel0106	matched	565	0
+T785	industry-hq-785-p	7	xsb0301	factory	census	pause to xsl0104	matched	565	0
+T785	industry-hq-785-p	8	xsb0301	interruption	census	pause on xsl0104	matched	565	0
+T788	industry-egg-736-xrl0005-a	1	xrl0005	factory	subject	one-shot production xrl0005 to url0304 (produced)	matched	2592	0
+T788	industry-egg-736-xrl0005-a	2	xrl0403	construction	subject	mobile build xrl0005 to url0304 (produced)	matched	2592	0
+T788	industry-egg-736-xrl0005-p	1	xrl0005	factory	subject	one-shot production xrl0005 to url0304 (produced)	matched	2594	0
+T788	industry-egg-736-xrl0005-p	2	xrl0403	construction	subject	mobile build xrl0005 to url0304 (produced)	matched	2594	0
