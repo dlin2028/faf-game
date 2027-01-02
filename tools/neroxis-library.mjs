@@ -3,9 +3,9 @@ import { lstatSync, readdirSync, readFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { checkedFile, distinct, isWithin, publish, sha256 } from './files.mjs'
 import { fieldRecipe, verifyField } from './neroxis.mjs'
-import { eight, fields, fourteen, plateau, sevenFields, six, sixteen, syrtis114Pins, syrtis116Pins, syrtis118Pins, syrtis120Pins, syrtis124Pins, syrtis129Pins, ten, threeFields, twelve } from './neroxis-field.mjs'
+import { eight, fields, fourteen, plateau, sevenFields, six, sixteen, syrtis114Pins, syrtis116Pins, syrtis118Pins, syrtis120Pins, syrtis124Pins, syrtis129Pins, syrtis132Pins, ten, threeFields, twelve } from './neroxis-field.mjs'
 import { customCapacity, libraryLauncher, pickerCapacity } from './neroxis-launcher.mjs'
-import { base113, base114, base116, base118, base120, base124, base129, neroxis112, plateauPlan, verifyPlayer } from './neroxis-player.mjs'
+import { base113, base114, base116, base118, base120, base124, base129, base132, neroxis112, plateauPlan, verifyPlayer } from './neroxis-player.mjs'
 import { recheck } from './package.mjs'
 
 export const libraryPin = '8e3baac83b0e64aedc9f756eeb3385799e8c90aae09f25f0180db017abb7fd30'
@@ -16,7 +16,8 @@ export const neroxis118 = syrtis118Pins.player
 export const neroxis120 = syrtis120Pins.player
 export const neroxis124 = syrtis124Pins.player
 export const neroxis129 = syrtis129Pins.player
-const needsSeparateFiles = pin => [neroxis114,neroxis116,neroxis118,neroxis120,neroxis124,neroxis129].includes(pin)
+export const neroxis132 = syrtis132Pins.player
+const needsSeparateFiles = pin => [neroxis114,neroxis116,neroxis118,neroxis120,neroxis124,neroxis129,neroxis132].includes(pin)
 const source = 'tools/neroxis-library.mjs'
 const additions = new Map([
   [six, { fixture:'T538', mass:72, hydro:6, markers:'28c65c3dd7380f72aed4d905c3f63594926a4023d4746baf95b17cc24d3f071e',
@@ -92,6 +93,7 @@ export const plan118 = base => sevenFieldPlan(base,base118)
 export const plan120 = base => sevenFieldPlan(base,base120)
 export const plan124 = base => sevenFieldPlan(base,base124)
 export const plan129 = base => sevenFieldPlan(base,base129)
+export const plan132 = base => sevenFieldPlan(base,base132)
 
 function sevenFieldPlan(base,pin) {
   const { manifest, updates } = plateauPlan(base,pin)
@@ -157,6 +159,7 @@ export const verify118 = root => verify(root,neroxis118,sevenFields)
 export const verify120 = root => verify(root,neroxis120,sevenFields)
 export const verify124 = root => verify(root,neroxis124,sevenFields)
 export const verify129 = root => verify(root,neroxis129,sevenFields)
+export const verify132 = root => verify(root,neroxis132,sevenFields)
 
 export function installLibrary(output,base,generated) {
   verifyPlayer(base,neroxis112)
@@ -191,6 +194,10 @@ export function install124(output,base,...roots) {
 
 export function install129(output,base,...roots) {
   return installLibraryFields(output,base,roots,sevenFields,base129,plan129,neroxis129,verify129)
+}
+
+export function install132(output,base,...roots) {
+  return installLibraryFields(output,base,roots,sevenFields,base132,plan132,neroxis132,verify132)
 }
 
 function installLibraryFields(output,base,roots,maps,input,plan,pin,check) {
@@ -239,9 +246,10 @@ if (import.meta.main) {
     ['install-120',[8,install120]], ['verify-120',[0,verify120]],
     ['install-124',[8,install124]], ['verify-124',[0,verify124]],
     ['install-129',[8,install129]], ['verify-129',[0,verify129]],
+    ['install-132',[8,install132]], ['verify-132',[0,verify132]],
   ])
   const [count,run] = modes.get(mode) ?? []
   assert(output && args.length === count && args.every(Boolean),
-    'Use install <output> <T536> <T538-root>, install-eight <output> <sim-113> or install-114/116 <output> <matching sim-114/116> with <T525-root> <T538-root> <T547-root>, install-118/120/124/129 <output> <matching sim-118/120/124/129> with seven generated roots in start count order, or verify[-eight|-114|-116|-118|-120|-124|-129] <library>')
+    'Use install <output> <T536> <T538-root>, install-eight <output> <sim-113> or install-114/116 <output> <matching sim-114/116> with <T525-root> <T538-root> <T547-root>, install-118/120/124/129/132 <output> <matching sim-118/120/124/129/132> with seven generated roots in start count order, or verify[-eight|-114|-116|-118|-120|-124|-129|-132] <library>')
   console.log(JSON.stringify(run(output,...args)))
 }

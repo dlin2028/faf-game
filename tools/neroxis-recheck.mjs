@@ -3,13 +3,13 @@ import { readFileSync } from 'node:fs'
 import { resolve, join } from 'node:path'
 import { setImmediate } from 'node:timers/promises'
 import { withStableKit } from './differential/stable-kit.mjs'
-import { check120, check124, check129 } from '../spec/reproduction/syrtis.mjs'
+import { check120, check124, check129, check132 } from '../spec/reproduction/syrtis.mjs'
 import { auditAccess, auditRegistry } from './access.mjs'
 import { table } from './differential/tables.mjs'
 import { checkedFile, fileMatches, freshDirectory, hashFile } from './files.mjs'
 import { fingerprints, launch, stage } from './headless-match.mjs'
-import { syrtis120Pins, syrtis124Pins, syrtis129Pins } from './neroxis-field.mjs'
-import { verify120, verify124, verify129 } from './neroxis-library.mjs'
+import { syrtis120Pins, syrtis124Pins, syrtis129Pins, syrtis132Pins } from './neroxis-field.mjs'
+import { verify120, verify124, verify129, verify132 } from './neroxis-library.mjs'
 import { rosterPlan } from './neroxis-rosters.mjs'
 import { notices } from './trial.mjs'
 import { readReplayResults } from './replay/outcomes.mjs'
@@ -21,6 +21,7 @@ const profiles = [
   {pins:syrtis120Pins, player:verify120, independent:check120, editions:[120]},
   {pins:syrtis124Pins, player:verify124, independent:check124, editions:[121,122,123,124]},
   {pins:syrtis129Pins, player:verify129, independent:check129, editions:[125,126,127,128,129]},
+  {pins:syrtis132Pins, player:verify132, independent:check132, editions:[130,131,132]},
 ]
 
 export function readerProfile(digest) {
@@ -34,7 +35,7 @@ export function readerProfile(digest) {
     }
     return {kit,verify:checks[kit],paths:[...paths]}
   }
-  throw Error('Expected a verified T615, T635 or T677 installation')
+  throw Error('Expected a verified T615, T635, T677 or T744 installation')
 }
 const cases = [
   ...table(fixture('T602','trials.tsv')).map(row=>['T602',row.case]),

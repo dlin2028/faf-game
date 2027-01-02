@@ -35,6 +35,11 @@ export const syrtis129Pins = Object.freeze({
   independent: 'c156c75981d081817db8c9e2fd20c41c3b5795a7f913e3e5ff10369cf711acdd',
 })
 
+export const syrtis132Pins = Object.freeze({
+  player: '7810cb32a7dde2da0b567c0cfa346c4de1291681b6e25d87b255b612871004f2',
+  independent: '7dc6290424615d2f939d0839a8c56575e32d85a7f36063d0cdfa0b748c6395ed',
+})
+
 export const generatedName = fieldName
 export const generatedTerrain = '/maps/' + generatedName + '/' + generatedName + '.scmap'
 export const generatedScenario = generatedTerrain.slice(0,-6) + '_scenario.lua'
@@ -63,6 +68,7 @@ const providers = [
   { revision:'reproduction-sim-120-syrtis', pins:syrtis120Pins, fields:sevenFields, generated:6461, bytes:2758446818 },
   { revision:'reproduction-sim-124-syrtis', pins:syrtis124Pins, fields:sevenFields, generated:6461, bytes:2758725662 },
   { revision:'reproduction-sim-129-syrtis', pins:syrtis129Pins, fields:sevenFields, generated:6461, bytes:2759404334 },
+  { revision:'reproduction-sim-132-syrtis', pins:syrtis132Pins, fields:sevenFields, generated:6461, bytes:2759423934 },
 ].map(Object.freeze)
 
 export const syrtisRevision = revision => providers.find(row => row.revision === revision)

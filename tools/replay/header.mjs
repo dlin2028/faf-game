@@ -16,7 +16,7 @@ function humanNetworkLabel(producer) {
 }
 
 function checkScenario(scenario, terrain, offset, producer, unsupported) {
-  const network = producer === 'peer' || !!humanNetworkLabel(producer)
+  const network = producer === 'peer' || producer === 'syrtis-launch' || !!humanNetworkLabel(producer)
   requireTable(scenario, offset)
   if (scenario.map !== terrain || !terrain) fail('TERRAIN', offset, 'terrain differs from scenario.map')
   const options = scenario.Options
@@ -36,7 +36,7 @@ function checkScenario(scenario, terrain, offset, producer, unsupported) {
     if (producer === 'skirmish' && key === 'FafInstantAssist') continue
     if (key in options && !['Off', 'false', false].includes(options[key])) unsupported(offset, key)
   }
-  if (producer === 'native-peer') {
+  if (producer === 'native-peer' || producer === 'syrtis-launch') {
     if (options.ScfaSimFixes !== faf3840Fixes) unsupported(offset, 'expected native FAF 3840 fixes')
   } else if ('ScfaSimFixes' in options && (network || options.ScfaSimFixes !== faf3840Fixes)) {
     unsupported(offset, 'simulation fixes conflict with producer or version')
@@ -161,7 +161,7 @@ export function readHeader(r, producer, unsupported) {
   }
   if (cheats) unsupported(offsets.cheats, 'cheats enabled')
   offsets.armies = r.pos
-  const roster = readArmies(r, sources, producer, unsupported)
+  const roster = readArmies(r, sources, producer === 'syrtis-launch' ? 'peer' : producer, unsupported)
   offsets.army = roster.offsets
   offsets.seed = r.pos
   const seed = r.i32()

@@ -6,16 +6,24 @@ import settings from '../../spec/reference/fixtures/T01/settings.json' with { ty
 
 const extras = ['ARMY_17', 'NEUTRAL_CIVILIAN']
 
+export function isOrderProfile(producer) {
+  return producer === 'syrtis-orders' || producer === 'syrtis-launch'
+}
+
+export function isSyrtisPeer(producer) {
+  return producer === 'syrtis-peer' || isOrderProfile(producer)
+}
+
 // Command army IDs are zero based. GameResult uses one-based army numbers.
 export function syrtisRoster(header, producer) {
   const { armies, sources, scenario, terrain } = header
   const field = generatedField(terrain)
   if (!field) {
-    requireFact(producer !== 'syrtis-peer' && !terrain?.toLowerCase().startsWith('/maps/neroxis_map_generator_'),
+    requireFact(!isSyrtisPeer(producer) && !terrain?.toLowerCase().startsWith('/maps/neroxis_map_generator_'),
       'Unknown generated terrain')
     return null
   }
-  const peer = producer === 'syrtis-peer'
+  const peer = isSyrtisPeer(producer)
   const count = armies.length - extras.length
   const options = scenario.Options
   const stem = field.scenarioFile.slice(0, -'_scenario.lua'.length)
@@ -25,8 +33,11 @@ export function syrtisRoster(header, producer) {
   requireFact(count >= 2 && count <= field.slots && armies.every((a, i) => a.id === i),
     'Invalid generated field roster')
   if (peer) {
+    const validFixes = producer === 'syrtis-launch'
+      ? options.ScfaSimFixes === faf3840Fixes
+      : !Object.hasOwn(options, 'ScfaSimFixes')
     requireFact(field === plateau && count === 2 && sources.length === 2 &&
-      !Object.hasOwn(options, 'ScfaSimFixes') && sources.every((s, i) =>
+      validFixes && sources.every((s, i) =>
         s.id === i && s.name && String(s.timeoutBudget) === options.Timeouts),
     'Unexpected controlled peer sources or options')
   } else {

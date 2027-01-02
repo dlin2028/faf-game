@@ -3,7 +3,8 @@ import { requireFact, sha256 } from '../files.mjs'
 import { readReplay } from '../replay.mjs'
 import { isNativeRoster } from './header.mjs'
 import { generatedField } from '../neroxis-field.mjs'
-import { syrtisInputs, syrtisRoster } from './syrtis.mjs'
+import { isOrderProfile, syrtisInputs, syrtisRoster } from './syrtis.mjs'
+import { moveControl } from './control.mjs'
 
 const approved = [
   ['fba9e657ec7fce9dea6090e2c0d5abfc583d66950f7cc65c2dc1132f5e619c8e', 'sim-32', 'Historical'],
@@ -308,8 +309,9 @@ const approved = [
   ['7a03fa4570515431ea2222a78623164e27efe4108dceeff7b45998c1d88706a0', 'sim-132', 'Native negotiation'],
   ['5f7357e5407501a2ffa253bdb0f5be4adc63d9a4f5c036eec0d2c69fd1f26854', 'sim-108', 'Player']
 ]
-const producers = new Set(['local','skirmish','lan','native-peer','syrtis-peer'])
-export const usage = 'Usage  node tools/compare-replay.mjs local|skirmish|lan|native-peer|syrtis-peer GAME.scfareplay FIRST SECOND NEW_FOLDER'
+const producers = new Set(['local','skirmish','lan','native-peer','syrtis-peer','syrtis-orders','syrtis-launch'])
+export const usage = 'Usage  node tools/compare-replay.mjs local|skirmish|lan|native-peer|syrtis-peer GAME.scfareplay FIRST SECOND NEW_FOLDER\n' +
+  '       node tools/compare-replay.mjs syrtis-orders|syrtis-launch END PLAYER_ROLE MOVE_SCOPE GAME.scfareplay FIRST SECOND NEW_FOLDER'
 
 export function edition(manifest) {
   const entry = approved.find(([hash])=>hash===manifest)
@@ -336,6 +338,13 @@ function local(value, cwd, drives) {
 
 export function resolvePaths(args, tools, cwd, drives) {
   const [producer,...paths] = args
+  let control
+  if (isOrderProfile(producer)) {
+    const [beat,role,scope] = paths.splice(0,3)
+    requireFact(typeof beat==='string' && /^[1-9]\d*$/.test(beat),usage)
+    control = moveControl(Number(beat),role,scope)
+    requireFact(producer!=='syrtis-launch' || scope==='two-seat',usage)
+  }
   requireFact(producers.has(producer) && paths.length===4,usage)
   const [replay,first,second,output,bin] = [...paths,tools].map(p=>local(p,cwd,drives))
   requireFact(/\.scfareplay$/i.test(replay),usage)
@@ -345,10 +354,10 @@ export function resolvePaths(args, tools, cwd, drives) {
       !roots.some((other,i)=>i!==index && inside(root,other)), 'Overlapping inputs or output')
   }
   requireFact(!inside(replay,output) && !inside(output,replay), 'Output overlaps recording')
-  return {producer,replay,first,second,output,tools:bin}
+  return {producer,replay,first,second,output,tools:bin,...(control ? {control} : {})}
 }
 
-export function fieldIdentity(manifest, header) {
+export function fieldIdentity(manifest, header, producer) {
   const {terrain,scenario,armies} = header
   const field = manifest.scenarios.find(s=>s.scenarioFile === scenario.Options.ScenarioFile)
   const generated = generatedField(terrain)
@@ -357,7 +366,8 @@ export function fieldIdentity(manifest, header) {
       field.title === generated.title && field.scenarioFile === generated.scenarioFile &&
       manifest.scenarios.filter(s => s.id === field.id || s.scenarioFile === field.scenarioFile).length === 1,
     'Wrong generated scenario or capacity')
-    const players = syrtisRoster(header, armies[0]?.setup.Human ? 'syrtis-peer' : 'local')
+    const profile = producer ?? (armies[0]?.setup.Human ? 'syrtis-peer' : 'local')
+    const players = syrtisRoster(header, profile)
     const starts = players.map(number => armies[number - 1].setup.StartSpot)
     return { id: field.id, slots: field.slots, starts, files: syrtisInputs(manifest, generated) }
   }
@@ -401,11 +411,12 @@ export function recordingIdentity(decoded, data) {
     'Expected unit advances')
   return {producer,file,version,terrain,seed,sources:sources.length,armies:armies.length,
     ...(players ? { playerArmies: players } : {}),
+    ...(decoded.control ? {control:decoded.control} : {}),
     header:identity(data.subarray(0,stream.header)),commands:identity(data.subarray(stream.header)),
     records:records.length,advances:stream.delta,orders:orders.length,closure:closure.endGame?'EndGame':'Advance'}
 }
 
-export function readRecording(data, producer) {
-  const decoded = readReplay(data,{producer,profile:'advance-eof'})
+export function readRecording(data, producer, control) {
+  const decoded = readReplay(data,{producer,profile:'advance-eof',control})
   return {recording:recordingIdentity(decoded,data),header:decoded.header,reports:decoded.reports}
 }

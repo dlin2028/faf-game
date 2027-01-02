@@ -10,6 +10,11 @@ const sha=s=>hash('sha256',s)
 const sum=(rows,key)=>rows.reduce((s,r)=>s+Number(r[key]),0)
 
 export function verifySevenFieldPlayback(fixture,pins,revisions,changed) {
+  verifySevenFieldPeers(fixture,pins)
+  verifySevenFieldAI(fixture,pins,revisions,changed)
+}
+
+export function verifySevenFieldPeers(fixture,pins) {
   const records=name=>table(file(fixture+'/'+name+'.tsv'))
   test(fixture+' preserves both writers from the local host and guest matches on the new readers',()=>{
     const runs=records('peers')
@@ -40,6 +45,10 @@ export function verifySevenFieldPlayback(fixture,pins,revisions,changed) {
     assert.equal(expected.size,0)
   })
 
+}
+
+export function verifySevenFieldAI(fixture,pins,revisions,changed) {
+  const records=name=>table(file(fixture+'/'+name+'.tsv'))
   test(fixture+' compares two writers on each of two readers across every occupied seat count',()=>{
     const fresh=records('trial-readers')
     const prior=table(file('T619/trials.tsv'))

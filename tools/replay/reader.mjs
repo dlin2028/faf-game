@@ -4,6 +4,7 @@ import { isDeepStrictEqual as equal } from 'node:util'
 import { auditAccess, auditRegistry } from '../access.mjs'
 import { checkedFile, hashFile, requireFact } from '../files.mjs'
 import { inputList } from '../runtime.mjs'
+import { isSyrtisPeer } from './syrtis.mjs'
 import { notices } from '../trial.mjs'
 import { nativeSummary, isNativeCounterLine, samples, coverage } from './comparison.mjs'
 import { readReplayResults } from './outcomes.mjs'
@@ -35,7 +36,7 @@ export function command({root,replay,role,output}, windows) {
 }
 
 export function checkMounts(game, root, local, producer) {
-  const origin = producer === 'syrtis-peer' ? 'game version' : "the launch's record"
+  const origin = isSyrtisPeer(producer) && producer !== 'syrtis-launch' ? 'game version' : "the launch's record"
   const lines = game.split(/\r?\n/)
   const packages = inputList().filter(file=>file.source==='faf').map(file=>file.path)
   const expected = [...packages,'content'].map(path=>
@@ -121,6 +122,7 @@ export async function collect(side, manifest, input) {
     if (!side[lane]?.complete) side.issues.push('Incomplete or malformed '+lane)
   }
   if (end===null) side.issues.push('No verified end')
+  if (recording.control && end!==recording.control.end) side.issues.push('Reader end differs from declared control end')
   side.reports = coverage(reports,recording.sources,end ?? beats-3,side.checks?.values ?? [],end===null)
   try {
     const armies = recording.playerArmies ?? input.header.armies.map(a=>a.id+1)

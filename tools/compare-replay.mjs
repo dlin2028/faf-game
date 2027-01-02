@@ -10,6 +10,7 @@ import { checkedFile, fileMatches, freshDirectory, hashFile, requireFact } from 
 import { arsenicProfile } from './evidence.mjs'
 import { recheck } from './package.mjs'
 import { readLocalFile } from './replay.mjs'
+import { isOrderProfile } from './replay/syrtis.mjs'
 import { compareReadings } from './replay/comparison.mjs'
 import { collect, command, folders } from './replay/reader.mjs'
 import { edition, fieldIdentity, readRecording, resolvePaths, usage } from './replay/selection.mjs'
@@ -99,7 +100,7 @@ function installed(paths, role, input) {
   const hash = hashFile(file).sha256
   const installation = {...readerEdition(hash),manifest:hash}
   const manifest = checkInstall(root,hash)
-  const field = fieldIdentity(manifest,input.header)
+  const field = fieldIdentity(manifest,input.header,input.recording.producer)
   return {role,root,installation,field,issues:[]}
 }
 
@@ -165,14 +166,14 @@ function receiptSide({states,checks,...result}) {
 }
 
 export async function run(args) {
-  requireFact(args.length===5,usage)
+  requireFact(args.length===(isOrderProfile(args[0])?8:5),usage)
   requireFact(process.platform==='win32' && process.arch==='x64' && parseInt(process.versions.node)>=24,
     'Requires Windows x64 with Node 24 or later')
   const paths = resolvePaths(args,join(project,'.tools-build/src'),process.cwd(),localDrives())
   const {output,replay,producer} = paths
   location(output,'new')
   location(replay,'file')
-  const input = readRecording(readLocalFile(replay),producer)
+  const input = readRecording(readLocalFile(replay),producer,paths.control)
   checkTools(paths.tools)
   const first = installed(paths,'first',input)
   const second = installed(paths,'second',input)

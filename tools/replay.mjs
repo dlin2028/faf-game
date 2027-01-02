@@ -4,7 +4,8 @@ import { resolve } from 'node:path'
 import { Reader, ReplayError, fail, maxFile, sha256, unwrap } from './replay/binary.mjs'
 import { readHeader } from './replay/header.mjs'
 import { readCommands } from './replay/commands.mjs'
-import { syrtisRoster } from './replay/syrtis.mjs'
+import { isOrderProfile, isSyrtisPeer, syrtisRoster } from './replay/syrtis.mjs'
+import { verifyOrderStream } from './replay/control.mjs'
 
 export { ReplayError, scrKeys } from './replay/binary.mjs'
 
@@ -25,10 +26,10 @@ function compare(expected, header, stream, container) {
 }
 
 const producerFlags = ['--peer', '--native-peer', '--lan', '--skirmish', '--syrtis-peer']
-const producers = new Set(['local', ...producerFlags.map(flag => flag.slice(2))])
+const producers = new Set(['local', 'syrtis-orders', 'syrtis-launch', ...producerFlags.map(flag => flag.slice(2))])
 
 export function readReplay(buffer, {
-  profile = 'canonical', producer = 'local', expected = {}, diagnostic = false, blueprints,
+  profile = 'canonical', producer = 'local', expected = {}, diagnostic = false, blueprints, control,
 } = {}) {
   if (!(buffer instanceof Uint8Array)) throw new TypeError('Expected Buffer or Uint8Array')
   if (!['canonical', 'advance-eof'].includes(profile)) throw new TypeError('Unknown closing profile')
@@ -44,8 +45,11 @@ export function readReplay(buffer, {
   }
 
   const r = new Reader(raw)
-  const controlled = producer === 'syrtis-peer'
-  const header = readHeader(r, controlled ? 'peer' : producer, unsupported)
+  const controlled = isSyrtisPeer(producer)
+  const moving = isOrderProfile(producer)
+  const launch = producer === 'syrtis-launch'
+  if (!moving && control !== undefined) throw new TypeError('Unexpected movement profile')
+  const header = readHeader(r, controlled && !launch ? 'peer' : producer, unsupported)
   if (controlled) {
     if (container.encoding !== 'raw') unsupported(0, 'expected raw controlled peer recording')
     try {
@@ -57,9 +61,11 @@ export function readReplay(buffer, {
   if (producer === 'native-peer' && container.encoding !== 'raw') unsupported(0, 'expected raw native peer recording')
   if (producer === 'lan' && container.encoding !== 'raw') unsupported(0, 'expected raw LAN recording')
   if (producer === 'skirmish' && container.encoding !== 'raw') unsupported(0, 'expected raw skirmish recording')
-  const { summary, ...commands } = readCommands(r, header, { profile, producer, blueprints }, unsupported)
+  const commandProducer = moving ? 'syrtis-peer' : producer
+  const { summary, ...commands } = readCommands(r, header, { profile, producer: commandProducer, blueprints }, unsupported)
   if (controlled) {
     const allowed = new Set(['SetCommandSource', 'VerifyChecksum', 'Resume', 'ProcessInfoPair', 'Advance', 'LuaSimCallback'])
+    if (moving) allowed.add('IssueCommand')
     const other = commands.records.find(r => !allowed.has(r.name))
     if (other) unsupported(other.offset, 'unexpected controlled peer command')
     if (!commands.closure.finalAdvance) unsupported(commands.closure.lastOffset, 'expected final controlled Advance')
@@ -76,6 +82,7 @@ export function readReplay(buffer, {
   }
   container.size = bytes.length
   container.sha256 = container.encoding === 'raw' ? stream.sha256 : sha256(bytes)
+  if (moving) commands.control = verifyOrderStream(control, header, commands.records, stream.delta, launch)
   compare(expected, header, stream, container)
   return { producer, container, stream, header, ...commands, issues, playbackAuthorized: false }
 }

@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { zstdCompressSync } from 'node:zlib'
+import { readRecording, resolvePaths } from '../tools/replay/selection.mjs'
 import { fieldName } from '../tools/neroxis.mjs'
-import { comparePeerControl, compareSyrtisOrders } from '../tools/peer-control.mjs'
+import { comparePeerControl, compareSyrtisLaunch, compareSyrtisOrders } from '../tools/peer-control.mjs'
 import { concat, z, int, float, frame, blob, callback } from './helpers/encode.mjs'
 
-function sample({ reverse, syrtis = false, revision = '3840', key = 1, seed = 11, actor = 0, message = 'example',
+function sample({ reverse, playback = false, syrtis = false, revision = '3840', key = 1, seed = 11, actor = 0, message = 'example',
   settings, setup, order, event, turns = 65, overflow, change = () => {} } = {}) {
   const names = ['North', 'South']
   const scene = {
@@ -15,6 +16,9 @@ function sample({ reverse, syrtis = false, revision = '3840', key = 1, seed = 11
       Victory: 'demoralization',
       TeamLock: 'locked', Share: 'FullShare', Timeouts: '3', CheatsEnabled: 'false', ...settings },
   }
+  if (playback && syrtis) Object.assign(scene, {
+    name: fieldName, save: fieldPath + '_save.lua', script: fieldPath + '_script.lua',
+  })
   const parts = [
     z('Supreme Commander v1.50.' + revision), z('\r\n'), z('Replay v1.9\r\n' + scene.map),
     z('\r\n\x1a'), blob({}), blob(reverse ? Object.fromEntries(Object.entries(scene).reverse()) : scene),
@@ -23,11 +27,15 @@ function sample({ reverse, syrtis = false, revision = '3840', key = 1, seed = 11
   for (const i of [0, 1]) {
     const player = { Human: true, Civilian: false, ArmyName: 'ARMY_' + (i + 1),
       Team: i + 2, Faction: 1 + 2 * i, StartSpot: i + 1, OwnerID: String(101 * (1 + i)), PlayerName: names[i] }
+    if (playback) Object.assign(player,{PlayerColor:i+1,ArmyColor:i+1})
     setup?.(player, i)
     parts.push(blob(player), Buffer.of(i, 255))
   }
   for (const ArmyName of [syrtis ? 'ARMY_17' : 'ARMY_9', 'NEUTRAL_CIVILIAN']) {
-    parts.push(blob({ ArmyName, Human: false, Civilian: true }), Buffer.of(255))
+    const civilian = { ArmyName, Human: false, Civilian: true }
+    if (playback) Object.assign(civilian,{PlayerName:'civilian',AIPersonality:'',Ready:false,
+      ArmyColor:1,StartSpot:1,Faction:5,Team:1,PlayerColor:1})
+    parts.push(blob(civilian), Buffer.of(255))
   }
   parts.push(int(seed))
   for (let turn = 0; turn < turns; turn++) {
@@ -191,4 +199,101 @@ test('Syrtis rejects wrong authority, bounds, destinations, late and duplicate o
   const [host, , end, role] = pair(0, single)
   const [, changed] = pair(0, [[2, 0, { x: 30 }]])
   assert.throws(() => compareSyrtisOrders(host, changed, end, role, 'one-seat'), /Command bytes differ/)
+})
+
+test('T752 reads commander moves only with checks for the declared role, scope and end', () => {
+  for (const source of [0, 1]) {
+    const role = source ? 'guest' : 'host'
+    for (const scope of ['one-seat', 'two-seat']) {
+      const control = { end:59, role, scope }
+      const moves = scope === 'one-seat' ? [[2,source]] : [[2,1],[3,0]]
+      const [host,guest] = pair(source, moves, { playback:true })
+      const original = compareSyrtisOrders(host, guest, 59, role, scope)
+      for (const bytes of [host,guest]) {
+        const read = opts => readRecording(bytes, 'syrtis-orders', opts)
+        const {recording} = read(control)
+        assert.deepEqual(recording.control, control)
+        assert.equal(recording.orders, moves.length)
+        assert.deepEqual(recording.playerArmies, [1,2])
+        assert.equal(recording.commands.sha256, original.commandsSha256)
+        assert.throws(() => readRecording(bytes, 'syrtis-peer'), /unexpected controlled peer command/)
+        assert.throws(() => readRecording(zstdCompressSync(bytes), 'syrtis-orders', control))
+        assert.throws(() => read(undefined))
+        assert.throws(() => read({...control,role:source ? 'host' : 'guest'}), /wrong seat/)
+        assert.throws(() => read({...control,scope:moves.length === 1 ? 'two-seat' : 'one-seat'}))
+        for (const end of [0,2,49,66,59.5]) assert.throws(() => read({...control,end}))
+      }
+    }
+  }
+})
+
+test('T752 rejects missing reports, invalid moves and self-destruct-only input', () => {
+  const control = {role:'host',scope:'one-seat',end:59}
+  const read = data => readRecording(data,'syrtis-orders',control)
+  const clean = sample({syrtis:true,playback:true})
+  assert.equal(readRecording(clean,'syrtis-peer').recording.orders,0)
+  assert.throws(() => read(clean))
+  for (const moves of [[[2,0,{entity:1}]],[[2,0,{x:1024}]],[[4,0]],[[5,0]],[[1,0],[2,0]]])
+    assert.throws(() => read(pair(0,moves,{playback:true})[0]))
+  const missing = sample({syrtis:true,playback:true,change(commands, turn, source) {
+    if (!source && turn === 2) commands.push(move(0))
+    if (source && turn === 51) commands.pop()
+  }})
+  assert.throws(() => read(missing), /Missing scheduled report/)
+  assert.throws(() => read(sample({playback:true})))
+  assert.throws(() => read(pair(0,[[2,0]],{playback:true,settings:{ScfaSimFixes:'other'}})[0]))
+})
+
+const launchFixes = 'AimLeadOncePerTick,TargetPointCollisionCentre,ProjectileImpactBelowZero,RefuelUndockAboveMaxHealth,ShieldRepair'
+
+test('T746 accepts the explicit launch record from both issuers only on its own profile', () => {
+  for (const actor of [0, 1]) {
+    const moves = [[1, 1 - actor], [2, actor]]
+    const options = { playback: true, settings: { ScfaSimFixes: launchFixes } }
+    const files = pair(actor, moves, options)
+    const launch = compareSyrtisLaunch(...files)
+    const control = { end: 59, role: files[3], scope: 'two-seat' }
+    assert.deepEqual(launch.moves.map(m => m.source), [1 - actor, actor])
+    assert.equal(launch.producer, 'syrtis-launch')
+    assert.throws(() => compareSyrtisOrders(...files, 'two-seat'))
+    assert.throws(() => compareSyrtisLaunch(...pair(actor, [[2, actor]], options)))
+    assert.throws(() => compareSyrtisLaunch(...pair(actor, [[1, 1 - actor], [2, actor, { entity: 7 }]], options)))
+    for (const file of files.slice(0, 2)) {
+      const read = input => readRecording(file, 'syrtis-launch', input)
+      const { recording } = read(control)
+      assert.equal(recording.producer, launch.producer)
+      assert.equal(recording.commands.sha256, launch.commandsSha256)
+      assert.equal(recording.orders, 2)
+      assert.deepEqual(recording.control, control)
+      assert.throws(() => read({ ...control, role: actor ? 'host' : 'guest' }))
+      assert.throws(() => read({ ...control, scope: 'one-seat' }))
+      assert.throws(() => readRecording(file, 'syrtis-orders', control))
+      assert.throws(() => readRecording(file, 'syrtis-peer'))
+    }
+  }
+})
+
+test('T746 requires the complete ordered fix list on both recordings', () => {
+  const sample = settings => pair(0, [[1, 1], [2, 0]], { playback: true, settings })
+  const [trusted] = sample({ ScfaSimFixes: launchFixes })
+  for (const value of [undefined, 31, '', launchFixes.split(',').reverse().join(','),
+    launchFixes.split(',').slice(1).join(','), launchFixes + ',AnotherFlag']) {
+    const files = sample(value === undefined ? {} : { ScfaSimFixes: value })
+    assert.throws(() => compareSyrtisLaunch(...files))
+    assert.throws(() => compareSyrtisLaunch(...files.with(0, trusted)))
+    assert.throws(() => readRecording(files[0], 'syrtis-launch', { end: 59, role: 'host', scope: 'two-seat' }))
+  }
+})
+
+test('T752 requires the explicit playback bounds and the ordinary drive checks', () => {
+  const paths = ['t.scfareplay','first','second','out']
+  const read = args => resolvePaths(args, 'C:\\bin', 'C:\\test', ['C:'])
+  const make = (...profile) => ['syrtis-orders', ...profile, ...paths]
+  const control = read(make('435','host','one-seat')).control
+  assert.deepEqual(control,{end:435,role:'host',scope:'one-seat'})
+  for (const beat of ['','01','0','+1','2.5','2147483648'])
+    assert.throws(() => read(make(beat,'guest','two-seat')))
+  for (const args of [make(),make('435','host'),make('435','cpu','one-seat'),
+    make('435','host','any'),make('435','host','one-seat').with(-1,'first'),
+    make('435','host','one-seat').with(-2,'D:\\other')]) assert.throws(() => read(args))
 })
