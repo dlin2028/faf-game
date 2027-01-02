@@ -3,7 +3,7 @@ import test from 'node:test'
 import { zstdCompressSync } from 'node:zlib'
 import { readRecording, resolvePaths } from '../tools/replay/selection.mjs'
 import { fieldName } from '../tools/neroxis.mjs'
-import { comparePeerControl, compareSyrtisApproach, compareSyrtisCombat, compareSyrtisLaunch, compareSyrtisOrders, compareSyrtisStop } from '../tools/peer-control.mjs'
+import { comparePeerControl, compareSyrtisApproach, compareSyrtisCombat, compareSyrtisFire, compareSyrtisLaunch, compareSyrtisOrders, compareSyrtisStop } from '../tools/peer-control.mjs'
 import { concat, z, int, float, frame, blob, callback } from './helpers/encode.mjs'
 
 function sample({ reverse, playback = false, syrtis = false, revision = '3840', key = 1, seed = 11, actor = 0, message = 'example',
@@ -451,5 +451,67 @@ test('T770 binds both mixed command profiles to distinct scopes for playback and
         assert.throws(() => read(producer === 'syrtis-stop' ? 'syrtis-approach' : 'syrtis-stop', { ...control, scope: wrong }))
       }
     }
+  }
+})
+
+const firingChanges = ['ReturnFire', 'HoldFire', 'HoldGround']
+
+function fireFiles(actor, changes, { playback = false, ...rest } = {}) {
+  const make = reverse => sample({
+    actor: -1, reverse, syrtis: true, playback, ...rest,
+    change(commands, turn, source) {
+      if (turn === 2 && source === actor) commands.push(move(actor, actor ? { x: 203, z: 640 } : { x: 821, z: 384 }))
+      for (const [index, change] of changes.entries()) {
+        const { at = index + 3, seat = 1 - actor, id = seat << 20, key = 'SetFireState', value = firingChanges[index] } = change
+        if (turn === at && source === seat) commands.push(frame(11, int(id), z(key), z(value)))
+      }
+    },
+  })
+  return [make(false), make(true), 59, actor ? 'guest' : 'host']
+}
+
+test('T766 separates the Player Move from peer fire state changes in either direction', () => {
+  for (const actor of [0, 1]) for (const mode of ['hold', 'restore']) {
+    const changes = mode === 'hold' ? [{}, {}] : [{}, {}, {}]
+    const files = fireFiles(actor, changes, { playback: true })
+    const pair = compareSyrtisFire(...files, mode)
+    assert.equal(pair.order, null)
+    assert.equal(pair.moves.length, 1)
+    assert.equal(pair.moves[0].source, actor)
+    assert.equal(pair.changes.length, changes.length)
+    for (const [i, r] of pair.changes.entries()) {
+      assert.deepEqual([r.source, r.entity, r.priorAdvances, r.key, r.value],
+        [1 - actor, (1 - actor) << 20, i + 3, 'SetFireState', firingChanges[i]])
+      assert(r.offset > (i ? pair.changes[i - 1].offset : pair.moves[0].offset))
+    }
+    assert.throws(() => compareSyrtisApproach(...files))
+    assert.throws(() => compareSyrtisFire(...files, mode === 'hold' ? 'restore' : 'hold'))
+    assert.throws(() => compareSyrtisFire(...files, 'toggle'))
+    assert.throws(() => compareSyrtisFire(...files.with(3, actor ? 'host' : 'guest'), mode))
+    const control = { role: files[3], scope: 'two-seat', end: 59 }
+    const name = 'syrtis-' + mode
+    for (const file of files.slice(0, 2)) {
+      const r = readRecording(file, name, control).recording
+      assert.equal(r.commands.sha256, pair.commandsSha256)
+      assert.equal(r.orders, 1)
+      assert.throws(() => readRecording(file, name, { ...control, scope: 'one-seat' }))
+      assert.throws(() => readRecording(file, 'syrtis-approach', { ...control, scope: 'one-seat' }))
+      assert.throws(() => readRecording(file, 'syrtis-stop', control))
+    }
+  }
+})
+
+test('T766 rejects paired bad property commands, inaccurate timing and wrong authority', () => {
+  for (const actor of [0, 1]) {
+    for (const changes of [
+      [], [{}], [{}, {}, {}], [{}, { key: 'CustomName' }], [{}, { value: 'ReturnFire' }],
+      [{ value: 'HoldFire' }, { value: 'ReturnFire' }], [{ at: 0 }, {}], [{}, { at: 3 }],
+      [{}, { at: 59 }], [{ seat: actor }, {}], [{ id: actor << 20 }, {}],
+    ]) assert.throws(() => compareSyrtisFire(...fireFiles(actor, changes), 'hold'))
+    const pair = fireFiles(actor, [{}, {}])
+    const changed = fireFiles(actor, [{}, { at: 5 }])
+    assert.throws(() => compareSyrtisFire(...pair.with(1, changed[1]), 'hold'), /Command bytes differ/)
+    assert.throws(() => compareSyrtisFire(...fireFiles(actor, [{}, {}], { actor }), 'hold'))
+    assert.throws(() => compareSyrtisFire(...fireFiles(actor, [{}, {}], { settings: { ScfaSimFixes: launchFixes } }), 'hold'))
   }
 })

@@ -102,8 +102,21 @@ function checkCombat(moves, end) {
   }
 }
 
+function fireOrder(record, role, end, prior) {
+  const { source, entity, offset, priorAdvances, key, value } = record
+  const peer = role === 'host' ? 1 : 0
+  requireControl(source === peer && entity === peer << 20, 'Fire state for the wrong seat or commander')
+  requireControl(priorAdvances > prior && priorAdvances < end, 'Duplicate or late fire state')
+  requireControl(key === 'SetFireState', 'Unexpected commander property')
+  return { source, entity, offset, priorAdvances, key, value }
+}
+
 export function checkCommands({ header, records, advances }, end, exercise) {
-  const approach = exercise?.producer === 'syrtis-approach'
+  const producer = exercise?.producer
+  const expected = producer === 'syrtis-hold' ? ['ReturnFire', 'HoldFire']
+    : producer === 'syrtis-restore' ? ['ReturnFire', 'HoldFire', 'HoldGround'] : null
+  const changes = []
+  const approach = expected !== null || producer === 'syrtis-approach'
   const combat = approach || exercise?.producer === 'syrtis-combat'
   const withStop = exercise?.producer === 'syrtis-stop'
   const moves = []
@@ -141,6 +154,12 @@ export function checkCommands({ header, records, advances }, end, exercise) {
         requireControl(!priorAdvances, 'Unexpected resume')
         break
       case 11:
+        if (expected && priorAdvances) {
+          const change = fireOrder(record, exercise.role, end, changes.at(-1)?.priorAdvances ?? 0)
+          requireControl(change.value === expected[changes.length], 'Unexpected fire state sequence')
+          changes.push(change)
+          break
+        }
         requireControl(!priorAdvances && record.key === 'CustomName' && record.entity === (source << 20) &&
           record.value === header.sources[source].name, 'Unexpected commander assignment')
         break
@@ -174,6 +193,10 @@ export function checkCommands({ header, records, advances }, end, exercise) {
   if (approach) checkApproach(moves, exercise.role, end)
   else if (combat) checkCombat(moves, end)
   else verifyMoves(exercise, moves, order)
+  if (expected) {
+    requireControl(changes.length === expected.length, 'Incomplete fire state sequence')
+    return { ...exercise, moves, changes, order: null, reports }
+  }
   return { ...exercise, moves, order: order ?? null, reports }
 }
 

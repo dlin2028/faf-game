@@ -24,7 +24,7 @@ function readSample(line, tick, source) {
   return { tick, xyz: values.slice(0, 3), wxyz: values.slice(3, 7), health: values[7], dead: dead === '1' }
 }
 
-function track(samples, { entity, position, priorAdvances: move }) {
+function track(samples, { entity, position, priorAdvances: move }, optionalHit = false) {
   assert(Number.isSafeInteger(move) && move >= 13 && move < samples.length - 1)
   const start = samples[move - 12]
   assert(samples.slice(1, move + 1).every(Boolean), 'Missing commander before the order')
@@ -55,8 +55,8 @@ function track(samples, { entity, position, priorAdvances: move }) {
       loss: loss ?? null, absent: absent ?? null }
   }
   assert(first && closest !== start, 'No approach to the target')
-  assert(hit && hit.tick > first.tick, 'No damage after movement')
-  return { entity, move, start, first, closest, hit, losses, loss: loss ?? null, absent: absent ?? null }
+  if (hit || !optionalHit) assert(hit && hit.tick > first.tick, 'No damage after movement')
+  return { entity, move, start, first, closest, hit: hit ?? null, losses, loss: loss ?? null, absent: absent ?? null }
 }
 
 function samplesFor(lines, end, source) {
@@ -88,8 +88,21 @@ export function measureCombat({ producer, moves, end, order }, lines) {
   return finish(tracks, lines)
 }
 
-export function measureApproach({ producer, role, moves, end, order }, lines) {
-  assert.equal(producer, 'syrtis-approach')
+export function measureApproach(pair, lines) {
+  assert.equal(pair.producer, 'syrtis-approach')
+  return approach(pair, lines)
+}
+
+export function measureFireApproach(pair, lines) {
+  assert(['syrtis-hold', 'syrtis-restore'].includes(pair.producer))
+  const result = approach(pair, lines, pair.producer === 'syrtis-hold')
+  const player = pair.role === 'host' ? 0 : 1
+  const last = result.tracks[1 - player].loss
+  if (pair.producer === 'syrtis-hold') assert(last, 'No observed loss on the held defender')
+  return result
+}
+
+function approach({ role, moves, end, order }, lines, optionalHit = false) {
   assert(['host', 'guest'].includes(role))
   assert.equal(order, null)
   assert(Number.isSafeInteger(end) && end > 0 && end < 9000)
@@ -101,7 +114,7 @@ export function measureApproach({ producer, role, moves, end, order }, lines) {
   assert.equal(move.entity, player << 20)
   assert(Array.isArray(move.position))
   const samples = [0, 1].map(i => samplesFor(lines, end, i))
-  const tracks = samples.map((list, i) => i === player ? track(list, move)
+  const tracks = samples.map((list, i) => i === player ? track(list, move, optionalHit)
     : track(list, { entity: i << 20, priorAdvances: move.priorAdvances }))
   assert(tracks[1 - player].hit.tick > tracks[player].first.tick, 'Damage before the approach')
   let nearest

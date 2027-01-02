@@ -1,0 +1,11 @@
+id	n	source	entity	offset	priorAdvances	key	value	tick	state	delta
+m01	1	1	1048576	5495	140	SetFireState	ReturnFire	141	0	1
+m01	2	1	1048576	5791	151	SetFireState	HoldFire	152	1	1
+m03	1	0	0	5476	139	SetFireState	ReturnFire	140	0	1
+m03	2	0	0	5749	150	SetFireState	HoldFire	151	1	1
+m02	1	1	1048576	5540	143	SetFireState	ReturnFire	144	0	1
+m02	2	1	1048576	5821	153	SetFireState	HoldFire	154	1	1
+m02	3	1	1048576	6023	163	SetFireState	HoldGround	164	2	1
+m04	1	0	0	5476	139	SetFireState	ReturnFire	140	0	1
+m04	2	0	0	5734	149	SetFireState	HoldFire	150	1	1
+m04	3	0	0	5974	160	SetFireState	HoldGround	161	2	1

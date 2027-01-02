@@ -12,6 +12,8 @@ const orderScopes = Object.freeze({
   'syrtis-combat': 'two-seat',
   'syrtis-stop': 'two-seat',
   'syrtis-approach': 'one-seat',
+  'syrtis-hold': 'two-seat',
+  'syrtis-restore': 'two-seat',
 })
 export const orderProfiles = Object.freeze(Object.keys(orderScopes))
 

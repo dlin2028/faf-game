@@ -43,6 +43,13 @@ export function compareSyrtisApproach(host, guest, end, role) {
   return comparePair(host, guest, end, { role, scope: 'one-seat', producer: 'syrtis-approach' })
 }
 
+export function compareSyrtisFire(host, guest, end, role, mode) {
+  requireControl(mode === 'hold' || mode === 'restore', 'Expected hold or restore')
+  const scope = 'two-seat'
+  moveControl(end, role, scope)
+  return comparePair(host, guest, end, { role, scope, producer: 'syrtis-' + mode })
+}
+
 export function compareSyrtisLaunch(host, guest, end, role) {
   return compareLaunch(host, guest, end, role, 'syrtis-launch')
 }

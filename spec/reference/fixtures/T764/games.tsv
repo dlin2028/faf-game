@@ -1,0 +1,3 @@
+id	player	peer	mode	seed	revision	move	entity	moveId	offset	xyz	end	advances	checks	commands
+m01	host	guest	syrtis-approach	17093938	3840	143	0	0	5536	444d3fdf 4213c801 43bfffbd	5531	5540	111	bacc1476152979bdd853e1b882881e690b8bfdc317a5beaead180f567ffaee3c
+m03	guest	host	syrtis-approach	68397088	3840	143	1048576	16777216	5540	434afffb 4213c800 441fffdd	5535	5544	111	36b4cab06d16bc5eb0e03491bc723ad631f6361d23fb7ffc5e7e49c2f95a7103

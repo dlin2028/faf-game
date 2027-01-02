@@ -1,0 +1,9 @@
+id	n	army	result	beat
+m01	1	2	defeat -10	5501
+m01	2	1	victory 10	5553
+m03	1	1	defeat -10	5629
+m03	2	2	victory 10	5681
+m02	1	1	defeat -10	5505
+m02	2	2	defeat -10	5505
+m04	1	1	defeat -10	5505
+m04	2	2	defeat -10	5505
